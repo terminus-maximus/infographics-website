@@ -28,6 +28,40 @@ No damage, age, team or tier threshold filters the imported main-boss catalog.
 Unmatched five-hero compositions remain Unclassified. Boss Meta retains its
 separate completeness, stage and minimum-support eligibility requirements.
 
+## Hero icon display order
+
+`src/lib/replayHeroOrder.ts` learns the presentation order from all complete
+five-hero `VALID_REPLAY` YouTube rows in the current website export. Raidman
+never supplies ordering votes. The Replay Library and Boss Meta cards/examples
+use the same resolver; source catalogs, scoring inputs, classifications and
+Machines of War are unchanged.
+
+- For an exact five-hero lineup, use its most frequent full YouTube order,
+  regardless of boss, tier or Machine of War. Resolve equal vote counts
+  lexically, never by source arrival order.
+- For an unseen lineup, use the nearest YouTube lineups by shared hero count,
+  within its existing archetype when available. Unclassified teams need at
+  least three shared heroes; borrowing an order does not classify them.
+- Choose the five-hero order that agrees with the most observed pairwise
+  precedences in those examples. Resolve ties by mean YouTube slot, then name.
+  Heroes absent from those examples follow the known heroes alphabetically.
+  With insufficient reference overlap, alphabetize the entire lineup.
+
+This runs at build time, so subsequent YouTube exports and nightly Raidman
+additions automatically receive the rule without rewriting either source.
+The shared display model also resolves occasional conflicting YouTube orders.
+On November 30, all 1,696 Raidman rows change display order: 1,523 use exact
+YouTube templates, 148 use related templates, and 25 use the alphabetical
+fallback. Eleven of 2,289 YouTube rows adopt their lineup's majority convention:
+seven Aesoth/Kharn, three Kharn/Dante, and one Vit/Dante. In particular, the
+Laviscus/Aesoth/Kharn lineup reads Lav, Kari, Traj, Aesoth, Kharn. All 24 current
+Boss Meta cards already match their modal YouTube order, and every linked replay
+now matches its card. No team selections or scores change.
+
+`npm run check:replays` covers source isolation, exact and inferred orders,
+conflicts, deterministic fallbacks, complete catalog membership preservation,
+and ordering agreement between every Boss Meta card and replay example.
+
 ## Boss Meta rule
 
 `src/data/boss-meta-policy.json` is the versioned policy. The reusable calculation

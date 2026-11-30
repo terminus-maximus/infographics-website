@@ -1,3 +1,5 @@
+import { createReplayHeroOrder, replayHeroSlots } from './replayHeroOrder.ts';
+
 type ReplayDamageInput = string | number | null | undefined;
 
 type ReplayRecord = {
@@ -122,7 +124,8 @@ export function createReplayLibraryData(
   bossRows: BossRecord[],
   characterRows: CharacterRecord[],
   mapRows: MapRecord[],
-  _teamTemplateRows: TeamTemplateRecord[]
+  _teamTemplateRows: TeamTemplateRecord[],
+  orderHeroes = createReplayHeroOrder(replayRows)
 ): ReplayLibraryData {
   const bossLongNames = Object.fromEntries(
     bossRows.map((boss) => [boss.Boss, boss["Long Name"] || boss.Boss])
@@ -137,8 +140,7 @@ export function createReplayLibraryData(
       const source = replay.source === "raidman" ? "raidman" as const : "youtube" as const;
       const publishedAt = (source === "raidman" ? replay.recorded_at : replay.published_at) || "";
       const videoId = source === "youtube" ? replay.video_id || extractYouTubeVideoId(replay.video_url || "") || "" : "";
-      const heroes = [replay.hero_1, replay.hero_2, replay.hero_3, replay.hero_4, replay.hero_5]
-        .filter((hero): hero is string => Boolean(hero));
+      const heroes = orderHeroes(replayHeroSlots(replay), replay.team_archetype).heroes;
 
       return {
         id: source === "raidman" ? `raidman:${replay.source_id}` : videoId ? `youtube:${videoId}` : `${replay.video_url || "replay"}-${index}`,

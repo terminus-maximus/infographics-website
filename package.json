@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
-    "check:replays": "node --experimental-strip-types --test scripts/replay-library.test.mjs",
+    "check:replays": "node --experimental-strip-types --test scripts/replay-library.test.mjs scripts/replay-hero-order.test.mjs",
     "prebuild": "node scripts/check-game-data.mjs && node scripts/check-heroes.mjs && node scripts/check-machines.mjs && node --test scripts/update-144.test.mjs && node scripts/check-raid-season.mjs",
     "check:raid-season": "node --test scripts/raid-season-source.test.mjs scripts/raid-season-guide.test.mjs && node scripts/check-raid-season.mjs",
     "build": "astro build",

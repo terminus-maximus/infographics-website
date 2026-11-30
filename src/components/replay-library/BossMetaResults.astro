@@ -6,7 +6,8 @@ import CuratedReplayTable from "./CuratedReplayTable.astro";
 import ReplayIcon from "./ReplayIcon.astro";
 import teamSummaryRows from "../../data/BossMeta_TeamSummary.json";
 import replayMapRows from "../../data/BossMeta_WebsiteReplayMap.json";
-import { replayLibraryData } from "../../lib/replayLibraryData";
+import { replayLibraryData, orderReplayHeroes } from "../../lib/replayLibraryData";
+import { replayHeroSlots } from "../../lib/replayHeroOrder";
 import bossRows from "../../data/replay-library/bosses.json";
 import teamArchetypeRows from "../../data/replay-library/team_archetype.json";
 import { getReplayIconPath } from "../../lib/replayLibrary";
@@ -34,7 +35,8 @@ for (const summary of teamSummaryRows) {
     console.warn(`Boss Meta: duplicate team summary for ${key}; the first record will be used.`);
     continue;
   }
-  summaryByKey.set(key, { ...summary, meta_choice: summary.meta_choice });
+  const [hero_1, hero_2, hero_3, hero_4, hero_5] = orderReplayHeroes(replayHeroSlots(summary), summary.team_archetype).heroes;
+  summaryByKey.set(key, { ...summary, meta_choice: summary.meta_choice, hero_1, hero_2, hero_3, hero_4, hero_5 });
 }
 
 const replayById = new Map(replayLibraryData.replays.map((replay) => [replay.id, replay]));
