@@ -30,7 +30,9 @@
     "check:campaign-events": "node scripts/check-campaign-events.mjs --built",
     "import:campaign-events": "python3 scripts/campaign-event-reference.py",
     "import:incursion-rules": "python3 scripts/incursion-reference.py",
-    "check:game-data": "python3 scripts/test_incursion_reference.py && node scripts/check-game-data.mjs"
+    "check:game-data": "python3 scripts/test_incursion_reference.py && node scripts/check-game-data.mjs",
+    "import:raidman": "python3 scripts/import-raidman.py",
+    "check:raidman": "python3 scripts/import-raidman.py --check && python3 scripts/test-raidman-integration.py"
   },
   "dependencies": {
     "astro": "^6.4.2",

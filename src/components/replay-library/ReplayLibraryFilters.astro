@@ -15,6 +15,11 @@ const teamIconByName = Object.fromEntries(
 );
 
 const getBossIconName = (boss: ReplayLibraryData["bosses"][number]) => boss.value.replaceAll(" ", "_");
+const sourceOptions = [
+  { value: "", label: "All Sources", icon: "AllSources.svg" },
+  { value: "youtube", label: "YouTube", icon: "YTLogo.webp" },
+  { value: "raidman", label: "Raidman", icon: "RaidmanLogo.svg" }
+];
 ---
 
 <section class="content-section replay-library-panel replay-library-filters" aria-labelledby="replay-filters-heading">
@@ -133,7 +138,7 @@ const getBossIconName = (boss: ReplayLibraryData["bosses"][number]) => boss.valu
             <input type="checkbox" value={tier} data-tier-checkbox />
             <img
               class="choice-icon"
-              src={`/images/replay-library/tier/${tier.startsWith("M") ? "mythic" : "legendary"}.webp`}
+              src={`/images/replay-library/tier/${({ M: "mythic", L: "legendary", E: "epic", R: "rare" }[tier[0]] || "legendary")}.webp`}
               width="28"
               height="28"
               alt=""
@@ -142,6 +147,32 @@ const getBossIconName = (boss: ReplayLibraryData["bosses"][number]) => boss.valu
             />
             <span>{tier}</span>
           </label>
+        ))}
+      </div>
+    </div>
+
+    <div class="filter-field choice-filter-field">
+      <span id="source-filter-label">Source</span>
+      <button
+        class="choice-toggle"
+        type="button"
+        data-choice-toggle="source"
+        data-filter="source"
+        aria-expanded="false"
+        aria-controls="source-filter-menu"
+        aria-label="Source: All Sources"
+      >
+        <span class="choice-toggle-content">
+          <img class="choice-icon" src="/images/replay-library/AllSources.svg" width="28" height="28" alt="" />
+          <span>All Sources</span>
+        </span>
+      </button>
+      <div class="choice-menu" id="source-filter-menu" data-choice-menu="source" role="group" aria-labelledby="source-filter-label" hidden>
+        {sourceOptions.map((source) => (
+          <button class="choice-option" type="button" data-choice-option="source" data-value={source.value}>
+            <img class="choice-icon" src={`/images/replay-library/${source.icon}`} width="28" height="28" alt="" />
+            <span>{source.label}</span>
+          </button>
         ))}
       </div>
     </div>
@@ -216,6 +247,8 @@ const getBossIconName = (boss: ReplayLibraryData["bosses"][number]) => boss.valu
 
 <style>
   .filters-grid {
+    /* Fits a 28px icon, vertical padding and borders in every selected state. */
+    --filter-control-height: 3.5rem;
     align-items: start;
     display: flex;
     flex-wrap: wrap;
@@ -518,6 +551,17 @@ const getBossIconName = (boss: ReplayLibraryData["bosses"][number]) => boss.valu
   .clear-filters-button:hover,
   .clear-filters-button:focus-visible {
     filter: brightness(1.1);
+  }
+
+  .choice-toggle,
+  .hero-dropdown-toggle,
+  .more-filters summary,
+  .date-filter,
+  .range-filter,
+  .clear-filters-button {
+    box-sizing: border-box;
+    height: var(--filter-control-height);
+    min-height: var(--filter-control-height);
   }
 
   .clear-filters-button:focus-visible {

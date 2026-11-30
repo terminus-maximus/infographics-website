@@ -6,13 +6,10 @@ import CuratedReplayTable from "./CuratedReplayTable.astro";
 import ReplayIcon from "./ReplayIcon.astro";
 import teamSummaryRows from "../../data/BossMeta_TeamSummary.json";
 import replayMapRows from "../../data/BossMeta_WebsiteReplayMap.json";
-import replayRows from "../../data/replay-library/PgC5E7jYNBPh8SoE9CGtXMH.json";
+import { replayLibraryData } from "../../lib/replayLibraryData";
 import bossRows from "../../data/replay-library/bosses.json";
-import characterRows from "../../data/replay-library/characters.json";
-import mapRows from "../../data/replay-library/maps_directory.json";
-import teamTemplateRows from "../../data/replay-library/team_templates.json";
 import teamArchetypeRows from "../../data/replay-library/team_archetype.json";
-import { createReplayLibraryData, getReplayIconPath } from "../../lib/replayLibrary";
+import { getReplayIconPath } from "../../lib/replayLibrary";
 import type { ComponentProps } from "astro/types";
 
 type TeamSummary = ComponentProps<typeof BossMetaTeamSummary>["summary"];
@@ -40,22 +37,15 @@ for (const summary of teamSummaryRows) {
   summaryByKey.set(key, { ...summary, meta_choice: summary.meta_choice });
 }
 
-const replayLibraryData = createReplayLibraryData(
-  replayRows,
-  bossRows,
-  characterRows,
-  mapRows,
-  teamTemplateRows
-);
-const replayByVideoId = new Map(replayLibraryData.replays.map((replay) => [replay.videoId, replay]));
+const replayById = new Map(replayLibraryData.replays.map((replay) => [replay.id, replay]));
 const teamIconMap = Object.fromEntries(teamArchetypeRows.map((team) => [team.team_archetype, team.team_icon]));
 const replayRefsByKey = new Map<string, ReplayReference[]>();
 
 for (const ref of replayMapRows) {
   const key = `${ref.boss_clean}|${ref.meta_choice}`;
   const refs = replayRefsByKey.get(key) || [];
-  if (refs.some((existing) => existing.video_id === ref.video_id)) {
-    console.warn(`Boss Meta: duplicate replay video_id "${ref.video_id}" in ${key}; the duplicate will be skipped.`);
+  if (refs.some((existing) => existing.replay_id === ref.replay_id)) {
+    console.warn(`Boss Meta: duplicate replay video_id "${ref.replay_id}" in ${key}; the duplicate will be skipped.`);
     continue;
   }
   refs.push(ref);
@@ -91,9 +81,9 @@ const bosses = bossOrder.map((boss) => {
     if (!assetExists("mow", summary.mow)) console.warn(`Boss Meta: no Machine of War icon was found for "${summary.mow}" (${key}).`);
 
     const replays = (replayRefsByKey.get(key) || []).slice(0, 10).flatMap((ref) => {
-      const replay = replayByVideoId.get(ref.video_id);
+      const replay = replayById.get(ref.replay_id || `youtube:${ref.replay_id}`);
       if (!replay) {
-        console.warn(`Boss Meta: replay video_id "${ref.video_id}" in ${key} was not found in the public Replay Library model.`);
+        console.warn(`Boss Meta: replay video_id "${ref.replay_id}" in ${key} was not found in the public Replay Library model.`);
         return [];
       }
       return [replay];

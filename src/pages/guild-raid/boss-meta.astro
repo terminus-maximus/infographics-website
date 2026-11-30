@@ -1,7 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
-import InfographicUpdated from "../../components/InfographicUpdated.astro";
+import scoring from "../../data/BossMeta_Scoring.json";
 import Footer from "../../components/Footer.astro";
 import BossMetaResults from "../../components/replay-library/BossMetaResults.astro";
 import RecommendationSections from "../../components/RecommendationSections.astro";
@@ -27,11 +27,12 @@ const imageAlt = "Guild Raid Boss Meta Infographic";
   <section class="hero">
     <h1>{title}</h1>
     <p>{description}</p>
-    <InfographicUpdated imageSrc={imageSrc} />
+    <p class="last-updated">Replay analysis through <time datetime={scoring.anchor}>{new Date(scoring.anchor + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}</time></p>
   </section>
 
   <section class="infographic-section">
-    <h2>Featured Infographic</h2>
+    <details class="previous-infographic"><summary>Previous infographic — earlier team selections</summary>
+    <p>The infographic is an earlier snapshot. The team cards below contain the current replay-based selections.</p>
 
     <a
       href={imageSrc}
@@ -63,6 +64,7 @@ const imageAlt = "Guild Raid Boss Meta Infographic";
         CLICK FULL-SIZE INFOGRAPHIC
       </a>
     </p>
+    </details>
   </section>
 
   <section class="content-section">
@@ -70,7 +72,7 @@ const imageAlt = "Guild Raid Boss Meta Infographic";
     <div class="markdown-content">
       <div class="markdown-content">
   <p>
-    This guide identifies Meta and Alternate teams for every Guild Raid boss using researched replay data. The comparisons assume all characters are at maximum tier.
+    This guide compares exact teams using YouTube replays and main-boss recordings from Raidman’s public libraries. Scores reflect those recorded runs; they do not adjust for differences in character investment or maps.
   </p>
 
   <ul>
@@ -105,11 +107,11 @@ const imageAlt = "Guild Raid Boss Meta Infographic";
   <h3>How the Analysis Works</h3>
 
   <p class="methodology-lead">
-    These recommendations are built from a <a href="/replay-library/">large dataset</a> of Guild Raid replay videos collected from creators across multiple raid seasons.
+    These recommendations use the <a href="/replay-library/">Replay Library</a>, combining reviewed YouTube videos and source-reported Raidman battle metadata across multiple raid seasons.
   </p>
 
   <p>
-    Each replay is reviewed and cataloged with:
+    The analysis uses these recorded fields:
   </p>
 
   <ul>
@@ -118,7 +120,7 @@ const imageAlt = "Guild Raid Boss Meta Infographic";
     <li>Damage Dealt</li>
     <li>Five-Hero Team Composition</li>
     <li>Machine of War</li>
-    <li>Upload Date</li>
+    <li>Battle date for Raidman, upload date for YouTube</li>
   </ul>
 
   <p class="methodology-key-point">
@@ -127,7 +129,7 @@ const imageAlt = "Guild Raid Boss Meta Infographic";
 
   <h3>Step 1: Measuring Replay Quality</h3>
   <p>
-    Rankings use validated replays from L4, L5, M1, M2 and M3, the stages that loop during a season. L1–L3 are cleared once per season and do not contribute to rankings or summary statistics.
+    Rankings use complete main-boss replay records from L4, L5, M1, M2 and M3, the stages that loop during a season. L1–L3 are cleared once per season and do not contribute to rankings or summary statistics.
   </p>
   <p>
     Each replay's damage is divided by the median damage recorded for the same boss and stage. This compares performance within a stage before combining results across stages.
@@ -135,7 +137,7 @@ const imageAlt = "Guild Raid Boss Meta Infographic";
 
   <h3>Step 2: Weighting the Current Meta</h3>
   <p>
-    More recent replays receive greater influence, with their weight halving every 90 days relative to the latest qualifying replay date. For each exact team, replay scores are averaged within each stage, then combined using stage weights of L4 1.25, L5 1.33, M1 1.42, M2 1.50 and M3 1.75.
+    More recent replays receive greater influence, with their weight halving every 90 days. Within each exact team and stage, normalized damage is multiplied by that weight, summed, and divided by the sum of the weights. This is a weighted average: old evidence contributes less without being treated as a lower-damage attempt. Stage results are then combined using weights of L4 1.25, L5 1.33, M1 1.42, M2 1.50 and M3 1.75.
   </p>
   <p>
     A coverage factor also accounts for how many of the boss's observed looping stages the team has demonstrated. It is the square root of the team's observed stage-weight share. Maps remain combined.
@@ -143,7 +145,7 @@ const imageAlt = "Guild Raid Boss Meta Infographic";
 
   <h3>Step 3: Identifying the Best Teams</h3>
   <p>
-    Exact teams are scored consistently, then each archetype is represented by its highest-scoring qualifying team.
+    Exact teams are scored consistently. Teams with no new replay for 120 days receive a gradual staleness penalty: their score halves over each additional 365 days. Within each archetype, teams scoring at least 95% of the leader are treated as close candidates. The variant with the newest replay represents the archetype; equal dates are resolved by higher score, then exact team identity. The chosen variant keeps its actual score.
   </p>
 
   <p>
@@ -166,7 +168,7 @@ const imageAlt = "Guild Raid Boss Meta Infographic";
   </p>
 
   <p>
-    The support multiplier is <code>min(replay count / 10, 1)^0.42</code>. The final score is 100 × stage-normalized, recency-weighted performance × coverage × support. Replays beyond ten still contribute to performance and damage statistics; they do not increase the support multiplier.
+    The support multiplier is <code>min(replay count / 10, 1)^0.42</code>. The final score is 100 × stage-normalized, recency-weighted performance × coverage × support × staleness. The staleness multiplier is <code>2^(−max(0, days since latest replay − 120) / 365)</code>. Replays beyond ten still contribute to performance and damage statistics; they do not increase the support multiplier.
   </p>
 
   <p class="methodology-threshold-callout">
@@ -184,7 +186,7 @@ const imageAlt = "Guild Raid Boss Meta Infographic";
   </p>
 
   <p>
-    Magnus is the sole exception to the different-archetype rule: Dante is the Meta Custodes lineup, and Atlacoya is the selected Alternate Custodes lineup. The Atlacoya selection is an editorial choice; it does not change the scoring formula used for the other bosses.
+    Magnus is the sole exception to the different-archetype rule: its Meta is the selected Custodes variant, and the Atlacoya lineup remains the approved Alternate. The Atlacoya selection is an editorial choice; it does not change the scoring formula used for the other bosses.
   </p>
 
   <h3>Replay Examples</h3>
@@ -207,7 +209,7 @@ const imageAlt = "Guild Raid Boss Meta Infographic";
   </p>
 
   <p class="methodology-closing">
-    Team recommendations are reviewed for each guide update. New matching replays can refresh the evidence for an existing lineup without automatically changing the recommended teams.
+    Selections are rebuilt for each guide update. The 5% band is a selection preference, not a statistical confidence interval. A single new replay can affect the recency preference, and a narrow score lead should not be read as a decisive damage advantage. Raidman damage is source-reported; matching hashes across its libraries count once, while possible overlap with YouTube footage remains unconfirmed.
   </p>
 </div>
     </div>
@@ -539,4 +541,9 @@ const imageAlt = "Guild Raid Boss Meta Infographic";
     scroll-behavior: smooth;
     }
 
+</style>
+
+<style>
+.previous-infographic summary {cursor:pointer;color:#d4af37;font-weight:700;padding:1rem;background:#1a1a1a;border:1px solid #444;border-radius:8px;}
+.previous-infographic p,.last-updated{color:#aaa;font-size:.9rem;}
 </style>

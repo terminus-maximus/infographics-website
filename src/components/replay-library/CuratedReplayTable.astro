@@ -112,8 +112,19 @@ const displayReplays = sortable && !preserveOrder ? [...replays].sort((a, b) => 
               href={replay.videoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Open ${replay.creator} replay on YouTube`}
+              aria-label={`Open ${replay.creator} replay on ${replay.sourceLabel || "YouTube"}`}
             >
+              {replay.source === "raidman" ? (
+              <img
+                class="raidman-logo"
+                src="/images/replay-library/RaidmanLogo.svg"
+                width="28"
+                height="24"
+                alt="Raidman"
+                loading="lazy"
+                title={['Raidman', ...(replay.sourceLibraries || [])].join(' · ')}
+              />
+              ) : (
               <img
                 class="youtube-logo"
                 src="/images/replay-library/YTLogo.webp"
@@ -122,6 +133,7 @@ const displayReplays = sortable && !preserveOrder ? [...replays].sort((a, b) => 
                 alt="YouTube"
                 loading="lazy"
               />
+              )}
             </a>
           </td>
           <td data-label="Creator" data-sort-value={replay.creator}>
@@ -131,7 +143,7 @@ const displayReplays = sortable && !preserveOrder ? [...replays].sort((a, b) => 
           </td>
           <td data-label="Date" data-sort-value={replay.publishedAtTimestamp}>
             <a class="replay-cell-link" href={replay.videoUrl} target="_blank" rel="noopener noreferrer">
-              <span title={replay.publishedAt}>{replay.publishedAtLabel || "-"}</span>
+              <span title={`${replay.dateBasis || "Video uploaded"}: ${replay.publishedAt}`}>{replay.publishedAtLabel || "-"}</span>
             </a>
           </td>
         </tr>
@@ -529,6 +541,13 @@ const displayReplays = sortable && !preserveOrder ? [...replays].sort((a, b) => 
   .youtube-logo {
     display: block;
     height: 20px;
+    object-fit: contain;
+    width: 28px;
+  }
+
+  .raidman-logo {
+    display: block;
+    height: 24px;
     object-fit: contain;
     width: 28px;
   }

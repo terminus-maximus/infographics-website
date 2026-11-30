@@ -1,0 +1,66 @@
+{
+  "name": "Recency-weighted Boss Meta with freshness selection",
+  "status": "Approved for publication on November 30, 2026",
+  "eligible_stages": [
+    "L4",
+    "L5",
+    "M1",
+    "M2",
+    "M3"
+  ],
+  "stage_importance": {
+    "L4": 1.25,
+    "L5": 1.33,
+    "M1": 1.42,
+    "M2": 1.5,
+    "M3": 1.75
+  },
+  "minimum_exact_team_replays": 2,
+  "support_cap": 10,
+  "support_exponent": 0.42,
+  "recency_half_life_days": 90,
+  "coverage_exponent": 0.5,
+  "anchor": "Latest complete qualifying replay date in the source, before the known lineup exclusion",
+  "stage_baseline": "Median raw damage of all complete qualifying replays of this boss and stage, after the known lineup exclusion; includes one-replay lineups",
+  "replay_index": "damage / stage_baseline; aggregation uses 2 ** (-age_days / 90) as normalized observation weights",
+  "performance": "Within each exact team and stage: sum(damage / stage median * freshness) / sum(freshness); combine stage means using stage importance.",
+  "coverage": "(sum of stage importance for this team's observed stages / sum for all observed stages of this boss) ** 0.5",
+  "support": "min(exact_team_replay_count / 10, 1) ** 0.42",
+  "score": "100 * performance * coverage * support * 2 ** (-max(0, days since latest replay - 120) / 365)",
+  "selection": "Within each boss and archetype, choose the newest evidenced exact team scoring at least 95% of its leader. Equal dates: higher score, then alphabetical exact identity. Rank archetype representatives by actual score. Preserve the Magnus exception and ALTERNATE override.",
+  "same_archetype_alternate_exceptions": [
+    "Magnus"
+  ],
+  "creator_counts": "Reported as uploader counts, not scored as independent players",
+  "maps_and_investment": "No map split or investment adjustment; assume max-tier characters as requested",
+  "excluded_replays": [
+    {
+      "video_id": "Mha0Rdk2GA8",
+      "reason": "Video visibly contains Eldryon, absent from the recorded five heroes. Excluded from this local analysis until the full correct lineup is established. Master CSV unchanged."
+    },
+    {
+      "video_id": "tCe07HgytEk",
+      "reason": "Recorded Szarekh lineup contains Boss twice, so it does not identify five distinct heroes. Excluded from this local analysis; master CSV unchanged."
+    }
+  ],
+  "manual_overrides": [
+    {
+      "boss": "Magnus",
+      "choice": "ALTERNATE",
+      "heroes": [
+        "Kari",
+        "Traj",
+        "Kharn",
+        "Helb",
+        "Atla"
+      ],
+      "mow": "Biovore",
+      "reason": "User judgment: keep Dante META and select Atlacoya ALTERNATE. The formula prefers Ragnar ALTERNATE; scores and ranks remain unaltered."
+    }
+  ],
+  "replay_queue": "Up to ten exact-team examples. Highest raw-damage L4\u2013M3 examples first; if fewer than ten, fill remaining places with highest raw-damage L1\u2013L3 examples. Supplemental examples never affect eligibility, score, count, average or maximum ranking damage.",
+  "version": "2026-11-30",
+  "staleness_grace_days": 120,
+  "staleness_half_life_days": 365,
+  "close_score_band": 0.05
+}

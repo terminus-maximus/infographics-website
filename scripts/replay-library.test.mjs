@@ -43,3 +43,19 @@ test('the public replay model handles nullable slots, filters invalid records an
   assert.deepEqual(data.bosses,[{value:'Boss',label:'Boss'}]);
   assert.deepEqual(data.heroesByTeam,{Team:['Hero']});
 });
+
+test('Raidman is source-aware, keeps unclassified/lower-tier main-boss records and uses a safe source link', () => {
+  const hash = 'a'.repeat(64);
+  const base = {source:'raidman',source_id:hash,review_status:'SOURCE_REPLAY',boss_final:'Cawl',team_archetype:'Unclassified',tier_final:'E3',damage_final:1190,recorded_at:'2026-10-15T10:00:00Z',hero_1:'Extra hero',MoW:'',source_libraries:['shattered-legions'],replay_url:'javascript:alert(1)'};
+  const model = createReplayLibraryData([base,{...base,source_id:'invalid'}, {...base,source_id:'b'.repeat(64),review_status:'PENDING'}], [{Boss:'Cawl'}],[],[],[]);
+  assert.equal(model.replays.length,1);
+  const replay=model.replays[0];
+  assert.equal(replay.id,`raidman:${hash}`);
+  assert.equal(replay.videoId,'');
+  assert.equal(replay.sourceLabel,'Raidman');
+  assert.equal(replay.dateBasis,'Battle recorded');
+  assert.equal(replay.videoUrl,`https://tacticus-raidman.com/public/replays/${hash}`);
+  assert.deepEqual(model.teams,['Unclassified']);
+  assert.deepEqual(model.tiers,['E3']);
+  assert.deepEqual(model.heroesByTeam.Unclassified,['Extra hero']);
+});

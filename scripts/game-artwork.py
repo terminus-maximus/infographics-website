@@ -107,9 +107,11 @@ def main():
             encode(picture, '/images/heroes/' + hero['portrait'])
     replay_ids = {hero['shortName']: uid for uid, hero in campaign.items()}
     replay_ids.update(Lhykis='eldarLhykhis', Nubari='astarEradicator', Vit='admecDominus')
+    replay_ids['Fabius Bile'] = 'lostaBile'
     replay_machines = {'Boudi': 'custoDreadnought', 'Exo': 'adeptExorcist', 'FF': 'blackForgefiend',
                        'Reanimator': 'necroReanimator', 'Biovore': 'tyranBiovore', 'PBC': 'deathCrawler',
-                       'Zkar': 'thousDaemonPrince', 'Galatian': 'ultraDreadnought'}
+                       'Zkar': 'thousDaemonPrince', 'Galatian': 'ultraDreadnought',
+                       'MRL': 'astraOrdnanceBattery', 'Rukkatrukk': 'orksRukkatrukk', 'Tsonji': 'tauBroadside'}
     replay_icons = {}
     for kind, mapping in [('heroes', replay_ids), ('mow', replay_machines)]:
         for target in sorted((SITE / 'public/images/replay-library' / kind).glob('*.webp')):

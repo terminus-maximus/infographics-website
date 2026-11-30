@@ -16,6 +16,11 @@ interface TeamSummary {
   replay_count: number;
   average_damage: number;
   max_damage: number;
+  score?: number;
+  latest_replay?: string;
+  youtube_count?: number;
+  raidman_count?: number;
+  selection_reason?: string;
 }
 
 interface Props {
@@ -76,6 +81,10 @@ const formatWholeNumber = (value: number) => Math.round(Number(value) || 0).toLo
       <dd>{formatReplayDamage(summary.max_damage)}</dd>
     </div>
   </dl>
+  {summary.score !== undefined && <p class="score-evidence">Ranking score {summary.score.toFixed(2)} · {summary.youtube_count} YouTube + {summary.raidman_count} Raidman replays · Latest: {summary.latest_replay}
+    {summary.selection_reason === "newer_variant_within_band" && <span> · Newer variant within 5% of its archetype leader</span>}
+    {summary.selection_reason === "existing_editorial_override" && <span> · Approved editorial alternate</span>}
+  </p>}
 </header>
 
 <style>
@@ -252,4 +261,8 @@ const formatWholeNumber = (value: number) => Math.round(Number(value) || 0).toLo
       margin-left: 0;
     }
   }
+</style>
+
+<style>
+.score-evidence{font-size:.8rem;color:#aaa;margin:.8rem 0 0;line-height:1.6;}
 </style>

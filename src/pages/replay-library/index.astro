@@ -6,25 +6,12 @@ import ReplayLibraryFilters from "../../components/replay-library/ReplayLibraryF
 import ReplayStatistics from "../../components/replay-library/ReplayStatistics.astro";
 import ReplayResultsTable from "../../components/replay-library/ReplayResultsTable.astro";
 import RecommendationSections from "../../components/RecommendationSections.astro";
-import replayRows from "../../data/replay-library/PgC5E7jYNBPh8SoE9CGtXMH.json";
-import bossRows from "../../data/replay-library/bosses.json";
-import characterRows from "../../data/replay-library/characters.json";
-import mapRows from "../../data/replay-library/maps_directory.json";
-import teamTemplateRows from "../../data/replay-library/team_templates.json";
 import teamArchetypeRows from "../../data/replay-library/team_archetype.json";
-import { createReplayLibraryData } from "../../lib/replayLibrary";
+import { replayLibraryData } from "../../lib/replayLibraryData";
 
 const title = "Replay Library";
-const description =
-  "The largest public Guild Raid Replay collection, categorized by Boss, Map, Team, and Damage.";
+const description = "Guild Raid replays from YouTube and Raidman, searchable by Boss, Map, Team, and Damage.";
 
-const replayLibraryData = createReplayLibraryData(
-  replayRows,
-  bossRows,
-  characterRows,
-  mapRows,
-  teamTemplateRows
-);
 const teamIconMap = Object.fromEntries(
   teamArchetypeRows.map((team) => [team.team_archetype, team.team_icon])
 );
@@ -64,8 +51,8 @@ const teamIconMap = Object.fromEntries(
       <h2 id="about-replay-library-heading">About the Replay Library</h2>
 
       <p>
-        The Replay Library is a searchable collection of real Guild Raid runs published by Tacticus players on YouTube.
-        Each replay is cataloged by Boss, Map, Tier, Damage, Team Archetype, full Hero lineup, Machine of War, and Creator.
+        The Replay Library brings together main-boss Guild Raid videos from YouTube and recorded battles from Raidman’s public libraries. Side-boss encounters are not included.
+        Each replay is cataloged by Boss, Map, Tier, Damage, Team Archetype, full Hero lineup, Machine of War, and Creator or Player.
       </p>
 
       <p>
@@ -82,14 +69,14 @@ const teamIconMap = Object.fromEntries(
         <li><strong>Boss</strong> to find replays against a specific Guild Raid Boss.</li>
         <li><strong>Team</strong> to focus on an archetype such as Neuro, AdMech, or Laviscus.</li>
         <li><strong>Map</strong> to find runs for a specific Boss map</li>
-        <li><strong>Tier</strong> to select one or more Legendary and Mythic difficulty tiers.</li>
+          <li><strong>Tier</strong> to select one or more difficulty tiers.</li>
         <li><strong>Included Heroes</strong> to find replays using specific characters.</li>
         <li><strong>Excluded Heroes</strong> to find alternatives when you are missing a character.</li>
       </ul>
 
       <p>
         The statistics above the results update with your filters, while the replay table is sorted by damage. Click any
-        result to watch the original YouTube replay.
+        result to open the original YouTube video or Raidman battle viewer. Use Source to show either collection.
       </p>
 
       <h3>Find Replays for the Team You Actually Have</h3>
@@ -120,23 +107,27 @@ const teamIconMap = Object.fromEntries(
       <p>
         Public Guild Raid videos from selected YouTube creators are collected, reviewed, and cataloged. The workflow
         combines simple automation with human review: coding scripts help find replay candidates, organize
-        data, and prepare website files, while the replay data itself is reviewed and validated by me before entering the library.
+        data, and prepare website files, while YouTube rows follow the existing review workflow. Raidman entries use the source’s reported battle metadata. Unmatched team compositions remain labeled Unclassified.
       </p>
 
+      <p>
+        Dates mean upload date for YouTube and recorded battle date for Raidman; hovering over a date identifies which it is. Raidman damage is source-reported. Identical Raidman hashes shared across libraries are counted once; possible overlap with YouTube footage is not automatically removed.
+      </p>
       <p>
         The same dataset also supports Boss Meta analysis, team comparisons, character usage, alternate lineup discovery,
         and future trend analysis.
       </p>
 
       <h3>Built From Community Replays</h3>
+      <p>Raidman sources: <a href="https://tacticus-raidman.com/public/library/shattered-legions" target="_blank" rel="noopener noreferrer">Shattered Legions</a>, <a href="https://tacticus-raidman.com/public/library/iron-forks" target="_blank" rel="noopener noreferrer">Iron Forks</a>, and the <a href="https://tacticus-raidman.com/public/library/public-library" target="_blank" rel="noopener noreferrer">Public Library</a>.</p>
 
       <p>
         The Replay Library is possible because Tacticus creators take the time to record and publish their Guild Raid runs.
       </p>
 
       <p>
-        The videos remain the work of their original creators and are never rehosted here. Every result links directly to
-        the original YouTube video, making strong runs easier to discover and helping more players learn from the creators
+        The videos and battle recordings remain on their original platforms and are never rehosted here. Every result links directly to
+        its original YouTube video or Raidman replay, making strong runs easier to discover and helping more players learn from the creators
         who produced them.
       </p>
 
@@ -154,6 +145,7 @@ const teamIconMap = Object.fromEntries(
     // Public query-string names intentionally differ from some internal state names.
     const FILTER_QUERY_PARAMS = Object.freeze({
       boss: "boss",
+      source: "source",
       team: "team",
       map: "map",
       tier: "tier",
@@ -165,6 +157,7 @@ const teamIconMap = Object.fromEntries(
     const MULTI_VALUE_FILTERS = new Set(["tier", "includedHeroes", "excludedHeroes"]);
     const createDefaultFilterState = () => ({
       boss: "",
+      source: "",
       map: "",
       team: "",
       tier: [],
@@ -201,13 +194,15 @@ const teamIconMap = Object.fromEntries(
       boss: document.querySelector('[data-choice-toggle="boss"]'),
       team: document.querySelector('[data-choice-toggle="team"]'),
       map: document.querySelector('[data-choice-toggle="map"]'),
-      tier: document.querySelector('[data-choice-toggle="tier"]')
+      tier: document.querySelector('[data-choice-toggle="tier"]'),
+      source: document.querySelector('[data-choice-toggle="source"]')
     };
     const choiceMenus = {
       boss: document.querySelector('[data-choice-menu="boss"]'),
       team: document.querySelector('[data-choice-menu="team"]'),
       map: document.querySelector('[data-choice-menu="map"]'),
-      tier: document.querySelector('[data-choice-menu="tier"]')
+      tier: document.querySelector('[data-choice-menu="tier"]'),
+      source: document.querySelector('[data-choice-menu="source"]')
     };
     const heroToggles = {
       includedHeroes: document.querySelector('[data-hero-toggle="includedHeroes"]'),
@@ -234,10 +229,10 @@ const teamIconMap = Object.fromEntries(
 
     const getAvailableMaps = (filterState = state) => {
       if (filterState.boss) return replayLibraryData.mapsByBoss[filterState.boss] || [];
-      if (!filterState.team) return [];
+      if (!filterState.team && !filterState.source) return [];
       return [...new Set(
         replayLibraryData.replays
-          .filter((replay) => replay.team === filterState.team)
+          .filter((replay) => (!filterState.team || replay.team === filterState.team) && (!filterState.source || replay.source === filterState.source))
           .map((replay) => replay.map)
       )].sort();
     };
@@ -261,8 +256,9 @@ const teamIconMap = Object.fromEntries(
 
       nextState.boss = getFirstValidParam(params, "boss", (value) => validBosses.has(value));
       nextState.team = getFirstValidParam(params, "team", (value) => validTeams.has(value));
+      nextState.source = getFirstValidParam(params, "source", value => ["youtube", "raidman"].includes(value));
 
-      if (nextState.boss || nextState.team) {
+      if (nextState.boss || nextState.team || nextState.source) {
         const validMaps = new Set(getAvailableMaps(nextState));
         const validTiers = new Set(replayLibraryData.tiers);
         nextState.map = getFirstValidParam(params, "map", (value) => validMaps.has(value));
@@ -292,6 +288,7 @@ const teamIconMap = Object.fromEntries(
     };
 
     const applyFiltersToControls = () => {
+      setChoiceValue("source", state.source);
       minimumDamageInput.value = String(state.minimumDamage);
       minimumDateInput.value = state.minimumDate;
       updateMinimumDamageLabel();
@@ -365,6 +362,10 @@ const teamIconMap = Object.fromEntries(
     };
 
     const choiceIconHtml = (filterName, value) => {
+      if (filterName === "source") {
+        const icon = { youtube: "YTLogo.webp", raidman: "RaidmanLogo.svg" }[value] || "AllSources.svg";
+        return `<img class="choice-icon" src="/images/replay-library/${icon}" width="28" height="28" alt="" />`;
+      }
       if (!value) {
         return '<span class="choice-icon choice-icon-empty" aria-hidden="true"></span>';
       }
@@ -372,7 +373,7 @@ const teamIconMap = Object.fromEntries(
       const type =
         filterName === "boss" ? "bosses" : filterName === "map" ? "maps" : filterName === "tier" ? "tier" : "heroes";
       const iconValue =
-        filterName === "team" ? teamIconMap[value] || value : filterName === "tier" ? (value.startsWith("M") ? "mythic" : "legendary") : value;
+        filterName === "team" ? teamIconMap[value] || value : filterName === "tier" ? (({ M: "mythic", L: "legendary", E: "epic", R: "rare" }[value[0]] || "legendary")) : value;
       const src = escapeHtml(getReplayIconPath(type, iconValue));
 
       return `
@@ -389,7 +390,7 @@ const teamIconMap = Object.fromEntries(
     };
 
     const selectedChoiceHtml = (filterName, value, placeholder, label = value) => {
-      if (!value && filterName === "map") {
+      if (!value && (filterName === "map" || filterName === "source")) {
         return `
           <span class="choice-toggle-content">
             ${choiceIconHtml(filterName, "")}
@@ -410,11 +411,15 @@ const teamIconMap = Object.fromEntries(
       const placeholder = {
         boss: "Select a Boss",
         team: "All Teams",
-        map: "All Maps"
+        map: "All Maps",
+        source: "All Sources"
       }[filterName];
-      const label = value || placeholder;
+      const label = filterName === "source"
+        ? ({ youtube: "YouTube", raidman: "Raidman" }[value] || placeholder)
+        : value || placeholder;
 
       choiceToggles[filterName].innerHTML = selectedChoiceHtml(filterName, value, placeholder, label);
+      if (filterName === "source") choiceToggles.source.setAttribute("aria-label", `Source: ${label}`);
       choiceMenus[filterName]
         .querySelectorAll("[data-choice-option]")
         .forEach((option) => {
@@ -519,7 +524,7 @@ const teamIconMap = Object.fromEntries(
     };
 
     const updateDependentFilters = () => {
-      const hasPrimaryFilter = Boolean(state.boss || state.team);
+      const hasPrimaryFilter = Boolean(state.boss || state.team || state.source);
       dependentFilters.forEach((field) => {
         field.hidden = !hasPrimaryFilter;
       });
@@ -562,9 +567,10 @@ const teamIconMap = Object.fromEntries(
     };
 
     const filterReplays = () => {
-      if (!state.boss && !state.team) return [];
+      if (!state.boss && !state.team && !state.source) return [];
 
       return replayLibraryData.replays.filter((replay) => {
+        if (state.source && replay.source !== state.source) return false;
         if (state.boss && replay.boss !== state.boss) return false;
         if (state.team && replay.team !== state.team) return false;
         if (state.tier.length && !state.tier.includes(replay.tier)) return false;
@@ -622,7 +628,7 @@ const teamIconMap = Object.fromEntries(
     };
 
     const updateStatistics = (replays) => {
-      if (!state.boss && !state.team) {
+      if (!state.boss && !state.team && !state.source) {
         replays = replayLibraryData.replays;
         matchingReplayLabel.textContent = "Archived Replays";
       } else {
@@ -666,7 +672,7 @@ const teamIconMap = Object.fromEntries(
           href="${escapeHtml(replay.videoUrl)}"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Open ${escapeHtml(replay.creator)} replay on YouTube"
+          aria-label="Open ${escapeHtml(replay.creator)} replay on ${escapeHtml(replay.sourceLabel || "YouTube")}"
         >
           ${content}
         </a>
@@ -692,7 +698,11 @@ const teamIconMap = Object.fromEntries(
       />
     `;
 
-    const teamIconHtml = (team) => iconHtml("heroes", teamIconMap[team] || team, team, "labeled-icon-wrap");
+    const libraryNames = { "shattered-legions": "Shattered Legions", "iron-forks": "Iron Forks", "public-library": "Public Library" };
+    const sourceHtml = replay => replay.source === "raidman"
+      ? `<img class="raidman-logo" src="/images/replay-library/RaidmanLogo.svg" width="28" height="24" alt="Raidman" loading="lazy" title="${escapeHtml(["Raidman", ...(replay.sourceLibraries || []).map(slug => libraryNames[slug] || slug)].join(" · "))}" />`
+      : youtubeLogoHtml();
+    const teamIconHtml = (team) => team === "Unclassified" ? '<span class="unclassified-team">Unclassified</span>' : iconHtml("heroes", teamIconMap[team] || team, team, "labeled-icon-wrap");
 
     const mapIconHtml = (map) => {
       if (!map) return "";
@@ -737,15 +747,15 @@ const teamIconMap = Object.fromEntries(
         ${plainCell(mapIconHtml(replay.map))}
         ${plainCell(`<div class="hero-icons">${replay.heroes.map((hero) => iconHtml("heroes", hero, hero, "labeled-icon-wrap")).join("")}</div>`)}
         ${plainCell(iconHtml("mow", replay.mow, replay.mow, "labeled-icon-wrap"))}
-        ${linkedCell(replay, youtubeLogoHtml())}
+        ${linkedCell(replay, sourceHtml(replay))}
         ${linkedCell(replay, escapeHtml(replay.creator))}
-        ${linkedCell(replay, `<span title="${escapeHtml(replay.publishedAt)}">${escapeHtml(replay.publishedAtLabel || "-")}</span>`)}
+        ${linkedCell(replay, `<span title="${escapeHtml((replay.dateBasis || "Video uploaded") + ": " + replay.publishedAt)}">${escapeHtml(replay.publishedAtLabel || "-")}</span>`)}
       </tr>
     `;
 
     const updateResults = (replays) => {
-      if (!state.boss && !state.team) {
-        emptyState.textContent = "Select a Boss or Team to begin exploring the Replay Library.";
+      if (!state.boss && !state.team && !state.source) {
+        emptyState.textContent = "Select a Boss, Team, or Source to begin exploring the Replay Library.";
         emptyState.hidden = false;
         resultsWrap.hidden = true;
         resultsBody.innerHTML = "";
@@ -859,11 +869,13 @@ const teamIconMap = Object.fromEntries(
       render({ syncUrl: true });
     });
 
-    choiceMenus.tier.parentElement.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape" || choiceMenus.tier.hidden) return;
-      event.preventDefault();
-      closeChoiceMenu("tier");
-      choiceToggles.tier.focus();
+    ["tier", "source"].forEach((filterName) => {
+      choiceMenus[filterName].parentElement.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || choiceMenus[filterName].hidden) return;
+        event.preventDefault();
+        closeChoiceMenu(filterName);
+        choiceToggles[filterName].focus();
+      });
     });
 
     sortButtons.forEach((button) => {
@@ -1746,6 +1758,13 @@ const teamIconMap = Object.fromEntries(
     width: 28px;
   }
 
+  :global(.raidman-logo) {
+    display: block;
+    height: 24px;
+    object-fit: contain;
+    width: 28px;
+  }
+
   :global(.icon-fallback) {
     color: #f5f5f5;
     font-size: 0.9rem;
@@ -1790,4 +1809,8 @@ const teamIconMap = Object.fromEntries(
       height: 110px;
     }
   }
+</style>
+
+<style>
+:global(.unclassified-team){font-size:.75rem;color:#aaa;}
 </style>

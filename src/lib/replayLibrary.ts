@@ -1,6 +1,12 @@
 type ReplayDamageInput = string | number | null | undefined;
 
 type ReplayRecord = {
+  source?: string;
+  replay_id?: string;
+  source_id?: string;
+  replay_url?: string;
+  recorded_at?: string;
+  source_libraries?: string[];
   creator?: string;
   video_id?: string;
   video_url?: string;
@@ -43,6 +49,10 @@ type TeamTemplateRecord = {
 
 export type ReplayLibraryReplay = {
   id: string;
+  source?: "youtube" | "raidman";
+  sourceLabel?: string;
+  sourceLibraries?: string[];
+  dateBasis?: string;
   videoId: string;
   boss: string;
   bossLongName: string;
@@ -112,23 +122,31 @@ export function createReplayLibraryData(
   bossRows: BossRecord[],
   characterRows: CharacterRecord[],
   mapRows: MapRecord[],
-  teamTemplateRows: TeamTemplateRecord[]
+  _teamTemplateRows: TeamTemplateRecord[]
 ): ReplayLibraryData {
   const bossLongNames = Object.fromEntries(
     bossRows.map((boss) => [boss.Boss, boss["Long Name"] || boss.Boss])
   );
 
   const replays = replayRows
-    .filter((replay) => replay.review_status === "VALID_REPLAY")
+    .filter((replay) => replay.source === "raidman"
+      ? replay.review_status === "SOURCE_REPLAY" && /^[a-f0-9]{64}$/.test(replay.source_id || "")
+      : replay.review_status === "VALID_REPLAY")
     .map((replay, index) => {
       const damage = parseReplayDamage(replay.damage_final, replay.damage_guess);
-      const publishedAt = replay.published_at || "";
+      const source = replay.source === "raidman" ? "raidman" as const : "youtube" as const;
+      const publishedAt = (source === "raidman" ? replay.recorded_at : replay.published_at) || "";
+      const videoId = source === "youtube" ? replay.video_id || extractYouTubeVideoId(replay.video_url || "") || "" : "";
       const heroes = [replay.hero_1, replay.hero_2, replay.hero_3, replay.hero_4, replay.hero_5]
         .filter((hero): hero is string => Boolean(hero));
 
       return {
-        id: `${replay.video_url || "replay"}-${index}`,
-        videoId: replay.video_id || extractYouTubeVideoId(replay.video_url || "") || "",
+        id: source === "raidman" ? `raidman:${replay.source_id}` : videoId ? `youtube:${videoId}` : `${replay.video_url || "replay"}-${index}`,
+        source,
+        sourceLabel: source === "raidman" ? "Raidman" : "YouTube",
+        sourceLibraries: source === "raidman" ? replay.source_libraries || [] : [],
+        dateBasis: source === "raidman" ? "Battle recorded" : "Video uploaded",
+        videoId,
         boss: replay.boss_final || "Unknown",
         bossLongName: bossLongNames[replay.boss_final || ""] || replay.boss_final || "Unknown",
         team: replay.team_archetype || "Unknown",
@@ -139,7 +157,7 @@ export function createReplayLibraryData(
         heroes,
         mow: replay.MoW || "",
         creator: replay.creator || "Unknown",
-        videoUrl: replay.video_url || "#",
+        videoUrl: source === "raidman" ? `https://tacticus-raidman.com/public/replays/${replay.source_id}` : replay.video_url || "#",
         publishedAt,
         publishedAtLabel: formatReplayPublishedAt(publishedAt),
         publishedAtTimestamp: parseReplayPublishedAt(publishedAt)
@@ -170,20 +188,21 @@ export function createReplayLibraryData(
     );
   });
 
-  const teams = teamTemplateRows
-    .map((team) => team.team_archetype)
-    .filter((team) => replays.some((replay) => replay.team === team))
+  const teams = [...new Set(replays.map((replay) => replay.team))]
     .sort((a, b) => a.localeCompare(b));
 
-  const tierOrder = ["M3", "M2", "M1", "L5", "L4", "L3", "L2", "L1"];
-  const tiers = tierOrder.filter((tier) => replays.some((replay) => replay.tier === tier));
+  const tierOrder = ["M3", "M2", "M1", "L5", "L4", "L3", "L2", "L1", "E5", "E4", "E3", "E2", "E1", "R5", "R4", "R3", "R2", "R1"];
+  const tiers = [...new Set(replays.map(replay => replay.tier).filter(Boolean))].sort((a,b) => {
+    const rank = (tier: string) => tierOrder.includes(tier) ? tierOrder.indexOf(tier) : 100;
+    return rank(a)-rank(b) || a.localeCompare(b);
+  });
 
   const heroesByTeam = Object.fromEntries(
     teams.map((team) => [
       team,
-      characterRows
+      [...new Set([...characterRows
         .filter((character) => character[team] === "X")
-        .map((character) => character.hero_name)
+        .map((character) => character.hero_name), ...replays.filter(replay => replay.team === team).flatMap(replay => replay.heroes)])]
         .sort((a, b) => a.localeCompare(b))
     ])
   );
