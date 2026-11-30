@@ -45,8 +45,8 @@ const heroes = (ids: string[]) => ids.map((id) => ({ ...characterReferences[id],
       {strategy.caveat && <p class="caveat">{strategy.caveat}</p>}
       {strategy.otherOptions && (
         <details class="other-options">
-          <summary>Other demonstrated options</summary>
-          <RequiredHeroIcons heroes={heroes(strategy.otherOptions.ids)} showNames label="Other demonstrated options" />
+          <summary>{strategy.otherOptions.label ?? 'Other demonstrated options'}</summary>
+          <RequiredHeroIcons heroes={heroes(strategy.otherOptions.ids)} showNames label={strategy.otherOptions.label ?? 'Other demonstrated options'} />
           <p>{strategy.otherOptions.note}</p>
         </details>
       )}
@@ -54,7 +54,7 @@ const heroes = (ids: string[]) => ids.map((id) => ({ ...characterReferences[id],
   </div>
   <footer class="strategy-evidence">
     <p><strong>What the evidence shows</strong> {strategy.evidence}</p>
-    <a href={`#evidence-${strategy.evidenceCreator}`}>Creator evidence <span aria-hidden="true">↓</span></a>
+    <a href={strategy.evidenceCreator ? `#evidence-${strategy.evidenceCreator}` : '#research'}>{strategy.evidenceCreator ? 'Creator evidence' : 'Sources & reasoning'}</a>
   </footer>
 </article>
 

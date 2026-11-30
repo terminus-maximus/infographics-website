@@ -4,14 +4,14 @@ import { rankReferences } from "../../lib/campaigns";
 import type { IncursionTierReward } from "../../data/incursion/types";
 import { incursionGameVersion } from "../../data/incursion/game-rules";
 
-interface Props { rows: IncursionTierReward[] }
-const { rows } = Astro.props;
+interface Props { rows: IncursionTierReward[]; hasInfographic?: boolean }
+const { rows, hasInfographic = true } = Astro.props;
 ---
 
 <section class="guide-panel" id="tier-caps-rewards" aria-labelledby="tier-caps-rewards-heading">
   <h2 id="tier-caps-rewards-heading">Tier Caps &amp; Shard Rewards</h2>
   <p class="section-intro">Shard rewards verified against game version {incursionGameVersion}. Initial clears show the maximum from one route with all star rewards; your chosen branches can give fewer shards. Ranks are shown through Adamantine II.</p>
-  <p class="section-intro">Use this table for current rewards; the infographic above retains its original reward figures.</p>
+  {hasInfographic && <p class="section-intro">Use this table for current rewards; the infographic above retains its original reward figures.</p>}
   <div class="rewards-table">
     <table aria-labelledby="tier-caps-rewards-heading">
       <colgroup><col class="tier-column" /><col class="cap-column" /><col /><col /></colgroup>

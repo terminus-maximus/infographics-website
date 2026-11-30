@@ -7,7 +7,7 @@ import requiredRecommendations from "./campaigns/required-recs.json";
 import guildWars from "./guild-wars/editorial.json";
 import guildWarsDefend from "./guild-wars/defend-editorial.json";
 import { incursionGuides } from "./incursion";
-import { newsArticles } from "./news";
+import { allNewsArticles } from "./news";
 
 export interface RequiredHeroIcon {
   name: string;
@@ -55,13 +55,14 @@ type GraphicDefinition = Omit<Graphic, "recommendationImage" | "lifecycle"> & {
 };
 
 const graphicDefinitions: GraphicDefinition[] = [
-    ...newsArticles.map(article => ({
+    ...allNewsArticles.map(article => ({
       title: article.title,
       href: article.href,
       description: article.description,
       image: article.image,
       thumbnail: article.thumbnail,
       category: "news",
+      lifecycle: article.lifecycle,
     })),
     ...campaignEventCatalog.map(event => ({
       title: `${event.name} CE`,

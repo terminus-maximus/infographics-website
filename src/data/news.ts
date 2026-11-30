@@ -1,5 +1,6 @@
 export const gameUpdate144 = {
   title: 'Game Update 1.44',
+  lifecycle: 'active' as const,
   href: '/news/game-update-1-44/',
   description: 'Ahriman’s Legendary Battle Pass, Daras Carrow, a new Custodes Machine of War, and the November–December event calendar.',
   image: '/images/Game-Update-144.png',
@@ -13,6 +14,7 @@ export const gameUpdate144 = {
 
 export const skullHarvest = {
   title: 'Skull Harvest',
+  lifecycle: 'retired' as const,
   href: '/news/skull-harvest/',
   description: 'Chaos Mythic Shop event begins Nov 23',
   image: '/images/skull-harvest-infographic.png',
@@ -24,5 +26,20 @@ export const skullHarvest = {
   period: 'Nov 23–29, 2026',
 };
 
-export const newsArticles = [skullHarvest, gameUpdate144];
-export type NewsArticle = typeof gameUpdate144;
+export const machineSpiritResurgent = {
+  title: 'Machine Spirit Resurgent',
+  lifecycle: 'active' as const,
+  href: '/news/machine-spirit-resurgent/',
+  description: 'Actus Survival begins Dec 3. Hero tiers, team plans and rewards for your 15 free attempts.',
+  image: '/images/machine-spirit-resurgent.png',
+  webImage: '/images/web/machine-spirit-resurgent.webp',
+  thumbnail: '/images/thumbnails/machine-spirit-resurgent-thumb.png',
+  thumbnailAlt: 'Machine Spirit Resurgent infographic featuring Actus, Survival teams and rewards',
+  published: '2026-11-29',
+  publishedLabel: 'Nov 29, 2026',
+  period: 'Dec 3–9, 2026',
+};
+
+export const allNewsArticles = [machineSpiritResurgent, skullHarvest, gameUpdate144];
+export const newsArticles = allNewsArticles.filter(article => article.lifecycle === 'active');
+export type NewsArticle = typeof allNewsArticles[number];

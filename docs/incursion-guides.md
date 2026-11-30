@@ -1,5 +1,72 @@
 # Incursion guides
 
+## November 29, 2026 — local Unlock Guide drafts
+
+Reanimator, Storm Speeder and Boudicari now have draft unlock content on their
+existing machine-profile routes. All three use **Chaos** in the stored production
+1.44.88 configuration. Boudicari is a pre-release forecast for December 7; its
+team suggestions must not be described as observed clears.
+
+The drafts follow the original Biovore prompt and later corrections recovered
+from “Build Biovore guide scaffolding” and “Research Z’Kar and PBC Incursions”:
+recommendation → explanation → evidence, portrait-led cores and flex options,
+Rotbone / Maladus / Khârn in that order, no fabricated minimum ranks, and no
+new infographic. Existing profile ratings, ability data and artwork are retained.
+
+- Reanimator: cpunerd's visually checked Mythic II finale screenshot confirms
+  Rotbone / Maladus / Khârn / Abaddon / Archimatos; his written Reanimator advice
+  recommends Extra Hits on Maladus. A broader search recovered two Raidman
+  victories at Mythic II battle 12 with Laviscus instead of Archimatos. Both
+  victory logs and the second replay's starting unit details were reviewed;
+  observed ranks are not minimum requirements. His original walkthrough link now serves
+  Death Guard content and the replay folder requires access, so complete-route
+  coverage remains unverified. Two previously reviewed Caoryn Legendary
+  collections supply 15 chapter links and the three-slot battle 5. Edited
+  branches and the battle-9 casualty are explicit; the hybrid remains inferred.
+- Storm Speeder: written player reports, including the Legendary I melee five;
+  separate Overwatch and Final Justice advice. Inferred high-tier stage notes
+  are not presented as recorded openings.
+- Boudicari: projected teams, three/four-slot deployment, Sentinel retaliation,
+  Atlacoya’s anti-psychic aura, and its distinct configured enhancement pool.
+
+Source dossier: [research/incursion-2026-11-29-sources.md](research/incursion-2026-11-29-sources.md).
+The [cpunerd Raidman audit](research/cpunerd-incursion-raidman-2026-11-29.md)
+records evidence coverage across all 12 tracks and excludes quest, CE, LRE
+and PvP replays from Incursion counts. No additional cpunerd Raidman track
+was found in the reviewed public listings and accessible Discord results.
+The narrow [game-data facts](research/incursion-2026-11-29-game-facts.json) retain
+the source hash, eligible factions, enhancements, enemy names and slot counts
+for Tiers 1, 12 and 14. Rewards still come from the existing machine-specific
+export; no database refresh or new replay acceptance was performed.
+
+All three data records have `draft: true`, a review banner and `noindex, nofollow`.
+The hub labels them Draft Unlock Guides. No artwork placeholder or new public
+navigation is added. Removing the draft state and publishing are separate launch
+work; the local production build includes the drafts for review.
+
+Shared components now support guides without reviewed creator uploads or an
+infographic: generic evidence links, optional source links on inferred notes,
+accurate artwork jump links, and no reference to a nonexistent infographic above
+the reward table. Guide-specific title and description metadata are used.
+Evidence labels distinguish videos, Raidman attempts, screenshots and written
+advice. Stage tips can retain their existing video link alongside additional
+replay links; battle 12 uses this to keep both creators' evidence accessible.
+
+Validation: Astro checks are clean before and after (zero diagnostics). The
+197-page production build and existing Machine of War asset/page checks pass.
+Browser review covered desktop, 768px, 354px and 320px layouts, portrait loading,
+section anchors and battle disclosures; the new tables have no overflowing cells.
+Final built-page auditing covers all six guides and the hub, including the draft
+markers, canonical URLs, local links, unique IDs, hero eligibility and reward rows.
+Changes are local, uncommitted and unpublished.
+
+**November 29 editorial pass:** applied `write_like_terminus` to Reanimator,
+Storm Speeder, Boudicari and their shared Chaos rules. Team notes explain the
+hero's job and the cost of a swap; battle tips lead with the next action.
+Removed vague survival language and repeated research qualifications from the
+playing advice while retaining attribution and evidence limits. Team IDs,
+links, game rules, rewards, draft flags and page structure are unchanged.
+
 **November 13 live-data refresh.** All 12 MoW references and 168 tier records now use production **1.44.88**. The three unlock guides consume separate live reward tables. Rewards are the maximum along one legal route with all stars; mutually exclusive branches are not summed. Mythic tiers also show regular shards. Rank limits derive from live tier rarity/progression with the established Adamantine II display ceiling; native Mythic maxRank is 20. Original infographic reward figures remain historical and the pages explicitly direct readers to the current table. Stage videos and recommendations retain their original research dates. [Audit and validation](game-data-1.44-live-audit.md).
 
 ## Machine of War profiles — November 9, 2026

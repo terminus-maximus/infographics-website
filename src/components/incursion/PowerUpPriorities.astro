@@ -12,7 +12,7 @@ const { powerUps } = Astro.props;
         <h3><a href={`#${approach.strategyId}`}>{approach.heading}</a></h3>
         <p class="focus">{approach.focus}</p>
         <p>{approach.text}</p>
-        <a class="source-link" href={approach.link.url} target="_blank" rel="noopener noreferrer">{approach.link.label} <span aria-hidden="true">↗</span></a>
+        {approach.link && <a class="source-link" href={approach.link.url} target="_blank" rel="noopener noreferrer">{approach.link.label} <span aria-hidden="true">↗</span></a>}
       </article>
     ))}
   </div>

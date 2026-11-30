@@ -1,0 +1,113 @@
+import type { IncursionGuide } from "./types";
+import { incursionTierRewards } from "./game-rules";
+import { summonCore, meleeCore, hybridCore, chaosRules, chaosReferences, chaosRelated } from "./chaos";
+
+export const boudicariGuide: IncursionGuide = {
+  slug: "boudicari", machine: "Boudicari", alliance: "Chaos",
+  portrait: "/images/machines/portraits/custoDreadnought.webp",
+  title: "Boudicari Incursion Unlock Guide",
+  seoTitle: "Boudicari Incursion Unlock Guide | Tacticus | Terminus Maximus",
+  description: "Prepare Chaos teams for Boudicari’s December 7 Incursion, with predicted team choices, three-hero battles, Custodes threats, power-ups and shard rewards.",
+  subtitle: "Teams to prepare for the December 7 Incursion, based on other Chaos tracks and the available game data. Untested before release.",
+  updatedAt: "2026-11-29", draft: true,
+  overview: {
+    headline: "Bring Chaos, and have an answer when psykers struggle.",
+    text: "For the announced December 7 Incursion, Rotbone / Abraxas / Yazaghor with Archimatos and Ahriman is the first summon team to try. Keep Maladus, Khârn or Wrask ready for maps where Atlacoya or an exposed setup makes the psychic team a bad fit. These are preparation suggestions; there are no released Boudicari Incursion clears to judge them against yet.",
+    principles: [
+      { title: "You’re deploying Chaos", text: "Boudicari is Imperial, but you unlock it with Chaos. The restrictions below limit how many heroes you bring; they don’t ask for an Imperial sub-faction." },
+      { title: "Expect Sentinel counterattacks", text: "Sentinel Guards retaliate against adjacent attackers. Plan to use ranged attacks and let disposable bodies take hits that would otherwise land on your characters." },
+      { title: "Plan around Atlacoya", text: "Her aura reduces the psychic damage nearby allies take and makes nearby enemy psykers take more damage. Keep your psykers out of it where possible and have non-psychic damage ready." },
+    ],
+  },
+  strategies: [
+    {
+      id: "summoner", name: "Summoner / Ranged", tag: "Untested starting team", recommended: true,
+      fit: "Start with the Chaos summoners you already use, then swap for the map.",
+      core: summonCore, coreSummary: "Rotbone + Abraxas + Yazaghor",
+      flex: ["blackPossession", "thousAhriman", "deathBlightlord", "worldTerminator"],
+      flexSummary: "Try Archimatos + Ahriman when you have five slots. Against Atlacoya, or where the terrain leaves a psyker exposed, consider replacing a psychic flex hero with Maladus or Wrask.",
+      principle: "Attack from range. Keep the summoners alive.",
+      explanation: "Use Abraxas and Yazaghor to put summons between the enemy and your team. Keep ranged characters away from adjacent Sentinel retaliation and Rotbone close enough to heal. Melee summons will take counterattacks when they attack Sentinels, so expect to lose some. Don’t push your psykers into Atlacoya’s aura.",
+      evidence: "Abraxas / Yazaghor / Rotbone comes from the reviewed Biovore and Reanimator teams. Boudicari’s game data shows Sentinel retaliation and Atlacoya’s anti-psychic effects. That makes this a starting plan to test when the event opens.",
+      caveat: "Sentinel counterattacks may kill the summons quickly. On Atlacoya’s map, plan to change the psychic five.",
+    },
+    {
+      id: "melee-sustain", name: "Melee / Sustain", tag: "Untested alternative to psykers",
+      fit: "Bring your built melee heroes when the psychic team looks vulnerable.",
+      core: meleeCore, coreSummary: "Rotbone + Maladus + Khârn",
+      flex: ["worldTerminator", "blackAbaddon", "deathBlightbringer"],
+      flexSummary: "Try Wrask + Abaddon for shields and damage. Swap a flex hero for Corrodius if movement is holding you back. These combinations still need Boudicari gameplay testing.",
+      principle: "Don’t give Sentinels cheap counterattacks.",
+      explanation: "Use your strongest non-psychic attacks to finish a dangerous enemy. Repeated weak melee attacks give Sentinel Guards more chances to hit back. Keep Maladus and Khârn within Rotbone’s healing reach, shield exposed allies with Wrask, and watch Khârn’s friendly fire.",
+      evidence: "Rotbone / Maladus / Khârn has repeated Biovore evidence and a written Storm Speeder Legendary I clear. Trying it here is a prediction based on Atlacoya’s protection against psychic damage.",
+      caveat: "Don’t rush into several Sentinel counterattacks just because the team can take hits. Critical Reduction only reduces incoming critical damage; ordinary counterattacks still hurt.",
+    },
+    {
+      id: "summons-sustain", name: "Summons / Sustain", tag: "Untested hybrid",
+      fit: "An option to try if you don’t have Ahriman or Khârn ready.",
+      core: hybridCore, coreSummary: "Rotbone + Maladus + Abraxas + Archimatos",
+      featuredFlex: { id: "worldTerminator", label: "Leading fifth · shielding" },
+      flex: ["thousTzaangor"],
+      flexSummary: "Start with Wrask for shields. Swap him for Yazaghor if you need a stronger Abraxas opening. With four core heroes, you only have room for one fifth.",
+      principle: "Keep enough damage when the team gets smaller.",
+      explanation: "Let Maladus take the front, summon with Abraxas and Archimatos, and use Wrask’s shields alongside Rotbone’s healing. For three slots, try Rotbone / Maladus / Abraxas if you want Maladus up front, or Rotbone / Abraxas / Yazaghor for the summon combo. Check that your chosen trio can kill the enemies as well as survive them.",
+      evidence: "The five comes from the Biovore hybrid. The smaller teams are suggestions for Boudicari’s deployment limits; none has a tested Boudicari clear yet.",
+      caveat: "Three slots force you to give something up. With no Lifesteal or Regeneration in this track’s configured pool, leaving Rotbone out also removes your team healer.",
+    },
+  ],
+  powerUps: {
+    introduction: "The pre-release pool contains a Pink Horror summon, Damage Boost, Critical Chance, Critical Reduction and Resurrection. These priorities are predictions to revisit after the first event.",
+    comparisonLabel: "Compare Boudicari’s power-ups",
+    approaches: [
+      { strategyId: "summoner", heading: "Summoner / Ranged", focus: "Pink Horror and ranged damage",
+        text: "A Pink Horror gives you another ranged attacker and a body to take hits. Damage Boost is worth trying on the character doing most of the damage. Don’t assume putting it on a summoner buffs every summon too." },
+      { strategyId: "melee-sustain", heading: "Melee / Sustain", focus: "Finish the target or survive its crit",
+        text: "Try Damage Boost or Critical Chance when your attacker needs help finishing an enemy. Consider Critical Reduction when incoming crits are the danger. The choice is whether you need to kill sooner or survive the return hit." },
+      { strategyId: "summons-sustain", heading: "Summons / Sustain", focus: "An extra body or a fallen hero back",
+        text: "An extra body should help when you can deploy only a few heroes. If a key character dies, check for a reachable Resurrection branch before taking more damage. Plan the route before you commit." },
+    ],
+    notes: [
+      { name: "Pink Horror", text: "The extra allied NPC is a Pink Horror. You get another ranged attacker, rather than Biovore’s Havoc or Storm Speeder’s Plague Marine." },
+      { name: "Damage Boost", text: "Boosts one selected character’s damage. Give it to an attacker who can use it; check the in-game wording before assuming their summons benefit too." },
+      { name: "Critical Chance", text: "Gives normal attacks a better chance to crit. It may help finish a tough enemy, but don’t count on a crit for every attack." },
+      { name: "Critical Reduction", text: "Reduces incoming critical damage. It doesn’t reduce every hit or stop retaliation, so you still need to check what can attack you." },
+      { name: "Resurrection", text: "Brings back one selected fallen character. You need to reach the branch that offers it; it won’t automatically undo every loss." },
+    ],
+  },
+  rules: [
+    ...chaosRules,
+    { title: "Read the deployment count first", text: "At Tiers 12 and 14, battles 1, 2, 8 and 13 allow three heroes; battle 4 allows four. You’re still choosing from Chaos. Other tiers can have different limits." },
+    { title: "Keep psykers clear of Atlacoya", text: "Within two hexes, Atlacoya protects her allies from psychic damage and makes enemy psykers take more damage. Keep your psykers clear where possible and bring non-psychic damage for enemies under her protection." },
+    { title: "Choose who takes the counterattack", text: "Sentinel Guard’s Peerless Warrior retaliates against adjacent attackers. Use ranged attacks to avoid that trigger, or let disposable melee summons take the counterattack. Check before sending a squishy character into melee." },
+  ],
+  stageTips: {
+    introduction: "The enemy lists and deployment limits below come from the Tier 12 and Tier 14 game data. The battle plans are suggestions to test at release.",
+    caveat: "The first Incursion is scheduled for December 7, and its configuration can still change. These aren’t recorded openings or tested minimum teams.",
+    stages: [
+      { stage: 1, title: "Three slots from the opening", highlighted: true, advice: "You have three slots against Guardsmen and Lascannons. Try Rotbone / Abraxas / Yazaghor for summons, or Rotbone / Maladus / Khârn if your melee heroes are better built. Neither trio has been tested in this event yet." },
+      { stage: 2, title: "Three slots, with Mortars", advice: "Mortars join the Guardsmen and Lascannons, and you still have three slots. Check which enemies can attack each hero before exposing the team. If the summon setup leaves someone unable to survive, consider a hero who can take those hits." },
+      { stage: 4, title: "Four slots against Sisters", advice: "You get four slots against Battle Sisters and Zephyrim. Rotbone / Maladus / Abraxas / Archimatos is a hybrid to try. Swap a slot for Wrask if shields look more useful than a second summoner." },
+      { stage: 5, title: "Atlacoya changes the psychic plan", highlighted: true, advice: "Keep psykers outside Atlacoya’s aura where possible. She brings Sentinel Guards, Battle Sisters and Warsuits, and her protection makes psychic damage less effective against nearby allies. Use your built non-psychic attackers to deal with the threats the psychic combo can’t finish." },
+      { stage: 8, title: "Three slots against Kariyan", highlighted: true, advice: "You have only three heroes against Kariyan, Sentinel Guards, Warsuits and Mortars. A team built to survive still needs enough damage to kill them. A summon team needs room to set up. Check the actual map before choosing between them." },
+      { stage: 13, title: "Three heroes into Sentinel Guards", advice: "Every high-tier enemy here is a Sentinel Guard. Avoid giving them repeated counterattacks with weak melee attacks from your characters. A ranged summon team is worth trying, but watch how quickly retaliation kills its melee summons." },
+      { stage: 15, title: "Trajann, Tyrith and Boudicari", highlighted: true, advice: "Bring a five that can keep fighting with Rotbone’s healing. Trajann and Tyrith have Sentinel Guards, Sisters, Zephyrim and Warsuits alongside Boudicari support. Check the leaders’ support effects before spending your strongest attack." },
+    ],
+  },
+  tierRewards: incursionTierRewards("custoDreadnought"),
+  relatedGuides: chaosRelated.filter(link => !link.url.includes("/boudicari/")),
+  research: {
+    summary: "This is a preparation guide for an unreleased Incursion. The team ideas come from Biovore and Reanimator, matched against Boudicari’s Chaos eligibility, enemies, slot limits and power-ups in production 1.44.88.",
+    findings: [
+      "The available game data establishes Chaos eligibility, deployment limits and the reward table.",
+      "Sentinel retaliation is a reason to try ranged attacks and protect your characters. Atlacoya is a reason to keep non-psychic damage ready.",
+      "Teams, flex choices and power-up priorities are predictions. No released Boudicari clear was found in the sources reviewed by November 29.",
+    ],
+    creators: [],
+    references: [
+      ...chaosReferences,
+      { label: "Reanimator’s reviewed summon teams", url: "/incursion-mow/reanimator/#research" },
+      { label: "1.44 release announcement · December 7 Incursion", url: "https://www.reddit.com/r/WH40KTacticus/comments/1xs4kz7/patch_144_notes/" },
+    ],
+    limitations: "Prepared November 29, 2026 for the announced December 7 event. Rules and rewards use production 1.44.88 data verified November 13; they still need checking at launch. Teams, openings and minimum builds remain untested. Revisit these predictions once public gameplay is available.",
+  },
+};

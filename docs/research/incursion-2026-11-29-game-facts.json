@@ -1,0 +1,1596 @@
+{
+  "reviewedAt": "2026-11-29",
+  "gameVersion": "1.44.88",
+  "configSha256": "64367f2feeafea9c610cad71d2ccc3d9c34e9d0aafa4cc00e3b1efcd76678400",
+  "source": "Stored production snapshot; not a fresh download or a launch-day gameplay check.",
+  "machines": {
+    "custoDreadnought": {
+      "allowedFactions": [
+        "BlackLegion",
+        "DeathGuard",
+        "ThousandSons",
+        "WorldEaters",
+        "EmperorsChildren",
+        "TheLostAndTheDamned"
+      ],
+      "availableFrom": 1796630400000,
+      "tiers": {
+        "1": {
+          "enhancements": {
+            "CritBoost_01": {
+              "type": "CritBoost",
+              "unitAmount": 1,
+              "abilityId": "EnhancementCritBoost",
+              "stacks": false
+            },
+            "CritReduction_01": {
+              "type": "CritReduction",
+              "unitAmount": 1,
+              "abilityId": "EnhancementCritReduction",
+              "stacks": false
+            },
+            "DamageBoost_01": {
+              "type": "DamageBoost",
+              "unitAmount": 1,
+              "abilityId": "EnhancementDamageBoost",
+              "stacks": true
+            },
+            "Resurrect_01": {
+              "type": "Resurrect",
+              "unitAmount": 1,
+              "stacks": false
+            },
+            "Summons_08": {
+              "type": "Summons",
+              "abilityId": "EnhancementSummon:PinkHorror",
+              "stacks": true
+            }
+          },
+          "battles": [
+            {
+              "battle": 1,
+              "slots": 3,
+              "enemies": [
+                "Cadian Guardsman"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 2,
+              "slots": 3,
+              "enemies": [
+                "Cadian Guardsman",
+                "Cadian Lascannon Team"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 3,
+              "slots": 5,
+              "enemies": [
+                "Cadian Guardsman",
+                "Cadian Lascannon Team",
+                "Sentinel Guard"
+              ],
+              "enemyMow": "custoNpcMoWDreadnought:3"
+            },
+            {
+              "battle": 4,
+              "slots": 4,
+              "enemies": [
+                "Battle Sister",
+                "Cadian Guardsman"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 5,
+              "slots": 5,
+              "enemies": [
+                "Atlacoya",
+                "Battle Sister",
+                "Sentinel Guard",
+                "Zephyrim"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 6,
+              "slots": 5,
+              "enemies": [
+                "Battle Sister",
+                "Cadian Lascannon Team",
+                "Cadian Vox-caster"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 7,
+              "slots": 5,
+              "enemies": [
+                "Battle Sister",
+                "Sentinel Guard"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 8,
+              "slots": 4,
+              "enemies": [
+                "Sentinel Guard",
+                "Tyrith"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 9,
+              "slots": 5,
+              "enemies": [
+                "Cadian Vox-caster",
+                "Kariyan",
+                "Sentinel Guard",
+                "Zephyrim"
+              ],
+              "enemyMow": "custoNpcMoWDreadnought:4"
+            },
+            {
+              "battle": 10,
+              "slots": 5,
+              "enemies": [
+                "Cadian Guardsman",
+                "Sentinel Guard"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 11,
+              "slots": 5,
+              "enemies": [
+                "Battle Sister",
+                "Sentinel Guard"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 12,
+              "slots": 5,
+              "enemies": [
+                "Sentinel Guard",
+                "Trajann",
+                "Zephyrim"
+              ],
+              "enemyMow": null
+            }
+          ]
+        },
+        "12": {
+          "enhancements": {
+            "CritBoost_01": {
+              "type": "CritBoost",
+              "unitAmount": 1,
+              "abilityId": "EnhancementCritBoost",
+              "stacks": false
+            },
+            "CritReduction_01": {
+              "type": "CritReduction",
+              "unitAmount": 1,
+              "abilityId": "EnhancementCritReduction",
+              "stacks": false
+            },
+            "DamageBoost_01": {
+              "type": "DamageBoost",
+              "unitAmount": 1,
+              "abilityId": "EnhancementDamageBoost",
+              "stacks": true
+            },
+            "Resurrect_01": {
+              "type": "Resurrect",
+              "unitAmount": 1,
+              "stacks": false
+            },
+            "Summons_08": {
+              "type": "Summons",
+              "abilityId": "EnhancementSummon:PinkHorror",
+              "stacks": true
+            }
+          },
+          "battles": [
+            {
+              "battle": 1,
+              "slots": 3,
+              "enemies": [
+                "Cadian Guardsman",
+                "Cadian Lascannon Team"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 2,
+              "slots": 3,
+              "enemies": [
+                "Cadian Guardsman",
+                "Cadian Lascannon Team",
+                "Cadian Mortar Team"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 3,
+              "slots": 5,
+              "enemies": [
+                "Aesoth",
+                "Battle Sister",
+                "Cadian Vox-caster",
+                "Paragon Warsuit",
+                "Sentinel Guard"
+              ],
+              "enemyMow": "custoNpcMoWDreadnought:31"
+            },
+            {
+              "battle": 4,
+              "slots": 4,
+              "enemies": [
+                "Battle Sister",
+                "Zephyrim"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 5,
+              "slots": 5,
+              "enemies": [
+                "Atlacoya",
+                "Battle Sister",
+                "Paragon Warsuit",
+                "Sentinel Guard"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 6,
+              "slots": 5,
+              "enemies": [
+                "Battle Sister",
+                "Cadian Lascannon Team",
+                "Cadian Mortar Team"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 7,
+              "slots": 5,
+              "enemies": [
+                "Paragon Warsuit",
+                "Sentinel Guard",
+                "Zephyrim"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 8,
+              "slots": 3,
+              "enemies": [
+                "Cadian Mortar Team",
+                "Kariyan",
+                "Paragon Warsuit",
+                "Sentinel Guard"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 9,
+              "slots": 5,
+              "enemies": [
+                "Battle Sister",
+                "Sentinel Guard"
+              ],
+              "enemyMow": "custoNpcMoWDreadnought:32"
+            },
+            {
+              "battle": 10,
+              "slots": 5,
+              "enemies": [
+                "Battle Sister",
+                "Cadian Vox-caster",
+                "Paragon Warsuit",
+                "Sentinel Guard"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 11,
+              "slots": 5,
+              "enemies": [
+                "Paragon Warsuit",
+                "Sentinel Guard",
+                "Zephyrim"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 12,
+              "slots": 5,
+              "enemies": [
+                "Paragon Warsuit",
+                "Sentinel Guard"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 13,
+              "slots": 3,
+              "enemies": [
+                "Sentinel Guard"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 14,
+              "slots": 5,
+              "enemies": [
+                "Battle Sister",
+                "Cadian Lascannon Team",
+                "Cadian Vox-caster",
+                "Sentinel Guard"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 15,
+              "slots": 5,
+              "enemies": [
+                "Battle Sister",
+                "Paragon Warsuit",
+                "Sentinel Guard",
+                "Trajann",
+                "Tyrith",
+                "Zephyrim"
+              ],
+              "enemyMow": "custoNpcMoWDreadnought:33"
+            }
+          ]
+        },
+        "14": {
+          "enhancements": {
+            "CritBoost_01": {
+              "type": "CritBoost",
+              "unitAmount": 1,
+              "abilityId": "EnhancementCritBoost",
+              "stacks": false
+            },
+            "CritReduction_01": {
+              "type": "CritReduction",
+              "unitAmount": 1,
+              "abilityId": "EnhancementCritReduction",
+              "stacks": false
+            },
+            "DamageBoost_01": {
+              "type": "DamageBoost",
+              "unitAmount": 1,
+              "abilityId": "EnhancementDamageBoost",
+              "stacks": true
+            },
+            "Resurrect_01": {
+              "type": "Resurrect",
+              "unitAmount": 1,
+              "stacks": false
+            },
+            "Summons_08": {
+              "type": "Summons",
+              "abilityId": "EnhancementSummon:PinkHorror",
+              "stacks": true
+            }
+          },
+          "battles": [
+            {
+              "battle": 1,
+              "slots": 3,
+              "enemies": [
+                "Cadian Guardsman",
+                "Cadian Lascannon Team"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 2,
+              "slots": 3,
+              "enemies": [
+                "Cadian Guardsman",
+                "Cadian Lascannon Team",
+                "Cadian Mortar Team"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 3,
+              "slots": 5,
+              "enemies": [
+                "Aesoth",
+                "Battle Sister",
+                "Cadian Vox-caster",
+                "Paragon Warsuit",
+                "Sentinel Guard"
+              ],
+              "enemyMow": "custoNpcMoWDreadnought:34"
+            },
+            {
+              "battle": 4,
+              "slots": 4,
+              "enemies": [
+                "Battle Sister",
+                "Zephyrim"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 5,
+              "slots": 5,
+              "enemies": [
+                "Atlacoya",
+                "Battle Sister",
+                "Paragon Warsuit",
+                "Sentinel Guard"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 6,
+              "slots": 5,
+              "enemies": [
+                "Battle Sister",
+                "Cadian Lascannon Team",
+                "Cadian Mortar Team"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 7,
+              "slots": 5,
+              "enemies": [
+                "Paragon Warsuit",
+                "Sentinel Guard",
+                "Zephyrim"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 8,
+              "slots": 3,
+              "enemies": [
+                "Cadian Mortar Team",
+                "Kariyan",
+                "Paragon Warsuit",
+                "Sentinel Guard"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 9,
+              "slots": 5,
+              "enemies": [
+                "Battle Sister",
+                "Sentinel Guard"
+              ],
+              "enemyMow": "custoNpcMoWDreadnought:35"
+            },
+            {
+              "battle": 10,
+              "slots": 5,
+              "enemies": [
+                "Battle Sister",
+                "Cadian Vox-caster",
+                "Paragon Warsuit",
+                "Sentinel Guard"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 11,
+              "slots": 5,
+              "enemies": [
+                "Paragon Warsuit",
+                "Sentinel Guard",
+                "Zephyrim"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 12,
+              "slots": 5,
+              "enemies": [
+                "Paragon Warsuit",
+                "Sentinel Guard"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 13,
+              "slots": 3,
+              "enemies": [
+                "Sentinel Guard"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 14,
+              "slots": 5,
+              "enemies": [
+                "Battle Sister",
+                "Cadian Lascannon Team",
+                "Cadian Vox-caster",
+                "Sentinel Guard"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 15,
+              "slots": 5,
+              "enemies": [
+                "Battle Sister",
+                "Paragon Warsuit",
+                "Sentinel Guard",
+                "Trajann",
+                "Tyrith",
+                "Zephyrim"
+              ],
+              "enemyMow": "custoNpcMoWDreadnought:36"
+            }
+          ]
+        }
+      }
+    },
+    "necroReanimator": {
+      "allowedFactions": [
+        "BlackLegion",
+        "DeathGuard",
+        "ThousandSons",
+        "WorldEaters",
+        "EmperorsChildren",
+        "TheLostAndTheDamned"
+      ],
+      "availableFrom": 1781510400000,
+      "tiers": {
+        "1": {
+          "enhancements": {
+            "AddTrait_02": {
+              "type": "AddTrait",
+              "unitAmount": 1,
+              "abilityId": "EnhancementAddTrait:RapidAssault",
+              "stacks": false
+            },
+            "CritBoost_01": {
+              "type": "CritBoost",
+              "unitAmount": 1,
+              "abilityId": "EnhancementCritBoost",
+              "stacks": false
+            },
+            "HitBoost_01": {
+              "type": "HitBoost",
+              "unitAmount": 1,
+              "abilityId": "EnhancementHitBoost",
+              "stacks": false
+            },
+            "LifeSteal_01": {
+              "type": "LifeSteal",
+              "unitAmount": 1,
+              "abilityId": "EnhancementLifeSteal",
+              "stacks": false
+            },
+            "Regeneration_01": {
+              "type": "Regeneration",
+              "abilityId": "EnhancementRegeneration",
+              "stacks": true
+            }
+          },
+          "battles": [
+            {
+              "battle": 1,
+              "slots": 5,
+              "enemies": [
+                "Necron Warrior"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 2,
+              "slots": 5,
+              "enemies": [
+                "Necron Warrior"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 3,
+              "slots": 5,
+              "enemies": [
+                "Necron Warrior",
+                "Scarab Swarm"
+              ],
+              "enemyMow": "necroNpcMoWReanimator:2"
+            },
+            {
+              "battle": 4,
+              "slots": 5,
+              "enemies": [
+                "Flayed One",
+                "Necron Warrior"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 5,
+              "slots": 5,
+              "enemies": [
+                "Deathmark",
+                "Flayed One"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 6,
+              "slots": 5,
+              "enemies": [
+                "Flayed One",
+                "Necron Warrior"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 7,
+              "slots": 5,
+              "enemies": [
+                "Necron Warrior",
+                "Scarab Swarm"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 8,
+              "slots": 5,
+              "enemies": [
+                "Aleph-Null",
+                "Deathmark",
+                "Flayed One",
+                "Necron Warrior",
+                "Scarab Swarm"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 9,
+              "slots": 5,
+              "enemies": [
+                "Flayed One",
+                "Makhotep",
+                "Necron Warrior",
+                "Scarab Swarm"
+              ],
+              "enemyMow": "necroNpcMoWReanimator:3"
+            },
+            {
+              "battle": 10,
+              "slots": 5,
+              "enemies": [
+                "Deathmark",
+                "Flayed One"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 11,
+              "slots": 5,
+              "enemies": [
+                "Deathmark",
+                "Flayed One",
+                "Necron Warrior",
+                "Scarab Swarm"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 12,
+              "slots": 5,
+              "enemies": [
+                "Anuphet",
+                "Deathmark",
+                "Flayed One",
+                "Necron Warrior",
+                "Scarab Swarm"
+              ],
+              "enemyMow": null
+            }
+          ]
+        },
+        "12": {
+          "enhancements": {
+            "AddTrait_02": {
+              "type": "AddTrait",
+              "unitAmount": 1,
+              "abilityId": "EnhancementAddTrait:RapidAssault",
+              "stacks": false
+            },
+            "CritBoost_01": {
+              "type": "CritBoost",
+              "unitAmount": 1,
+              "abilityId": "EnhancementCritBoost",
+              "stacks": false
+            },
+            "HitBoost_01": {
+              "type": "HitBoost",
+              "unitAmount": 1,
+              "abilityId": "EnhancementHitBoost",
+              "stacks": false
+            },
+            "LifeSteal_01": {
+              "type": "LifeSteal",
+              "unitAmount": 1,
+              "abilityId": "EnhancementLifeSteal",
+              "stacks": false
+            },
+            "Regeneration_01": {
+              "type": "Regeneration",
+              "abilityId": "EnhancementRegeneration",
+              "stacks": true
+            }
+          },
+          "battles": [
+            {
+              "battle": 1,
+              "slots": 5,
+              "enemies": [
+                "Scarab Swarm"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 2,
+              "slots": 5,
+              "enemies": [
+                "Necron Warrior",
+                "Scarab Swarm"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 3,
+              "slots": 5,
+              "enemies": [
+                "Aleph-Null",
+                "Deathmark",
+                "Flayed One",
+                "Scarab Swarm"
+              ],
+              "enemyMow": "necroNpcMoWReanimator:29"
+            },
+            {
+              "battle": 4,
+              "slots": 5,
+              "enemies": [
+                "Deathmark",
+                "Scarab Swarm"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 5,
+              "slots": 3,
+              "enemies": [
+                "Deathmark",
+                "Flayed One",
+                "Ophydian Destroyer",
+                "Scarab Swarm"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 6,
+              "slots": 5,
+              "enemies": [
+                "Flayed One",
+                "Necron Warrior",
+                "Ophydian Destroyer",
+                "Scarab Swarm"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 7,
+              "slots": 5,
+              "enemies": [
+                "Flayed One",
+                "Necron Warrior",
+                "Ophydian Destroyer"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 8,
+              "slots": 5,
+              "enemies": [
+                "Flayed One",
+                "Necron Warrior",
+                "Ophydian Destroyer",
+                "Scarab Swarm",
+                "Thothmek"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 9,
+              "slots": 5,
+              "enemies": [
+                "Flayed One",
+                "Makhotep",
+                "Scarab Swarm"
+              ],
+              "enemyMow": "necroNpcMoWReanimator:32"
+            },
+            {
+              "battle": 10,
+              "slots": 5,
+              "enemies": [
+                "Deathmark",
+                "Flayed One",
+                "Necron Warrior",
+                "Scarab Swarm"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 11,
+              "slots": 5,
+              "enemies": [
+                "Deathmark",
+                "Flayed One",
+                "Imospekh",
+                "Ophydian Destroyer",
+                "Scarab Swarm"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 12,
+              "slots": 5,
+              "enemies": [
+                "Ophydian Destroyer"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 13,
+              "slots": 5,
+              "enemies": [
+                "Flayed One",
+                "Ophydian Destroyer",
+                "Scarab Swarm"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 14,
+              "slots": 5,
+              "enemies": [
+                "Deathmark"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 15,
+              "slots": 5,
+              "enemies": [
+                "Anuphet",
+                "Flayed One",
+                "Necron Warrior",
+                "Ophydian Destroyer",
+                "Scarab Swarm",
+                "Thutmose"
+              ],
+              "enemyMow": "necroNpcMoWReanimator:31"
+            }
+          ]
+        },
+        "14": {
+          "enhancements": {
+            "AddTrait_02": {
+              "type": "AddTrait",
+              "unitAmount": 1,
+              "abilityId": "EnhancementAddTrait:RapidAssault",
+              "stacks": false
+            },
+            "CritBoost_01": {
+              "type": "CritBoost",
+              "unitAmount": 1,
+              "abilityId": "EnhancementCritBoost",
+              "stacks": false
+            },
+            "HitBoost_01": {
+              "type": "HitBoost",
+              "unitAmount": 1,
+              "abilityId": "EnhancementHitBoost",
+              "stacks": false
+            },
+            "LifeSteal_01": {
+              "type": "LifeSteal",
+              "unitAmount": 1,
+              "abilityId": "EnhancementLifeSteal",
+              "stacks": false
+            },
+            "Regeneration_01": {
+              "type": "Regeneration",
+              "abilityId": "EnhancementRegeneration",
+              "stacks": true
+            }
+          },
+          "battles": [
+            {
+              "battle": 1,
+              "slots": 5,
+              "enemies": [
+                "Scarab Swarm"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 2,
+              "slots": 5,
+              "enemies": [
+                "Necron Warrior",
+                "Scarab Swarm"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 3,
+              "slots": 5,
+              "enemies": [
+                "Aleph-Null",
+                "Deathmark",
+                "Flayed One",
+                "Scarab Swarm"
+              ],
+              "enemyMow": "necroNpcMoWReanimator:34"
+            },
+            {
+              "battle": 4,
+              "slots": 5,
+              "enemies": [
+                "Deathmark",
+                "Scarab Swarm"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 5,
+              "slots": 3,
+              "enemies": [
+                "Deathmark",
+                "Flayed One",
+                "Ophydian Destroyer",
+                "Scarab Swarm"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 6,
+              "slots": 5,
+              "enemies": [
+                "Flayed One",
+                "Necron Warrior",
+                "Ophydian Destroyer",
+                "Scarab Swarm"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 7,
+              "slots": 5,
+              "enemies": [
+                "Flayed One",
+                "Necron Warrior",
+                "Ophydian Destroyer"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 8,
+              "slots": 5,
+              "enemies": [
+                "Flayed One",
+                "Necron Warrior",
+                "Ophydian Destroyer",
+                "Scarab Swarm",
+                "Thothmek"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 9,
+              "slots": 5,
+              "enemies": [
+                "Flayed One",
+                "Makhotep",
+                "Scarab Swarm"
+              ],
+              "enemyMow": "necroNpcMoWReanimator:35"
+            },
+            {
+              "battle": 10,
+              "slots": 5,
+              "enemies": [
+                "Deathmark",
+                "Flayed One",
+                "Necron Warrior",
+                "Scarab Swarm"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 11,
+              "slots": 5,
+              "enemies": [
+                "Deathmark",
+                "Flayed One",
+                "Imospekh",
+                "Ophydian Destroyer",
+                "Scarab Swarm"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 12,
+              "slots": 5,
+              "enemies": [
+                "Ophydian Destroyer"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 13,
+              "slots": 5,
+              "enemies": [
+                "Flayed One",
+                "Ophydian Destroyer",
+                "Scarab Swarm"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 14,
+              "slots": 5,
+              "enemies": [
+                "Deathmark"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 15,
+              "slots": 5,
+              "enemies": [
+                "Anuphet",
+                "Flayed One",
+                "Necron Warrior",
+                "Ophydian Destroyer",
+                "Scarab Swarm",
+                "Thutmose"
+              ],
+              "enemyMow": "necroNpcMoWReanimator:36"
+            }
+          ]
+        }
+      }
+    },
+    "darkaStormSpeeder": {
+      "allowedFactions": [
+        "BlackLegion",
+        "DeathGuard",
+        "ThousandSons",
+        "WorldEaters",
+        "EmperorsChildren",
+        "TheLostAndTheDamned"
+      ],
+      "availableFrom": 1772438400000,
+      "tiers": {
+        "1": {
+          "enhancements": {
+            "AddTrait_04": {
+              "type": "AddTrait",
+              "unitAmount": 1,
+              "abilityId": "EnhancementAddTrait:Infiltrate",
+              "stacks": false
+            },
+            "HitBoost_01": {
+              "type": "HitBoost",
+              "unitAmount": 1,
+              "abilityId": "EnhancementHitBoost",
+              "stacks": false
+            },
+            "LifeSteal_01": {
+              "type": "LifeSteal",
+              "unitAmount": 1,
+              "abilityId": "EnhancementLifeSteal",
+              "stacks": false
+            },
+            "Resurrect_01": {
+              "type": "Resurrect",
+              "unitAmount": 1,
+              "stacks": false
+            },
+            "Summons_06": {
+              "type": "Summons",
+              "abilityId": "EnhancementSummon:DeathPlagueMarine",
+              "stacks": true
+            }
+          },
+          "battles": [
+            {
+              "battle": 1,
+              "slots": 5,
+              "enemies": [
+                "Cadian Guardsman",
+                "Hellblaster"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 2,
+              "slots": 5,
+              "enemies": [
+                "Cadian Guardsman",
+                "Hellblaster"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 3,
+              "slots": 5,
+              "enemies": [
+                "Cadian Guardsman",
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": "darkaNpcMowStormSpeeder:2"
+            },
+            {
+              "battle": 4,
+              "slots": 5,
+              "enemies": [
+                "Cadian Guardsman",
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 5,
+              "slots": 5,
+              "enemies": [
+                "Cadian Guardsman",
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 6,
+              "slots": 5,
+              "enemies": [
+                "Cadian Guardsman",
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 7,
+              "slots": 5,
+              "enemies": [
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 8,
+              "slots": 5,
+              "enemies": [
+                "Baraqiel",
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 9,
+              "slots": 5,
+              "enemies": [
+                "Cadian Guardsman",
+                "Infiltrator",
+                "Sarquael"
+              ],
+              "enemyMow": "darkaNpcMowStormSpeeder:3"
+            },
+            {
+              "battle": 10,
+              "slots": 5,
+              "enemies": [
+                "Cadian Guardsman",
+                "Hellblaster"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 11,
+              "slots": 5,
+              "enemies": [
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 12,
+              "slots": 5,
+              "enemies": [
+                "Azrael",
+                "Cadian Guardsman",
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            }
+          ]
+        },
+        "12": {
+          "enhancements": {
+            "AddTrait_04": {
+              "type": "AddTrait",
+              "unitAmount": 1,
+              "abilityId": "EnhancementAddTrait:Infiltrate",
+              "stacks": false
+            },
+            "HitBoost_01": {
+              "type": "HitBoost",
+              "unitAmount": 1,
+              "abilityId": "EnhancementHitBoost",
+              "stacks": false
+            },
+            "LifeSteal_01": {
+              "type": "LifeSteal",
+              "unitAmount": 1,
+              "abilityId": "EnhancementLifeSteal",
+              "stacks": false
+            },
+            "Resurrect_01": {
+              "type": "Resurrect",
+              "unitAmount": 1,
+              "stacks": false
+            },
+            "Summons_06": {
+              "type": "Summons",
+              "abilityId": "EnhancementSummon:DeathPlagueMarine",
+              "stacks": true
+            }
+          },
+          "battles": [
+            {
+              "battle": 1,
+              "slots": 5,
+              "enemies": [
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 2,
+              "slots": 5,
+              "enemies": [
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 3,
+              "slots": 5,
+              "enemies": [
+                "Azrael",
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": "darkaNpcMowStormSpeeder:31"
+            },
+            {
+              "battle": 4,
+              "slots": 5,
+              "enemies": [
+                "Deathwing Knight",
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 5,
+              "slots": 5,
+              "enemies": [
+                "Deathwing Knight",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 6,
+              "slots": 5,
+              "enemies": [
+                "Hellblaster"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 7,
+              "slots": 5,
+              "enemies": [
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 8,
+              "slots": 5,
+              "enemies": [
+                "Deathwing Knight",
+                "Forcas",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 9,
+              "slots": 5,
+              "enemies": [
+                "Hellblaster",
+                "Sarquael"
+              ],
+              "enemyMow": "darkaNpcMowStormSpeeder:32"
+            },
+            {
+              "battle": 10,
+              "slots": 5,
+              "enemies": [
+                "Deathwing Knight",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 11,
+              "slots": 5,
+              "enemies": [
+                "Baraqiel",
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 12,
+              "slots": 5,
+              "enemies": [
+                "Deathwing Knight",
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 13,
+              "slots": 5,
+              "enemies": [
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 14,
+              "slots": 5,
+              "enemies": [
+                "Deathwing Knight",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 15,
+              "slots": 5,
+              "enemies": [
+                "Asmodai",
+                "Deathwing Knight",
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": "darkaNpcMowStormSpeeder:33"
+            }
+          ]
+        },
+        "14": {
+          "enhancements": {
+            "AddTrait_04": {
+              "type": "AddTrait",
+              "unitAmount": 1,
+              "abilityId": "EnhancementAddTrait:Infiltrate",
+              "stacks": false
+            },
+            "HitBoost_01": {
+              "type": "HitBoost",
+              "unitAmount": 1,
+              "abilityId": "EnhancementHitBoost",
+              "stacks": false
+            },
+            "LifeSteal_01": {
+              "type": "LifeSteal",
+              "unitAmount": 1,
+              "abilityId": "EnhancementLifeSteal",
+              "stacks": false
+            },
+            "Resurrect_01": {
+              "type": "Resurrect",
+              "unitAmount": 1,
+              "stacks": false
+            },
+            "Summons_06": {
+              "type": "Summons",
+              "abilityId": "EnhancementSummon:DeathPlagueMarine",
+              "stacks": true
+            }
+          },
+          "battles": [
+            {
+              "battle": 1,
+              "slots": 5,
+              "enemies": [
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 2,
+              "slots": 5,
+              "enemies": [
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 3,
+              "slots": 5,
+              "enemies": [
+                "Azrael",
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": "darkaNpcMowStormSpeeder:35"
+            },
+            {
+              "battle": 4,
+              "slots": 5,
+              "enemies": [
+                "Deathwing Knight",
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 5,
+              "slots": 5,
+              "enemies": [
+                "Deathwing Knight",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 6,
+              "slots": 5,
+              "enemies": [
+                "Hellblaster"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 7,
+              "slots": 5,
+              "enemies": [
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 8,
+              "slots": 5,
+              "enemies": [
+                "Deathwing Knight",
+                "Forcas",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 9,
+              "slots": 5,
+              "enemies": [
+                "Hellblaster",
+                "Sarquael"
+              ],
+              "enemyMow": "darkaNpcMowStormSpeeder:35"
+            },
+            {
+              "battle": 10,
+              "slots": 5,
+              "enemies": [
+                "Deathwing Knight",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 11,
+              "slots": 5,
+              "enemies": [
+                "Baraqiel",
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 12,
+              "slots": 5,
+              "enemies": [
+                "Deathwing Knight",
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 13,
+              "slots": 5,
+              "enemies": [
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 14,
+              "slots": 5,
+              "enemies": [
+                "Deathwing Knight",
+                "Infiltrator"
+              ],
+              "enemyMow": null
+            },
+            {
+              "battle": 15,
+              "slots": 5,
+              "enemies": [
+                "Asmodai",
+                "Deathwing Knight",
+                "Hellblaster",
+                "Infiltrator"
+              ],
+              "enemyMow": "darkaNpcMowStormSpeeder:36"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

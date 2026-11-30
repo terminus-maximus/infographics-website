@@ -1,0 +1,1988 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-11-29",
+  "sourceBuild": "1.44.88",
+  "event": {
+    "name": "Machine Spirit Resurgent",
+    "start": "2026-12-03T00:00:00Z",
+    "endExclusive": "2026-12-10T00:00:00Z",
+    "dateBasis": "Announced December 3–9; midnight UTC start corroborated by cpunerd. End boundary is the seven-day window.",
+    "featuredId": "admecManipulus",
+    "rewardHeroId": "astarCyrus",
+    "startTokens": 2,
+    "tokenCap": 5,
+    "tokenRegenerationSeconds": 43201,
+    "missionBoostPercent": 7,
+    "boostedStats": [
+      "hp",
+      "dmg"
+    ],
+    "strategicHealthPercent": 20,
+    "strategicScorePercent": 25
+  },
+  "roster": [
+    {
+      "id": "ultraTigurius",
+      "name": "Tigurius",
+      "faction": "Ultramarines",
+      "featured": false
+    },
+    {
+      "id": "ultraEliminatorSgt",
+      "name": "Certus",
+      "faction": "Ultramarines",
+      "featured": false
+    },
+    {
+      "id": "ultraInceptorSgt",
+      "name": "Bellator",
+      "faction": "Ultramarines",
+      "featured": false
+    },
+    {
+      "id": "ultraApothecary",
+      "name": "Incisus",
+      "faction": "Ultramarines",
+      "featured": false
+    },
+    {
+      "id": "ultraCalgar",
+      "name": "Calgar",
+      "faction": "Ultramarines",
+      "featured": false
+    },
+    {
+      "id": "ultraTitus",
+      "name": "Titus",
+      "faction": "Ultramarines",
+      "featured": false
+    },
+    {
+      "id": "adeptRetributor",
+      "name": "Vindicta",
+      "faction": "Adepta Sororitas",
+      "featured": false
+    },
+    {
+      "id": "adeptHospitaller",
+      "name": "Isabella",
+      "faction": "Adepta Sororitas",
+      "featured": false
+    },
+    {
+      "id": "adeptMorvenn",
+      "name": "Morvenn Vahl",
+      "faction": "Adepta Sororitas",
+      "featured": false
+    },
+    {
+      "id": "adeptCanoness",
+      "name": "Roswitha",
+      "faction": "Adepta Sororitas",
+      "featured": false
+    },
+    {
+      "id": "adeptCelestine",
+      "name": "Celestine",
+      "faction": "Adepta Sororitas",
+      "featured": false
+    },
+    {
+      "id": "astraPrimarisPsy",
+      "name": "Sibyll",
+      "faction": "Astra Militarum",
+      "featured": false
+    },
+    {
+      "id": "astraYarrick",
+      "name": "Yarrick",
+      "faction": "Astra Militarum",
+      "featured": false
+    },
+    {
+      "id": "astraBullgryn",
+      "name": "Kut",
+      "faction": "Astra Militarum",
+      "featured": false
+    },
+    {
+      "id": "astraOrdnance",
+      "name": "Thaddeus",
+      "faction": "Astra Militarum",
+      "featured": false
+    },
+    {
+      "id": "astraCreed",
+      "name": "Creed",
+      "faction": "Astra Militarum",
+      "featured": false
+    },
+    {
+      "id": "astraDreir",
+      "name": "Dreir",
+      "faction": "Astra Militarum",
+      "featured": false
+    },
+    {
+      "id": "admecDominus",
+      "name": "Vitruvius",
+      "faction": "Adeptus Mechanicus",
+      "featured": false
+    },
+    {
+      "id": "admecManipulus",
+      "name": "Actus",
+      "faction": "Adeptus Mechanicus",
+      "featured": true
+    },
+    {
+      "id": "admecMarshall",
+      "name": "Tan Gi'da",
+      "faction": "Adeptus Mechanicus",
+      "featured": false
+    },
+    {
+      "id": "admecRuststalker",
+      "name": "Exitor-Rho",
+      "faction": "Adeptus Mechanicus",
+      "featured": false
+    },
+    {
+      "id": "admecDestroyer",
+      "name": "Sy-gex",
+      "faction": "Adeptus Mechanicus",
+      "featured": false
+    },
+    {
+      "id": "custoVexilusPraetor",
+      "name": "Aesoth",
+      "faction": "Adeptus Custodes",
+      "featured": false
+    },
+    {
+      "id": "custoAtlacoya",
+      "name": "Atlacoya",
+      "faction": "Adeptus Custodes",
+      "featured": false
+    },
+    {
+      "id": "custoKyrus",
+      "name": "Tyrith",
+      "faction": "Adeptus Custodes",
+      "featured": false
+    },
+    {
+      "id": "custoBladeChampion",
+      "name": "Kariyan",
+      "faction": "Adeptus Custodes",
+      "featured": false
+    },
+    {
+      "id": "custoTrajann",
+      "name": "Trajann",
+      "faction": "Adeptus Custodes",
+      "featured": false
+    },
+    {
+      "id": "votanBeserk",
+      "name": "Hâvyr",
+      "faction": "Leagues of Votann",
+      "featured": false
+    },
+    {
+      "id": "votanIronmaster",
+      "name": "Vynn",
+      "faction": "Leagues of Votann",
+      "featured": false
+    },
+    {
+      "id": "votanMemnyr",
+      "name": "Âmmuk",
+      "faction": "Leagues of Votann",
+      "featured": false
+    },
+    {
+      "id": "votanChampion",
+      "name": "Kîmm",
+      "faction": "Leagues of Votann",
+      "featured": false
+    },
+    {
+      "id": "votanUthar",
+      "name": "Ûthar",
+      "faction": "Leagues of Votann",
+      "featured": false
+    },
+    {
+      "id": "astarCyrus",
+      "name": "Cyrus",
+      "faction": "Adeptus Astartes",
+      "featured": false
+    },
+    {
+      "id": "astarLysander",
+      "name": "Lysander",
+      "faction": "Adeptus Astartes",
+      "featured": false
+    },
+    {
+      "id": "astarEradicator",
+      "name": "Nubari",
+      "faction": "Adeptus Astartes",
+      "featured": false
+    }
+  ],
+  "waves": [
+    {
+      "wave": 1,
+      "scheduledRound": 1,
+      "cap": "Common",
+      "nextCap": null,
+      "enemies": [
+        {
+          "name": "Flayed One",
+          "count": 7,
+          "character": false,
+          "faction": "Necrons"
+        }
+      ],
+      "clone": false,
+      "cloneHealthPercent": null,
+      "pickups": [
+        "Reinforcement",
+        "Skitarii Vanguard"
+      ],
+      "medalReward": "20 event points",
+      "capReward": 0
+    },
+    {
+      "wave": 2,
+      "scheduledRound": 3,
+      "cap": "Common",
+      "nextCap": null,
+      "enemies": [
+        {
+          "name": "Grot",
+          "count": 5,
+          "character": false,
+          "faction": "Orks"
+        },
+        {
+          "name": "Ork Boy",
+          "count": 3,
+          "character": false,
+          "faction": "Orks"
+        }
+      ],
+      "clone": false,
+      "cloneHealthPercent": null,
+      "pickups": [
+        "+2 hits",
+        "Shield"
+      ],
+      "medalReward": null,
+      "capReward": 0
+    },
+    {
+      "wave": 3,
+      "scheduledRound": 5,
+      "cap": "Common",
+      "nextCap": "Uncommon",
+      "enemies": [
+        {
+          "name": "Warlock",
+          "count": 1,
+          "character": false,
+          "faction": "Aeldari"
+        },
+        {
+          "name": "Guardian",
+          "count": 5,
+          "character": false,
+          "faction": "Aeldari"
+        }
+      ],
+      "clone": false,
+      "cloneHealthPercent": null,
+      "pickups": [
+        "Full heal",
+        "Tech-Priest Enginseer"
+      ],
+      "medalReward": "20 event points",
+      "capReward": 15
+    },
+    {
+      "wave": 4,
+      "scheduledRound": 8,
+      "cap": "Uncommon",
+      "nextCap": null,
+      "enemies": [
+        {
+          "name": "Kroot",
+          "count": 4,
+          "character": false,
+          "faction": "T’au Empire"
+        },
+        {
+          "name": "Fire Warrior",
+          "count": 5,
+          "character": false,
+          "faction": "T’au Empire"
+        }
+      ],
+      "clone": false,
+      "cloneHealthPercent": null,
+      "pickups": [
+        "Health",
+        "Reinforcement"
+      ],
+      "medalReward": null,
+      "capReward": 0
+    },
+    {
+      "wave": 5,
+      "scheduledRound": 10,
+      "cap": "Uncommon",
+      "nextCap": "Rare",
+      "enemies": [
+        {
+          "name": "Chaos Terminator",
+          "count": 1,
+          "character": false,
+          "faction": "Black Legion"
+        },
+        {
+          "name": "Bloodletter",
+          "count": 3,
+          "character": false,
+          "faction": "Black Legion"
+        },
+        {
+          "name": "Traitor Guardsman",
+          "count": 5,
+          "character": false,
+          "faction": "Black Legion"
+        }
+      ],
+      "clone": false,
+      "cloneHealthPercent": null,
+      "pickups": [
+        "+4 melee hits",
+        "Electro-priest"
+      ],
+      "medalReward": null,
+      "capReward": 15
+    },
+    {
+      "wave": 6,
+      "scheduledRound": 12,
+      "cap": "Rare",
+      "nextCap": null,
+      "enemies": [
+        {
+          "name": "Pink Horror",
+          "count": 5,
+          "character": false,
+          "faction": "Thousand Sons"
+        },
+        {
+          "name": "Screamer",
+          "count": 4,
+          "character": false,
+          "faction": "Thousand Sons"
+        }
+      ],
+      "clone": false,
+      "cloneHealthPercent": null,
+      "pickups": [
+        "Full heal",
+        "Reactivate ability"
+      ],
+      "medalReward": "5 Epic XP books",
+      "capReward": 0
+    },
+    {
+      "wave": 7,
+      "scheduledRound": 14,
+      "cap": "Rare",
+      "nextCap": "Epic",
+      "enemies": [
+        {
+          "name": "Tyrant Guard",
+          "count": 1,
+          "character": true,
+          "faction": "Tyranids"
+        },
+        {
+          "name": "Hormagaunt",
+          "count": 4,
+          "character": false,
+          "faction": "Tyranids"
+        },
+        {
+          "name": "Termagant",
+          "count": 4,
+          "character": false,
+          "faction": "Tyranids"
+        },
+        {
+          "name": "Ripper Swarm",
+          "count": 2,
+          "character": false,
+          "faction": "Tyranids"
+        }
+      ],
+      "clone": false,
+      "cloneHealthPercent": null,
+      "pickups": [
+        "Shield",
+        "Tech-Priest Enginseer"
+      ],
+      "medalReward": null,
+      "capReward": 15
+    },
+    {
+      "wave": 8,
+      "scheduledRound": 16,
+      "cap": "Epic",
+      "nextCap": null,
+      "enemies": [
+        {
+          "name": "Thutmose",
+          "count": 1,
+          "character": true,
+          "faction": "Necrons"
+        },
+        {
+          "name": "Imospekh",
+          "count": 1,
+          "character": true,
+          "faction": "Necrons"
+        },
+        {
+          "name": "Necron Warrior",
+          "count": 3,
+          "character": false,
+          "faction": "Necrons"
+        },
+        {
+          "name": "Deathmark",
+          "count": 3,
+          "character": false,
+          "faction": "Necrons"
+        }
+      ],
+      "clone": false,
+      "cloneHealthPercent": null,
+      "pickups": [
+        "Damage"
+      ],
+      "medalReward": null,
+      "capReward": 0
+    },
+    {
+      "wave": 9,
+      "scheduledRound": 18,
+      "cap": "Epic",
+      "nextCap": null,
+      "enemies": [
+        {
+          "name": "Maladus",
+          "count": 1,
+          "character": true,
+          "faction": "Death Guard"
+        },
+        {
+          "name": "Rotbone",
+          "count": 1,
+          "character": true,
+          "faction": "Death Guard"
+        },
+        {
+          "name": "Poxwalker",
+          "count": 4,
+          "character": false,
+          "faction": "Death Guard"
+        },
+        {
+          "name": "Plague Marine",
+          "count": 3,
+          "character": false,
+          "faction": "Death Guard"
+        }
+      ],
+      "clone": false,
+      "cloneHealthPercent": null,
+      "pickups": [
+        "Armour",
+        "Reinforcement"
+      ],
+      "medalReward": "20 event points",
+      "capReward": 0
+    },
+    {
+      "wave": 10,
+      "scheduledRound": 20,
+      "cap": "Epic",
+      "nextCap": "Legendary",
+      "enemies": [
+        {
+          "name": "Macer",
+          "count": 1,
+          "character": true,
+          "faction": "World Eaters"
+        },
+        {
+          "name": "Berzerker",
+          "count": 7,
+          "character": false,
+          "faction": "World Eaters"
+        }
+      ],
+      "clone": false,
+      "cloneHealthPercent": null,
+      "pickups": [
+        "Full heal",
+        "Tech-Priest Enginseer"
+      ],
+      "medalReward": null,
+      "capReward": 15
+    },
+    {
+      "wave": 11,
+      "scheduledRound": 22,
+      "cap": "Legendary",
+      "nextCap": null,
+      "enemies": [
+        {
+          "name": "Wraithguard",
+          "count": 1,
+          "character": false,
+          "faction": "Aeldari"
+        },
+        {
+          "name": "Lhykhis",
+          "count": 1,
+          "character": true,
+          "faction": "Aeldari"
+        },
+        {
+          "name": "Harlequin Player",
+          "count": 4,
+          "character": false,
+          "faction": "Aeldari"
+        },
+        {
+          "name": "Guardian",
+          "count": 4,
+          "character": false,
+          "faction": "Aeldari"
+        }
+      ],
+      "clone": false,
+      "cloneHealthPercent": null,
+      "pickups": [
+        "+2 hits",
+        "Reactivate ability"
+      ],
+      "medalReward": "3 Legendary XP books",
+      "capReward": 0
+    },
+    {
+      "wave": 12,
+      "scheduledRound": 24,
+      "cap": "Legendary",
+      "nextCap": null,
+      "enemies": [
+        {
+          "name": "Purestrain Genestealer",
+          "count": 4,
+          "character": false,
+          "faction": "Genestealer Cults"
+        },
+        {
+          "name": "Isaak",
+          "count": 1,
+          "character": true,
+          "faction": "Genestealer Cults"
+        },
+        {
+          "name": "The Patermine",
+          "count": 1,
+          "character": true,
+          "faction": "Genestealer Cults"
+        },
+        {
+          "name": "Aberrant Hypermorph",
+          "count": 2,
+          "character": false,
+          "faction": "Genestealer Cults"
+        }
+      ],
+      "clone": false,
+      "cloneHealthPercent": null,
+      "pickups": [
+        "Electro-priest"
+      ],
+      "medalReward": null,
+      "capReward": 0
+    },
+    {
+      "wave": 13,
+      "scheduledRound": 26,
+      "cap": "Legendary",
+      "nextCap": null,
+      "enemies": [
+        {
+          "name": "Snotflogga",
+          "count": 1,
+          "character": true,
+          "faction": "Orks"
+        },
+        {
+          "name": "Zapspitta",
+          "count": 1,
+          "character": true,
+          "faction": "Orks"
+        },
+        {
+          "name": "Ork Boy",
+          "count": 2,
+          "character": false,
+          "faction": "Orks"
+        },
+        {
+          "name": "Grot Tank",
+          "count": 5,
+          "character": false,
+          "faction": "Orks"
+        },
+        {
+          "name": "Stormboy",
+          "count": 3,
+          "character": false,
+          "faction": "Orks"
+        }
+      ],
+      "clone": false,
+      "cloneHealthPercent": null,
+      "pickups": [
+        "Damage",
+        "Reinforcement"
+      ],
+      "medalReward": "1 Mythic XP book",
+      "capReward": 0
+    },
+    {
+      "wave": 14,
+      "scheduledRound": 28,
+      "cap": "Legendary",
+      "nextCap": "Mythic",
+      "enemies": [
+        {
+          "name": "Aleph-Null",
+          "count": 1,
+          "character": true,
+          "faction": "Necrons"
+        },
+        {
+          "name": "Makhotep",
+          "count": 1,
+          "character": true,
+          "faction": "Necrons"
+        },
+        {
+          "name": "Ophydian Destroyer",
+          "count": 1,
+          "character": false,
+          "faction": "Necrons"
+        },
+        {
+          "name": "Deathmark",
+          "count": 7,
+          "character": false,
+          "faction": "Necrons"
+        },
+        {
+          "name": "Anuphet",
+          "count": 1,
+          "character": true,
+          "faction": "Necrons"
+        }
+      ],
+      "clone": false,
+      "cloneHealthPercent": null,
+      "pickups": [
+        "Full heal",
+        "Tech-Priest Enginseer"
+      ],
+      "medalReward": null,
+      "capReward": 15
+    },
+    {
+      "wave": 15,
+      "scheduledRound": 30,
+      "cap": "Mythic",
+      "nextCap": null,
+      "enemies": [
+        {
+          "name": "Scarab Occult Terminator",
+          "count": 2,
+          "character": false,
+          "faction": "Thousand Sons"
+        },
+        {
+          "name": "Rubric Marine",
+          "count": 2,
+          "character": false,
+          "faction": "Thousand Sons"
+        },
+        {
+          "name": "Pink Horror",
+          "count": 4,
+          "character": false,
+          "faction": "Thousand Sons"
+        },
+        {
+          "name": "Sekhetar",
+          "count": 1,
+          "character": true,
+          "faction": "Thousand Sons"
+        },
+        {
+          "name": "Ahriman",
+          "count": 1,
+          "character": true,
+          "faction": "Thousand Sons"
+        }
+      ],
+      "clone": false,
+      "cloneHealthPercent": null,
+      "pickups": [
+        "+4 melee hits",
+        "Reinforcement"
+      ],
+      "medalReward": null,
+      "capReward": 0
+    },
+    {
+      "wave": 16,
+      "scheduledRound": 32,
+      "cap": "Mythic",
+      "nextCap": null,
+      "enemies": [],
+      "clone": true,
+      "cloneHealthPercent": 80,
+      "pickups": [
+        "Resurrection"
+      ],
+      "medalReward": null,
+      "capReward": 0
+    },
+    {
+      "wave": 17,
+      "scheduledRound": 34,
+      "cap": "Mythic",
+      "nextCap": null,
+      "enemies": [
+        {
+          "name": "Stealth Battlesuit",
+          "count": 4,
+          "character": false,
+          "faction": "T’au Empire"
+        },
+        {
+          "name": "Sho'syl",
+          "count": 1,
+          "character": true,
+          "faction": "T’au Empire"
+        },
+        {
+          "name": "Re'vas",
+          "count": 1,
+          "character": true,
+          "faction": "T’au Empire"
+        },
+        {
+          "name": "Shield Drone",
+          "count": 2,
+          "character": false,
+          "faction": "T’au Empire"
+        },
+        {
+          "name": "Fire Warrior",
+          "count": 4,
+          "character": false,
+          "faction": "T’au Empire"
+        }
+      ],
+      "clone": false,
+      "cloneHealthPercent": null,
+      "pickups": [
+        "Reactivate ability",
+        "Electro-priest"
+      ],
+      "medalReward": null,
+      "capReward": 0
+    },
+    {
+      "wave": 18,
+      "scheduledRound": 36,
+      "cap": "Mythic",
+      "nextCap": null,
+      "enemies": [
+        {
+          "name": "Angrax",
+          "count": 1,
+          "character": true,
+          "faction": "Black Legion"
+        },
+        {
+          "name": "Haarken",
+          "count": 1,
+          "character": true,
+          "faction": "Black Legion"
+        },
+        {
+          "name": "Abaddon",
+          "count": 1,
+          "character": true,
+          "faction": "Black Legion"
+        },
+        {
+          "name": "Bloodletter",
+          "count": 3,
+          "character": false,
+          "faction": "Black Legion"
+        },
+        {
+          "name": "Havoc",
+          "count": 3,
+          "character": false,
+          "faction": "Black Legion"
+        }
+      ],
+      "clone": false,
+      "cloneHealthPercent": null,
+      "pickups": [
+        "Reinforcement"
+      ],
+      "medalReward": null,
+      "capReward": 0
+    },
+    {
+      "wave": 19,
+      "scheduledRound": 38,
+      "cap": "Mythic",
+      "nextCap": null,
+      "enemies": [
+        {
+          "name": "Khârn",
+          "count": 1,
+          "character": true,
+          "faction": "World Eaters"
+        },
+        {
+          "name": "Tarvakh",
+          "count": 1,
+          "character": true,
+          "faction": "World Eaters"
+        },
+        {
+          "name": "Azkor",
+          "count": 1,
+          "character": true,
+          "faction": "World Eaters"
+        },
+        {
+          "name": "Wrask",
+          "count": 1,
+          "character": true,
+          "faction": "World Eaters"
+        },
+        {
+          "name": "Berzerker",
+          "count": 6,
+          "character": false,
+          "faction": "World Eaters"
+        }
+      ],
+      "clone": false,
+      "cloneHealthPercent": null,
+      "pickups": [
+        "Full heal"
+      ],
+      "medalReward": null,
+      "capReward": 0
+    },
+    {
+      "wave": 20,
+      "scheduledRound": 41,
+      "cap": "Mythic",
+      "nextCap": null,
+      "enemies": [
+        {
+          "name": "Necron Warrior",
+          "count": 6,
+          "character": false,
+          "faction": "Necrons"
+        },
+        {
+          "name": "Ophydian Destroyer",
+          "count": 6,
+          "character": false,
+          "faction": "Necrons"
+        }
+      ],
+      "clone": false,
+      "cloneHealthPercent": null,
+      "pickups": [],
+      "medalReward": null,
+      "capReward": 0
+    }
+  ],
+  "missions": {
+    "free": [
+      {
+        "number": 1,
+        "tasks": [
+          "Play 1 Survival battle"
+        ],
+        "points": 76,
+        "cogs": 0
+      },
+      {
+        "number": 2,
+        "tasks": [
+          "Defeat 50 enemies with Imperial units"
+        ],
+        "points": 76,
+        "cogs": 0
+      },
+      {
+        "number": 3,
+        "tasks": [
+          "Defeat 15 waves in wave-based modes"
+        ],
+        "points": 76,
+        "cogs": 0
+      },
+      {
+        "number": 4,
+        "tasks": [
+          "Restore 5,000 Health in battle"
+        ],
+        "points": 76,
+        "cogs": 0
+      },
+      {
+        "number": 5,
+        "tasks": [
+          "Defeat 75 enemies with Imperial units"
+        ],
+        "points": 76,
+        "cogs": 0
+      },
+      {
+        "number": 6,
+        "tasks": [
+          "Play 1 Survival battle"
+        ],
+        "points": 76,
+        "cogs": 0
+      },
+      {
+        "number": 7,
+        "tasks": [
+          "Defeat 100 enemies"
+        ],
+        "points": 76,
+        "cogs": 0
+      },
+      {
+        "number": 8,
+        "tasks": [
+          "Restore 10,000 Health in battle"
+        ],
+        "points": 76,
+        "cogs": 0
+      },
+      {
+        "number": 9,
+        "tasks": [
+          "Deal 4,250 ability damage"
+        ],
+        "points": 76,
+        "cogs": 0
+      },
+      {
+        "number": 10,
+        "tasks": [
+          "Deal 10,000 damage",
+          "Play 1 Survival battle"
+        ],
+        "points": 76,
+        "cogs": 0
+      },
+      {
+        "number": 11,
+        "tasks": [
+          "Deal 12,500 ability damage"
+        ],
+        "points": 76,
+        "cogs": 0
+      },
+      {
+        "number": 12,
+        "tasks": [
+          "Overkill 75 enemies"
+        ],
+        "points": 76,
+        "cogs": 0
+      },
+      {
+        "number": 13,
+        "tasks": [
+          "Deal 25,000 ability damage"
+        ],
+        "points": 76,
+        "cogs": 0
+      },
+      {
+        "number": 14,
+        "tasks": [
+          "Restore 15,000 Health in battle"
+        ],
+        "points": 76,
+        "cogs": 0
+      },
+      {
+        "number": 15,
+        "tasks": [
+          "Deal 50,000 damage",
+          "Play 1 Survival battle"
+        ],
+        "points": 76,
+        "cogs": 0
+      },
+      {
+        "number": 16,
+        "tasks": [
+          "Defeat 125 enemies with Imperial units"
+        ],
+        "points": 76,
+        "cogs": 0
+      },
+      {
+        "number": 17,
+        "tasks": [
+          "Deal 63,000 ability damage"
+        ],
+        "points": 76,
+        "cogs": 0
+      },
+      {
+        "number": 18,
+        "tasks": [
+          "Defeat 15 waves in wave-based modes"
+        ],
+        "points": 76,
+        "cogs": 0
+      },
+      {
+        "number": 19,
+        "tasks": [
+          "Deal 90,000 ability damage"
+        ],
+        "points": 76,
+        "cogs": 0
+      },
+      {
+        "number": 20,
+        "tasks": [
+          "Deal 150,000 damage"
+        ],
+        "points": 76,
+        "cogs": 0
+      }
+    ],
+    "daily": [
+      {
+        "number": 1,
+        "tasks": [
+          "Defeat 75 enemies"
+        ],
+        "points": 70,
+        "cogs": 0
+      },
+      {
+        "number": 2,
+        "tasks": [
+          "Defeat 15 enemies from higher elevation"
+        ],
+        "points": 70,
+        "cogs": 0
+      },
+      {
+        "number": 3,
+        "tasks": [
+          "Use abilities 12 times with Imperial units"
+        ],
+        "points": 70,
+        "cogs": 0
+      },
+      {
+        "number": 4,
+        "tasks": [
+          "Defeat 20 enemies with Imperial units"
+        ],
+        "points": 70,
+        "cogs": 0
+      },
+      {
+        "number": 5,
+        "tasks": [
+          "Overkill 20 enemies"
+        ],
+        "points": 70,
+        "cogs": 0
+      },
+      {
+        "number": 6,
+        "tasks": [
+          "Traverse 300 hexes with your characters"
+        ],
+        "points": 75,
+        "cogs": 0
+      },
+      {
+        "number": 7,
+        "tasks": [
+          "Summon 25 units in battle"
+        ],
+        "points": 75,
+        "cogs": 0
+      }
+    ],
+    "premium": [
+      {
+        "number": 1,
+        "tasks": [
+          "Defeat 30 Xenos enemies",
+          "Defeat 15 Chaos enemies"
+        ],
+        "points": 100,
+        "cogs": 50
+      },
+      {
+        "number": 2,
+        "tasks": [
+          "Defeat 40 Xenos enemies",
+          "Defeat 20 Chaos enemies"
+        ],
+        "points": 100,
+        "cogs": 50
+      },
+      {
+        "number": 3,
+        "tasks": [
+          "Defeat 50 Xenos enemies",
+          "Defeat 25 Chaos enemies"
+        ],
+        "points": 100,
+        "cogs": 50
+      },
+      {
+        "number": 4,
+        "tasks": [
+          "Defeat 60 Xenos enemies",
+          "Defeat 30 Chaos enemies"
+        ],
+        "points": 100,
+        "cogs": 50
+      },
+      {
+        "number": 5,
+        "tasks": [
+          "Defeat 70 Xenos enemies",
+          "Defeat 35 Chaos enemies"
+        ],
+        "points": 100,
+        "cogs": 50
+      },
+      {
+        "number": 6,
+        "tasks": [
+          "Defeat 80 Xenos enemies",
+          "Defeat 40 Chaos enemies"
+        ],
+        "points": 100,
+        "cogs": 50
+      },
+      {
+        "number": 7,
+        "tasks": [
+          "Defeat 90 Xenos enemies",
+          "Defeat 45 Chaos enemies"
+        ],
+        "points": 100,
+        "cogs": 50
+      },
+      {
+        "number": 8,
+        "tasks": [
+          "Defeat 100 Xenos enemies",
+          "Defeat 50 Chaos enemies"
+        ],
+        "points": 100,
+        "cogs": 50
+      },
+      {
+        "number": 9,
+        "tasks": [
+          "Defeat 110 Xenos enemies",
+          "Defeat 55 Chaos enemies"
+        ],
+        "points": 100,
+        "cogs": 50
+      },
+      {
+        "number": 10,
+        "tasks": [
+          "Defeat 120 Xenos enemies",
+          "Defeat 60 Chaos enemies"
+        ],
+        "points": 100,
+        "cogs": 50
+      }
+    ]
+  },
+  "milestones": [
+    {
+      "points": 100,
+      "cogs": 30,
+      "reward": "30 Cogs"
+    },
+    {
+      "points": 205,
+      "cogs": 40,
+      "reward": "40 Cogs"
+    },
+    {
+      "points": 315,
+      "cogs": 55,
+      "reward": "55 Cogs"
+    },
+    {
+      "points": 430,
+      "cogs": 60,
+      "reward": "60 Cogs"
+    },
+    {
+      "points": 550,
+      "cogs": 65,
+      "reward": "65 Cogs"
+    },
+    {
+      "points": 675,
+      "cogs": 70,
+      "reward": "70 Cogs"
+    },
+    {
+      "points": 805,
+      "cogs": 75,
+      "reward": "75 Cogs"
+    },
+    {
+      "points": 940,
+      "cogs": 80,
+      "reward": "80 Cogs"
+    },
+    {
+      "points": 1080,
+      "cogs": 85,
+      "reward": "85 Cogs"
+    },
+    {
+      "points": 1225,
+      "cogs": 90,
+      "reward": "90 Cogs"
+    },
+    {
+      "points": 1375,
+      "cogs": 95,
+      "reward": "95 Cogs"
+    },
+    {
+      "points": 1530,
+      "cogs": 100,
+      "reward": "100 Cogs"
+    },
+    {
+      "points": 1690,
+      "cogs": 105,
+      "reward": "105 Cogs"
+    },
+    {
+      "points": 1860,
+      "cogs": 110,
+      "reward": "110 Cogs"
+    },
+    {
+      "points": 2040,
+      "cogs": 115,
+      "reward": "115 Cogs"
+    },
+    {
+      "points": 2240,
+      "cogs": 120,
+      "reward": "120 Cogs"
+    },
+    {
+      "points": 2465,
+      "cogs": 125,
+      "reward": "125 Cogs"
+    },
+    {
+      "points": 2715,
+      "cogs": 130,
+      "reward": "130 Cogs"
+    },
+    {
+      "points": 2990,
+      "cogs": 135,
+      "reward": "135 Cogs"
+    },
+    {
+      "points": 3290,
+      "cogs": 140,
+      "reward": "140 Cogs"
+    },
+    {
+      "points": 3620,
+      "cogs": 145,
+      "reward": "145 Cogs"
+    },
+    {
+      "points": 3980,
+      "cogs": 150,
+      "reward": "150 Cogs"
+    },
+    {
+      "points": 4400,
+      "cogs": 0,
+      "reward": "1 Requisition Order"
+    },
+    {
+      "points": 5000,
+      "cogs": 0,
+      "reward": "100 Energy"
+    }
+  ],
+  "crates": [
+    {
+      "number": 1,
+      "cost": 40,
+      "totalCost": 40,
+      "shards": 5,
+      "totalShards": 5,
+      "coins": [
+        600,
+        660
+      ],
+      "totalCoins": [
+        600,
+        660
+      ],
+      "theme": false
+    },
+    {
+      "number": 2,
+      "cost": 45,
+      "totalCost": 85,
+      "shards": 5,
+      "totalShards": 10,
+      "coins": [
+        800,
+        880
+      ],
+      "totalCoins": [
+        1400,
+        1540
+      ],
+      "theme": false
+    },
+    {
+      "number": 3,
+      "cost": 50,
+      "totalCost": 135,
+      "shards": 5,
+      "totalShards": 15,
+      "coins": [
+        900,
+        990
+      ],
+      "totalCoins": [
+        2300,
+        2530
+      ],
+      "theme": false
+    },
+    {
+      "number": 4,
+      "cost": 55,
+      "totalCost": 190,
+      "shards": 5,
+      "totalShards": 20,
+      "coins": [
+        1000,
+        1100
+      ],
+      "totalCoins": [
+        3300,
+        3630
+      ],
+      "theme": false
+    },
+    {
+      "number": 5,
+      "cost": 60,
+      "totalCost": 250,
+      "shards": 5,
+      "totalShards": 25,
+      "coins": [
+        1300,
+        1430
+      ],
+      "totalCoins": [
+        4600,
+        5060
+      ],
+      "theme": false
+    },
+    {
+      "number": 6,
+      "cost": 65,
+      "totalCost": 315,
+      "shards": 5,
+      "totalShards": 30,
+      "coins": [
+        1500,
+        1650
+      ],
+      "totalCoins": [
+        6100,
+        6710
+      ],
+      "theme": false
+    },
+    {
+      "number": 7,
+      "cost": 70,
+      "totalCost": 385,
+      "shards": 5,
+      "totalShards": 35,
+      "coins": [
+        1800,
+        1980
+      ],
+      "totalCoins": [
+        7900,
+        8690
+      ],
+      "theme": false
+    },
+    {
+      "number": 8,
+      "cost": 75,
+      "totalCost": 460,
+      "shards": 5,
+      "totalShards": 40,
+      "coins": [
+        2100,
+        2310
+      ],
+      "totalCoins": [
+        10000,
+        11000
+      ],
+      "theme": false
+    },
+    {
+      "number": 9,
+      "cost": 80,
+      "totalCost": 540,
+      "shards": 5,
+      "totalShards": 45,
+      "coins": [
+        2500,
+        2750
+      ],
+      "totalCoins": [
+        12500,
+        13750
+      ],
+      "theme": false
+    },
+    {
+      "number": 10,
+      "cost": 85,
+      "totalCost": 625,
+      "shards": 5,
+      "totalShards": 50,
+      "coins": [
+        3000,
+        3300
+      ],
+      "totalCoins": [
+        15500,
+        17050
+      ],
+      "theme": false
+    },
+    {
+      "number": 11,
+      "cost": 90,
+      "totalCost": 715,
+      "shards": 5,
+      "totalShards": 55,
+      "coins": [
+        3600,
+        3960
+      ],
+      "totalCoins": [
+        19100,
+        21010
+      ],
+      "theme": false
+    },
+    {
+      "number": 12,
+      "cost": 95,
+      "totalCost": 810,
+      "shards": 5,
+      "totalShards": 60,
+      "coins": [
+        4400,
+        4840
+      ],
+      "totalCoins": [
+        23500,
+        25850
+      ],
+      "theme": false
+    },
+    {
+      "number": 13,
+      "cost": 100,
+      "totalCost": 910,
+      "shards": 5,
+      "totalShards": 65,
+      "coins": [
+        5300,
+        5830
+      ],
+      "totalCoins": [
+        28800,
+        31680
+      ],
+      "theme": false
+    },
+    {
+      "number": 14,
+      "cost": 105,
+      "totalCost": 1015,
+      "shards": 5,
+      "totalShards": 70,
+      "coins": [
+        6300,
+        6930
+      ],
+      "totalCoins": [
+        35100,
+        38610
+      ],
+      "theme": false
+    },
+    {
+      "number": 15,
+      "cost": 110,
+      "totalCost": 1125,
+      "shards": 5,
+      "totalShards": 75,
+      "coins": [
+        7500,
+        8250
+      ],
+      "totalCoins": [
+        42600,
+        46860
+      ],
+      "theme": false
+    },
+    {
+      "number": 16,
+      "cost": 115,
+      "totalCost": 1240,
+      "shards": 5,
+      "totalShards": 80,
+      "coins": [
+        9000,
+        9900
+      ],
+      "totalCoins": [
+        51600,
+        56760
+      ],
+      "theme": false
+    },
+    {
+      "number": 17,
+      "cost": 120,
+      "totalCost": 1360,
+      "shards": 6,
+      "totalShards": 86,
+      "coins": [
+        10800,
+        11880
+      ],
+      "totalCoins": [
+        62400,
+        68640
+      ],
+      "theme": false
+    },
+    {
+      "number": 18,
+      "cost": 125,
+      "totalCost": 1485,
+      "shards": 7,
+      "totalShards": 93,
+      "coins": [
+        12500,
+        13750
+      ],
+      "totalCoins": [
+        74900,
+        82390
+      ],
+      "theme": false
+    },
+    {
+      "number": 19,
+      "cost": 130,
+      "totalCost": 1615,
+      "shards": 8,
+      "totalShards": 101,
+      "coins": [
+        15000,
+        16500
+      ],
+      "totalCoins": [
+        89900,
+        98890
+      ],
+      "theme": false
+    },
+    {
+      "number": 20,
+      "cost": 140,
+      "totalCost": 1755,
+      "shards": 9,
+      "totalShards": 110,
+      "coins": [
+        17500,
+        19250
+      ],
+      "totalCoins": [
+        107400,
+        118140
+      ],
+      "theme": false
+    },
+    {
+      "number": 21,
+      "cost": 150,
+      "totalCost": 1905,
+      "shards": 10,
+      "totalShards": 120,
+      "coins": [
+        21500,
+        23650
+      ],
+      "totalCoins": [
+        128900,
+        141790
+      ],
+      "theme": false
+    },
+    {
+      "number": 22,
+      "cost": 160,
+      "totalCost": 2065,
+      "shards": 11,
+      "totalShards": 131,
+      "coins": [
+        25000,
+        27500
+      ],
+      "totalCoins": [
+        153900,
+        169290
+      ],
+      "theme": false
+    },
+    {
+      "number": 23,
+      "cost": 170,
+      "totalCost": 2235,
+      "shards": 12,
+      "totalShards": 143,
+      "coins": [
+        31500,
+        34650
+      ],
+      "totalCoins": [
+        185400,
+        203940
+      ],
+      "theme": false
+    },
+    {
+      "number": 24,
+      "cost": 180,
+      "totalCost": 2415,
+      "shards": 13,
+      "totalShards": 156,
+      "coins": [
+        37500,
+        41250
+      ],
+      "totalCoins": [
+        222900,
+        245190
+      ],
+      "theme": false
+    },
+    {
+      "number": 25,
+      "cost": 190,
+      "totalCost": 2605,
+      "shards": 14,
+      "totalShards": 170,
+      "coins": [
+        45000,
+        49500
+      ],
+      "totalCoins": [
+        267900,
+        294690
+      ],
+      "theme": false
+    },
+    {
+      "number": 26,
+      "cost": 205,
+      "totalCost": 2810,
+      "shards": 15,
+      "totalShards": 185,
+      "coins": [
+        50000,
+        55000
+      ],
+      "totalCoins": [
+        317900,
+        349690
+      ],
+      "theme": false
+    },
+    {
+      "number": 27,
+      "cost": 220,
+      "totalCost": 3030,
+      "shards": 15,
+      "totalShards": 200,
+      "coins": [
+        62500,
+        68750
+      ],
+      "totalCoins": [
+        380400,
+        418440
+      ],
+      "theme": false
+    },
+    {
+      "number": 28,
+      "cost": 235,
+      "totalCost": 3265,
+      "shards": 15,
+      "totalShards": 215,
+      "coins": [
+        75000,
+        82500
+      ],
+      "totalCoins": [
+        455400,
+        500940
+      ],
+      "theme": false
+    },
+    {
+      "number": 29,
+      "cost": 255,
+      "totalCost": 3520,
+      "shards": 15,
+      "totalShards": 230,
+      "coins": [
+        85000,
+        93500
+      ],
+      "totalCoins": [
+        540400,
+        594440
+      ],
+      "theme": false
+    },
+    {
+      "number": 30,
+      "cost": 280,
+      "totalCost": 3800,
+      "shards": 20,
+      "totalShards": 250,
+      "coins": [
+        100000,
+        110000
+      ],
+      "totalCoins": [
+        640400,
+        704440
+      ],
+      "theme": true
+    },
+    {
+      "number": 31,
+      "cost": 350,
+      "totalCost": 4150,
+      "shards": 25,
+      "totalShards": 275,
+      "coins": [
+        115000,
+        126500
+      ],
+      "totalCoins": [
+        755400,
+        830940
+      ],
+      "theme": false
+    },
+    {
+      "number": 32,
+      "cost": 450,
+      "totalCost": 4600,
+      "shards": 30,
+      "totalShards": 305,
+      "coins": [
+        130000,
+        143000
+      ],
+      "totalCoins": [
+        885400,
+        973940
+      ],
+      "theme": false
+    },
+    {
+      "number": 33,
+      "cost": 600,
+      "totalCost": 5200,
+      "shards": 35,
+      "totalShards": 340,
+      "coins": [
+        145000,
+        159500
+      ],
+      "totalCoins": [
+        1030400,
+        1133440
+      ],
+      "theme": false
+    },
+    {
+      "number": 34,
+      "cost": 800,
+      "totalCost": 6000,
+      "shards": 40,
+      "totalShards": 380,
+      "coins": [
+        160000,
+        176000
+      ],
+      "totalCoins": [
+        1190400,
+        1309440
+      ],
+      "theme": false
+    },
+    {
+      "number": 35,
+      "cost": 1000,
+      "totalCost": 7000,
+      "shards": 50,
+      "totalShards": 430,
+      "coins": [
+        185000,
+        203500
+      ],
+      "totalCoins": [
+        1375400,
+        1512940
+      ],
+      "theme": false
+    }
+  ],
+  "againstTheTide": [
+    {
+      "tier": "low",
+      "cogs": [
+        {
+          "waves": 50,
+          "cogs": 50
+        },
+        {
+          "waves": 125,
+          "cogs": 80
+        }
+      ],
+      "relicWaves": null
+    },
+    {
+      "tier": "mid",
+      "cogs": [
+        {
+          "waves": 60,
+          "cogs": 50
+        },
+        {
+          "waves": 155,
+          "cogs": 80
+        }
+      ],
+      "relicWaves": null
+    },
+    {
+      "tier": "high",
+      "cogs": [
+        {
+          "waves": 110,
+          "cogs": 50
+        },
+        {
+          "waves": 250,
+          "cogs": 80
+        }
+      ],
+      "relicWaves": 385
+    }
+  ]
+}

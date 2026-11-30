@@ -1,5 +1,6 @@
 ---
 import { currentGuildRaidSeason } from "../data/guildRaid";
+import { machineSpiritResurgent } from "../data/news";
 ---
 
 <header class="site-header" data-ga4-nav-location="header">
@@ -204,8 +205,8 @@ import { currentGuildRaidSeason } from "../data/guildRaid";
           </div>
           <div class="submenu-menu" id="news-menu">
             <a href="/news/" data-ga4-nav-section="news">All News</a>
+            <a href={machineSpiritResurgent.href} data-ga4-nav-section="news">{machineSpiritResurgent.title}</a>
             <a href="/news/game-update-1-44/" data-ga4-nav-section="news">Game Update 1.44</a>
-            <a href="/news/skull-harvest/" data-ga4-nav-section="news">Skull Harvest</a>
           </div>
         </div>
       </div>

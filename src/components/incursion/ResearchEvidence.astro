@@ -7,14 +7,14 @@ const uploadCount = research.creators.reduce((total, creator) => total + creator
 <section class="guide-panel" id="research" aria-labelledby="research-heading">
   <div class="research-title">
     <h2 id="research-heading">Why We Recommend These Teams</h2>
-    <p class="research-count">{research.creators.length} creators <span aria-hidden="true">·</span> {uploadCount} uploads</p>
+    {research.creators.length > 0 && <p class="research-count">{research.evidenceLabel ?? `${research.creators.length} ${research.creators.length === 1 ? 'creator' : 'creators'} · ${uploadCount} uploads`}</p>}
   </div>
   <p class="section-intro">{research.summary}</p>
   <ul class="findings">{research.findings.map((finding) => <li>{finding}</li>)}</ul>
   <div class="evidence-grid">
     {research.creators.map((creator) => (
       <article id={`evidence-${creator.id}`} aria-labelledby={`creator-${creator.id}`}>
-        <header><h3 id={`creator-${creator.id}`}>{creator.name}</h3><span>{creator.uploads} {creator.uploads === 1 ? "upload" : "uploads"}</span></header>
+        <header><h3 id={`creator-${creator.id}`}>{creator.name}</h3><span>{creator.evidenceLabel ?? `${creator.uploads} ${creator.uploads === 1 ? "upload" : "uploads"}`}</span></header>
         <p class="tiers">{creator.tiers}</p>
         <p class="supports">Supports: {creator.supports}</p>
         <p>{creator.observation}</p>
@@ -31,7 +31,7 @@ const uploadCount = research.creators.reduce((total, creator) => total + creator
   {research.reports?.length ? (
     <div class="community-reports">
       <h3>Community Reports &amp; Flex Options</h3>
-      <p>These written player reports add options beyond the reviewed videos. Their teams and tiers are self-reported.</p>
+      <p>{research.reportsIntroduction ?? 'These written player reports add options beyond the reviewed videos. Their teams and tiers are self-reported.'}</p>
       <div class="evidence-grid">
         {research.reports.map((report) => (
           <article>

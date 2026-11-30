@@ -68,7 +68,7 @@ Because your Machine of War choice is locked for the event, it is worth reviewin
         const guide=incursionGuides.find(guide=>guide.slug===machine.slug);
         return <a class="machine-guide-link" href={machineHref(machine)}>
           <img class="machine-portrait" src={machine.portrait.src} width={machine.portrait.width} height={machine.portrait.height} alt={`${machine.name} portrait`} loading="lazy" />
-          <div class="machine-card-copy"><span class="machine-faction">{machine.faction}</span><h3>{machine.name} <span aria-hidden="true">→</span></h3><div class="card-rating"><span>My Rating</span><MachineRating rating={machine.rating} /></div><p>{machine.verdict}</p><span class="profile-label">{guide ? 'Abilities + Unlock Guide' : 'Explore abilities'}</span></div>
+          <div class="machine-card-copy"><span class="machine-faction">{machine.faction}</span><h3>{machine.name} <span aria-hidden="true">→</span></h3><div class="card-rating"><span>My Rating</span><MachineRating rating={machine.rating} /></div><p>{machine.verdict}</p><span class="profile-label">{guide?.draft ? 'Abilities + Draft Unlock Guide' : guide ? 'Abilities + Unlock Guide' : 'Explore abilities'}</span></div>
         </a>;
       })}
     </div>

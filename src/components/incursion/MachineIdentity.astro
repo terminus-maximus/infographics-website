@@ -5,8 +5,8 @@ import MachineRating from './MachineRating.astro';
 import { machineRatingSource } from '../../lib/machines.mjs';
 import { getInfographicRevision } from '../../lib/infographicDates';
 import { readableDate } from '../../lib/heroes.mjs';
-interface Props { machine: Machine; hasGuide: boolean; }
-const { machine, hasGuide } = Astro.props;
+interface Props { machine: Machine; hasGuide: boolean; hasInfographic?: boolean; }
+const { machine, hasGuide, hasInfographic = hasGuide } = Astro.props;
 const revision = getInfographicRevision(machineRatingSource);
 ---
 <header class="hero-identity machine-identity">
@@ -29,6 +29,7 @@ const revision = getInfographicRevision(machineRatingSource);
 </div>
 <nav class="machine-jump-links" aria-label="On this page">
   <a href="#abilities">Abilities</a>
-  {hasGuide && <><a href="#unlock-guide">Unlock infographic</a><a href="#strategies">Unlock strategies</a></>}
+  {hasInfographic && <a href="#unlock-guide">Unlock infographic</a>}
+  {hasGuide && <a href="#strategies">Unlock strategies</a>}
   <a href="/incursion-mow/#machines">All Machines of War</a>
 </nav>

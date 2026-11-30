@@ -31,15 +31,16 @@ export interface IncursionStrategy {
   principle: string;
   explanation: string;
   evidence: string;
-  evidenceCreator: string;
+  evidenceCreator?: string;
   caveat?: string;
-  otherOptions?: { ids: IncursionCharacterId[]; note: string };
+  otherOptions?: { ids: IncursionCharacterId[]; note: string; label?: string };
 }
 
 export interface IncursionCreator {
   id: string;
   name: string;
   uploads: number;
+  evidenceLabel?: string;
   tiers: string;
   supports: string;
   observation: string;
@@ -61,7 +62,8 @@ export interface IncursionStageTip {
   stage: number;
   title: string;
   advice: string;
-  link: GuideLink;
+  link?: GuideLink;
+  additionalLinks?: GuideLink[];
   highlighted?: boolean;
 }
 
@@ -75,13 +77,14 @@ export interface IncursionGuide {
   description: string;
   subtitle: string;
   updatedAt: string;
+  draft?: boolean;
   infographic?: InfographicAsset;
   overview: { headline: string; text: string; principles: { title: string; text: string }[] };
   strategies: IncursionStrategy[];
   powerUps: {
     introduction: string;
     comparisonLabel?: string;
-    approaches: { strategyId: string; heading: string; focus: string; text: string; link: GuideLink }[];
+    approaches: { strategyId: string; heading: string; focus: string; text: string; link?: GuideLink }[];
     notes: { name: string; text: string }[];
   };
   rules: { title: string; text: string }[];
@@ -94,9 +97,11 @@ export interface IncursionGuide {
   relatedGuides: GuideLink[];
   research: {
     summary: string;
+    evidenceLabel?: string;
     findings: string[];
     creators: IncursionCreator[];
     reports?: { title: string; text: string; link: GuideLink }[];
+    reportsIntroduction?: string;
     references?: GuideLink[];
     limitations: string;
   };

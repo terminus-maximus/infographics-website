@@ -19,6 +19,7 @@ import StageTips from "./StageTips.astro";
 import type { IncursionGuide } from "../../data/incursion/types";
 import type { Machine } from "../../lib/machine-types";
 import { machineHref } from "../../lib/machines.mjs";
+import { readableDate } from "../../lib/heroes.mjs";
 
 interface Props { machine: Machine; guide?: IncursionGuide }
 const { machine, guide } = Astro.props;
@@ -27,16 +28,18 @@ const breadcrumbs = {'@context':'https://schema.org','@type':'BreadcrumbList',it
 const tocGroups = guide ? [
   { title: "Guide", links: [{ label: "Overview", href: "#overview" }, { label: "Team Strategies", href: "#strategies" }, { label: "Power-Up Priorities", href: "#power-ups" }] },
   { title: "Team Strategies", links: guide.strategies.map((strategy) => ({ label: strategy.name, href: `#${strategy.id}` })) },
-  { title: "Tips & Evidence", links: [{ label: "Rules for Success", href: "#rules" }, ...(guide.stageTips ? [{ label: "Stage-Specific Tips", href: "#stage-tips" }] : []), ...(guide.tierRewards?.length ? [{ label: "Tier Caps & Shard Rewards", href: "#tier-caps-rewards" }] : []), { label: "Creator Evidence", href: "#research" }] },
+  { title: "Tips & Evidence", links: [{ label: "Rules for Success", href: "#rules" }, ...(guide.stageTips ? [{ label: "Stage-Specific Tips", href: "#stage-tips" }] : []), ...(guide.tierRewards?.length ? [{ label: "Tier Caps & Shard Rewards", href: "#tier-caps-rewards" }] : []), { label: "Sources & Evidence", href: "#research" }] },
 ] : [];
 ---
-<Layout title={`${machine.name} Machine of War Guide — Abilities & Rating | Terminus Maximus`} description={`${machine.name}: Active, Passive and Mythic abilities, adjustable levels and promotions, and Terminus Maximus's star rating.${guide ? ' Includes the Incursion unlock infographic and team strategies.' : ''}`}
+<Layout title={guide?.seoTitle ?? `${machine.name} Machine of War Guide — Abilities & Rating | Terminus Maximus`} description={guide?.description ?? `${machine.name}: Active, Passive and Mythic abilities, adjustable levels and promotions, and Terminus Maximus's star rating.`}
   image={guide?.infographic?.src ?? machine.portrait.src} url={`https://terminusmaximus.com${machineHref(machine)}`}>
-  <Fragment slot="head"><script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbs).replace(/</g,'\u003c')} /></Fragment>
+  <Fragment slot="head">{guide?.draft && <meta name="robots" content="noindex, nofollow" />}<script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbs).replace(/</g,'\u003c')} /></Fragment>
   <Header />
   <main class="campaign-page heroes-page incursion-guide mow-profile" id="guide-content">
     <nav class="hero-breadcrumbs" aria-label="Breadcrumb">{trail.map((crumb,index) => <><a href={crumb.url} aria-current={index === trail.length - 1 ? 'page' : undefined}>{crumb.name}</a>{index < trail.length - 1 && <span aria-hidden="true">/</span>}</>)}</nav>
-    <MachineIdentity machine={machine} hasGuide={!!guide} />
+    <MachineIdentity machine={machine} hasGuide={!!guide} hasInfographic={!!guide?.infographic} />
+
+    {guide?.draft && <aside class="guide-draft-note"><strong>Unlock guide draft</strong><span>Updated <time datetime={guide.updatedAt}>{readableDate(guide.updatedAt)}</time> · For review</span><p>{guide.subtitle}</p></aside>}
 
     {guide?.infographic && <div id="unlock-guide"><FeaturedInfographic title={`${machine.name} Unlock Guide`} asset={guide.infographic} /><InfographicUpdated imageSrc={guide.infographic.fullSizeSrc} /></div>}
 
@@ -85,7 +88,7 @@ const tocGroups = guide ? [
 
     {guide.stageTips && <StageTips tips={guide.stageTips} />}
 
-    {guide.tierRewards?.length ? <TierCapsRewards rows={guide.tierRewards} /> : null}
+    {guide.tierRewards?.length ? <TierCapsRewards rows={guide.tierRewards} hasInfographic={!!guide.infographic} /> : null}
 
     <ResearchEvidence research={guide.research} />
 
@@ -99,6 +102,10 @@ const tocGroups = guide ? [
   <Footer />
 </Layout>
 <style>
+  .guide-draft-note { margin: 1.5rem 0; padding: 1rem 1.25rem; border: 1px solid #5b4b1c; border-radius: 8px; background: var(--guide-accent-soft); line-height: 1.7; }
+  .guide-draft-note strong { color: var(--guide-accent); }
+  .guide-draft-note span { display: block; color: var(--guide-muted); font-size: .875rem; }
+  .guide-draft-note p { margin: .5rem 0 0; }
   .hero-guide-note { margin: 0 0 1.5rem; color: var(--guide-muted); font-size: .85rem; line-height: 1.7; }
   .hero-guide-note a { color: var(--guide-accent); text-underline-offset: .2em; }
 </style>

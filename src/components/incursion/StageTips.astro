@@ -16,7 +16,9 @@ const { tips } = Astro.props;
         <summary><span class="stage-number">Battle {stage.stage}</span><span>{stage.title}</span></summary>
         <div class="stage-body">
           <p>{stage.advice}</p>
-          <a href={stage.link.url} target="_blank" rel="noopener noreferrer">{stage.link.label} <span aria-hidden="true">↗</span></a>
+          {(stage.link || stage.additionalLinks?.length) && <div class="stage-links">
+            {[...(stage.link ? [stage.link] : []), ...(stage.additionalLinks ?? [])].map(link => <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label} <span aria-hidden="true">↗</span></a>)}
+          </div>}
         </div>
       </details>
     ))}
@@ -36,5 +38,6 @@ const { tips } = Astro.props;
   .stage-body { padding: 0 1rem 1rem; }
   .stage-body p { margin: 0 0 .75rem; color: var(--guide-muted); font-size: .88rem; line-height: 1.8; }
   .stage-body a { color: var(--guide-accent); font-size: .8rem; text-underline-offset: .2em; }
+  .stage-links { display: flex; flex-wrap: wrap; gap: .65rem 1.25rem; }
   @media (max-width: 480px) { summary span:last-child { display: block; margin-top: .2rem; } }
 </style>
