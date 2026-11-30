@@ -9,7 +9,14 @@ export const boudicariGuide: IncursionGuide = {
   seoTitle: "Boudicari Incursion Unlock Guide | Tacticus | Terminus Maximus",
   description: "Prepare Chaos teams for Boudicari’s December 7 Incursion, with predicted team choices, three-hero battles, Custodes threats, power-ups and shard rewards.",
   subtitle: "Teams to prepare for the December 7 Incursion, based on other Chaos tracks and the available game data. Untested before release.",
-  updatedAt: "2026-11-29", draft: true,
+  updatedAt: "2026-11-29", draft: false,
+  infographic: {
+    src: "/images/web/mow-boudicari.webp",
+    fullSizeSrc: "/images/mow-boudicari.png",
+    thumbnailSrc: "/images/thumbnails/mow-boudicari-thumb.png",
+    width: 700, height: 394,
+    alt: "Boudicari Incursion unlock guide with Chaos teams, flex heroes, tier caps and shard rewards",
+  },
   overview: {
     headline: "Bring Chaos, and have an answer when psykers struggle.",
     text: "For the announced December 7 Incursion, Rotbone / Abraxas / Yazaghor with Archimatos and Ahriman is the first summon team to try. Keep Maladus, Khârn or Wrask ready for maps where Atlacoya or an exposed setup makes the psychic team a bad fit. These are preparation suggestions; there are no released Boudicari Incursion clears to judge them against yet.",

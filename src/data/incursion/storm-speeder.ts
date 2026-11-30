@@ -1,6 +1,6 @@
 import type { IncursionGuide } from "./types";
 import { incursionTierRewards } from "./game-rules";
-import { summonCore, meleeCore, hybridCore, chaosRules, chaosReferences, chaosRelated } from "./chaos";
+import { summonCore, meleeCore, chaosRules, chaosReferences, chaosRelated } from "./chaos";
 
 const discussion = "https://www.reddit.com/r/WH40KTacticus/comments/1rka792/are_hail_strike_da_overpowered/";
 
@@ -9,12 +9,19 @@ export const stormSpeederGuide: IncursionGuide = {
   portrait: "/images/machines/portraits/darkaStormSpeeder.webp",
   title: "Storm Speeder Incursion Unlock Guide",
   seoTitle: "Storm Speeder Incursion Unlock Guide | Tacticus | Terminus Maximus",
-  description: "Chaos team cores for the Storm Speeder Incursion, with Infiltrate priorities, overwatch and Hellblaster tactics, player-reported teams and shard rewards.",
-  subtitle: "Chaos teams against Dark Angels, based on player reports and the track’s enemy rules.",
-  updatedAt: "2026-11-29", draft: true,
+  description: "Chaos teams for the Storm Speeder Incursion, including Terminus Team’s full Legendary and Mythic clears, Infiltrate priorities, Hellblaster tactics and shard rewards.",
+  subtitle: "Chaos teams against Dark Angels, including my own Legendary and Mythic clear team.",
+  updatedAt: "2026-11-30", draft: false,
+  infographic: {
+    src: "/images/web/mow-storm-speeder.webp",
+    fullSizeSrc: "/images/mow-storm-speeder.png",
+    thumbnailSrc: "/images/thumbnails/mow-storm-speeder-thumb.png",
+    width: 700, height: 393,
+    alt: "Storm Speeder Incursion unlock guide with Chaos teams, flex heroes, tier caps and shard rewards",
+  },
   overview: {
     headline: "Get past Overwatch. Have a plan for the plasma.",
-    text: "Start with Rotbone, Abraxas and Yazaghor, then add Archimatos and Ahriman. Give Infiltrate to the hero who needs to cross Overwatch to set up summons. It gets them into position, but they still need to survive the enemy turn. If your Khârn team is stronger, there’s also a reported Legendary I clear with melee, summons and shields.",
+    text: "Start with Rotbone, Abraxas and Yazaghor, then add Archimatos and Ahriman. Give Infiltrate to the hero who needs to cross Overwatch to set up summons. It gets them into position, but they still need to survive the enemy turn. If your Khârn team is stronger, there’s also a reported Legendary I clear with melee, summons and shields. My Terminus Team cleared every Legendary and Mythic stage, but needs a premium Chaos roster.",
     principles: [
       { title: "Know which gun you’re facing", text: "Infiltrators have Overwatch. Hellblasters have range-three plasma, Heavy Weapon and Final Justice. Getting past Overwatch won’t stop a Hellblaster shooting when it dies." },
       { title: "Protect the setup hero", text: "Use Infiltrate on whoever must cross Overwatch. Once they arrive, use summons, cover or shields to help them survive the enemy turn." },
@@ -45,16 +52,16 @@ export const stormSpeederGuide: IncursionGuide = {
       caveat: "Another player reports losing an Infiltrate Khârn after pushing him too far forward. Check firing lanes and Hellblaster death shots even when your melee carry is strong.",
     },
     {
-      id: "summons-sustain", name: "Summons / Sustain", tag: "Inferred alternative",
-      fit: "An option to try without Ahriman or Khârn.",
-      core: hybridCore, coreSummary: "Rotbone + Maladus + Abraxas + Archimatos",
-      featuredFlex: { id: "worldTerminator", label: "Leading fifth · shields" },
-      flex: ["thousTzaangor", "thousTerminator"],
-      flexSummary: "Start with Wrask for shields. Swap him for Yazaghor to strengthen Abraxas’s opening, or try Toth if he’s already built and you need another character who can take hits. You have one fifth slot; change a core hero if you need more room.",
-      principle: "Let summons take the fire.",
-      explanation: "Use Abraxas and Archimatos to draw attacks onto summons while Maladus holds the front. Heal when you get a safe turn and shield exposed heroes with Wrask. This adapts the Biovore hybrid to Dark Angel guns. The extra NPC here is a Plague Marine, so don’t expect Biovore’s Havocs to do the damage.",
-      evidence: "This exact five is a suggestion based on the Biovore team and Storm Speeder reports about summons, healing and shields. A separate psychic team with Toth and no Rotbone is reported at Uncommon II only; it doesn’t prove the same approach works at high tiers.",
-      caveat: "Without Rotbone, stick to tiers your team can survive across several fights. Toth keeps himself going and Wrask gives shields, but neither heals the whole team.",
+      id: "terminus-team", name: "Terminus Team", tag: "Full Legendary + Mythic clears",
+      fit: "Use this if you have these premium Chaos heroes built.",
+      core: ["blackAbaddon", "thousInfernalMaster", "thousAhriman", "deathRotbone", "worldTerminator"],
+      coreSummary: "Abaddon + Abraxas + Ahriman + Rotbone + Wrask",
+      flex: ["blackPossession"],
+      flexSummary: "Archimatos is the only flex option. He replaces one of the five above if you need to change the lineup.",
+      principle: "My full Legendary and Mythic clear team.",
+      explanation: "I used this exact five to clear all Legendary and Mythic Storm Speeder stages, and it worked very well for me.",
+      evidence: "Terminus Maximus’s own clears with Abaddon / Abraxas / Ahriman / Rotbone / Wrask.",
+      caveat: "This is a premium roster to assemble. Abaddon and Ahriman are Legendary unlocks, and Wrask can be hard to get. These are strong Chaos picks, but you need to own and build them first.",
     },
   ],
   powerUps: {
@@ -67,8 +74,6 @@ export const stormSpeederGuide: IncursionGuide = {
       { strategyId: "melee-sustain", heading: "Melee / Sustain", focus: "Infiltrate and Lifesteal on the attacker",
         text: "Players report both on Khârn. Infiltrate gets him past Overwatch and Lifesteal helps him recover by attacking, but neither makes several plasma shots safe. Extra Hits only pays off if he survives to attack again.",
         link: { label: "Read the melee reports", url: discussion } },
-      { strategyId: "summons-sustain", heading: "Summons / Sustain", focus: "Plague Marine support + recovery",
-        text: "A Plague Marine gives the enemy another body to attack while you advance. If a key hero dies, check whether the route offers Resurrection before taking another damage upgrade." },
     ],
     notes: [
       { name: "Infiltrate", text: "Prevents the selected character from triggering Overwatch. It does not stop ordinary attacks, Hellblaster Final Justice or damage to the rest of your roster." },
@@ -98,8 +103,9 @@ export const stormSpeederGuide: IncursionGuide = {
   tierRewards: incursionTierRewards("darkaStormSpeeder"),
   relatedGuides: chaosRelated.filter(link => !link.url.includes("/storm-speeder/")),
   research: {
-    summary: "These teams draw on written Storm Speeder reports and the other Chaos Incursion guides. Enemy traits, deployment limits and power-ups were checked against production 1.44.88. No Storm Speeder clear video was newly reviewed for this draft.",
+    summary: "Terminus Team comes from my own Legendary and Mythic clears. The other teams draw on written Storm Speeder reports. Enemy traits, deployment limits and power-ups were checked against production 1.44.88. No Storm Speeder clear video was newly reviewed for this draft.",
     findings: [
+      "I cleared all Legendary and Mythic stages with Abaddon / Abraxas / Ahriman / Rotbone / Wrask. Archimatos is the only suggested flex option; the full-clear claim applies to the fixed five.",
       "Several players recommend summons and Infiltrate on the hero who sets them up. Their teams overlap, but they don’t all use the same five.",
       "The clearest tier-specific melee report is Legendary I with Khârn / Archimatos / Maladus / Rotbone / Wrask.",
       "The Toth / Thousand Sons report without Rotbone is at Uncommon II. It doesn’t establish a Legendary or Mythic clear.",
@@ -112,6 +118,6 @@ export const stormSpeederGuide: IncursionGuide = {
       { title: "Lower-tier alternative", text: "Synicull reports clearing Uncommon II with Archimatos / Abraxas / Toth / Yazaghor / Ahriman after switching away from melee. It’s a lower-tier option without Rotbone; the report doesn’t show how far it can go.", link: { label: "Read the Uncommon II report", url: discussion } },
     ],
     references: [...chaosReferences, { label: "Tactifuchs: NPC overview · additional viewing, not a reviewed clear", url: "https://www.youtube.com/watch?v=_JRHrfcwy78&t=132s" }],
-    limitations: "Checked November 29, 2026. The reports come from a launch-era discussion; exact post dates weren’t recovered. Rules and rewards use the stored production 1.44.88 data. The suggested swaps and battle tips haven’t been tested here, and no minimum builds or guaranteed clears are established.",
+    limitations: "Terminus Team added November 30, 2026 from my own clears. The other player reports were checked November 29 and come from a launch-era discussion; exact post dates weren’t recovered. Rules and rewards use the stored production 1.44.88 data. The suggested swaps and battle tips haven’t been separately tested here, and no minimum builds or guaranteed clears are established.",
   },
 };

@@ -30,7 +30,7 @@ export const machineSpiritResurgent = {
   title: 'Machine Spirit Resurgent',
   lifecycle: 'active' as const,
   href: '/news/machine-spirit-resurgent/',
-  description: 'Actus Survival begins Dec 3. Hero tiers, team plans and rewards for your 15 free attempts.',
+  description: 'Actus Survival starts Dec 3, plan for Gold, XP Books, and Cyrus shards',
   image: '/images/machine-spirit-resurgent.png',
   webImage: '/images/web/machine-spirit-resurgent.webp',
   thumbnail: '/images/thumbnails/machine-spirit-resurgent-thumb.png',

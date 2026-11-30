@@ -28,7 +28,7 @@ if(process.argv.includes('--built')) {
     for(const [,src] of html.matchAll(/(?:src|href)="(\/images\/[^"]+)"/g)) assert.ok(existsSync(`public${src}`),`${path} missing ${src}`);
     assert.ok(!/\/Users\/|file:\/\//.test(html),`${path} private paths`);
     assert.ok(!/\{\[/.test(html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'')),`${path} unresolved visible text`);
-    const hasGuide=['biovore','plagueburst-crawler','zkar'].includes(machine.slug);
+    const hasGuide=['biovore','plagueburst-crawler','zkar','reanimator','storm-speeder','boudicari'].includes(machine.slug);
     assert.equal(ids.includes('unlock-guide'),hasGuide,`${path} featured unlock infographic`);
     if(hasGuide) for(const id of ['overview','strategies','power-ups','rules','tier-caps-rewards','research']) assert.ok(ids.includes(id),`${path} preserved ${id}`);
     if(['zkar','plagueburst-crawler'].includes(machine.slug)) assert.ok(ids.includes('stage-tips'),`${path} stage tips`);

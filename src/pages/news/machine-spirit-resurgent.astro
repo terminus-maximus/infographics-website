@@ -45,8 +45,12 @@ const waveLabel = (wave: typeof eventData.waves[number]) => wave.clone ? 'Copies
       <header class="news-hero spirit-hero">
         <p class="event-label">Survival · December 3–9, 2026</p>
         <h1>Machine Spirit<br />Resurgent</h1>
-        <p class="news-meta">Starts December 3 at 00:00 UTC · Seven-day event</p>
+        <p class="news-meta">Actus Survival starts Dec 3 and offers 7 days of Cyrus shards, coins and XP books, with up to 15 free tokens.</p>
       </header>
+
+      <nav class="jump-links spirit-primary-links" aria-label="On this page">
+        {[[ 'reward-summary','Rewards'],['webstore-code','Bonus Shipment'],['team-plans','Teams'],['event-mechanics','Event mechanics']].map(([id,label]) => <a href={`#${id}`}>{label}</a>)}
+      </nav>
 
       <section id="infographic" aria-label="Machine Spirit Resurgent infographic">
         <figure class="infographic-figure">
@@ -61,14 +65,10 @@ const waveLabel = (wave: typeof eventData.waves[number]) => wave.clone ? 'Copies
         <div class="spirit-featured">
           <img src={actus.icon.src} alt="Actus" width="112" height="112" loading="lazy" />
           <div><p class="event-label">Featured hero</p><h2>Actus changes the team</h2>
-            <p>Control both Strategic Points and Actus can repair living allies as well as Mechanical units. His repairs trigger an attack from the target, so position your killers to use it. As the featured hero, he scales with the battle’s rarity cap.</p>
+            <p>Hold both Strategic Points and Actus can repair living allies too. His repairs trigger an extra attack when the target has an enemy in range.</p>
           </div>
         </div>
       </section>
-
-      <nav class="jump-links" aria-label="On this page">
-        {[[ 'reward-summary','Rewards'],['webstore-code','Bonus Shipment'],['last-stand','Last Stand rules'],['tier-list','Hero tier list'],['team-plans','Team plans'],['waves','Waves & XP'],['power-ups','Power-ups'],['rewards','Cogs & crates'],['against-the-tide','Against the Tide']].map(([id,label]) => <a href={`#${id}`}>{label}</a>)}
-      </nav>
 
       <section id="reward-summary" aria-labelledby="estimated-rewards-heading">
         <h2 id="estimated-rewards-heading">Estimated Rewards</h2>
@@ -77,7 +77,11 @@ const waveLabel = (wave: typeof eventData.waves[number]) => wave.clone ? 'Copies
           <div class="spirit-total spirit-total-wide"><img src="/images/news/rewards/coins.webp" alt="" width="72" height="72" loading="lazy" /><div><strong class="spirit-coin-total">{number(rewardPlan.crate.totalCoins[0])}–{number(rewardPlan.crate.totalCoins[1])}</strong><h3>Crate coins</h3><p>From crates 1–{rewardPlan.crate.number}</p></div></div>
           {rewardPlan.books.map(book => <div class="spirit-total spirit-total-book"><img src={artwork[book.key].src} alt="" width="64" height="64" loading="lazy" /><div><strong>{book.total}</strong><h3>{book.label}</h3><p>{book.perAttempt} per run · Wave {book.wave}</p></div></div>)}
         </div>
-        <details class="spirit-calculation"><summary id="reward-summary-heading">What you can take home</summary>
+        <div class="spirit-reward-assumptions">
+          <p><strong>Shards & coins:</strong> Crate {rewardPlan.crate.number} estimate with the Bonus Shipment, wave {rewardPlan.clearedWave} cleared on all {rewardPlan.attempts} attempts, every free, daily and premium mission, free offers, both Against the Tide Cog payouts and sufficient leaderboard rewards.</p>
+          <p><strong>XP books:</strong> Reach waves 6, 11 and 13 on each of the {rewardPlan.attempts} free attempts. No purchase required.</p>
+        </div>
+        <details class="spirit-calculation"><summary id="reward-summary-heading">Reward assumptions and calculation</summary>
         <p><strong>Crate {rewardPlan.crate.number} is a sensible planning target</strong> if you clear wave 13 on all {rewardPlan.attempts} free attempts and buy the Bonus Shipment. Finish every free, daily and premium mission, claim the free offers, and collect both <a href="#against-the-tide">Against the Tide Cog payouts</a>. Your leaderboard payouts decide the final crate; clearing wave 13 alone does not guarantee a rank.</p>
         <p class="note">The shards and coins are the crate-{rewardPlan.crate.number} estimate. The books come from clearing waves 6, 11 and 13 on every run. Leaderboard-chest coins and leftover-currency conversion are extra.</p>
 
@@ -103,49 +107,45 @@ const waveLabel = (wave: typeof eventData.waves[number]) => wave.clone ? 'Copies
       </section>
 
       <section id="webstore-code" class="spirit-support" aria-labelledby="support-heading">
+        <div class="spirit-shipment-heading"><img src={artwork['bonus-shipment'].src} alt="Bonus Shipment chest" width="128" height="101" loading="lazy" /><div><h2 id="support-heading">Bonus Shipment</h2><p>An optional purchase with extra Cogs, Blackstone and ten premium missions.</p></div></div>
+        <div class="spirit-shipment-benefits">
+          <div><img src="/images/blackstone.webp" alt="" width="48" height="48" loading="lazy" /><strong>1,000</strong><h3>Blackstone</h3><p>Included with the shipment.</p></div>
+          <div><img src={artwork.cogs.src} alt="" width="48" height="48" loading="lazy" /><strong>200</strong><h3>Cogs upfront</h3><p>Added when you buy it.</p></div>
+          <div><img src={artwork.cogs.src} alt="" width="48" height="48" loading="lazy" /><strong>+10</strong><h3>Cogs per payout</h3><p>On qualifying currency payouts.</p></div>
+          <div><img src={artwork['event-points'].src} alt="" width="48" height="48" loading="lazy" /><strong>10</strong><h3>Premium missions</h3><p>Finish them for 500 Cogs and 1,000 event points.</p></div>
+        </div>
+        <p class="note">Complete the missions and collect every qualifying free payout for <strong>{number(rewardPlan.shipmentTotalCogs)} extra Cogs</strong> from the shipment. Crate 30 and the event theme cost 3,800 Cogs in total. See the <a href="#reward-summary-heading">reward assumptions and calculation</a> for the leaderboard requirement.</p>
         <div class="spirit-referral">
-          <div><h2 id="support-heading">Support Terminus Maximus</h2><p>Buying the Bonus Shipment or something else from the Web Store? Enter <strong>TERMINUS</strong> in the <strong>Add creator code</strong> box at checkout, then select <strong>APPLY</strong>.</p><p>The creator code has its own box beneath the promo code. Once it turns green, you’re set.</p></div>
+          <div>
+            <h3>Support Terminus Maximus</h3>
+            <p>If you’re buying the shipment or anything else from the Web Store, you can support my work with Creator Code <strong>TERMINUS</strong>.</p>
+            <ol class="spirit-code-instructions">
+              <li>At Web Store checkout, find <strong>Add creator code</strong> beneath the promo-code field.</li>
+              <li>Enter <strong>TERMINUS</strong> and select <strong>APPLY</strong>.</li>
+              <li>Check for the green applied confirmation.</li>
+            </ol>
+          </div>
           <div class="spirit-code">
             <label for="creator-code">Creator code</label>
-            <div class="spirit-code-control"><input id="creator-code" type="text" value="TERMINUS" readonly spellcheck="false" /><button type="button" id="copy-creator-code" aria-label="Copy creator code TERMINUS">Copy</button></div>
+            <div class="spirit-code-control"><input id="creator-code" type="text" value="TERMINUS" readonly spellcheck="false" /><button type="button" id="copy-creator-code">Copy TERMINUS</button></div>
             <p id="copy-code-status" role="status" aria-live="polite"></p>
-            <a href="https://hub.tacticusgame.com/store" target="_blank" rel="noopener noreferrer">Visit the Tacticus Web Store ↗</a>
+            <a href="https://hub.tacticusgame.com/store" target="_blank" rel="noopener noreferrer">Open Web Store</a>
           </div>
         </div>
-        <p class="spirit-disclosure">Creator partnership: I receive Blackstone from qualifying purchases.</p>
-        <div class="spirit-shipment-heading"><img src={artwork['bonus-shipment'].src} alt="Bonus Shipment chest" width="128" height="101" loading="lazy" /><div><h3>Bonus Shipment: what it adds</h3><p>Extra Cogs, Blackstone and ten premium missions.</p></div></div>
-        <div class="spirit-shipment-benefits">
-          <div><img src="/images/blackstone.webp" alt="" width="48" height="48" loading="lazy" /><strong>1,000</strong><h4>Blackstone</h4><p>Included with the shipment.</p></div>
-          <div><img src={artwork.cogs.src} alt="" width="48" height="48" loading="lazy" /><strong>200</strong><h4>Cogs upfront</h4><p>Added when you buy it.</p></div>
-          <div><img src={artwork.cogs.src} alt="" width="48" height="48" loading="lazy" /><strong>+10</strong><h4>Cogs per payout</h4><p>On qualifying currency payouts.</p></div>
-          <div><img src={artwork['event-points'].src} alt="" width="48" height="48" loading="lazy" /><strong>10</strong><h4>Premium missions</h4><p>Finish them for 500 Cogs and 1,000 event points.</p></div>
-        </div>
-        <p class="note">Complete the missions and collect every qualifying free payout for <strong>{number(rewardPlan.shipmentTotalCogs)} extra Cogs</strong> from the shipment. Crate 30 and the event theme cost 3,800 Cogs in total; the <a href="#reward-summary">reward estimate above</a> shows the leaderboard requirement.</p>
-        <details class="spirit-checkout-fold"><summary>Where to enter TERMINUS at checkout</summary><CreatorCheckoutDemo productIcon={artwork['bonus-shipment'].src} /></details>
+        <CreatorCheckoutDemo productIcon={artwork['bonus-shipment'].src} />
+        <p class="spirit-disclosure">Creator partnership: I receive Blackstone from qualifying purchases. The code does not change your price or rewards.</p>
       </section>
 
-      <section id="last-stand" aria-labelledby="rules-heading">
-        <h2 id="rules-heading">Last Stand: keep both points working</h2>
-        <div class="eligible-factions"><h3>Eligible factions</h3><NewsIcons items={factions} /><p class="note">35 heroes including Actus. No Machines of War.</p></div>
-        <figure class="spirit-map">
-          <img src={artwork.map.src} width={artwork.map.width} height={artwork.map.height} alt="Last Stand map with two gold Strategic Points, one southwest and one northeast, connected by lower central ground and raised outer walkways." loading="lazy" />
-          <figcaption>The two gold pads are your Strategic Points. Watch the raised walkways around the centre.</figcaption>
-        </figure>
-        <div class="spirit-three spirit-rule-cards">
-          <div><strong>+20% Health</strong><h3>For each held point</h3><p>Both points provide a total +40% Health bonus to your team.</p></div>
-          <div><strong>+25% score</strong><h3>For each held point</h3><p>Both points provide +50% to the battle-scoring multiplier. This affects leaderboard score, not the fixed event-point rewards below.</p></div>
-          <div><strong>Both points</strong><h3>Repair living units</h3><p>Bionic Endurance lets repairers work on non-Mechanical allies. Actus adds his own attack trigger when he repairs them.</p></div>
+      <section id="team-plans" aria-labelledby="teams-heading">
+        <h2 id="teams-heading">Two teams to start from</h2>
+        <p>Choose the team that fits your roster, then use reinforcements to cover losses. These are starting lineups; you may need different heroes as the run goes on.</p>
+        <p class="note">Hold both Strategic Points so Actus can repair living allies as well as Mechanical units. Keep an enemy in the repaired ally’s range for the extra attack. <a href="#last-stand">Read the full Last Stand rules</a>.</p>
+        <div class="two-column">
+          {teams.map(team => <div class="news-panel spirit-team"><h3>{team.title}</h3><NewsIcons items={team.ids.map(id => hero(id).icon)} /><p>{team.copy}</p></div>)}
         </div>
-        <p>A captured point stays yours until an enemy takes it. You can leave it briefly, but watch the next wave and flying enemies. The centre is low ground; enemies on the raised edges can punish a hero sent out alone.</p>
-        <p><strong>Check attack range before repairing.</strong> Actus can repair a full-health ally, but his passive needs a target in that ally’s range. Repair Kariyan before his normal action when that gives him something useful to attack. Check Vindicta’s firing line before triggering her.</p>
-        <div class="spirit-token-grid" aria-label="Survival tokens">
-          {[
-            {value: '2', label: 'Starting tokens', copy: 'Ready when the event opens.'},
-            {value: '~12h', label: 'One token recharges', copy: 'Use them regularly to keep the timer running.'},
-            {value: '5', label: 'Maximum held', copy: 'Spend a token before you reach the cap.'},
-            {value: String(rewardPlan.attempts), label: 'Free attempts', copy: 'Over seven days, if you use them before the event ends.'},
-          ].map(item => <div class="spirit-token-card"><img src={artwork['survival-token'].src} alt="" width="52" height="58" loading="lazy" /><strong>{item.value}</strong><h3>{item.label}</h3><p>{item.copy}</p></div>)}
-        </div>
+        <div class="callout"><strong>A point-defence alternative:</strong> Give Tyrith (if you have her built) the southwest point. Try her beside Actus, Tan, Kariyan and Dreir if you prefer retaliation to Vindicta’s fire control.</div>
+        <p class="note">Investment matters: a built B-tier hero can be a better practical choice than an underlevelled S-tier one.</p>
+        <nav class="jump-links spirit-secondary-links" aria-label="More team advice"><a href="#tier-list">Tier list & alternatives</a><a href="#hero-notes">Individual hero advice</a></nav>
       </section>
 
       <section id="tier-list" aria-labelledby="tier-heading">
@@ -223,13 +223,36 @@ const waveLabel = (wave: typeof eventData.waves[number]) => wave.clone ? 'Copies
       </div>
       </section>
 
-      <section id="team-plans" aria-labelledby="teams-heading">
-        <h2 id="teams-heading">Two teams to start from</h2>
-        <p>Choose the team that fits your roster, then use reinforcements to cover losses. These are starting lineups; you may need different heroes as the run goes on.</p>
-        <div class="two-column">
-          {teams.map(team => <div class="news-panel spirit-team"><h3>{team.title}</h3><NewsIcons items={team.ids.map(id => hero(id).icon)} /><p>{team.copy}</p></div>)}
+      <nav id="event-mechanics" class="spirit-mechanics-nav" aria-labelledby="mechanics-heading">
+        <h2 id="mechanics-heading">Event mechanics</h2>
+        <div class="jump-links spirit-secondary-links">
+          {[[ 'last-stand','Last Stand rules'],['waves','Waves & XP'],['power-ups','Power-ups'],['rewards','Cogs & crates'],['missions','Missions'],['against-the-tide','Against the Tide']].map(([id,label]) => <a href={`#${id}`}>{label}</a>)}
         </div>
-        <div class="callout"><strong>A point-defence alternative:</strong> Give Tyrith (if you have her built) the southwest point. Try her beside Actus, Tan, Kariyan and Dreir if you prefer retaliation to Vindicta’s fire control.</div>
+      </nav>
+
+      <section id="last-stand" aria-labelledby="rules-heading">
+        <h2 id="rules-heading">Last Stand: keep both points working</h2>
+        <div class="eligible-factions"><h3>Eligible factions</h3><NewsIcons items={factions} /><p class="note">35 heroes including Actus. No Machines of War.</p></div>
+        <figure class="spirit-map">
+          <img src={artwork.map.src} width={artwork.map.width} height={artwork.map.height} alt="Last Stand map with two gold Strategic Points, one southwest and one northeast, connected by lower central ground and raised outer walkways." loading="lazy" />
+          <figcaption>The two gold pads are your Strategic Points. Watch the raised walkways around the centre.</figcaption>
+        </figure>
+        <div class="spirit-three spirit-rule-cards">
+          <div><strong>+20% Health</strong><h3>For each held point</h3><p>Both points provide a total +40% Health bonus to your team.</p></div>
+          <div><strong>+25% score</strong><h3>For each held point</h3><p>Both points provide +50% to the battle-scoring multiplier. This affects leaderboard score, not the fixed event-point rewards below.</p></div>
+          <div><strong>Both points</strong><h3>Repair living units</h3><p>Bionic Endurance lets repairers work on non-Mechanical allies. Actus adds his own attack trigger when he repairs them.</p></div>
+        </div>
+        <p>A captured point stays yours until an enemy takes it. You can leave it briefly, but watch the next wave and flying enemies. The centre is low ground; enemies on the raised edges can punish a hero sent out alone.</p>
+        <p>As the featured hero, Actus scales with the battle’s rarity cap.</p>
+        <p><strong>Check attack range before repairing.</strong> Actus can repair a full-health ally, but his passive needs a target in that ally’s range. Repair Kariyan before his normal action when that gives him something useful to attack. Check Vindicta’s firing line before triggering her.</p>
+        <div class="spirit-token-grid" aria-label="Survival tokens">
+          {[
+            {value: '2', label: 'Starting tokens', copy: 'Ready when the event opens.'},
+            {value: '~12h', label: 'One token recharges', copy: 'Use them regularly to keep the timer running.'},
+            {value: '5', label: 'Maximum held', copy: 'Spend a token before you reach the cap.'},
+            {value: String(rewardPlan.attempts), label: 'Free attempts', copy: 'Over seven days, if you use them before the event ends.'},
+          ].map(item => <div class="spirit-token-card"><img src={artwork['survival-token'].src} alt="" width="52" height="58" loading="lazy" /><strong>{item.value}</strong><h3>{item.label}</h3><p>{item.copy}</p></div>)}
+        </div>
       </section>
 
       <section id="waves" aria-labelledby="waves-heading">
@@ -334,11 +357,11 @@ const waveLabel = (wave: typeof eventData.waves[number]) => wave.clone ? 'Copies
 
 
 <script>
-  // Portrait links also reveal recommendations hidden inside collapsed tiers.
-  const revealPick = () => {
+  // Fragment links reveal their target, including collapsed hero advice and calculations.
+  const revealFragment = () => {
     let id: string;
     try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
-    if (!id.startsWith('pick-')) return;
+    if (!id) return;
     const target = document.getElementById(id);
     if (!target) return;
     let ancestor: HTMLElement | null = target;
@@ -348,13 +371,13 @@ const waveLabel = (wave: typeof eventData.waves[number]) => wave.clone ? 'Copies
     }
     requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
   };
-  window.addEventListener('hashchange', revealPick);
-  document.querySelectorAll<HTMLAnchorElement>('.spirit-portraits a, .spirit-power-hero').forEach(link => {
+  window.addEventListener('hashchange', revealFragment);
+  document.querySelectorAll<HTMLAnchorElement>('.spirit-page a[href^="#"]').forEach(link => {
     link.addEventListener('click', () => {
-      if (link.hash === window.location.hash) revealPick();
+      if (link.hash === window.location.hash) revealFragment();
     });
   });
-  revealPick();
+  revealFragment();
 
   const copyButton = document.querySelector<HTMLButtonElement>('#copy-creator-code');
   const creatorCode = document.querySelector<HTMLInputElement>('#creator-code');
@@ -363,7 +386,7 @@ const waveLabel = (wave: typeof eventData.waves[number]) => wave.clone ? 'Copies
     if (!creatorCode || !copyStatus) return;
     try {
       await navigator.clipboard.writeText(creatorCode.value);
-      copyButton.textContent = 'Copied';
+      copyButton.textContent = 'Copied TERMINUS';
       copyStatus.textContent = 'TERMINUS copied to clipboard.';
     } catch {
       creatorCode.focus();

@@ -358,3 +358,43 @@ Dan authorized committing and pushing all pending work, including the Incursion
 pages. Machine Spirit indexing restrictions are removed and its route is included
 in the sitemap. Skull Harvest is retired from active discovery. The Incursion
 guides retain their current draft labels for further refinement.
+
+## November 30 local UX and editorial polish
+
+The opening identifies Actus Survival, the seven-day window and the rewards,
+with four primary shortcuts before the existing infographic. The 15 free
+attempts retain their token-use qualification. Reward cards keep the reviewed
+totals, with separate visible assumptions for shipment-inclusive crate rewards
+and purchase-free XP checkpoints. The renamed calculation stays collapsed;
+its incoming link reveals it and scrolls to the existing heading anchor.
+
+Bonus Shipment benefits now precede the creator-support request. Copy TERMINUS,
+Open Web Store and the three checkout steps stay together. The optional example,
+regional-price note, partnership disclosure, pause control and reduced-motion
+implementation remain. Starting teams precede tiers and hero notes; Last Stand
+and the other mechanics follow, with secondary links including Missions.
+
+Home keeps the feature in place with View Survival Guide. Shared News cards
+state the event dates separately from the labelled publication date. The shared
+Events submenu links to Actus Survival, and its News entry remains.
+
+Validation: Astro check has zero diagnostics across 260 files; the final
+198-page build and production checks passed. Browser checks covered 1280px,
+390px and 360px, including Home, News, menus, disclosures, keyboard focus and
+horizontal table scrolling, without page overflow. Copying the code and pasting
+into a temporary document produced exactly TERMINUS. A/B/C deep links and the
+calculation link open the required disclosures, including repeated same-hash
+navigation. Reduced-motion CSS/JS is byte-for-byte unchanged.
+
+The built page preserves all 74 original page/navigation IDs, 123 image
+references, 77 hero-guide links, analytics attributes and the live title,
+description, canonical and social metadata. All 61 fragment links and local
+asset/route references resolve. Data, rankings, reward arithmetic and artwork
+are unchanged. Earlier MoW edits and newly supplied PNGs were preserved.
+
+Local review only: no commit, push or deployment. Screenshots and validation
+receipt are in the chat's local `actus-polish` artifact folder.
+
+Follow-up: Home feature and shared News card captions now read “Actus Survival starts Dec 3, plan for Gold, XP Books, and Cyrus shards”. The creator-code walkthrough is always visible as readers scroll; its animation, pause control and reduced-motion behavior are retained. Local only.
+
+November 30 release approved after preview: final Actus intro uses Dan’s exact wording, homepage/cards share the approved caption, and checkout animation is always visible. MoW artwork revision 6c36f442f7fc551705d2dee81c51e716aa488e3f records 2026-11-30; the four registry entries now use verified commit dates. Publishing the combined MoW and Actus update is authorized; live verification follows the push.

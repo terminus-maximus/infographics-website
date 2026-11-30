@@ -20,7 +20,14 @@ export const reanimatorGuide: IncursionGuide = {
   seoTitle: "Reanimator Incursion Unlock Guide | Tacticus | Terminus Maximus",
   description: "Chaos teams for the Reanimator Incursion: cpunerd’s Mythic II Raidman replays, Caoryn’s summon guides, the three-character battle, power-ups and shard rewards.",
   subtitle: "Chaos teams against Necrons, with cpunerd’s Mythic II Raidman replays and Caoryn’s Legendary summon guides.",
-  updatedAt: "2026-11-29", draft: true,
+  updatedAt: "2026-11-29", draft: false,
+  infographic: {
+    src: "/images/web/mow-reanimator.webp",
+    fullSizeSrc: "/images/mow-reanimator.png",
+    thumbnailSrc: "/images/thumbnails/mow-reanimator-thumb.png",
+    width: 700, height: 395,
+    alt: "Reanimator Incursion unlock guide with Chaos teams, flex heroes, tier caps and shard rewards",
+  },
   overview: {
     headline: "Clear the scarabs. Keep Ophydians off your summoners.",
     text: "If your melee team is already built, start with Rotbone, Maladus, Khârn and Abaddon. cpunerd uses Laviscus as the fifth in two Mythic II battle-12 wins, and Archimatos in his finale screenshot. Give Maladus Extra Hits to help with scarabs. If your psykers are stronger, Caoryn’s Legendary guides cover every numbered battle with Abraxas, Yazaghor, Ahriman, Archimatos and Rotbone.",

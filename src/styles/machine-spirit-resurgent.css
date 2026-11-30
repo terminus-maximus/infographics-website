@@ -1,8 +1,14 @@
 .news-page.spirit-page { --spirit-gold: #d4af37; --spirit-red: #c75b56; }
-.spirit-page .spirit-hero { max-width: 940px; padding: 1rem 0 1.5rem; }
+.spirit-page .spirit-hero { max-width: 940px; padding: 1rem 0 0; margin-bottom: 1.25rem; }
 .spirit-page .spirit-hero h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); letter-spacing: -.04em; line-height: 1.06; }
 .spirit-page .spirit-hero > .event-label { color: var(--spirit-gold); font-size: .9rem; }
 .spirit-page .spirit-hero > .news-meta { font-size: .85rem; }
+.spirit-page .spirit-primary-links { justify-content: center; margin: 1.25rem 0 2rem; }
+.spirit-page .jump-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.spirit-page .spirit-secondary-links { margin: 1rem 0 0; }
+.spirit-page .spirit-mechanics-nav { margin: 0 0 2rem; scroll-margin-top: 1.5rem; }
+.spirit-page #missions, .spirit-page #reward-summary-heading, .spirit-page #hero-notes { scroll-margin-top: 1.5rem; }
+.spirit-page .spirit-reward-assumptions p { font-size: .875rem; color: #bbb; margin-bottom: .6rem; }
 .spirit-page .spirit-overview { border: 1px solid #514335; border-top: 4px solid var(--spirit-gold); border-radius: 12px; background: linear-gradient(115deg, #281d1b, #1b1b19 70%); overflow: hidden; }
 .spirit-page .spirit-featured { display: grid; grid-template-columns: 112px minmax(0,1fr); align-items: center; gap: 1.5rem; padding: 1.8rem; }
 .spirit-page .spirit-featured h2 { border: 0; padding: 0; margin: 0 0 .7rem; color: #fff; }
@@ -109,18 +115,21 @@
 .spirit-page .spirit-roster-fold > .spirit-rest { padding: 0 1rem 1rem; }
 .spirit-page .spirit-support { border: 1px solid #514335; border-top: 4px solid var(--spirit-gold); border-radius: 10px; padding: 1.5rem; background: #1b1916; }
 .spirit-page .spirit-referral { display: grid; grid-template-columns: minmax(0,1fr) 280px; gap: 2rem; }
-.spirit-page .spirit-referral h2 { border: 0; padding: 0; margin: 0 0 1rem; }
+.spirit-page .spirit-referral { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #514335; }
+.spirit-page .spirit-referral h3 { margin: 0 0 1rem; font-size: 1.3rem; }
 .spirit-page .spirit-referral p { font-size: .95rem; }
+.spirit-page .spirit-code-instructions { margin: .75rem 0 0; padding-left: 1.25rem; font-size: .9rem; }
+.spirit-page .spirit-code-instructions li { padding-left: .2rem; margin-bottom: .5rem; }
 .spirit-page .spirit-code { text-align: center; border: 1px solid #7a6546; padding: 1rem; align-self: start; }
 .spirit-page .spirit-code label { display: block; font-size: .8rem; text-transform: uppercase; color: #aaa; margin-bottom: .5rem; }
-.spirit-page .spirit-code-control { display: flex; gap: .4rem; }
+.spirit-page .spirit-code-control { display: grid; grid-template-columns: minmax(0,1fr); gap: .5rem; }
 .spirit-page .spirit-code input { width: 100%; min-width: 0; border: 1px solid #665943; border-radius: 4px; background: #131211; padding: .7rem .4rem; color: var(--spirit-gold); font: inherit; font-size: 1.2rem; font-weight: 700; letter-spacing: .04em; text-align: center; }
 .spirit-page .spirit-code button { flex-shrink: 0; border: 1px solid var(--spirit-gold); border-radius: 4px; padding: .65rem; background: var(--spirit-gold); color: #17130c; font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; min-width: 68px; }
 .spirit-page .spirit-code button:hover { background: #ebc85a; }
-.spirit-page .spirit-code a { display: block; font-size: .875rem; margin-top: .8rem; }
+.spirit-page .spirit-code a { display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: .875rem; margin-top: .4rem; }
 .spirit-page .spirit-code #copy-code-status { min-height: 1.5em; font-size: .75rem; margin: .5rem 0 0; }
 .spirit-page .spirit-code input:focus-visible, .spirit-page .spirit-code button:focus-visible { outline: 2px solid var(--spirit-gold); outline-offset: 3px; }
-.spirit-page .spirit-disclosure { color: #aaa; font-size: .8rem; margin: 1rem 0 0; }
+.spirit-page .spirit-disclosure { color: #bbb; font-size: .875rem; margin: 1rem 0 0; }
 @media (max-width: 800px) {
   .spirit-page .spirit-referral { grid-template-columns: minmax(0,1fr); gap: 1rem; }
   .spirit-page .spirit-code { width: min(100%, 320px); box-sizing: border-box; }
@@ -203,17 +212,16 @@
 .spirit-page .spirit-power-hero { display: inline-flex; border-radius: 50%; }
 .spirit-page .spirit-power-hero img { display: block; object-fit: contain; transition: filter .15s; }
 .spirit-page .spirit-power-hero:hover img { filter: brightness(1.2); }
-.spirit-page .spirit-shipment-heading { display: flex; gap: 1.25rem; align-items: center; margin: 1.5rem 0 1rem; padding-top: 1.25rem; border-top: 1px solid #514335; }
+.spirit-page .spirit-shipment-heading { display: flex; gap: 1.25rem; align-items: center; margin: 0 0 1.5rem; }
 .spirit-page .spirit-shipment-heading img { object-fit: contain; flex-shrink: 0; }
-.spirit-page .spirit-shipment-heading h3 { font-size: 1.3rem; margin: 0 0 .5rem; }
+.spirit-page .spirit-shipment-heading h2 { border: 0; padding: 0; margin: 0 0 .5rem; }
 .spirit-page .spirit-shipment-heading p { font-size: .9rem; color: #bbb; margin: 0; }
 .spirit-page .spirit-shipment-benefits { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .9rem; margin-bottom: 1rem; }
 .spirit-page .spirit-shipment-benefits > div { padding: 1.2rem .85rem; border: 1px solid #514335; border-radius: 8px; text-align: center; background: #211e18; }
 .spirit-page .spirit-shipment-benefits img { display: block; object-fit: contain; margin: 0 auto .65rem; }
 .spirit-page .spirit-shipment-benefits strong { display: block; color: var(--spirit-gold); font-size: 1.8rem; }
-.spirit-page .spirit-shipment-benefits h4 { font-size: .9rem; margin: .3rem 0 .6rem; }
+.spirit-page .spirit-shipment-benefits h3 { font-size: .9rem; margin: .3rem 0 .6rem; }
 .spirit-page .spirit-shipment-benefits p { font-size: .8rem; margin: 0; color: #b8b1a7; }
-.spirit-page .spirit-checkout-fold { border-top-color: #514335; margin-top: 1rem; }
 @media (max-width: 800px) {
   .spirit-page .spirit-total-wide { flex-direction: column; text-align: center; }
   .spirit-page .spirit-token-grid, .spirit-page .spirit-shipment-benefits { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -242,11 +250,11 @@
   .spirit-page .spirit-power-hero img { width: 48px; height: 48px; }
   .spirit-page .spirit-shipment-heading { gap: .8rem; }
   .spirit-page .spirit-shipment-heading img { width: 80px; height: 64px; }
-  .spirit-page .spirit-shipment-heading h3 { font-size: 1.1rem; }
+  .spirit-page .spirit-shipment-heading h2 { font-size: 1.35rem; }
   .spirit-page .spirit-shipment-heading p { font-size: .8rem; }
   .spirit-page .spirit-shipment-benefits { gap: .65rem; }
   .spirit-page .spirit-shipment-benefits > div { padding: 1rem .5rem; }
-  .spirit-page .spirit-shipment-benefits h4 { font-size: .8rem; }
+  .spirit-page .spirit-shipment-benefits h3 { font-size: .8rem; }
   .spirit-page .spirit-shipment-benefits p { font-size: .75rem; }
   .spirit-page .spirit-cog-calculation { padding: .7rem; }
   .spirit-page .spirit-cog-calculation > div { font-size: .75rem; gap: .75rem; }

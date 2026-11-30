@@ -1,5 +1,16 @@
 # Incursion guides
 
+## November 30, 2026 — Storm Speeder Terminus Team
+
+Dan replaced the inferred Biovore hybrid with his personal **Terminus Team**:
+Abaddon / Abraxas / Ahriman / Rotbone / Wrask, with Archimatos as the sole flex
+option. Dan reports clearing all Legendary and Mythic Storm Speeder stages with
+the fixed five and finding the team highly successful. The guide states the
+roster cost plainly: Abaddon and Ahriman are Legendary unlocks, and Wrask can be
+hard to obtain. No minimum builds, swap target or personal power-up order was
+provided. The old hybrid power-up entry is removed rather than attributed to
+Dan's team. Other teams and shared Chaos cores remain unchanged.
+
 ## November 29, 2026 — local Unlock Guide drafts
 
 Reanimator, Storm Speeder and Boudicari now have draft unlock content on their
@@ -300,3 +311,7 @@ all four LRE checks pass, with no new type-check diagnostics.
 - `src/data/campaigns/characters.json`: fixes Khârn's corrupted full-name encoding.
 - `src/styles/incursion-guide.css`: Campaign-matched presentation and responsive layout.
 - `docs/incursion-guides.md`: this implementation and provenance record.
+
+November 30 artwork preview: associated the supplied Reanimator, Storm Speeder and Boudicari PNG/WebP/thumbnail sets. All six guides now have featured artwork and catalog discovery. Removed draft/noindex flags for the three completed guides; Boudicari’s pre-release qualifications remain. Visually checked the new overview: existing ratings unchanged, Boudicari two stars; refreshed verdicts and source hash. Four uncommitted PNG dates remain explicitly unverified until the publication commit. No artwork or gameplay calculations regenerated. Preview review pending before push.
+
+November 30 release approved after preview: final Actus intro uses Dan’s exact wording, homepage/cards share the approved caption, and checkout animation is always visible. MoW artwork revision 6c36f442f7fc551705d2dee81c51e716aa488e3f records 2026-11-30; the four registry entries now use verified commit dates. Publishing the combined MoW and Actus update is authorized; live verification follows the push.

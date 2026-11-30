@@ -10,7 +10,8 @@ import { discoveryGraphics } from "../data/graphics";
 const featuredContent = [
   {
     title: machineSpiritResurgent.title,
-    description: "Get ready for Actus Survival, starting Dec 3",
+    description: "Actus Survival starts Dec 3, plan for Gold, XP Books, and Cyrus shards",
+    cta: "View Survival Guide",
     href: machineSpiritResurgent.href,
     image: machineSpiritResurgent.webImage,
     imageAlt: machineSpiritResurgent.thumbnailAlt,
@@ -94,7 +95,7 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
     </a>
 
     <p class="caption">
-      <a href={feature.href} class="caption-link">LEARN MORE</a>
+      <a href={feature.href} class="caption-link">{feature.cta ?? "LEARN MORE"}</a>
     </p>
   </section>
 ))}
