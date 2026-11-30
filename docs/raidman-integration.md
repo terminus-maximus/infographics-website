@@ -98,6 +98,49 @@ explicit importer when a ranking refresh is intended. The deployed site builds
 from checked-in JSON; the adjacent ReplayLibrary checkout is needed only for
 local intake, recalculation and source validation.
 
+## Nightly refresh
+
+The Codex automation runs at 3 AM in America/Los_Angeles every day, using this
+main checkout and the adjacent ReplayLibrary checkout. It checks all three
+public libraries, adds new main-boss recordings, recalculates Boss Meta using
+the published policy, and publishes validated changes through the existing
+GitHub and Cloudflare Pages release process. It never adds side bosses, changes
+the policy, or edits the YouTube master or hero scores.
+
+Coordinate with the 2:30 AM YouTube job using ReplayLibrary's existing
+`SupervisorRunLock` at `data/staging/supervisor/supervisor.lock`. Hold the lock
+through the source snapshot, import, validation and Git transaction. A lock
+probe followed by an unlocked write is insufficient. If the lock stays busy,
+defer the run without changing either schedule.
+
+Before refreshing, save the current catalog, manifest, generated website data,
+source hashes, Git state and selected teams in a dated run directory under
+ReplayLibrary's `data/staging/raidman-nightly/`. Keep source capture receipts.
+Compare identities across all three libraries, count shared hashes once, and
+preserve the existing catalog if a capture is incomplete, conflicting, or would
+remove an archived recording. Ignore receipt timestamps and evidence checksum
+churn when deciding whether new replay content exists. If nothing new is found,
+preserve the existing published files and record a successful no-change run.
+
+For new records, run the documented intake and importer, then `check:raidman`,
+`check:replays`, Astro checks and the production build with `TZ=UTC`. Confirm all
+replay examples resolve, required artwork exists, and only Raid guide
+appearances changed in hero research. The integration tests exercise the 5%
+selection rule with controlled examples; the November 30 selections are a
+historical approval record, not a permanent constraint on later evidence.
+Unclassified contenders or unknown mappings need review, never invented data
+or a silently changed formula.
+
+Stage only the Raidman catalog/export manifest, three generated Boss Meta JSON
+files, necessary Raid guide appearance changes, and any verified new replay
+portraits. Preserve unrelated work and never broadly stage, reset, or stash.
+On a pre-commit failure, restore only this run's unchanged-since-write outputs
+from their backups. Retain a successful local commit if pushing fails, and
+reconcile it before retrying. Confirm the exact remote commit, Cloudflare
+deployment and live content before counting additions as published. Save the
+new replay counts by library, selected-team changes, checks and release evidence
+with the run record.
+
 ## Validation recorded November 30
 
 - All 24 preferred selections and scores reproduced to ten decimal places.

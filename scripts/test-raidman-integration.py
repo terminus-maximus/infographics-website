@@ -1,4 +1,4 @@
-"""Integration checks for source boundaries, score parity and replay examples."""
+"""Integration checks for source boundaries, the scoring rule and replay examples."""
 import importlib.util,json,sys,unittest,math
 from pathlib import Path
 SITE=Path(__file__).resolve().parents[1];LIBRARY=SITE.parent/'ReplayLibrary'
@@ -26,15 +26,25 @@ class IntegrationTests(unittest.TestCase):
             self.assertEqual(r['review_status'],'SOURCE_REPLAY')
             self.assertNotIn('player_id',r)
 
-    def test_preferred_selection_snapshot_parity(self):
-        path=LIBRARY/'data/pilots/raidman-avatar-options-2026-11-30/preferred-comparison.json'
-        if not path.exists():self.skipTest('Local research fixture is not present')
-        expected=json.loads(path.read_text())['result']['picks']
-        for boss,slots in expected.items():
-            for slot,t in slots.items():
-                actual=self.scores['picks'][boss][slot]
-                self.assertEqual(actual['identity'],t['identity'])
-                self.assertAlmostEqual(actual['score'],t['score'],places=10)
+    def variant_comparison(self,new_damage):
+        rows=[]
+        for variant,damage,dt in [('Older',100,'2026-11-29'),('Newer',new_damage,'2026-11-30')]:
+            heroes=['A','B','C','D',variant]
+            for i in range(2):
+                rows.append(dict(id=f'{variant}-{i}',video_id='',source='raidman',boss='Example',tier='L4',
+                    damage=damage,date=dt,heroes=heroes,mow='Biovore',archetype='Example',
+                    identity=team_identity(heroes,'Biovore')))
+        return calculate(rows,self.policy)
+
+    def test_newer_variant_within_band_keeps_its_actual_score(self):
+        result=self.variant_comparison(96)
+        selected=result['picks']['Example']['META']
+        leader=next(t for t in result['teams'] if 'Older' in t['heroes'])
+        self.assertIn('Newer',selected['heroes'])
+        self.assertEqual(selected['selection_reason'],'newer_variant_within_band')
+        self.assertAlmostEqual(selected['score']/leader['score'],.96)
+        self.assertLess(selected['score'],leader['score'])
+        self.assertFalse(any(o['boss']=='Avatar' for o in self.policy['manual_overrides']))
 
     def test_every_example_resolves_and_matches_its_selected_team(self):
         byid={r['replay_id']:r for r in self.raidman}
@@ -57,12 +67,11 @@ class IntegrationTests(unittest.TestCase):
             for key in ['hero_1','hero_2','hero_3','hero_4','hero_5','MoW']:
                 if r[key]:self.assertTrue((SITE/'public/images/replay-library'/('mow' if key=='MoW' else 'heroes')/(r[key]+'.webp')).exists(),r[key])
 
-    def test_no_invented_avatar_score_boost(self):
-        avatar=self.scores['picks']['Avatar'];meta=avatar['META']
-        vit=next(t for t in self.scores['teams'] if t['boss']=='Avatar' and set(t['heroes'])=={'Lav','Kari','Traj','Boss','Vit'} and t['mow']=='Biovore')
-        self.assertIn('Aesoth',meta['heroes']);self.assertIn('Abaddon',avatar['ALTERNATE']['heroes'])
-        self.assertLess(meta['score'],vit['score']);self.assertGreaterEqual(meta['score'],vit['score']*.95)
-        self.assertEqual(meta['selection_reason'],'newer_variant_within_band')
+    def test_newer_variant_outside_band_does_not_replace_the_leader(self):
+        result=self.variant_comparison(94)
+        selected=result['picks']['Example']['META']
+        self.assertIn('Older',selected['heroes'])
+        self.assertEqual(selected['selection_reason'],'highest_score')
 
     def test_known_weighted_mean_and_singleton_eligibility(self):
         heroes=['A','B','C','D','E'];identity=team_identity(heroes,'Biovore')
