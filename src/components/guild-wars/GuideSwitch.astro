@@ -1,0 +1,19 @@
+---
+interface Props {
+  current: 'attack' | 'defend';
+}
+
+const { current } = Astro.props;
+const guides = [
+  { id: 'attack', label: 'Attackers', href: '/guild-wars/attack/' },
+  { id: 'defend', label: 'Defenders', href: '/guild-wars/defend/' },
+];
+---
+
+<nav class="guide-switch" aria-label="Guild War guides" data-ga4-nav-location="guild_war_guide_switch">
+  {guides.map(guide => guide.id === current ? (
+    <span aria-current="page">{guide.label}</span>
+  ) : (
+    <a href={guide.href} data-ga4-nav-section="guild_wars">{guide.label}</a>
+  ))}
+</nav>

@@ -6,6 +6,7 @@ import Footer from '../../components/Footer.astro';
 import RecommendationSections from '../../components/RecommendationSections.astro';
 import TeamSection from '../../components/guild-wars/DefendTeamSection.astro';
 import FloatingTeamList from '../../components/guild-wars/FloatingTeamList.astro';
+import GuideSwitch from '../../components/guild-wars/GuideSwitch.astro';
 import editorial from '../../data/guild-wars/defend-editorial.json';
 import { teams, units, scope, support, number } from '../../lib/guildWarsDefend';
 import '../../styles/guild-wars.css';
@@ -19,6 +20,7 @@ const fullFiveCounters = editorial.counterTeams.filter(team => team.core.length 
   <main class="gw-guide">
     <section class="hero">
       <h1>{title}</h1>
+      <GuideSwitch current="defend" />
       <p>{description}</p>
       <InfographicUpdated imageSrc={infographic.png} />
     </section>

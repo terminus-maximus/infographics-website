@@ -6,6 +6,7 @@ import InfographicUpdated from '../../components/InfographicUpdated.astro';
 import RecommendationSections from '../../components/RecommendationSections.astro';
 import TeamSection from '../../components/guild-wars/TeamSection.astro';
 import FloatingTeamList from '../../components/guild-wars/FloatingTeamList.astro';
+import GuideSwitch from '../../components/guild-wars/GuideSwitch.astro';
 import editorial from '../../data/guild-wars/editorial.json';
 import { teams, units, scope, number } from '../../lib/guildWars';
 import '../../styles/guild-wars.css';
@@ -17,6 +18,7 @@ const span = (values: number[]) => values.join('–');
   <main class="gw-guide">
     <section class="hero">
       <h1>{title}</h1>
+      <GuideSwitch current="attack" />
       <p>{description}</p>
       <InfographicUpdated imageSrc={infographic.png} />
     </section>

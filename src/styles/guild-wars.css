@@ -5,6 +5,10 @@ body { background: #121212; color: #f5f5f5; font-family: 'Lexend', sans-serif; m
 .gw-guide :is(a, summary, [tabindex]):focus-visible { outline: 2px solid #f5d76e; outline-offset: 4px; }
 .gw-guide .hero { text-align: center; margin: 1.5rem 0 2.5rem; }
 .gw-guide h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 1rem; }
+.gw-guide .guide-switch { display: flex; width: fit-content; max-width: 100%; gap: .25rem; padding: .25rem; margin: 0 auto 1rem; border: 1px solid #665525; border-radius: 999px; background: #1e1e1e; }
+.gw-guide .guide-switch > :is(a, span) { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: .6rem 1rem; border-radius: 999px; font-size: 1rem; font-weight: 600; line-height: 1.4; text-decoration: none; }
+.gw-guide .guide-switch [aria-current="page"] { background: #d4af37; color: #121212; }
+.gw-guide .guide-switch a:hover { background: #333; color: #f5d76e; }
 .gw-guide .hero p { font-size: 1.1rem; max-width: 760px; margin: 0 auto; }
 .gw-guide p { color: #ccc; line-height: 1.65; }
 .gw-guide h2 { color: #d4af37; border-bottom: 1px solid #333; padding-bottom: .6rem; margin: 0 0 1rem; }

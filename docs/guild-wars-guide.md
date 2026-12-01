@@ -1,5 +1,13 @@
 # Guild Wars guide maintenance
 
+## Companion-guide switch (November 30, 2026)
+
+Both guide titles now have a shared Attackers / Defenders navigation switch (`GuideSwitch.astro`). The current guide is marked with `aria-current="page"`; only the companion guide is a link. The switch works without JavaScript and uses the existing `nav_click` listener with `nav_location=guild_war_guide_switch`, `nav_section=guild_wars`, and the companion route as `destination`. GA4's page location identifies the source guide. Existing infographic image, full-size and download links retain `full_resolution_infographic_open` tracking.
+
+After publication, record the launch date and compare two complete, comparable weeks with the pre-launch period. Measure the share of sessions entering each guide that later reach its companion, plus switch clicks as a separate diagnostic. Check the share of guide-entry sessions with a full-resolution infographic open as a guardrail, split by entry guide and device. Count sessions, not raw event totals; the infographic event includes downloads and does not measure passive inline image viewing. Account for weekdays, Guild War timing and traffic mix before interpreting movement.
+
+The supplied November 22–28 baseline is 290 / 1,241 defender-entry sessions reaching Attackers (23%) and 142 / 648 attacker-entry sessions reaching Defenders (22%). It establishes demand, not guaranteed uplift, and should not be treated as a two-week baseline or a controlled experiment.
+
 ## November 22, 2026 — Defender S26–28 refresh
 
 The Defender page now uses the accepted revision-2 November report at `/Users/danfoster01/Documents/Websites/TacticusXYZ/analysis/defender_core_discovery/2026-11-21-s26-s28-r2/exports/report_data.json`. It covers 105,806 recorded attacks, 81,960 eligible attacks across 194 observed wars, and 3,747 exact selected-defense attempts. Ten defenses use 36 distinct heroes; the 100-attempt / 10-war / 5-guild starting support threshold allows ten under the existing overlap and concentration caps.
