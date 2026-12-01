@@ -1,8 +1,9 @@
 import seasonSources from './guild-raid/season-sources.json';
 import { formatGuildRaidStartDate } from '../lib/guildRaidDates';
-import { currentSeason } from '../lib/eventLifecycle.mjs';
+import { websiteSeason } from '../lib/guildRaidPublication.mjs';
+import publication from './guild-raid/website-season.json';
 
-export const currentGuildRaidSeasonNumber = String(currentSeason(seasonSources.seasons).season);
+export const currentGuildRaidSeasonNumber = String(websiteSeason(seasonSources.seasons, publication).season);
 const singleImage = seasonSources.seasons.some(season => String(season.season) === currentGuildRaidSeasonNumber);
 const imageName = `guild-raid-s${currentGuildRaidSeasonNumber}${singleImage ? '' : '-mythic'}`;
 
