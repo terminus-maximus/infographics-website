@@ -1,4 +1,5 @@
 ---
+import EvidenceSummary from '../../components/guild-wars/EvidenceSummary.astro';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import InfographicUpdated from '../../components/InfographicUpdated.astro';
@@ -31,6 +32,7 @@ const fullFiveCounters = editorial.counterTeams.filter(team => team.core.length 
       </a>
       <p class="caption"><a href={infographic.png} target="_blank" rel="noopener noreferrer" data-ga4-infographic-open data-ga4-infographic-title={title} data-ga4-link-source="caption">VIEW FULL-SIZE INFOGRAPHIC</a> <span aria-hidden="true"> · </span> <a href={infographic.png} download data-ga4-infographic-open data-ga4-infographic-title={title} data-ga4-link-source="download">Download PNG</a></p>
     </section>
+    <EvidenceSummary teams={teams} kind="defend" seasons={scope.seasons} tiers={scope.tiers} />
     <details class="methods-definitions">
       <summary>Methods &amp; Definitions</summary>
       <div class="disclosure-body">

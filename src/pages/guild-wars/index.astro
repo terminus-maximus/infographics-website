@@ -1,4 +1,5 @@
 ---
+import { thumbnailUrl } from '../../lib/imageMetadata';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -19,7 +20,7 @@ const guides = [
       <h2 id="guides-heading">Guild Wars Guides</h2>
       <div class="card-grid">
         {guides.map(guide => <a class="card" href={guide.href}>
-          <div class="card-image-wrap"><img src={guide.image.thumbnail} width={guide.image.thumbnailWidth} height={guide.image.thumbnailHeight} alt={`${guide.title} preview`} /></div>
+          <div class="card-image-wrap"><img src={thumbnailUrl(guide.image.thumbnail)} width={guide.image.thumbnailWidth} height={guide.image.thumbnailHeight} alt={`${guide.title} preview`} /></div>
           <h3>{guide.title}</h3><p>{guide.description}</p>
         </a>)}
       </div>

@@ -3,6 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import ReplayLibraryFilters from "../../components/replay-library/ReplayLibraryFilters.astro";
+import ReplayOverview from '../../components/replay-library/ReplayOverview.astro';
 import ReplayStatistics from "../../components/replay-library/ReplayStatistics.astro";
 import ReplayResultsTable from "../../components/replay-library/ReplayResultsTable.astro";
 import RecommendationSections from "../../components/RecommendationSections.astro";
@@ -22,7 +23,7 @@ const teamIconMap = Object.fromEntries(
   title={`${title} | Terminus Maximus Infographics`}
   description={description}
   image="https://terminusmaximus.com/images/web/ReplayLibraryBanner.webp"
-  url="https://terminusmaximus.com/replay-library"
+  url="/replay-library/"
 >
   <Header />
 
@@ -39,7 +40,8 @@ const teamIconMap = Object.fromEntries(
       <p class="hero-tagline">{description}</p>
     </section>
 
-    <ReplayStatistics />
+    <ReplayOverview />
+    <ReplayStatistics replays={replayLibraryData.replays} />
     <ReplayLibraryFilters
       bosses={replayLibraryData.bosses}
       teams={replayLibraryData.teams}
@@ -366,7 +368,7 @@ const teamIconMap = Object.fromEntries(
         const icon = { youtube: "YTLogo.webp", raidman: "RaidmanLogo.svg" }[value] || "AllSources.svg";
         return `<img class="choice-icon" src="/images/replay-library/${icon}" width="28" height="28" alt="" />`;
       }
-      if (!value) {
+      if (!value || value === "Unclassified") {
         return '<span class="choice-icon choice-icon-empty" aria-hidden="true"></span>';
       }
 
@@ -670,6 +672,7 @@ const teamIconMap = Object.fromEntries(
         <a
           class="replay-cell-link"
           href="${escapeHtml(replay.videoUrl)}"
+          data-replay-open data-replay-id="${escapeHtml(replay.id)}" data-replay-source="${escapeHtml(replay.source || "youtube")}" data-replay-boss="${escapeHtml(replay.boss)}"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Open ${escapeHtml(replay.creator)} replay on ${escapeHtml(replay.sourceLabel || "YouTube")}"
@@ -775,6 +778,17 @@ const teamIconMap = Object.fromEntries(
       resultsBody.innerHTML = replays.map(replayRowHtml).join("");
     };
 
+    let lastTrackedFilter = "";
+    let trackingTimer;
+    document.addEventListener("click", (event) => {
+      const link = event.target instanceof Element ? event.target.closest("a[data-replay-open]") : null;
+      if (!link || typeof window.gtag !== "function") return;
+      const replay = replayLibraryData.replays.find(row => row.id === link.dataset.replayId);
+      if (!replay) return;
+      const parameters = { replay_id: replay.id, video_id: replay.videoId, replay_source: replay.source || "youtube", boss: replay.boss, tier: replay.tier, team_archetype: replay.team, creator: replay.creator, link_url: replay.videoUrl, page_path: window.location.pathname };
+      window.gtag("event", "replay_open", parameters);
+      if (replay.source !== "raidman") window.gtag("event", "replay_youtube_click", parameters);
+    });
     const render = ({ syncUrl = false } = {}) => {
       updateDependentFilters();
       applyFiltersToControls();
@@ -782,7 +796,18 @@ const teamIconMap = Object.fromEntries(
       updateSortHeaders();
       updateStatistics(replays);
       updateResults(replays);
-      if (syncUrl) writeFiltersToUrl();
+      if (syncUrl) {
+        writeFiltersToUrl();
+        clearTimeout(trackingTimer);
+        trackingTimer = setTimeout(() => {
+          const filterKey = JSON.stringify(getActiveFilters());
+          if (filterKey === lastTrackedFilter || typeof window.gtag !== "function") return;
+          lastTrackedFilter = filterKey;
+          const parameters = { filter_name: "library_state", filter_value: filterKey, result_count: replays.length, active_filter_count: Object.keys(getActiveFilters()).length, page_path: window.location.pathname };
+          window.gtag("event", "replay_filter_apply", parameters);
+          if ((state.boss || state.team || state.source) && !replays.length) window.gtag("event", "replay_zero_results", parameters);
+        }, 300);
+      }
     };
 
     form.addEventListener("input", (event) => {

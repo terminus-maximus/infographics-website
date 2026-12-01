@@ -1,7 +1,8 @@
 import seasonSources from './guild-raid/season-sources.json';
 import { formatGuildRaidStartDate } from '../lib/guildRaidDates';
+import { currentSeason } from '../lib/eventLifecycle.mjs';
 
-export const currentGuildRaidSeasonNumber = "114";
+export const currentGuildRaidSeasonNumber = String(currentSeason(seasonSources.seasons).season);
 const singleImage = seasonSources.seasons.some(season => String(season.season) === currentGuildRaidSeasonNumber);
 const imageName = `guild-raid-s${currentGuildRaidSeasonNumber}${singleImage ? '' : '-mythic'}`;
 
@@ -24,7 +25,7 @@ export const readyGuildRaidSeasons = seasonSources.seasons
     startDate: season.startDate,
     title: `Season ${season.season}`,
     href: `/guild-raid/s${season.season}`,
-    description: `Starts ${formatGuildRaidStartDate(season.startDate)}. Boss maps, teams, and replays.`,
+    description: `Season begins ${formatGuildRaidStartDate(season.startDate)}. Boss maps, teams, and replays.`,
     image: `/images/guild-raid-s${season.season}.png`,
     thumbnail: `/images/thumbnails/guild-raid-s${season.season}-thumb.png`,
     webImage: `/images/web/guild-raid-s${season.season}.webp`,

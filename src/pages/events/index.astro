@@ -1,4 +1,5 @@
 ---
+import { thumbnailUrl } from '../../lib/imageMetadata';
 import EventGuideGrid from "../../components/campaign-events/EventGuideGrid.astro";
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
@@ -58,7 +59,7 @@ const basics = [
           <a class="card" href={guide.href}>
             <div class="card-image-wrap">
               <img
-                src={guide.thumbnail}
+                src={thumbnailUrl(guide.thumbnail)}
                 alt={`${guide.title} preview`}
                 class="card-image"
                 loading="lazy"

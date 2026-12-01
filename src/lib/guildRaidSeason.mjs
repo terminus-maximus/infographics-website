@@ -12,7 +12,7 @@ export function resolveNextGuildRaidSeason(currentSeasonNumber, seasonPagePaths,
     return match && Number(match[1]) === Number(seasonNumber);
   });
   const fullGuideHref = pagePath
-    ? `/guild-raid/${pagePath.split("/").at(-1).replace(/\.astro$/, "")}`
+    ? `/guild-raid/${pagePath.split("/").at(-1).replace(/\.astro$/, "")}/`
     : null;
   const imageSeason = fullGuideHref ? seasonNumber : currentSeasonNumber;
   const imageKind = fullGuideHref ? "mythic" : "coming-soon";

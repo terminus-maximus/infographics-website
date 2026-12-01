@@ -1,3 +1,4 @@
+import { thumbnailUrl } from '../lib/imageMetadata';
 import { campaignEventCatalog } from "./campaign-events/catalog";
 import eventData from "./campaign-events/guides.json";
 import { currentGuildRaidSeason } from "./guildRaid";
@@ -288,7 +289,7 @@ const graphicDefinitions: GraphicDefinition[] = [
     {
       title: "Campaign Event Guide",
       href: "/campaign-event",
-      description: "Next CE begins Nov 19",
+      description: "Campaign routes, missions and required heroes",
       image: "/images/campaign-event.png",
       thumbnail: "/images/thumbnails/campaign-event-thumb.png",
       category: "event"
@@ -296,7 +297,7 @@ const graphicDefinitions: GraphicDefinition[] = [
     {
       title: "Hero Release Events",
       href: "/hre",
-      description: "Next HRE begins Nov 22",
+      description: "Missions, points and hero unlock requirements",
       image: "/images/hre.png",
       thumbnail: "/images/thumbnails/hre-thumb.png",
       category: "event"
@@ -304,7 +305,7 @@ const graphicDefinitions: GraphicDefinition[] = [
     {
       title: "Incursion / MoW",
       href: "/incursion-mow",
-      description: "Next Incursion begins Dec 7",
+      description: "Machine of War unlock guides and Incursion teams",
       image: "/images/incursion-mow.png",
       thumbnail: "/images/thumbnails/incursion-mow-thumb.png",
       category: "event"
@@ -333,6 +334,7 @@ const graphicDefinitions: GraphicDefinition[] = [
 export const graphics: Graphic[] = graphicDefinitions.map((graphic) => ({
   ...graphic,
   lifecycle: graphic.lifecycle ?? "active",
+  thumbnail: thumbnailUrl(graphic.thumbnail),
   recommendationImage: graphic.image
     .replace(/^\/images\//, "/images/web/")
     .replace(/\.[^.]+$/, ".webp"),

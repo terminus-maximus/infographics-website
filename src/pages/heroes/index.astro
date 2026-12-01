@@ -7,6 +7,7 @@ import type { Mode } from '../../lib/hero-types';
 import { heroes, heroHref, currentRelease, publication, monthLabel, readableDate, publicationGraphic } from '../../lib/heroes.mjs';
 import { formatOverall, formatMode } from '../../lib/hero-scoring.mjs';
 import filterIconSource from '../../data/heroes/filter-icons.json';
+import { thumbnailUrl } from '../../lib/imageMetadata';
 const filterIcons: Record<string, Record<string, {src:string}>> = filterIconSource.icons;
 const fields = [{id:'alliance',label:'Alliance'},{id:'faction',label:'Faction'},{id:'traits',label:'Trait'},{id:'damage',label:'Damage type'},{id:'rarity',label:'Initial rarity'}] as const;
 const rows = heroes.map(hero => ({unit_id:hero.unit_id,name:hero.name,full_name:hero.full_name,aliases:hero.aliases,faction:hero.faction,alliance:hero.alliance,traits:hero.traits.filter(t=>t.id !== 'Hero').map(t=>t.name),damage:[...new Set(hero.weapons.map(w=>w.damage_type))],rarity:hero.initial_rarity,overall:hero.overall.final_score,raid:hero.overall.raid,war:hero.overall.war,horde:hero.overall.horde,popularity:hero.overall.popularity,bonus:hero.overall.guide_bonus}));
@@ -16,7 +17,7 @@ const columns = [{id:'name',label:'Hero'},{id:'overall',label:'Overall'},{id:'ra
 <HeroLayout title="Tacticus Hero Guides & Rankings | Terminus Maximus" description="Explore Tacticus hero reference stats, abilities and approved Guild Raid, Guild War, Horde and Popularity ratings. Search the roster and compare overall hero ratings." image="/images/web/HeroGuideLogo.webp" path="/heroes/">
   <img class="directory-banner" src="/images/web/HeroGuideLogo.webp" alt="Terminus Maximus Hero Guides & Rankings for Warhammer 40,000: Tacticus" width="700" height="393" fetchpriority="high" />
   <header class="directory-heading"><h1>Tacticus Hero Guides & Rankings</h1><p class="muted">{heroes.length} Heroes · Updated {readableDate(currentRelease.date)}</p></header>
-  {publication && <aside class="top-preview">{publicationGraphic && <a href="/heroes/top-10/" aria-label="View the Top 10 hero rankings"><img src={publicationGraphic.thumbnailSrc} alt={publicationGraphic.alt} width="140" height="79" loading="lazy" /></a>}<div><p class="eyebrow">{monthLabel(publication.month)}</p><a href="/heroes/top-10/" class="top-preview-link">Explore the Top 10 rankings <span aria-hidden="true">→</span></a><p class="muted">This month’s top heroes, their strengths, and links to the full guides.</p></div></aside>}
+  {publication && <aside class="top-preview">{publicationGraphic && <a href="/heroes/top-10/" aria-label="View the Top 10 hero rankings"><img src={thumbnailUrl(publicationGraphic.thumbnailSrc)} alt={publicationGraphic.alt} width="140" height="79" loading="lazy" /></a>}<div><p class="eyebrow">{monthLabel(publication.month)}</p><a href="/heroes/top-10/" class="top-preview-link">Explore the Top 10 rankings <span aria-hidden="true">→</span></a><p class="muted">This month’s top heroes, their strengths, and links to the full guides.</p></div></aside>}
   <section class="hero-section roster-section" aria-labelledby="roster-heading" data-hero-directory>
     <div class="section-heading"><h2 id="roster-heading">Hero directory</h2><a href="#scoring">How scoring works</a></div>
     <form class="directory-controls" hidden data-filters>

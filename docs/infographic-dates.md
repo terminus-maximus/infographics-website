@@ -1,8 +1,8 @@
 # Infographic update dates
 
-Every dedicated infographic guide page uses the PNG's Git revision date and the same public wording, for example: **Last updated on Oct 26, 2026**. Month names are Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sept, Oct, Nov, Dec. Dates always include the day and year. Explicitly uncommitted artwork remains unverified until its content revision is committed.
+Every dedicated infographic guide page uses the PNG's Git revision date and the same public wording, for example: **Infographic updated on Oct 26, 2026**. Month names are Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sept, Oct, Nov, Dec. Dates always include the day and year. Explicitly uncommitted artwork remains unverified until its content revision is committed.
 
-This policy was selected by Dan on October 13, 2026. It intentionally replaces campaign replay-data, Biovore research, and LRE page-update dates in the header. Those underlying provenance fields remain available in their source datasets; the public header consistently refers to the infographic.
+This date-evidence policy was selected by Dan on October 13, 2026. The explicit “Infographic updated on” wording was approved November 30, 2026. It intentionally replaces campaign replay-data, Biovore research, and LRE page-update dates in the header. Those underlying provenance fields remain available in their source datasets; the public header consistently refers to the infographic.
 
 ## Shared source and rendering
 
@@ -80,7 +80,7 @@ undated. Live findings and revision evidence are retained in the linked report.
 After Dan authorized committing the two new PNGs, commit
 `b2b061dae7dcdb6aaab660275a2a507cba25b509` recorded both at
 `2026-11-09T14:55:43-08:00`. Their unverified entries are now resolved to
-**Last updated on Nov 9, 2026**. The final local audit covers all 189 routes:
+**Last updated on Nov 9, 2026** (the label in use at that time). The final local audit covers all 189 routes:
 32 compliant infographic dates, zero mismatches and zero unverified revisions;
 18 excluded Guild Raid routes and 139 other routes. Build, CE and LRE checks
 pass. Only the two PNGs were committed; no push or deployment was performed.

@@ -1,4 +1,5 @@
 ---
+import { thumbnailUrl } from '../../lib/imageMetadata';
 import { campaignEventCatalog, factionIcons } from '../../data/campaign-events/catalog';
 import { campaignEvents, eventCharacters } from '../../lib/campaign-events';
 interface Props { exclude?: string; }
@@ -8,7 +9,7 @@ const { exclude } = Astro.props;
   {campaignEventCatalog.filter(event => event.slug !== exclude).map(event => {
     const guide = campaignEvents.find(guide => guide.slug === event.slug)!;
     return <a class="event-card" href={`/campaign-event/${event.slug}/`}>
-      <img class="preview" src={`/images/thumbnails/ce-${event.slug}-thumb.png`} alt={`${event.name} Campaign Event infographic preview`} width="400" height="225" loading="lazy" />
+      <img class="preview" src={thumbnailUrl(`/images/thumbnails/ce-${event.slug}-thumb.png`)} alt={`${event.name} Campaign Event infographic preview`} width="400" height="225" loading="lazy" />
       <div class="card-body"><h3><img src={`/images/faction-clear/${event.icon}.webp`} alt="" width="34" height="34" loading="lazy" />{event.name}<span aria-hidden="true">↗</span></h3>
       <p>{event.description}</p>
       {guide.evidenceStatus === 'awaiting-clears' && <p class="preview-status">New · awaiting clear evidence</p>}

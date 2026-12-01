@@ -1,0 +1,32 @@
+"""Prove the scheduled checker catches regressions using deliberately damaged fixtures."""
+import importlib.util, tempfile, unittest
+from pathlib import Path
+spec=importlib.util.spec_from_file_location('site_health',Path(__file__).with_name('site-health.py'))
+health=importlib.util.module_from_spec(spec);spec.loader.exec_module(health)
+
+class HealthChecks(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory();self.root=Path(self.temp.name)
+        self.html='<title>Example</title><meta name="description" content="Useful description"><link rel="canonical" href="https://terminusmaximus.com/"><h1>Example</h1><script type="application/ld+json">{"@type":"WebPage"}</script>'
+        (self.root/'index.html').write_text(self.html)
+        (self.root/'404.html').write_text('<meta name="robots" content="noindex"><h1>Not found</h1>')
+        (self.root/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://terminusmaximus.com/</loc></url></urlset>')
+    def tearDown(self): self.temp.cleanup()
+    def checks(self): return {e['check'] for e in health.audit(self.root)['errors']}
+    def test_valid_fixture(self): self.assertEqual(self.checks(),set())
+    def test_heading_and_canonical_regressions(self):
+        (self.root/'index.html').write_text(self.html.replace('<h1>Example</h1>','').replace('https://terminusmaximus.com/','https://www.terminusmaximus.com/'))
+        self.assertTrue({'h1','canonical'}<=self.checks())
+    def test_missing_404_and_destination(self):
+        (self.root/'404.html').unlink();(self.root/'index.html').write_text(self.html+'<img src="/missing.png">')
+        self.assertTrue({'missing_top_level_404','missing_local_destination'}<=self.checks())
+    def test_bad_schema_and_sitemap(self):
+        (self.root/'index.html').write_text(self.html.replace('{"@type":"WebPage"}','{bad}'))
+        (self.root/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>')
+        self.assertTrue({'invalid_jsonld','sitemap_routes'}<=self.checks())
+    def test_stale_event_and_empty_replay(self):
+        (self.root/'index.html').write_text(self.html+'<div data-event-state="upcoming" data-event-start="2000-01-01" data-event-end="2000-01-02"></div>')
+        (self.root/'replay-library').mkdir();(self.root/'replay-library/index.html').write_text(self.html+'<section data-library-count="0"></section>')
+        self.assertTrue({'event_state','initial_replay_evidence'}<=self.checks())
+
+if __name__=='__main__': unittest.main()

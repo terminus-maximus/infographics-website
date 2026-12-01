@@ -1,3 +1,4 @@
+import { thumbnailUrl } from '../lib/imageMetadata';
 export const gameUpdate144 = {
   title: 'Game Update 1.44',
   lifecycle: 'active' as const,
@@ -5,7 +6,7 @@ export const gameUpdate144 = {
   description: 'Ahriman’s Legendary Battle Pass, Daras Carrow, a new Custodes Machine of War, and the November–December event calendar.',
   image: '/images/Game-Update-144.png',
   webImage: '/images/web/Game-Update-144.webp',
-  thumbnail: '/images/thumbnails/Game-Update-144-thumb.png',
+  thumbnail: thumbnailUrl('/images/thumbnails/Game-Update-144-thumb.png'),
   thumbnailAlt: 'Game Update 1.44 infographic preview',
   published: '2026-11-09',
   publishedLabel: 'Nov 9, 2026',
@@ -16,28 +17,32 @@ export const skullHarvest = {
   title: 'Skull Harvest',
   lifecycle: 'retired' as const,
   href: '/news/skull-harvest/',
-  description: 'Chaos Mythic Shop event begins Nov 23',
+  description: 'Skull Harvest: World Eaters priorities and the November 23–29, 2026 Mythic Shop.',
   image: '/images/skull-harvest-infographic.png',
   webImage: '/images/web/skull-harvest-infographic.webp',
-  thumbnail: '/images/thumbnails/skull-harvest-infographic-thumb.webp',
+  thumbnail: thumbnailUrl('/images/thumbnails/skull-harvest-infographic-thumb.webp'),
   thumbnailAlt: 'Skull Harvest game banner featuring the World Eaters',
   published: '2026-11-20',
   publishedLabel: 'Nov 20, 2026',
   period: 'Nov 23–29, 2026',
+  startsOn: '2026-11-23',
+  endsOn: '2026-11-29',
 };
 
 export const machineSpiritResurgent = {
   title: 'Machine Spirit Resurgent',
   lifecycle: 'active' as const,
   href: '/news/machine-spirit-resurgent/',
-  description: 'Actus Survival starts Dec 3, plan for Gold, XP Books, and Cyrus shards',
+  description: 'Actus Survival: teams, Gold, XP Books and Cyrus shards for December 3–9, 2026.',
   image: '/images/machine-spirit-resurgent.png',
   webImage: '/images/web/machine-spirit-resurgent.webp',
-  thumbnail: '/images/thumbnails/machine-spirit-resurgent-thumb.png',
+  thumbnail: thumbnailUrl('/images/thumbnails/machine-spirit-resurgent-thumb.png'),
   thumbnailAlt: 'Machine Spirit Resurgent infographic featuring Actus, Survival teams and rewards',
   published: '2026-11-29',
   publishedLabel: 'Nov 29, 2026',
   period: 'Dec 3–9, 2026',
+  startsOn: '2026-12-03',
+  endsOn: '2026-12-09',
 };
 
 export const allNewsArticles = [machineSpiritResurgent, skullHarvest, gameUpdate144];

@@ -1,0 +1,7 @@
+---
+interface Props { published?: string }
+const { published } = Astro.props;
+const label = published ? new Date(`${published}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : null;
+---
+<p class="guide-byline">By <a href="/about/" rel="author">Terminus Maximus</a>{published && <> · Published <time datetime={published}>{label}</time></>}</p>
+<style>.guide-byline{font-size:.9rem;line-height:1.6;color:#c9c9c9;margin:1rem 0}.guide-byline a{color:#d4af37}</style>

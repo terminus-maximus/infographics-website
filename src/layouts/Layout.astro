@@ -1,17 +1,21 @@
 ---
+import { canonicalUrl, searchTitle, structuredPage } from '../lib/siteMetadata.mjs';
 import ReferralSupportWidget from "../components/ReferralSupportWidget.astro";
 
 const {
-	title = "Terminus Maximus Infographics",
+	title: suppliedTitle = "Terminus Maximus Infographics",
 	description = "Tacticus infographics, strategy guides, Guild Raid resources, and Legendary Event planning.",
 	image = "/images/web/TerminusMaximusInfographics.webp",
 	url,
+	article,
 	showReferralWidget = true
 } = Astro.props;
 
 const siteUrl = "https://terminusmaximus.com";
 const absoluteImage = new URL(image, siteUrl).href;
-const absoluteUrl = new URL(url || Astro.url.pathname, siteUrl).href;
+const absoluteUrl = canonicalUrl(url || Astro.url.pathname);
+const title = searchTitle(suppliedTitle, Astro.url.pathname);
+const schema = structuredPage({ path: absoluteUrl, title, description, image: absoluteImage, article });
 ---
 
 <!doctype html>
@@ -21,6 +25,7 @@ const absoluteUrl = new URL(url || Astro.url.pathname, siteUrl).href;
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		<link rel="canonical" href={absoluteUrl} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
 
 		<script is:inline>
 			// Keep duplicate trailing slashes from splitting the same page in GA4.

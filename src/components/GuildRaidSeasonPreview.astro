@@ -1,15 +1,18 @@
 ---
+import { currentGuildRaidSeason } from '../data/guildRaid';
 interface Props {
   image: string;
   webImage: string;
   imageAlt: string;
+  previewAvailable?: boolean;
 }
 
-const { image, webImage, imageAlt } = Astro.props;
+const { image, webImage, imageAlt, previewAvailable = true } = Astro.props;
 ---
 
 <section class="season-preview">
   <h1>Next Season</h1>
+  {!previewAvailable ? <p>The next season guide is not available yet. Start with the <a href={currentGuildRaidSeason.href}>current season guide</a> and <a href="/guild-raid/boss-meta/">Boss Meta teams</a>.</p> : <>
   <a
     href={image}
     target="_blank"
@@ -33,6 +36,7 @@ const { image, webImage, imageAlt } = Astro.props;
       CLICK FULL-SIZE INFOGRAPHIC
     </a>
   </p>
+  </>}
 </section>
 
 <style>

@@ -53,7 +53,6 @@ interface ReplayGroup {
 const {
   title,
   description,
-  sectionTitle,
   seasonNumber,
   guides: requestedGuides = []
 } = Astro.props;
@@ -246,7 +245,7 @@ const guideReplaySections = guides.map((guide) => {
   <SeasonNavigation seasonNumber={seasonNumber} />
   <section class="infographic-section">
     <header class="guide-heading">
-      <h2>{sectionTitle}</h2>
+      <h1>{title}</h1>
       <p><time datetime={startDate}>{formatGuildRaidStartDate(startDate)}</time></p>
     </header>
 
@@ -385,7 +384,7 @@ const guideReplaySections = guides.map((guide) => {
     margin-bottom: 1.25rem;
   }
 
-  .guide-heading h2 {
+  .guide-heading h1 {
     margin: 0;
   }
 

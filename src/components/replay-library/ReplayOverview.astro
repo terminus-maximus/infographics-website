@@ -1,0 +1,33 @@
+---
+import { replayLibraryData } from '../../lib/replayLibraryData';
+import { replayOverview } from '../../lib/replayOverview';
+import { heroes as heroProfiles } from '../../lib/heroes.mjs';
+const overview = replayOverview(replayLibraryData.replays);
+const normalize = (name: string) => name.normalize('NFKD').replace(/[^a-z0-9]/gi,'').toLowerCase();
+const fullNames = new Map<string,string>();
+for (const hero of heroProfiles) for (const alias of [hero.name, hero.full_name, ...(hero.aliases || [])].filter(Boolean)) fullNames.set(normalize(alias),hero.name);
+for (const [alias, id] of Object.entries({ Vit: 'admecDominus', Lhykis: 'eldarLhykhis' })) { const hero = heroProfiles.find(h => h.unit_id === id); if (hero) fullNames.set(normalize(alias), hero.name); }
+const dateLabel = (value: string) => new Date(value).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+const nameFor = (name: string) => fullNames.get(normalize(name)) || name;
+---
+<section class="library-overview content-section" aria-labelledby="library-overview-title" data-library-overview data-library-count={overview.total}>
+  <h2 id="library-overview-title">Find a run for your next Guild Raid</h2>
+  <p><strong>{overview.total.toLocaleString('en-US')} main-boss recordings</strong> across {overview.bosses.length} bosses: {overview.youtube.toLocaleString('en-US')} from YouTube and {overview.raidman.toLocaleString('en-US')} from Raidman.</p>
+  {overview.latest && <p class="coverage-note">Latest included source date: <time datetime={overview.latest.publishedAt}>{dateLabel(overview.latest.publishedAt)}</time>. YouTube dates are upload dates; Raidman dates are battle dates. Recordings can show older battles, and footage may overlap between sources.</p>}
+  <nav class="boss-links" aria-label="Browse replays by boss">{overview.bosses.map(({boss,name,count}) => <a href={`/replay-library/?boss=${encodeURIComponent(boss)}`}><span>{name}</span><small>{count.toLocaleString('en-US')} replays</small></a>)}</nav>
+  <p>Choosing a team? Start with the <a href="/guild-raid/boss-meta/">Boss Meta guide</a>, then filter by the heroes you have.</p>
+  <details class="recent-examples" data-replay-examples>
+    <summary>Recent examples · one per boss</summary>
+    <p>These are the latest complete lineups in the library, not a ranking of the best teams. Damage depends on the boss, tier, map and character investment.</p>
+    <div class="example-grid">{overview.examples.map(replay => <article class="example-card" data-overview-replay={replay.id}>
+      <h3>{replay.bossLongName || replay.boss}</h3><p class="example-result"><strong>{replay.damageLabel}</strong> · {replay.tier} · {replay.map || 'Map not recorded'}</p>
+      <p>{replay.team} · {replay.heroes.map(nameFor).join(', ')}{replay.mow && <> · {replay.mow}</>}</p>
+      <p class="coverage-note">{replay.creator} · <time datetime={replay.publishedAt}>{dateLabel(replay.publishedAt)}</time> · {replay.dateBasis}</p>
+      <a href={replay.videoUrl} target="_blank" rel="noopener noreferrer" data-replay-open data-replay-id={replay.id} data-replay-source={replay.source} data-replay-boss={replay.boss}>Open {replay.sourceLabel || 'YouTube'} replay</a>
+    </article>)}</div>
+  </details>
+  <noscript><p>The examples and source links above work without JavaScript. Enable JavaScript to use the full library’s filters and sorting.</p></noscript>
+</section>
+<style>
+.library-overview{border:1px solid #45402e;border-radius:14px;background:#191919;padding:1.4rem;margin:1.5rem 0 2rem}.library-overview h2{margin-top:0;color:#d4af37}.library-overview p{line-height:1.65}.library-overview a{color:#e2bd51}.coverage-note{font-size:.875rem;color:#c8c8c8}.boss-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:1.1rem 0}.boss-links a{display:flex;flex-direction:column;padding:.75rem;border:1px solid #454545;border-radius:8px;text-decoration:none}.boss-links a:hover{border-color:#d4af37}.boss-links small{font-size:.875rem;color:#bdbdbd;margin-top:.3rem}.recent-examples summary{font-weight:600;color:#d4af37;cursor:pointer;padding:.7rem 0}.example-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}.example-card{padding:1rem;background:#222;border:1px solid #393939;border-radius:9px}.example-card h3{margin:0;color:#e2bd51;font-size:1rem}.example-card p{font-size:.9rem;margin:.6rem 0;overflow-wrap:anywhere}.example-result strong{font-size:1.2rem;color:#fff}.example-card a{font-size:.9rem}@media(max-width:900px){.example-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.example-grid{grid-template-columns:1fr}.library-overview{padding:1rem}}
+</style>

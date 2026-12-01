@@ -1,16 +1,18 @@
 ---
 import Layout from "../layouts/Layout.astro";
 
-const target = "/campaign-event";
+const target = "/campaign-event/";
 ---
 
 <Layout
   title="Campaign Event | Terminus Maximus Infographics"
   description="Redirecting to the Campaign Event guide."
   image="/images/web/campaign-event.webp"
+  url={target}
 >
   <Fragment slot="head">
     <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <meta name="robots" content="noindex" />
   </Fragment>
 
   <script is:inline define:vars={{ target }}>

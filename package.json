@@ -9,7 +9,7 @@
     "dev": "astro dev",
     "check": "astro check",
     "check:replays": "node --experimental-strip-types --test scripts/replay-library.test.mjs scripts/replay-hero-order.test.mjs",
-    "prebuild": "node scripts/check-game-data.mjs && node scripts/check-heroes.mjs && node scripts/check-machines.mjs && node --test scripts/update-144.test.mjs && node scripts/check-raid-season.mjs",
+    "prebuild": "npm run check:site-policy && npm run check:thumbnails && node scripts/check-game-data.mjs && node scripts/check-heroes.mjs && node scripts/check-machines.mjs && node --test scripts/update-144.test.mjs && node scripts/check-raid-season.mjs",
     "check:raid-season": "node --test scripts/raid-season-source.test.mjs scripts/raid-season-guide.test.mjs && node scripts/check-raid-season.mjs",
     "build": "astro build",
     "import:heroes": "python3 scripts/hero-reference.py && python3 scripts/hero-profile-assets.py && python3 scripts/hero-round-portraits.py && python3 scripts/hero-relics.py && python3 scripts/import-heroes.py",
@@ -32,11 +32,15 @@
     "import:incursion-rules": "python3 scripts/incursion-reference.py",
     "check:game-data": "python3 scripts/test_incursion_reference.py && node scripts/check-game-data.mjs",
     "import:raidman": "python3 scripts/import-raidman.py",
-    "check:raidman": "python3 scripts/import-raidman.py --check && python3 scripts/test-raidman-integration.py"
+    "check:raidman": "python3 scripts/import-raidman.py --check && python3 scripts/test-raidman-integration.py",
+    "prepare:thumbnails": "node scripts/prepare-thumbnails.mjs",
+    "check:thumbnails": "node scripts/prepare-thumbnails.mjs --check",
+    "check:site-policy": "node --test scripts/site-policy.test.mjs && node --experimental-strip-types --test scripts/replay-overview.test.mjs && node scripts/check-guild-raid-next-season.mjs"
   },
   "dependencies": {
     "astro": "^6.4.2",
-    "marked": "^18.0.4"
+    "marked": "^18.0.4",
+    "sharp": "0.34.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",

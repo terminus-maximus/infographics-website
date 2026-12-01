@@ -1,0 +1,13 @@
+---
+import { percent, number } from '../../lib/guildWarsFormat.mjs';
+interface Row { id:string; anchor:string; title:string; attempts:number; clears?:number; failures:number; clearRate?:number|null; failureRate?:number|null }
+interface Props { teams:Row[]; kind:'attack'|'defend'; seasons:number[]; tiers:number[] }
+const { teams, kind, seasons, tiers } = Astro.props;
+const attack = kind === 'attack';
+---
+<section class="panel evidence-summary" aria-labelledby="results-summary-title">
+  <h2 id="results-summary-title">Results at a glance</h2>
+  <p>Seasons {seasons.join('–')} · Battlefield {tiers.join('–')} · Eligible complete-team attempts, excluding cleanups. {attack ? 'Clear rate means all five defenders defeated.' : 'Attack failure rate means the attacking team did not clear all five defenders.'} These are observed results within this guide’s selection rules.</p>
+  <div class="summary-scroll" tabindex="0" role="region" aria-label="Team results summary"><table><thead><tr><th>Selected {attack ? 'attack core' : 'defense team'}</th><th>{attack ? 'Clear rate' : 'Attack failure rate'}</th><th>{attack ? 'Clears / attempts' : 'Failed attacks / attempts'}</th></tr></thead><tbody>{teams.map(team => <tr data-summary-team={team.id}><th scope="row"><a href={`#${team.anchor}`}>{team.title}</a></th><td>{percent((attack ? team.clearRate : team.failureRate) ?? null)}</td><td>{number(attack ? team.clears! : team.failures)} / {number(team.attempts)}</td></tr>)}</tbody></table></div>
+</section>
+<style>.evidence-summary h2{margin-top:0}.evidence-summary p{font-size:.95rem;line-height:1.6}.summary-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;padding:.65rem;border-bottom:1px solid #393939}td{white-space:nowrap}a{color:#d4af37}thead{color:#d4af37}</style>

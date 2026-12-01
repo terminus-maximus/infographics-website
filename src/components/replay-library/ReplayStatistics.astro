@@ -1,34 +1,44 @@
+---
+import type { ReplayLibraryReplay } from '../../lib/replayLibrary';
+import { formatReplayDamage } from '../../lib/replayLibrary';
+interface Props { replays: ReplayLibraryReplay[] }
+const { replays } = Astro.props;
+const latest = [...replays].sort((a,b)=>b.publishedAtTimestamp-a.publishedAtTimestamp)[0];
+const highest = Math.max(0,...replays.map(r=>r.damage));
+const average = replays.length ? Math.round(replays.reduce((n,r)=>n+r.damage,0)/replays.length) : 0;
+---
 <section
   class="content-section replay-library-panel replay-statistics"
   aria-labelledby="replay-statistics-heading"
   data-replay-statistics
 >
-  <h2 id="replay-statistics-heading">Live Statistics</h2>
+  <h2 id="replay-statistics-heading">Library statistics</h2>
 
+  <p>Totals follow your filters. Library-wide damage spans different bosses and tiers; it is not a team ranking.</p>
   <div class="stat-grid">
     <div class="stat-card">
-      <span class="stat-label">Matching Replays</span>
-      <strong data-stat="matchingReplays">0</strong>
+      <span class="stat-label">Archived Replays</span>
+      <strong data-stat="matchingReplays">{replays.length.toLocaleString('en-US')}</strong>
     </div>
     <div class="stat-card">
       <span class="stat-label">Highest Damage</span>
-      <strong data-stat="highestDamage">-</strong>
+      <strong data-stat="highestDamage">{formatReplayDamage(highest)}</strong>
     </div>
     <div class="stat-card">
       <span class="stat-label">Average Damage</span>
-      <strong data-stat="averageDamage">-</strong>
+      <strong data-stat="averageDamage">{formatReplayDamage(average)}</strong>
     </div>
     <div class="stat-card">
       <span class="stat-label">Newest Replay</span>
-      <strong data-stat="newestVideo">-</strong>
+      <strong data-stat="newestVideo">{latest?.publishedAtLabel || '—'}</strong>
     </div>
     <div class="stat-card">
       <span class="stat-label">Creators / Players</span>
-      <strong data-stat="uniqueCreators">0</strong>
+      <strong data-stat="uniqueCreators">{new Set(replays.map(r=>r.creator)).size.toLocaleString('en-US')}</strong>
     </div>
     <div class="stat-card">
       <span class="stat-label">Unique Maps</span>
-      <strong data-stat="uniqueMaps">0</strong>
+      <strong data-stat="uniqueMaps">{new Set(replays.map(r=>r.map).filter(Boolean)).size.toLocaleString('en-US')}</strong>
     </div>
   </div>
 </section>

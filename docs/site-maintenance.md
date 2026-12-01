@@ -1,0 +1,38 @@
+# Site maintenance
+
+Jorge owns production consistency; Ada owns analytics investigations. Dan authorized this release and a daily maintenance workflow on November 30, 2026. The daily agent's current authority, schedule and run ledger live outside the public repository at `/Users/danfoster01/Documents/Agents_HQ/jorge/`.
+
+## Repeatable checks
+
+- `npm run check:site-policy`: canonical rules, event boundaries, source-backed season transitions and deterministic replay examples.
+- `npm run check:thumbnails`: verify source/output hashes and completeness of generated thumbnail variants. `npm run prepare:thumbnails` refreshes them.
+- `npm run check` and `TZ=UTC npm run build`: type checking, existing source checks and production output. Builds use UTC to match Cloudflare.
+- `python3 scripts/site-health.py --build dist --output /absolute/run/local-health.json`: every built page, sitemap membership, canonical, title/description, H1, JSON-LD syntax, local destinations, event state and initial replay evidence.
+- Add `--live-base https://terminusmaximus.com` for public HTTP status, canonical and redirect checks, missing-page/missing-asset probes and build byte comparison. A fetch failure is unknown access, never a successful check. Browser-like requests do not verify Googlebot or AI crawler access.
+- Use the existing date and Reddit skills for their specialized evidence and exclusions. Do not replace them with the generic checker.
+
+The checker returns nonzero on errors and records warnings separately. After a release, resolve unexpected live/build byte differences before calling deployment verified. A scheduled audit may see legitimate differences from a newer release or a date boundary; reconcile the deployed commit before classifying them.
+
+## Sources of truth
+
+`siteMetadata.mjs` defines canonical path identity and title normalization. `sitemap.xml.ts` excludes aliases, redirects and the 404. Cloudflare's `_redirects` is completed at build time for the rolling next-season alias, using the same verified season registry as navigation. Keep this alias temporary; a permanently moved campaign alias uses 301.
+
+`eventLifecycle.mjs` works with published UTC calendar dates, without inventing reset times. Current Guild Raid season advances only to a dated Ready record. It cannot discover an unrecorded season. Jorge must flag a season beyond its known fortnight and find verified evidence before extending the registry. Event statuses and Reddit age filtering are baked into static HTML: a relevant date boundary requires a verified rebuild/deployment even when replay intake has no additions. Evergreen card copy avoids stale countdown claims.
+
+`thumbnailVariants.json` records the PNG source, derivative hash and dimensions. Generated `.preview.webp` files are separate from existing chosen WebPs. Preserve source PNGs and approved crops, especially the artwork-only Skull Harvest card. PNG changes are not accepted as material artwork revisions merely because a conversion ran.
+
+`ReplayOverview.astro` uses the approved combined dataset. It renders library counts, all boss destinations and a deterministic recent complete example per boss. These examples do not change Boss Meta selections and are not rankings. YouTube upload dates and Raidman battle dates stay distinct; cross-source duplicate footage can remain. No source intake or score changes are authorized by an overview refresh.
+
+The public label **Infographic updated on** means the same Git-backed PNG revision as before. Do not invent a guide-reviewed date, replace it with a build timestamp, or add these dates to time-bound raid seasons. News publication dates remain separate, and Article metadata does not claim unknown modification dates.
+
+## Interaction measurement
+
+From this release, Replay Library emits `replay_open` for a deliberate source-link click, including `replay_source`, `replay_id`, boss, team and tier. YouTube clicks also emit the existing planned `replay_youtube_click`; those two events overlap and must not be added. Raidman clicks are not YouTube clicks. Committed filter changes emit `replay_filter_apply` (debounced), with `replay_zero_results` only for a selected primary filter returning no matches. The default unfiltered instruction is not a failed search.
+
+This rollout covers Replay Library, including the initial examples. Historical Guild Raid pages retain their legacy click event; campaign pages and global replay conversion remain separate instrumentation work. Clicks do not prove videos were watched, and page views are not result impressions. Ada should use the actual publication time as the cutover and verify incoming parameter coverage before evaluating conversion.
+
+## Release ownership
+
+Use `scripts/with-site-release-lock.py -- COMMAND...` to hold `SupervisorRunLock` on the existing replay lock throughout a transaction. A separate probe that releases it before Git writes is insufficient. A busy lock returns 75; preserve the other worker's lock. `--wait-seconds 1800` permits bounded waiting when useful.
+
+Read Git state and preserve other work. Stage exact reviewed paths. Reconcile remote changes without force/reset/stash, and retain an uncertain local commit for recovery rather than creating duplicate commits. Verify the exact commit's Cloudflare check, public route behavior and affected content/assets. Never publish local `AGENTS.md`, agent state, credentials or research captures.

@@ -1,4 +1,5 @@
 ---
+import GuideByline from '../components/GuideByline.astro';
 import Layout from './Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -13,6 +14,7 @@ const json = { '@context':'https://schema.org', '@type':'BreadcrumbList', itemLi
   <main class="heroes-page">
     <nav class="hero-breadcrumbs" aria-label="Breadcrumb">{trail.map((crumb,index) => <><a href={crumb.url} aria-current={index === trail.length - 1 ? 'page' : undefined}>{crumb.name}</a>{index < trail.length-1 && <span aria-hidden="true">/</span>}</>)}</nav>
     <slot />
+    <GuideByline />
   </main>
   <Footer />
 </Layout>

@@ -1,4 +1,5 @@
 ---
+import { thumbnailUrl } from '../../lib/imageMetadata';
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
@@ -137,7 +138,7 @@ const seasons = [
         <a href={season.href} class="card">
           <div class="card-image-wrapper">
             {guildRaidImageExists(season.thumbnail) && <img
-              src={season.thumbnail}
+              src={thumbnailUrl(season.thumbnail)}
               alt={`${season.title} Guild Raid archive preview`}
               class="card-image"
               loading="lazy"

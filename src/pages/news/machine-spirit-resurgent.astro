@@ -1,4 +1,6 @@
 ---
+import GuideByline from '../../components/GuideByline.astro';
+import EventContext from '../../components/news/EventContext.astro';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -35,8 +37,8 @@ const lowerTiers = tiers.filter(group => group.tier === 'B' || group.tier === 'C
 const waveLabel = (wave: typeof eventData.waves[number]) => wave.clone ? 'Copies of your current fighters' : [...new Set(wave.enemies.map(enemy => enemy.faction))].join(', ');
 ---
 
-<Layout title="Machine Spirit Resurgent: Survival Guide | Terminus Maximus"
-  description="Actus Survival begins December 3. A full eligible-hero tier list, team choices, wave rewards, missions and Cogs for Machine Spirit Resurgent."
+<Layout article={article} title="Machine Spirit Resurgent: Survival Guide | Terminus Maximus"
+  description="Actus Survival, December 3–9, 2026. A full eligible-hero tier list, team choices, wave rewards, missions and Cogs for Machine Spirit Resurgent."
   url={article.href} image={article.webImage} showReferralWidget={false}>
   <Header />
   <main class="news-page spirit-page">
@@ -45,7 +47,8 @@ const waveLabel = (wave: typeof eventData.waves[number]) => wave.clone ? 'Copies
       <header class="news-hero spirit-hero">
         <p class="event-label">Survival · December 3–9, 2026</p>
         <h1>Machine Spirit<br />Resurgent</h1>
-        <p class="news-meta">Actus Survival starts Dec 3 and offers 7 days of Cyrus shards, coins and XP books, with up to 15 free tokens.</p>
+        <p class="news-meta">The December 3–9 event offers 7 days of Cyrus shards, coins and XP books, with up to 15 free tokens.</p>
+      <GuideByline published={article.published} /><EventContext article={article} />
       </header>
 
       <nav class="jump-links spirit-primary-links" aria-label="On this page">

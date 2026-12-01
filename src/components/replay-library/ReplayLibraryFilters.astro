@@ -73,7 +73,7 @@ const sourceOptions = [
         </button>
         {teams.map((team) => (
           <button class="choice-option" type="button" data-choice-option="team" data-value={team}>
-            <img
+            {team !== 'Unclassified' && <img
               class="choice-icon"
               src={`/images/replay-library/heroes/${teamIconByName[team] || team}.webp`}
               width="28"
@@ -81,7 +81,7 @@ const sourceOptions = [
               alt=""
               loading="lazy"
               onerror="this.setAttribute('hidden', '');"
-            />
+            />}
             <span>{team}</span>
           </button>
         ))}

@@ -1,4 +1,5 @@
 ---
+import GuideByline from '../../components/GuideByline.astro';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -79,7 +80,7 @@ const moreEvents = [
 ];
 ---
 
-<Layout title={`${article.title} | Terminus Maximus`} description={article.description} image={article.webImage} url={article.href}>
+<Layout article={article} title={`${article.title} | Terminus Maximus`} description={article.description} image={article.webImage} url={article.href}>
   <Header />
   <main class="news-page">
     <a class="back-link" href="/news/">← All news</a>
@@ -89,6 +90,7 @@ const moreEvents = [
         <h1>{article.title}</h1>
         <p>Ahriman takes the battle-pass spotlight, Daras Carrow joins the roster, and the Custodes bring a new Dreadnought to Incursion.</p>
         <InfographicUpdated imageSrc={article.image} />
+      <GuideByline published={article.published} />
       </header>
 
       <section aria-labelledby="infographic-heading">

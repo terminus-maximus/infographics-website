@@ -1,4 +1,6 @@
 ---
+import GuideByline from '../../components/GuideByline.astro';
+import EventContext from '../../components/news/EventContext.astro';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -58,13 +60,14 @@ const upfrontSkulls = 200;
 const missionSkulls = 500;
 ---
 
-<Layout title="Skull Harvest: World Eaters & Mythic Shop | Terminus Maximus" description={article.description} image={article.webImage} url={article.href} showReferralWidget={false}>
+<Layout article={article} title="Skull Harvest: World Eaters & Mythic Shop | Terminus Maximus" description={article.description} image={article.webImage} url={article.href} showReferralWidget={false}>
   <Header />
   <main class="news-page skull-page">
     <article>
       <header class="news-hero skull-hero">
         <h1>Skull Harvest</h1>
-        <p>Starts November 23</p>
+        <p>World Eaters priorities and the Mythic Shop</p>
+      <GuideByline published={article.published} /><EventContext article={article} />
       </header>
 
       <section id="infographic" aria-label="Skull Harvest infographic">

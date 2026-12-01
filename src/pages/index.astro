@@ -10,7 +10,7 @@ import { discoveryGraphics } from "../data/graphics";
 const featuredContent = [
   {
     title: machineSpiritResurgent.title,
-    description: "Actus Survival starts Dec 3, plan for Gold, XP Books, and Cyrus shards",
+    description: machineSpiritResurgent.description,
     cta: "View Survival Guide",
     href: machineSpiritResurgent.href,
     image: machineSpiritResurgent.webImage,
@@ -58,7 +58,7 @@ const gameEvents = discoveryGraphics.filter(
 const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
 ---
 
-<Layout image="/images/web/TerminusMaximusInfographics.webp">
+<Layout description="Plan your Tacticus roster with hero ratings, campaign guides, Guild War analysis and searchable Guild Raid replays from Terminus Maximus." image="/images/web/TerminusMaximusInfographics.webp">
   <Header />
 
   <main>
@@ -70,6 +70,7 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
     height="592"
     class="hero-image"
   />
+  <h1 class="home-heading">Tacticus guides, hero rankings and Guild Raid replays</h1>
   <p class="hero-tagline">
   The largest collection of Tacticus infographics from one of the game's most established creators.
   </p>
@@ -584,3 +585,5 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
   text-decoration: underline;
 }
 </style>
+
+<style>.hero .home-heading{font-size:clamp(1.35rem,3vw,2rem);line-height:1.35;color:#d4af37;margin:1.4rem auto .6rem;max-width:850px}</style>
