@@ -5,6 +5,12 @@ spec=importlib.util.spec_from_file_location('site_health',Path(__file__).with_na
 health=importlib.util.module_from_spec(spec);spec.loader.exec_module(health)
 
 class HealthChecks(unittest.TestCase):
+    def test_host_beacon_normalization_preserves_application_code(self):
+        beacon=b'<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/version" data-cf-beacon=\'{"token":"example"}\'></script>\n'
+        app=b'<script src="/_astro/site.js"></script>'
+        self.assertEqual(health.normalize_hosted_html(app+beacon+b'</body>'),(app+b'</body>',1))
+        for other in [app,beacon.replace(b'static.cloudflareinsights.com',b'unknown.example'),beacon.replace(b'></script>',b'>alert(1)</script>')]:
+            self.assertEqual(health.normalize_hosted_html(other),(other,0))
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.root=Path(self.temp.name)
         self.html='<title>Example</title><meta name="description" content="Useful description"><link rel="canonical" href="https://terminusmaximus.com/"><h1>Example</h1><script type="application/ld+json">{"@type":"WebPage"}</script>'

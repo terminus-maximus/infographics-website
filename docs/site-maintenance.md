@@ -13,6 +13,8 @@ Jorge owns production consistency; Ada owns analytics investigations. Dan author
 
 The checker returns nonzero on errors and records warnings separately. After a release, resolve unexpected live/build byte differences before calling deployment verified. A scheduled audit may see legitimate differences from a newer release or a date boundary; reconcile the deployed commit before classifying them.
 
+Cloudflare Pages adds its analytics beacon after the build. The checker records the raw hash and narrowly removes only that empty external script from `static.cloudflareinsights.com/beacon.min.js` with its `data-cf-beacon` attribute before comparing HTML. It records how many were removed and the normalized hash; other scripts and content still must match.
+
 ## Sources of truth
 
 `siteMetadata.mjs` defines canonical path identity and title normalization. `sitemap.xml.ts` excludes aliases, redirects and the 404. Cloudflare's `_redirects` is completed at build time for the rolling next-season alias, using the same verified season registry as navigation. Keep this alias temporary; a permanently moved campaign alias uses 301.

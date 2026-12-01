@@ -10,6 +10,12 @@ from urllib.error import HTTPError
 import xml.etree.ElementTree as ET
 
 BASE = 'https://terminusmaximus.com'
+# Pages injects its empty external analytics script after the site's build.
+# Match only the known host/path with its beacon attribute; preserve all app scripts.
+HOST_BEACON = re.compile(rb'<script\b(?=[^>]*\bsrc=[\"\x27]https://static\.cloudflareinsights\.com/beacon\.min\.js(?:/[^\"\x27]*)?[\"\x27])(?=[^>]*\bdata-cf-beacon=)[^>]*>\s*</script>\r?\n?', re.I)
+def normalize_hosted_html(body):
+    return HOST_BEACON.subn(b'',body)
+
 class Page(HTMLParser):
     def __init__(self, html):
         super().__init__(convert_charrefs=True)
@@ -116,7 +122,10 @@ def audit(build, live=None):
                 if actual.canonical!=BASE+path: errors.append({'path':path,'check':'live_canonical','actual':actual.canonical})
                 # Volatile date strings are avoided by using the same UTC build on release.
                 expected_body=pages[path][1].read_bytes()
-                if body!=expected_body: warnings.append({'path':path,'check':'live_build_bytes_differ'})
+                normalized,beacons=normalize_hosted_html(body)
+                result['cloudflare_beacons_ignored']=beacons
+                result['normalized_sha256']=hashlib.sha256(normalized).hexdigest()
+                if normalized!=expected_body: warnings.append({'path':path,'check':'live_build_bytes_differ'})
     return {'checked_at':datetime.now(timezone.utc).isoformat(),'build':str(build),'live_base':live,'html_pages':len(pages),'sitemap_urls':len(urls),'errors':errors,'warnings':warnings,'live_results':live_results,'passed':not errors}
 
 if __name__=='__main__':
