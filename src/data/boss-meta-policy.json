@@ -1,6 +1,8 @@
 {
-  "name": "Recency-weighted Boss Meta with freshness selection",
-  "status": "Approved for publication on November 30, 2026",
+  "name": "Recent evidence with tier support",
+  "version": "2026-11-30-recent90-v1",
+  "method": "recent_tier_support_v1",
+  "status": "Approved by Dan on November 30, 2026",
   "eligible_stages": [
     "L4",
     "L5",
@@ -16,21 +18,20 @@
     "M3": 1.75
   },
   "minimum_exact_team_replays": 2,
-  "support_cap": 10,
-  "support_exponent": 0.42,
+  "evidence_window_days": 90,
+  "fallback_window_days": 365,
   "recency_half_life_days": 90,
-  "coverage_exponent": 0.5,
-  "anchor": "Latest complete qualifying replay date in the source, before the known lineup exclusion",
-  "stage_baseline": "Median raw damage of all complete qualifying replays of this boss and stage, after the known lineup exclusion; includes one-replay lineups",
-  "replay_index": "damage / stage_baseline; aggregation uses 2 ** (-age_days / 90) as normalized observation weights",
-  "performance": "Within each exact team and stage: sum(damage / stage median * freshness) / sum(freshness); combine stage means using stage importance.",
-  "coverage": "(sum of stage importance for this team's observed stages / sum for all observed stages of this boss) ** 0.5",
-  "support": "min(exact_team_replay_count / 10, 1) ** 0.42",
-  "score": "100 * performance * coverage * support * 2 ** (-max(0, days since latest replay - 120) / 365)",
-  "selection": "Within each boss and archetype, choose the newest evidenced exact team scoring at least 95% of its leader. Equal dates: higher score, then alphabetical exact identity. Rank archetype representatives by actual score. Preserve the Magnus exception and ALTERNATE override.",
-  "same_archetype_alternate_exceptions": [
-    "Magnus"
-  ],
+  "tier_support_prior": 2,
+  "alternate_rule": "different_archetype",
+  "manual_overrides": [],
+  "same_archetype_alternate_exceptions": [],
+  "anchor": "Latest complete qualifying source date before data-quality exclusions; explicit anchors may be supplied for reproducible tests.",
+  "stage_baseline": "Freshness-weighted median damage of the same boss and stage within the selected evidence window; one-replay lineups contribute to the baseline.",
+  "performance": "Within each exact team and stage: sum(damage / stage baseline * freshness) / sum(freshness), where freshness = 2 ** (-age_days / 90).",
+  "tier_support": "sum(freshness) / (sum(freshness) + 2) for that exact team and stage.",
+  "score": "100 * sum(stage_importance * tier_support * performance) / sum(stage_importance for all boss tiers observed within the same window). Missing team tiers contribute zero.",
+  "selection": "Highest-scoring eligible exact team becomes META. Highest-scoring eligible team from a different classified archetype becomes ALTERNATE, for every boss. Resolve equal scores by alphabetical exact identity.",
+  "fallback": "For each missing slot, apply the same rules to 365 days of evidence. Preserve any existing 90-day META and require a different-archetype ALTERNATE. Mark selected historical teams explicitly; leave the slot empty if no team qualifies.",
   "creator_counts": "Reported as uploader counts, not scored as independent players",
   "maps_and_investment": "No map split or investment adjustment; assume max-tier characters as requested",
   "excluded_replays": [
@@ -43,24 +44,5 @@
       "reason": "Recorded Szarekh lineup contains Boss twice, so it does not identify five distinct heroes. Excluded from this local analysis; master CSV unchanged."
     }
   ],
-  "manual_overrides": [
-    {
-      "boss": "Magnus",
-      "choice": "ALTERNATE",
-      "heroes": [
-        "Kari",
-        "Traj",
-        "Kharn",
-        "Helb",
-        "Atla"
-      ],
-      "mow": "Biovore",
-      "reason": "User judgment: keep Dante META and select Atlacoya ALTERNATE. The formula prefers Ragnar ALTERNATE; scores and ranks remain unaltered."
-    }
-  ],
-  "replay_queue": "Up to ten exact-team examples. Highest raw-damage L4\u2013M3 examples first; if fewer than ten, fill remaining places with highest raw-damage L1\u2013L3 examples. Supplemental examples never affect eligibility, score, count, average or maximum ranking damage.",
-  "version": "2026-11-30",
-  "staleness_grace_days": 120,
-  "staleness_half_life_days": 365,
-  "close_score_band": 0.05
+  "replay_queue": "Up to ten exact-team examples from the selected 90-day or historical 365-day window. Highest raw-damage L4–M3 ranking examples first; if fewer than ten, fill with highest raw-damage L1–L3 examples from the same window. Supplemental examples never affect rankings or statistics."
 }

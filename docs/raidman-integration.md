@@ -64,34 +64,50 @@ and ordering agreement between every Boss Meta card and replay example.
 
 ## Boss Meta rule
 
-`src/data/boss-meta-policy.json` is the versioned policy. The reusable calculation
-lives in the adjacent ReplayLibrary checkout's `src/boss_meta.py`.
+Dan approved `2026-11-30-recent90-v1` after the monthly rules study. This
+supersedes the initial November 30 recency/5% policy and both Magnus exceptions.
+`src/data/boss-meta-policy.json` is authoritative. ReplayLibrary's
+`src/boss_meta.py` dispatches to `src/boss_meta_recent.py`; its legacy calculator
+remains available only to reproduce archived research policies.
 
-- Normalize damage against the median for that boss and stage.
-- Within each exact team and stage, use a recency-weighted average with a 90-day
-  half-life, dividing by the sum of weights.
-- Retain stage importance, stage coverage, minimum two replays and the existing
-  support multiplier, capped at ten replays.
-- After 120 days without a new qualifying replay, apply a gradual score penalty
-  with a 365-day half-life beyond the grace period.
-- Within each archetype, choose the newest variant scoring at least 95% of the
-  leader. Break equal dates by score, then team identity. Keep its actual score.
-- Rank the archetype representatives for Meta and Alternate selections.
+- Use complete L4–M3 main-boss records within 90 days of the common source-date
+  anchor. An exact five-hero/MoW team needs at least two records in that window.
+- Normalize damage against the freshness-weighted median of the same boss and
+  stage within the same window. Freshness halves every 90 days.
+- Calculate the team's freshness-weighted average relative damage for each tier.
+  Its tier-support factor is `sum(freshness) / (sum(freshness) + 2)`.
+- Score `100 * sum(tier importance * tier support * relative damage) / sum(tier
+  importance for all boss tiers observed in the window)`. Missing team tiers
+  contribute zero. Keep the existing L4–M3 importance weights.
+- Select the highest score as META, then the highest score from a different
+  classified archetype as ALTERNATE. Break ties by exact identity. Apply this
+  rule to every boss with no named-team or boss-specific exceptions.
+- Fill only a missing slot with the same method over 365 days. Preserve an
+  existing 90-day META and require a different-archetype alternate. Label each
+  historical fallback and its evidence window. If no team qualifies, leave the
+  slot empty. Never fill missing evidence through a manual team choice.
 
-The newest complete qualifying replay supplies the common date anchor. There is
-no Avatar-specific override. The pre-existing Magnus Atlacoya editorial alternate
-is preserved and disclosed separately. Unclassified contenders that could alter
-the selected archetypes stop export for review.
+The newest complete qualifying source record supplies the common anchor before
+known data-quality exclusions. Explicit anchors are supported for reproducible
+checks; the nightly no-change path does not advance the anchor without new data.
+Unclassified contenders that could change a current or fallback selection stop
+export for review. Replay counts are recordings, not independent players.
 
-The November 30 result reproduces all 24 choices and scores from the preferred
-comparison. Avatar uses Laviscus/Kariyan/Trajann/Gulgortz/Aesoth with Biovore, and
-Neurothrope/Abraxas/Ahriman/Abaddon/Archimatos with Z'Kar as Alternate. Cawl keeps
-Laviscus ahead of Neuro. The Aesoth variant's score is below Vitruvius's but within
-the general 5% band; its score is not artificially increased.
+`BossMeta_Scoring.json` records every score, window, tier-support value, selection
+and fallback. Its distinct ranking-record/source totals deduplicate overlap
+between the 90- and 365-day computations. Summary statistics and ranking examples
+use the selected team's window. Supplemental L1–L3 examples also stay in that
+window and never affect statistics. The full Replay Library is not date-filtered.
 
-`BossMeta_Scoring.json` contains the full audit. Summary cards display raw damage
-statistics, with the ranking score and source counts labeled separately. The
-older infographic is collapsed and explicitly labeled as previous selections.
+At adoption, all 24 choices, scores and evidence counts match the study's
+90-day case: 20 current slots and four historical slots (both Hive Tyrant and
+Tervigon choices). There are 910 recent records and 39 additional records used
+by the fallback calculations, with the full 3,985-entry library preserved.
+These numbers are an adoption record, not constraints on future imports.
+
+The previous policy, calculator and source snapshots are checksum-verified under
+`../LocalDatabase/research/boss-meta-90-day-2026-11-30/before/`. The monthly report
+and machine-readable approval record are in `docs/research/boss-meta-2026-11-30/`.
 
 ## Local refresh
 
@@ -159,9 +175,10 @@ preserve the existing published files and record a successful no-change run.
 For new records, run the documented intake and importer, then `check:raidman`,
 `check:replays`, Astro checks and the production build with `TZ=UTC`. Confirm all
 replay examples resolve, required artwork exists, and only Raid guide
-appearances changed in hero research. The integration tests exercise the 5%
-selection rule with controlled examples; the November 30 selections are a
-historical approval record, not a permanent constraint on later evidence.
+appearances changed in hero research. The integration tests exercise freshness, tier support, fixed date anchors,
+window boundaries, distinct source counts, historical fallback and universal
+alternate selection using controlled examples. The November 30 selections are
+an adoption record, not a permanent constraint on later evidence.
 Unclassified contenders or unknown mappings need review, never invented data
 or a silently changed formula.
 
@@ -175,7 +192,7 @@ deployment and live content before counting additions as published. Save the
 new replay counts by library, selected-team changes, checks and release evidence
 with the run record.
 
-## Validation recorded November 30
+## Initial integration validation (before the 90-day rule)
 
 - All 24 preferred selections and scores reproduced to ten decimal places.
 - Seven integration tests: source boundaries, references, artwork, weighted
@@ -190,3 +207,16 @@ with the run record.
 
 The existing full hero importer also picks up unrelated current guide changes;
 it is deliberately not part of this narrowly scoped refresh.
+
+## Approved 90-day rule validation
+
+Run `npm run check:raidman`, `npm run check:replays`, `npm run check`,
+`TZ=UTC npm run build` and `node scripts/check-heroes.mjs --built` after a policy
+refresh. Validate all selected-window examples, historical labels and hero guide
+appearances. Keep the YouTube master, Raidman catalog, hero scores and non-Raid
+relationships unchanged during a rule-only update.
+
+The Raidman automation prompt now defers to this versioned policy and describes
+the 90-day rule without the obsolete 5%/Magnus instructions. Its schedule and
+reporting preferences are unchanged. The 02:30 YouTube job does not write Boss
+Meta selections; the explicit website importer recalculates both-source evidence.

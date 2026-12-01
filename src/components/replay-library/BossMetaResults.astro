@@ -5,6 +5,7 @@ import BossMetaTeamSummary from "./BossMetaTeamSummary.astro";
 import CuratedReplayTable from "./CuratedReplayTable.astro";
 import ReplayIcon from "./ReplayIcon.astro";
 import teamSummaryRows from "../../data/BossMeta_TeamSummary.json";
+import scoring from "../../data/BossMeta_Scoring.json";
 import replayMapRows from "../../data/BossMeta_WebsiteReplayMap.json";
 import { replayLibraryData, orderReplayHeroes } from "../../lib/replayLibraryData";
 import { replayHeroSlots } from "../../lib/replayHeroOrder";
@@ -19,7 +20,7 @@ type ReplayReference = (typeof replayMapRows)[number];
 const choices = ["META", "ALTERNATE"];
 const knownBosses = new Set(bossRows.map((boss) => boss.Boss));
 const bossLongNames = Object.fromEntries(bossRows.map((boss) => [boss.Boss, boss["Long Name"] || boss.Boss]));
-const bossOrder = [...new Set(teamSummaryRows.map((row) => row.boss_clean))];
+const bossOrder = Object.keys(scoring.picks);
 const summaryByKey = new Map<string, TeamSummary>();
 
 for (const summary of teamSummaryRows) {
@@ -73,7 +74,6 @@ const bosses = bossOrder.map((boss) => {
     const key = `${boss}|${choice}`;
     const summary = summaryByKey.get(key);
     if (!summary) {
-      console.warn(`Boss Meta: missing ${choice} team summary for "${boss}".`);
       return { choice, summary: null, replays: [] };
     }
 
@@ -165,7 +165,7 @@ const bosses = bossOrder.map((boss) => {
                 </div>
               </>
             ) : (
-              <p class="empty-state">This team summary is temporarily unavailable.</p>
+              <p class="empty-state">Insufficient replay evidence for a {choice === "META" ? "Meta" : "different-archetype Alternate"} team in the current or historical window.</p>
             )}
           </section>
         );

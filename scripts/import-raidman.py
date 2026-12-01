@@ -4,6 +4,7 @@ Refresh source metadata separately with ReplayLibrary's src.raidman_ingest.
 Run here: python3 scripts/import-raidman.py [--check]
 """
 import argparse,hashlib,json,shutil,subprocess,sys
+from datetime import date
 from pathlib import Path
 
 SITE=Path(__file__).resolve().parents[1]
@@ -36,15 +37,17 @@ def build():
     summary=[];refs=[];excluded={r['video_id'] for r in policy['excluded_replays']}
     for boss,slots in scores['picks'].items():
         for choice,t in slots.items():
-            if not t:raise ValueError(f'Missing selection for {boss}/{choice}')
+            if not t:continue  # The rule leaves unsupported slots empty; never invent a team.
             summary.append(dict(boss_clean=boss,meta_choice=choice,**{f'hero_{i+1}':h for i,h in enumerate(t['heroes'])},
               mow=t['mow'],team_archetype=t['archetype'],replay_count=t['n'],average_damage=round(t['average_damage'],2),max_damage=t['maximum_damage'],
-              score=t['score'],latest_replay=t['latest'],youtube_count=t['youtube_n'],raidman_count=t['raidman_n'],selection_reason=t.get('selection_reason','highest_score')))
+              score=t['score'],latest_replay=t['latest'],youtube_count=t['youtube_n'],raidman_count=t['raidman_n'],selection_reason=t.get('selection_reason','highest_score'),
+              evidence_window_days=t['window_days'],historical_fallback=t['historical_fallback'],recent_replay_count=t['recent_n']))
             ids=set(t['replay_ids']);ranking=sorted([r for r in rows if r['id'] in ids],key=lambda r:(-r['damage'],r['id']))[:10]
-            supplemental=sorted([r for r in rows if r['boss']==boss and r['tier'] in ['L1','L2','L3'] and r['identity']==t['identity'] and r['video_id'] not in excluded and r['damage']],key=lambda r:(-r['damage'],r['id']))[:10-len(ranking)]
+            supplemental=sorted([r for r in rows if r['boss']==boss and r['tier'] in ['L1','L2','L3'] and r['identity']==t['identity'] and r['video_id'] not in excluded and r['damage'] and r['date']
+              and 0 <= (date.fromisoformat(scores['anchor'])-date.fromisoformat(r['date'])).days <= t['window_days']],key=lambda r:(-r['damage'],r['id']))[:10-len(ranking)]
             for r in ranking+supplemental:
                 refs.append(dict(boss_clean=boss,meta_choice=choice,replay_id=r['id'],video_id=r['video_id'],source=r['source'],evidence_role='ranking' if r in ranking else 'supplemental'))
-    assert len(summary)==24
+    assert len(summary)==sum(t is not None for slots in scores['picks'].values() for t in slots.values())
     public_ids={r['replay_id'] for r in web}|{r['id'] for r in yt}
     assert all(r['replay_id'] in public_ids for r in refs)
     # Rebuild from current canonical evidence; retain a separately reviewable
@@ -53,7 +56,7 @@ def build():
       'src/data/replay-library/raidman-replays.json':web,
       'src/data/BossMeta_TeamSummary.json':summary,
       'src/data/BossMeta_WebsiteReplayMap.json':refs,
-      'src/data/BossMeta_Scoring.json':dict(policy=policy,source_counts={'youtube':sum(t['youtube_n'] for t in scores['teams']),'raidman':sum(t['raidman_n'] for t in scores['teams'])},**scores),
+      'src/data/BossMeta_Scoring.json':dict(policy=policy,**scores),
     }
     output_bytes={path:encoded(data) for path,data in outputs.items()}
     output_bytes['src/data/replay-library/raidman-export-manifest.json']=encoded(dict(schema_version=1,scope='Main bosses only',
@@ -99,6 +102,7 @@ def main():
                 tmp=path.with_suffix(path.suffix+'.tmp');tmp.write_bytes(data);tmp.replace(path)
     if mismatches:raise SystemExit('Stale Raidman/Boss Meta exports: '+', '.join(mismatches))
     refresh_hero_raid_links(args.check)
-    print(f'{"Verified" if args.check else "Exported"} main-boss Raidman catalog and 24 Boss Meta choices; {scores["scored_replays"]} ranking replays. No publication.')
+    count=sum(t is not None for slots in scores['picks'].values() for t in slots.values())
+    print(f'{"Verified" if args.check else "Exported"} main-boss Raidman catalog and {count} Boss Meta choices; {scores["scored_replays"]} distinct ranking-window replays. No publication.')
 
 if __name__=='__main__':main()

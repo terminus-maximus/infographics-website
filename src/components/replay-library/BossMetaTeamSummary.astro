@@ -21,6 +21,9 @@ interface TeamSummary {
   youtube_count?: number;
   raidman_count?: number;
   selection_reason?: string;
+  evidence_window_days?: number;
+  historical_fallback?: boolean;
+  recent_replay_count?: number;
 }
 
 interface Props {
@@ -69,7 +72,7 @@ const formatWholeNumber = (value: number) => Math.round(Number(value) || 0).toLo
 
   <dl class="team-stats" aria-labelledby={headingId}>
     <div>
-      <dt>Replays</dt>
+      <dt>{summary.evidence_window_days ? `Replays · ${summary.evidence_window_days} days` : "Replays"}</dt>
       <dd>{formatWholeNumber(summary.replay_count)}</dd>
     </div>
     <div>
@@ -82,12 +85,14 @@ const formatWholeNumber = (value: number) => Math.round(Number(value) || 0).toLo
     </div>
   </dl>
   {summary.score !== undefined && <p class="score-evidence">Ranking score {summary.score.toFixed(2)} · {summary.youtube_count} YouTube + {summary.raidman_count} Raidman replays · Latest: {summary.latest_replay}
-    {summary.selection_reason === "newer_variant_within_band" && <span> · Newer variant within 5% of its archetype leader</span>}
-    {summary.selection_reason === "existing_editorial_override" && <span> · Approved editorial alternate</span>}
   </p>}
+  {summary.historical_fallback && <p class="historical-evidence"><strong>Historical fallback · {summary.evidence_window_days} days</strong> — Fewer than two recent qualifying runs support this slot. The team is selected from the wider evidence window; {summary.recent_replay_count} of its {summary.replay_count} runs are within 90 days.</p>}
+  {!summary.historical_fallback && summary.replay_count < 5 && summary.evidence_window_days && <p class="limited-evidence">Limited evidence: {summary.replay_count} qualifying runs in the last {summary.evidence_window_days} days.</p>}
 </header>
 
 <style>
+  .historical-evidence { color: #e5ce99; background: #322b1d; border-left: 3px solid #bfa05b; border-radius: 4px; padding: .65rem .8rem; font-size: .8rem; line-height: 1.6; margin: .8rem 0 0; }
+  .limited-evidence { color: #ccc0a1; font-size: .8rem; line-height: 1.6; margin: .65rem 0 0; }
   .team-summary {
     background: linear-gradient(135deg, #202020, #151515);
     border: 1px solid #3a3a3a;

@@ -72,12 +72,12 @@ const imageAlt = "Guild Raid Boss Meta Infographic";
     <div class="markdown-content">
       <div class="markdown-content">
   <p>
-    This guide compares exact teams using YouTube replays and main-boss recordings from Raidman’s public libraries. Scores reflect those recorded runs; they do not adjust for differences in character investment or maps.
+    This guide selects teams from the last 90 days of YouTube replays and main-boss Raidman recordings. When recent evidence cannot fill a slot, a clearly labelled historical fallback uses up to 365 days. Scores reflect those recorded runs; they do not adjust for differences in character investment or maps.
   </p>
 
   <ul>
-    <li><strong>⭐ Meta Team</strong> — The strongest overall recommendation for that boss.</li>
-    <li><strong>🔄 Alternate Team</strong> — The leading option from a different team archetype. Magnus is the one exception, with two Custodes lineups.</li>
+    <li><strong>⭐ Meta Team</strong> — The highest-scoring team under the current replay rules.</li>
+    <li><strong>🔄 Alternate Team</strong> — The highest-scoring eligible team from a different archetype. The same rule applies to every boss.</li>
   </ul>
 
   <p>
@@ -94,7 +94,7 @@ const imageAlt = "Guild Raid Boss Meta Infographic";
     </p>
     <p class="section-intro">
       Replay counts and damage statistics cover the looping stages: <strong>L4, L5, M1, M2 and M3</strong>.
-      Examples prioritize those stages, with L1–L3 replays filling available places when fewer than ten looping-stage examples exist. These extra examples do not affect the statistics.
+      Each card states its evidence window: 90 days for current choices, or 365 days for historical fallbacks. Examples prioritize those stages, with L1–L3 replays from the same window filling available places. These extra examples do not affect the statistics.
     </p>
     <p class="hero-guide-note"><strong><a href="/heroes/">Hero Guides</a>:</strong> Select a hero’s name or portrait in a Meta or Alternate team summary for stats, abilities, traits and ratings.</p>
     <BossMetaResults />
@@ -127,89 +127,49 @@ const imageAlt = "Guild Raid Boss Meta Infographic";
     The objective is not simply to identify the single highest damage replay, but to determine which complete teams consistently perform best in today's Guild Raid environment.
   </p>
 
-  <h3>Step 1: Measuring Replay Quality</h3>
+  <h3>Start with Current Evidence</h3>
   <p>
-    Rankings use complete main-boss replay records from L4, L5, M1, M2 and M3, the stages that loop during a season. L1–L3 are cleared once per season and do not contribute to rankings or summary statistics.
-  </p>
-  <p>
-    Each replay's damage is divided by the median damage recorded for the same boss and stage. This compares performance within a stage before combining results across stages.
-  </p>
-
-  <h3>Step 2: Weighting the Current Meta</h3>
-  <p>
-    More recent replays receive greater influence, with their weight halving every 90 days. Within each exact team and stage, normalized damage is multiplied by that weight, summed, and divided by the sum of the weights. This is a weighted average: old evidence contributes less without being treated as a lower-damage attempt. Stage results are then combined using weights of L4 1.25, L5 1.33, M1 1.42, M2 1.50 and M3 1.75.
+    An exact team means five distinct heroes and one Machine of War. It needs at least two complete main-boss recordings from L4, L5, M1, M2 or M3 within the last 90 days. These are the stages that loop during a season. The newest complete qualifying source date anchors the analysis, so every team uses the same cutoff.
   </p>
   <p>
-    A coverage factor also accounts for how many of the boss's observed looping stages the team has demonstrated. It is the square root of the team's observed stage-weight share. Maps remain combined.
+    YouTube records use upload dates; Raidman records use battle dates. A recent upload does not necessarily show a recent battle. The full Replay Library retains older recordings even when they fall outside this guide’s ranking window.
   </p>
 
-  <h3>Step 3: Identifying the Best Teams</h3>
+  <h3>Compare Damage Within Each Tier</h3>
   <p>
-    Exact teams are scored consistently. Teams with no new replay for 120 days receive a gradual staleness penalty: their score halves over each additional 365 days. Within each archetype, teams scoring at least 95% of the leader are treated as close candidates. The variant with the newest replay represents the archetype; equal dates are resolved by higher score, then exact team identity. The chosen variant keeps its actual score.
+    Each replay’s damage is divided by the freshness-weighted median for the same boss and tier inside the evidence window. Its weight halves every 90 days. The team’s result for that tier is the weighted average of those relative-damage values.
   </p>
 
+  <h3>Account for Thin or Older Evidence</h3>
   <p>
-    An exact team consists of:
+    A tier supported by one run should not carry the same influence as a tier with repeated recent results. Add the freshness weights for that exact team and tier, then calculate its support factor as <code>effective support / (effective support + 2)</code>. Two fresh-equivalent runs give half a tier’s weight. More runs increase that factor gradually; older runs contribute less.
   </p>
-
-  <ul>
-    <li>The five heroes</li>
-    <li>The selected Machine of War</li>
-  </ul>
-
   <p>
-    Machine of War is treated as part of the team itself because changing the Machine of War frequently changes both the strategy and overall performance.
+    Tier importance remains L4 1.25, L5 1.33, M1 1.42, M2 1.50 and M3 1.75. Multiply each tier’s relative-damage average by its support factor and importance, add the results, then divide by the total importance of the boss’s tiers observed in the same window. Missing team tiers contribute zero. Multiply by 100 for the displayed ranking score.
   </p>
 
-  <h3>Step 4: Community Confidence</h3>
-
-  <p class="methodology-key-point">
-    Replay support has diminishing returns and stops increasing at ten replays.
-  </p>
-
+  <h3>Select META and ALTERNATE Consistently</h3>
   <p>
-    The support multiplier is <code>min(replay count / 10, 1)^0.42</code>. The final score is 100 × stage-normalized, recency-weighted performance × coverage × support × staleness. The staleness multiplier is <code>2^(−max(0, days since latest replay − 120) / 365)</code>. Replays beyond ten still contribute to performance and damage statistics; they do not increase the support multiplier.
+    The highest-scoring eligible exact team becomes <strong>META</strong>. The highest-scoring eligible team from a different classified archetype becomes <strong>ALTERNATE</strong>. Equal scores are resolved by exact team identity. Every boss follows these rules, including Magnus; there are no named-team overrides.
   </p>
 
-  <p class="methodology-threshold-callout">
-    An exact team of five distinct heroes and one Machine of War needs at least 2 qualifying L4–M3 replays to be considered for the final selection.
-  </p>
-
-  <h3>Step 5: Selecting the Final Recommendations</h3>
-
+  <h3>Show Historical Fallbacks Clearly</h3>
   <p>
-    For each boss, the highest-ranked qualifying archetype becomes the <strong>META</strong> recommendation, while the strongest qualifying alternative archetype becomes the <strong>ALTERNATE</strong> recommendation.
+    If recent evidence cannot fill a slot, the same calculation runs over 365 days. An existing 90-day META stays in place, and its fallback ALTERNATE must still come from a different archetype. Cards selected this way carry a <strong>Historical fallback</strong> label and show how many of their runs are recent. If no team qualifies in either window, the slot stays empty.
   </p>
-
   <p>
-    Within each recommendation, a single exact team is selected consisting of five heroes and one Machine of War.
+    A fallback is useful older evidence, not a claim that the team has demonstrated the same result recently. Its score uses a different evidence window and should not be compared directly with a 90-day score.
   </p>
 
+  <h3>Replay Examples and Damage Statistics</h3>
   <p>
-    Magnus is the sole exception to the different-archetype rule: its Meta is the selected Custodes variant, and the Atlacoya lineup remains the approved Alternate. The Atlacoya selection is an editorial choice; it does not change the scoring formula used for the other bosses.
+    Each card shows up to ten matching examples from its selected evidence window. L4–M3 ranking examples come first, ordered by damage. L1–L3 examples fill any remaining places and help demonstrate positioning and execution; they never affect eligibility, rankings or statistics.
   </p>
-
-  <h3>Replay Examples</h3>
-
   <p>
-    Each team has up to ten exact-lineup replay examples. L4–M3 examples appear first, ordered by damage from highest to lowest. If fewer than ten are available, the remaining places are filled with L1–L3 examples, also ordered by damage.
+    Replay counts, average damage and maximum damage cover all qualifying L4–M3 recordings for that exact team inside the card’s window. They are raw observations, separate from the ranking score. Every displayed example matches both the five heroes and the Machine of War.
   </p>
-
-  <p>
-    Every replay displayed matches the recommended:
-  </p>
-
-  <ul>
-    <li>Five heroes</li>
-    <li>Machine of War</li>
-  </ul>
-
-  <p>
-    L1–L3 examples are included only to help study positioning, deployment order, movement, and execution. They never affect eligibility, rankings, replay counts, average damage or maximum damage. Displayed damage statistics are raw damage across all qualifying L4–M3 replays for the exact team, rather than weighted scores or just the ten examples shown.
-  </p>
-
   <p class="methodology-closing">
-    Selections are rebuilt for each guide update. The 5% band is a selection preference, not a statistical confidence interval. A single new replay can affect the recency preference, and a narrow score lead should not be read as a decisive damage advantage. Raidman damage is source-reported; matching hashes across its libraries count once, while possible overlap with YouTube footage remains unconfirmed.
+    The ranking score discounts limited evidence; it is not a predicted damage result or a confidence percentage. Raidman damage remains source-reported. Matching hashes across Raidman libraries count once, while possible overlap with YouTube footage remains unconfirmed. Replay counts do not establish independent players or independent battles. New evidence can change the selections when the guide is recalculated.
   </p>
 </div>
     </div>
