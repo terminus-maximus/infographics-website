@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-30",
+  "status": "Research only; specified before candidate results were calculated",
+  "objective": "Test general selection rules across all bosses without named-team overrides or boss-specific alternate exceptions.",
+  "primary_models": [
+    {"id": "general_control", "label": "Existing formula, no exceptions", "method": "legacy", "window_days": null, "half_life_days": 90, "close_score_band": 0.05},
+    {"id": "recent180", "label": "Existing formula, 180-day evidence", "method": "legacy", "window_days": 180, "half_life_days": 90, "close_score_band": 0.05},
+    {"id": "supported180", "label": "Recent evidence with tier support", "method": "supported", "window_days": 180, "half_life_days": 90, "tier_prior": 2, "close_score_band": 0}
+  ],
+  "shared_rules": {
+    "eligible_stages": ["L4", "L5", "M1", "M2", "M3"],
+    "stage_importance": "Reuse production weights, unchanged",
+    "minimum_exact_team_replays": 2,
+    "primary_alternate": "Highest eligible representative of a different archetype",
+    "alternative_alternate": "Highest eligible different five-hero set, regardless of archetype; a MoW-only substitution is not an alternate",
+    "sparse_fallback": "For a missing slot in a finite-window model, try the same model on 365 days. Preserve an already selected current-window META. Label fallback explicitly; return no selection if still ineligible.",
+    "overrides": [],
+    "boss_exceptions": []
+  },
+  "supported_method": {
+    "baseline": "Recency-weighted median damage for the boss and tier inside the common window, including one-record lineups",
+    "performance": "Within team and tier: freshness-weighted mean of damage / tier baseline",
+    "effective_support": "Sum of 2 ** (-age / half_life_days) in the team-tier cohort",
+    "tier_reliability": "effective_support / (effective_support + 2)",
+    "score": "100 * sum(stage_importance * tier_reliability * performance) / sum(stage_importance for observed boss tiers in the window); missing team tiers contribute zero",
+    "rationale": "Two fresh-equivalent observations give half stage credit. No separate lifetime support multiplier, full binary tier-coverage credit, latest-date grace or newest-within-band tie-break.",
+    "interpretation": "Conservative evidence-supported ranking index; not a damage forecast, calibrated probability or confidence interval"
+  },
+  "diagnostics": {
+    "supported_sensitivity": {"half_life_days": [60, 120], "window_days": [90, 270], "tier_prior": [1, 4]},
+    "rolling_holdout_cutoffs": ["2026-06-30", "2026-07-31", "2026-08-31", "2026-09-30", "2026-10-31"],
+    "holdout": "Next calendar month; only records dated on or before cutoff enter training. Compare pair ordering on shared tiers with at least two future replays per team-tier. Evaluate the same eligible pair set for every primary model, average accuracy equally across boss-month cells. Retrospective archive, not a claim that every record was actually ingested by the cutoff.",
+    "other_checks": ["single-replay removal", "source-only", "possible overlap removal", "30-day aging with no new evidence", "all 12 bosses and all 24 slots"]
+  },
+  "selection_principle": "Compare general behavior and temporal diagnostics. Do not optimize parameters against Dan's four preferred outcomes. Any candidate recommendation must retain its failure cases and evidence gaps."
+}

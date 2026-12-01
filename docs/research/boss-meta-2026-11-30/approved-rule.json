@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-30",
+  "status": "Published and verified",
+  "scenario": "window_days_90",
+  "policy_version": "2026-11-30-recent90-v1",
+  "policy_sha256": "2da4227a468da46ea8d78f3112c1877158f309184ea592ab28b183e7c6a7213f",
+  "scoring_sha256": "1f57a14f4171c2159ce96a44c137e0f27ace20eabff23910747be8b81c6bcfa9",
+  "selected_slots": 24,
+  "current_slots": 20,
+  "fallbacks": [
+    {
+      "boss": "Hive Tyrant",
+      "slot": "META",
+      "window_days": 365
+    },
+    {
+      "boss": "Hive Tyrant",
+      "slot": "ALTERNATE",
+      "window_days": 365
+    },
+    {
+      "boss": "Tervigon",
+      "slot": "META",
+      "window_days": 365
+    },
+    {
+      "boss": "Tervigon",
+      "slot": "ALTERNATE",
+      "window_days": 365
+    }
+  ],
+  "choices": {
+    "Avatar": {
+      "META": "Aesoth|Boss|Kari|Lav|Traj||MOW:biovore",
+      "ALTERNATE": "Abaddon|Abrax|Ahri|Archi|Neuro||MOW:zkar"
+    },
+    "Cawl": {
+      "META": "Dante|Kari|Kharn|Lav|Traj||MOW:biovore",
+      "ALTERNATE": "Abaddon|Abrax|Ahri|Archi|Neuro||MOW:zkar"
+    },
+    "Dorn": {
+      "META": "Boss|Kari|Lav|Traj|Vit||MOW:biovore",
+      "ALTERNATE": "Abaddon|Abrax|Ahri|Archi|Neuro||MOW:zkar"
+    },
+    "Ghaz": {
+      "META": "Aesoth|Kari|Lav|Traj|Vit||MOW:biovore",
+      "ALTERNATE": "Actus|Darkstrider|Farsight|Lhykis|Revas||MOW:pbc"
+    },
+    "Hive Tyrant": {
+      "META": "Atla|Boss|Kari|Lav|Traj||MOW:pbc",
+      "ALTERNATE": "Ammuk|Anu|Rho|Tan|Vit||MOW:reanimator"
+    },
+    "Lion": {
+      "META": "Aesoth|Dante|Kari|Lav|Traj||MOW:biovore",
+      "ALTERNATE": "Abaddon|Abrax|Ahri|Archi|Neuro||MOW:zkar"
+    },
+    "Magnus": {
+      "META": "Dante|Helb|Kari|Kharn|Traj||MOW:biovore",
+      "ALTERNATE": "Actus|Darkstrider|Farsight|Lhykis|Revas||MOW:reanimator"
+    },
+    "Mortarion": {
+      "META": "Atla|Boss|Kari|Lav|Traj||MOW:biovore",
+      "ALTERNATE": "Actus|Aleph|Helb|Rho|Tan||MOW:biovore"
+    },
+    "Riptide": {
+      "META": "Abaddon|Abrax|Ahri|Archi|Neuro||MOW:zkar",
+      "ALTERNATE": "Ammuk|Anu|Rho|Tan|Traj||MOW:reanimator"
+    },
+    "Screamer": {
+      "META": "Aesoth|Boss|Kari|Lav|Traj||MOW:pbc",
+      "ALTERNATE": "Ammuk|Anu|Rho|Tan|Vit||MOW:reanimator"
+    },
+    "Szarekh": {
+      "META": "Aesoth|Boss|Kari|Lav|Traj||MOW:biovore",
+      "ALTERNATE": "Actus|Darkstrider|Farsight|Lhykis|Revas||MOW:biovore"
+    },
+    "Tervigon": {
+      "META": "Atla|Boss|Kari|Lav|Traj||MOW:pbc",
+      "ALTERNATE": "Anu|Helb|Rho|Tan|Vit||MOW:reanimator"
+    }
+  },
+  "commit": "eba5734b6b0a8390d70a6d15cae374f75c032628",
+  "published_url": "https://terminusmaximus.com/guild-raid/boss-meta/"
+}

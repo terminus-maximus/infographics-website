@@ -1,0 +1,414 @@
+{
+  "date": "2026-11-30",
+  "status": "Local editorial draft; not a production policy change",
+  "feedback": "Dan rejected the Dorn ALTERNATE, Lion META, Magnus META and Szarekh ALTERNATE substitutions as steps backwards. He explicitly requested retaining Lion Aesoth + Dante and accepted Hive Tyrant and Riptide. The exact retained October lineups for the other three are proposed, not independently confirmed by Dan.",
+  "analysis_sha256": "a5ad554e0304da8069f6e31287e1846a88a083166dc97e50fe44d4b55f13ee3e",
+  "accepted_formula_changes": [
+    "Hive Tyrant|ALTERNATE",
+    "Riptide|META",
+    "Riptide|ALTERNATE"
+  ],
+  "retentions": [
+    {
+      "boss": "Dorn",
+      "slot": "ALTERNATE",
+      "status": "provisional",
+      "decision": "retain_october",
+      "formula": {
+        "identity": "Actus|Rho|Sho|Tan|Vit||MOW:biovore",
+        "heroes": [
+          "Rho",
+          "Tan",
+          "Actus",
+          "Vit",
+          "Sho"
+        ],
+        "mow": "Biovore",
+        "archetype": "AdMech",
+        "score": 99.2313171837741,
+        "n": 28,
+        "youtube_n": 25,
+        "raidman_n": 3,
+        "latest": "2026-09-04",
+        "stages": [
+          {
+            "tier": "L4",
+            "n": 4,
+            "index": 1.0599960917362503,
+            "baseline": 1113402.5,
+            "weight_sum": 0.9075678150179056
+          },
+          {
+            "tier": "L5",
+            "n": 5,
+            "index": 1.1325694788203229,
+            "baseline": 827000.0,
+            "weight_sum": 0.428539699401272
+          },
+          {
+            "tier": "M1",
+            "n": 7,
+            "index": 1.0400933953464875,
+            "baseline": 1021337,
+            "weight_sum": 1.8423078732368932
+          },
+          {
+            "tier": "M2",
+            "n": 12,
+            "index": 0.7663182014761472,
+            "baseline": 942000.0,
+            "weight_sum": 2.984824163122936
+          }
+        ],
+        "replays_last_90_days": 1
+      },
+      "draft": {
+        "identity": "Anu|Rho|Tan|Traj|Vit||MOW:reanimator",
+        "heroes": [
+          "Rho",
+          "Tan",
+          "Anu",
+          "Vit",
+          "Traj"
+        ],
+        "mow": "Reanimator",
+        "archetype": "AdMech",
+        "score": 45.50530414941655,
+        "n": 3,
+        "youtube_n": 3,
+        "raidman_n": 0,
+        "latest": "2026-10-05",
+        "stages": [
+          {
+            "tier": "L4",
+            "n": 3,
+            "index": 1.5826957374921256,
+            "baseline": 1113402.5,
+            "weight_sum": 1.90498075492147
+          }
+        ],
+        "replays_last_90_days": 3
+      }
+    },
+    {
+      "boss": "Lion",
+      "slot": "META",
+      "status": "requested",
+      "decision": "retain_october",
+      "formula": {
+        "identity": "Aesoth|Kari|Lav|Traj|Vit||MOW:biovore",
+        "heroes": [
+          "Lav",
+          "Kari",
+          "Traj",
+          "Aesoth",
+          "Vit"
+        ],
+        "mow": "Biovore",
+        "archetype": "Laviscus",
+        "score": 120.6876516517431,
+        "n": 81,
+        "youtube_n": 40,
+        "raidman_n": 41,
+        "latest": "2026-11-23",
+        "stages": [
+          {
+            "tier": "L4",
+            "n": 6,
+            "index": 1.4341739075337974,
+            "baseline": 761574.0,
+            "weight_sum": 1.7581389080835592
+          },
+          {
+            "tier": "L5",
+            "n": 24,
+            "index": 1.0867992354450033,
+            "baseline": 1005000.0,
+            "weight_sum": 8.698051137086074
+          },
+          {
+            "tier": "M1",
+            "n": 50,
+            "index": 1.2213813928494042,
+            "baseline": 599736,
+            "weight_sum": 21.241586453960416
+          },
+          {
+            "tier": "M3",
+            "n": 1,
+            "index": 1.6113027517022742,
+            "baseline": 744739.0,
+            "weight_sum": 0.5612310241546865
+          }
+        ],
+        "replays_last_90_days": 3
+      },
+      "draft": {
+        "identity": "Aesoth|Dante|Kari|Lav|Traj||MOW:biovore",
+        "heroes": [
+          "Lav",
+          "Kari",
+          "Traj",
+          "Aesoth",
+          "Dante"
+        ],
+        "mow": "Biovore",
+        "archetype": "Laviscus",
+        "score": 108.47231891020024,
+        "n": 121,
+        "youtube_n": 61,
+        "raidman_n": 60,
+        "latest": "2026-11-28",
+        "stages": [
+          {
+            "tier": "L4",
+            "n": 1,
+            "index": 0.7645888646408622,
+            "baseline": 761574.0,
+            "weight_sum": 0.28061551207734325
+          },
+          {
+            "tier": "L5",
+            "n": 14,
+            "index": 1.100138057967645,
+            "baseline": 1005000.0,
+            "weight_sum": 9.742148462205552
+          },
+          {
+            "tier": "M1",
+            "n": 27,
+            "index": 1.3800996374920969,
+            "baseline": 599736,
+            "weight_sum": 21.350955208021357
+          },
+          {
+            "tier": "M2",
+            "n": 53,
+            "index": 1.07977739014214,
+            "baseline": 976000.0,
+            "weight_sum": 32.90864090230734
+          },
+          {
+            "tier": "M3",
+            "n": 26,
+            "index": 1.0662376300797058,
+            "baseline": 744739.0,
+            "weight_sum": 14.472508713440243
+          }
+        ],
+        "replays_last_90_days": 80
+      }
+    },
+    {
+      "boss": "Magnus",
+      "slot": "META",
+      "status": "provisional",
+      "decision": "retain_october",
+      "formula": {
+        "identity": "Helb|Kari|Kharn|Rag|Traj||MOW:biovore",
+        "heroes": [
+          "Kari",
+          "Traj",
+          "Kharn",
+          "Rag",
+          "Helb"
+        ],
+        "mow": "Biovore",
+        "archetype": "Custodes",
+        "score": 130.24558437886566,
+        "n": 43,
+        "youtube_n": 34,
+        "raidman_n": 9,
+        "latest": "2026-11-07",
+        "stages": [
+          {
+            "tier": "L4",
+            "n": 2,
+            "index": 1.3346531991469275,
+            "baseline": 786000.0,
+            "weight_sum": 0.3717718970977566
+          },
+          {
+            "tier": "L5",
+            "n": 14,
+            "index": 1.2525654175499719,
+            "baseline": 724772,
+            "weight_sum": 4.965055724030463
+          },
+          {
+            "tier": "M1",
+            "n": 20,
+            "index": 1.1457956295183627,
+            "baseline": 724778,
+            "weight_sum": 3.796792599262305
+          },
+          {
+            "tier": "M2",
+            "n": 4,
+            "index": 1.5093512214131772,
+            "baseline": 553000.0,
+            "weight_sum": 1.087751966618014
+          },
+          {
+            "tier": "M3",
+            "n": 3,
+            "index": 1.2671541355181706,
+            "baseline": 760558,
+            "weight_sum": 2.209015943296232
+          }
+        ],
+        "replays_last_90_days": 3
+      },
+      "draft": {
+        "identity": "Dante|Helb|Kari|Kharn|Traj||MOW:biovore",
+        "heroes": [
+          "Kari",
+          "Traj",
+          "Kharn",
+          "Helb",
+          "Dante"
+        ],
+        "mow": "Biovore",
+        "archetype": "Custodes",
+        "score": 116.97145240870964,
+        "n": 46,
+        "youtube_n": 33,
+        "raidman_n": 13,
+        "latest": "2026-11-16",
+        "stages": [
+          {
+            "tier": "L4",
+            "n": 2,
+            "index": 1.0795323827673036,
+            "baseline": 786000.0,
+            "weight_sum": 0.4141669025642491
+          },
+          {
+            "tier": "L5",
+            "n": 12,
+            "index": 1.0429004169136529,
+            "baseline": 724772,
+            "weight_sum": 2.563518417464412
+          },
+          {
+            "tier": "M1",
+            "n": 7,
+            "index": 1.1073812920414499,
+            "baseline": 724778,
+            "weight_sum": 1.8651075804605588
+          },
+          {
+            "tier": "M2",
+            "n": 18,
+            "index": 1.3386064246378093,
+            "baseline": 553000.0,
+            "weight_sum": 5.211595746387779
+          },
+          {
+            "tier": "M3",
+            "n": 7,
+            "index": 1.2363235400123365,
+            "baseline": 760558,
+            "weight_sum": 5.591026498123022
+          }
+        ],
+        "replays_last_90_days": 7
+      }
+    },
+    {
+      "boss": "Szarekh",
+      "slot": "ALTERNATE",
+      "status": "provisional",
+      "decision": "retain_october",
+      "formula": {
+        "identity": "Actus|Boss|Rho|Tan|Vit||MOW:biovore",
+        "heroes": [
+          "Rho",
+          "Tan",
+          "Actus",
+          "Vit",
+          "Boss"
+        ],
+        "mow": "Biovore",
+        "archetype": "AdMech",
+        "score": 83.81403304189192,
+        "n": 24,
+        "youtube_n": 21,
+        "raidman_n": 3,
+        "latest": "2026-08-05",
+        "stages": [
+          {
+            "tier": "L4",
+            "n": 3,
+            "index": 0.7996296468821766,
+            "baseline": 1786656.5,
+            "weight_sum": 1.1817215808190462
+          },
+          {
+            "tier": "L5",
+            "n": 5,
+            "index": 1.006429195773131,
+            "baseline": 1365000.0,
+            "weight_sum": 0.49473466903441465
+          },
+          {
+            "tier": "M1",
+            "n": 13,
+            "index": 0.8185587539811481,
+            "baseline": 1780000.0,
+            "weight_sum": 1.6297413682438802
+          },
+          {
+            "tier": "M2",
+            "n": 3,
+            "index": 0.7395536651132265,
+            "baseline": 2116871,
+            "weight_sum": 0.8683050839166002
+          }
+        ],
+        "replays_last_90_days": 0
+      },
+      "draft": {
+        "identity": "Actus|Ammuk|Rho|Tan|Vit||MOW:biovore",
+        "heroes": [
+          "Rho",
+          "Tan",
+          "Actus",
+          "Vit",
+          "Ammuk"
+        ],
+        "mow": "Biovore",
+        "archetype": "AdMech",
+        "score": 73.33266534914675,
+        "n": 5,
+        "youtube_n": 4,
+        "raidman_n": 1,
+        "latest": "2026-11-08",
+        "stages": [
+          {
+            "tier": "L4",
+            "n": 1,
+            "index": 1.3298583135594335,
+            "baseline": 1786656.5,
+            "weight_sum": 0.4030103761616688
+          },
+          {
+            "tier": "M1",
+            "n": 3,
+            "index": 1.2166184783489538,
+            "baseline": 1780000.0,
+            "weight_sum": 1.7214219079028572
+          },
+          {
+            "tier": "M2",
+            "n": 1,
+            "index": 0.872531675288669,
+            "baseline": 2116871,
+            "weight_sum": 0.6061630334067722
+          }
+        ],
+        "replays_last_90_days": 2
+      }
+    }
+  ]
+}
