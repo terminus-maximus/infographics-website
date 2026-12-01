@@ -1,7 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
-import scoring from "../../data/BossMeta_Scoring.json";
+import InfographicUpdated from "../../components/InfographicUpdated.astro";
 import Footer from "../../components/Footer.astro";
 import BossMetaResults from "../../components/replay-library/BossMetaResults.astro";
 import RecommendationSections from "../../components/RecommendationSections.astro";
@@ -12,7 +12,7 @@ const description =
 
 const imageSrc = "/images/boss-meta.png";
 const webImageSrc = "/images/web/boss-meta.webp";
-const imageAlt = "Guild Raid Boss Meta Infographic";
+const imageAlt = "November 2026 Guild Raid Boss Meta infographic with Meta and Alternate teams for all 12 bosses";
 
 ---
 
@@ -27,13 +27,10 @@ const imageAlt = "Guild Raid Boss Meta Infographic";
   <section class="hero">
     <h1>{title}</h1>
     <p>{description}</p>
-    <p class="last-updated">Replay analysis through <time datetime={scoring.anchor}>{new Date(scoring.anchor + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}</time></p>
+    <InfographicUpdated imageSrc={imageSrc} />
   </section>
 
   <section class="infographic-section">
-    <details class="previous-infographic"><summary>Previous infographic — earlier team selections</summary>
-    <p>The infographic is an earlier snapshot. The team cards below contain the current replay-based selections.</p>
-
     <a
       href={imageSrc}
       target="_blank"
@@ -47,6 +44,8 @@ const imageAlt = "Guild Raid Boss Meta Infographic";
         src={webImageSrc || imageSrc}
         alt={imageAlt}
         class="infographic"
+        width="700"
+        height="394"
         loading="lazy"
       />
     </a>
@@ -64,7 +63,6 @@ const imageAlt = "Guild Raid Boss Meta Infographic";
         CLICK FULL-SIZE INFOGRAPHIC
       </a>
     </p>
-    </details>
   </section>
 
   <section class="content-section">
@@ -501,9 +499,4 @@ const imageAlt = "Guild Raid Boss Meta Infographic";
     scroll-behavior: smooth;
     }
 
-</style>
-
-<style>
-.previous-infographic summary {cursor:pointer;color:#d4af37;font-weight:700;padding:1rem;background:#1a1a1a;border:1px solid #444;border-radius:8px;}
-.previous-infographic p,.last-updated{color:#aaa;font-size:.9rem;}
 </style>
