@@ -33,9 +33,10 @@ interface Props {
   archetypeIcon?: string;
   sourceLabel?: string;
   compactNames?: boolean;
+  showHistoricalNotice?: boolean;
 }
 
-const { summary, headingId, label, archetypeIcon, sourceLabel, compactNames = false } = Astro.props;
+const { summary, headingId, label, archetypeIcon, sourceLabel, compactNames = false, showHistoricalNotice = true } = Astro.props;
 const teamLabel = label || (summary.meta_choice === "META" ? "Meta Team" : "Alternate Team");
 const resolveHero = heroResolver(guideHeroes);
 const heroes = [summary.hero_1, summary.hero_2, summary.hero_3, summary.hero_4, summary.hero_5].map(token => {
@@ -86,7 +87,7 @@ const formatWholeNumber = (value: number) => Math.round(Number(value) || 0).toLo
   </dl>
   {summary.score !== undefined && <p class="score-evidence">Ranking score {summary.score.toFixed(2)} · {summary.youtube_count} YouTube + {summary.raidman_count} Raidman replays · Latest: {summary.latest_replay}
   </p>}
-  {summary.historical_fallback && <p class="historical-evidence"><strong>Historical fallback · {summary.evidence_window_days} days</strong> — Fewer than two recent qualifying runs support this slot. The team is selected from the wider evidence window; {summary.recent_replay_count} of its {summary.replay_count} runs are within 90 days.</p>}
+  {summary.historical_fallback && showHistoricalNotice && <p class="historical-evidence"><strong>Historical fallback · {summary.evidence_window_days} days</strong> — Fewer than two recent qualifying runs support this slot. The team is selected from the wider evidence window; {summary.recent_replay_count} of its {summary.replay_count} runs are within 90 days.</p>}
   {!summary.historical_fallback && summary.replay_count < 5 && summary.evidence_window_days && <p class="limited-evidence">Limited evidence: {summary.replay_count} qualifying runs in the last {summary.evidence_window_days} days.</p>}
 </header>
 

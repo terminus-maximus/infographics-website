@@ -129,7 +129,7 @@ const bosses = bossOrder.map((boss) => {
             <h4 id={headingId} class="visually-hidden">{boss.name} {choice === "META" ? "Meta" : "Alternate"} Team</h4>
             {summary ? (
               <>
-                <BossMetaTeamSummary summary={summary} headingId={headingId} />
+                <BossMetaTeamSummary summary={summary} headingId={headingId} showHistoricalNotice={!['Hive Tyrant', 'Tervigon'].includes(boss.name)} />
                 <div class="replay-examples">
                   <details class="replay-examples-disclosure">
                     <summary>

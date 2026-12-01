@@ -72,7 +72,7 @@ const imageAlt = "Guild Raid Boss Meta Infographic";
     <div class="markdown-content">
       <div class="markdown-content">
   <p>
-    This guide selects teams from the last 90 days of YouTube replays and main-boss Raidman recordings. When recent evidence cannot fill a slot, a clearly labelled historical fallback uses up to 365 days. Scores reflect those recorded runs; they do not adjust for differences in character investment or maps.
+    This guide selects teams from the last 90 days of YouTube replays and main-boss Raidman recordings, with a wider window for bosses that lack recent evidence. Scores reflect those recorded runs; they do not adjust for differences in character investment or maps.
   </p>
 
   <ul>
@@ -94,7 +94,7 @@ const imageAlt = "Guild Raid Boss Meta Infographic";
     </p>
     <p class="section-intro">
       Replay counts and damage statistics cover the looping stages: <strong>L4, L5, M1, M2 and M3</strong>.
-      Each card states its evidence window: 90 days for current choices, or 365 days for historical fallbacks. Examples prioritize those stages, with L1–L3 replays from the same window filling available places. These extra examples do not affect the statistics.
+      Each card states its evidence window beside the replay count. Examples prioritize those stages, with L1–L3 replays from the same window filling available places. These extra examples do not affect the statistics.
     </p>
     <p class="hero-guide-note"><strong><a href="/heroes/">Hero Guides</a>:</strong> Select a hero’s name or portrait in a Meta or Alternate team summary for stats, abilities, traits and ratings.</p>
     <BossMetaResults />
@@ -142,7 +142,7 @@ const imageAlt = "Guild Raid Boss Meta Infographic";
 
   <h3>Account for Thin or Older Evidence</h3>
   <p>
-    A tier supported by one run should not carry the same influence as a tier with repeated recent results. Add the freshness weights for that exact team and tier, then calculate its support factor as <code>effective support / (effective support + 2)</code>. Two fresh-equivalent runs give half a tier’s weight. More runs increase that factor gradually; older runs contribute less.
+    A tier supported by one run should not carry the same influence as a tier with repeated recent results. Add the freshness weights for that exact team and tier, then calculate its support factor as <code>effective support / (effective support + 1.25)</code>. Two fresh-equivalent runs give about 62% of a tier’s weight. More runs increase that factor gradually; older runs contribute less.
   </p>
   <p>
     Tier importance remains L4 1.25, L5 1.33, M1 1.42, M2 1.50 and M3 1.75. Multiply each tier’s relative-damage average by its support factor and importance, add the results, then divide by the total importance of the boss’s tiers observed in the same window. Missing team tiers contribute zero. Multiply by 100 for the displayed ranking score.
@@ -153,12 +153,12 @@ const imageAlt = "Guild Raid Boss Meta Infographic";
     The highest-scoring eligible exact team becomes <strong>META</strong>. The highest-scoring eligible team from a different classified archetype becomes <strong>ALTERNATE</strong>. Equal scores are resolved by exact team identity. Every boss follows these rules, including Magnus; there are no named-team overrides.
   </p>
 
-  <h3>Show Historical Fallbacks Clearly</h3>
+  <h3>Use a Wider Window When Needed</h3>
   <p>
-    If recent evidence cannot fill a slot, the same calculation runs over 365 days. An existing 90-day META stays in place, and its fallback ALTERNATE must still come from a different archetype. Cards selected this way carry a <strong>Historical fallback</strong> label and show how many of their runs are recent. If no team qualifies in either window, the slot stays empty.
+    If recent evidence cannot fill a slot, the same calculation runs over 365 days. An existing 90-day META stays in place, and its fallback ALTERNATE must still come from a different archetype. Hive Tyrant and Tervigon currently use this wider window. The replay count shows the window used; if no team qualifies in either window, the slot stays empty.
   </p>
   <p>
-    A fallback is useful older evidence, not a claim that the team has demonstrated the same result recently. Its score uses a different evidence window and should not be compared directly with a 90-day score.
+    Compare ranking scores within the same boss and evidence window.
   </p>
 
   <h3>Replay Examples and Damage Statistics</h3>

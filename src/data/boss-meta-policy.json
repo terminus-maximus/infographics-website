@@ -1,6 +1,6 @@
 {
   "name": "Recent evidence with tier support",
-  "version": "2026-11-30-recent90-v1",
+  "version": "2026-11-30-recent90-v2",
   "method": "recent_tier_support_v1",
   "status": "Approved by Dan on November 30, 2026",
   "eligible_stages": [
@@ -21,17 +21,17 @@
   "evidence_window_days": 90,
   "fallback_window_days": 365,
   "recency_half_life_days": 90,
-  "tier_support_prior": 2,
+  "tier_support_prior": 1.25,
   "alternate_rule": "different_archetype",
   "manual_overrides": [],
   "same_archetype_alternate_exceptions": [],
   "anchor": "Latest complete qualifying source date before data-quality exclusions; explicit anchors may be supplied for reproducible tests.",
   "stage_baseline": "Freshness-weighted median damage of the same boss and stage within the selected evidence window; one-replay lineups contribute to the baseline.",
   "performance": "Within each exact team and stage: sum(damage / stage baseline * freshness) / sum(freshness), where freshness = 2 ** (-age_days / 90).",
-  "tier_support": "sum(freshness) / (sum(freshness) + 2) for that exact team and stage.",
+  "tier_support": "sum(freshness) / (sum(freshness) + 1.25) for that exact team and stage.",
   "score": "100 * sum(stage_importance * tier_support * performance) / sum(stage_importance for all boss tiers observed within the same window). Missing team tiers contribute zero.",
   "selection": "Highest-scoring eligible exact team becomes META. Highest-scoring eligible team from a different classified archetype becomes ALTERNATE, for every boss. Resolve equal scores by alphabetical exact identity.",
-  "fallback": "For each missing slot, apply the same rules to 365 days of evidence. Preserve any existing 90-day META and require a different-archetype ALTERNATE. Mark selected historical teams explicitly; leave the slot empty if no team qualifies.",
+  "fallback": "For each missing slot, apply the same rules to 365 days of evidence. Preserve any existing 90-day META and require a different-archetype ALTERNATE. Record historical provenance in the data and show the evidence window on the card; leave the slot empty if no team qualifies.",
   "creator_counts": "Reported as uploader counts, not scored as independent players",
   "maps_and_investment": "No map split or investment adjustment; assume max-tier characters as requested",
   "excluded_replays": [

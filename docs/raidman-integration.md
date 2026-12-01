@@ -66,6 +66,10 @@ and ordering agreement between every Boss Meta card and replay example.
 
 Dan approved `2026-11-30-recent90-v1` after the monthly rules study. This
 supersedes the initial November 30 recency/5% policy and both Magnus exceptions.
+Dan approved `2026-11-30-recent90-v2`, reducing the support prior from 2 to
+1.25 following his Ghaz review. The only selected
+team changes on the November 30 snapshot are Ghaz's META/ALTERNATE swap;
+the other 22 selections retain their exact heroes and Machines of War.
 `src/data/boss-meta-policy.json` is authoritative. ReplayLibrary's
 `src/boss_meta.py` dispatches to `src/boss_meta_recent.py`; its legacy calculator
 remains available only to reproduce archived research policies.
@@ -75,7 +79,7 @@ remains available only to reproduce archived research policies.
 - Normalize damage against the freshness-weighted median of the same boss and
   stage within the same window. Freshness halves every 90 days.
 - Calculate the team's freshness-weighted average relative damage for each tier.
-  Its tier-support factor is `sum(freshness) / (sum(freshness) + 2)`.
+  Its tier-support factor is `sum(freshness) / (sum(freshness) + 1.25)`.
 - Score `100 * sum(tier importance * tier support * relative damage) / sum(tier
   importance for all boss tiers observed in the window)`. Missing team tiers
   contribute zero. Keep the existing L4–M3 importance weights.
@@ -83,8 +87,10 @@ remains available only to reproduce archived research policies.
   classified archetype as ALTERNATE. Break ties by exact identity. Apply this
   rule to every boss with no named-team or boss-specific exceptions.
 - Fill only a missing slot with the same method over 365 days. Preserve an
-  existing 90-day META and require a different-archetype alternate. Label each
-  historical fallback and its evidence window. If no team qualifies, leave the
+  existing 90-day META and require a different-archetype alternate. Retain
+  historical provenance in the exports and show the window beside the replay
+  count. Hive Tyrant and Tervigon omit the additional fallback callout at Dan's
+  request; this is a display preference, not a scoring exception. If no team qualifies, leave the
   slot empty. Never fill missing evidence through a manual team choice.
 
 The newest complete qualifying source record supplies the common anchor before
@@ -108,6 +114,13 @@ These numbers are an adoption record, not constraints on future imports.
 The previous policy, calculator and source snapshots are checksum-verified under
 `../LocalDatabase/research/boss-meta-90-day-2026-11-30/before/`. The monthly report
 and machine-readable approval record are in `docs/research/boss-meta-2026-11-30/`.
+
+The Ghaz follow-up is recorded separately under
+`../LocalDatabase/research/boss-meta-ghaz-weighting-2026-11-30/`. It compares
+shared support-prior settings and single-replay removals on the same snapshot.
+This is sensitivity analysis, not an independent predictive backtest. Maximum
+damage remains a descriptive statistic; a single best run does not receive an
+extra ranking weight. No calculator code or boss-specific scoring rule changed.
 
 ## Local refresh
 
@@ -212,7 +225,7 @@ it is deliberately not part of this narrowly scoped refresh.
 
 Run `npm run check:raidman`, `npm run check:replays`, `npm run check`,
 `TZ=UTC npm run build` and `node scripts/check-heroes.mjs --built` after a policy
-refresh. Validate all selected-window examples, historical labels and hero guide
+refresh. Validate all selected-window examples, evidence-window labels and hero guide
 appearances. Keep the YouTube master, Raidman catalog, hero scores and non-Raid
 relationships unchanged during a rule-only update.
 

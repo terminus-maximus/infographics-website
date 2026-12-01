@@ -59,16 +59,30 @@ class IntegrationTests(unittest.TestCase):
         rows=[self.fixture('a'),self.fixture('b')]
         fresh=calculate(rows,self.policy,anchor='2026-11-30')['picks']['Example']['META']
         aged=calculate(rows,self.policy,anchor=str(date(2026,11,30)+timedelta(days=90)))['picks']['Example']['META']
-        self.assertAlmostEqual(fresh['score'],50)
-        self.assertAlmostEqual(aged['score'],100/3)
+        prior=self.policy['tier_support_prior']
+        self.assertAlmostEqual(fresh['score'],100*2/(2+prior))
+        self.assertAlmostEqual(aged['score'],100/(1+prior))
         self.assertEqual(fresh['n'],aged['n'])
 
     def test_weighted_baseline_and_singleton_eligibility(self):
         result=calculate([self.fixture('a'),self.fixture('b',damage=200,age=90),self.fixture('c',boss='Other')],self.policy)
         team=result['picks']['Example']['META']
         self.assertAlmostEqual(team['stages'][0]['baseline'],100)
-        self.assertAlmostEqual(team['score'],100*((100+200*.5)/1.5/100)*(1.5/3.5))
+        self.assertAlmostEqual(team['score'],100*((100+200*.5)/1.5/100)*(1.5/(1.5+self.policy['tier_support_prior'])))
         self.assertIsNone(result['picks']['Other']['META'])
+
+    def test_support_prior_balances_repeatability_and_damage(self):
+        # More recordings can outweigh a small damage edge; changing the shared
+        # prior must affect the calculation, not replace the team by name.
+        rows=[self.fixture(f'a{i}') for i in range(6)]+[
+            self.fixture(f'b{i}',120,archetype='B',heroes=['V','W','X','Y','Z']) for i in range(3)]
+        conservative=calculate(rows,dict(self.policy,tier_support_prior=2))['picks']['Example']
+        lighter=calculate(rows,dict(self.policy,tier_support_prior=1.25))['picks']['Example']
+        self.assertEqual(conservative['META']['archetype'],'A')
+        self.assertEqual(lighter['META']['archetype'],'B')
+        self.assertEqual(lighter['ALTERNATE']['archetype'],'A')
+        renamed=calculate([dict(r,boss='Different boss') for r in rows],dict(self.policy,tier_support_prior=1.25))['picks']['Different boss']
+        self.assertEqual(lighter['META']['identity'],renamed['META']['identity'])
 
     def test_fallback_preserves_current_meta_and_is_labelled(self):
         rows=[self.fixture('a'),self.fixture('b')]+[self.fixture('old'+str(i),10000,200,archetype='B',heroes=['V','W','X','Y','Z']) for i in range(4)]
