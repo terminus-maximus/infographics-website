@@ -780,12 +780,41 @@ const teamIconMap = Object.fromEntries(
 
     let lastTrackedFilter = "";
     let trackingTimer;
+    let resultViewId = "";
+    let trackedResultIds = [];
+    let lastResultState = "";
+    const trackResultView = (replays) => {
+      const ids = replays.map(replay => replay.id);
+      const stateKey = JSON.stringify([getActiveFilters(), ids]);
+      if (stateKey === lastResultState || typeof window.gtag !== "function") return;
+      lastResultState = stateKey;
+      trackedResultIds = ids;
+      resultViewId = window.crypto?.randomUUID?.() || Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+      // A rendered result state is not a video impression or proof of watching.
+      window.gtag("event", "replay_results_view", {
+        measurement_version: 2,
+        result_view_id: resultViewId,
+        result_count: ids.length,
+        active_filter_count: Object.keys(getActiveFilters()).length,
+        page_path: window.location.pathname,
+      });
+    };
     document.addEventListener("click", (event) => {
       const link = event.target instanceof Element ? event.target.closest("a[data-replay-open]") : null;
       if (!link || typeof window.gtag !== "function") return;
       const replay = replayLibraryData.replays.find(row => row.id === link.dataset.replayId);
       if (!replay) return;
-      const parameters = { replay_id: replay.id, video_id: replay.videoId, replay_source: replay.source || "youtube", boss: replay.boss, tier: replay.tier, team_archetype: replay.team, creator: replay.creator, link_url: replay.videoUrl, page_path: window.location.pathname };
+      const position = trackedResultIds.indexOf(replay.id) + 1;
+      if (!resultViewId || position < 1) return;
+      const parameters = {
+        measurement_version: 2, result_view_id: resultViewId,
+        result_position: position, result_count: trackedResultIds.length,
+        replay_id: replay.id, replay_source: replay.source || "youtube",
+        ...(replay.source === "raidman" ? {} : { video_id: replay.videoId }),
+        boss: replay.boss, tier: replay.tier, team_archetype: replay.team,
+        creator: replay.creator, map: replay.map, mow: replay.mow,
+        link_url: replay.videoUrl, page_path: window.location.pathname,
+      };
       window.gtag("event", "replay_open", parameters);
       if (replay.source !== "raidman") window.gtag("event", "replay_youtube_click", parameters);
     });
@@ -796,16 +825,23 @@ const teamIconMap = Object.fromEntries(
       updateSortHeaders();
       updateStatistics(replays);
       updateResults(replays);
+      if (syncUrl) writeFiltersToUrl();
+      trackResultView(replays);
       if (syncUrl) {
-        writeFiltersToUrl();
         clearTimeout(trackingTimer);
+        const viewId = resultViewId;
         trackingTimer = setTimeout(() => {
           const filterKey = JSON.stringify(getActiveFilters());
           if (filterKey === lastTrackedFilter || typeof window.gtag !== "function") return;
           lastTrackedFilter = filterKey;
-          const parameters = { filter_name: "library_state", filter_value: filterKey, result_count: replays.length, active_filter_count: Object.keys(getActiveFilters()).length, page_path: window.location.pathname };
+          const parameters = {
+            measurement_version: 2, result_view_id: viewId,
+            filter_name: "library_state", filter_action: Object.keys(getActiveFilters()).length ? "apply" : "clear",
+            filter_value: filterKey, result_count: replays.length,
+            active_filter_count: Object.keys(getActiveFilters()).length, page_path: window.location.pathname,
+          };
           window.gtag("event", "replay_filter_apply", parameters);
-          if ((state.boss || state.team || state.source) && !replays.length) window.gtag("event", "replay_zero_results", parameters);
+          if (Object.keys(getActiveFilters()).length && !replays.length) window.gtag("event", "replay_zero_results", parameters);
         }, 300);
       }
     };

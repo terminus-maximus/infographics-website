@@ -35,7 +35,7 @@
     "check:raidman": "python3 scripts/import-raidman.py --check && python3 scripts/test-raidman-integration.py",
     "prepare:thumbnails": "node scripts/prepare-thumbnails.mjs",
     "check:thumbnails": "node scripts/prepare-thumbnails.mjs --check",
-    "check:site-policy": "node --test scripts/site-policy.test.mjs && node --experimental-strip-types --test scripts/replay-overview.test.mjs && node scripts/check-guild-raid-next-season.mjs"
+    "check:site-policy": "node --test scripts/site-policy.test.mjs scripts/replay-measurement.test.mjs && node --experimental-strip-types --test scripts/replay-overview.test.mjs && node scripts/check-guild-raid-next-season.mjs"
   },
   "dependencies": {
     "astro": "^6.4.2",
