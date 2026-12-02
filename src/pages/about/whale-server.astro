@@ -1,0 +1,182 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const inviteUrl = 'https://discord.gg/MhhrQbHJAK';
+const activities = [
+  {
+    title: 'The crew between battles',
+    image: 'whale-buddy',
+    description: 'Talk Tacticus, compare rosters, and enjoy the whale banter. There’s always room to hang out between battles.',
+  },
+  {
+    title: 'Raid and War talk',
+    image: 'kraken',
+    description: 'Compare Raid teams and War matchups with players from different guilds.',
+  },
+  {
+    title: 'Help with the next clear',
+    image: 'beluga',
+    description: 'Get help with Legendary Release Events and Mythic Missions, with forums organized by event or hero.',
+  },
+  {
+    title: 'A place for a good flex',
+    image: 'blue-whale',
+    description: 'Show off a roster milestone, new relic, event finish, or lucky pull. The crew gets it.',
+  },
+];
+---
+
+<Layout
+  title="Whale Server — Tacticus Discord | Terminus Maximus"
+  description="Meet the Whales’ Lounge Tacticus crew: Raid and War discussion, LRE and Mythic Mission help, roster flexes, and the requirements for joining."
+  image="/images/whale-server/banner.webp"
+  url="/about/whale-server/"
+  showReferralWidget={false}
+>
+  <Header />
+  <main class="whale-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/about/">About</a><span aria-hidden="true">/</span><span aria-current="page">Whale Server</span>
+    </nav>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Whales’ Lounge Tacticus</p>
+        <h1 id="page-title">The Whale Server</h1>
+        <p class="lead">Good company. Big rosters.</p>
+        <p>
+          This is the Discord crew I spend time with: talking Tacticus,
+          comparing teams, and giving each other a hard time.
+        </p>
+        <p>If that sounds like your crowd, come join the pod.</p>
+        <a class="requirements-link" href="#joining">See the joining requirements</a>
+      </div>
+      <img
+        class="hero-image"
+        src="/images/whale-server/banner.webp"
+        srcset="/images/whale-server/banner-small.webp 960w, /images/whale-server/banner.webp 1672w"
+        sizes="(max-width: 800px) calc(100vw - 40px), (max-width: 1264px) 53vw, 640px"
+        width="1672"
+        height="941"
+        alt="The Whale Server’s blue whale mascot on a golden credit-card throne beneath the sea."
+        fetchpriority="high"
+        decoding="async"
+      />
+    </section>
+
+    <section class="panel" aria-labelledby="activities-heading">
+      <h2 id="activities-heading">What goes on in the pod</h2>
+      <ul class="activities" role="list">
+        {activities.map(activity => (
+          <li>
+            <img src={`/images/whale-server/${activity.image}.webp`} alt="" width="160" height="160" loading="lazy" decoding="async" />
+            <div>
+              <h3>{activity.title}</h3>
+              <p>{activity.description}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="panel joining" id="joining" aria-labelledby="joining-heading">
+      <h2 id="joining-heading">Joining the pod</h2>
+      <div class="joining-grid">
+        <div>
+          <h3>Minimum requirements</h3>
+          <ul class="requirements" role="list">
+            <li>
+              <img src="/images/whale-server/minke-whale.webp" alt="" width="160" height="160" loading="lazy" decoding="async" />
+              <div><strong>Power Level 75+</strong><p>The standard entry requirement.</p></div>
+            </li>
+            <li>
+              <img src="/images/whale-server/whale-buddy.webp" alt="" width="160" height="160" loading="lazy" decoding="async" />
+              <div><strong>Or High Marshall in the Webstore</strong><p>This exception lets you join at any Power Level.</p></div>
+            </li>
+          </ul>
+        </div>
+        <div class="join-steps">
+          <h3>Once you’re in</h3>
+          <ol>
+            <li>Read <strong>#join-the-pod</strong> for the current entry requirements.</li>
+            <li>Post a screenshot showing your player name and Power Level, or your Webstore rank, in <strong>#nursery-grounds</strong>.</li>
+            <li>An admin will check it and grant your roles so you can join the rest of the server.</li>
+          </ol>
+          <a class="join-button" href={inviteUrl} target="_blank" rel="noopener noreferrer">Join the Whale Discord<span class="sr-only"> (opens in a new tab)</span></a>
+          <p class="join-note">See you in the lounge. — Terminus</p>
+        </div>
+      </div>
+      <p class="requirements-date">Joining requirements checked Dec 2, 2026. The server’s #join-the-pod post has the latest details.</p>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  :global(body) { margin: 0; background: #121212; color: #f5f5f5; font-family: 'Lexend', sans-serif; }
+  .whale-page { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+  .whale-page *, .whale-page *::before, .whale-page *::after { box-sizing: border-box; }
+  .whale-page a { color: #d4af37; text-underline-offset: .25em; }
+  .whale-page a:hover { color: #f5d76e; }
+  .whale-page a:focus-visible { outline: 2px solid #f5d76e; outline-offset: 5px; border-radius: 3px; }
+  .breadcrumb { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; color: #aaa; font-size: .9rem; margin-bottom: 2rem; }
+  .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
+  .hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 2.5rem; margin-bottom: 3rem; }
+  .eyebrow { color: #d4af37; font-size: .9rem; font-weight: 600; margin: 0 0 .75rem; }
+  h1 { color: #d4af37; font-size: clamp(2rem, 3.2vw, 2.75rem); line-height: 1.16; letter-spacing: -.025em; margin: 0 0 1rem; }
+  .lead { color: #f5f5f5; font-size: 1.25rem; line-height: 1.5; font-weight: 500; }
+  p, li { color: #ccc; font-size: 1rem; line-height: 1.7; }
+  .hero-copy > p { margin-top: 0; margin-bottom: 1rem; }
+  .hero-image { display: block; width: 100%; height: auto; border: 1px solid #333; border-radius: 12px; }
+  .requirements-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; }
+  .panel { background: #1e1e1e; border: 1px solid #333; border-radius: 12px; padding: 2rem; margin-bottom: 2rem; }
+  h2 { color: #d4af37; font-size: clamp(1.5rem, 3vw, 1.8rem); line-height: 1.3; margin: 0 0 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #333; }
+  h3 { color: #f5f5f5; font-size: 1.1rem; line-height: 1.45; margin: 0 0 .5rem; }
+  .activities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 2.5rem; list-style: none; padding: 0; margin: 0; }
+  .activities li { display: grid; grid-template-columns: 80px minmax(0, 1fr); align-items: start; gap: 1rem; }
+  .activities img { width: 80px; height: 80px; object-fit: contain; }
+  .activities p { margin: 0; }
+  .joining { scroll-margin-top: 6rem; }
+  .joining-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 2.5rem; }
+  .requirements { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 1.25rem; }
+  .requirements li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 1rem; align-items: center; }
+  .requirements img { width: 64px; height: 64px; object-fit: contain; }
+  strong { color: #f5f5f5; font-weight: 600; }
+  .requirements p { margin: .25rem 0 0; }
+  .join-steps { border-left: 1px solid #333; padding-left: 2.5rem; }
+  .join-steps ol { margin: 1rem 0 1.5rem; padding-left: 1.3rem; }
+  .join-steps li { padding-left: .25rem; margin-bottom: .7rem; }
+  .join-steps li::marker { color: #d4af37; font-weight: 600; }
+  .join-button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .8rem 1.25rem; background: #d4af37; border: 1px solid #d4af37; border-radius: 8px; font-size: 1rem; font-weight: 600; text-decoration: none; text-align: center; }
+  .whale-page .join-button { color: #121212; }
+  .whale-page .join-button:hover { background: #f5d76e; border-color: #f5d76e; color: #121212; }
+  .join-note { margin-bottom: 0; font-size: .9rem; }
+  .requirements-date { color: #aaa; font-size: .875rem; margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid #333; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 1000px) {
+    .activities { gap: 1.75rem; }
+    .activities li { grid-template-columns: 64px minmax(0, 1fr); gap: .75rem; }
+    .activities img { width: 64px; height: 64px; }
+  }
+  @media (max-width: 800px) {
+    .whale-page { padding: 1.25rem; }
+    .breadcrumb { margin-bottom: 1.25rem; }
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+    h1 { font-size: clamp(2rem, 7vw, 2.75rem); }
+    .hero-image { grid-row: 1; }
+    .hero-copy { max-width: 38rem; }
+    .panel { padding: 1.5rem; }
+    .activities, .joining-grid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+    .join-steps { border-left: 0; border-top: 1px solid #333; padding-left: 0; padding-top: 1.5rem; }
+  }
+  @media (max-width: 420px) {
+    .panel { padding: 1.1rem; }
+    .activities li { grid-template-columns: 52px minmax(0, 1fr); }
+    .activities img { width: 52px; height: 52px; }
+    .requirements li { grid-template-columns: 52px minmax(0, 1fr); gap: .75rem; }
+    .requirements img { width: 52px; height: 52px; }
+    .join-button { width: 100%; }
+  }
+</style>

@@ -52,6 +52,7 @@ const getRequiredHeroes = (campaignUrl: string): RequiredHeroIcon[] =>
     });
 
 type GraphicDefinition = Omit<Graphic, "recommendationImage" | "lifecycle"> & {
+  recommendationImage?: string;
   lifecycle?: ContentLifecycle;
 };
 
@@ -329,13 +330,22 @@ const graphicDefinitions: GraphicDefinition[] = [
       thumbnail: "/images/thumbnails/about-thumb.png",
       category: "about"
     },
+    {
+      title: "Whale Server",
+      href: "/about/whale-server/",
+      description: "Meet the Discord crew: Tacticus talk, big rosters, and whale banter.",
+      image: "/images/whale-server/banner.webp",
+      thumbnail: "/images/whale-server/card.webp",
+      recommendationImage: "/images/whale-server/card.webp",
+      category: "about"
+    },
   ];
 
 export const graphics: Graphic[] = graphicDefinitions.map((graphic) => ({
   ...graphic,
   lifecycle: graphic.lifecycle ?? "active",
   thumbnail: thumbnailUrl(graphic.thumbnail),
-  recommendationImage: graphic.image
+  recommendationImage: graphic.recommendationImage ?? graphic.image
     .replace(/^\/images\//, "/images/web/")
     .replace(/\.[^.]+$/, ".webp"),
 }));
