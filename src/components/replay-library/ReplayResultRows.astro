@@ -1,0 +1,43 @@
+---
+import ReplayIcon from "./ReplayIcon.astro";
+import type { ReplayLibraryReplay } from "../../lib/replayLibrary";
+interface Props { replays: ReplayLibraryReplay[]; teamIconMap: Record<string, string>; }
+const { replays, teamIconMap } = Astro.props;
+const libraryNames: Record<string, string> = { "shattered-legions": "Shattered Legions", "iron-forks": "Iron Forks", "public-library": "Public Library" };
+---
+{replays.map(replay => {
+  const linkProps = {
+    class: "replay-cell-link",
+    href: replay.videoUrl,
+    target: "_blank",
+    rel: "noopener noreferrer",
+    "data-replay-open": "",
+    "data-replay-id": replay.id,
+    "data-replay-source": replay.source || "youtube",
+    "data-replay-boss": replay.boss,
+    "aria-label": "Open " + replay.creator + " replay on " + (replay.sourceLabel || "YouTube")
+  };
+  return (
+    <tr class="replay-row" data-replay-url={replay.videoUrl}>
+      <td><span class="replay-cell-content"><ReplayIcon type="bosses" value={replay.boss} title={replay.bossLongName || replay.boss} className="labeled-icon-wrap" /></span></td>
+      <td><span class="replay-cell-content">
+        {replay.team === "Unclassified" ? <span class="unclassified-team">Unclassified</span> :
+          <ReplayIcon type="heroes" value={teamIconMap[replay.team] || replay.team} title={replay.team} className="labeled-icon-wrap" />}
+      </span></td>
+      <td><a {...linkProps}>{replay.damageLabel}</a></td>
+      <td><a {...linkProps}>{replay.tier}</a></td>
+      <td><span class="replay-cell-content"><ReplayIcon type="maps" value={replay.map} title={replay.map} preview /></span></td>
+      <td><span class="replay-cell-content"><div class="hero-icons">
+        {replay.heroes.map(hero => <ReplayIcon type="heroes" value={hero} title={hero} className="labeled-icon-wrap" />)}
+      </div></span></td>
+      <td><span class="replay-cell-content"><ReplayIcon type="mow" value={replay.mow} title={replay.mow} className="labeled-icon-wrap" /></span></td>
+      <td><a {...linkProps}>
+        {replay.source === "raidman" ?
+          <img class="raidman-logo" src="/images/replay-library/RaidmanLogo.svg" width="28" height="24" alt="Raidman" loading="lazy" title={["Raidman", ...(replay.sourceLibraries || []).map(slug => libraryNames[slug] || slug)].join(" · ")} /> :
+          <img class="youtube-logo" src="/images/replay-library/YTLogo.webp" width="28" height="20" alt="YouTube" loading="lazy" />}
+      </a></td>
+      <td><a {...linkProps}>{replay.creator}</a></td>
+      <td><a {...linkProps}><span title={(replay.dateBasis || "Video uploaded") + ": " + replay.publishedAt}>{replay.publishedAtLabel || "—"}</span></a></td>
+    </tr>
+  );
+})}

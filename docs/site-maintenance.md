@@ -4,7 +4,7 @@ Jorge owns production consistency; Ada owns analytics investigations. Dan author
 
 ## Repeatable checks
 
-- `npm run check:site-policy`: canonical rules, event boundaries, source-backed season transitions and deterministic replay examples.
+- `npm run check:site-policy`: canonical rules, event boundaries, source-backed season transitions and source-backed replay overview counts.
 - `npm run check:thumbnails`: verify source/output hashes and completeness of generated thumbnail variants. `npm run prepare:thumbnails` refreshes them.
 - `npm run check` and `TZ=UTC npm run build`: type checking, existing source checks and production output. Builds use UTC to match Cloudflare.
 - `python3 scripts/site-health.py --build dist --output /absolute/run/local-health.json`: every built page, sitemap membership, canonical, title/description, H1, JSON-LD syntax, local destinations, event state and initial replay evidence.
@@ -23,15 +23,15 @@ Cloudflare Pages adds its analytics beacon after the build. The checker records 
 
 `thumbnailVariants.json` records the PNG source, derivative hash and dimensions. Generated `.preview.webp` files are separate from existing chosen WebPs. Preserve source PNGs and approved crops, especially the artwork-only Skull Harvest card. PNG changes are not accepted as material artwork revisions merely because a conversion ran.
 
-`ReplayOverview.astro` uses the approved combined dataset. It renders library counts, all boss destinations and a deterministic recent complete example per boss. These examples do not change Boss Meta selections and are not rankings. YouTube upload dates and Raidman battle dates stay distinct; cross-source duplicate footage can remain. No source intake or score changes are authorized by an overview refresh.
+`ReplayOverview.astro` uses the approved combined dataset. It renders compact boss shortcuts with friendly names and icons, plus three library-wide summary boxes: archived replays, newest replay date and unique maps. These boxes always describe the full dataset. Dan requested removal of the recent-example disclosure and the “Choosing a team?” Boss Meta callout on December 1, 2026; do not restore them as a maintenance repair. Fresh visits default to Avatar. Avatar rows and matching statistics are rendered into the initial HTML, with working source links before JavaScript runs; other valid boss, team or source query filters take precedence once the client reads the URL. Clear Filters returns to Avatar. All Bosses permits a library-wide search and serializes as boss=all when no team/source is selected, so a reload preserves that choice. YouTube upload dates and Raidman battle dates stay distinct; cross-source duplicate footage can remain. No source intake or score changes are authorized by an overview refresh.
 
 The public label **Infographic updated on** means the same Git-backed PNG revision as before. Do not invent a guide-reviewed date, replace it with a build timestamp, or add these dates to time-bound raid seasons. News publication dates remain separate, and Article metadata does not claim unknown modification dates.
 
 ## Interaction measurement
 
-From this release, Replay Library emits `replay_open` for a deliberate source-link click, including `replay_source`, `replay_id`, boss, team and tier. YouTube clicks also emit the existing planned `replay_youtube_click`; those two events overlap and must not be added. Raidman clicks are not YouTube clicks. Committed filter changes emit `replay_filter_apply` (debounced), with `replay_zero_results` only for a selected primary filter returning no matches. The default unfiltered instruction is not a failed search.
+From this release, Replay Library emits `replay_open` for a deliberate source-link click, including `replay_source`, `replay_id`, boss, team and tier. YouTube clicks also emit the existing planned `replay_youtube_click`; those two events overlap and must not be added. Raidman clicks are not YouTube clicks. Committed filter changes emit `replay_filter_apply` (debounced), with `replay_zero_results` only for a selected primary filter returning no matches. The initial Avatar view is not a user filter event. An explicit filter with zero matches is a failed search; library-wide boxes remain unchanged.
 
-This rollout covers Replay Library, including the initial examples. Historical Guild Raid pages retain their legacy click event; campaign pages and global replay conversion remain separate instrumentation work. Clicks do not prove videos were watched, and page views are not result impressions. Ada should use the actual publication time as the cutover and verify incoming parameter coverage before evaluating conversion.
+This rollout covers the Replay Library results. Historical Guild Raid pages retain their legacy click event; campaign pages and global replay conversion remain separate instrumentation work. Clicks do not prove videos were watched, and page views are not result impressions. Ada should use the actual publication time as the cutover and verify incoming parameter coverage before evaluating conversion.
 
 ## Release ownership
 

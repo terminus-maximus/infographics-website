@@ -1,11 +1,21 @@
+---
+import ReplayResultRows from "./ReplayResultRows.astro";
+import type { ReplayLibraryReplay } from "../../lib/replayLibrary";
+interface Props {
+  replays: ReplayLibraryReplay[];
+  initialBoss: string;
+  teamIconMap: Record<string, string>;
+}
+const { replays, teamIconMap, initialBoss } = Astro.props;
+---
 <section class="content-section replay-library-panel replay-results" aria-labelledby="replay-results-heading">
   <h2 id="replay-results-heading">Replay Results</h2>
 
-  <p class="empty-state" data-empty-state>
-    Select a Boss or Team to begin exploring the Replay Library.
+  <p class="empty-state" data-empty-state hidden={replays.length > 0}>
+    No matching replays found.
   </p>
 
-  <div class="table-wrap" data-results-wrap hidden>
+  <div class="table-wrap" data-results-wrap data-default-boss={initialBoss} hidden={replays.length === 0}>
     <table class="replay-table">
       <thead>
         <tr>
@@ -39,7 +49,7 @@
           </th>
         </tr>
       </thead>
-      <tbody data-results-body></tbody>
+      <tbody data-results-body><ReplayResultRows replays={replays} teamIconMap={teamIconMap} /></tbody>
     </table>
   </div>
 </section>

@@ -6,9 +6,10 @@ interface Props {
   bosses?: ReplayLibraryData["bosses"];
   teams?: string[];
   tiers?: string[];
+  initialBoss?: string;
 }
 
-const { bosses = [], teams = [], tiers = [] } = Astro.props;
+const { bosses = [], teams = [], tiers = [], initialBoss = "" } = Astro.props;
 
 const teamIconByName = Object.fromEntries(
   teamArchetypes.map((team) => [team.team_archetype, team.team_icon])
@@ -35,9 +36,16 @@ const sourceOptions = [
         data-filter="boss"
         aria-expanded="false"
       >
-        <span class="choice-placeholder">Select a Boss</span>
+        {initialBoss ? <span class="choice-toggle-content">
+          <img class="choice-icon" src={"/images/replay-library/bosses/" + initialBoss.replaceAll(" ", "_") + ".webp"} width="28" height="28" alt="" />
+          <span>{initialBoss}</span>
+        </span> : <span class="choice-placeholder">All Bosses</span>}
       </button>
       <div class="choice-menu" data-choice-menu="boss" hidden>
+        <button class="choice-option" type="button" data-choice-option="boss" data-value="">
+          <span class="choice-icon choice-icon-empty" aria-hidden="true"></span>
+          <span>All Bosses</span>
+        </button>
         {bosses.map((boss) => (
           <button class="choice-option" type="button" data-choice-option="boss" data-value={boss.value}>
             <img

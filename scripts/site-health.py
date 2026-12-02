@@ -4,7 +4,7 @@ import argparse, concurrent.futures, hashlib, json, re, sys
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit, unquote
+from urllib.parse import urljoin, urlsplit, unquote, parse_qs
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.error import HTTPError
 import xml.etree.ElementTree as ET
@@ -19,11 +19,14 @@ def normalize_hosted_html(body):
 class Page(HTMLParser):
     def __init__(self, html):
         super().__init__(convert_charrefs=True)
+        self.replay_rows=[]; self.replay_links=[]
         self.title=''; self.h1=0; self.canonical=''; self.description=''; self.refresh=''; self.noindex=False
         self.links=[]; self.assets=[]; self.images=[]; self.schemas=[]; self.events=[]; self.in_title=False; self.in_schema=False; self.schema=''
         self.feed(html)
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
+        if tag=='tr' and 'replay-row' in a.get('class','').split(): self.replay_rows.append(a)
+        if tag=='a' and 'data-replay-open' in a: self.replay_links.append(a)
         if tag=='title': self.in_title=True
         if tag=='h1': self.h1+=1
         if tag=='link' and a.get('rel')=='canonical': self.canonical=a.get('href','')
@@ -98,9 +101,25 @@ def audit(build, live=None):
     if replay:
         html=replay[1].read_text()
         count=re.search(r'data-library-count="(\d+)"',html)
-        examples=re.findall(r'data-overview-replay="([^"]+)"',html)
-        if not count or int(count[1])==0 or not examples or len(examples)!=len(set(examples)):
+        # The overview shows library-wide counts and boss shortcuts; the results contain the default boss.
+        bosses=[]
+        for href in replay[0].links:
+            url=urlsplit(urljoin(BASE+'/replay-library/',href))
+            if url.hostname=='terminusmaximus.com' and url.path=='/replay-library/':
+                bosses.extend(parse_qs(url.query).get('boss',[]))
+        if not count or int(count[1])==0 or not bosses or len(bosses)!=len(set(bosses)):
             errors.append({'route':'/replay-library/','check':'initial_replay_evidence'})
+        default_boss=re.search(r'data-default-boss="([^"]+)"',html)
+        matching=re.search(r'data-stat="matchingReplays"[^>]*>([0-9,]+)',html)
+        initial=replay[0]
+        row_urls={row.get('data-replay-url') for row in initial.replay_rows}
+        link_urls={link.get('href') for link in initial.replay_links}
+        if (not default_boss or not matching or int(matching[1].replace(',',''))==0
+            or len(initial.replay_rows)!=int(matching[1].replace(',',''))
+            or not row_urls <= link_urls
+            or {link.get('data-replay-boss') for link in initial.replay_links}!={default_boss[1]}):
+            errors.append({'route':'/replay-library/','check':'initial_replay_results'})
+
     live_results=[]
     if live:
         paths=[urlsplit(u).path for u in urls]+['/__jorge_missing_route__/','/heroes/__jorge_missing_route__/','/images/__jorge_missing_asset__.png']

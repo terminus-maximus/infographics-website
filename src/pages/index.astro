@@ -63,6 +63,7 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
 
   <main>
 <section class="hero">
+  <h1 class="home-heading">Tacticus guides, hero rankings and Guild Raid replays</h1>
   <img
     src="/images/web/TerminusMaximusInfographics.webp"
     alt="Terminus Maximus Infographics"
@@ -70,7 +71,6 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
     height="592"
     class="hero-image"
   />
-  <h1 class="home-heading">Tacticus guides, hero rankings and Guild Raid replays</h1>
   <p class="hero-tagline">
   The largest collection of Tacticus infographics from one of the game's most established creators.
   </p>
@@ -365,7 +365,8 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
   }
 
   .hero p {
-    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-size: clamp(.95rem, 1.6vw, 1.05rem);
+    font-weight: 300;
     line-height: 1.6;
     max-width: 700px;
     margin: 0 auto;
@@ -586,4 +587,13 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
 }
 </style>
 
-<style>.hero .home-heading{font-size:clamp(1.35rem,3vw,2rem);line-height:1.35;color:#d4af37;margin:1.4rem auto .6rem;max-width:850px}</style>
+<style>
+  .hero .home-heading {
+    font-size: clamp(1.25rem, 2.6vw, 1.8rem);
+    font-weight: 600;
+    line-height: 1.35;
+    color: #d4af37;
+    margin: 0 auto 1.25rem;
+    max-width: 850px;
+  }
+</style>

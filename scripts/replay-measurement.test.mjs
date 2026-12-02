@@ -35,8 +35,22 @@ test('filter changes debounce and include action, state and zero-result context'
  const h=setup();h.render();h.ctx.filters={boss:'Missing'};h.ctx.rows=[];h.render({syncUrl:true});h.render({syncUrl:true});h.flush();
  const events=h.sent.filter(x=>x[1]==='replay_filter_apply');assert.equal(events.length,1);assert.equal(events[0][2].filter_action,'apply');assert.equal(events[0][2].result_count,0);assert.ok(events[0][2].result_view_id);assert.equal(h.sent.at(-1)[1],'replay_zero_results');
 });
-test('a clear action is explicit and does not emit a zero-result search',()=>{
- const h=setup();h.render({syncUrl:true});h.flush();assert.equal(h.sent.at(-1)[2].filter_action,'clear');assert.ok(!h.sent.some(x=>x[1]==='replay_zero_results'));
+test('initial Avatar results are measured without a user filter event',()=>{
+ const h=setup();h.ctx.filters={boss:'Avatar'};h.render();h.flush();
+ assert.deepEqual(h.sent.map(x=>x[1]),['replay_results_view']);
+});
+test('Clear Filters restores Avatar and records an explicit clear action',()=>{
+ const h=setup();h.ctx.filters={boss:'Cawl'};h.render();
+ h.ctx.state=h.ctx.filters;h.ctx.createDefaultFilterState=()=>({boss:'Avatar'});
+ h.ctx.closeAllChoiceMenus=()=>{};h.ctx.heroMenus={};h.ctx.closeHeroMenu=()=>{};
+ h.ctx.clearFiltersButton={addEventListener:(_event,handler)=>{h.ctx.clear=handler;}};
+ const clearCode=text.slice(text.indexOf('    clearFiltersButton.addEventListener("click"'),text.indexOf('    window.addEventListener("popstate"'));
+ vm.runInContext(clearCode,h.ctx);h.ctx.clear();h.flush();
+ assert.equal(h.ctx.filters.boss,'Avatar');assert.equal(h.sent.at(-1)[2].filter_action,'clear');
+ assert.ok(!h.sent.some(x=>x[1]==='replay_zero_results'));
+});
+test('choosing All Bosses is a filter action even with no active constraints',()=>{
+ const h=setup();h.render({syncUrl:true});h.flush();assert.equal(h.sent.at(-1)[2].filter_action,'apply');
 });
 test('tracking unavailable does not prevent rendering and retries once available',()=>{
  const h=setup(),gtag=h.ctx.window.gtag;delete h.ctx.window.gtag;h.render();assert.equal(h.sent.length,0);h.ctx.window.gtag=gtag;h.render();assert.equal(h.sent.length,1);

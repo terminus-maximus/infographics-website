@@ -14,10 +14,10 @@ const average = replays.length ? Math.round(replays.reduce((n,r)=>n+r.damage,0)/
 >
   <h2 id="replay-statistics-heading">Library statistics</h2>
 
-  <p>Totals follow your filters. Library-wide damage spans different bosses and tiers; it is not a team ranking.</p>
+  <p>These statistics follow your filters. Damage varies by tier, map and character investment.</p>
   <div class="stat-grid">
     <div class="stat-card">
-      <span class="stat-label">Archived Replays</span>
+      <span class="stat-label">Matching Replays</span>
       <strong data-stat="matchingReplays">{replays.length.toLocaleString('en-US')}</strong>
     </div>
     <div class="stat-card">
@@ -38,7 +38,22 @@ const average = replays.length ? Math.round(replays.reduce((n,r)=>n+r.damage,0)/
     </div>
     <div class="stat-card">
       <span class="stat-label">Unique Maps</span>
-      <strong data-stat="uniqueMaps">{new Set(replays.map(r=>r.map).filter(Boolean)).size.toLocaleString('en-US')}</strong>
+      <strong data-stat="uniqueMaps">{new Set(replays.map(r=>r.map).filter(map=>map && map !== 'Unmapped')).size.toLocaleString('en-US')}</strong>
     </div>
   </div>
 </section>
+
+<style>
+  .replay-statistics h2 {
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+
+  .replay-statistics > p {
+    color: #ccc;
+    font-size: .875rem;
+    font-weight: 300;
+    line-height: 1.5;
+    margin: .5rem 0 1rem;
+  }
+</style>
