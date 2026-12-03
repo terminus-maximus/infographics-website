@@ -181,7 +181,20 @@ source hashes, Git state and selected teams in a dated run directory under
 ReplayLibrary's `data/staging/raidman-nightly/`. Keep source capture receipts.
 Compare identities across all three libraries, count shared hashes once, and
 preserve the existing catalog if a capture is incomplete, conflicting, or would
-remove an archived recording. Ignore receipt timestamps and evidence checksum
+remove an archived recording. Dan approved one narrow exception on December 3:
+`src.raidman_ingest` may accept a capitalization-only `player_name` difference
+when the replay hash and nonempty underlying player ID match in both
+receipt-verified captures, and all other substantive metadata agrees. Preserve
+the entire archived row, including its accepted spelling and source links;
+record the observed spelling in the local manifest's
+`accepted_name_case_variants`. Missing identity evidence, other name changes,
+source loss and other metadata changes remain blocking errors. The collector
+checks these conditions before replacing its catalog or manifest. Exercise the
+rule with `python3 -B -m unittest discover -s tests -p test_raidman_reconcile.py`
+from ReplayLibrary. A creator may have entries on both YouTube and Raidman;
+matching a creator name alone never merges or proves duplicate battles.
+
+Ignore receipt timestamps and evidence checksum
 churn when deciding whether new replay content exists. If nothing new is found,
 preserve the existing published files and record a successful no-change run.
 
