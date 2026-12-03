@@ -19,12 +19,11 @@ const { guide, promo } = Astro.props;
 const title = `Guild Raid Season ${guide.season}`;
 const imageSrc = `/images/guild-raid-s${guide.season}.png`;
 const webImageSrc = `/images/web/guild-raid-s${guide.season}.webp`;
-const thumbnailSrc = `/images/thumbnails/guild-raid-s${guide.season}-thumb.png`;
 const imageAvailable = guildRaidImageExists(imageSrc);
 const displayImage = guildRaidImageExists(webImageSrc) ? webImageSrc : imageSrc;
-const shareImage = guildRaidImageExists(thumbnailSrc) ? thumbnailSrc : displayImage;
+// Share the same approved graphic shown on the page; the build versions this source.
+const shareImage = displayImage;
 const displaySize = imageAvailable ? await imageMetadata(await readFile(resolve('public', displayImage.slice(1)))) : undefined;
-const shareSize = imageAvailable ? await imageMetadata(await readFile(resolve('public', shareImage.slice(1)))) : undefined;
 const infographicTitle = `${title} - Legendary 4 to Mythic 3`;
 const descending = <T extends { tier: string }>(slots: T[]) => [...slots].sort((a, b) => TIERS.indexOf(b.tier) - TIERS.indexOf(a.tier));
 const sections = [
@@ -36,8 +35,6 @@ const sections = [
 ---
 
 <Layout title={`${title} | Terminus Maximus Infographics`} description={`Boss maps, teams and replays for Guild Raid Season ${guide.season}.`} image={imageAvailable ? shareImage : undefined}>
-  {shareSize && <meta slot="head" property="og:image:width" content={String(shareSize.width)} />}
-  {shareSize && <meta slot="head" property="og:image:height" content={String(shareSize.height)} />}
   <Header />
   <main>
     <SeasonNavigation seasonNumber={guide.season} />

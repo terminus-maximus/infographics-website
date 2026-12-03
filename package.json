@@ -9,7 +9,7 @@
     "dev": "astro dev",
     "check": "astro check",
     "check:replays": "node --experimental-strip-types --test scripts/replay-library.test.mjs scripts/replay-hero-order.test.mjs",
-    "prebuild": "npm run check:site-policy && npm run check:thumbnails && node scripts/check-game-data.mjs && node scripts/check-heroes.mjs && node scripts/check-machines.mjs && node --test scripts/update-144.test.mjs && node scripts/check-raid-season.mjs",
+    "prebuild": "npm run check:site-policy && npm run check:thumbnails && npm run check:image-freshness && npm run check:social-images && node scripts/check-game-data.mjs && node scripts/check-heroes.mjs && node scripts/check-machines.mjs && node --test scripts/update-144.test.mjs && node scripts/check-raid-season.mjs",
     "check:raid-season": "node --test scripts/raid-season-source.test.mjs scripts/raid-season-guide.test.mjs && node scripts/check-raid-season.mjs",
     "build": "astro build",
     "import:heroes": "python3 scripts/hero-reference.py && python3 scripts/hero-profile-assets.py && python3 scripts/hero-round-portraits.py && python3 scripts/hero-relics.py && python3 scripts/import-heroes.py",
@@ -35,6 +35,10 @@
     "check:raidman": "python3 scripts/import-raidman.py --check && python3 scripts/test-raidman-integration.py",
     "prepare:thumbnails": "node scripts/prepare-thumbnails.mjs",
     "check:thumbnails": "node scripts/prepare-thumbnails.mjs --check",
+    "check:image-freshness": "node scripts/check-image-freshness.mjs",
+    "check:social-images": "node scripts/social-images.mjs",
+    "capture:social-images": "node scripts/social-images.mjs --capture",
+    "test:image-freshness": "node --test scripts/image-freshness.test.mjs",
     "check:site-policy": "node --test scripts/site-policy.test.mjs scripts/replay-measurement.test.mjs && node --experimental-strip-types --test scripts/replay-overview.test.mjs && node scripts/check-guild-raid-next-season.mjs"
   },
   "dependencies": {
