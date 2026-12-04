@@ -1,4 +1,5 @@
 ---
+import { createHash } from "node:crypto";
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -9,8 +10,29 @@ import { discoveryGraphics } from "../data/graphics";
 
 const featuredContent = [
   {
-    title: machineSpiritResurgent.title,
-    description: machineSpiritResurgent.description,
+    id: "incursion-mow",
+    title: "Incursion MoW Guide",
+    description: "Choose your Machine of War on Dec 7",
+    cta: "View Incursion Guide",
+    href: "/incursion-mow/",
+    image: "/images/web/incursion-mow.webp",
+    imageAlt: "Incursion and Machine of War guide infographic",
+    height: 393,
+  },
+  {
+    id: "boss-meta",
+    title: "Boss Meta Guide",
+    description: "Updated raid teams for December",
+    cta: "View Boss Meta Guide",
+    href: "/guild-raid/boss-meta/",
+    image: "/images/web/boss-meta.webp",
+    imageAlt: "Guild Raid Boss Meta guide infographic showing Meta and alternate teams",
+    height: 394,
+  },
+  {
+    id: "machine-spirit-resurgent",
+    title: "Machine Spirit Resurgent",
+    description: "Actus Survival: teams, Gold, XP Books from Dec 3 - 9",
     cta: "View Survival Guide",
     href: machineSpiritResurgent.href,
     image: machineSpiritResurgent.webImage,
@@ -18,15 +40,18 @@ const featuredContent = [
     height: 392,
   },
   {
-    title: "Boss Meta Guide",
-    description: "Updated teams for every Guild Raid boss, with alternate lineups and replay examples",
-    cta: "View Boss Meta Guide",
-    href: "/guild-raid/boss-meta/",
-    image: "/images/web/boss-meta.webp",
-    imageAlt: "Guild Raid Boss Meta guide infographic showing Meta and alternate teams",
-    height: 394,
+    id: "lysander-lre",
+    title: "Lysander LRE Guide",
+    description: "Be ready for his 2nd event on Dec 13",
+    cta: "View Lysander Guide",
+    href: "/lre/lysander/",
+    image: "/images/web/lysander-lre.webp",
+    imageAlt: "Lysander Legendary Release Event guide infographic",
+    height: 392,
   },
 ];
+// Changes in content, order or artwork produce a new measurable feature set.
+const featureSetId = createHash("sha256").update(JSON.stringify(featuredContent)).digest("hex").slice(0, 16);
 
 const startHere = discoveryGraphics.filter((g) => g.category === "start");
 const campaignGuides = discoveryGraphics.filter(
@@ -61,7 +86,7 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
 <Layout description="Plan your Tacticus roster with hero ratings, campaign guides, Guild War analysis and searchable Guild Raid replays from Terminus Maximus." image="/images/web/TerminusMaximusInfographics.webp">
   <Header />
 
-  <main>
+  <main data-home-layout="stacked-webp-v1" data-home-feature-set={featureSetId}>
 <section class="hero">
   <h1 class="home-heading">Tacticus guides, hero rankings and Guild Raid replays</h1>
   <img
@@ -77,15 +102,15 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
 </section>
 
 {featuredContent.map((feature) => (
-  <section class="content-section">
+  <section class="content-section" data-home-feature={feature.id}>
     <header class="content-section-heading">
-      <a href={feature.href}>
+      <a href={feature.href} data-home-feature-link="heading">
         <h2>{feature.title}</h2>
         <p>{feature.description}</p>
       </a>
     </header>
 
-    <a href={feature.href} class="image-link">
+    <a href={feature.href} class="image-link" data-home-feature-link="image">
       <img
         src={feature.image}
         alt={feature.imageAlt}
@@ -97,7 +122,7 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
     </a>
 
     <p class="caption">
-      <a href={feature.href} class="caption-link">{feature.cta ?? "LEARN MORE"}</a>
+      <a href={feature.href} class="caption-link" data-home-feature-link="cta">{feature.cta ?? "LEARN MORE"}</a>
     </p>
   </section>
 ))}
@@ -109,7 +134,7 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
     </div>
   </section>
 
-  <section>
+  <section data-home-directory="new_player">
     <h2>New Player Guides</h2>
 
     <div class="card-grid">
@@ -137,7 +162,7 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
     </div>
   </section>
 
-  <section>
+  <section data-home-directory="campaigns">
     <h2>Campaign Guides</h2>
 
     <div class="card-grid">
@@ -165,7 +190,7 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
     </div>
   </section>
 
-  <section id="ce-guides">
+  <section id="ce-guides" data-home-directory="campaign_events">
     <h2>CE Guides</h2>
 
     <div class="card-grid">
@@ -192,7 +217,7 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
     </div>
   </section>
 
-  <section>
+  <section data-home-directory="guild_raid">
     <h2>Guild Raids</h2>
 
     <div class="card-grid">
@@ -216,7 +241,7 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
     </div>
   </section>
 
-  <section>
+  <section data-home-directory="guild_wars">
     <h2>Guild Wars</h2>
 
     <div class="card-grid">
@@ -240,7 +265,7 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
     </div>
   </section>
 
-  <section class="hero-guides-section">
+  <section class="hero-guides-section" data-home-directory="heroes">
     <h2>Hero Guides</h2>
 
     <div class="card-grid">
@@ -266,7 +291,7 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
     </div>
   </section>
 
-  <section>
+  <section data-home-directory="lre">
     <h2>Legendary Guides</h2>
 
     <div class="card-grid">
@@ -290,7 +315,7 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
     </div>
   </section>
   
-  <section>
+  <section data-home-directory="events">
     <h2>Game Events</h2>
 
     <div class="card-grid">
@@ -314,7 +339,7 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
     </div>
   </section>
 
-  <section>
+  <section data-home-directory="about">
     <h2>About</h2>
 
     <div class="card-grid">
@@ -341,6 +366,11 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
 
   <Footer />
 </Layout>
+
+<script>
+  import { installHomepageMeasurement } from "../lib/homepageMeasurement.mjs";
+  installHomepageMeasurement(document.querySelector("main[data-home-layout]"));
+</script>
 
 <style>
   .news-heading-link { color: inherit; text-decoration: none; }
