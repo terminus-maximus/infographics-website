@@ -49,11 +49,11 @@
   },
   "anchor": "2026-12-05",
   "method": "recent_tier_support_v1",
-  "available_replays": 3232,
-  "primary_replays": 892,
-  "scored_replays": 939,
+  "available_replays": 3239,
+  "primary_replays": 899,
+  "scored_replays": 946,
   "source_counts": {
-    "youtube": 431,
+    "youtube": 438,
     "raidman": 508
   },
   "teams": [
@@ -550,7 +550,7 @@
       ],
       "mow": "Biovore",
       "archetype": "Laviscus",
-      "score": 96.49050510572671,
+      "score": 96.68343533113334,
       "n": 80,
       "eligible": true,
       "latest": "2026-12-03",
@@ -579,8 +579,8 @@
         {
           "tier": "M1",
           "n": 4,
-          "index": 1.0026410797165357,
-          "baseline": 1770000.0,
+          "index": 1.0129421866999249,
+          "baseline": 1752000.0,
           "effective_support": 3.9237494427373543,
           "tier_support": 0.7583957217420557
         },
@@ -908,6 +908,64 @@
     },
     {
       "boss": "Cawl",
+      "identity": "Anu|Darkstrider|Farsight|Lhykis|Revas||MOW:forgefiend",
+      "heroes": [
+        "Farsight",
+        "Revas",
+        "Anu",
+        "Darkstrider",
+        "Lhykis"
+      ],
+      "mow": "FF",
+      "archetype": "Battlesuits",
+      "score": 15.192759979651607,
+      "n": 3,
+      "eligible": true,
+      "latest": "2026-12-04",
+      "first": "2026-10-11",
+      "youtube_n": 3,
+      "raidman_n": 0,
+      "recent_n": 3,
+      "effective_support": 2.376249538986258,
+      "stages": [
+        {
+          "tier": "L4",
+          "n": 1,
+          "index": 0.57984496124031,
+          "baseline": 1290000.0,
+          "effective_support": 0.6546922875874867,
+          "tier_support": 0.3437260138312054
+        },
+        {
+          "tier": "L5",
+          "n": 1,
+          "index": 0.8585599983449447,
+          "baseline": 966735,
+          "effective_support": 0.7292293051358275,
+          "tier_support": 0.36844104078470236
+        },
+        {
+          "tier": "M1",
+          "n": 1,
+          "index": 0.3242009132420091,
+          "baseline": 1752000.0,
+          "effective_support": 0.9923279462629435,
+          "tier_support": 0.442543628783985
+        }
+      ],
+      "window_days": 90,
+      "historical_fallback": false,
+      "average_damage": 715333.3333333334,
+      "maximum_damage": 830000.0,
+      "replay_ids": [
+        "youtube:5d8dnLX4gl4",
+        "youtube:m840ypSDeII",
+        "youtube:pu_elfTY91c"
+      ],
+      "rank": 6
+    },
+    {
+      "boss": "Cawl",
       "identity": "Boss|Kari|Kharn|Lav|Traj||MOW:biovore",
       "heroes": [
         "Kari",
@@ -955,55 +1013,6 @@
         "raidman:7660529349128bddba9bc3db266f4db91ffb4c01f0ce4825d5acafda422bf501",
         "raidman:b6ec461776a817034d97555c5239fe36a7ad5e8aa12f864c62c4a7fc5d05f0b3",
         "raidman:b92473c856d17dea4951ba3a6ab999316e0b5fb21a9cb2e23907e0ba862dcfb2"
-      ],
-      "rank": 6
-    },
-    {
-      "boss": "Cawl",
-      "identity": "Anu|Darkstrider|Farsight|Lhykis|Revas||MOW:forgefiend",
-      "heroes": [
-        "Farsight",
-        "Revas",
-        "Anu",
-        "Darkstrider",
-        "Lhykis"
-      ],
-      "mow": "FF",
-      "archetype": "Battlesuits",
-      "score": 11.649599475065434,
-      "n": 2,
-      "eligible": true,
-      "latest": "2026-10-25",
-      "first": "2026-10-11",
-      "youtube_n": 2,
-      "raidman_n": 0,
-      "recent_n": 2,
-      "effective_support": 1.3839215927233142,
-      "stages": [
-        {
-          "tier": "L4",
-          "n": 1,
-          "index": 0.57984496124031,
-          "baseline": 1290000.0,
-          "effective_support": 0.6546922875874867,
-          "tier_support": 0.3437260138312054
-        },
-        {
-          "tier": "L5",
-          "n": 1,
-          "index": 0.8585599983449447,
-          "baseline": 966735,
-          "effective_support": 0.7292293051358275,
-          "tier_support": 0.36844104078470236
-        }
-      ],
-      "window_days": 90,
-      "historical_fallback": false,
-      "average_damage": 789000.0,
-      "maximum_damage": 830000.0,
-      "replay_ids": [
-        "youtube:5d8dnLX4gl4",
-        "youtube:m840ypSDeII"
       ],
       "rank": 7
     },
@@ -1971,15 +1980,15 @@
       ],
       "mow": "PBC",
       "archetype": "Battlesuits",
-      "score": 80.91729038266874,
-      "n": 16,
+      "score": 81.49879427087131,
+      "n": 18,
       "eligible": true,
-      "latest": "2026-11-15",
+      "latest": "2026-12-05",
       "first": "2026-09-09",
-      "youtube_n": 14,
+      "youtube_n": 16,
       "raidman_n": 2,
-      "recent_n": 16,
-      "effective_support": 10.557182501311578,
+      "recent_n": 18,
+      "effective_support": 12.549510447574521,
       "stages": [
         {
           "tier": "L4",
@@ -1999,11 +2008,11 @@
         },
         {
           "tier": "M2",
-          "n": 6,
-          "index": 1.1241660496190968,
-          "baseline": 1688144,
-          "effective_support": 3.5916480641731487,
-          "tier_support": 0.7418234486621089
+          "n": 8,
+          "index": 1.0482730936861813,
+          "baseline": 1775251,
+          "effective_support": 5.583976010436093,
+          "tier_support": 0.8170903734383705
         },
         {
           "tier": "M3",
@@ -2016,7 +2025,7 @@
       ],
       "window_days": 90,
       "historical_fallback": false,
-      "average_damage": 2121738.0625,
+      "average_damage": 2085433.8333333333,
       "maximum_damage": 2700000.0,
       "replay_ids": [
         "youtube:5CRmIQul1DU",
@@ -2033,6 +2042,8 @@
         "youtube:YRNC4-K517o",
         "youtube:ZlwEmb2esaw",
         "youtube:NnuP48FptnM",
+        "youtube:CAeiHeVkulg",
+        "youtube:kcMTL3KJcfs",
         "raidman:514cdeb67a8cf8ecaa4bbd9475fdeb62443307451675f8a5ec8267629e656ce4",
         "raidman:911d9d19dee8538e20fcabcbf6eae8fe8ad99165dd7f8ff19cc844de07b47e0e"
       ],
@@ -2051,15 +2062,15 @@
       ],
       "mow": "Biovore",
       "archetype": "Laviscus",
-      "score": 80.66254457477228,
-      "n": 40,
+      "score": 79.96455444839403,
+      "n": 42,
       "eligible": true,
-      "latest": "2026-12-04",
+      "latest": "2026-12-05",
       "first": "2026-09-09",
-      "youtube_n": 22,
+      "youtube_n": 24,
       "raidman_n": 18,
-      "recent_n": 40,
-      "effective_support": 28.432741819723194,
+      "recent_n": 42,
+      "effective_support": 30.425069765986137,
       "stages": [
         {
           "tier": "L4",
@@ -2079,11 +2090,11 @@
         },
         {
           "tier": "M2",
-          "n": 18,
-          "index": 1.022617797659736,
-          "baseline": 1688144,
-          "effective_support": 12.665012177508732,
-          "tier_support": 0.9101689611152182
+          "n": 20,
+          "index": 0.980689049208239,
+          "baseline": 1775251,
+          "effective_support": 14.657340123771675,
+          "tier_support": 0.9214199237412407
         },
         {
           "tier": "M3",
@@ -2096,7 +2107,7 @@
       ],
       "window_days": 90,
       "historical_fallback": false,
-      "average_damage": 1780594.625,
+      "average_damage": 1783137.738095238,
       "maximum_damage": 2220000.0,
       "replay_ids": [
         "youtube:5T67YOUBLPo",
@@ -2121,6 +2132,8 @@
         "youtube:SC1gnyINOn8",
         "youtube:cHNQH4sUuLA",
         "youtube:Kyeukjkka-A",
+        "youtube:xt5TLPwQwOM",
+        "youtube:qSqqtdtujBk",
         "raidman:0d97e7b69b9ea71575b59e156a365d8579c858f8439a3055a3073982e4864add",
         "raidman:21f50d4cadaca93b7c5b097f6310d4ee819ff4ecfbb726dc43c3b12362fbb5b5",
         "raidman:2e943c7c9b874c0322725b7bf51ce6bf5bed7f6345ecb96d45955609eb2dec6f",
@@ -2155,7 +2168,7 @@
       ],
       "mow": "Biovore",
       "archetype": "Laviscus",
-      "score": 48.96272307090268,
+      "score": 48.28824500652781,
       "n": 21,
       "eligible": true,
       "latest": "2026-11-12",
@@ -2184,8 +2197,8 @@
         {
           "tier": "M2",
           "n": 4,
-          "index": 0.8165427658404175,
-          "baseline": 1688144,
+          "index": 0.7764771127558334,
+          "baseline": 1775251,
           "effective_support": 2.3657885338196714,
           "tier_support": 0.6542939421627303
         },
@@ -2239,7 +2252,7 @@
       ],
       "mow": "Reanimator",
       "archetype": "Battlesuits",
-      "score": 30.060668366433813,
+      "score": 29.499577141182137,
       "n": 5,
       "eligible": true,
       "latest": "2026-12-05",
@@ -2252,8 +2265,8 @@
         {
           "tier": "M2",
           "n": 1,
-          "index": 1.0,
-          "baseline": 1688144,
+          "index": 0.9509325723517407,
+          "baseline": 1775251,
           "effective_support": 1.0,
           "tier_support": 0.4444444444444444
         },
@@ -2382,7 +2395,7 @@
       ],
       "mow": "PBC",
       "archetype": "Battlesuits",
-      "score": 13.93330792074036,
+      "score": 13.547517776895036,
       "n": 2,
       "eligible": true,
       "latest": "2026-09-25",
@@ -2403,8 +2416,8 @@
         {
           "tier": "M2",
           "n": 1,
-          "index": 0.9655574405974846,
-          "baseline": 1688144,
+          "index": 0.9181800207407289,
+          "baseline": 1775251,
           "effective_support": 0.5787896830493259,
           "tier_support": 0.31648783258895646
         }
@@ -2460,47 +2473,6 @@
     },
     {
       "boss": "Ghaz",
-      "identity": "Kari|Lav|Tarvakh|Traj|Vit||MOW:biovore",
-      "heroes": [
-        "Vit",
-        "Kari",
-        "Traj",
-        "Lav",
-        "Tarvakh"
-      ],
-      "mow": "Biovore",
-      "archetype": "Unclassified",
-      "score": 10.520033223236577,
-      "n": 2,
-      "eligible": true,
-      "latest": "2026-09-27",
-      "first": "2026-09-27",
-      "youtube_n": 0,
-      "raidman_n": 2,
-      "recent_n": 2,
-      "effective_support": 1.1755479062836087,
-      "stages": [
-        {
-          "tier": "M2",
-          "n": 2,
-          "index": 0.8436531480726763,
-          "baseline": 1688144,
-          "effective_support": 1.1755479062836087,
-          "tier_support": 0.484652520462796
-        }
-      ],
-      "window_days": 90,
-      "historical_fallback": false,
-      "average_damage": 1424208,
-      "maximum_damage": 1493564,
-      "replay_ids": [
-        "raidman:40bc03021e0715559d5dc69ab731fb1331d46c0888cfd4afa6bc6c493192132a",
-        "raidman:9c61ff0b93a5e435d0cb17634d23965a03b7167781687db4c812974b42e5e657"
-      ],
-      "rank": 8
-    },
-    {
-      "boss": "Ghaz",
       "identity": "Actus|Calgar|Eldy|Farsight|Revas||MOW:tsonji",
       "heroes": [
         "Actus",
@@ -2545,6 +2517,47 @@
       "replay_ids": [
         "raidman:668cb3b42aef88fba7f0e7ddc6bb8af6b1dde86635dc734c51029686e144d3c3",
         "raidman:f901173e4530cdee9155a5ce874e3cc74957a5e28b9564c46921625bb5d57f50"
+      ],
+      "rank": 8
+    },
+    {
+      "boss": "Ghaz",
+      "identity": "Kari|Lav|Tarvakh|Traj|Vit||MOW:biovore",
+      "heroes": [
+        "Vit",
+        "Kari",
+        "Traj",
+        "Lav",
+        "Tarvakh"
+      ],
+      "mow": "Biovore",
+      "archetype": "Unclassified",
+      "score": 10.003842254198135,
+      "n": 2,
+      "eligible": true,
+      "latest": "2026-09-27",
+      "first": "2026-09-27",
+      "youtube_n": 0,
+      "raidman_n": 2,
+      "recent_n": 2,
+      "effective_support": 1.1755479062836087,
+      "stages": [
+        {
+          "tier": "M2",
+          "n": 2,
+          "index": 0.8022572582693941,
+          "baseline": 1775251,
+          "effective_support": 1.1755479062836087,
+          "tier_support": 0.484652520462796
+        }
+      ],
+      "window_days": 90,
+      "historical_fallback": false,
+      "average_damage": 1424208,
+      "maximum_damage": 1493564,
+      "replay_ids": [
+        "raidman:40bc03021e0715559d5dc69ab731fb1331d46c0888cfd4afa6bc6c493192132a",
+        "raidman:9c61ff0b93a5e435d0cb17634d23965a03b7167781687db4c812974b42e5e657"
       ],
       "rank": 9
     },
@@ -2872,7 +2885,7 @@
       ],
       "mow": "Biovore",
       "archetype": "Unclassified",
-      "score": 2.3262660216271436,
+      "score": 2.2121221319203497,
       "n": 1,
       "eligible": false,
       "latest": "2026-10-04",
@@ -2885,8 +2898,8 @@
         {
           "tier": "M2",
           "n": 1,
-          "index": 0.2726035219744287,
-          "baseline": 1688144,
+          "index": 0.25922756838328775,
+          "baseline": 1775251,
           "effective_support": 0.6203314226820597,
           "tier_support": 0.331669251320444
         }
@@ -2950,15 +2963,15 @@
       ],
       "mow": "Biovore",
       "archetype": "Laviscus",
-      "score": 92.17164519733426,
-      "n": 84,
+      "score": 92.09478324823245,
+      "n": 85,
       "eligible": true,
       "latest": "2026-12-05",
       "first": "2026-09-11",
-      "youtube_n": 38,
+      "youtube_n": 39,
       "raidman_n": 46,
-      "recent_n": 84,
-      "effective_support": 62.52669545887741,
+      "recent_n": 85,
+      "effective_support": 63.52669545887741,
       "stages": [
         {
           "tier": "L5",
@@ -2986,16 +2999,16 @@
         },
         {
           "tier": "M3",
-          "n": 29,
-          "index": 1.0874904616007706,
-          "baseline": 785000.0,
-          "effective_support": 17.489498818566826,
-          "tier_support": 0.9332959748762588
+          "n": 30,
+          "index": 1.0807537274848262,
+          "baseline": 797716,
+          "effective_support": 18.489498818566826,
+          "tier_support": 0.936675190617086
         }
       ],
       "window_days": 90,
       "historical_fallback": false,
-      "average_damage": 952381.5476190476,
+      "average_damage": 953059.4117647059,
       "maximum_damage": 1311676,
       "replay_ids": [
         "youtube:uaR3pfdiA0k",
@@ -3036,6 +3049,7 @@
         "youtube:X9xHwdGkFlQ",
         "youtube:su-6wAn1fU4",
         "youtube:kX-4G6fzI7U",
+        "youtube:6y7gi3OxyBk",
         "raidman:03ae9d9edd598a492390a27c0887d3ad17b0064f638a4638cb726346ca0b1c0c",
         "raidman:0bc24d8ba8021d5ab91e60d2f59cb3500d7acac3d8df7ba05f42fe46b0b041d3",
         "raidman:1ab39135a10b74eafb1367c6d594b8a01082bd0fc7ad202e66200d8194e5c9e7",
@@ -3098,15 +3112,15 @@
       ],
       "mow": "Zkar",
       "archetype": "Neuro",
-      "score": 54.52404510732618,
-      "n": 12,
+      "score": 55.74162573595411,
+      "n": 13,
       "eligible": true,
-      "latest": "2026-11-30",
+      "latest": "2026-12-05",
       "first": "2026-09-11",
-      "youtube_n": 9,
+      "youtube_n": 10,
       "raidman_n": 3,
-      "recent_n": 12,
-      "effective_support": 7.809406429562604,
+      "recent_n": 13,
+      "effective_support": 8.809406429562603,
       "stages": [
         {
           "tier": "L5",
@@ -3134,16 +3148,16 @@
         },
         {
           "tier": "M3",
-          "n": 8,
-          "index": 1.1297212818882199,
-          "baseline": 785000.0,
-          "effective_support": 4.564996017425184,
-          "tier_support": 0.7850385458125411
+          "n": 9,
+          "index": 1.1372055127693774,
+          "baseline": 797716,
+          "effective_support": 5.564996017425184,
+          "tier_support": 0.8165809639794521
         }
       ],
       "window_days": 90,
       "historical_fallback": false,
-      "average_damage": 905313.5833333334,
+      "average_damage": 912597.1538461539,
       "maximum_damage": 1140000.0,
       "replay_ids": [
         "youtube:kxI-jy0ZbFQ",
@@ -3155,6 +3169,7 @@
         "youtube:BAvR5P21jzk",
         "youtube:ZrZ9BimnOLc",
         "youtube:p1ORmVgDfUY",
+        "youtube:Z0LASpxlXyc",
         "raidman:5b164166e48b39d5c48bdf0f8769f3693676de1c3418b9493f8ae0a44d22fd9c",
         "raidman:70c7d65ebd885457bc9b253013ad82fcb5e0c6ddeff296346a8e90aa0d855be1",
         "raidman:bb7379e2784daff87f16f2b41a9d3e405a8338d449da4a1c6b60e0700693bc5a"
@@ -3174,7 +3189,7 @@
       ],
       "mow": "Biovore",
       "archetype": "Laviscus",
-      "score": 40.925421581013815,
+      "score": 40.707840973984325,
       "n": 16,
       "eligible": true,
       "latest": "2026-11-23",
@@ -3211,8 +3226,8 @@
         {
           "tier": "M3",
           "n": 7,
-          "index": 0.623344871854519,
-          "baseline": 785000.0,
+          "index": 0.6134084365937218,
+          "baseline": 797716,
           "effective_support": 3.7653038424769973,
           "tier_support": 0.7507628571945821
         }
@@ -3253,7 +3268,7 @@
       ],
       "mow": "Biovore",
       "archetype": "Laviscus",
-      "score": 39.95426040528629,
+      "score": 39.571602134248224,
       "n": 22,
       "eligible": true,
       "latest": "2026-11-07",
@@ -3274,8 +3289,8 @@
         {
           "tier": "M3",
           "n": 19,
-          "index": 0.9244255209344686,
-          "baseline": 785000.0,
+          "index": 0.9096897065290879,
+          "baseline": 797716,
           "effective_support": 10.147650083086663,
           "tier_support": 0.8903282702234459
         }
@@ -3322,7 +3337,7 @@
       ],
       "mow": "Biovore",
       "archetype": "Laviscus",
-      "score": 28.317187773790966,
+      "score": 28.102771320656373,
       "n": 3,
       "eligible": true,
       "latest": "2026-11-23",
@@ -3343,8 +3358,8 @@
         {
           "tier": "M3",
           "n": 1,
-          "index": 1.5286624203821657,
-          "baseline": 785000.0,
+          "index": 1.5042947615442088,
+          "baseline": 797716,
           "effective_support": 0.540029869446153,
           "tier_support": 0.3016876302814108
         }
@@ -3422,7 +3437,7 @@
       ],
       "mow": "Reanimator",
       "archetype": "Battlesuits",
-      "score": 19.5618526495628,
+      "score": 19.36180750946401,
       "n": 3,
       "eligible": true,
       "latest": "2026-11-16",
@@ -3443,8 +3458,8 @@
         {
           "tier": "M3",
           "n": 2,
-          "index": 0.9261416430073215,
-          "baseline": 785000.0,
+          "index": 0.9113784727406088,
+          "baseline": 797716,
           "effective_support": 1.0846207997600215,
           "tier_support": 0.4645811430582264
         }
@@ -3472,7 +3487,7 @@
       ],
       "mow": "Reanimator",
       "archetype": "Battlesuits",
-      "score": 18.925380663018927,
+      "score": 18.843641773795635,
       "n": 2,
       "eligible": true,
       "latest": "2026-11-28",
@@ -3493,8 +3508,8 @@
         {
           "tier": "M3",
           "n": 1,
-          "index": 0.5987261146496815,
-          "baseline": 785000.0,
+          "index": 0.5891821149381484,
+          "baseline": 797716,
           "effective_support": 0.5196296130159217,
           "tier_support": 0.293637498600814
         }
@@ -3521,7 +3536,7 @@
       ],
       "mow": "Biovore",
       "archetype": "Laviscus",
-      "score": 12.78531099988025,
+      "score": 12.694354050902936,
       "n": 2,
       "eligible": true,
       "latest": "2026-10-12",
@@ -3542,8 +3557,8 @@
         {
           "tier": "M3",
           "n": 1,
-          "index": 0.6662471337579617,
-          "baseline": 785000.0,
+          "index": 0.6556268145555562,
+          "baseline": 797716,
           "effective_support": 0.5196296130159217,
           "tier_support": 0.293637498600814
         }
@@ -3697,7 +3712,7 @@
       ],
       "mow": "Zkar",
       "archetype": "Neuro",
-      "score": 9.330685746755888,
+      "score": 9.181949855842648,
       "n": 1,
       "eligible": false,
       "latest": "2026-09-13",
@@ -3710,8 +3725,8 @@
         {
           "tier": "M3",
           "n": 1,
-          "index": 1.0777070063694267,
-          "baseline": 785000.0,
+          "index": 1.0605278068886672,
+          "baseline": 797716,
           "effective_support": 0.5276955701815529,
           "tier_support": 0.2968424847498834
         }
@@ -3775,7 +3790,7 @@
       ],
       "mow": "Biovore",
       "archetype": "Battlesuits",
-      "score": 6.265285442690495,
+      "score": 6.165413596457937,
       "n": 1,
       "eligible": false,
       "latest": "2026-09-14",
@@ -3788,8 +3803,8 @@
         {
           "tier": "M3",
           "n": 1,
-          "index": 0.7197452229299363,
-          "baseline": 785000.0,
+          "index": 0.7082721168937316,
+          "baseline": 797716,
           "effective_support": 0.5317753794688818,
           "tier_support": 0.2984525353736762
         }
@@ -3814,7 +3829,7 @@
       ],
       "mow": "Biovore",
       "archetype": "Laviscus",
-      "score": 6.025690844960551,
+      "score": 5.929638258846548,
       "n": 1,
       "eligible": false,
       "latest": "2026-09-11",
@@ -3827,8 +3842,8 @@
         {
           "tier": "M3",
           "n": 1,
-          "index": 0.703571974522293,
-          "baseline": 785000.0,
+          "index": 0.6923566783165939,
+          "baseline": 797716,
           "effective_support": 0.5196296130159217,
           "tier_support": 0.293637498600814
         }
@@ -3892,7 +3907,7 @@
       ],
       "mow": "Biovore",
       "archetype": "Unclassified",
-      "score": 4.545658725426644,
+      "score": 4.473198606346011,
       "n": 1,
       "eligible": false,
       "latest": "2026-09-12",
@@ -3905,8 +3920,8 @@
         {
           "tier": "M3",
           "n": 1,
-          "index": 0.5278840764331211,
-          "baseline": 785000.0,
+          "index": 0.5194693349512859,
+          "baseline": 797716,
           "effective_support": 0.5236470614103134,
           "tier_support": 0.29523746454603883
         }
@@ -3931,7 +3946,7 @@
       ],
       "mow": "Biovore",
       "archetype": "Laviscus",
-      "score": 4.488990056674446,
+      "score": 4.417433265083614,
       "n": 1,
       "eligible": false,
       "latest": "2026-09-12",
@@ -3944,8 +3959,8 @@
         {
           "tier": "M3",
           "n": 1,
-          "index": 0.5213031847133758,
-          "baseline": 785000.0,
+          "index": 0.5129933460028381,
+          "baseline": 797716,
           "effective_support": 0.5236470614103134,
           "tier_support": 0.29523746454603883
         }
@@ -8662,7 +8677,7 @@
         ],
         "mow": "Biovore",
         "archetype": "Laviscus",
-        "score": 96.49050510572671,
+        "score": 96.68343533113334,
         "n": 80,
         "eligible": true,
         "latest": "2026-12-03",
@@ -8691,8 +8706,8 @@
           {
             "tier": "M1",
             "n": 4,
-            "index": 1.0026410797165357,
-            "baseline": 1770000.0,
+            "index": 1.0129421866999249,
+            "baseline": 1752000.0,
             "effective_support": 3.9237494427373543,
             "tier_support": 0.7583957217420557
           },
@@ -8987,15 +9002,15 @@
         ],
         "mow": "PBC",
         "archetype": "Battlesuits",
-        "score": 80.91729038266874,
-        "n": 16,
+        "score": 81.49879427087131,
+        "n": 18,
         "eligible": true,
-        "latest": "2026-11-15",
+        "latest": "2026-12-05",
         "first": "2026-09-09",
-        "youtube_n": 14,
+        "youtube_n": 16,
         "raidman_n": 2,
-        "recent_n": 16,
-        "effective_support": 10.557182501311578,
+        "recent_n": 18,
+        "effective_support": 12.549510447574521,
         "stages": [
           {
             "tier": "L4",
@@ -9015,11 +9030,11 @@
           },
           {
             "tier": "M2",
-            "n": 6,
-            "index": 1.1241660496190968,
-            "baseline": 1688144,
-            "effective_support": 3.5916480641731487,
-            "tier_support": 0.7418234486621089
+            "n": 8,
+            "index": 1.0482730936861813,
+            "baseline": 1775251,
+            "effective_support": 5.583976010436093,
+            "tier_support": 0.8170903734383705
           },
           {
             "tier": "M3",
@@ -9032,7 +9047,7 @@
         ],
         "window_days": 90,
         "historical_fallback": false,
-        "average_damage": 2121738.0625,
+        "average_damage": 2085433.8333333333,
         "maximum_damage": 2700000.0,
         "replay_ids": [
           "youtube:5CRmIQul1DU",
@@ -9049,6 +9064,8 @@
           "youtube:YRNC4-K517o",
           "youtube:ZlwEmb2esaw",
           "youtube:NnuP48FptnM",
+          "youtube:CAeiHeVkulg",
+          "youtube:kcMTL3KJcfs",
           "raidman:514cdeb67a8cf8ecaa4bbd9475fdeb62443307451675f8a5ec8267629e656ce4",
           "raidman:911d9d19dee8538e20fcabcbf6eae8fe8ad99165dd7f8ff19cc844de07b47e0e"
         ],
@@ -9067,15 +9084,15 @@
         ],
         "mow": "Biovore",
         "archetype": "Laviscus",
-        "score": 80.66254457477228,
-        "n": 40,
+        "score": 79.96455444839403,
+        "n": 42,
         "eligible": true,
-        "latest": "2026-12-04",
+        "latest": "2026-12-05",
         "first": "2026-09-09",
-        "youtube_n": 22,
+        "youtube_n": 24,
         "raidman_n": 18,
-        "recent_n": 40,
-        "effective_support": 28.432741819723194,
+        "recent_n": 42,
+        "effective_support": 30.425069765986137,
         "stages": [
           {
             "tier": "L4",
@@ -9095,11 +9112,11 @@
           },
           {
             "tier": "M2",
-            "n": 18,
-            "index": 1.022617797659736,
-            "baseline": 1688144,
-            "effective_support": 12.665012177508732,
-            "tier_support": 0.9101689611152182
+            "n": 20,
+            "index": 0.980689049208239,
+            "baseline": 1775251,
+            "effective_support": 14.657340123771675,
+            "tier_support": 0.9214199237412407
           },
           {
             "tier": "M3",
@@ -9112,7 +9129,7 @@
         ],
         "window_days": 90,
         "historical_fallback": false,
-        "average_damage": 1780594.625,
+        "average_damage": 1783137.738095238,
         "maximum_damage": 2220000.0,
         "replay_ids": [
           "youtube:5T67YOUBLPo",
@@ -9137,6 +9154,8 @@
           "youtube:SC1gnyINOn8",
           "youtube:cHNQH4sUuLA",
           "youtube:Kyeukjkka-A",
+          "youtube:xt5TLPwQwOM",
+          "youtube:qSqqtdtujBk",
           "raidman:0d97e7b69b9ea71575b59e156a365d8579c858f8439a3055a3073982e4864add",
           "raidman:21f50d4cadaca93b7c5b097f6310d4ee819ff4ecfbb726dc43c3b12362fbb5b5",
           "raidman:2e943c7c9b874c0322725b7bf51ce6bf5bed7f6345ecb96d45955609eb2dec6f",
@@ -9264,15 +9283,15 @@
         ],
         "mow": "Biovore",
         "archetype": "Laviscus",
-        "score": 92.17164519733426,
-        "n": 84,
+        "score": 92.09478324823245,
+        "n": 85,
         "eligible": true,
         "latest": "2026-12-05",
         "first": "2026-09-11",
-        "youtube_n": 38,
+        "youtube_n": 39,
         "raidman_n": 46,
-        "recent_n": 84,
-        "effective_support": 62.52669545887741,
+        "recent_n": 85,
+        "effective_support": 63.52669545887741,
         "stages": [
           {
             "tier": "L5",
@@ -9300,16 +9319,16 @@
           },
           {
             "tier": "M3",
-            "n": 29,
-            "index": 1.0874904616007706,
-            "baseline": 785000.0,
-            "effective_support": 17.489498818566826,
-            "tier_support": 0.9332959748762588
+            "n": 30,
+            "index": 1.0807537274848262,
+            "baseline": 797716,
+            "effective_support": 18.489498818566826,
+            "tier_support": 0.936675190617086
           }
         ],
         "window_days": 90,
         "historical_fallback": false,
-        "average_damage": 952381.5476190476,
+        "average_damage": 953059.4117647059,
         "maximum_damage": 1311676,
         "replay_ids": [
           "youtube:uaR3pfdiA0k",
@@ -9350,6 +9369,7 @@
           "youtube:X9xHwdGkFlQ",
           "youtube:su-6wAn1fU4",
           "youtube:kX-4G6fzI7U",
+          "youtube:6y7gi3OxyBk",
           "raidman:03ae9d9edd598a492390a27c0887d3ad17b0064f638a4638cb726346ca0b1c0c",
           "raidman:0bc24d8ba8021d5ab91e60d2f59cb3500d7acac3d8df7ba05f42fe46b0b041d3",
           "raidman:1ab39135a10b74eafb1367c6d594b8a01082bd0fc7ad202e66200d8194e5c9e7",
@@ -9412,15 +9432,15 @@
         ],
         "mow": "Zkar",
         "archetype": "Neuro",
-        "score": 54.52404510732618,
-        "n": 12,
+        "score": 55.74162573595411,
+        "n": 13,
         "eligible": true,
-        "latest": "2026-11-30",
+        "latest": "2026-12-05",
         "first": "2026-09-11",
-        "youtube_n": 9,
+        "youtube_n": 10,
         "raidman_n": 3,
-        "recent_n": 12,
-        "effective_support": 7.809406429562604,
+        "recent_n": 13,
+        "effective_support": 8.809406429562603,
         "stages": [
           {
             "tier": "L5",
@@ -9448,16 +9468,16 @@
           },
           {
             "tier": "M3",
-            "n": 8,
-            "index": 1.1297212818882199,
-            "baseline": 785000.0,
-            "effective_support": 4.564996017425184,
-            "tier_support": 0.7850385458125411
+            "n": 9,
+            "index": 1.1372055127693774,
+            "baseline": 797716,
+            "effective_support": 5.564996017425184,
+            "tier_support": 0.8165809639794521
           }
         ],
         "window_days": 90,
         "historical_fallback": false,
-        "average_damage": 905313.5833333334,
+        "average_damage": 912597.1538461539,
         "maximum_damage": 1140000.0,
         "replay_ids": [
           "youtube:kxI-jy0ZbFQ",
@@ -9469,6 +9489,7 @@
           "youtube:BAvR5P21jzk",
           "youtube:ZrZ9BimnOLc",
           "youtube:p1ORmVgDfUY",
+          "youtube:Z0LASpxlXyc",
           "raidman:5b164166e48b39d5c48bdf0f8769f3693676de1c3418b9493f8ae0a44d22fd9c",
           "raidman:70c7d65ebd885457bc9b253013ad82fcb5e0c6ddeff296346a8e90aa0d855be1",
           "raidman:bb7379e2784daff87f16f2b41a9d3e405a8338d449da4a1c6b60e0700693bc5a"
@@ -10304,8 +10325,8 @@
     {
       "boss": "Cawl",
       "tier": "M1",
-      "median_damage": 1770000.0,
-      "n": 4,
+      "median_damage": 1752000.0,
+      "n": 5,
       "window_days": 90
     },
     {
@@ -10346,8 +10367,8 @@
     {
       "boss": "Ghaz",
       "tier": "M2",
-      "median_damage": 1688144,
-      "n": 33,
+      "median_damage": 1775251,
+      "n": 37,
       "window_days": 90
     },
     {
@@ -10388,8 +10409,8 @@
     {
       "boss": "Lion",
       "tier": "M3",
-      "median_damage": 785000.0,
-      "n": 73,
+      "median_damage": 797716,
+      "n": 75,
       "window_days": 90
     },
     {
