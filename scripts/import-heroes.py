@@ -71,7 +71,8 @@ def main():
     pop_export = read(home / paths['popularity'])
     pop_input = home / pop_export['inputs']['source_path']
     require(digest(pop_input) == pop_export['inputs']['source_sha256'], 'Popularity source hash mismatch')
-    pop_scores, calibration = pop_module.score_counts(read(pop_input)['heroes'])
+    source = read(pop_input)
+    pop_scores, calibration = pop_module.score_counts(source['heroes'], source.get('unit', 'counts'))
     require(calibration == pop_export['calibration'], 'Popularity calibration mismatch')
     require(all(row['recommended_score'] == (float(pop_scores[row['unit_id']]) if row['unit_id'] in pop_scores else None) for row in modes['popularity']), 'Popularity differs from raw counts')
     with zipfile.ZipFile(folder / 'guide-source-snapshot.zip') as archive:
@@ -130,7 +131,7 @@ def main():
     for slug in lre_sources['events']:
         for uid, combinations in lre_matches[slug].items():
             add(uid, {'category':'lre', 'slug':slug, 'title':f'{slug.title()} LRE Guide', 'url':f'/lre/{slug}/'}, 'high points combination', [{'kind':'high_points_combination', 'path':'highPointsCombinations', 'combinations':combinations}])
-    keep = ['recommended_score', 'display_score', 'short_justification', 'confidence', 'score_status', 'rating_status', 'evidence_score_status', 'status', 'last_updated', 'last_community_research_completed', 'source_captures_end', 'as_of', 'score_basis', 'scoring_revision', 'publication_note', 'main_boss_findings', 'prime_side_boss_findings', 'counts', 'measurement_date', 'threshold_definition']
+    keep = ['recommended_score', 'display_score', 'short_justification', 'confidence', 'score_status', 'rating_status', 'evidence_score_status', 'status', 'last_updated', 'last_community_research_completed', 'source_captures_end', 'as_of', 'score_basis', 'scoring_revision', 'publication_note', 'main_boss_findings', 'prime_side_boss_findings', 'counts', 'basis_points', 'blank_milestones', 'measurement_date', 'threshold_definition']
     for mode, rows in modes.items():
         for row in rows:
             uid = row['unit_id']

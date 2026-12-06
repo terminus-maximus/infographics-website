@@ -227,7 +227,7 @@ const graphicDefinitions: GraphicDefinition[] = [
       href: "/heroes/top-10/",
       description: "The best Tacticus heroes, ranked each month.",
       image: "/images/top-10.png",
-      thumbnail: "/images/thumbnails/top-10-thumb.png",
+      thumbnail: "/images/thumbnails/top-10-thumb.webp",
       category: "heroes"
     },
     {

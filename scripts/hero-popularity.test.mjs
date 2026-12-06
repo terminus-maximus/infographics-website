@@ -1,10 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { heroes, publication } from '../src/lib/heroes.mjs';
 import { popularityBenchmark, popularityInsight } from '../src/lib/hero-popularity.mjs';
 
-test('current and monthly insights use the largest full-roster milestone', () => {
-  for (const roster of [heroes, publication.heroes]) {
+import { readFileSync } from 'node:fs';
+const november = JSON.parse(readFileSync(new URL('../src/data/heroes/releases/2026-11.json', import.meta.url))).heroes;
+
+test('percentage insights use the supplied percentages and identify blanks', () => {
+  const insight = popularityInsight({basis_points:{G1:4688,D3:2189,A2:0},blank_milestones:['A2']},null);
+  assert.match(insight, /46.88% at Gold I.*21.89% at Diamond III.*unreported/);
+});
+
+test('November insights use the largest full-roster milestone', () => {
+  for (const roster of [november]) {
     const benchmark = popularityBenchmark(roster);
     assert.deepEqual(benchmark, {count:10456,hero:'Bellator',milestone:'S1',label:'Silver I'});
     const insight = popularityInsight({counts:{G1:8992,D1:7416,D3:4182,A2:2936}},benchmark);
@@ -23,7 +30,7 @@ test('the benchmark follows its supplied edition and can be another hero or mile
 });
 
 test('missing counts stay pending and small positive counts do not display as zero', () => {
-  const benchmark = popularityBenchmark(heroes);
+  const benchmark = popularityBenchmark(november);
   assert.match(popularityInsight({counts:{G1:0,D1:1,D3:null,A2:0}},benchmark),/pending/);
   assert.match(popularityInsight({counts:{G1:1,D3:0,A2:0}},benchmark),/<0\.1% at Gold I.*0\.0% at Diamond III or higher/);
   assert.equal(popularityBenchmark([{name:'Missing',assessments:{popularity:{counts:{S1:null}}}}]),null);

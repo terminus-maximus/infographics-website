@@ -18,7 +18,7 @@ export const updateHeroes = profiles.heroes.map(profile => {
     overall:{unit_id:ref.unit_id,name:ref.name,...pending,equal_weight_average:null,final_score:null,
       guide_bonus:0,rank:null,status:'pending',missing_modes:MODES,guide_categories:[],guides:[]},
     assessments:Object.fromEntries(MODES.map(mode => [mode,{recommended_score:null,display_score:null,
-      short_justification:'Assessment pending.',score_status:'pending',last_updated:profiles.reviewed_on}])),
+      short_justification:profile.mode_explanations?.[mode] ?? 'Assessment pending.',score_status:'pending',last_updated:profiles.reviewed_on}])),
     guides:research.relationships[ref.unit_id] ?? []};
 });
 export const updateHeroSummaries = Object.fromEntries(profiles.heroes.map(hero => [hero.unit_id,{tone:'pending',text:hero.summary}]));

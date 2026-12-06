@@ -38,9 +38,9 @@ if (args.includes('--graphic-metadata')) {
   assert(graphic.month === month && graphic.release_id === snapshot.id && graphic.scores_sha256 === snapshot.scores_sha256, 'Graphic association mismatch');
   assert(graphic.alt && graphic.visual_checked_by && /^\d{4}-\d{2}-\d{2}$/.test(graphic.visual_checked_date), 'Complete the documented visual graphic check first');
   assert(Number.isInteger(graphic.width) && graphic.width > 0 && Number.isInteger(graphic.height) && graphic.height > 0, 'Provide preview image dimensions');
-  for (const [field, hashField, extension] of [['src','sha256','.webp'],['fullSizeSrc','fullSizeSha256','.png'],['thumbnailSrc','thumbnailSha256','.png']]) {
+  for (const [field, hashField, extension] of [['src','sha256','.webp'],['fullSizeSrc','fullSizeSha256','.png'],['thumbnailSrc','thumbnailSha256',/\.(png|webp)$/]]) {
     const src = graphic[field];
-    assert(typeof src === 'string' && src.startsWith('/images/') && !src.includes('..') && src.endsWith(extension) && existsSync(resolve(root,'public',src.slice(1))), `Missing graphic asset: ${field}`);
+    assert(typeof src === 'string' && src.startsWith('/images/') && !src.includes('..') && (typeof extension === 'string' ? src.endsWith(extension) : extension.test(src)) && existsSync(resolve(root,'public',src.slice(1))), `Missing graphic asset: ${field}`);
     graphic[hashField] = createHash('sha256').update(readFileSync(resolve(root,'public',src.slice(1)))).digest('hex');
   }
   snapshot.graphic = graphic;

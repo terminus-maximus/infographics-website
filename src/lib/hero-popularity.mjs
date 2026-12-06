@@ -16,6 +16,16 @@ export function popularityBenchmark(heroes) {
 
 /** Presentation only: percentages do not change the independently normalized score. */
 export function popularityInsight(assessment, benchmark) {
+  if (assessment.basis_points) {
+    const keys = ['G1','D3','A2'];
+    if (!keys.every(key => Number.isFinite(assessment.basis_points[key]))) return 'Assessment pending';
+    const values = keys.map(key => {
+      const label = milestones[key] + (key === 'A2' ? '' : ' or higher');
+      if (assessment.blank_milestones?.includes(key)) return label + ' unreported (scored as 0%)';
+      return (assessment.basis_points[key] / 100).toFixed(2) + '% at ' + label;
+    });
+    return 'Planner investment: ' + values.join(', ') + '.';
+  }
   if (!benchmark || !['G1','D3','A2'].every(key => Number.isFinite(assessment.counts?.[key]))) {
     return 'Assessment pending';
   }

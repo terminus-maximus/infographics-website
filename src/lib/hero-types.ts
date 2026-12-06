@@ -27,6 +27,8 @@ export interface Assessment {
   score_rationale?: string;
   main_boss_findings?: string;
   prime_side_boss_findings?: string;
+  basis_points?: Record<'S1'|'G1'|'D1'|'D3'|'A2',number|null>;
+  blank_milestones?: string[];
   counts?: Record<'S1'|'G1'|'D1'|'D3'|'A2',number|null>;
   measurement_date?: string|null;
   threshold_definition?: string;
