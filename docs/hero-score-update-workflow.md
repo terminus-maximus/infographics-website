@@ -91,6 +91,22 @@ Review the separate website editorial summaries in `src/data/heroes/overall-summ
 
 ## 5. Refresh the intended Hero Top 10 edition
 
+### November 2026 public archive
+
+`/heroes/top-10/nov2026/` preserves the November edition as captured on December 5,
+2026. Its independent `src/data/heroes/archives/nov2026.json` freezes the displayed
+order, exact ratings, identities, bonus guides, overall summaries and all four
+visible mode explanations (including the rendered Popularity percentages).
+Infographic and portrait bytes are copied under
+`public/images/archives/heroes/top-10/nov2026/`; the JSON records their hashes and
+the original publication date, source release and checkout commit.
+
+December work must update the current publication separately. Do not regenerate
+this archive from current research, summaries, artwork or the publication pointer.
+The archive shares presentation components and site navigation; its hero links
+intentionally open current guides. Run `node --test scripts/hero-top-10-archive.test.mjs`
+to verify the frozen record and artwork when changing shared rating presentation.
+
 Directory and profile pages read current `research.json`. `/heroes/top-10/` reads the month selected by `src/data/heroes/publication.json` from `src/data/heroes/releases/`. Its snapshot freezes the **whole roster**, scores, ranks, bonus, identities, portraits and assessment copy. Import/build alone do not refresh it.
 
 Maintain the edition's short overall summaries in `src/data/heroes/top-10-summaries.json`, keyed by month and canonical ID. For a new or refreshed draft, duplicate the reviewed current profile summaries for every featured hero, including cutoff ties. The catalog check enforces exact wording while current and monthly overall scores match; an older edition can retain its historical copy after scores diverge.

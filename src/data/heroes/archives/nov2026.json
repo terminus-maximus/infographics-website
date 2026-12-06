@@ -1,0 +1,1360 @@
+{
+  "schema_version": 1,
+  "month": "2026-11",
+  "published_date": "2026-11-03",
+  "archived_date": "2026-12-05",
+  "source_commit": "cecd349a9d111929cab9af1bf671abca166be561",
+  "source_release_id": "2026-11-03-popularity-v3",
+  "source_scores_sha256": "269b79950d9ffa9b40f522ce87e7c7ae2072aef78f30196c44ff840f461cc6d3",
+  "cutoff_count": 10,
+  "include_cutoff_ties": true,
+  "graphic": {
+    "src": "/images/archives/heroes/top-10/nov2026/top-10.webp",
+    "fullSizeSrc": "/images/archives/heroes/top-10/nov2026/top-10.png",
+    "thumbnailSrc": "/images/archives/heroes/top-10/nov2026/top-10-thumb.png",
+    "width": 700,
+    "height": 393,
+    "alt": "November 2026 Tacticus Top 10 hero rankings",
+    "month": "2026-11",
+    "release_id": "2026-11-03-popularity-v3",
+    "scores_sha256": "269b79950d9ffa9b40f522ce87e7c7ae2072aef78f30196c44ff840f461cc6d3",
+    "visual_checked_by": "Codex",
+    "visual_checked_date": "2026-11-03",
+    "sha256": "f3aae3578b68ab25c8bf3a2b072ea6ee0836ef7b95f11d5c33f20e5442c6261a",
+    "fullSizeSha256": "5f7154da9c17b02b2cf60525190ba12203e6b99cf39e68ea138725f56fc4c395",
+    "thumbnailSha256": "bba79cbd8a592d49a4bb42ffa8d6ef6b159ba7563cfbeb7d92b7f55b88bb0884"
+  },
+  "infographic_updated_on": "2026-11-03",
+  "popularity_benchmark": {
+    "count": 10456,
+    "hero": "Bellator",
+    "milestone": "S1",
+    "label": "Silver I"
+  },
+  "heroes": [
+    {
+      "unit_id": "custoBladeChampion",
+      "name": "Kariyan",
+      "raid": 10,
+      "war": 9,
+      "horde": 9,
+      "popularity": 10,
+      "equal_weight_average": 9.5,
+      "guide_bonus": 0,
+      "final_score": 9.5,
+      "display_score": 9.5,
+      "status": "scored",
+      "missing_modes": [],
+      "guide_categories": [],
+      "guides": [],
+      "rank": 1,
+      "slug": "kariyan",
+      "full_name": "Kariyan Helsates",
+      "portrait": {
+        "src": "/images/archives/heroes/top-10/nov2026/custoBladeChampion.webp",
+        "width": 175,
+        "height": 230,
+        "source_sha256": "e6ea3d0cc43015c875bc05677aab9cdb23aa8a0e2b66138c423784b305b28982"
+      },
+      "assessments": {
+        "raid": {
+          "recommended_score": 10,
+          "display_score": 10,
+          "short_justification": "A core damage dealer in Laviscus teams, with top-team value across most main bosses and strong support from the replay library.",
+          "confidence": "high",
+          "score_status": "scored",
+          "rating_status": "scored",
+          "evidence_score_status": "scored",
+          "last_updated": "2026-11-03T09:30:08.693128-08:00",
+          "last_community_research_completed": "2026-10-30T10:49:59-07:00",
+          "scoring_revision": "guild-raid-breadth-review-2.0",
+          "main_boss_findings": "Established Laviscus core damage source. [1x0q5mp](https://www.reddit.com/r/WH40KTacticus/comments/1x0q5mp/need_help_with_adjusting_guild_raids_team/) [1uyxsyw](https://www.reddit.com/r/WH40KTacticus/comments/1uyxsyw/what_are_the_pros_and_cons_of_leveling_each_of/)",
+          "prime_side_boss_findings": "Used in prime adaptations, including Sibyll-enabled Re’vas attempts. [1u1mkz0](https://www.reddit.com/r/WH40KTacticus/comments/1u1mkz0/revas_side_boss/)",
+          "score_rationale": "The current Guild Raid recommendation is **10/10**. A core damage dealer in Laviscus teams, with top-team value across most main bosses and strong support from the replay library.\n\nWidespread first-choice coverage retains the 10-point anchor. Accepted Meta bosses: **Avatar, Cawl, Dorn, Hive Tyrant, Lion, Magnus, Mortarion, Screamer, Szarekh**. Additional Alternate bosses: **Ghaz, Tervigon**. Each boss counts once, with Meta taking precedence.\n\nThe requested uniform refinement makes first-choice coverage decisive. One or two Meta bosses earn bases of 7 and 8; five distinct selected bosses earn a single half-point specialist breadth adjustment. Three Meta bosses remain 8.5, four/five remain 9, six/seven remain 9.5 and eight or more remain 10. Alternate-only coverage earns 6.5 for one boss or 7 for multiple bosses. The score describes assessed usefulness; it does not isolate individual damage or measure replacement impact. The five-boss threshold is an editorial calibration choice, not a measured performance cutoff. No core/support multiplier, individual damage inference, prime bonus or overall-rank target enters the calculation. Confidence, evidence status, numerical baselines and completed-research dates are unchanged. Three existing community sources were spot-checked; this is not a full new community or replay review. The short justification was reviewed and retained verbatim.\n\nApproved method · Current ranking."
+        },
+        "war": {
+          "recommended_score": 9,
+          "display_score": 9,
+          "short_justification": "Teams featuring Kariyan clear 78.2% of Meds Up attacks across equally weighted battlefields, with established attack and defense Meta bonuses.",
+          "confidence": "medium",
+          "score_status": "scored",
+          "last_updated": "2026-11-02T21:18:00-08:00",
+          "last_community_research_completed": "Not performed for Guild War",
+          "source_captures_end": "2026-10-06T22:58:28.089Z",
+          "score_basis": "BF-balanced Meds Up team success, stronger supported role, lower-tail calibration and +0.5 per accepted Meta role",
+          "scoring_revision": "guild-war-approved-rates-4.0",
+          "publication_note": "Approved local S23–27/BF3–5 assessment; evidence captured through October 6; current availability and live meta freshness not independently reviewed."
+        },
+        "horde": {
+          "recommended_score": 9,
+          "display_score": 9,
+          "short_justification": "Repeated area attacks and scaling active damage make Kariyan an exceptional wave clearer, especially behind dependable healing and armour support.",
+          "confidence": "high",
+          "status": "assessed",
+          "last_updated": "2026-11-03T09:01:30-08:00",
+          "as_of": "2026-11-01",
+          "score_basis": "developed hero; relevant relic potential included",
+          "scoring_revision": "horde-equal-weight-approved-3.0",
+          "score_rationale": "The approved Horde recommendation is **9.0/10**.\n\nSurvival, Legendary Release Events and Onslaught each receive one-third weight. The strongest supported contribution in each mode can be clearing, sustain or enabling teammates. Assess developed heroes in realistic legal teams, counting reliability and setup once within each mode.\n\n| Mode | Assessment | Evidence basis | Reasoning |\n| --- | ---: | --- | --- |\n| Survival | 9.0 | R | Anchor: outstanding repeated multi-kills, with healing and positioning requirements. |\n| LRE | 9.0 | R | Anchor: MVP and community evidence support elite clearing without extra guide bonuses. |\n| Onslaught | 9.0 | R | Anchor: reported multi-kill teams support exceptional clearing alongside sustain. |\n\nThe diagnostic arithmetic mean is **9.000000**. Rounding once to the nearest half-point, with halfway values rounded up, gives **9.0**. This exact final half-point is used for ranking and overall averages. There is no population curve or separate bonus for featured deployment, eligibility, guide membership or MVP placement.\n\n**R:** Mode-specific published recommendations or community discussion, including counterevidence; not a controlled outcome measure. **I:** Kit inference or transfer from another mode; no mode-specific performance claim. **P:** Preview projection from the frozen research; no live performance claim.\n\nThese are authored assessments of the frozen November 1 research, not measured win rates or newly collected battle results. Existing confidence, provisional/preview labels, named relic assumptions and completed-research dates are retained.\n\nApproved methodology · Current ranking · Frozen approved proposal · Prior scores and explanations."
+        },
+        "popularity": {
+          "recommended_score": 10,
+          "display_score": 10,
+          "short_justification": "Planner records show 8,992 players at Gold I or higher, 7,416 at Diamond I or higher and 2,936 at Adamantine II or higher. Five equally weighted milestones determine this investment-based Popularity score.",
+          "score_status": "scored",
+          "score_basis": "Planner investment milestones; cumulative interpretation inferred",
+          "scoring_revision": "planner-milestones-1.0",
+          "counts": {
+            "S1": 9523,
+            "G1": 8992,
+            "D1": 7416,
+            "D3": 5867,
+            "A2": 2936
+          },
+          "measurement_date": null,
+          "threshold_definition": "inferred cumulative; not administrator-confirmed"
+        }
+      },
+      "alliance": "Imperial",
+      "faction": "Adeptus Custodes",
+      "title": "Blade Champion",
+      "roundPortrait": {
+        "src": "/images/archives/heroes/top-10/nov2026/Kari.webp",
+        "width": 128,
+        "height": 128,
+        "sha256": "3c034cee26720b1ba89e6de7530df288139aae4b6a64b80b87928f6af870b7af",
+        "source_sha256": "6dc42e2146a956afc8fc5413550aeb9483179d03892de287cc2359e2666640d5",
+        "source_sprite": "ui_image_RoundPortrait_custo_bladechampion_01",
+        "source_guid": "70d95ef65e23ffe43bf84f738d5e6578",
+        "source_kind": "round_portraits",
+        "app_version": "1.44.88",
+        "mapping_method": "canonical hero ID in existing LRE portrait mapping; checked against original round sprite",
+        "mapping_sources": [
+          "src/data/lre/fabius.json",
+          "src/data/lre/farsight.json",
+          "src/data/lre/lysander.json",
+          "src/data/lre/uthar.json"
+        ],
+        "source_rms": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "summary": "A powerhouse against bosses and hordes, with the damage to carry a team.",
+      "explanations": {
+        "raid": "A core damage dealer in Laviscus teams, with top-team value across most main bosses and strong support from the replay library.",
+        "war": "Teams featuring Kariyan clear 78.2% of Meds Up attacks across equally weighted battlefields, with established attack and defense Meta bonuses.",
+        "horde": "Repeated area attacks and scaling active damage make Kariyan an exceptional wave clearer, especially behind dependable healing and armour support.",
+        "popularity": "Planner investment: 86.0% at Gold I or higher, 56.1% at Diamond III or higher and 28.1% at Adamantine II."
+      }
+    },
+    {
+      "unit_id": "orksWarboss",
+      "name": "Gulgortz",
+      "raid": 9.5,
+      "war": 8.5,
+      "horde": 8.5,
+      "popularity": 9.29495002028441,
+      "equal_weight_average": 8.948737505071103,
+      "guide_bonus": 0.25,
+      "final_score": 9.198737505071103,
+      "display_score": 9.2,
+      "status": "scored",
+      "missing_modes": [],
+      "guide_categories": [
+        "campaign"
+      ],
+      "guides": [
+        {
+          "category": "campaign",
+          "slug": "octarius",
+          "title": "Octarius",
+          "url": "https://terminusmaximus.com/campaigns/octarius/"
+        }
+      ],
+      "rank": 2,
+      "slug": "gulgortz",
+      "full_name": "Gulgortz Bulldoza",
+      "portrait": {
+        "src": "/images/archives/heroes/top-10/nov2026/orksWarboss.webp",
+        "width": 175,
+        "height": 230,
+        "source_sha256": "6bfdd9aa12d9ed3e8a5fdb68665840058a684fe242fc221233352f8a2f12f7d9"
+      },
+      "assessments": {
+        "raid": {
+          "recommended_score": 9.5,
+          "display_score": 9.5,
+          "short_justification": "Adds extra attacks and mechanical triggers, making him a valuable teammate across many leading Laviscus and mechanical raid lineups.",
+          "confidence": "high",
+          "score_status": "scored",
+          "rating_status": "scored",
+          "evidence_score_status": "scored",
+          "last_updated": "2026-11-03T09:30:08.693128-08:00",
+          "last_community_research_completed": "2026-10-30T10:49:59-07:00",
+          "scoring_revision": "guild-raid-breadth-review-2.0",
+          "main_boss_findings": "Extra Laviscus attack and multiple mechanical triggers explain broad use. [1tcjlnv](https://www.reddit.com/r/WH40KTacticus/comments/1tcjlnv/laviscus_guild_raid_team_infographic/) [1we1ira](https://www.reddit.com/r/tacticus/comments/1we1ira/details_on_anuphets_passive/)",
+          "prime_side_boss_findings": "Useful in Eldryon and Sibyll-prime reports. [1wwaczd](https://www.reddit.com/r/WH40KTacticus/comments/1wwaczd/best_raid_team_for_side_bosses/)",
+          "score_rationale": "The current Guild Raid recommendation is **9.5/10**. Adds extra attacks and mechanical triggers, making him a valuable teammate across many leading Laviscus and mechanical raid lineups.\n\nSix or seven first-choice bosses retain 9.5. Accepted Meta bosses: **Avatar, Dorn, Hive Tyrant, Mortarion, Screamer, Szarekh**. Additional Alternate bosses: **Tervigon**. Each boss counts once, with Meta taking precedence.\n\nThe requested uniform refinement makes first-choice coverage decisive. One or two Meta bosses earn bases of 7 and 8; five distinct selected bosses earn a single half-point specialist breadth adjustment. Three Meta bosses remain 8.5, four/five remain 9, six/seven remain 9.5 and eight or more remain 10. Alternate-only coverage earns 6.5 for one boss or 7 for multiple bosses. The score describes assessed usefulness; it does not isolate individual damage or measure replacement impact. The five-boss threshold is an editorial calibration choice, not a measured performance cutoff. No core/support multiplier, individual damage inference, prime bonus or overall-rank target enters the calculation. Confidence, evidence status, numerical baselines and completed-research dates are unchanged. Three existing community sources were spot-checked; this is not a full new community or replay review. The short justification was reviewed and retained verbatim.\n\nApproved method · Current ranking."
+        },
+        "war": {
+          "recommended_score": 8.5,
+          "display_score": 8.5,
+          "short_justification": "Teams featuring Gulgortz clear 77.4% of Meds Up attacks across equally weighted battlefields, with established attack and defense Meta bonuses.",
+          "confidence": "medium",
+          "score_status": "scored",
+          "last_updated": "2026-11-02T21:18:00-08:00",
+          "last_community_research_completed": "Not performed for Guild War",
+          "source_captures_end": "2026-10-06T22:58:28.089Z",
+          "score_basis": "BF-balanced Meds Up team success, stronger supported role, lower-tail calibration and +0.5 per accepted Meta role",
+          "scoring_revision": "guild-war-approved-rates-4.0",
+          "publication_note": "Approved local S23–27/BF3–5 assessment; evidence captured through October 6; current availability and live meta freshness not independently reviewed."
+        },
+        "horde": {
+          "recommended_score": 8.5,
+          "display_score": 8.5,
+          "short_justification": "Follow-up attacks, summons and repair access create strong repeated clearing, with relic support improving his sustained contribution to Ork formations.",
+          "confidence": "high",
+          "status": "assessed",
+          "last_updated": "2026-11-03T09:01:30-08:00",
+          "as_of": "2026-11-01",
+          "score_basis": "developed hero; relevant relic potential included",
+          "scoring_revision": "horde-equal-weight-approved-3.0",
+          "score_rationale": "The approved Horde recommendation is **8.5/10**.\n\nSurvival, Legendary Release Events and Onslaught each receive one-third weight. The strongest supported contribution in each mode can be clearing, sustain or enabling teammates. Assess developed heroes in realistic legal teams, counting reliability and setup once within each mode.\n\n| Mode | Assessment | Evidence basis | Reasoning |\n| --- | ---: | --- | --- |\n| Survival | 8.0 | R | Leading Thothmek recommendations support follow-up kills and repair-supported pressure. |\n| LRE | 8.5 | R | Guides and community reports support developed Ork clearing with the kill-scaling relic. |\n| Onslaught | 8.5 | R | Reported mechanical and Ork teams exploit repeated damage with reliable repairs. |\n\nThe diagnostic arithmetic mean is **8.333333**. Rounding once to the nearest half-point, with halfway values rounded up, gives **8.5**. This exact final half-point is used for ranking and overall averages. There is no population curve or separate bonus for featured deployment, eligibility, guide membership or MVP placement.\n\n**R:** Mode-specific published recommendations or community discussion, including counterevidence; not a controlled outcome measure. **I:** Kit inference or transfer from another mode; no mode-specific performance claim. **P:** Preview projection from the frozen research; no live performance claim.\n\nThese are authored assessments of the frozen November 1 research, not measured win rates or newly collected battle results. Existing confidence, provisional/preview labels, named relic assumptions and completed-research dates are retained.\n\nApproved methodology · Current ranking · Frozen approved proposal · Prior scores and explanations."
+        },
+        "popularity": {
+          "recommended_score": 9.29495002028441,
+          "display_score": 9.29,
+          "short_justification": "Planner records show 9,595 players at Gold I or higher, 7,145 at Diamond I or higher and 1,622 at Adamantine II or higher. Five equally weighted milestones determine this investment-based Popularity score.",
+          "score_status": "scored",
+          "score_basis": "Planner investment milestones; cumulative interpretation inferred",
+          "scoring_revision": "planner-milestones-1.0",
+          "counts": {
+            "S1": 10370,
+            "G1": 9595,
+            "D1": 7145,
+            "D3": 5024,
+            "A2": 1622
+          },
+          "measurement_date": null,
+          "threshold_definition": "inferred cumulative; not administrator-confirmed"
+        }
+      },
+      "alliance": "Xenos",
+      "faction": "Orks",
+      "title": "Warboss in Mega Armour",
+      "roundPortrait": {
+        "src": "/images/archives/heroes/top-10/nov2026/Boss.webp",
+        "width": 128,
+        "height": 128,
+        "sha256": "e96c32dbd1ee56b2897b488e21dd94a3ba19bdd49513771935f8daf0e7e1f8f5",
+        "source_sha256": "38b340badf59d333a764f9d096f089eb0de5a77d1e255c832b7d4874234310fd",
+        "source_sprite": "ui_image_RoundPortrait_orkss_warboss_01",
+        "source_guid": "4a2a7990357721042aeb05c15a2c236d",
+        "source_kind": "round_portraits",
+        "app_version": "1.44.88",
+        "mapping_method": "canonical hero ID in existing LRE portrait mapping; checked against original round sprite",
+        "mapping_sources": [
+          "src/data/lre/fabius.json",
+          "src/data/lre/farsight.json",
+          "src/data/lre/lysander.json",
+          "src/data/lre/uthar.json"
+        ],
+        "source_rms": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "summary": "Brings the muscle and the backup, helping his whole team hit harder and more often.",
+      "explanations": {
+        "raid": "Adds extra attacks and mechanical triggers, making him a valuable teammate across many leading Laviscus and mechanical raid lineups.",
+        "war": "Teams featuring Gulgortz clear 77.4% of Meds Up attacks across equally weighted battlefields, with established attack and defense Meta bonuses.",
+        "horde": "Follow-up attacks, summons and repair access create strong repeated clearing, with relic support improving his sustained contribution to Ork formations.",
+        "popularity": "Planner investment: 91.8% at Gold I or higher, 48.0% at Diamond III or higher and 15.5% at Adamantine II."
+      }
+    },
+    {
+      "unit_id": "worldKharn",
+      "name": "Khârn",
+      "raid": 8,
+      "war": 9,
+      "horde": 8,
+      "popularity": 8.89605407076828,
+      "equal_weight_average": 8.47401351769207,
+      "guide_bonus": 0,
+      "final_score": 8.47401351769207,
+      "display_score": 8.47,
+      "status": "scored",
+      "missing_modes": [],
+      "guide_categories": [],
+      "guides": [],
+      "rank": 3,
+      "slug": "kharn",
+      "full_name": "Khârn the Betrayer",
+      "portrait": {
+        "src": "/images/archives/heroes/top-10/nov2026/worldKharn.webp",
+        "width": 175,
+        "height": 230,
+        "source_sha256": "765e11d8781995ab1de51d6e9a5609f00f9e06b230b05f9f4ab213995bee4387"
+      },
+      "assessments": {
+        "raid": {
+          "recommended_score": 8,
+          "display_score": 8,
+          "short_justification": "Delivers strong damage in accepted Cawl and Magnus teams, with raid value concentrated in lineups that support those matchups.",
+          "confidence": "high",
+          "score_status": "scored",
+          "rating_status": "scored",
+          "evidence_score_status": "scored",
+          "last_updated": "2026-11-03T09:30:08.693128-08:00",
+          "last_community_research_completed": "2026-10-30T10:49:59-07:00",
+          "scoring_revision": "guild-raid-breadth-review-2.0",
+          "main_boss_findings": "Rapid Assault/Laviscus flex, with boss-dependent mobility and buff synergy. [1tcjlnv](https://www.reddit.com/r/WH40KTacticus/comments/1tcjlnv/laviscus_guild_raid_team_infographic/) [1xevx4r](https://www.reddit.com/r/WH40KTacticus/comments/1xevx4r/lavistodes_flex_picks/)",
+          "prime_side_boss_findings": "Named among Laviscus prime flexes. [1wwaczd](https://www.reddit.com/r/WH40KTacticus/comments/1wwaczd/best_raid_team_for_side_bosses/)",
+          "score_rationale": "The current Guild Raid recommendation is **8/10**. Delivers strong damage in accepted Cawl and Magnus teams, with raid value concentrated in lineups that support those matchups.\n\nTwo first-choice bosses set the 8-point base; fewer than five distinct selected bosses receive no specialist breadth adjustment. Accepted Meta bosses: **Cawl, Magnus**. Additional Alternate bosses: **None**. Each boss counts once, with Meta taking precedence.\n\nThe requested uniform refinement makes first-choice coverage decisive. One or two Meta bosses earn bases of 7 and 8; five distinct selected bosses earn a single half-point specialist breadth adjustment. Three Meta bosses remain 8.5, four/five remain 9, six/seven remain 9.5 and eight or more remain 10. Alternate-only coverage earns 6.5 for one boss or 7 for multiple bosses. The score describes assessed usefulness; it does not isolate individual damage or measure replacement impact. The five-boss threshold is an editorial calibration choice, not a measured performance cutoff. No core/support multiplier, individual damage inference, prime bonus or overall-rank target enters the calculation. Confidence, evidence status, numerical baselines and completed-research dates are unchanged. Three existing community sources were spot-checked; this is not a full new community or replay review. The short justification was reviewed and retained verbatim.\n\nApproved method · Current ranking."
+        },
+        "war": {
+          "recommended_score": 9,
+          "display_score": 9,
+          "short_justification": "Teams featuring Khârn clear 79.9% of Meds Up attacks across equally weighted battlefields, with established attack and defense Meta bonuses.",
+          "confidence": "medium",
+          "score_status": "scored",
+          "last_updated": "2026-11-02T21:18:00-08:00",
+          "last_community_research_completed": "Not performed for Guild War",
+          "source_captures_end": "2026-10-06T22:58:28.089Z",
+          "score_basis": "BF-balanced Meds Up team success, stronger supported role, lower-tail calibration and +0.5 per accepted Meta role",
+          "scoring_revision": "guild-war-approved-rates-4.0",
+          "publication_note": "Approved local S23–27/BF3–5 assessment; evidence captured through October 6; current availability and live meta freshness not independently reviewed."
+        },
+        "horde": {
+          "recommended_score": 8,
+          "display_score": 8,
+          "short_justification": "Repeated attacks provide strong wave clearing, while automatic movement and friendly fire require spacing that protects teammates during prolonged fights.",
+          "confidence": "high",
+          "status": "assessed",
+          "last_updated": "2026-11-03T09:01:30-08:00",
+          "as_of": "2026-11-01",
+          "score_basis": "developed hero; relevant relic potential included",
+          "scoring_revision": "horde-equal-weight-approved-3.0",
+          "score_rationale": "The approved Horde recommendation is **8.0/10**.\n\nSurvival, Legendary Release Events and Onslaught each receive one-third weight. The strongest supported contribution in each mode can be clearing, sustain or enabling teammates. Assess developed heroes in realistic legal teams, counting reliability and setup once within each mode.\n\n| Mode | Assessment | Evidence basis | Reasoning |\n| --- | ---: | --- | --- |\n| Survival | 7.5 | R | Repeated damage clears waves, but automatic movement and friendly fire disrupt formations. |\n| LRE | 8.0 | I | Strong protected offence, with friendly-fire risk retained in the assessment. |\n| Onslaught | 8.0 | R | Reported high-level Chaos teams support clearing, with control tradeoffs. |\n\nThe diagnostic arithmetic mean is **7.833333**. Rounding once to the nearest half-point, with halfway values rounded up, gives **8.0**. This exact final half-point is used for ranking and overall averages. There is no population curve or separate bonus for featured deployment, eligibility, guide membership or MVP placement.\n\n**R:** Mode-specific published recommendations or community discussion, including counterevidence; not a controlled outcome measure. **I:** Kit inference or transfer from another mode; no mode-specific performance claim. **P:** Preview projection from the frozen research; no live performance claim.\n\nThese are authored assessments of the frozen November 1 research, not measured win rates or newly collected battle results. Existing confidence, provisional/preview labels, named relic assumptions and completed-research dates are retained.\n\nApproved methodology · Current ranking · Frozen approved proposal · Prior scores and explanations."
+        },
+        "popularity": {
+          "recommended_score": 8.89605407076828,
+          "display_score": 8.9,
+          "short_justification": "Planner records show 8,000 players at Gold I or higher, 6,459 at Diamond I or higher and 2,071 at Adamantine II or higher. Five equally weighted milestones determine this investment-based Popularity score.",
+          "score_status": "scored",
+          "score_basis": "Planner investment milestones; cumulative interpretation inferred",
+          "scoring_revision": "planner-milestones-1.0",
+          "counts": {
+            "S1": 8430,
+            "G1": 8000,
+            "D1": 6459,
+            "D3": 5127,
+            "A2": 2071
+          },
+          "measurement_date": null,
+          "threshold_definition": "inferred cumulative; not administrator-confirmed"
+        }
+      },
+      "alliance": "Chaos",
+      "faction": "World Eaters",
+      "title": "Champion of Khorne",
+      "roundPortrait": {
+        "src": "/images/archives/heroes/top-10/nov2026/Kharn.webp",
+        "width": 128,
+        "height": 128,
+        "sha256": "2eac6ee6626f7e0905df33b63c05d47d15c08ef3d42b8935bed2bd2fca832a2f",
+        "source_sha256": "d0a5275890734c4bb791aedaee4f5f99758590e2e9bfb0e7c0f0b7da75739ee2",
+        "source_sprite": "ui_image_RoundPortrait_world_kharn_01",
+        "source_guid": "f99f829dc82adb540b027d236d574d4f",
+        "source_kind": "round_portraits",
+        "app_version": "1.44.88",
+        "mapping_method": "canonical hero ID in existing LRE portrait mapping; checked against original round sprite",
+        "mapping_sources": [
+          "src/data/lre/fabius.json",
+          "src/data/lre/farsight.json",
+          "src/data/lre/lysander.json",
+          "src/data/lre/uthar.json"
+        ],
+        "source_rms": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "summary": "Relentless attacks make him a standout fighter against enemy teams and tough bosses.",
+      "explanations": {
+        "raid": "Delivers strong damage in accepted Cawl and Magnus teams, with raid value concentrated in lineups that support those matchups.",
+        "war": "Teams featuring Khârn clear 79.9% of Meds Up attacks across equally weighted battlefields, with established attack and defense Meta bonuses.",
+        "horde": "Repeated attacks provide strong wave clearing, while automatic movement and friendly fire require spacing that protects teammates during prolonged fights.",
+        "popularity": "Planner investment: 76.5% at Gold I or higher, 49.0% at Diamond III or higher and 19.8% at Adamantine II."
+      }
+    },
+    {
+      "unit_id": "tauCrisis",
+      "name": "Re'vas",
+      "raid": 7,
+      "war": 7,
+      "horde": 9,
+      "popularity": 7.8232272709750195,
+      "equal_weight_average": 7.705806817743754,
+      "guide_bonus": 0,
+      "final_score": 7.705806817743754,
+      "display_score": 7.71,
+      "status": "scored",
+      "missing_modes": [],
+      "guide_categories": [],
+      "guides": [],
+      "rank": 4,
+      "slug": "revas",
+      "full_name": "Shas'vre Vior'la Re'vas",
+      "portrait": {
+        "src": "/images/archives/heroes/top-10/nov2026/tauCrisis.webp",
+        "width": 175,
+        "height": 230,
+        "source_sha256": "03257b7c9beeeb7f998bebadd52e2fc954e648c3fcc9f68b1a717d24879848fd"
+      },
+      "assessments": {
+        "raid": {
+          "recommended_score": 7,
+          "display_score": 7,
+          "short_justification": "A core battlesuit damage dealer, with a top-team role against Ghaz and additional value against Hive Tyrant and Winged Prime.",
+          "confidence": "high",
+          "score_status": "scored",
+          "rating_status": "scored",
+          "evidence_score_status": "scored",
+          "last_updated": "2026-11-03T09:30:08.693128-08:00",
+          "last_community_research_completed": "2026-10-30T10:49:59-07:00",
+          "scoring_revision": "guild-raid-breadth-review-2.0",
+          "main_boss_findings": "Core battlesuit damage dealer with ongoing player reports. [1wr7iko](https://www.reddit.com/r/tacticus/comments/1wr7iko/guide_to_battlesuits_lhykhis/) [1w7f700](https://www.reddit.com/r/WH40KTacticus/comments/1w7f700/first_full_d1_raid_team_battlesuit_team/)",
+          "prime_side_boss_findings": "Repeatedly used against Winged Prime. [1t8coy9](https://www.reddit.com/r/WH40KTacticus/comments/1t8coy9/best_team_to_kill_wing_prime_in_gr/) [1wwaczd](https://www.reddit.com/r/WH40KTacticus/comments/1wwaczd/best_raid_team_for_side_bosses/)",
+          "score_rationale": "The current Guild Raid recommendation is **7/10**. A core battlesuit damage dealer, with a top-team role against Ghaz and additional value against Hive Tyrant and Winged Prime.\n\nOne first-choice boss sets the 7-point base; fewer than five distinct selected bosses receive no specialist breadth adjustment. Accepted Meta bosses: **Ghaz**. Additional Alternate bosses: **Hive Tyrant**. Each boss counts once, with Meta taking precedence.\n\nThe requested uniform refinement makes first-choice coverage decisive. One or two Meta bosses earn bases of 7 and 8; five distinct selected bosses earn a single half-point specialist breadth adjustment. Three Meta bosses remain 8.5, four/five remain 9, six/seven remain 9.5 and eight or more remain 10. Alternate-only coverage earns 6.5 for one boss or 7 for multiple bosses. The score describes assessed usefulness; it does not isolate individual damage or measure replacement impact. The five-boss threshold is an editorial calibration choice, not a measured performance cutoff. No core/support multiplier, individual damage inference, prime bonus or overall-rank target enters the calculation. Confidence, evidence status, numerical baselines and completed-research dates are unchanged. Three existing community sources were spot-checked; this is not a full new community or replay review. The short justification was reviewed and retained verbatim.\n\nApproved method · Current ranking."
+        },
+        "war": {
+          "recommended_score": 7,
+          "display_score": 7,
+          "short_justification": "Teams featuring Re'vas clear 70.5% of Meds Up attacks across equally weighted battlefields, with established attack and defense Meta bonuses.",
+          "confidence": "medium",
+          "score_status": "scored",
+          "last_updated": "2026-11-02T21:18:00-08:00",
+          "last_community_research_completed": "Not performed for Guild War",
+          "source_captures_end": "2026-10-06T22:58:28.089Z",
+          "score_basis": "BF-balanced Meds Up team success, stronger supported role, lower-tail calibration and +0.5 per accepted Meta role",
+          "scoring_revision": "guild-war-approved-rates-4.0",
+          "publication_note": "Approved local S23–27/BF3–5 assessment; evidence captured through October 6; current availability and live meta freshness not independently reviewed."
+        },
+        "horde": {
+          "recommended_score": 9,
+          "display_score": 9,
+          "short_justification": "Durability and overwatch offer outstanding wave control, with repairs and relic access supporting repeated clears despite melee and infiltration threats.",
+          "confidence": "high",
+          "status": "assessed",
+          "last_updated": "2026-11-03T09:01:30-08:00",
+          "as_of": "2026-11-01",
+          "score_basis": "developed hero; relevant relic potential included",
+          "scoring_revision": "horde-equal-weight-approved-3.0",
+          "score_rationale": "The approved Horde recommendation is **9.0/10**.\n\nSurvival, Legendary Release Events and Onslaught each receive one-third weight. The strongest supported contribution in each mode can be clearing, sustain or enabling teammates. Assess developed heroes in realistic legal teams, counting reliability and setup once within each mode.\n\n| Mode | Assessment | Evidence basis | Reasoning |\n| --- | ---: | --- | --- |\n| Survival | 8.0 | R | Event evidence supports overwatch and repairs; repeated access depends on refreshes or the named relic. |\n| LRE | 9.5 | R | Repeated MVP and mechanical-core support reinforce durable control when kill thresholds hold. |\n| Onslaught | 9.0 | R | Direct Aleph partnerships support endurance, with infiltration and melee pressure retained as limits. |\n\nThe diagnostic arithmetic mean is **8.833333**. Rounding once to the nearest half-point, with halfway values rounded up, gives **9.0**. This exact final half-point is used for ranking and overall averages. There is no population curve or separate bonus for featured deployment, eligibility, guide membership or MVP placement.\n\n**R:** Mode-specific published recommendations or community discussion, including counterevidence; not a controlled outcome measure. **I:** Kit inference or transfer from another mode; no mode-specific performance claim. **P:** Preview projection from the frozen research; no live performance claim.\n\nThese are authored assessments of the frozen November 1 research, not measured win rates or newly collected battle results. Existing confidence, provisional/preview labels, named relic assumptions and completed-research dates are retained.\n\nApproved methodology · Current ranking · Frozen approved proposal · Prior scores and explanations."
+        },
+        "popularity": {
+          "recommended_score": 7.8232272709750195,
+          "display_score": 7.82,
+          "short_justification": "Planner records show 7,980 players at Gold I or higher, 5,727 at Diamond I or higher and 653 at Adamantine II or higher. Five equally weighted milestones determine this investment-based Popularity score.",
+          "score_status": "scored",
+          "score_basis": "Planner investment milestones; cumulative interpretation inferred",
+          "scoring_revision": "planner-milestones-1.0",
+          "counts": {
+            "S1": 8941,
+            "G1": 7980,
+            "D1": 5727,
+            "D3": 3945,
+            "A2": 653
+          },
+          "measurement_date": null,
+          "threshold_definition": "inferred cumulative; not administrator-confirmed"
+        }
+      },
+      "alliance": "Xenos",
+      "faction": "T'au Empire",
+      "title": "XV8 Crisis Battlesuit",
+      "roundPortrait": {
+        "src": "/images/archives/heroes/top-10/nov2026/Revas.webp",
+        "width": 128,
+        "height": 128,
+        "sha256": "130b51fa859bae6eba8861a031517683a74f09ce975e3078e0efe5f0a31577d8",
+        "source_sha256": "91cb519af3cb6ac1c00b7019b2f0c5f30265e33cb439d3cf578848ea4a0e5461",
+        "source_sprite": "ui_image_RoundPortrait_tauta_crisis_01",
+        "source_guid": "d06404d8ff21649dcad9d4cb135a4f37",
+        "source_kind": "round_portraits",
+        "app_version": "1.44.88",
+        "mapping_method": "canonical hero ID in existing LRE portrait mapping; checked against original round sprite",
+        "mapping_sources": [
+          "src/data/lre/fabius.json",
+          "src/data/lre/farsight.json",
+          "src/data/lre/lysander.json",
+          "src/data/lre/uthar.json"
+        ],
+        "source_rms": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "summary": "Tough armour and punishing firepower make her excellent at holding back waves of enemies.",
+      "explanations": {
+        "raid": "A core battlesuit damage dealer, with a top-team role against Ghaz and additional value against Hive Tyrant and Winged Prime.",
+        "war": "Teams featuring Re'vas clear 70.5% of Meds Up attacks across equally weighted battlefields, with established attack and defense Meta bonuses.",
+        "horde": "Durability and overwatch offer outstanding wave control, with repairs and relic access supporting repeated clears despite melee and infiltration threats.",
+        "popularity": "Planner investment: 76.3% at Gold I or higher, 37.7% at Diamond III or higher and 6.2% at Adamantine II."
+      }
+    },
+    {
+      "unit_id": "custoTrajann",
+      "name": "Trajann",
+      "raid": 10,
+      "war": 6,
+      "horde": 6,
+      "popularity": 8.438504467032805,
+      "equal_weight_average": 7.609626116758202,
+      "guide_bonus": 0,
+      "final_score": 7.609626116758202,
+      "display_score": 7.61,
+      "status": "scored",
+      "missing_modes": [],
+      "guide_categories": [],
+      "guides": [],
+      "rank": 5,
+      "slug": "trajann",
+      "full_name": "Trajann Valoris",
+      "portrait": {
+        "src": "/images/archives/heroes/top-10/nov2026/custoTrajann.webp",
+        "width": 175,
+        "height": 230,
+        "source_sha256": "fe7f0748670c8140dbd0e118caa131a6fc6bd1dfcf043bb2e47052fba4744aca"
+      },
+      "assessments": {
+        "raid": {
+          "recommended_score": 10,
+          "display_score": 10,
+          "short_justification": "A key buffer for Laviscus teams and other strong raid lineups, giving him broad value across most main bosses.",
+          "confidence": "high",
+          "score_status": "scored",
+          "rating_status": "scored",
+          "evidence_score_status": "scored",
+          "last_updated": "2026-11-03T09:30:08.693128-08:00",
+          "last_community_research_completed": "2026-10-30T10:49:59-07:00",
+          "scoring_revision": "guild-raid-breadth-review-2.0",
+          "main_boss_findings": "Core Laviscus buffer, with additional team applications. [1x0q5mp](https://www.reddit.com/r/WH40KTacticus/comments/1x0q5mp/need_help_with_adjusting_guild_raids_team/) [1uyxsyw](https://www.reddit.com/r/WH40KTacticus/comments/1uyxsyw/what_are_the_pros_and_cons_of_leveling_each_of/)",
+          "prime_side_boss_findings": "General team use rather than a new hero-specific prime specialty.",
+          "score_rationale": "The current Guild Raid recommendation is **10/10**. A key buffer for Laviscus teams and other strong raid lineups, giving him broad value across most main bosses.\n\nWidespread first-choice coverage retains the 10-point anchor. Accepted Meta bosses: **Avatar, Cawl, Dorn, Hive Tyrant, Lion, Magnus, Mortarion, Screamer, Szarekh**. Additional Alternate bosses: **Ghaz, Riptide, Tervigon**. Each boss counts once, with Meta taking precedence.\n\nThe requested uniform refinement makes first-choice coverage decisive. One or two Meta bosses earn bases of 7 and 8; five distinct selected bosses earn a single half-point specialist breadth adjustment. Three Meta bosses remain 8.5, four/five remain 9, six/seven remain 9.5 and eight or more remain 10. Alternate-only coverage earns 6.5 for one boss or 7 for multiple bosses. The score describes assessed usefulness; it does not isolate individual damage or measure replacement impact. The five-boss threshold is an editorial calibration choice, not a measured performance cutoff. No core/support multiplier, individual damage inference, prime bonus or overall-rank target enters the calculation. Confidence, evidence status, numerical baselines and completed-research dates are unchanged. Three existing community sources were spot-checked; this is not a full new community or replay review. The short justification was reviewed and retained verbatim.\n\nApproved method · Current ranking."
+        },
+        "war": {
+          "recommended_score": 6,
+          "display_score": 6,
+          "short_justification": "Teams featuring Trajann clear 68.1% of Meds Up attacks across equally weighted battlefields, with an established defensive Meta bonus.",
+          "confidence": "medium",
+          "score_status": "scored",
+          "last_updated": "2026-11-02T21:18:00-08:00",
+          "last_community_research_completed": "Not performed for Guild War",
+          "source_captures_end": "2026-10-06T22:58:28.089Z",
+          "score_basis": "BF-balanced Meds Up team success, stronger supported role, lower-tail calibration and +0.5 per accepted Meta role",
+          "scoring_revision": "guild-war-approved-rates-4.0",
+          "publication_note": "Approved local S23–27/BF3–5 assessment; evidence captured through October 6; current availability and live meta freshness not independently reviewed."
+        },
+        "horde": {
+          "recommended_score": 6,
+          "display_score": 6,
+          "short_justification": "Support for repeated allied abilities and extra attacks can strengthen wave teams, while temporary reactive defence limits sustained protection.",
+          "confidence": "medium",
+          "status": "assessed",
+          "last_updated": "2026-11-03T09:01:30-08:00",
+          "as_of": "2026-11-01",
+          "score_basis": "developed hero; relevant relic potential included",
+          "scoring_revision": "horde-equal-weight-approved-3.0",
+          "score_rationale": "The approved Horde recommendation is **6.0/10**.\n\nSurvival, Legendary Release Events and Onslaught each receive one-third weight. The strongest supported contribution in each mode can be clearing, sustain or enabling teammates. Assess developed heroes in realistic legal teams, counting reliability and setup once within each mode.\n\n| Mode | Assessment | Evidence basis | Reasoning |\n| --- | ---: | --- | --- |\n| Survival | 5.5 | I | Featured deployment is excluded; support works best around repeated allied abilities. |\n| LRE | 6.5 | R | Farsight MVP support is balanced against high-stage disagreement, without a placement bonus. |\n| Onslaught | 6.0 | I | Inferred support for reusable abilities and non-normal attacks, with temporary reactive defence. |\n\nThe diagnostic arithmetic mean is **6.000000**. Rounding once to the nearest half-point, with halfway values rounded up, gives **6.0**. This exact final half-point is used for ranking and overall averages. There is no population curve or separate bonus for featured deployment, eligibility, guide membership or MVP placement.\n\n**R:** Mode-specific published recommendations or community discussion, including counterevidence; not a controlled outcome measure. **I:** Kit inference or transfer from another mode; no mode-specific performance claim. **P:** Preview projection from the frozen research; no live performance claim.\n\nThese are authored assessments of the frozen November 1 research, not measured win rates or newly collected battle results. Existing confidence, provisional/preview labels, named relic assumptions and completed-research dates are retained.\n\nApproved methodology · Current ranking · Frozen approved proposal · Prior scores and explanations."
+        },
+        "popularity": {
+          "recommended_score": 8.438504467032805,
+          "display_score": 8.44,
+          "short_justification": "Planner records show 7,472 players at Gold I or higher, 6,057 at Diamond I or higher and 1,834 at Adamantine II or higher. Five equally weighted milestones determine this investment-based Popularity score.",
+          "score_status": "scored",
+          "score_basis": "Planner investment milestones; cumulative interpretation inferred",
+          "scoring_revision": "planner-milestones-1.0",
+          "counts": {
+            "S1": 8004,
+            "G1": 7472,
+            "D1": 6057,
+            "D3": 4638,
+            "A2": 1834
+          },
+          "measurement_date": null,
+          "threshold_definition": "inferred cumulative; not administrator-confirmed"
+        }
+      },
+      "alliance": "Imperial",
+      "faction": "Adeptus Custodes",
+      "title": "Captain-General",
+      "roundPortrait": {
+        "src": "/images/archives/heroes/top-10/nov2026/Traj.webp",
+        "width": 128,
+        "height": 128,
+        "sha256": "5c2b4974eddb39391ad25f52738f5abcbc40aa30c725d0bf5f39f19ffe9e4f5f",
+        "source_sha256": "5d2d2ef150c1d820516829c985688c6257208e18e985399973b26b7baf843e83",
+        "source_sprite": "ui_image_RoundPortrait_custo_trajann_01",
+        "source_guid": "62eed78f0450faf45aaa05563cb5fc80",
+        "source_kind": "round_portraits",
+        "app_version": "1.44.88",
+        "mapping_method": "canonical hero ID in existing LRE portrait mapping; checked against original round sprite",
+        "mapping_sources": [
+          "src/data/lre/fabius.json",
+          "src/data/lre/farsight.json",
+          "src/data/lre/lysander.json",
+          "src/data/lre/uthar.json"
+        ],
+        "source_rms": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "summary": "Brings out the best in powerful teammates, helping strong teams take down tough bosses.",
+      "explanations": {
+        "raid": "A key buffer for Laviscus teams and other strong raid lineups, giving him broad value across most main bosses.",
+        "war": "Teams featuring Trajann clear 68.1% of Meds Up attacks across equally weighted battlefields, with an established defensive Meta bonus.",
+        "horde": "Support for repeated allied abilities and extra attacks can strengthen wave teams, while temporary reactive defence limits sustained protection.",
+        "popularity": "Planner investment: 71.5% at Gold I or higher, 44.4% at Diamond III or higher and 17.5% at Adamantine II."
+      }
+    },
+    {
+      "unit_id": "thousInfernalMaster",
+      "name": "Abraxas",
+      "raid": 7.5,
+      "war": 7,
+      "horde": 7.5,
+      "popularity": 7.127668629835875,
+      "equal_weight_average": 7.2819171574589685,
+      "guide_bonus": 0.25,
+      "final_score": 7.5319171574589685,
+      "display_score": 7.53,
+      "status": "scored",
+      "missing_modes": [],
+      "guide_categories": [
+        "campaign"
+      ],
+      "guides": [
+        {
+          "category": "campaign",
+          "slug": "saim-hann-mirror",
+          "title": "Saim Hann Mirror",
+          "url": "https://terminusmaximus.com/campaigns/saim-hann-mirror/"
+        }
+      ],
+      "rank": 6,
+      "slug": "abraxas",
+      "full_name": "Arkarzar Abraxas",
+      "portrait": {
+        "src": "/images/archives/heroes/top-10/nov2026/thousInfernalMaster.webp",
+        "width": 175,
+        "height": 230,
+        "source_sha256": "b6946cd672c0e5a2ada48da17b38e2eead930f22f1cbf112043e4ca6000c77d2"
+      },
+      "assessments": {
+        "raid": {
+          "recommended_score": 7.5,
+          "display_score": 7.5,
+          "short_justification": "Summons and psychic support strengthen Neurothrope teams, while flame utility provides another role against Winged Prime with suitable partners.",
+          "confidence": "high",
+          "score_status": "scored",
+          "rating_status": "scored",
+          "evidence_score_status": "scored",
+          "last_updated": "2026-11-03T09:30:08.693128-08:00",
+          "last_community_research_completed": "2026-10-30T10:49:59-07:00",
+          "scoring_revision": "guild-raid-breadth-review-2.0",
+          "main_boss_findings": "Summons and psychic support remain central to Neuro teams. [1x2w2ss](https://www.reddit.com/r/tacticus/comments/1x2w2ss/need_help_with_my_pysker_tean/)",
+          "prime_side_boss_findings": "Flame attacks are reported against Winged Prime. [1t8coy9](https://www.reddit.com/r/WH40KTacticus/comments/1t8coy9/best_team_to_kill_wing_prime_in_gr/)",
+          "score_rationale": "The current Guild Raid recommendation is **7.5/10**. Summons and psychic support strengthen Neurothrope teams, while flame utility provides another role against Winged Prime with suitable partners.\n\nOne first-choice boss sets the 7-point base; coverage of at least five distinct selected bosses earns the one half-point specialist breadth adjustment. Accepted Meta bosses: **Riptide**. Additional Alternate bosses: **Avatar, Cawl, Lion, Mortarion**. Each boss counts once, with Meta taking precedence.\n\nThe requested uniform refinement makes first-choice coverage decisive. One or two Meta bosses earn bases of 7 and 8; five distinct selected bosses earn a single half-point specialist breadth adjustment. Three Meta bosses remain 8.5, four/five remain 9, six/seven remain 9.5 and eight or more remain 10. Alternate-only coverage earns 6.5 for one boss or 7 for multiple bosses. The score describes assessed usefulness; it does not isolate individual damage or measure replacement impact. The five-boss threshold is an editorial calibration choice, not a measured performance cutoff. No core/support multiplier, individual damage inference, prime bonus or overall-rank target enters the calculation. Confidence, evidence status, numerical baselines and completed-research dates are unchanged. Three existing community sources were spot-checked; this is not a full new community or replay review. The short justification was reviewed and retained verbatim.\n\nApproved method · Current ranking."
+        },
+        "war": {
+          "recommended_score": 7,
+          "display_score": 7,
+          "short_justification": "Teams featuring Abraxas clear 72.8% of Meds Up attacks across equally weighted battlefields, with an established attacking Meta bonus.",
+          "confidence": "medium",
+          "score_status": "scored",
+          "last_updated": "2026-11-02T21:18:00-08:00",
+          "last_community_research_completed": "Not performed for Guild War",
+          "source_captures_end": "2026-10-06T22:58:28.089Z",
+          "score_basis": "BF-balanced Meds Up team success, stronger supported role, lower-tail calibration and +0.5 per accepted Meta role",
+          "scoring_revision": "guild-war-approved-rates-4.0",
+          "publication_note": "Approved local S23–27/BF3–5 assessment; evidence captured through October 6; current availability and live meta freshness not independently reviewed."
+        },
+        "horde": {
+          "recommended_score": 7.5,
+          "display_score": 7.5,
+          "short_justification": "Large summon bursts and psychic support generate strong wave pressure, but fragile positioning and refresh dependence limit sustained independence.",
+          "confidence": "high",
+          "status": "assessed",
+          "last_updated": "2026-11-03T09:01:30-08:00",
+          "as_of": "2026-11-01",
+          "score_basis": "developed hero; relevant relic potential included",
+          "scoring_revision": "horde-equal-weight-approved-3.0",
+          "score_rationale": "The approved Horde recommendation is **7.5/10**.\n\nSurvival, Legendary Release Events and Onslaught each receive one-third weight. The strongest supported contribution in each mode can be clearing, sustain or enabling teammates. Assess developed heroes in realistic legal teams, counting reliability and setup once within each mode.\n\n| Mode | Assessment | Evidence basis | Reasoning |\n| --- | ---: | --- | --- |\n| Survival | 7.5 | R | Independent guides support summons; refreshes and psychic sequencing constrain repeatability. |\n| LRE | 7.0 | I | Summon screening transfers, but fragility and a limited active window restrict endurance. |\n| Onslaught | 7.5 | R | Reported psychic summon teams work, with vulnerability to high-level ranged threats. |\n\nThe diagnostic arithmetic mean is **7.333333**. Rounding once to the nearest half-point, with halfway values rounded up, gives **7.5**. This exact final half-point is used for ranking and overall averages. There is no population curve or separate bonus for featured deployment, eligibility, guide membership or MVP placement.\n\n**R:** Mode-specific published recommendations or community discussion, including counterevidence; not a controlled outcome measure. **I:** Kit inference or transfer from another mode; no mode-specific performance claim. **P:** Preview projection from the frozen research; no live performance claim.\n\nThese are authored assessments of the frozen November 1 research, not measured win rates or newly collected battle results. Existing confidence, provisional/preview labels, named relic assumptions and completed-research dates are retained.\n\nApproved methodology · Current ranking · Frozen approved proposal · Prior scores and explanations."
+        },
+        "popularity": {
+          "recommended_score": 7.127668629835875,
+          "display_score": 7.13,
+          "short_justification": "Planner records show 8,555 players at Gold I or higher, 4,088 at Diamond I or higher and 397 at Adamantine II or higher. Five equally weighted milestones determine this investment-based Popularity score.",
+          "score_status": "scored",
+          "score_basis": "Planner investment milestones; cumulative interpretation inferred",
+          "scoring_revision": "planner-milestones-1.0",
+          "counts": {
+            "S1": 9901,
+            "G1": 8555,
+            "D1": 4088,
+            "D3": 2062,
+            "A2": 397
+          },
+          "measurement_date": null,
+          "threshold_definition": "inferred cumulative; not administrator-confirmed"
+        }
+      },
+      "alliance": "Chaos",
+      "faction": "Thousand Sons",
+      "title": "Infernal Master",
+      "roundPortrait": {
+        "src": "/images/archives/heroes/top-10/nov2026/Abrax.webp",
+        "width": 128,
+        "height": 128,
+        "sha256": "ee64cfe7a04418cd15a3468cb28e93172337a9081e9e17f70c709e7cf3a9efb1",
+        "source_sha256": "9804e4d905fcdcfc10d16543de3512449db151f4eeb2d0050f0110cdd8532afc",
+        "source_sprite": "ui_image_RoundPortrait_thous_infernal_01",
+        "source_guid": "e1796bd83039f5747b8566d810e5b550",
+        "source_kind": "round_portraits",
+        "app_version": "1.44.88",
+        "mapping_method": "canonical hero ID in existing LRE portrait mapping; checked against original round sprite",
+        "mapping_sources": [
+          "src/data/lre/fabius.json",
+          "src/data/lre/farsight.json",
+          "src/data/lre/lysander.json",
+          "src/data/lre/uthar.json"
+        ],
+        "source_rms": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "summary": "Brings an army of summons and helps psychic teammates turn pressure into big damage.",
+      "explanations": {
+        "raid": "Summons and psychic support strengthen Neurothrope teams, while flame utility provides another role against Winged Prime with suitable partners.",
+        "war": "Teams featuring Abraxas clear 72.8% of Meds Up attacks across equally weighted battlefields, with an established attacking Meta bonus.",
+        "horde": "Large summon bursts and psychic support generate strong wave pressure, but fragile positioning and refresh dependence limit sustained independence.",
+        "popularity": "Planner investment: 81.8% at Gold I or higher, 19.7% at Diamond III or higher and 3.8% at Adamantine II."
+      }
+    },
+    {
+      "unit_id": "bloodDante",
+      "name": "Dante",
+      "raid": 8.5,
+      "war": 8.5,
+      "horde": 5.5,
+      "popularity": 7.452093556039852,
+      "equal_weight_average": 7.488023389009963,
+      "guide_bonus": 0,
+      "final_score": 7.488023389009963,
+      "display_score": 7.49,
+      "status": "scored",
+      "missing_modes": [],
+      "guide_categories": [],
+      "guides": [],
+      "rank": 7,
+      "slug": "dante",
+      "full_name": "Commander Dante",
+      "portrait": {
+        "src": "/images/archives/heroes/top-10/nov2026/bloodDante.webp",
+        "width": 175,
+        "height": 230,
+        "source_sha256": "98c96373a83391962dbef86003851cb7a635e8cc9e07efaa41c56279d16aa6dd"
+      },
+      "assessments": {
+        "raid": {
+          "recommended_score": 8.5,
+          "display_score": 8.5,
+          "short_justification": "A mobile buffer for Kariyan and Khârn lineups, with top-team roles against Cawl, Lion and Magnus.",
+          "confidence": "high",
+          "score_status": "scored",
+          "rating_status": "scored",
+          "evidence_score_status": "scored",
+          "last_updated": "2026-11-03T09:30:08.693128-08:00",
+          "last_community_research_completed": "2026-10-30T10:49:59-07:00",
+          "scoring_revision": "guild-raid-breadth-review-2.0",
+          "main_boss_findings": "Mobile buffer used with Kariyan/Khârn, including Cawl. [1tcjlnv](https://www.reddit.com/r/WH40KTacticus/comments/1tcjlnv/laviscus_guild_raid_team_infographic/) [1x0q5mp](https://www.reddit.com/r/WH40KTacticus/comments/1x0q5mp/need_help_with_adjusting_guild_raids_team/)",
+          "prime_side_boss_findings": "Appears in an improvised Re’vas-prime attempt; not proof of an optimal prime team. [1vqehxk](https://www.reddit.com/r/tacticus/comments/1vqehxk/legendary_riptide_revas_mini_boss/)",
+          "score_rationale": "The current Guild Raid recommendation is **8.5/10**. A mobile buffer for Kariyan and Khârn lineups, with top-team roles against Cawl, Lion and Magnus.\n\nThree first-choice bosses retain the Dante reference band of 8.5. Accepted Meta bosses: **Cawl, Lion, Magnus**. Additional Alternate bosses: **None**. Each boss counts once, with Meta taking precedence.\n\nThe requested uniform refinement makes first-choice coverage decisive. One or two Meta bosses earn bases of 7 and 8; five distinct selected bosses earn a single half-point specialist breadth adjustment. Three Meta bosses remain 8.5, four/five remain 9, six/seven remain 9.5 and eight or more remain 10. Alternate-only coverage earns 6.5 for one boss or 7 for multiple bosses. The score describes assessed usefulness; it does not isolate individual damage or measure replacement impact. The five-boss threshold is an editorial calibration choice, not a measured performance cutoff. No core/support multiplier, individual damage inference, prime bonus or overall-rank target enters the calculation. Confidence, evidence status, numerical baselines and completed-research dates are unchanged. Three existing community sources were spot-checked; this is not a full new community or replay review. The short justification was reviewed and retained verbatim.\n\nApproved method · Current ranking."
+        },
+        "war": {
+          "recommended_score": 8.5,
+          "display_score": 8.5,
+          "short_justification": "Teams featuring Dante clear 76.9% of Meds Up attacks across equally weighted battlefields, with established attack and defense Meta bonuses.",
+          "confidence": "medium",
+          "score_status": "scored",
+          "last_updated": "2026-11-02T21:18:00-08:00",
+          "last_community_research_completed": "Not performed for Guild War",
+          "source_captures_end": "2026-10-06T22:58:28.089Z",
+          "score_basis": "BF-balanced Meds Up team success, stronger supported role, lower-tail calibration and +0.5 per accepted Meta role",
+          "scoring_revision": "guild-war-approved-rates-4.0",
+          "publication_note": "Approved local S23–27/BF3–5 assessment; evidence captured through October 6; current availability and live meta freshness not independently reviewed."
+        },
+        "horde": {
+          "recommended_score": 5.5,
+          "display_score": 5.5,
+          "short_justification": "Mobile melee support strengthens flying and assault allies, while limited personal wave clearing makes his value depend on team composition.",
+          "confidence": "medium",
+          "status": "assessed",
+          "last_updated": "2026-11-03T09:01:30-08:00",
+          "as_of": "2026-11-01",
+          "score_basis": "developed hero; relevant relic potential included",
+          "scoring_revision": "horde-equal-weight-approved-3.0",
+          "score_rationale": "The approved Horde recommendation is **5.5/10**.\n\nSurvival, Legendary Release Events and Onslaught each receive one-third weight. The strongest supported contribution in each mode can be clearing, sustain or enabling teammates. Assess developed heroes in realistic legal teams, counting reliability and setup once within each mode.\n\n| Mode | Assessment | Evidence basis | Reasoning |\n| --- | ---: | --- | --- |\n| Survival | 5.5 | R | Supports qualifying attackers, with only temporary protection from his active. |\n| LRE | 5.0 | R | Recent discussion challenges high placement; coverage is not combat strength. |\n| Onslaught | 5.5 | I | Inferred support when several allies qualify, with limited independent endurance. |\n\nThe diagnostic arithmetic mean is **5.333333**. Rounding once to the nearest half-point, with halfway values rounded up, gives **5.5**. This exact final half-point is used for ranking and overall averages. There is no population curve or separate bonus for featured deployment, eligibility, guide membership or MVP placement.\n\n**R:** Mode-specific published recommendations or community discussion, including counterevidence; not a controlled outcome measure. **I:** Kit inference or transfer from another mode; no mode-specific performance claim. **P:** Preview projection from the frozen research; no live performance claim.\n\nThese are authored assessments of the frozen November 1 research, not measured win rates or newly collected battle results. Existing confidence, provisional/preview labels, named relic assumptions and completed-research dates are retained.\n\nApproved methodology · Current ranking · Frozen approved proposal · Prior scores and explanations."
+        },
+        "popularity": {
+          "recommended_score": 7.452093556039852,
+          "display_score": 7.45,
+          "short_justification": "Planner records show 7,077 players at Gold I or higher, 4,845 at Diamond I or higher and 975 at Adamantine II or higher. Five equally weighted milestones determine this investment-based Popularity score.",
+          "score_status": "scored",
+          "score_basis": "Planner investment milestones; cumulative interpretation inferred",
+          "scoring_revision": "planner-milestones-1.0",
+          "counts": {
+            "S1": 8032,
+            "G1": 7077,
+            "D1": 4845,
+            "D3": 3567,
+            "A2": 975
+          },
+          "measurement_date": null,
+          "threshold_definition": "inferred cumulative; not administrator-confirmed"
+        }
+      },
+      "alliance": "Imperial",
+      "faction": "Blood Angels",
+      "title": "Chapter Master",
+      "roundPortrait": {
+        "src": "/images/archives/heroes/top-10/nov2026/Dante.webp",
+        "width": 128,
+        "height": 128,
+        "sha256": "27fed30e4be805e6132ee4907c75a3164ad7a12a90f3d8297023e89b9af7da1f",
+        "source_sha256": "e6be8ff7ca368ba89c4391f5d2b0b06a114a6921dffbbdf8e866736f2d3e3769",
+        "source_sprite": "ui_image_RoundPortrait_blood_dante_01",
+        "source_guid": "70e11828175c65a42a149067eed129d2",
+        "source_kind": "round_portraits",
+        "app_version": "1.44.88",
+        "mapping_method": "canonical hero ID in existing LRE portrait mapping; checked against original round sprite",
+        "mapping_sources": [
+          "src/data/lre/fabius.json",
+          "src/data/lre/farsight.json",
+          "src/data/lre/lysander.json",
+          "src/data/lre/uthar.json"
+        ],
+        "source_rms": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "summary": "A fast, aggressive team player who helps your strongest fighters land even bigger blows.",
+      "explanations": {
+        "raid": "A mobile buffer for Kariyan and Khârn lineups, with top-team roles against Cawl, Lion and Magnus.",
+        "war": "Teams featuring Dante clear 76.9% of Meds Up attacks across equally weighted battlefields, with established attack and defense Meta bonuses.",
+        "horde": "Mobile melee support strengthens flying and assault allies, while limited personal wave clearing makes his value depend on team composition.",
+        "popularity": "Planner investment: 67.7% at Gold I or higher, 34.1% at Diamond III or higher and 9.3% at Adamantine II."
+      }
+    },
+    {
+      "unit_id": "blackAbaddon",
+      "name": "Abaddon",
+      "raid": 7,
+      "war": 7.5,
+      "horde": 8.5,
+      "popularity": 6.196030391964852,
+      "equal_weight_average": 7.2990075979912135,
+      "guide_bonus": 0,
+      "final_score": 7.2990075979912135,
+      "display_score": 7.3,
+      "status": "scored",
+      "missing_modes": [],
+      "guide_categories": [],
+      "guides": [],
+      "rank": 8,
+      "slug": "abaddon",
+      "full_name": "Abaddon the Despoiler",
+      "portrait": {
+        "src": "/images/archives/heroes/top-10/nov2026/blackAbaddon.webp",
+        "width": 175,
+        "height": 230,
+        "source_sha256": "7e3970f9c825714854962614a49adae95b4bddab49fca7e1369273ed11ebd31b"
+      },
+      "assessments": {
+        "raid": {
+          "recommended_score": 7,
+          "display_score": 7,
+          "short_justification": "Strengthens Neurothrope teams through Chaos damage support, with a leading Riptide lineup and useful alternatives across several other bosses.",
+          "confidence": "high",
+          "score_status": "scored",
+          "rating_status": "scored",
+          "evidence_score_status": "scored",
+          "last_updated": "2026-11-03T09:30:08.693128-08:00",
+          "last_community_research_completed": "2026-10-30T10:49:59-07:00",
+          "scoring_revision": "guild-raid-breadth-review-2.0",
+          "main_boss_findings": "Chaos buffer in the current Neuro/Z’kar lineup; niche Laviscus flex. [1x2w2ss](https://www.reddit.com/r/tacticus/comments/1x2w2ss/need_help_with_my_pysker_tean/) [1vi4hwb](https://www.reddit.com/r/WH40KTacticus/comments/1vi4hwb/raid_team_meta/)",
+          "prime_side_boss_findings": "Mobile ranged attacks help handle Eldryon’s shadows. [1wwaczd](https://www.reddit.com/r/WH40KTacticus/comments/1wwaczd/best_raid_team_for_side_bosses/)",
+          "score_rationale": "The current Guild Raid recommendation is **7/10**. Strengthens Neurothrope teams through Chaos damage support, with a leading Riptide lineup and useful alternatives across several other bosses.\n\nOne first-choice boss sets the 7-point base; fewer than five distinct selected bosses receive no specialist breadth adjustment. Accepted Meta bosses: **Riptide**. Additional Alternate bosses: **Avatar, Cawl, Lion**. Each boss counts once, with Meta taking precedence.\n\nThe requested uniform refinement makes first-choice coverage decisive. One or two Meta bosses earn bases of 7 and 8; five distinct selected bosses earn a single half-point specialist breadth adjustment. Three Meta bosses remain 8.5, four/five remain 9, six/seven remain 9.5 and eight or more remain 10. Alternate-only coverage earns 6.5 for one boss or 7 for multiple bosses. The score describes assessed usefulness; it does not isolate individual damage or measure replacement impact. The five-boss threshold is an editorial calibration choice, not a measured performance cutoff. No core/support multiplier, individual damage inference, prime bonus or overall-rank target enters the calculation. Confidence, evidence status, numerical baselines and completed-research dates are unchanged. Three existing community sources were spot-checked; this is not a full new community or replay review. The short justification was reviewed and retained verbatim.\n\nApproved method · Current ranking."
+        },
+        "war": {
+          "recommended_score": 7.5,
+          "display_score": 7.5,
+          "short_justification": "Teams featuring Abaddon clear 71.0% of Meds Up attacks across equally weighted battlefields, with established attack and defense Meta bonuses.",
+          "confidence": "medium",
+          "score_status": "scored",
+          "last_updated": "2026-11-02T21:18:00-08:00",
+          "last_community_research_completed": "Not performed for Guild War",
+          "source_captures_end": "2026-10-06T22:58:28.089Z",
+          "score_basis": "BF-balanced Meds Up team success, stronger supported role, lower-tail calibration and +0.5 per accepted Meta role",
+          "scoring_revision": "guild-war-approved-rates-4.0",
+          "publication_note": "Approved local S23–27/BF3–5 assessment; evidence captured through October 6; current availability and live meta freshness not independently reviewed."
+        },
+        "horde": {
+          "recommended_score": 8.5,
+          "display_score": 8.5,
+          "short_justification": "Double attacks, Chaos support and relic splash provide outstanding wave pressure, with durability and active healing sustaining his frontline contribution.",
+          "confidence": "high",
+          "status": "assessed",
+          "last_updated": "2026-11-03T09:01:30-08:00",
+          "as_of": "2026-11-01",
+          "score_basis": "developed hero; relevant relic potential included",
+          "scoring_revision": "horde-equal-weight-approved-3.0",
+          "score_rationale": "The approved Horde recommendation is **8.5/10**.\n\nSurvival, Legendary Release Events and Onslaught each receive one-third weight. The strongest supported contribution in each mode can be clearing, sustain or enabling teammates. Assess developed heroes in realistic legal teams, counting reliability and setup once within each mode.\n\n| Mode | Assessment | Evidence basis | Reasoning |\n| --- | ---: | --- | --- |\n| Survival | 8.5 | R | Reworked multi-attacks, recovery and Talon of Horus splash support sustained clearing. |\n| LRE | 9.0 | R | High-stage reports support durable Chaos clearing and team buffs, assuming the named relic. |\n| Onslaught | 8.5 | R | Reported Chaos cores exploit repeated attacks and personal recovery beside Rotbone. |\n\nThe diagnostic arithmetic mean is **8.666667**. Rounding once to the nearest half-point, with halfway values rounded up, gives **8.5**. This exact final half-point is used for ranking and overall averages. There is no population curve or separate bonus for featured deployment, eligibility, guide membership or MVP placement.\n\n**R:** Mode-specific published recommendations or community discussion, including counterevidence; not a controlled outcome measure. **I:** Kit inference or transfer from another mode; no mode-specific performance claim. **P:** Preview projection from the frozen research; no live performance claim.\n\nThese are authored assessments of the frozen November 1 research, not measured win rates or newly collected battle results. Existing confidence, provisional/preview labels, named relic assumptions and completed-research dates are retained.\n\nApproved methodology · Current ranking · Frozen approved proposal · Prior scores and explanations."
+        },
+        "popularity": {
+          "recommended_score": 6.196030391964852,
+          "display_score": 6.2,
+          "short_justification": "Planner records show 5,346 players at Gold I or higher, 3,663 at Diamond I or higher and 549 at Adamantine II or higher. Five equally weighted milestones determine this investment-based Popularity score.",
+          "score_status": "scored",
+          "score_basis": "Planner investment milestones; cumulative interpretation inferred",
+          "scoring_revision": "planner-milestones-1.0",
+          "counts": {
+            "S1": 5950,
+            "G1": 5346,
+            "D1": 3663,
+            "D3": 2522,
+            "A2": 549
+          },
+          "measurement_date": null,
+          "threshold_definition": "inferred cumulative; not administrator-confirmed"
+        }
+      },
+      "alliance": "Chaos",
+      "faction": "Black Legion",
+      "title": "Warmaster of Chaos",
+      "roundPortrait": {
+        "src": "/images/archives/heroes/top-10/nov2026/Abaddon.webp",
+        "width": 128,
+        "height": 128,
+        "sha256": "5dd36aba3e392fe04a4a3a81ab4b15be2501e15c8e6298bbfeea8901de6f9bec",
+        "source_sha256": "51a481a672a1a35c4365ba171c1a8be748afee1a88bf39b52df3467a1db5daa6",
+        "source_sprite": "ui_image_RoundPortrait_black_abaddon_01",
+        "source_guid": "9c9553a8337ed6d468fc681b90020486",
+        "source_kind": "round_portraits",
+        "app_version": "1.44.88",
+        "mapping_method": "canonical hero ID in existing LRE portrait mapping; checked against original round sprite",
+        "mapping_sources": [
+          "src/data/lre/fabius.json",
+          "src/data/lre/farsight.json",
+          "src/data/lre/lysander.json",
+          "src/data/lre/uthar.json"
+        ],
+        "source_rms": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "summary": "Powerful attacks, impressive staying power, and valuable support for fellow Chaos fighters.",
+      "explanations": {
+        "raid": "Strengthens Neurothrope teams through Chaos damage support, with a leading Riptide lineup and useful alternatives across several other bosses.",
+        "war": "Teams featuring Abaddon clear 71.0% of Meds Up attacks across equally weighted battlefields, with established attack and defense Meta bonuses.",
+        "horde": "Double attacks, Chaos support and relic splash provide outstanding wave pressure, with durability and active healing sustaining his frontline contribution.",
+        "popularity": "Planner investment: 51.1% at Gold I or higher, 24.1% at Diamond III or higher and 5.3% at Adamantine II."
+      }
+    },
+    {
+      "unit_id": "admecMarshall",
+      "name": "Tan Gi'da",
+      "raid": 7.5,
+      "war": 6.5,
+      "horde": 8,
+      "popularity": 7.0104366667328035,
+      "equal_weight_average": 7.252609166683201,
+      "guide_bonus": 0,
+      "final_score": 7.252609166683201,
+      "display_score": 7.25,
+      "status": "scored",
+      "missing_modes": [],
+      "guide_categories": [],
+      "guides": [],
+      "rank": 9,
+      "slug": "tan-gida",
+      "full_name": "Tan Gi'da",
+      "portrait": {
+        "src": "/images/archives/heroes/top-10/nov2026/admecMarshall.webp",
+        "width": 175,
+        "height": 230,
+        "source_sha256": "e88af4d4c1e0e51d6baf03c438e3b2fc65030a3fd3f1cee1336eb107234c015a"
+      },
+      "assessments": {
+        "raid": {
+          "recommended_score": 7.5,
+          "display_score": 7.5,
+          "short_justification": "Summons and repeated attacks support mechanical raid teams, with Tervigon value and other boss applications dependent on the surrounding lineup.",
+          "confidence": "high",
+          "score_status": "scored",
+          "rating_status": "scored",
+          "evidence_score_status": "scored",
+          "last_updated": "2026-11-03T09:30:08.693128-08:00",
+          "last_community_research_completed": "2026-10-30T10:49:59-07:00",
+          "scoring_revision": "guild-raid-breadth-review-2.0",
+          "main_boss_findings": "Core mechanical summon/attack engine. [1vi4hwb](https://www.reddit.com/r/WH40KTacticus/comments/1vi4hwb/raid_team_meta/) [1we1ira](https://www.reddit.com/r/tacticus/comments/1we1ira/details_on_anuphets_passive/)",
+          "prime_side_boss_findings": "Part of repeatedly recommended Re’vas-prime teams. [1u1mkz0](https://www.reddit.com/r/WH40KTacticus/comments/1u1mkz0/revas_side_boss/) [1vqehxk](https://www.reddit.com/r/tacticus/comments/1vqehxk/legendary_riptide_revas_mini_boss/)",
+          "score_rationale": "The current Guild Raid recommendation is **7.5/10**. Summons and repeated attacks support mechanical raid teams, with Tervigon value and other boss applications dependent on the surrounding lineup.\n\nOne first-choice boss sets the 7-point base; coverage of at least five distinct selected bosses earns the one half-point specialist breadth adjustment. Accepted Meta bosses: **Tervigon**. Additional Alternate bosses: **Dorn, Riptide, Screamer, Szarekh**. Each boss counts once, with Meta taking precedence.\n\nThe requested uniform refinement makes first-choice coverage decisive. One or two Meta bosses earn bases of 7 and 8; five distinct selected bosses earn a single half-point specialist breadth adjustment. Three Meta bosses remain 8.5, four/five remain 9, six/seven remain 9.5 and eight or more remain 10. Alternate-only coverage earns 6.5 for one boss or 7 for multiple bosses. The score describes assessed usefulness; it does not isolate individual damage or measure replacement impact. The five-boss threshold is an editorial calibration choice, not a measured performance cutoff. No core/support multiplier, individual damage inference, prime bonus or overall-rank target enters the calculation. Confidence, evidence status, numerical baselines and completed-research dates are unchanged. Three existing community sources were spot-checked; this is not a full new community or replay review. The short justification was reviewed and retained verbatim.\n\nApproved method · Current ranking."
+        },
+        "war": {
+          "recommended_score": 6.5,
+          "display_score": 6.5,
+          "short_justification": "Teams featuring Tan Gi'da clear 67.0% of Meds Up attacks across equally weighted battlefields, with established attack and defense Meta bonuses.",
+          "confidence": "medium",
+          "score_status": "scored",
+          "last_updated": "2026-11-02T21:18:00-08:00",
+          "last_community_research_completed": "Not performed for Guild War",
+          "source_captures_end": "2026-10-06T22:58:28.089Z",
+          "score_basis": "BF-balanced Meds Up team success, stronger supported role, lower-tail calibration and +0.5 per accepted Meta role",
+          "scoring_revision": "guild-war-approved-rates-4.0",
+          "publication_note": "Approved local S23–27/BF3–5 assessment; evidence captured through October 6; current availability and live meta freshness not independently reviewed."
+        },
+        "horde": {
+          "recommended_score": 8,
+          "display_score": 8,
+          "short_justification": "Renewable summons provide damage and screening, while repair partners, cramped terrain and enemy pressure determine the army’s staying power.",
+          "confidence": "high",
+          "status": "assessed",
+          "last_updated": "2026-11-03T09:01:30-08:00",
+          "as_of": "2026-11-01",
+          "score_basis": "developed hero; relevant relic potential included",
+          "scoring_revision": "horde-equal-weight-approved-3.0",
+          "score_rationale": "The approved Horde recommendation is **8.0/10**.\n\nSurvival, Legendary Release Events and Onslaught each receive one-third weight. The strongest supported contribution in each mode can be clearing, sustain or enabling teammates. Assess developed heroes in realistic legal teams, counting reliability and setup once within each mode.\n\n| Mode | Assessment | Evidence basis | Reasoning |\n| --- | ---: | --- | --- |\n| Survival | 7.5 | R | Anchor: independent guides support the engine, but cramped maps and fragile summons limit consistency. |\n| LRE | 8.0 | R | Anchor: renewable bodies support clearing and endurance; high-stage pressure can overwhelm them. |\n| Onslaught | 8.5 | I | Anchor: inferred renewable screening is strong in controlled lanes with reliable repair support. |\n\nThe diagnostic arithmetic mean is **8.000000**. Rounding once to the nearest half-point, with halfway values rounded up, gives **8.0**. This exact final half-point is used for ranking and overall averages. There is no population curve or separate bonus for featured deployment, eligibility, guide membership or MVP placement.\n\n**R:** Mode-specific published recommendations or community discussion, including counterevidence; not a controlled outcome measure. **I:** Kit inference or transfer from another mode; no mode-specific performance claim. **P:** Preview projection from the frozen research; no live performance claim.\n\nThese are authored assessments of the frozen November 1 research, not measured win rates or newly collected battle results. Existing confidence, provisional/preview labels, named relic assumptions and completed-research dates are retained.\n\nApproved methodology · Current ranking · Frozen approved proposal · Prior scores and explanations."
+        },
+        "popularity": {
+          "recommended_score": 7.0104366667328035,
+          "display_score": 7.01,
+          "short_justification": "Planner records show 7,191 players at Gold I or higher, 4,687 at Diamond I or higher and 469 at Adamantine II or higher. Five equally weighted milestones determine this investment-based Popularity score.",
+          "score_status": "scored",
+          "score_basis": "Planner investment milestones; cumulative interpretation inferred",
+          "scoring_revision": "planner-milestones-1.0",
+          "counts": {
+            "S1": 8096,
+            "G1": 7191,
+            "D1": 4687,
+            "D3": 2819,
+            "A2": 469
+          },
+          "measurement_date": null,
+          "threshold_definition": "inferred cumulative; not administrator-confirmed"
+        }
+      },
+      "alliance": "Imperial",
+      "faction": "Adeptus Mechanicus",
+      "title": "Skitarii Marshal",
+      "roundPortrait": {
+        "src": "/images/archives/heroes/top-10/nov2026/Tan.webp",
+        "width": 128,
+        "height": 128,
+        "sha256": "7ab1db3717e84e64d5a52a4fb16072a38bca862a19bc28c2fbb087a29b0b7584",
+        "source_sha256": "a3593e33eebc2dd40eb7e71625af9ba763f018b90a50233c901df75463ab888c",
+        "source_sprite": "ui_image_RoundPortrait_admec_marshall_01",
+        "source_guid": "ea86d7ab8d4d87b40b9a6f8d5539bfcf",
+        "source_kind": "round_portraits",
+        "app_version": "1.44.88",
+        "mapping_method": "canonical hero ID in existing LRE portrait mapping; checked against original round sprite",
+        "mapping_sources": [
+          "src/data/lre/fabius.json",
+          "src/data/lre/farsight.json",
+          "src/data/lre/lysander.json",
+          "src/data/lre/uthar.json"
+        ],
+        "source_rms": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "summary": "Keeps reinforcements coming, giving his team extra firepower and room to breathe.",
+      "explanations": {
+        "raid": "Summons and repeated attacks support mechanical raid teams, with Tervigon value and other boss applications dependent on the surrounding lineup.",
+        "war": "Teams featuring Tan Gi'da clear 67.0% of Meds Up attacks across equally weighted battlefields, with established attack and defense Meta bonuses.",
+        "horde": "Renewable summons provide damage and screening, while repair partners, cramped terrain and enemy pressure determine the army’s staying power.",
+        "popularity": "Planner investment: 68.8% at Gold I or higher, 27.0% at Diamond III or higher and 4.5% at Adamantine II."
+      }
+    },
+    {
+      "unit_id": "blackPossession",
+      "name": "Archimatos",
+      "raid": 7,
+      "war": 7,
+      "horde": 7,
+      "popularity": 6.925621045521337,
+      "equal_weight_average": 6.981405261380335,
+      "guide_bonus": 0.25,
+      "final_score": 7.231405261380335,
+      "display_score": 7.23,
+      "status": "scored",
+      "missing_modes": [],
+      "guide_categories": [
+        "campaign"
+      ],
+      "guides": [
+        {
+          "category": "campaign",
+          "slug": "fall-of-cadia",
+          "title": "Fall Of Cadia",
+          "url": "https://terminusmaximus.com/campaigns/fall-of-cadia/"
+        }
+      ],
+      "rank": 10,
+      "slug": "archimatos",
+      "full_name": "Master Archimatos",
+      "portrait": {
+        "src": "/images/archives/heroes/top-10/nov2026/blackPossession.webp",
+        "width": 175,
+        "height": 230,
+        "source_sha256": "d3b9fe1f118c3fe1ef8772d6ef4e77d68256cd1e3453a4692b00ccc77e4a9e49"
+      },
+      "assessments": {
+        "raid": {
+          "recommended_score": 7,
+          "display_score": 7,
+          "short_justification": "Summons support strong Neurothrope teams against Riptide and other bosses, with value tied to the surrounding psychic lineup.",
+          "confidence": "high",
+          "score_status": "scored",
+          "rating_status": "scored",
+          "evidence_score_status": "scored",
+          "last_updated": "2026-11-03T09:30:08.693128-08:00",
+          "last_community_research_completed": "2026-10-30T10:49:59-07:00",
+          "scoring_revision": "guild-raid-breadth-review-2.0",
+          "main_boss_findings": "Current Neuro/Z’kar trigger and summoner. [1x2w2ss](https://www.reddit.com/r/tacticus/comments/1x2w2ss/need_help_with_my_pysker_tean/)",
+          "prime_side_boss_findings": "A shield-drone kill can place a summon beside Re’vas. [1qljqja](https://www.reddit.com/r/WH40KTacticus/comments/1qljqja/riptide_side_boss_revas/)",
+          "score_rationale": "The current Guild Raid recommendation is **7/10**. Summons support strong Neurothrope teams against Riptide and other bosses, with value tied to the surrounding psychic lineup.\n\nOne first-choice boss sets the 7-point base; fewer than five distinct selected bosses receive no specialist breadth adjustment. Accepted Meta bosses: **Riptide**. Additional Alternate bosses: **Avatar, Cawl, Lion**. Each boss counts once, with Meta taking precedence.\n\nThe requested uniform refinement makes first-choice coverage decisive. One or two Meta bosses earn bases of 7 and 8; five distinct selected bosses earn a single half-point specialist breadth adjustment. Three Meta bosses remain 8.5, four/five remain 9, six/seven remain 9.5 and eight or more remain 10. Alternate-only coverage earns 6.5 for one boss or 7 for multiple bosses. The score describes assessed usefulness; it does not isolate individual damage or measure replacement impact. The five-boss threshold is an editorial calibration choice, not a measured performance cutoff. No core/support multiplier, individual damage inference, prime bonus or overall-rank target enters the calculation. Confidence, evidence status, numerical baselines and completed-research dates are unchanged. Three existing community sources were spot-checked; this is not a full new community or replay review. The short justification was reviewed and retained verbatim.\n\nApproved method · Current ranking."
+        },
+        "war": {
+          "recommended_score": 7,
+          "display_score": 7,
+          "short_justification": "Teams featuring Archimatos clear 72.1% of Meds Up attacks across equally weighted battlefields, with an established attacking Meta bonus.",
+          "confidence": "medium",
+          "score_status": "scored",
+          "last_updated": "2026-11-02T21:18:00-08:00",
+          "last_community_research_completed": "Not performed for Guild War",
+          "source_captures_end": "2026-10-06T22:58:28.089Z",
+          "score_basis": "BF-balanced Meds Up team success, stronger supported role, lower-tail calibration and +0.5 per accepted Meta role",
+          "scoring_revision": "guild-war-approved-rates-4.0",
+          "publication_note": "Approved local S23–27/BF3–5 assessment; evidence captured through October 6; current availability and live meta freshness not independently reviewed."
+        },
+        "horde": {
+          "recommended_score": 7,
+          "display_score": 7,
+          "short_justification": "Kill generated summons provide renewable screening and damage, while fragile positioning means Archimatos needs protection against stronger ranged wave enemies.",
+          "confidence": "high",
+          "status": "assessed",
+          "last_updated": "2026-11-03T09:01:30-08:00",
+          "as_of": "2026-11-01",
+          "score_basis": "developed hero; relevant relic potential included",
+          "scoring_revision": "horde-equal-weight-approved-3.0",
+          "score_rationale": "The approved Horde recommendation is **7.0/10**.\n\nSurvival, Legendary Release Events and Onslaught each receive one-third weight. The strongest supported contribution in each mode can be clearing, sustain or enabling teammates. Assess developed heroes in realistic legal teams, counting reliability and setup once within each mode.\n\n| Mode | Assessment | Evidence basis | Reasoning |\n| --- | ---: | --- | --- |\n| Survival | 7.0 | R | Kills generate bodies, but protection and finishing blows determine continuity. |\n| LRE | 7.0 | I | Renewable screening transfers to eligible teams; fragility limits hard-wave reliability. |\n| Onslaught | 7.5 | R | Repeated recommendations support summons while warning about exposed psykers. |\n\nThe diagnostic arithmetic mean is **7.166667**. Rounding once to the nearest half-point, with halfway values rounded up, gives **7.0**. This exact final half-point is used for ranking and overall averages. There is no population curve or separate bonus for featured deployment, eligibility, guide membership or MVP placement.\n\n**R:** Mode-specific published recommendations or community discussion, including counterevidence; not a controlled outcome measure. **I:** Kit inference or transfer from another mode; no mode-specific performance claim. **P:** Preview projection from the frozen research; no live performance claim.\n\nThese are authored assessments of the frozen November 1 research, not measured win rates or newly collected battle results. Existing confidence, provisional/preview labels, named relic assumptions and completed-research dates are retained.\n\nApproved methodology · Current ranking · Frozen approved proposal · Prior scores and explanations."
+        },
+        "popularity": {
+          "recommended_score": 6.925621045521337,
+          "display_score": 6.93,
+          "short_justification": "Planner records show 8,693 players at Gold I or higher, 3,268 at Diamond I or higher and 348 at Adamantine II or higher. Five equally weighted milestones determine this investment-based Popularity score.",
+          "score_status": "scored",
+          "score_basis": "Planner investment milestones; cumulative interpretation inferred",
+          "scoring_revision": "planner-milestones-1.0",
+          "counts": {
+            "S1": 10394,
+            "G1": 8693,
+            "D1": 3268,
+            "D3": 1634,
+            "A2": 348
+          },
+          "measurement_date": null,
+          "threshold_definition": "inferred cumulative; not administrator-confirmed"
+        }
+      },
+      "alliance": "Chaos",
+      "faction": "Black Legion",
+      "title": "Master of Possession",
+      "roundPortrait": {
+        "src": "/images/archives/heroes/top-10/nov2026/Archi.webp",
+        "width": 128,
+        "height": 128,
+        "sha256": "f38f68fdf4663f6a73059eb322e7c3288a63849376af2309e4e41be1fb3213c8",
+        "source_sha256": "3d3eb1b61af0f06e696d00c90cafef9d8e8b4e1257b9db6b2c6fa49f0710daf1",
+        "source_sprite": "ui_image_RoundPortrait_black_possession_01",
+        "source_guid": "a5ae5bf2d651e8d4ea2c24a6616652d5",
+        "source_kind": "round_portraits",
+        "app_version": "1.44.88",
+        "mapping_method": "canonical hero ID in existing LRE portrait mapping; checked against original round sprite",
+        "mapping_sources": [
+          "src/data/lre/fabius.json",
+          "src/data/lre/farsight.json",
+          "src/data/lre/lysander.json",
+          "src/data/lre/uthar.json"
+        ],
+        "source_rms": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "summary": "Turns kills into reinforcements, helping his team build momentum and keep enemies under pressure.",
+      "explanations": {
+        "raid": "Summons support strong Neurothrope teams against Riptide and other bosses, with value tied to the surrounding psychic lineup.",
+        "war": "Teams featuring Archimatos clear 72.1% of Meds Up attacks across equally weighted battlefields, with an established attacking Meta bonus.",
+        "horde": "Kill generated summons provide renewable screening and damage, while fragile positioning means Archimatos needs protection against stronger ranged wave enemies.",
+        "popularity": "Planner investment: 83.1% at Gold I or higher, 15.6% at Diamond III or higher and 3.3% at Adamantine II."
+      }
+    }
+  ],
+  "assets": [
+    {
+      "original": "/images/web/top-10.webp",
+      "src": "/images/archives/heroes/top-10/nov2026/top-10.webp",
+      "sha256": "f3aae3578b68ab25c8bf3a2b072ea6ee0836ef7b95f11d5c33f20e5442c6261a"
+    },
+    {
+      "original": "/images/top-10.png",
+      "src": "/images/archives/heroes/top-10/nov2026/top-10.png",
+      "sha256": "5f7154da9c17b02b2cf60525190ba12203e6b99cf39e68ea138725f56fc4c395"
+    },
+    {
+      "original": "/images/thumbnails/top-10-thumb.png",
+      "src": "/images/archives/heroes/top-10/nov2026/top-10-thumb.png",
+      "sha256": "bba79cbd8a592d49a4bb42ffa8d6ef6b159ba7563cfbeb7d92b7f55b88bb0884"
+    },
+    {
+      "original": "/images/heroes/custoBladeChampion.webp",
+      "src": "/images/archives/heroes/top-10/nov2026/custoBladeChampion.webp",
+      "sha256": "3160bbdb89a0c545f1c931bfc2884c86d215c98e0a975cc82eebf6f027b6956e"
+    },
+    {
+      "original": "/images/heroes/Kari.webp",
+      "src": "/images/archives/heroes/top-10/nov2026/Kari.webp",
+      "sha256": "3c034cee26720b1ba89e6de7530df288139aae4b6a64b80b87928f6af870b7af"
+    },
+    {
+      "original": "/images/heroes/orksWarboss.webp",
+      "src": "/images/archives/heroes/top-10/nov2026/orksWarboss.webp",
+      "sha256": "421f8ab003f4c2517c21fb1a5c0c8a54187450c6b1efd832282beb696125be3f"
+    },
+    {
+      "original": "/images/heroes/Boss.webp",
+      "src": "/images/archives/heroes/top-10/nov2026/Boss.webp",
+      "sha256": "e96c32dbd1ee56b2897b488e21dd94a3ba19bdd49513771935f8daf0e7e1f8f5"
+    },
+    {
+      "original": "/images/heroes/worldKharn.webp",
+      "src": "/images/archives/heroes/top-10/nov2026/worldKharn.webp",
+      "sha256": "38968c9a2e98976de8cd904520bef95896f50b8e436b8e4b0fdc55fa8452b089"
+    },
+    {
+      "original": "/images/heroes/Kharn.webp",
+      "src": "/images/archives/heroes/top-10/nov2026/Kharn.webp",
+      "sha256": "2eac6ee6626f7e0905df33b63c05d47d15c08ef3d42b8935bed2bd2fca832a2f"
+    },
+    {
+      "original": "/images/heroes/tauCrisis.webp",
+      "src": "/images/archives/heroes/top-10/nov2026/tauCrisis.webp",
+      "sha256": "070e66f86ff1d2c8962e2281bf2ae0a0031959947cb2bb088d3e48d47d91b7cb"
+    },
+    {
+      "original": "/images/heroes/Revas.webp",
+      "src": "/images/archives/heroes/top-10/nov2026/Revas.webp",
+      "sha256": "130b51fa859bae6eba8861a031517683a74f09ce975e3078e0efe5f0a31577d8"
+    },
+    {
+      "original": "/images/heroes/custoTrajann.webp",
+      "src": "/images/archives/heroes/top-10/nov2026/custoTrajann.webp",
+      "sha256": "0b640f9daf1f37d42bc86fb775777307453b661537b8dce90c672cb1d71192fb"
+    },
+    {
+      "original": "/images/heroes/Traj.webp",
+      "src": "/images/archives/heroes/top-10/nov2026/Traj.webp",
+      "sha256": "5c2b4974eddb39391ad25f52738f5abcbc40aa30c725d0bf5f39f19ffe9e4f5f"
+    },
+    {
+      "original": "/images/heroes/thousInfernalMaster.webp",
+      "src": "/images/archives/heroes/top-10/nov2026/thousInfernalMaster.webp",
+      "sha256": "79206bb4f5c1aa0869a6025eb528bf18160296cbb799fd12282fcf53bdbe1150"
+    },
+    {
+      "original": "/images/heroes/Abrax.webp",
+      "src": "/images/archives/heroes/top-10/nov2026/Abrax.webp",
+      "sha256": "ee64cfe7a04418cd15a3468cb28e93172337a9081e9e17f70c709e7cf3a9efb1"
+    },
+    {
+      "original": "/images/heroes/bloodDante.webp",
+      "src": "/images/archives/heroes/top-10/nov2026/bloodDante.webp",
+      "sha256": "767b2fd1771a690748b8b1e28af9187b87f2cc6373e1c4875b8edccef66a2f6b"
+    },
+    {
+      "original": "/images/heroes/Dante.webp",
+      "src": "/images/archives/heroes/top-10/nov2026/Dante.webp",
+      "sha256": "27fed30e4be805e6132ee4907c75a3164ad7a12a90f3d8297023e89b9af7da1f"
+    },
+    {
+      "original": "/images/heroes/blackAbaddon.webp",
+      "src": "/images/archives/heroes/top-10/nov2026/blackAbaddon.webp",
+      "sha256": "1cec1c9173465b042bdd0aa88737550f2b0539afe2a0608d328aad3dcca5d1a7"
+    },
+    {
+      "original": "/images/heroes/Abaddon.webp",
+      "src": "/images/archives/heroes/top-10/nov2026/Abaddon.webp",
+      "sha256": "5dd36aba3e392fe04a4a3a81ab4b15be2501e15c8e6298bbfeea8901de6f9bec"
+    },
+    {
+      "original": "/images/heroes/admecMarshall.webp",
+      "src": "/images/archives/heroes/top-10/nov2026/admecMarshall.webp",
+      "sha256": "b78cc8171b0c4abc75748e5776928f0a229b051bc3516156c3bd38702d9166ff"
+    },
+    {
+      "original": "/images/heroes/Tan.webp",
+      "src": "/images/archives/heroes/top-10/nov2026/Tan.webp",
+      "sha256": "7ab1db3717e84e64d5a52a4fb16072a38bca862a19bc28c2fbb087a29b0b7584"
+    },
+    {
+      "original": "/images/heroes/blackPossession.webp",
+      "src": "/images/archives/heroes/top-10/nov2026/blackPossession.webp",
+      "sha256": "833ac133086581860fbe27e51d08863ca855473323b22a29d18c30644fcef942"
+    },
+    {
+      "original": "/images/heroes/Archi.webp",
+      "src": "/images/archives/heroes/top-10/nov2026/Archi.webp",
+      "sha256": "f38f68fdf4663f6a73059eb322e7c3288a63849376af2309e4e41be1fb3213c8"
+    }
+  ]
+}

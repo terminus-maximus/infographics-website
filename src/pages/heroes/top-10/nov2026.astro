@@ -1,0 +1,44 @@
+---
+import HeroLayout from '../../../layouts/HeroLayout.astro';
+import FeaturedInfographic from '../../../components/FeaturedInfographic.astro';
+import Portrait from '../../../components/heroes/Portrait.astro';
+import ModeRatings from '../../../components/heroes/ModeRatings.astro';
+import RatingGauge from '../../../components/heroes/RatingGauge.astro';
+import { formatOverall } from '../../../lib/hero-scoring.mjs';
+import { formatInfographicDate } from '../../../lib/infographicDates';
+import archive from '../../../data/heroes/archives/nov2026.json';
+import '../../../styles/hero-rankings.css';
+// This route reads only its frozen edition, never the current publication or research.
+const ranked = archive.heroes;
+const heroHref = (hero: {slug:string}) => `/heroes/${hero.slug}/`;
+---
+<HeroLayout title="November 2026 Tacticus Top 10 Heroes — Archive | Terminus Maximus" description="Archived November 2026 Tacticus Top 10 hero rankings, preserving the original ratings, explanations and infographic." image={archive.graphic.src} path="/heroes/top-10/nov2026/" crumbs={[{name:'Top 10',url:'/heroes/top-10/'},{name:'November 2026',url:'/heroes/top-10/nov2026/'}]}>
+  <header class="directory-heading top-ranking-heading"><h1>Best Tacticus Heroes — November 2026 Top 10</h1></header>
+  <p class="archive-notice">November 2026 archive. Ratings, explanations and artwork are preserved from this edition. <a href="/heroes/top-10/">View the current Top 10</a>. Hero guide links open the current guides.</p>
+  <FeaturedInfographic title="November 2026 Top 10 Heroes" asset={archive.graphic} />
+  <p class="archive-infographic-date">Infographic updated on <time datetime={archive.infographic_updated_on}>{formatInfographicDate(archive.infographic_updated_on)}</time></p>
+  <div class="top-ranking-meta"><p class="muted">November 2026 rankings · Published {formatInfographicDate(archive.published_date)}</p><a href="/heroes/#scoring">How scoring works</a></div>
+  {ranked.length > archive.cutoff_count && <p class="muted">{ranked.length} heroes share this edition’s Top {archive.cutoff_count}, including ties.</p>}
+  <div class="top-ranking">{ranked.map(hero => <article class="hero-section ranked-hero" id={hero.slug} aria-labelledby={`ranked-${hero.slug}`}>
+    <header class="hero-identity ranked-hero-identity">
+      <a class="ranked-portrait" href={heroHref(hero)} aria-label={`${hero.name} guide`}><Portrait hero={hero} /></a>
+      <div>
+        <p class="eyebrow ranked-identity-meta"><span class="rank-position">Rank {hero.rank}</span><span>{hero.alliance} · {hero.faction}</span></p>
+        <h2 id={`ranked-${hero.slug}`}><a href={heroHref(hero)}>{hero.name}</a></h2>
+        <p class="hero-title">{hero.title}</p>
+        <a class="ranked-guide-link" href={heroHref(hero)}>View hero guide <span aria-hidden="true">→</span><span class="visually-hidden"> for {hero.name}</span></a>
+      </div>
+    </header>
+    <div class="rating-summary compact-rating ranked-summary">
+      <div><span class="ranked-summary-label">Overall Hero Rating</span><strong class="overall-number">{formatOverall(hero.final_score)} <small>/ 10</small></strong></div>
+      <RatingGauge value={hero.final_score} label={`${hero.name} Overall Hero Rating`} />
+      <p class="overall-summary-copy" data-overall-summary>{hero.summary}</p>
+    </div>
+    <ModeRatings assessments={hero.assessments} bonus={hero.guide_bonus} bonusGuides={hero.guides} popularityBenchmark={archive.popularity_benchmark} heroPortrait={{...hero.roundPortrait,name:hero.name}} explanations={hero.explanations} headingLevel={3} showGauges />
+  </article>)}</div>
+</HeroLayout>
+
+<style>
+  .archive-notice { padding: 1rem 1.25rem; border-left: 3px solid var(--guide-accent, #d4af37); background: var(--guide-surface, #1e1e1e); line-height: 1.7; }
+  .archive-infographic-date { margin: 1rem auto 0; font-size: .95rem; line-height: 1.6; color: var(--guide-accent, #d4af37); }
+</style>
