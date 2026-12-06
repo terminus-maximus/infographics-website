@@ -4724,44 +4724,55 @@
     "top-10": {
       "source": {
         "src": "/images/top-10.png",
-        "sha256": "5f7154da9c17b02b2cf60525190ba12203e6b99cf39e68ea138725f56fc4c395",
-        "width": 2884,
-        "height": 1620,
+        "sha256": "1a6668deabde34e29864fdcafb1fa6d6f247f02fe06873618561913a41268c7c",
+        "width": 2868,
+        "height": 1622,
         "format": "png",
-        "bytes": 7154511
+        "bytes": 7449062
       },
       "derivatives": [
         {
           "src": "/images/web/top-10.webp",
-          "sha256": "f3aae3578b68ab25c8bf3a2b072ea6ee0836ef7b95f11d5c33f20e5442c6261a",
+          "sha256": "b170e87e9887d5b461982aac8aa1cbf8cf7844eed53b41aca0df279afe7b5ea4",
           "width": 700,
-          "height": 393,
+          "height": 396,
           "format": "webp",
-          "bytes": 49806,
+          "bytes": 50558,
           "role": "display",
           "policy": "linked"
         },
         {
           "src": "/images/thumbnails/top-10-thumb.png",
-          "sha256": "bba79cbd8a592d49a4bb42ffa8d6ef6b159ba7563cfbeb7d92b7f55b88bb0884",
+          "sha256": "d2c831e0786b23d6834ef818538b3886fb541e9aa61568489b46fe1723f52ddf",
           "width": 600,
-          "height": 337,
+          "height": 339,
           "format": "png",
-          "bytes": 417873,
+          "bytes": 520511,
           "role": "thumbnail",
           "policy": "linked"
         },
         {
           "src": "/images/thumbnails/top-10-thumb.preview.webp",
-          "sha256": "c691d893cebdfa57a002a97e6904650065b7ba8acad42206f8a9a049ae9972ae",
+          "sha256": "32773c44aac2f84f5711a6acc67739b503fb4dd490f45cdff4336b6ce64805c1",
           "width": 600,
-          "height": 337,
+          "height": 339,
           "format": "webp",
-          "bytes": 56764,
+          "bytes": 61182,
           "role": "optimized-thumbnail",
           "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/top-10-thumb.webp",
+          "sha256": "1a748c913795669b717ea964666ebe9fc35e3938f7de770c35491810099508bd",
+          "width": 600,
+          "height": 339,
+          "format": "webp",
+          "bytes": 54572,
+          "role": "selected-thumbnail",
+          "policy": "linked"
         }
-      ]
+      ],
+      "review": "December 6 Keynote export verified byte-for-byte against the full PNG. Reviewed supplied display and card WebPs and refreshed compatibility thumbnails."
     },
     "uthar-lre": {
       "source": {
