@@ -1,0 +1,37 @@
+---
+import { publication, publicationGraphic, monthLabel } from '../../lib/heroes.mjs';
+import { imageDimensions, thumbnailUrl } from '../../lib/imageMetadata';
+const thumbnail = publicationGraphic ? thumbnailUrl(publicationGraphic.thumbnailSrc) : null;
+const dimensions = thumbnail ? await imageDimensions(thumbnail) : null;
+---
+{publication && publicationGraphic && thumbnail && dimensions && (
+  <aside class="top-heroes-promo" aria-labelledby="top-heroes-promo-heading">
+    <a class="top-heroes-promo-link" href="/heroes/top-10/" aria-labelledby="top-heroes-promo-heading">
+      <img src={thumbnail} alt={publicationGraphic.alt} width={dimensions.width} height={dimensions.height} loading="lazy" decoding="async" />
+      <div class="promo-copy">
+        <p class="promo-edition">{monthLabel(publication.month)} · Hero rankings</p>
+        <h3 id="top-heroes-promo-heading">Explore the Top 10 Heroes</h3>
+        <p class="promo-description">See who made the list, what they do best, and explore their full Hero Guides.</p>
+        <span class="promo-cta">View the Top 10 <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+  </aside>
+)}
+
+<style>
+  .top-heroes-promo { max-width: 980px; margin: 0 auto 2rem; }
+  .top-heroes-promo-link { display: grid; grid-template-columns: minmax(180px, .85fr) minmax(0, 1.5fr); gap: 1.5rem; align-items: center; padding: 1.5rem; border: 1px solid #f4d885; border-radius: 12px; background: linear-gradient(115deg, #a47c28 0%, #d4af55 40%, #f0d58f 100%); box-shadow: inset 0 1px 0 #fff5, 0 8px 25px #0002; text-decoration: none; }
+  .top-heroes-promo-link img { display: block; width: 100%; height: auto; border: 1px solid #30250b88; border-radius: 7px; box-shadow: 0 6px 16px #39290940; }
+  .promo-copy { min-width: 0; }
+  .promo-copy .promo-edition { margin: 0 0 .45rem; color: #49360c; font-size: .68rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
+  .promo-copy h3 { margin: 0 0 .65rem; color: #251d0c; font-size: clamp(1.25rem, 2.3vw, 1.65rem); line-height: 1.25; }
+  .promo-copy .promo-description { margin: 0 0 1rem; color: #3c3015; font-size: .88rem; line-height: 1.6; }
+  .promo-cta { display: inline-flex; align-items: center; gap: 1rem; min-height: 44px; padding: .6rem 1rem; border-radius: 6px; background: #292516; color: #ffe8a5; font-size: .85rem; font-weight: 650; }
+  .top-heroes-promo-link:hover .promo-cta { background: #14130c; color: #fff4d4; }
+  .top-heroes-promo-link:focus-visible { outline: 3px solid #fff0ba; outline-offset: 5px; }
+  @media (max-width: 600px) {
+    .top-heroes-promo-link { grid-template-columns: 1fr; gap: 1rem; padding: 1rem; }
+    .promo-copy h3 { font-size: 1.35rem; }
+    .promo-cta { justify-content: space-between; width: 100%; }
+  }
+</style>

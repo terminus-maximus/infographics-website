@@ -1,0 +1,184 @@
+---
+import ModeLabel from './ModeLabel.astro';
+import ScoringFlipCard from './ScoringFlipCard.astro';
+const modes = [
+  { id: 'raid', label: 'Guild Raid', evidence: 'Boss teams & replays', detail: 'Coverage across bosses', color: '#e6b971',
+    explanation: 'Selected Meta and Alternate teams earn coverage across distinct bosses. Meta takes priority; wider coverage can add a bonus. Replays support the assessment, but team damage isn’t an individual hero’s damage.',
+    links: [{ label: 'Boss Meta Guide', href: '/guild-raid/boss-meta/' }, { label: 'Replay Library', href: '/replay-library/' }] },
+  { id: 'war', label: 'Guild War', evidence: 'Attack wins & defensive holds', detail: 'Strongest supported role', color: '#e5998e',
+    explanation: 'Meds Up attack wins and defensive holds across five seasons inform the score, with BF3–5 weighted equally. The stronger supported role sets the base. Top 10 attack and defense membership each add 0.5 (maximum +1). Round to a half-point, capped at 10.',
+    links: [{ label: 'Guild War guides', href: '/guild-wars/' }] },
+  { id: 'horde', label: 'Horde', evidence: 'Survival · LRE · Onslaught', detail: 'Three modes, equal weight', color: '#9cc4a0',
+    explanation: 'Average Survival, Legendary Release Events and Onslaught, then round to the nearest half-point. Clearing waves, keeping allies alive and enabling teammates all count. Team, positioning, event and relic requirements still matter.',
+    links: [{ label: 'LRE guides', href: '/lre/' }] },
+  { id: 'popularity', label: 'Popularity', evidence: 'Tacticus Planner investment', detail: 'Adoption across five ranks', color: '#9bbfe0',
+    explanation: 'Planner investment at S1, G1, D1, D3 and A2 counts equally. Each rank is scaled against its most-invested hero, then averaged. Lowest, mean and highest investment map to 1, 5 and 10. This measures adoption, not battle strength.',
+    links: [{ label: 'Tacticus Planner ↗', href: 'https://tacticusplanner.app/' }] },
+] as const;
+---
+<figure class="scoring-flow" data-scoring-flow data-moving="false" aria-labelledby="scoring-flow-title">
+  <figcaption class="flow-header">
+    <div>
+      <span class="flow-kicker">From evidence to overall</span>
+      <p id="scoring-flow-title" class="flow-title">Four scores. Equal weight.</p>
+      <p class="flow-instruction">Select a card marked Details to flip it over. Select it again to flip back.</p>
+    </div>
+    <button class="motion-toggle" type="button" data-motion-toggle hidden>Pause animation</button>
+  </figcaption>
+
+  <div class="flow-modes">
+    {modes.map(mode => <div class="flow-lane" style={`--lane-color:${mode.color}`}>
+      <p class="flow-evidence">{mode.evidence}</p>
+      <div class="flow-feed" aria-hidden="true"><span></span></div>
+      <div class="flow-rating">
+        <ScoringFlipCard id={mode.id} label={mode.label}>
+          <ModeLabel mode={mode.id} />
+          <p class="rating-description">{mode.detail}</p>
+          <span class="flow-weight">25% <span>of the base</span></span>
+          <Fragment slot="details">
+            <p>{mode.explanation}</p>
+            <nav aria-label={`${mode.label} sources`}>{mode.links.map(link => <a href={link.href}>{link.label}</a>)}</nav>
+          </Fragment>
+        </ScoringFlipCard>
+      </div>
+    </div>)}
+  </div>
+
+  <div class="flow-collector" aria-hidden="true">
+    <svg viewBox="0 0 1000 70" preserveAspectRatio="none">
+      <path class="flow-track" d="M125 0V15Q125 25 140 25H500 M375 0V25 M625 0V25 M875 0V15Q875 25 860 25H500 M500 25V40Q500 50 490 50H153Q143 50 143 60V70" />
+      <path class="flow-current" d="M125 0V15Q125 25 140 25H500 M375 0V25 M625 0V25 M875 0V15Q875 25 860 25H500 M500 25V40Q500 50 490 50H153Q143 50 143 60V70" />
+    </svg>
+    <span class="collector-label">All four scores needed</span>
+  </div>
+
+  <div class="flow-calculation">
+    <div class="flow-step flow-base">
+      <ScoringFlipCard id="average" label="01 · Average">
+      <span class="flow-step-label">01 · Average</span>
+      <p class="flow-value">Add all four <span>÷ 4</span></p>
+      <p class="step-description">Each score counts equally.</p>
+      <Fragment slot="details">
+        <p>Add Raid, War, Horde and Popularity, then divide by four. Each contributes 25% of the base. A missing score leaves Overall Pending; the other weights never change.</p>
+        <p>Full-precision values determine the score and rank. Rounding is only for display.</p>
+      </Fragment>
+      </ScoringFlipCard>
+    </div>
+    <span class="flow-operator" aria-hidden="true">+</span>
+    <div class="flow-step flow-bonus">
+      <ScoringFlipCard id="bonus" label="02 · Campaign bonus">
+      <span class="flow-step-label">02 · Campaign bonus</span>
+      <p class="flow-value">0 <span>or</span> 0.25</p>
+      <p class="step-description">Required in a current Campaign or Event Campaign guide? Add 0.25 once.</p>
+      <Fragment slot="details">
+        <p>A hero explicitly required in a current Campaign or Event Campaign guide gets +0.25 overall. Being recommended or optional doesn’t qualify.</p>
+        <p>The bonus applies once, even across several guides. Overall is still capped at 10.</p>
+        <nav aria-label="Campaign bonus guides"><a href="/campaigns/">Campaign guides</a><a href="/campaign-event/">Event Campaigns</a></nav>
+      </Fragment>
+      </ScoringFlipCard>
+    </div>
+    <span class="flow-operator" aria-hidden="true">=</span>
+    <div class="flow-step flow-overall">
+      <span class="flow-step-label">03 · Overall rating</span>
+      <p class="flow-value">Overall <span>/ 10</span></p>
+      <p>Base + bonus, capped at 10.</p>
+      <span class="flow-final-note">Shown to two decimal places</span>
+    </div>
+  </div>
+
+  <p class="flow-pending"><span class="pending-dot" aria-hidden="true"></span><span><b>Missing a score? Overall stays Pending.</b> A missing score never counts as zero.</span></p>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-scoring-flow]').forEach(root => {
+    const toggle = root.querySelector<HTMLButtonElement>('[data-motion-toggle]')!;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = reducedMotion.matches;
+    let visible = false;
+    const update = () => {
+      root.dataset.moving = String(!paused && visible && !document.hidden && !reducedMotion.matches);
+      toggle.textContent = paused ? 'Play animation' : 'Pause animation';
+      toggle.hidden = reducedMotion.matches;
+    };
+    toggle.addEventListener('click', () => { paused = !paused; update(); });
+    reducedMotion.addEventListener('change', () => { paused = reducedMotion.matches; update(); });
+    document.addEventListener('visibilitychange', update);
+    new IntersectionObserver(entries => {
+      visible = entries.some(entry => entry.isIntersecting);
+      update();
+    }).observe(root);
+    update();
+  });
+</script>
+
+<style>
+  .scoring-flow { margin: 1.5rem auto 2rem; padding: 1.5rem; max-width: 980px; color: #e4e4de; border: 1px solid #494332; border-radius: 12px; background: radial-gradient(ellipse at 50% 100%, #3c331a40, transparent 65%), #141716; }
+  .flow-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.6rem; }
+  .flow-kicker { color: #cbb983; font-size: .68rem; letter-spacing: .13em; text-transform: uppercase; }
+  .scoring-flow .flow-title { font-size: clamp(1.1rem, 2.3vw, 1.5rem); font-weight: 650; line-height: 1.3; color: #f4eedc; margin: .35rem 0 0; }
+  .scoring-flow .flow-instruction { margin: .5rem 0 0; color: #bfc5b7; font-size: .75rem; }
+  .motion-toggle { flex-shrink: 0; border: 1px solid #585849; border-radius: 6px; background: #202420; color: #ddd8c8; font-size: .72rem; padding: .55rem .7rem; min-height: 44px; }
+  .motion-toggle:hover { border-color: #d4af37; color: #f5d76e; }
+  .flow-modes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  .flow-lane { min-width: 0; text-align: center; display: grid; grid-template-rows: auto 28px 1fr; }
+  .scoring-flow .flow-evidence { display: flex; align-items: center; justify-content: center; min-height: 3.5rem; margin: 0; padding: .55rem; border: 1px solid #414740; border-radius: 7px; background: #202521; font-size: .75rem; line-height: 1.5; }
+  .flow-feed { position: relative; width: 2px; height: 28px; margin: 0 auto; background: #464b42; overflow: hidden; }
+  .flow-feed span { position: absolute; inset: -12px 0 auto; height: 12px; background: var(--lane-color); box-shadow: 0 0 8px var(--lane-color); animation: feed 3s linear infinite; }
+  .flow-rating { min-width: 0; }
+  .flow-rating :global(.hero-mode-label) { color: var(--lane-color); font-weight: 650; font-size: .9rem; --mode-token-size: 29px; }
+  .scoring-flow .rating-description { min-height: 2.8em; margin: .65rem 0; font-size: .72rem; line-height: 1.4; color: #c2c7bf; }
+  .flow-weight { display: block; color: var(--lane-color); font-size: 1.35rem; font-weight: 650; }
+  .flow-weight span { font-size: .65rem; font-weight: 400; color: #b9bfb5; }
+  .flow-collector { height: 70px; position: relative; }
+  .flow-collector svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .flow-collector path { fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .flow-track { stroke: #555741; }
+  .flow-current { stroke: #dfc76d; stroke-dasharray: 8 32; animation: current 4s linear infinite; }
+  .collector-label { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); padding: .1rem .6rem; white-space: nowrap; color: #c7c8b9; background: #171b17; font-size: .65rem; border: 1px solid #484d3b; border-radius: 20px; }
+  .flow-calculation { display: grid; grid-template-columns: 1fr 24px 1.2fr 24px 1fr; align-items: stretch; gap: .5rem; }
+  .flow-step { min-width: 0; border: 1px solid #4a4d40; border-radius: 8px; background: #20241e; padding: 1rem; }
+  .flow-base, .flow-bonus { padding: 0; border: 0; background: transparent; }
+  .step-description { margin: 0; color: #c9cbbf; font-size: .75rem; line-height: 1.6; }
+  .flow-step-label { display: block; color: #c1c5b6; text-transform: uppercase; letter-spacing: .07em; font-size: .62rem; }
+  .scoring-flow .flow-value { margin: .7rem 0; color: #f2e7bd; font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 650; line-height: 1.3; }
+  .flow-value span { color: #b6baa9; font-size: .85rem; font-weight: 400; white-space: nowrap; }
+  .scoring-flow .flow-step > p:last-of-type { margin: 0; color: #c9cbbf; font-size: .75rem; line-height: 1.6; }
+  .flow-operator { align-self: center; text-align: center; font-size: 1.4rem; color: #c7b979; }
+  .flow-overall { background: linear-gradient(135deg, #39331c, #24251b); border-color: #aa8d3d; animation: overall-glow 6s ease-in-out infinite; }
+  .flow-overall .flow-step-label { color: #edcf79; }
+  .flow-final-note { display: block; font-size: .6rem; color: #c9bd92; margin-top: .7rem; }
+  .scoring-flow .flow-pending { display: flex; align-items: baseline; gap: .6rem; margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px solid #363b31; font-size: .72rem; color: #b7bbae; line-height: 1.65; }
+  .flow-pending b { color: #d7dacc; font-weight: 500; }
+  .pending-dot { flex-shrink: 0; width: 7px; height: 7px; border: 1px solid #b6b9a9; border-radius: 50%; }
+  [data-moving="false"] *, [data-moving="false"] .flow-feed span { animation-play-state: paused; }
+  @keyframes feed { to { transform: translateY(40px); } }
+  @keyframes current { to { stroke-dashoffset: -80; } }
+  @keyframes overall-glow { 0%, 100% { box-shadow: 0 0 0 transparent; } 50% { box-shadow: 0 0 22px #d4af371b; } }
+  @media (prefers-reduced-motion: reduce) { .scoring-flow *, .flow-feed span { animation: none !important; } }
+  @media (max-width: 760px) {
+    .scoring-flow { padding: 1rem; }
+    .flow-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .65rem; }
+    .flow-collector { height: 56px; }
+    .flow-collector svg { display: none; }
+    .flow-collector::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: #77704a; }
+    .collector-label { top: 14px; }
+    .flow-calculation { grid-template-columns: 1fr; gap: .35rem; }
+    .flow-step { text-align: center; padding: .85rem; }
+    .flow-base, .flow-bonus { padding: 0; }
+    .flow-operator { line-height: 1; }
+    .scoring-flow .flow-value { margin: .4rem 0; }
+    .flow-final-note { margin-top: .4rem; }
+  }
+  @media (max-width: 420px) {
+    .flow-header { align-items: flex-start; flex-direction: column; gap: .7rem; }
+    .motion-toggle { font-size: .7rem; }
+    .flow-rating :global(.hero-mode-label) { font-size: .75rem; --mode-token-size: 23px; }
+    .flow-weight span { display: block; }
+    .flow-evidence { font-size: .7rem; }
+  }
+  @media (max-width: 540px) {
+    .flow-modes { grid-template-columns: 1fr; }
+    .flow-rating :global(.hero-mode-label) { font-size: .95rem; --mode-token-size: 29px; }
+    .flow-weight span { display: inline; }
+  }
+</style>

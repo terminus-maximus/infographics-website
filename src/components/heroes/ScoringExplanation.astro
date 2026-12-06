@@ -1,22 +1,15 @@
 ---
 import ModeLabel from './ModeLabel.astro';
+import ScoringFlow from './ScoringFlow.astro';
+import TopHeroesPromo from './TopHeroesPromo.astro';
 ---
 <section class="hero-section scoring-section" id="scoring" aria-labelledby="scoring-heading">
   <p class="eyebrow">The methodology</p>
   <h2 id="scoring-heading">How scoring works</h2>
+  <ScoringFlow />
+  <TopHeroesPromo />
   <div class="methodology-content">
-    <h3>Overall score</h3>
-    <p class="methodology-key-point">Each score contributes <strong>25%</strong>.</p>
-    <div class="methodology-formula">
-      <p>Base = (<ModeLabel mode="raid" /> + <ModeLabel mode="war" /> + <ModeLabel mode="horde" /> + <ModeLabel mode="popularity" />) ÷ 4</p>
-      <p>Overall = min(10, Base + campaign bonus)</p>
-    </div>
-    <p class="methodology-callout">All four scores are needed. A missing score leaves the overall <strong>pending</strong>; it is never zero and the other weights do not change.</p>
-
-    <h3>Campaign bonus</h3>
-    <p>A hero explicitly required in a current Campaign or Event Campaign guide receives <strong>+0.25 once</strong>, even when required in several guides.</p>
-
-    <h3><ModeLabel mode="raid" /></h3>
+    <h3><ModeLabel mode="raid" label="Guild Raid Details" /></h3>
     <p>Ratings use a hero’s distinct boss matchups in the <a href="/guild-raid/boss-meta/">Boss Meta Guide</a>, supported by evidence in the <a href="/replay-library/">Replay Library</a>.</p>
     <div class="methodology-formula">
       <p><strong>Raid = coverage score + breadth bonus</strong></p>
@@ -27,7 +20,7 @@ import ModeLabel from './ModeLabel.astro';
     </div>
     <p>Count each boss once across Meta and Alternate teams, with Meta taking precedence. Heroes outside the selected teams retain their assessed raid and prime value. These are editorial bands; team results do not isolate individual damage.</p>
 
-    <h3><ModeLabel mode="war" /></h3>
+    <h3><ModeLabel mode="war" label="Guild War Details" /></h3>
     <p>Meds Up attack wins and defensive holds across five seasons, with BF3, BF4 and BF5 weighted equally. Each role’s average hero rate maps to 5, and the stronger supported role sets the base. The lower range is calibrated so the weakest combined performer receives 1.</p>
     <div class="methodology-formula">
       <p><strong>War = nearest half-point(min(10, Base + Attack bonus + Defense bonus))</strong></p>
@@ -35,7 +28,7 @@ import ModeLabel from './ModeLabel.astro';
     <p>Attack bonus = +0.5 for membership in a Top 10 attacking core. Defense bonus = +0.5 for membership in a Top 10 defending team. Each bonus applies once, for a maximum of +1.</p>
     <p>Roles need sufficient battle, war and guild coverage; otherwise the rating remains Pending. The current evidence covers S23–27 through October 6, 2026.</p>
 
-    <h3><ModeLabel mode="horde" /></h3>
+    <h3><ModeLabel mode="horde" label="Horde Details" /></h3>
     <p>Survival, Legendary Release Events and Onslaught receive equal weight. Each assessment considers a hero’s strongest supported contribution: clearing waves, sustaining allies or enabling teammates.</p>
     <div class="methodology-formula">
       <p><strong>Horde = (Survival + LRE + Onslaught) ÷ 3</strong></p>
@@ -43,7 +36,7 @@ import ModeLabel from './ModeLabel.astro';
     </div>
     <p>No further curve or guide bonus applies. Team, positioning, event and relic dependencies remain part of the assessment; provisional and preview ratings keep their evidence labels.</p>
 
-    <h3><ModeLabel mode="popularity" /></h3>
+    <h3><ModeLabel mode="popularity" label="Popularity Details" /></h3>
     <p>Investment counts from <a href="https://tacticusplanner.app/">Tacticus Planner</a> at Silver I (S1), Gold I (G1), Diamond I (D1), Diamond III (D3) and Adamantine II (A2) receive equal weight. Each count is scaled against that milestone’s largest hero count.</p>
     <div class="methodology-formula">
       <p><strong>Investment index = (S1 ÷ max(S1) + G1 ÷ max(G1) + D1 ÷ max(D1) + D3 ÷ max(D3) + A2 ÷ max(A2)) ÷ 5</strong></p>
@@ -115,7 +108,6 @@ import ModeLabel from './ModeLabel.astro';
     text-decoration-thickness: 2px;
   }
 
-  .methodology-callout,
   .methodology-formula {
     background: #151515;
     border: 1px solid #3a3a3a;
@@ -123,13 +115,6 @@ import ModeLabel from './ModeLabel.astro';
     border-radius: 8px;
     color: #e4e4e4;
     padding: 1rem 1.1rem;
-  }
-
-  .methodology-key-point {
-    border-left: 2px solid rgba(212, 175, 55, 0.65);
-    color: #e0e0e0;
-    font-weight: 650;
-    padding: 0.2rem 0 0.2rem 0.9rem;
   }
 
   .methodology-formula {

@@ -1,0 +1,75 @@
+---
+interface Props { id: string; label: string; }
+const { id, label } = Astro.props;
+---
+<div class="score-flip" data-score-flip>
+  <div class="flip-inner">
+    <div class="flip-face flip-front" data-flip-front>
+      <div class="flip-summary"><slot /></div>
+      <button class="flip-open" type="button" data-flip-open aria-expanded="false" aria-controls={`score-detail-${id}`} aria-label={`Explain ${label}`} disabled>
+        <span>Details <span aria-hidden="true">↻</span></span>
+      </button>
+    </div>
+    <div class="flip-face flip-back" id={`score-detail-${id}`} data-flip-back inert aria-hidden="true">
+      <p class="flip-heading">{label}</p>
+      <div class="flip-copy"><slot name="details" /></div>
+      <button class="flip-close" type="button" data-flip-close aria-label={`Back to ${label} summary`}>↶ Back to summary</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-score-flip]').forEach(card => {
+    const front = card.querySelector<HTMLElement>('[data-flip-front]')!;
+    const back = card.querySelector<HTMLElement>('[data-flip-back]')!;
+    const open = card.querySelector<HTMLButtonElement>('[data-flip-open]')!;
+    const close = card.querySelector<HTMLButtonElement>('[data-flip-close]')!;
+    const flip = (expanded: boolean) => {
+      card.classList.toggle('is-flipped', expanded);
+      open.setAttribute('aria-expanded', String(expanded));
+      front.inert = expanded;
+      back.inert = !expanded;
+      front.setAttribute('aria-hidden', String(expanded));
+      back.setAttribute('aria-hidden', String(!expanded));
+      (expanded ? close : open).focus({ preventScroll: true });
+    };
+    open.disabled = false;
+    open.addEventListener('click', () => flip(true));
+    close.addEventListener('click', () => flip(false));
+    back.addEventListener('click', event => {
+      const target = event.target;
+      if (!(target instanceof Element) || target.closest('a, button')) return;
+      if (window.getSelection()?.toString()) return;
+      flip(false);
+    });
+    card.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && card.classList.contains('is-flipped')) {
+        event.preventDefault();
+        flip(false);
+      }
+    });
+  });
+</script>
+
+<style>
+  .score-flip { perspective: 1200px; min-width: 0; height: 100%; }
+  .flip-inner { display: grid; height: 100%; transform-style: preserve-3d; transition: transform .5s ease; }
+  .is-flipped .flip-inner { transform: rotateY(180deg); }
+  .flip-face { grid-area: 1 / 1; min-width: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 1px solid color-mix(in srgb, var(--lane-color, #c7b979) 50%, #252a25); border-top: 2px solid var(--lane-color, #c7b979); border-radius: 8px; background: #1c211e; }
+  .flip-front { display: flex; flex-direction: column; justify-content: center; position: relative; padding: 1rem .65rem 3rem; }
+  .flip-open { position: absolute; inset: 0; width: 100%; border: 0; border-radius: inherit; color: var(--lane-color, #e5cf8d); background: transparent; cursor: pointer; }
+  .flip-open > span { position: absolute; bottom: .7rem; left: 0; width: 100%; font-size: .72rem; }
+  .flip-open:hover { background: #ffffff05; box-shadow: inset 0 0 0 1px var(--lane-color, #c7b979); }
+  .flip-open:disabled { display: none; }
+  .flip-back { transform: rotateY(180deg); display: flex; flex-direction: column; gap: .65rem; padding: .9rem; text-align: left; cursor: pointer; pointer-events: none; }
+  .is-flipped .flip-back { pointer-events: auto; }
+  .is-flipped .flip-front { pointer-events: none; }
+  .flip-heading { font-size: .85rem; font-weight: 650; color: var(--lane-color, #e5cf8d); margin: 0; }
+  .flip-copy { flex: 1; }
+  .flip-copy :global(p) { margin: 0 0 .65rem; color: #d3d8ce; font-size: .75rem; line-height: 1.6; }
+  .flip-copy :global(nav) { display: flex; flex-wrap: wrap; gap: .3rem .65rem; }
+  .flip-copy :global(a) { display: inline-flex; align-items: center; min-height: 44px; color: #f0d688; font-size: .75rem; text-underline-offset: .2em; }
+  .flip-close { align-self: flex-start; border: 1px solid #60664f; border-radius: 5px; color: #e1e5d7; background: #252b23; padding: .4rem .6rem; min-height: 44px; font-size: .7rem; cursor: pointer; }
+  .flip-close:hover { border-color: #d4af37; }
+  @media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }
+</style>
