@@ -103,10 +103,10 @@ const bosses = bossOrder.map((boss) => {
 }).filter((boss) => boss !== null);
 ---
 
-<div id="boss-jump-nav">
+<div id="boss-jump-nav" tabindex="-1">
   <p class="jump-bar-title">Jump directly to a boss:</p>
   <nav class="boss-jump-bar" aria-label="Boss replay navigation">
-    {bosses.map((boss) => <a href={`#${boss.id}`}>{boss.name}</a>)}
+    {bosses.map((boss) => <a href={`#${boss.id}`} data-boss-meta-choice={boss.id}>{boss.name}</a>)}
     <a href="#methodology">Methodology</a>
   </nav>
 </div>
@@ -125,7 +125,12 @@ const bosses = bossOrder.map((boss) => {
       {boss.teams.map(({ choice, summary, replays }) => {
         const headingId = `${boss.id}-${choice.toLowerCase()}-team`;
         return (
-          <section class="boss-team-section" aria-labelledby={headingId}>
+          <section
+            class="boss-team-section"
+            aria-labelledby={headingId}
+            data-boss-meta-boss={boss.id}
+            data-boss-meta-team={choice.toLowerCase()}
+          >
             <h4 id={headingId} class="visually-hidden">{boss.name} {choice === "META" ? "Meta" : "Alternate"} Team</h4>
             {summary ? (
               <>
@@ -156,7 +161,7 @@ const bosses = bossOrder.map((boss) => {
                   {choice === "ALTERNATE" && (
                     <>
                       <p class="replay-library-cta">
-                        <a href="/replay-library/"><strong>Explore More Replays</strong></a>
+                        <a href="/replay-library/" data-boss-meta-library><strong>Explore More Replays</strong></a>
                         <span> in the full Replay Library, with filters for boss, team, hero, map, tier, and more.</span>
                       </p>
                       <p class="back-to-top"><a href="#boss-jump-nav">↑ Back to Boss List</a></p>
@@ -175,7 +180,73 @@ const bosses = bossOrder.map((boss) => {
   </article>
 ))}
 
+<script is:inline>
+  (() => {
+    const sendAction = (action, element, parameters = {}) => {
+      if (typeof gtag !== "function") return;
+
+      const team = element.closest("[data-boss-meta-team]");
+      gtag("event", "boss_meta_action", {
+        action_type: action,
+        boss: team?.dataset.bossMetaBoss || element.dataset.bossMetaChoice,
+        team_choice: team?.dataset.bossMetaTeam,
+        page_path: window.location.pathname,
+        ...parameters,
+      });
+    };
+
+    document.querySelectorAll(".replay-examples-disclosure").forEach((details) => {
+      details.addEventListener("toggle", () => {
+        if (details.open) sendAction("team_examples_open", details);
+      });
+    });
+
+    const recordLink = (event) => {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest("a[href]");
+
+      if (link?.hasAttribute("data-boss-meta-choice")) {
+        sendAction("boss_select", link);
+        return;
+      }
+
+      const team = event.target.closest("[data-boss-meta-team]");
+      if (!team) return;
+
+      if (link?.hasAttribute("data-hero-guide-link")) {
+        sendAction("hero_guide_click", link, {
+          hero_id: link.dataset.unitId,
+          destination: new URL(link.href).pathname,
+        });
+        return;
+      }
+
+      if (link?.hasAttribute("data-boss-meta-library")) {
+        sendAction("replay_library_click", link);
+        return;
+      }
+
+      const replayRow = event.target.closest("[data-replay-url]");
+      if (!replayRow || (event.type === "auxclick" && !link)) return;
+      const { hostname } = new URL(replayRow.dataset.replayUrl);
+
+      sendAction("replay_example_click", replayRow, {
+        replay_source: hostname === "tacticus-raidman.com" ? "raidman" : "youtube",
+      });
+    };
+
+    document.addEventListener("click", recordLink);
+    document.addEventListener("auxclick", (event) => {
+      if (event.button === 1) recordLink(event);
+    });
+  })();
+</script>
+
 <style>
+  #boss-jump-nav {
+    scroll-margin-top: 1rem;
+  }
+
   .jump-bar-title {
     color: #ccc;
     font-size: 0.95rem;

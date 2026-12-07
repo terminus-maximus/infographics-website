@@ -31,6 +31,21 @@ const imageAlt = "November 2026 Guild Raid Boss Meta infographic with Meta and A
   </section>
 
   <section class="infographic-section">
+    <div class="mobile-guide-actions">
+      <a
+        href="#boss-jump-nav"
+        data-ga4-nav-location="boss_meta_shortcut"
+        data-ga4-nav-section="boss_chooser"
+      >Jump to boss teams and replays</a>
+      <a
+        href={imageSrc}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-ga4-infographic-open
+        data-ga4-infographic-title={title}
+        data-ga4-link-source="mobile_top_link"
+      >Open full-size infographic</a>
+    </div>
     <a
       href={imageSrc}
       target="_blank"
@@ -238,6 +253,10 @@ const imageAlt = "November 2026 Guild Raid Boss Meta infographic with Meta and A
     margin-bottom: 1rem;
     padding-bottom: 0.5rem;
     border-bottom: 1px solid #333;
+  }
+
+  .mobile-guide-actions {
+    display: none;
   }
 
   .image-link {
@@ -479,6 +498,26 @@ const imageAlt = "November 2026 Guild Raid Boss Meta infographic with Meta and A
     .infographic-section,
     .content-section {
       padding: 1rem;
+    }
+
+    .mobile-guide-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .mobile-guide-actions a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: #d4af37;
+      font-weight: 700;
+      text-underline-offset: 0.18em;
+    }
+
+    .caption {
+      display: none;
     }
 
     .card-grid {
