@@ -5,7 +5,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import RequiredHeroIcons from "../components/campaign/RequiredHeroIcons.astro";
 import NewsCard from "../components/news/NewsCard.astro";
-import { machineSpiritResurgent, newsArticles } from "../data/news";
+import { newsArticles } from "../data/news";
 import { discoveryGraphics } from "../data/graphics";
 
 const featuredContent = [
@@ -28,16 +28,6 @@ const featuredContent = [
     image: "/images/web/boss-meta.webp",
     imageAlt: "Guild Raid Boss Meta guide infographic showing Meta and alternate teams",
     height: 394,
-  },
-  {
-    id: "machine-spirit-resurgent",
-    title: "Machine Spirit Resurgent",
-    description: "Actus Survival: teams, Gold, XP Books from Dec 3 - 9",
-    cta: "View Survival Guide",
-    href: machineSpiritResurgent.href,
-    image: machineSpiritResurgent.webImage,
-    imageAlt: machineSpiritResurgent.thumbnailAlt,
-    height: 392,
   },
   {
     id: "lysander-lre",
