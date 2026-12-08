@@ -3,6 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import InfographicUpdated from "../../components/InfographicUpdated.astro";
 import Footer from "../../components/Footer.astro";
+import BossMetaScoringFlow from "../../components/replay-library/BossMetaScoringFlow.astro";
 import BossMetaResults from "../../components/replay-library/BossMetaResults.astro";
 import RecommendationSections from "../../components/RecommendationSections.astro";
 
@@ -115,6 +116,9 @@ const imageAlt = "November 2026 Guild Raid Boss Meta infographic with Meta and A
 
   <section class="content-section" id="methodology">
     <h2>Methodology & Results</h2>
+    <BossMetaScoringFlow />
+    <details class="scoring-rules">
+      <summary>Read the full scoring rules</summary>
     <div class="markdown-content">
       <div class="markdown-content">
   <h3>How the Analysis Works</h3>
@@ -186,6 +190,7 @@ const imageAlt = "November 2026 Guild Raid Boss Meta infographic with Meta and A
   </p>
 </div>
     </div>
+    </details>
     <p class="methodology-back-to-bosses">
       <a href="#boss-jump-nav">↑ Back to Boss List</a>
     </p>
@@ -293,6 +298,13 @@ const imageAlt = "November 2026 Guild Raid Boss Meta infographic with Meta and A
   .markdown-content {
     color: #cccccc;
     line-height: 1.7;
+  }
+
+  .scoring-rules > summary {
+    padding: .85rem 0;
+    color: #f2d582;
+    font-weight: 650;
+    cursor: pointer;
   }
 
   #methodology {

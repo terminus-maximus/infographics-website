@@ -1,0 +1,29 @@
+<button class="motion-toggle" type="button" data-motion-toggle hidden>Pause animation</button>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-scoring-flow]').forEach(root => {
+    const toggle = root.querySelector<HTMLButtonElement>('[data-motion-toggle]')!;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = reducedMotion.matches;
+    let visible = false;
+    const update = () => {
+      root.dataset.moving = String(!paused && visible && !document.hidden && !reducedMotion.matches);
+      toggle.textContent = paused ? 'Play animation' : 'Pause animation';
+      toggle.hidden = reducedMotion.matches;
+    };
+    toggle.addEventListener('click', () => { paused = !paused; update(); });
+    reducedMotion.addEventListener('change', () => { paused = reducedMotion.matches; update(); });
+    document.addEventListener('visibilitychange', update);
+    new IntersectionObserver(entries => {
+      visible = entries.some(entry => entry.isIntersecting);
+      update();
+    }).observe(root);
+    update();
+  });
+</script>
+
+<style>
+  .motion-toggle { flex-shrink: 0; border: 1px solid #585849; border-radius: 6px; background: #202420; color: #ddd8c8; font-size: .72rem; padding: .55rem .7rem; min-height: 44px; }
+  .motion-toggle:hover { border-color: #d4af37; color: #f5d76e; }
+  @media (max-width: 420px) { .motion-toggle { font-size: .7rem; } }
+</style>

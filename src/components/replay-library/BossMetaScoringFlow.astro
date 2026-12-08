@@ -1,0 +1,214 @@
+---
+import ScoringFlipCard from "../heroes/ScoringFlipCard.astro";
+import ScoringFlowMotion from "../ScoringFlowMotion.astro";
+import policy from "../../data/boss-meta-policy.json";
+import summaries from "../../data/BossMeta_TeamSummary.json";
+import { getReplayIconPath } from "../../lib/replayLibrary";
+
+const tiers = Object.entries(policy.stage_importance);
+const maxWeight = Math.max(...tiers.map(([, weight]) => weight));
+const supportExample = Math.round(100 * 2 / (2 + policy.tier_support_prior));
+const exampleBoss = "Ghaz";
+const choices = [
+  { slot: "META", label: "Meta", rule: "Highest-scoring eligible lineup." },
+  { slot: "ALTERNATE", label: "Alternate", rule: "Highest-scoring lineup from a different archetype." }
+].map(choice => ({
+  ...choice,
+  team: summaries.find(row => row.boss_clean === exampleBoss && row.meta_choice === choice.slot)
+}));
+---
+
+<figure class="boss-flow" data-scoring-flow data-moving="false" aria-labelledby="boss-flow-title">
+  <figcaption class="flow-heading">
+    <div>
+      <h3 id="boss-flow-title">How a boss team earns its spot</h3>
+      <p>Follow a lineup from the Replay Library to the Meta and Alternate picks. Flip a card for the math.</p>
+    </div>
+    <ScoringFlowMotion />
+  </figcaption>
+
+  <div class="evidence">
+    <div class="sources">
+      <span><img src="/images/replay-library/YTLogo.webp" width="24" height="24" alt="" loading="lazy" />YouTube</span>
+      <span><img src="/images/replay-library/RaidmanLogo.svg" width="24" height="24" alt="" loading="lazy" />Raidman</span>
+    </div>
+    <div>
+      <strong>{policy.minimum_exact_team_replays}+ runs in {policy.evidence_window_days} days</strong>
+      <p>Same boss, same five heroes, same Machine of War. Only main-boss runs on {policy.eligible_stages.join(", ")} count toward the score.</p>
+    </div>
+  </div>
+
+  <div class="factors">
+    <div class="factor damage">
+      <ScoringFlipCard id="boss-damage" label="Damage within a tier">
+        <span class="card-label">Damage within a tier</span>
+        <strong class="metric">1.2<span>×</span></strong>
+        <p class="card-copy">A lineup deals 1.8M damage in one run. The median for that boss and tier is 1.5M.</p>
+        <Fragment slot="details">
+          <p>Divide each run’s damage by the median for that boss and tier. A ratio of 1.2 means the run beat its baseline by 20%.</p>
+          <p>Recent runs carry more weight in both the median and the lineup’s average. A recording’s weight halves every {policy.recency_half_life_days} days.</p>
+        </Fragment>
+      </ScoringFlipCard>
+    </div>
+    <div class="factor support">
+      <ScoringFlipCard id="boss-support" label="Repeat runs">
+        <span class="card-label">Repeat runs</span>
+        <strong class="metric">≈{supportExample}<span>%</span></strong>
+        <p class="card-copy">Share of a tier’s weight earned by two fresh runs with the same lineup.</p>
+        <Fragment slot="details">
+          <p>Add the freshness weights of the lineup’s runs on this tier. Divide that total by itself plus {policy.tier_support_prior}.</p>
+          <p>For two fully weighted runs, that’s 2 ÷ (2 + {policy.tier_support_prior}). Repeating a strong result gives it more influence.</p>
+        </Fragment>
+      </ScoringFlipCard>
+    </div>
+    <div class="factor difficulty">
+      <ScoringFlipCard id="boss-tiers" label="Tier weight">
+        <span class="card-label">Tier weight</span>
+        <div class="tier-chart" aria-hidden="true">
+          {tiers.map(([tier, weight]) => <span style={`--bar-height:${weight / maxWeight * 2.1}rem`}><i></i>{tier}</span>)}
+        </div>
+        <p class="card-copy">Harder tiers carry more weight. M3 counts most.</p>
+        <Fragment slot="details">
+          <p>{tiers.map(([tier, weight]) => `${tier} × ${weight.toFixed(2)}`).join(" · ")}</p>
+          <p>If the boss has replays on a tier and this lineup has none, the lineup earns zero for that tier.</p>
+        </Fragment>
+      </ScoringFlipCard>
+    </div>
+  </div>
+
+  <div class="collector" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="ranking">
+    <strong>Lineup score</strong>
+    <div>
+      <b>Relative damage × support × tier weight</b>
+      <p>Add up those products, divide by the total weight of the tiers recorded for this boss in the window, then multiply by 100.</p>
+    </div>
+  </div>
+  <div class="split" aria-hidden="true"></div>
+
+  <div class="picks">
+    {choices.map(({ slot, label, rule, team }) => (
+      <div class:list={["pick", { alternate: slot === "ALTERNATE" }]}>
+        <div class="pick-rule">
+          <strong>{label}</strong>
+          <p>{rule}</p>
+        </div>
+        {team && <a class="team-example" href={`#${exampleBoss.toLowerCase()}-${slot.toLowerCase()}-team`}>
+          <img src={getReplayIconPath("bosses", exampleBoss)} width="36" height="36" loading="lazy" alt="" />
+          <span><b>{exampleBoss} · {team.team_archetype}</b><small>{team.replay_count} runs{team.evidence_window_days && ` · ${team.evidence_window_days} days`}</small></span>
+          {Number.isFinite(team.score) && <span class="team-score"><b>{team.score.toFixed(2)}</b><small>score</small></span>}
+        </a>}
+      </div>
+    ))}
+  </div>
+  <p class="fallback"><strong>Missing a pick?</strong> Look back {policy.fallback_window_days} days for the open slot. Keep an existing {policy.evidence_window_days}-day Meta. The Alternate still needs a different archetype. If no lineup qualifies, the slot stays empty.</p>
+</figure>
+
+<style>
+  .boss-flow {
+    --gold: #e8ca82;
+    --wire: #80754e;
+    --pulse: repeating-linear-gradient(to bottom, var(--wire) 0 9px, #f3d99b 9px 14px, var(--wire) 14px 25px);
+    --play: paused;
+    box-sizing: border-box;
+    max-width: 980px;
+    margin: 1.5rem auto;
+    padding: clamp(1rem, 2.5vw, 1.8rem);
+    border: 1px solid #504b37;
+    border-radius: 12px;
+    background: radial-gradient(ellipse at 50% 90%, #3d342433, transparent 70%), #151816;
+    color: #d8dcd4;
+  }
+  .boss-flow p { margin: 0; font-size: .85rem; line-height: 1.55; }
+  .flow-heading, .evidence, .ranking { display: flex; align-items: center; gap: 1.25rem; }
+  .flow-heading { justify-content: space-between; margin-bottom: 1.25rem; }
+  .flow-heading h3 { margin: 0 0 .35rem; color: #f1ead4; font-size: clamp(1.3rem, 3vw, 1.75rem); line-height: 1.25; }
+  .flow-heading p { color: #bfc6bc; }
+  .evidence { background: #202520; border: 1px solid #424a3e; border-radius: 8px; padding: .85rem 1rem; }
+  .sources { display: flex; flex-direction: column; gap: .35rem; border-right: 1px solid #495043; padding-right: 1rem; }
+  .sources span { display: inline-flex; align-items: center; gap: .5rem; color: #eee; font-size: .78rem; }
+  .sources img { width: 23px; height: 22px; object-fit: contain; }
+  .evidence strong, .ranking strong { color: var(--gold); font-size: 1.05rem; }
+  .evidence p { margin-top: .2rem; }
+  .factors, .collector { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: .85rem; }
+  .factor { text-align: center; display: grid; grid-template-rows: 24px 1fr; min-width: 0; }
+  .damage { --lane-color: #97c8df; }
+  .support { --lane-color: #a9cca3; }
+  .difficulty { --lane-color: #e2ba85; }
+  .factor::before, .collector i, .split::before, .split::after {
+    content: ""; justify-self: center; width: 2px;
+    background: var(--pulse);
+    background-size: 100% 25px;
+    animation: travel 2.2s linear infinite var(--play);
+  }
+  .boss-flow[data-moving="true"] { --play: running; }
+  @keyframes travel { to { background-position: 0 25px; } }
+  .card-label { display: block; font-size: .88rem; font-weight: 650; color: var(--lane-color); }
+  .metric { display: block; color: #f1f2eb; font-size: 2.2rem; line-height: 1; margin: .65rem 0; font-variant-numeric: tabular-nums; }
+  .metric span { font-size: 1.3rem; color: var(--lane-color); }
+  .boss-flow .card-copy { font-size: .8rem; color: #ced4c9; max-width: 28ch; margin: 0 auto; }
+  .tier-chart { height: 3.25rem; display: flex; justify-content: center; align-items: end; gap: .45rem; margin: .35rem 0; }
+  .tier-chart span { display: grid; gap: .2rem; color: #e5d3b9; font-size: .64rem; }
+  .tier-chart i { width: 1.3rem; height: var(--bar-height); border-radius: 3px 3px 0 0; background: linear-gradient(to top, #8e7451, var(--lane-color)); }
+  .collector { height: 38px; position: relative; }
+  .collector::after { content: ""; position: absolute; top: 50%; left: calc((100% - 1.7rem) / 6); right: calc((100% - 1.7rem) / 6); height: 1px; background: var(--wire); }
+  .collector i { height: 50%; }
+  .collector i:nth-child(2) { height: 100%; }
+  .ranking { justify-content: center; gap: .8rem 1.25rem; padding: .8rem 1.1rem; background: #2b291e; border: 1px solid #867445; border-radius: 8px; }
+  .ranking strong { flex-shrink: 0; }
+  .ranking b { color: #f0e8d1; font-size: .94rem; }
+  .ranking p { max-width: 70ch; margin-top: .2rem; }
+  .split { display: grid; grid-template-columns: repeat(2, 1fr); gap: .85rem; height: 24px; }
+  .picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+  .pick { --lane-color: var(--gold); display: grid; align-content: start; border: 1px solid #645b3f; border-top: 3px solid var(--lane-color); border-radius: 8px; background: #211f18; }
+  .pick.alternate { --lane-color: #bfccd5; background: #1b1f21; border-color: #535d64; border-top-color: var(--lane-color); }
+  .pick-rule { padding: .8rem 1rem; }
+  .pick-rule strong { color: var(--lane-color); font-size: 1.12rem; }
+  .pick-rule p { margin-top: .2rem; }
+  .team-example { display: flex; align-items: center; gap: .65rem; border-top: 1px solid #ffffff20; padding: .7rem 1rem; color: #e9ebe3; text-decoration: none; }
+  .team-example img { border-radius: 6px; object-fit: contain; background: #141514; }
+  .team-example b, .team-example small { display: block; }
+  .team-example b { font-size: .85rem; }
+  .team-example small { margin-top: .15rem; font-size: .7rem; color: #bfc4bc; }
+  .team-example:hover b, .team-example:focus-visible b { color: var(--lane-color); text-decoration: underline; }
+  .team-score { margin-left: auto; text-align: end; font-variant-numeric: tabular-nums; }
+  .team-score b { font-size: 1.05rem; color: var(--lane-color); }
+  .boss-flow .fallback { margin-top: 1rem; color: #c4c7bc; font-size: .8rem; }
+  .fallback strong { color: #e3d9b9; }
+  @media (prefers-reduced-motion: reduce) {
+    .factor::before, .collector i, .split::before, .split::after { animation: none; }
+  }
+  @media (max-width: 720px) {
+    .flow-heading { align-items: start; flex-wrap: wrap; gap: .7rem; }
+    .factors {
+      grid-template-columns: 1fr;
+      gap: .65rem;
+      margin-left: .55rem;
+      padding: .8rem 0 0 2px;
+      background: var(--pulse) left top / 2px 25px repeat-y;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .factors { animation: travel 2.2s linear infinite var(--play); }
+    }
+    .factor { grid-template-rows: auto; grid-template-columns: 15px 1fr; }
+    .factor::before { align-self: center; justify-self: stretch; height: 1px; width: auto; background: var(--wire); animation: none; }
+    .collector { display: block; height: 20px; margin-left: .55rem; border-left: 1px solid var(--wire); }
+    .collector i, .collector::after { display: none; }
+    .ranking { align-items: start; flex-direction: column; gap: .25rem; }
+    .boss-flow .card-copy { max-width: 42ch; }
+  }
+  @media (max-width: 520px) {
+    .evidence { align-items: start; flex-direction: column; gap: .6rem; }
+    .sources { flex-direction: row; gap: .85rem; border: 0; padding: 0; }
+    .picks { grid-template-columns: minmax(0, 1fr); gap: .65rem; margin-left: .55rem; padding-left: 15px; border-left: 1px solid var(--wire); }
+    .pick { position: relative; grid-template-columns: minmax(0, 1fr); }
+    .team-example { flex-wrap: wrap; }
+    .pick::before { content: ""; position: absolute; top: 50%; right: 100%; width: 16px; border-top: 1px solid var(--wire); }
+    .split { display: block; height: 16px; margin-left: .55rem; border-left: 1px solid var(--wire); }
+    .split::before, .split::after { display: none; }
+  }
+  @media (max-width: 360px) {
+    .team-example { gap: .4rem; padding: .65rem; }
+    .team-example img { width: 24px; height: 24px; }
+  }
+</style>

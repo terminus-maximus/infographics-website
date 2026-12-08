@@ -1,4 +1,5 @@
 ---
+import ScoringFlowMotion from '../ScoringFlowMotion.astro';
 import ModeLabel from './ModeLabel.astro';
 import ScoringFlipCard from './ScoringFlipCard.astro';
 const modes = [
@@ -23,7 +24,7 @@ const modes = [
       <p id="scoring-flow-title" class="flow-title">Four scores. Equal weight.</p>
       <p class="flow-instruction">Select a card marked Details to flip it over. Select it again to flip back.</p>
     </div>
-    <button class="motion-toggle" type="button" data-motion-toggle hidden>Pause animation</button>
+    <ScoringFlowMotion />
   </figcaption>
 
   <div class="flow-modes">
@@ -89,36 +90,12 @@ const modes = [
   <p class="flow-pending"><span class="pending-dot" aria-hidden="true"></span><span><b>Missing a score? Overall stays Pending.</b> A missing score never counts as zero.</span></p>
 </figure>
 
-<script>
-  document.querySelectorAll<HTMLElement>('[data-scoring-flow]').forEach(root => {
-    const toggle = root.querySelector<HTMLButtonElement>('[data-motion-toggle]')!;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let paused = reducedMotion.matches;
-    let visible = false;
-    const update = () => {
-      root.dataset.moving = String(!paused && visible && !document.hidden && !reducedMotion.matches);
-      toggle.textContent = paused ? 'Play animation' : 'Pause animation';
-      toggle.hidden = reducedMotion.matches;
-    };
-    toggle.addEventListener('click', () => { paused = !paused; update(); });
-    reducedMotion.addEventListener('change', () => { paused = reducedMotion.matches; update(); });
-    document.addEventListener('visibilitychange', update);
-    new IntersectionObserver(entries => {
-      visible = entries.some(entry => entry.isIntersecting);
-      update();
-    }).observe(root);
-    update();
-  });
-</script>
-
 <style>
   .scoring-flow { margin: 1.5rem auto 2rem; padding: 1.5rem; max-width: 980px; color: #e4e4de; border: 1px solid #494332; border-radius: 12px; background: radial-gradient(ellipse at 50% 100%, #3c331a40, transparent 65%), #141716; }
   .flow-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.6rem; }
   .flow-kicker { color: #cbb983; font-size: .68rem; letter-spacing: .13em; text-transform: uppercase; }
   .scoring-flow .flow-title { font-size: clamp(1.1rem, 2.3vw, 1.5rem); font-weight: 650; line-height: 1.3; color: #f4eedc; margin: .35rem 0 0; }
   .scoring-flow .flow-instruction { margin: .5rem 0 0; color: #bfc5b7; font-size: .75rem; }
-  .motion-toggle { flex-shrink: 0; border: 1px solid #585849; border-radius: 6px; background: #202420; color: #ddd8c8; font-size: .72rem; padding: .55rem .7rem; min-height: 44px; }
-  .motion-toggle:hover { border-color: #d4af37; color: #f5d76e; }
   .flow-modes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
   .flow-lane { min-width: 0; text-align: center; display: grid; grid-template-rows: auto 28px 1fr; }
   .scoring-flow .flow-evidence { display: flex; align-items: center; justify-content: center; min-height: 3.5rem; margin: 0; padding: .55rem; border: 1px solid #414740; border-radius: 7px; background: #202521; font-size: .75rem; line-height: 1.5; }
@@ -171,7 +148,6 @@ const modes = [
   }
   @media (max-width: 420px) {
     .flow-header { align-items: flex-start; flex-direction: column; gap: .7rem; }
-    .motion-toggle { font-size: .7rem; }
     .flow-rating :global(.hero-mode-label) { font-size: .75rem; --mode-token-size: 23px; }
     .flow-weight span { display: block; }
     .flow-evidence { font-size: .7rem; }
