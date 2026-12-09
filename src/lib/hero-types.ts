@@ -10,6 +10,7 @@ export type HeroReference = Omit<(typeof referenceData.heroes)[number], 'portrai
 };
 export interface Assessment {
   recommended_score: number | null;
+  kit_estimate?: number;
   display_score?: number | null;
   short_justification?: string;
   confidence?: string;

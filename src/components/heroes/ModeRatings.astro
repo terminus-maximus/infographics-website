@@ -21,8 +21,11 @@ const required = [...new Map(bonusGuides.map(guide=>[guide.url,guide])).values()
 const guideHref = (url:string) => url.replace(/^https:\/\/terminusmaximus\.com(?=\/)/,'');
 ---
 <div class:list={['mode-grid','hero-rating-grid',{'has-bonus':bonus > 0}]}>
-  {MODES.map(mode => { const rating=assessments[mode]; return <article class="mode-panel">
-    <Heading class="mode-title"><span class="mode-heading-label">{heroPortrait && <img class="mode-hero-portrait" src={heroPortrait.src} width={heroPortrait.width} height={heroPortrait.height} alt={heroPortrait.name} loading="lazy" />}<ModeLabel mode={mode} /></span> <strong>{mode === 'popularity' ? formatOverall(rating.recommended_score) : formatMode(rating.display_score ?? rating.recommended_score)}{rating.recommended_score !== null && <small> / 10</small>}</strong></Heading>
+  {MODES.map(mode => { const rating=assessments[mode];
+    const estimate = rating.recommended_score === null ? rating.kit_estimate : undefined;
+    return <article class="mode-panel">
+    <Heading class="mode-title"><span class="mode-heading-label">{heroPortrait && <img class="mode-hero-portrait" src={heroPortrait.src} width={heroPortrait.width} height={heroPortrait.height} alt={heroPortrait.name} loading="lazy" />}<ModeLabel mode={mode} /></span> <strong>{mode === 'popularity' ? formatOverall(rating.recommended_score) : formatMode(rating.display_score ?? estimate ?? rating.recommended_score)}{(rating.recommended_score !== null || estimate !== undefined) && <small> / 10</small>}</strong></Heading>
+    {estimate !== undefined && <span class="eyebrow">Kit estimate</span>}
     {showGauges && <RatingGauge value={rating.recommended_score} label={`${modeNames[mode]} Rating`} />}
     <p><ModeText text={explanations?.[mode] ?? (mode === 'popularity' ? popularityInsight(rating,popularityBenchmark) : rating.short_justification || 'Assessment pending.')} /></p>
   </article>; })}
