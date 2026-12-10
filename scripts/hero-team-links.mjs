@@ -5,7 +5,7 @@ import { visibleFlexOptions } from '../src/lib/guildWarsFlex.mjs';
 
 const normalize = value => value.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 // These Replay Library tokens differ from the LocalDatabase identity aliases.
-const replayAliases = {Vit:'admecDominus',Lhykis:'eldarLhykhis'};
+const replayAliases = {Vit:'admecDominus',Lhykis:'eldarLhykhis',Zap:'orksWeirdboy'};
 
 export function heroResolver(heroes) {
   const aliases = new Map();

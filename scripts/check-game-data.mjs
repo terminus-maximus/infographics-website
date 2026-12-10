@@ -51,7 +51,7 @@ const artwork = read('src/data/news/artwork.json');
 assert.equal(artwork.game_version, version);
 const replayArtwork = read('src/data/replay-library/game-artwork.json');
 assert.equal(replayArtwork.game_version, version);
-assert.equal(Object.keys(replayArtwork.icons).length, 51);
+assert.equal(Object.keys(replayArtwork.icons).length, 52);
 for (const asset of [...Object.values(artwork.icons), ...Object.values(artwork.clear_factions), ...Object.values(replayArtwork.icons)]) {
   assert.equal(createHash('sha256').update(readFileSync(`public${asset.src}`)).digest('hex'), asset.sha256);
 }

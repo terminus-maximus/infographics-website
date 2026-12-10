@@ -106,7 +106,7 @@ def main():
         with Image.open(src) as picture:
             encode(picture, '/images/heroes/' + hero['portrait'])
     replay_ids = {hero['shortName']: uid for uid, hero in campaign.items()}
-    replay_ids.update(Lhykis='eldarLhykhis', Nubari='astarEradicator', Vit='admecDominus')
+    replay_ids.update(Lhykis='eldarLhykhis', Nubari='astarEradicator', Vit='admecDominus', Zap='orksWeirdboy')
     replay_ids['Fabius Bile'] = 'lostaBile'
     replay_machines = {'Boudi': 'custoDreadnought', 'Exo': 'adeptExorcist', 'FF': 'blackForgefiend',
                        'Reanimator': 'necroReanimator', 'Biovore': 'tyranBiovore', 'PBC': 'deathCrawler',
