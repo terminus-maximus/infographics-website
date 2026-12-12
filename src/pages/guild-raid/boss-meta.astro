@@ -1,4 +1,9 @@
 ---
+import GuideOpening from '../../components/art/GuideOpening.astro';
+import { raidArt } from '../../lib/raidArt';
+import '../../styles/field-guides.css';
+import Viewer from '../../components/art/Viewer.astro';
+import Arrow from '../../components/art/Arrow.astro';
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import InfographicUpdated from "../../components/InfographicUpdated.astro";
@@ -24,179 +29,173 @@ const imageAlt = "November 2026 Guild Raid Boss Meta infographic with Meta and A
 >
   <Header />
 
-  <main>
-  <section class="hero">
-    <h1>{title}</h1>
-    <p>{description}</p>
-    <InfographicUpdated imageSrc={imageSrc} />
-  </section>
+  <main class="tm-guide tm-meta">
+    <GuideOpening title="Boss Meta Guide" prefix="Tacticus" kicker="Guild Raid" {...raidArt('Cawl')}>
+      <a slot="buttons" class="tm-button tm-primary" href="#boss-jump-nav"
+        data-ga4-nav-location="boss_meta_shortcut" data-ga4-nav-section="boss_chooser">Boss teams <Arrow /></a>
+      <a slot="buttons" class="tm-button" href={imageSrc} target="_blank" rel="noopener noreferrer"
+        data-tm-view data-ga4-infographic-open data-ga4-infographic-title={title}
+        data-ga4-link-source="cover"><Arrow zoom />Infographic</a>
+    </GuideOpening>
+    <Viewer />
+    <div class="tm-wrap tm-manual">
+      <div class="tm-reference">
+        <p class="tm-context-copy">{description}</p>
+        <InfographicUpdated imageSrc={imageSrc} />
+      </div>
 
-  <section class="infographic-section">
-    <div class="mobile-guide-actions">
-      <a
-        href="#boss-jump-nav"
-        data-ga4-nav-location="boss_meta_shortcut"
-        data-ga4-nav-section="boss_chooser"
-      >Jump to boss teams and replays</a>
-      <a
-        href={imageSrc}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-ga4-infographic-open
-        data-ga4-infographic-title={title}
-        data-ga4-link-source="mobile_top_link"
-      >Open full-size infographic</a>
+      <section class="infographic-section">
+        <a
+          href={imageSrc}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="image-link"
+          data-ga4-infographic-open
+          data-ga4-infographic-title={title}
+          data-ga4-link-source="image"
+        >
+          <img
+            src={webImageSrc || imageSrc}
+            alt={imageAlt}
+            class="infographic"
+            width="700"
+            height="394"
+            loading="lazy"
+          />
+        </a>
+
+        <p class="caption">
+          <a
+            href={imageSrc}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="caption-link"
+            data-ga4-infographic-open
+            data-ga4-infographic-title={title}
+            data-ga4-link-source="caption"
+          >
+            CLICK FULL-SIZE INFOGRAPHIC
+          </a>
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Boss Meta Guide Basics</h2>
+        <div class="markdown-content">
+          <div class="markdown-content">
+      <p>
+        This guide selects teams from the last 90 days of YouTube replays and main-boss Raidman recordings, with a wider window for bosses that lack recent evidence. Scores reflect those recorded runs; they do not adjust for differences in character investment or maps.
+      </p>
+
+      <ul>
+        <li><strong>⭐ Meta Team</strong> — The highest-scoring team under the current replay rules.</li>
+        <li><strong>🔄 Alternate Team</strong> — The highest-scoring eligible team from a different archetype. The same rule applies to every boss.</li>
+      </ul>
+
+      <p>
+        Every recommendation includes the exact five-character lineup, recommended Machine of War, summary performance statistics, and curated replay examples so you can study how the team plays.
+      </p>
+      </div>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2>Boss Meta Teams &amp; Replay Results</h2>
+        <p class="section-intro">
+          Explore the recommended Meta and Alternate team for each Guild Raid boss, including the selected lineup, analyzed performance, and curated replay examples.
+        </p>
+        <p class="section-intro">
+          Replay counts and damage statistics cover the looping stages: <strong>L4, L5, M1, M2 and M3</strong>.
+          Each card states its evidence window beside the replay count. Examples prioritize those stages, with L1–L3 replays from the same window filling available places. These extra examples do not affect the statistics.
+        </p>
+        <p class="hero-guide-note"><strong><a href="/heroes/">Hero Guides</a>:</strong> Select a hero’s name or portrait in a Meta or Alternate team summary for stats, abilities, traits and ratings.</p>
+        <BossMetaResults />
+      </section>
+
+      <section class="content-section" id="methodology">
+        <h2>Methodology & Results</h2>
+        <BossMetaScoringFlow />
+        <details class="scoring-rules">
+          <summary>Read the full scoring rules</summary>
+        <div class="markdown-content">
+          <div class="markdown-content">
+      <h3>How the Analysis Works</h3>
+
+      <p class="methodology-lead">
+        These recommendations use the <a href="/replay-library/">Replay Library</a>, combining reviewed YouTube videos and source-reported Raidman battle metadata across multiple raid seasons.
+      </p>
+
+      <p>
+        The analysis uses these recorded fields:
+      </p>
+
+      <ul>
+        <li>Boss</li>
+        <li>Difficulty Tier</li>
+        <li>Damage Dealt</li>
+        <li>Five-Hero Team Composition</li>
+        <li>Machine of War</li>
+        <li>Battle date for Raidman, upload date for YouTube</li>
+      </ul>
+
+      <p class="methodology-key-point">
+        The objective is not simply to identify the single highest damage replay, but to determine which complete teams consistently perform best in today's Guild Raid environment.
+      </p>
+
+      <h3>Start with Current Evidence</h3>
+      <p>
+        An exact team means five distinct heroes and one Machine of War. It needs at least two complete main-boss recordings from L4, L5, M1, M2 or M3 within the last 90 days. These are the stages that loop during a season. The newest complete qualifying source date anchors the analysis, so every team uses the same cutoff.
+      </p>
+      <p>
+        YouTube records use upload dates; Raidman records use battle dates. A recent upload does not necessarily show a recent battle. The full Replay Library retains older recordings even when they fall outside this guide’s ranking window.
+      </p>
+
+      <h3>Compare Damage Within Each Tier</h3>
+      <p>
+        Each replay’s damage is divided by the freshness-weighted median for the same boss and tier inside the evidence window. Its weight halves every 90 days. The team’s result for that tier is the weighted average of those relative-damage values.
+      </p>
+
+      <h3>Account for Thin or Older Evidence</h3>
+      <p>
+        A tier supported by one run should not carry the same influence as a tier with repeated recent results. Add the freshness weights for that exact team and tier, then calculate its support factor as <code>effective support / (effective support + 1.25)</code>. Two fresh-equivalent runs give about 62% of a tier’s weight. More runs increase that factor gradually; older runs contribute less.
+      </p>
+      <p>
+        Tier importance remains L4 1.25, L5 1.33, M1 1.42, M2 1.50 and M3 1.75. Multiply each tier’s relative-damage average by its support factor and importance, add the results, then divide by the total importance of the boss’s tiers observed in the same window. Missing team tiers contribute zero. Multiply by 100 for the displayed ranking score.
+      </p>
+
+      <h3>Select META and ALTERNATE Consistently</h3>
+      <p>
+        The highest-scoring eligible exact team becomes <strong>META</strong>. The highest-scoring eligible team from a different classified archetype becomes <strong>ALTERNATE</strong>. Equal scores are resolved by exact team identity. Every boss follows these rules, including Magnus; there are no named-team overrides.
+      </p>
+
+      <h3>Use a Wider Window When Needed</h3>
+      <p>
+        If recent evidence cannot fill a slot, the same calculation runs over 365 days. An existing 90-day META stays in place, and its fallback ALTERNATE must still come from a different archetype. Hive Tyrant and Tervigon currently use this wider window. The replay count shows the window used; if no team qualifies in either window, the slot stays empty.
+      </p>
+      <p>
+        Compare ranking scores within the same boss and evidence window.
+      </p>
+
+      <h3>Replay Examples and Damage Statistics</h3>
+      <p>
+        Each card shows up to ten matching examples from its selected evidence window. L4–M3 ranking examples come first, ordered by damage. L1–L3 examples fill any remaining places and help demonstrate positioning and execution; they never affect eligibility, rankings or statistics.
+      </p>
+      <p>
+        Replay counts, average damage and maximum damage cover all qualifying L4–M3 recordings for that exact team inside the card’s window. They are raw observations, separate from the ranking score. Every displayed example matches both the five heroes and the Machine of War.
+      </p>
+      <p class="methodology-closing">
+        The ranking score discounts limited evidence; it is not a predicted damage result or a confidence percentage. Raidman damage remains source-reported. Matching hashes across Raidman libraries count once, while possible overlap with YouTube footage remains unconfirmed. Replay counts do not establish independent players or independent battles. New evidence can change the selections when the guide is recalculated.
+      </p>
+      </div>
+        </div>
+        </details>
+        <p class="methodology-back-to-bosses">
+          <a href="#boss-jump-nav">↑ Back to Boss List</a>
+        </p>
+      </section>
+
+      <RecommendationSections />
     </div>
-    <a
-      href={imageSrc}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="image-link"
-      data-ga4-infographic-open
-      data-ga4-infographic-title={title}
-      data-ga4-link-source="image"
-    >
-      <img
-        src={webImageSrc || imageSrc}
-        alt={imageAlt}
-        class="infographic"
-        width="700"
-        height="394"
-        loading="lazy"
-      />
-    </a>
-
-    <p class="caption">
-      <a
-        href={imageSrc}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="caption-link"
-        data-ga4-infographic-open
-        data-ga4-infographic-title={title}
-        data-ga4-link-source="caption"
-      >
-        CLICK FULL-SIZE INFOGRAPHIC
-      </a>
-    </p>
-  </section>
-
-  <section class="content-section">
-    <h2>Boss Meta Guide Basics</h2>
-    <div class="markdown-content">
-      <div class="markdown-content">
-  <p>
-    This guide selects teams from the last 90 days of YouTube replays and main-boss Raidman recordings, with a wider window for bosses that lack recent evidence. Scores reflect those recorded runs; they do not adjust for differences in character investment or maps.
-  </p>
-
-  <ul>
-    <li><strong>⭐ Meta Team</strong> — The highest-scoring team under the current replay rules.</li>
-    <li><strong>🔄 Alternate Team</strong> — The highest-scoring eligible team from a different archetype. The same rule applies to every boss.</li>
-  </ul>
-
-  <p>
-    Every recommendation includes the exact five-character lineup, recommended Machine of War, summary performance statistics, and curated replay examples so you can study how the team plays.
-  </p>
-</div>
-    </div>
-  </section>
-
-  <section class="content-section">
-    <h2>Boss Meta Teams &amp; Replay Results</h2>
-    <p class="section-intro">
-      Explore the recommended Meta and Alternate team for each Guild Raid boss, including the selected lineup, analyzed performance, and curated replay examples.
-    </p>
-    <p class="section-intro">
-      Replay counts and damage statistics cover the looping stages: <strong>L4, L5, M1, M2 and M3</strong>.
-      Each card states its evidence window beside the replay count. Examples prioritize those stages, with L1–L3 replays from the same window filling available places. These extra examples do not affect the statistics.
-    </p>
-    <p class="hero-guide-note"><strong><a href="/heroes/">Hero Guides</a>:</strong> Select a hero’s name or portrait in a Meta or Alternate team summary for stats, abilities, traits and ratings.</p>
-    <BossMetaResults />
-  </section>
-
-  <section class="content-section" id="methodology">
-    <h2>Methodology & Results</h2>
-    <BossMetaScoringFlow />
-    <details class="scoring-rules">
-      <summary>Read the full scoring rules</summary>
-    <div class="markdown-content">
-      <div class="markdown-content">
-  <h3>How the Analysis Works</h3>
-
-  <p class="methodology-lead">
-    These recommendations use the <a href="/replay-library/">Replay Library</a>, combining reviewed YouTube videos and source-reported Raidman battle metadata across multiple raid seasons.
-  </p>
-
-  <p>
-    The analysis uses these recorded fields:
-  </p>
-
-  <ul>
-    <li>Boss</li>
-    <li>Difficulty Tier</li>
-    <li>Damage Dealt</li>
-    <li>Five-Hero Team Composition</li>
-    <li>Machine of War</li>
-    <li>Battle date for Raidman, upload date for YouTube</li>
-  </ul>
-
-  <p class="methodology-key-point">
-    The objective is not simply to identify the single highest damage replay, but to determine which complete teams consistently perform best in today's Guild Raid environment.
-  </p>
-
-  <h3>Start with Current Evidence</h3>
-  <p>
-    An exact team means five distinct heroes and one Machine of War. It needs at least two complete main-boss recordings from L4, L5, M1, M2 or M3 within the last 90 days. These are the stages that loop during a season. The newest complete qualifying source date anchors the analysis, so every team uses the same cutoff.
-  </p>
-  <p>
-    YouTube records use upload dates; Raidman records use battle dates. A recent upload does not necessarily show a recent battle. The full Replay Library retains older recordings even when they fall outside this guide’s ranking window.
-  </p>
-
-  <h3>Compare Damage Within Each Tier</h3>
-  <p>
-    Each replay’s damage is divided by the freshness-weighted median for the same boss and tier inside the evidence window. Its weight halves every 90 days. The team’s result for that tier is the weighted average of those relative-damage values.
-  </p>
-
-  <h3>Account for Thin or Older Evidence</h3>
-  <p>
-    A tier supported by one run should not carry the same influence as a tier with repeated recent results. Add the freshness weights for that exact team and tier, then calculate its support factor as <code>effective support / (effective support + 1.25)</code>. Two fresh-equivalent runs give about 62% of a tier’s weight. More runs increase that factor gradually; older runs contribute less.
-  </p>
-  <p>
-    Tier importance remains L4 1.25, L5 1.33, M1 1.42, M2 1.50 and M3 1.75. Multiply each tier’s relative-damage average by its support factor and importance, add the results, then divide by the total importance of the boss’s tiers observed in the same window. Missing team tiers contribute zero. Multiply by 100 for the displayed ranking score.
-  </p>
-
-  <h3>Select META and ALTERNATE Consistently</h3>
-  <p>
-    The highest-scoring eligible exact team becomes <strong>META</strong>. The highest-scoring eligible team from a different classified archetype becomes <strong>ALTERNATE</strong>. Equal scores are resolved by exact team identity. Every boss follows these rules, including Magnus; there are no named-team overrides.
-  </p>
-
-  <h3>Use a Wider Window When Needed</h3>
-  <p>
-    If recent evidence cannot fill a slot, the same calculation runs over 365 days. An existing 90-day META stays in place, and its fallback ALTERNATE must still come from a different archetype. Hive Tyrant and Tervigon currently use this wider window. The replay count shows the window used; if no team qualifies in either window, the slot stays empty.
-  </p>
-  <p>
-    Compare ranking scores within the same boss and evidence window.
-  </p>
-
-  <h3>Replay Examples and Damage Statistics</h3>
-  <p>
-    Each card shows up to ten matching examples from its selected evidence window. L4–M3 ranking examples come first, ordered by damage. L1–L3 examples fill any remaining places and help demonstrate positioning and execution; they never affect eligibility, rankings or statistics.
-  </p>
-  <p>
-    Replay counts, average damage and maximum damage cover all qualifying L4–M3 recordings for that exact team inside the card’s window. They are raw observations, separate from the ranking score. Every displayed example matches both the five heroes and the Machine of War.
-  </p>
-  <p class="methodology-closing">
-    The ranking score discounts limited evidence; it is not a predicted damage result or a confidence percentage. Raidman damage remains source-reported. Matching hashes across Raidman libraries count once, while possible overlap with YouTube footage remains unconfirmed. Replay counts do not establish independent players or independent battles. New evidence can change the selections when the guide is recalculated.
-  </p>
-</div>
-    </div>
-    </details>
-    <p class="methodology-back-to-bosses">
-      <a href="#boss-jump-nav">↑ Back to Boss List</a>
-    </p>
-  </section>
-
-  <RecommendationSections />
   </main>
 
   <Footer />
@@ -212,32 +211,9 @@ const imageAlt = "November 2026 Guild Raid Boss Meta infographic with Meta and A
     overflow-x: hidden;
   }
 
-  main {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2rem;
-  }
-
-  .hero {
-    text-align: center;
-    margin-bottom: 3rem;
-  }
-
-  .hero h1 {
-    font-size: clamp(2rem, 6vw, 3rem);
-    margin-bottom: 1rem;
-  }
-
-  .hero p,
   .section-intro {
     color: #cccccc;
     line-height: 1.6;
-  }
-
-  .hero p {
-    font-size: clamp(1rem, 2vw, 1.2rem);
-    max-width: 760px;
-    margin: 0 auto;
   }
 
   section {
@@ -258,10 +234,6 @@ const imageAlt = "November 2026 Guild Raid Boss Meta infographic with Meta and A
     margin-bottom: 1rem;
     padding-bottom: 0.5rem;
     border-bottom: 1px solid #333;
-  }
-
-  .mobile-guide-actions {
-    display: none;
   }
 
   .image-link {
@@ -495,13 +467,6 @@ const imageAlt = "November 2026 Guild Raid Boss Meta infographic with Meta and A
   }
 
   @media (max-width: 700px) {
-    main {
-      padding: 1.25rem;
-    }
-
-    .hero {
-      margin-bottom: 2rem;
-    }
 
     section {
       margin-bottom: 3rem;
@@ -510,22 +475,6 @@ const imageAlt = "November 2026 Guild Raid Boss Meta infographic with Meta and A
     .infographic-section,
     .content-section {
       padding: 1rem;
-    }
-
-    .mobile-guide-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .mobile-guide-actions a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      color: #d4af37;
-      font-weight: 700;
-      text-underline-offset: 0.18em;
     }
 
     .caption {

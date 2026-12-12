@@ -1,0 +1,315 @@
+/* A result keeps one row and the same links regardless of screen size.
+   Base the switch on the table's actual space, including inside raid details. */
+.tm-guide .table-wrap:has(> .replay-table) {
+  container: runs / inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.tm-guide .table-wrap .replay-table { min-width: 0; width: 100%; }
+.tm-guide .replay-table :is(th, td) { box-sizing: border-box; }
+.tm-guide .replay-table button:focus-visible,
+.tm-guide .replay-table .replay-cell-link:focus-visible {
+  outline: 2px solid var(--tm-gold);
+  outline-offset: -3px;
+  border-radius: 5px;
+}
+.tm-guide .table-wrap .replay-table td:nth-child(9) a {
+  max-width: 12rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.tm-guide .table-wrap .replay-table :is(td,th) > :is(a,span) {
+  padding-inline: 8px;
+}
+@container runs (max-width: 1100px) {
+  .tm-guide .table-wrap .replay-table {
+    display: block;
+    background: var(--tm-bg);
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+  }
+  .tm-guide .replay-table thead,
+  .tm-guide .replay-table tbody { display: block; width: 100%; }
+  .tm-guide .replay-table thead tr {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 1px;
+    background: var(--tm-edge);
+  }
+  .tm-guide .replay-table thead th {
+    box-sizing: border-box;
+    min-width: 0;
+    width: auto;
+    padding: 0;
+    border: 0;
+    color: var(--tm-copy);
+    letter-spacing: normal;
+    background: #1c1b19;
+  }
+  .tm-guide .replay-table thead th:nth-child(8) { display: none; }
+  .tm-guide .replay-table thead:not(:has(button)) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .tm-guide .replay-table th .sort-button {
+    box-sizing: border-box;
+    color: inherit;
+    text-transform: none;
+    letter-spacing: 0;
+    font: 500 13px/1.15 Lexend, sans-serif;
+    padding: 6px 2px;
+    display: flex;
+    justify-content: center;
+    min-height: 44px;
+    gap: 3px;
+    width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .tm-guide .replay-table .sort-button:after { min-width: 0; }
+  .tm-guide .replay-table button:is(:hover,[data-sort-direction="asc"],[data-sort-direction="desc"]) {
+    color: var(--tm-gold);
+    background: #332b1b;
+  }
+  .tm-guide .replay-table .sort-button[data-sort-direction="asc"]:after { content: '↑'; }
+  .tm-guide .replay-table .sort-button[data-sort-direction="desc"]:after { content: '↓'; }
+  .tm-guide .replay-table tbody {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+    background: #100f0d;
+    min-width: 0;
+  }
+  .tm-guide .replay-table tbody .replay-row {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(6,minmax(0,1fr));
+    grid-template-areas:
+      "boss boss boss tier damage damage"
+      "team team team map map map"
+      "line line line line line machine"
+      "creator creator creator creator date date"
+      "watch watch watch watch watch watch";
+    gap: 0 3px;
+    padding: 12px 12px 14px;
+    min-width: 0;
+    border-top: 1px solid #51452c;
+    background: #1b1a18;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 252px;
+  }
+  .tm-guide .replay-table tbody .replay-row.tier-divider-before { border-top: 2px solid var(--tm-brand); }
+  .tm-guide .table-wrap .replay-table tbody .replay-row td {
+    font-size: 13px;
+    font-weight: 450;
+    color: var(--tm-copy);
+    line-height: 1.32;
+    letter-spacing: 0;
+    padding: 0;
+    width: auto;
+    min-width: 0;
+    white-space: normal;
+    border: none;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+  .tm-guide .table-wrap .replay-table tr.replay-row td :is(.replay-cell-content,.replay-cell-link) {
+    box-sizing: border-box;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    min-height: 40px;
+    white-space: normal;
+    color: inherit;
+    padding: 0;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .tm-guide .replay-table .replay-row :is(.replay-icon-wrap,.map-preview-wrap) {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    gap: 7px;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0;
+  }
+  .tm-guide .replay-table tbody .replay-row :is(.replay-icon-wrap,.map-preview-wrap):after {
+    content: attr(data-icon-title);
+    display: inline;
+    width: auto;
+    box-sizing: border-box;
+    background: none;
+    color: inherit;
+    font: inherit;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    visibility: visible;
+    opacity: 1;
+    position: static;
+    transform: none;
+    pointer-events: none;
+  }
+  .tm-guide .replay-row :is(.replay-icon-wrap,.map-preview-wrap):has(> img[hidden]) .icon-fallback { display: none; }
+  .tm-guide .replay-table .replay-row .replay-icon {
+    display: block;
+    width: 30px;
+    height: 30px;
+    max-width: 100%;
+    object-fit: contain;
+    flex: none;
+  }
+  .tm-guide .replay-table .replay-row .replay-icon[hidden] { display: none; }
+  .tm-guide .table-wrap .replay-table .replay-row td:nth-child(1) { grid-area: boss; }
+  .tm-guide .table-wrap .replay-table .replay-row td:first-child .replay-icon-wrap {
+    color: var(--tm-fg);
+    font-weight: 650;
+    font-size: 14px;
+  }
+  .tm-guide .replay-table .replay-row td:nth-child(2) { grid-area: team; }
+  .tm-guide .replay-table .replay-row td:nth-child(3) { grid-area: damage; }
+  .tm-guide .replay-table .replay-row td:nth-child(4) { grid-area: tier; }
+  .tm-guide .replay-table .replay-row td:nth-child(5) { grid-area: map; }
+  .tm-guide .replay-table .replay-row td:nth-child(6) { grid-area: line; }
+  .tm-guide .replay-table .replay-row td:nth-child(7) { grid-area: machine; }
+  .tm-guide .replay-table .replay-row td:nth-child(8) { grid-area: watch; }
+  .tm-guide .replay-table .replay-row td:nth-child(9) { grid-area: creator; }
+  .tm-guide .replay-table .replay-row td:nth-child(10) { grid-area: date; }
+  .tm-guide .table-wrap .replay-table tr.replay-row td:is(:nth-child(3), :nth-child(5), :nth-child(10)) > :is(span,a) {
+    justify-content: flex-end;
+    text-align: right;
+  }
+  .tm-guide .table-wrap .replay-table tr.replay-row td:nth-child(3) > a {
+    color: var(--tm-gold);
+    font-size: clamp(17px,5.9cqi,22px);
+    font-weight: 760;
+    letter-spacing: -.04em;
+  }
+  .tm-guide .table-wrap .replay-table tr.replay-row td:nth-child(4) > a {
+    justify-content: center;
+    font-weight: 600;
+    color: var(--tm-fg);
+  }
+  .tm-guide .replay-table .map-preview-wrap { flex-direction: row-reverse; font-size: 12px; }
+  .tm-guide .replay-table .map-preview-wrap .map-preview {
+    left: auto;
+    right: 0;
+    top: 100%;
+    transform: none;
+  }
+  .tm-guide .table-wrap .replay-table tbody .replay-row td:is(:nth-child(6),:nth-child(7)) {
+    padding-block: 10px;
+    align-items: flex-start;
+    border-block: 1px solid var(--tm-edge);
+  }
+  .tm-guide .replay-table .hero-icons {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: start;
+    gap: 3px;
+    width: 100%;
+    min-width: 0;
+  }
+  .tm-guide .replay-table .replay-row td:is(:nth-child(6),:nth-child(7)) .replay-icon-wrap {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    font-size: 11px;
+    line-height: 1.15;
+    gap: 5px;
+  }
+  .tm-guide .replay-table .replay-row td:is(:nth-child(6),:nth-child(7)) .replay-icon {
+    width: min(100%,42px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .tm-guide .replay-table .replay-row td:nth-child(7) .replay-icon-wrap { color: var(--tm-gold); }
+  .tm-guide .table-wrap .replay-table tr.replay-row td:nth-child(8) > a {
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    background: #2e291e;
+    color: var(--tm-gold);
+    border: 1px solid #7c6838;
+  }
+  .tm-guide .replay-row td:nth-child(8) a:has(.youtube-logo):after { content: 'Watch on YouTube ↗'; }
+  .tm-guide .replay-row td:nth-child(8) a:has(.raidman-logo):after { content: 'Watch on Raidman ↗'; }
+  .tm-guide .table-wrap .replay-table tr.replay-row td:nth-child(8) > a:hover { background: #403521; }
+  .tm-guide .table-wrap .replay-table tr.replay-row td:nth-child(10) > a { font-size: 12px; color: var(--tm-muted); }
+}
+@container runs (min-width: 650px) and (max-width: 1100px) {
+  .tm-guide .replay-table thead tr { grid-template-columns: repeat(9,minmax(0,1fr)); }
+  .tm-guide .replay-table tbody { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@container runs (max-width: 293px) {
+  .tm-guide .replay-table tbody .replay-row { padding-inline: 8px; }
+  .tm-guide .table-wrap .replay-table .replay-row td:first-child .replay-icon-wrap { font-size: 13px; }
+  .tm-guide .replay-table .replay-row .replay-icon { width: 26px; height: 26px; }
+  .tm-guide .replay-table th .sort-button { font-size: 12px; }
+}
+
+/* The six subjects fit as two rows when a panel is itself nested in a guide. */
+@container runs (max-width: 322px) {
+  .tm-guide .replay-table tbody .replay-row {
+    grid-template-areas:
+      "boss boss boss tier damage damage"
+      "team team team map map map"
+      "line line line line line line"
+      "creator creator creator creator date date"
+      "watch watch watch watch watch watch";
+    contain-intrinsic-size: auto 342px;
+  }
+  .tm-guide .replay-table tbody tr .hero-icons {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    grid-auto-rows: 1fr;
+    gap: 8px;
+  }
+  .tm-guide .replay-table tbody tr .hero-icons:after {
+    content: '';
+    grid-area: 2 / 3;
+  }
+  .tm-guide .table-wrap .replay-table tbody .replay-row td:nth-child(7) {
+    grid-area: line;
+    align-self: end;
+    justify-self: end;
+    width: calc((100% - 16px) / 3);
+    height: calc(50% - 4px);
+    padding-top: 0;
+    border-top: none;
+  }
+  .tm-guide .replay-table .replay-row td:is(:nth-child(6),:nth-child(7)) .replay-icon-wrap {
+    font-size: 12px;
+  }
+  .tm-guide .table-wrap .replay-table tbody .replay-row td:is(:nth-child(6),:nth-child(7)) .replay-icon {
+    width: 36px;
+  }
+}
+@container runs (max-width: 1100px) {
+  .tm-guide .replay-table thead:has(button):before {
+    content: 'Sort by';
+    display: block;
+    color: var(--tm-muted);
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .04em;
+  }
+}

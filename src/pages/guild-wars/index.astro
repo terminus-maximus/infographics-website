@@ -1,4 +1,6 @@
 ---
+import GuideOpening from '../../components/art/GuideOpening.astro';
+import '../../styles/field-guides.css';
 import { thumbnailUrl } from '../../lib/imageMetadata';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
@@ -14,25 +16,32 @@ const guides = [
 ---
 <Layout title="Guild Wars | Terminus Maximus Infographics" description="Guild Wars guides for attack and defend teams, recorded results, and their most common counters." image={editorial.infographic.webp} url="/guild-wars/">
   <Header />
-  <main class="gw-guide">
-    <section class="hero"><h1>Guild Wars</h1><p>{editorial.landingIntro}</p></section>
-    <section aria-labelledby="guides-heading">
-      <h2 id="guides-heading">Guild Wars Guides</h2>
-      <div class="card-grid">
-        {guides.map(guide => <a class="card" href={guide.href}>
-          <div class="card-image-wrap"><img src={thumbnailUrl(guide.image.thumbnail)} width={guide.image.thumbnailWidth} height={guide.image.thumbnailHeight} alt={`${guide.title} preview`} /></div>
-          <h3>{guide.title}</h3><p>{guide.description}</p>
-        </a>)}
-      </div>
-    </section>
+  <main class="tm-guide tm-war">
+    <GuideOpening title="Guild Wars" kicker="Attack and defense" prefix="Tacticus" variant="feature" hero="blackAbaddon"
+      summary="Choose a team, check its results and see how other guilds counter it."
+      cta="Attack teams" target={guides[0].href}>
+      <a slot="buttons" class="tm-button" href={guides[1].href}>Defend teams</a>
+    </GuideOpening>
+    <div class="tm-wrap tm-manual gw-guide">
+      <section aria-labelledby="guides-heading">
+        <h2 id="guides-heading">Guild Wars Guides</h2>
+        <p class="tm-context-copy">{editorial.landingIntro}</p>
+        <div class="card-grid">
+          {guides.map(guide => <a class="card" href={guide.href}>
+            <div class="card-image-wrap"><img src={thumbnailUrl(guide.image.thumbnail)} width={guide.image.thumbnailWidth} height={guide.image.thumbnailHeight} alt={`${guide.title} preview`} /></div>
+            <h3>{guide.title}</h3><p>{guide.description}</p>
+          </a>)}
+        </div>
+      </section>
+    </div>
   </main>
   <Footer />
 </Layout>
 <style>
-  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 320px)); gap: 1.5rem; margin-bottom: 4rem; }
-  .card { background: #1e1e1e; border: 1px solid #333; border-radius: 12px; padding: 1.5rem; text-decoration: none; transition: border-color .2s ease; }
+  .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-bottom: 4rem; }
+  .card { background: #1e1e1e; border: 1px solid #333; border-radius: 12px; padding: 1rem; text-decoration: none; transition: border-color .2s ease; }
   .card:hover { border-color: #d4af37; }
-  .card-image-wrap { height: 120px; border: 1px solid #333; border-radius: 8px; background: #121212; overflow: hidden; }
+  .card-image-wrap { aspect-ratio: 16 / 9; border: 1px solid #333; border-radius: 8px; background: #121212; overflow: hidden; }
   .card img { width: 100%; height: 100%; object-fit: contain; object-position: top; display: block; }
   .card h3 { margin: 1rem 0 .5rem; }
   .card p { margin-bottom: 0; }

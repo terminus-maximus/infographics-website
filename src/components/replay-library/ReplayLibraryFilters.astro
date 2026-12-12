@@ -26,13 +26,17 @@ const sourceOptions = [
 <section class="content-section replay-library-panel replay-library-filters" aria-labelledby="replay-filters-heading">
   <h2 id="replay-filters-heading">Replay Filters</h2>
 
+  <noscript>
+    <p>Showing Avatar of Khaine replays in damage order. Enable JavaScript to filter or sort the library.</p>
+    <a class="tm-filter-link" href="#replay-results-heading">See Avatar replays ↓</a>
+  </noscript>
   <form class="filters-grid" data-replay-filters>
     <div class="filter-field choice-filter-field">
-      <span>Boss</span>
+      <span id="boss-filter-label">Boss</span>
       <button
         class="choice-toggle"
         type="button"
-        data-choice-toggle="boss"
+        data-choice-toggle="boss" aria-controls="boss-filter-menu"
         data-filter="boss"
         aria-expanded="false"
       >
@@ -41,7 +45,7 @@ const sourceOptions = [
           <span>{initialBoss}</span>
         </span> : <span class="choice-placeholder">All Bosses</span>}
       </button>
-      <div class="choice-menu" data-choice-menu="boss" hidden>
+      <div class="choice-menu" data-choice-menu="boss" id="boss-filter-menu" role="group" aria-labelledby="boss-filter-label" hidden>
         <button class="choice-option" type="button" data-choice-option="boss" data-value="">
           <span class="choice-icon choice-icon-empty" aria-hidden="true"></span>
           <span>All Bosses</span>
@@ -64,17 +68,17 @@ const sourceOptions = [
     </div>
 
     <div class="filter-field choice-filter-field">
-      <span>Team</span>
+      <span id="team-filter-label">Team</span>
       <button
         class="choice-toggle"
         type="button"
-        data-choice-toggle="team"
+        data-choice-toggle="team" aria-controls="team-filter-menu"
         data-filter="team"
         aria-expanded="false"
       >
         <span class="choice-placeholder">All Teams</span>
       </button>
-      <div class="choice-menu" data-choice-menu="team" hidden>
+      <div class="choice-menu" data-choice-menu="team" id="team-filter-menu" role="group" aria-labelledby="team-filter-label" hidden>
         <button class="choice-option" type="button" data-choice-option="team" data-value="">
           <span class="choice-icon choice-icon-empty" aria-hidden="true"></span>
           <span>All Teams</span>
@@ -97,11 +101,11 @@ const sourceOptions = [
     </div>
 
     <div class="filter-field choice-filter-field" data-dependent-filter hidden>
-      <span>Map</span>
+      <span id="map-filter-label">Map</span>
       <button
         class="choice-toggle"
         type="button"
-        data-choice-toggle="map"
+        data-choice-toggle="map" aria-controls="map-filter-menu"
         data-filter="map"
         aria-expanded="false"
         disabled
@@ -111,7 +115,7 @@ const sourceOptions = [
           <span>All Maps</span>
         </span>
       </button>
-      <div class="choice-menu" data-choice-menu="map" hidden>
+      <div class="choice-menu" data-choice-menu="map" id="map-filter-menu" role="group" aria-labelledby="map-filter-label" hidden>
         <button class="choice-option" type="button" data-choice-option="map" data-value="">
           <span class="choice-icon choice-icon-empty" aria-hidden="true"></span>
           <span>All Maps</span>
@@ -190,33 +194,33 @@ const sourceOptions = [
 
       <div class="more-filters-panel">
         <div class="filter-field hero-filter-field">
-          <span>Included Heroes</span>
+          <span id="includedHeroes-filter-label">Included Heroes</span>
           <button
             class="hero-dropdown-toggle"
             type="button"
-            data-hero-toggle="includedHeroes"
+            data-hero-toggle="includedHeroes" aria-controls="includedHeroes-filter-menu"
             aria-expanded="false"
             disabled
           >
             Select a Team first
           </button>
-          <div class="hero-dropdown-menu" data-hero-menu="includedHeroes" hidden>
+          <div class="hero-dropdown-menu" data-hero-menu="includedHeroes" id="includedHeroes-filter-menu" role="group" aria-labelledby="includedHeroes-filter-label" hidden>
             <p>Select a Team first</p>
           </div>
         </div>
 
         <div class="filter-field hero-filter-field">
-          <span>Excluded Heroes</span>
+          <span id="excludedHeroes-filter-label">Excluded Heroes</span>
           <button
             class="hero-dropdown-toggle"
             type="button"
-            data-hero-toggle="excludedHeroes"
+            data-hero-toggle="excludedHeroes" aria-controls="excludedHeroes-filter-menu"
             aria-expanded="false"
             disabled
           >
             Select a Team first
           </button>
-          <div class="hero-dropdown-menu" data-hero-menu="excludedHeroes" hidden>
+          <div class="hero-dropdown-menu" data-hero-menu="excludedHeroes" id="excludedHeroes-filter-menu" role="group" aria-labelledby="excludedHeroes-filter-label" hidden>
             <p>Select a Team first</p>
           </div>
         </div>
@@ -249,6 +253,7 @@ const sourceOptions = [
 
     <div class="filter-actions" aria-label="Replay Library filter actions">
       <button class="clear-filters-button" type="button" data-clear-filters>Clear Filters</button>
+      <a class="tm-filter-link" href="#replay-results-heading">Show results ↓</a>
     </div>
   </form>
 </section>
@@ -378,7 +383,7 @@ const sourceOptions = [
 
   .choice-option:hover,
   .choice-option:focus-visible,
-  .choice-option[aria-selected="true"] {
+  .choice-option[aria-pressed="true"] {
     background: #202020;
     color: #f5f5f5;
     outline: none;
@@ -414,12 +419,12 @@ const sourceOptions = [
     margin: 0;
   }
 
-  [data-choice-menu="map"] .choice-option {
+  [data-choice-menu="map" id="map-filter-menu" role="group" aria-labelledby="map-filter-label"] .choice-option {
     gap: 0.75rem;
     padding: 0.55rem 0.65rem;
   }
 
-  [data-choice-menu="map"] .choice-icon {
+  [data-choice-menu="map" id="map-filter-menu" role="group" aria-labelledby="map-filter-label"] .choice-icon {
     flex-basis: 112px;
     height: 112px;
     width: 112px;

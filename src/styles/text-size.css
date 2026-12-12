@@ -1,0 +1,197 @@
+/* Respond to the player's text size, including enlarged browser defaults. */
+main {
+  container: reading / inline-size;
+}
+@container reading (width < 30rem) {
+  main .stat-controls .stat-picker-control {
+    min-width: min(100%, 15rem);
+  }
+  main .stat-picker fieldset {
+    min-width: 0;
+  }
+  main .stat-controls .stat-picker summary {
+    flex-wrap: wrap;
+  }
+  main .stat-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  main :where(div, h2, h3, h4, p, li, a, summary, button, label, dt, dd, article) {
+    overflow-wrap: anywhere;
+  }
+  main
+    :is(
+      .attack-facts,
+      .weapon-damage,
+      .checkout-steps,
+      .checkout-product-price,
+      .mow-profile .ability-panel label
+    ) {
+    flex-wrap: wrap;
+  }
+  main .news-page.skull-page .skull-hero-row .skull-ratings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-column: 1/-1;
+  }
+  main .checkout-steps :is(span, b) {
+    white-space: normal;
+  }
+  main .checkout-product-price {
+    white-space: normal;
+  }
+  main .tm-manual .picks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  main .tm-manual :is(.library-totals, .boss-links) :is(span, small, dd, dt) {
+    white-space: normal;
+  }
+  main .tm-manual .checkout-steps {
+    gap: 1rem;
+  }
+}
+@container reading (width < 20rem) {
+  main :is(.disclosure-stack, .recommendation-grid, .combat-grid, .summary-teams, .reference-values) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  main
+    :is(
+      .recommendation-card,
+      .stat-picker,
+      .combat-card,
+      .disclosure-stack > details,
+      .team-choice,
+      .team-choice-label,
+      .machine-rating,
+      .guide-switch
+    ) {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  main
+    :is(
+      .team-choice-label,
+      .guide-switch,
+      .sources,
+      .machine-rating,
+      .card-rating,
+      .replay-examples-disclosure summary,
+      .track-selector,
+      .hero-mode-label,
+      .combat-card h3
+    ) {
+    flex-wrap: wrap;
+  }
+  main .guide-switch {
+    border-radius: 12px;
+  }
+  main .guide-switch > * {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+  main .boss-row > summary .summary-teams {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  main .team-summary-topline .team-choice {
+    width: 100%;
+  }
+  main .team-summary .team-lineup {
+    flex-wrap: wrap;
+  }
+  main .lre-planner .requirement {
+    flex-wrap: wrap;
+  }
+  main .lre-planner .track-selector[data-interactive] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  main .combat-grid .combat-card {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  main
+    :is(
+      .statistics-grid,
+      .guide-panel .hero-grid,
+      .guide-panel .required-grid,
+      .guide-panel .hero-card,
+      .guide-panel .character-stat
+    ) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  main .statistics-grid .stat-card {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  main
+    :is(
+      .guide-disclosure summary,
+      .summary-portraits,
+      .machine-guide-link,
+      .guide-panel .hero-card,
+      .statistics-grid .stat-card
+    ) {
+    flex-wrap: wrap;
+  }
+  main .guide-panel .hero-guide-card > header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+  main .guide-disclosure .summary-portraits img {
+    width: 30px;
+    height: 30px;
+  }
+  main .machine-guide-link .rating-stars {
+    font-size: 1em;
+  }
+  main .statistics-grid .character-stat {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  main .statistics-grid .character-stat > img {
+    width: 58px;
+    height: 58px;
+  }
+  main .clear-filters {
+    box-sizing: border-box;
+    max-width: 100%;
+    white-space: normal;
+  }
+  main .statistics-grid .character-stat > :last-child {
+    grid-column: 1/-1;
+  }
+}
+/* Wide campaign tables must account for the size of their labels. */
+@media (min-width: 851px) {
+  @container reading (width < 50rem) {
+    main.tm-guide .stage-table .stage-row > summary,
+    main.tm-guide .stage-table .table-header {
+      grid-template-columns: 2.4rem 6.3rem 4rem 7.5rem minmax(0, 1fr);
+    }
+    main.tm-guide .stage-table .stage-row > summary > span,
+    main.tm-guide .stage-table .table-header span,
+    main.tm-guide .stage-table .stage-row .stage-number {
+      padding-inline: 0.3rem;
+    }
+    main.tm-guide .stage-table .stage-row .supporting-characters {
+      flex-wrap: wrap;
+    }
+    main.tm-guide .stage-table .table-header span {
+      overflow-wrap: anywhere;
+    }
+    main.tm-guide .statistics-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+@container reading (width < 20rem) {
+  main.tm-guide .stage-table .stage-row > summary {
+    grid-template-columns: 30px auto minmax(2em, 1fr);
+  }
+  main.tm-guide .stage-table .stage-row[data-stage-row] > summary .replay-count {
+    grid-column: 2 / -1;
+    text-align: left;
+    font-size: max(0.65rem, 13px);
+  }
+  main.tm-guide .stage-table .stage-row[data-stage-row] > summary .expand-indicator {
+    grid-row: 1 / 4;
+  }
+}

@@ -1,4 +1,7 @@
 ---
+import GuideOpening from '../../components/art/GuideOpening.astro';
+import { raidArt } from '../../lib/raidArt';
+import '../../styles/field-guides.css';
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
@@ -31,121 +34,114 @@ const teamIconMap = Object.fromEntries(
 >
   <Header />
 
-  <main>
-    <section class="hero">
-      <img
-        src="/images/web/ReplayLibraryBanner.webp"
-        alt="Replay Library"
-        width="1200"
-        height="592"
-        class="hero-image"
+  <main class="tm-guide tm-library">
+    <GuideOpening title="Replay Library" prefix="Guild Raid" kicker={`${replayLibraryData.replays.length.toLocaleString('en-US')} replays`}
+      {...raidArt('Avatar')} cta="Filter replays" target="#replay-filters-heading">
+      <a slot="buttons" class="tm-button" href="#replay-results-heading">See results</a>
+    </GuideOpening>
+    <div class="tm-wrap tm-manual">
+      <ReplayOverview />
+      <ReplayStatistics replays={initialReplays} />
+      <ReplayLibraryFilters
+        bosses={replayLibraryData.bosses}
+        teams={replayLibraryData.teams}
+        tiers={replayLibraryData.tiers}
+        initialBoss={defaultBoss}
       />
-      <h1>{title}</h1>
-      <p class="hero-tagline">{description}</p>
-    </section>
+      <ReplayResultsTable replays={initialReplays} teamIconMap={teamIconMap} initialBoss={defaultBoss} />
 
-    <ReplayOverview />
-    <ReplayStatistics replays={initialReplays} />
-    <ReplayLibraryFilters
-      bosses={replayLibraryData.bosses}
-      teams={replayLibraryData.teams}
-      tiers={replayLibraryData.tiers}
-      initialBoss={defaultBoss}
-    />
-    <ReplayResultsTable replays={initialReplays} teamIconMap={teamIconMap} initialBoss={defaultBoss} />
+      <section class="content-section replay-library-copy" aria-labelledby="about-replay-library-heading">
+        <h2 id="about-replay-library-heading">About the Replay Library</h2>
 
-    <section class="content-section replay-library-copy" aria-labelledby="about-replay-library-heading">
-      <h2 id="about-replay-library-heading">About the Replay Library</h2>
+        <p>
+          The Replay Library brings together main-boss Guild Raid videos from YouTube and recorded battles from Raidman’s public libraries. Side-boss encounters are not included.
+          Each replay is cataloged by Boss, Map, Tier, Damage, Team Archetype, full Hero lineup, Machine of War, and Creator or Player.
+        </p>
 
-      <p>
-        The Replay Library brings together main-boss Guild Raid videos from YouTube and recorded battles from Raidman’s public libraries. Side-boss encounters are not included.
-        Each replay is cataloged by Boss, Map, Tier, Damage, Team Archetype, full Hero lineup, Machine of War, and Creator or Player.
-      </p>
+        <p>
+          <strong>The goal is simple:</strong> help you find replays that are relevant to the team you actually want to use.
+        </p>
 
-      <p>
-        <strong>The goal is simple:</strong> help you find replays that are relevant to the team you actually want to use.
-      </p>
+        <h3>How to Use the Replay Library</h3>
 
-      <h3>How to Use the Replay Library</h3>
+        <p>
+          Avatar is selected by default. Choose another <strong>Boss</strong>, or select <strong>All Bosses</strong> to search across the library. Use the additional filters to narrow the results by:
+        </p>
 
-      <p>
-        Avatar is selected by default. Choose another <strong>Boss</strong>, or select <strong>All Bosses</strong> to search across the library. Use the additional filters to narrow the results by:
-      </p>
+        <ul>
+          <li><strong>Boss</strong> to find replays against a specific Guild Raid Boss.</li>
+          <li><strong>Team</strong> to focus on an archetype such as Neuro, AdMech, or Laviscus.</li>
+          <li><strong>Map</strong> to find runs for a specific Boss map</li>
+            <li><strong>Tier</strong> to select one or more difficulty tiers.</li>
+          <li><strong>Included Heroes</strong> to find replays using specific characters.</li>
+          <li><strong>Excluded Heroes</strong> to find alternatives when you are missing a character.</li>
+        </ul>
 
-      <ul>
-        <li><strong>Boss</strong> to find replays against a specific Guild Raid Boss.</li>
-        <li><strong>Team</strong> to focus on an archetype such as Neuro, AdMech, or Laviscus.</li>
-        <li><strong>Map</strong> to find runs for a specific Boss map</li>
-          <li><strong>Tier</strong> to select one or more difficulty tiers.</li>
-        <li><strong>Included Heroes</strong> to find replays using specific characters.</li>
-        <li><strong>Excluded Heroes</strong> to find alternatives when you are missing a character.</li>
-      </ul>
+        <p>
+          The statistics update with your filters. The highest damage appears first. Use Source to choose a collection, then open a replay on YouTube or Raidman using its source link.
+        </p>
 
-      <p>
-        The statistics above the results update with your filters, while the replay table is sorted by damage. Click any
-        result to open the original YouTube video or Raidman battle viewer. Use Source to show either collection.
-      </p>
+        <h3>Find Replays for the Team You Actually Have</h3>
 
-      <h3>Find Replays for the Team You Actually Have</h3>
+        <p>The most useful question this library can answer is not always, "What is the best team?"</p>
 
-      <p>The most useful question this library can answer is not always, "What is the best team?"</p>
+        <p>Often, the better question is:</p>
 
-      <p>Often, the better question is:</p>
+        <p><strong>"Given the characters I have, what real replays can I watch?"</strong></p>
 
-      <p><strong>"Given the characters I have, what real replays can I watch?"</strong></p>
+        <p>
+          A top-performing team may include a character you have not unlocked or invested in. Use the Included and Excluded
+          Hero filters to find alternate lineups built around your roster.
+        </p>
 
-      <p>
-        A top-performing team may include a character you have not unlocked or invested in. Use the Included and Excluded
-        Hero filters to find alternate lineups built around your roster.
-      </p>
+        <p>
+          The library does not promise that every lineup is optimal. It gives you evidence: real teams, real damage results,
+          and a direct path to watch how each run was played.
+        </p>
 
-      <p>
-        The library does not promise that every lineup is optimal. It gives you evidence: real teams, real damage results,
-        and a direct path to watch how each run was played.
-      </p>
+        <h3>How the Library Was Built</h3>
 
-      <h3>How the Library Was Built</h3>
+        <p>
+          The Replay Library began as a personal analytics project for studying Guild Raid teams and understanding how the
+          meta changes over time.
+        </p>
 
-      <p>
-        The Replay Library began as a personal analytics project for studying Guild Raid teams and understanding how the
-        meta changes over time.
-      </p>
+        <p>
+          Public Guild Raid videos from selected YouTube creators are collected, reviewed, and cataloged. The workflow
+          combines simple automation with human review: coding scripts help find replay candidates, organize
+          data, and prepare website files, while YouTube rows follow the existing review workflow. Raidman entries use the source’s reported battle metadata. Unmatched team compositions remain labeled Unclassified.
+        </p>
 
-      <p>
-        Public Guild Raid videos from selected YouTube creators are collected, reviewed, and cataloged. The workflow
-        combines simple automation with human review: coding scripts help find replay candidates, organize
-        data, and prepare website files, while YouTube rows follow the existing review workflow. Raidman entries use the source’s reported battle metadata. Unmatched team compositions remain labeled Unclassified.
-      </p>
+        <p>
+          Dates mean upload date for YouTube and recorded battle date for Raidman; hovering over a date identifies which it is. Raidman damage is source-reported. Identical Raidman hashes shared across libraries are counted once; possible overlap with YouTube footage is not automatically removed.
+        </p>
+        <p>
+          The same dataset also supports Boss Meta analysis, team comparisons, character usage, alternate lineup discovery,
+          and future trend analysis.
+        </p>
 
-      <p>
-        Dates mean upload date for YouTube and recorded battle date for Raidman; hovering over a date identifies which it is. Raidman damage is source-reported. Identical Raidman hashes shared across libraries are counted once; possible overlap with YouTube footage is not automatically removed.
-      </p>
-      <p>
-        The same dataset also supports Boss Meta analysis, team comparisons, character usage, alternate lineup discovery,
-        and future trend analysis.
-      </p>
+        <h3>Built From Community Replays</h3>
+        <p>Raidman sources: <a href="https://tacticus-raidman.com/public/library/shattered-legions" target="_blank" rel="noopener noreferrer">Shattered Legions</a>, <a href="https://tacticus-raidman.com/public/library/iron-forks" target="_blank" rel="noopener noreferrer">Iron Forks</a>, and the <a href="https://tacticus-raidman.com/public/library/public-library" target="_blank" rel="noopener noreferrer">Public Library</a>.</p>
 
-      <h3>Built From Community Replays</h3>
-      <p>Raidman sources: <a href="https://tacticus-raidman.com/public/library/shattered-legions" target="_blank" rel="noopener noreferrer">Shattered Legions</a>, <a href="https://tacticus-raidman.com/public/library/iron-forks" target="_blank" rel="noopener noreferrer">Iron Forks</a>, and the <a href="https://tacticus-raidman.com/public/library/public-library" target="_blank" rel="noopener noreferrer">Public Library</a>.</p>
+        <p>
+          The Replay Library is possible because Tacticus creators take the time to record and publish their Guild Raid runs.
+        </p>
 
-      <p>
-        The Replay Library is possible because Tacticus creators take the time to record and publish their Guild Raid runs.
-      </p>
+        <p>
+          The videos and battle recordings remain on their original platforms and are never rehosted here. Every result links directly to
+          its original YouTube video or Raidman replay, making strong runs easier to discover and helping more players learn from the creators
+          who produced them.
+        </p>
 
-      <p>
-        The videos and battle recordings remain on their original platforms and are never rehosted here. Every result links directly to
-        its original YouTube video or Raidman replay, making strong runs easier to discover and helping more players learn from the creators
-        who produced them.
-      </p>
-
-      <p>
-        As the library grows, the goal is to build a deeper evidence base for Guild Raid strategy across Bosses, Maps,
-        Tiers, and roster variations. More replays, creators, and analysis will be added over time.
-      </p>
-    </section>
+        <p>
+          As the library grows, the goal is to build a deeper evidence base for Guild Raid strategy across Bosses, Maps,
+          Tiers, and roster variations. More replays, creators, and analysis will be added over time.
+        </p>
+      </section>
 
 
-    <RecommendationSections />
+      <RecommendationSections />
+    </div>
   </main>
 
   <script is:inline define:vars={{ replayLibraryData, teamIconMap, defaultBoss }}>
@@ -432,11 +428,12 @@ const teamIconMap = Object.fromEntries(
         : value || placeholder;
 
       choiceToggles[filterName].innerHTML = selectedChoiceHtml(filterName, value, placeholder, label);
-      if (filterName === "source") choiceToggles.source.setAttribute("aria-label", `Source: ${label}`);
+      const names = { source: "Source", map: "Map", team: "Team", boss: "Boss" };
+      choiceToggles[filterName].setAttribute("aria-label", `${names[filterName]}: ${label}`);
       choiceMenus[filterName]
         .querySelectorAll("[data-choice-option]")
         .forEach((option) => {
-          option.setAttribute("aria-selected", String(option.dataset.value === value));
+          option.setAttribute("aria-pressed", String(option.dataset.value === value));
         });
     };
 
@@ -510,6 +507,17 @@ const teamIconMap = Object.fromEntries(
       heroToggles[filterName].disabled = !team;
       heroToggles[filterName].textContent = getHeroToggleText(team, selectedSet.size);
 
+      const group = filterName === "includedHeroes" ? "Included Heroes" : "Excluded Heroes";
+      heroToggles[filterName].setAttribute("aria-label", `${group}: ${heroToggles[filterName].textContent}`);
+      // A team has a stable roster. Keep its checkboxes, scroll and focus during multi-select.
+      const menu = heroMenus[filterName];
+      if (menu.dataset.team === team) {
+        menu.querySelectorAll("[data-hero-checkbox]").forEach((item) => {
+          item.checked = selectedSet.has(item.value);
+        });
+        return;
+      }
+      menu.dataset.team = team;
       if (!team) {
         heroMenus[filterName].innerHTML = "<p>Select a Team first</p>";
         closeHeroMenu(filterName);
@@ -634,6 +642,8 @@ const teamIconMap = Object.fromEntries(
         : null;
 
       statElements.matchingReplays.textContent = count.toLocaleString();
+      const label = document.querySelector("[data-match-label]");
+      if (label) label.textContent = `${count.toLocaleString()} matching replay${count === 1 ? "" : "s"}`;
       statElements.highestDamage.textContent = highestReplay ? highestReplay.damageLabel : "-";
       statElements.averageDamage.textContent = count ? formatDamage(averageDamage) : "-";
       statElements.newestVideo.textContent = newestReplay?.publishedAtLabel || "-";
@@ -693,7 +703,7 @@ const teamIconMap = Object.fromEntries(
       const src = escapeHtml(getReplayIconPath("maps", map));
 
       return `
-        <span class="map-preview-wrap">
+        <span class="map-preview-wrap" data-icon-title="${safeMap}">
           <img
             class="replay-icon map-icon"
             src="${src}"
@@ -723,7 +733,7 @@ const teamIconMap = Object.fromEntries(
         class="replay-row"
         data-replay-url="${escapeHtml(replay.videoUrl)}"
       >
-        ${plainCell(iconHtml("bosses", replay.boss, replay.boss, "labeled-icon-wrap"))}
+        ${plainCell(iconHtml("bosses", replay.boss, replay.bossLongName || replay.boss, "labeled-icon-wrap"))}
         ${plainCell(teamIconHtml(replay.team))}
         ${linkedCell(replay, escapeHtml(replay.damageLabel))}
         ${linkedCell(replay, escapeHtml(replay.tier))}
@@ -906,16 +916,9 @@ const teamIconMap = Object.fromEntries(
 
       closeAllChoiceMenus();
       render({ syncUrl: true });
+      choiceToggles[filterName].focus({ preventScroll: true });
     });
 
-    ["tier", "source"].forEach((filterName) => {
-      choiceMenus[filterName].parentElement.addEventListener("keydown", (event) => {
-        if (event.key !== "Escape" || choiceMenus[filterName].hidden) return;
-        event.preventDefault();
-        closeChoiceMenu(filterName);
-        choiceToggles[filterName].focus();
-      });
-    });
 
     sortButtons.forEach((button) => {
       button.addEventListener("click", () => {
@@ -958,6 +961,17 @@ const teamIconMap = Object.fromEntries(
       render();
     });
 
+    // Touch browsers can leave focus on the document after a button tap.
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || document.querySelector("dialog[open]")) return;
+      const toggle = form.querySelector('button[aria-expanded="true"]');
+      if (!toggle || event.defaultPrevented) return;
+      event.preventDefault();
+      closeAllChoiceMenus();
+      Object.keys(heroMenus).forEach(closeHeroMenu);
+      toggle.focus();
+    });
+
     document.addEventListener("click", (event) => {
       if (event.target.closest(".hero-filter-field") || event.target.closest(".choice-filter-field")) return;
       Object.keys(heroMenus).forEach(closeHeroMenu);
@@ -978,39 +992,6 @@ const teamIconMap = Object.fromEntries(
     font-family: 'Lexend', sans-serif;
     margin: 0;
     overflow-x: hidden;
-  }
-
-  main {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2rem;
-  }
-
-  .hero {
-    text-align: center;
-    margin-bottom: 3rem;
-  }
-
-  .hero-image {
-    width: 100%;
-    max-width: 720px;
-    height: auto;
-    border-radius: 8px;
-    display: block;
-    margin: 0 auto 1.5rem auto;
-  }
-
-  .hero h1 {
-    font-size: clamp(2rem, 6vw, 3rem);
-    margin: 0 0 0.75rem;
-  }
-
-  .hero-tagline {
-    color: #cccccc;
-    font-size: clamp(1rem, 2vw, 1.2rem);
-    line-height: 1.6;
-    max-width: 780px;
-    margin: 0 auto;
   }
 
   section {
@@ -1299,7 +1280,7 @@ const teamIconMap = Object.fromEntries(
 
   :global(.choice-option:hover),
   :global(.choice-option:focus-visible),
-  :global(.choice-option[aria-selected="true"]) {
+  :global(.choice-option[aria-pressed="true"]) {
     background: #202020;
     color: #f5f5f5;
     outline: none;
@@ -1830,13 +1811,6 @@ const teamIconMap = Object.fromEntries(
   }
 
   @media (max-width: 700px) {
-    main {
-      padding: 1.25rem;
-    }
-
-    .hero {
-      margin-bottom: 2rem;
-    }
 
     section {
       margin-bottom: 3rem;

@@ -13,8 +13,7 @@ const allowSwap = defense || core.length === 5;
     <p class="table-intro">Exact five heroes + recorded MoW. {allowSwap ? 'Includes single-hero swaps.' : 'Every core hero is required.'} Minimum 10 attempts.</p>
     {evidence.rows.length ? <>
       <p class="table-count">{evidence.total > 10 ? `Top 10 of ${number(evidence.total)} qualifying combinations.` : `${number(evidence.total)} qualifying ${evidence.total === 1 ? 'combination' : 'combinations'}.`} Sorted by highest {rateLabel.toLowerCase()}. <span class="limited-sample">Limited sample</span>: fewer than 20 attempts.</p>
-      <p class="table-hint">Scroll across to see all results →</p>
-      <div class="table-scroll" tabindex="0" role="region" aria-label={`${title} observed ${defense ? 'defenses' : 'teams'}, horizontally scrollable`}>
+      <div class="table-scroll" tabindex="0" role="region" aria-label={`${title} observed ${defense ? 'defenses' : 'teams'}`}>
         <table>
           <caption>{title}: observed {defense ? 'defenses' : 'teams'}, highest {rateLabel.toLowerCase()} first</caption>
           <thead><tr><th scope="col">Complete Team</th><th scope="col">{rateLabel} ↓</th><th scope="col">{defense ? 'Holds' : 'Wins'} / Attempts</th></tr></thead>
@@ -24,8 +23,8 @@ const allowSwap = defense || core.length === 5;
             const ordered = [...core.filter(id => row.team.includes(id)), ...added];
             return <tr>
               <th scope="row"><div class="lineup">{ordered.map(id => <UnitPortrait id={id} compact core={core.includes(id)} registry={registry} linkToGuide={linkHeroes} />)}<UnitPortrait id={row.mow} compact registry={registry} /></div>{removed.length === 1 && <p class="swap-note">Swap: {linkHeroes ? <a href={heroHrefById(removed[0])} title={`${registry[removed[0]].name} Hero Guide`} data-hero-guide-link>{registry[removed[0]].name}</a> : registry[removed[0]].name} → {added.map((id, index) => <>{index > 0 && ', '}{linkHeroes ? <a href={heroHrefById(id)} title={`${registry[id].name} Hero Guide`} data-hero-guide-link>{registry[id].name}</a> : registry[id].name}</>)}</p>}</th>
-              <td><strong>{percent(row.rate)}</strong>{row.limited && <span class="limited-sample">Limited sample</span>}</td>
-              <td>{ratio(row.wins, row.attempts)}</td>
+              <td><span class="field-name" aria-hidden="true">{rateLabel}</span><strong>{percent(row.rate)}</strong>{row.limited && <span class="limited-sample">Limited sample</span>}</td>
+              <td><span class="field-name" aria-hidden="true">{defense ? 'Holds' : 'Wins'} / Attempts</span>{ratio(row.wins, row.attempts)}</td>
             </tr>;
           })}</tbody>
         </table>

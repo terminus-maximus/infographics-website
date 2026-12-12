@@ -1,0 +1,179 @@
+@import './replay-cards.css';
+
+/* The artwork introduces the section. Keep the working area quiet and compact. */
+.tm-guide :is(.tm-reference, .war-intro, .news-page .news-hero) {
+  text-align: left;
+  margin: 0 0 22px;
+  max-width: 850px;
+}
+.tm-guide .tm-cover .tm-copy > time {
+  display: block;
+  line-height: 1.45;
+  color: var(--tm-fg);
+  font-size: 17px;
+}
+main.tm-guide :is(.tm-reference,.war-intro,.news-hero) .last-updated {
+  margin: 5px 0 !important;
+  font-size: 13px !important;
+  color: var(--tm-muted) !important;
+}
+.tm-guide:is(.tm-meta,.tm-archive,.tm-seasons,.tm-press,.tm-war,.tm-library) .tm-manual {
+  margin-top: 24px;
+  box-sizing: border-box;
+}
+.tm-guide .tm-manual :is(.guide-controls, .panel, .news-panel, .archive-section, .season-team, .boss-card, .stat-card) {
+  background: var(--tm-surface);
+  border-color: var(--tm-edge);
+}
+.tm-guide .tm-manual :is(.tm-context-copy, .news-hero > p, .war-intro p, .replay-library-panel > p) {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--tm-copy);
+  text-wrap: pretty;
+}
+.tm-guide .tm-manual .news-hero > p.event-context { color: var(--tm-gold); }
+.tm-guide .tm-manual .news-hero p { margin: 4px 0; }
+.tm-guide .news-page .back-link { display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 5px; }
+.tm-guide .news-page .news-grid { margin: 1.25rem 0 2.5rem; }
+.tm-guide .tm-manual .card-grid { margin-top: 18px; }
+.tm-guide .tm-manual .guide-switch { margin: 0 0 16px; }
+.tm-guide .tm-manual .war-intro p { margin: 0; }
+.tm-guide .tm-manual .guide-card:first-child { border-top: 0; padding-top: 0; }
+.tm-guide .tm-manual .season-navigation { gap: .3rem .8rem; padding-bottom: 14px; margin-block: -10px 24px; }
+.tm-guide .tm-manual .season-navigation a { display: inline-flex; align-items: center; min-height: 44px; color: var(--tm-gold); }
+.tm-guide .tm-manual .season-navigation a:hover { color: var(--tm-fg); }
+.tm-guide .tm-manual .season-filter-start { scroll-margin-top: 22px; }
+.tm-guide .tm-manual .guide-controls :is(button,input) { min-height: 44px; font-size: 15px; }
+.tm-guide .tm-manual :is(.card, .panel, .content-section, .archive-section) { box-sizing: border-box; min-width: 0; }
+.tm-guide .tm-manual :is(.card, .news-card) { transition: border-color .2s; }
+.tm-guide .tm-manual :is(.card, .news-card):hover { border-color: var(--tm-gold); }
+.tm-guide .tm-manual .card h3 { color: var(--tm-gold); }
+.tm-guide.tm-seasons #season-guides { margin-bottom: 10px; }
+.tm-library .tm-manual :is(.content-section, .library-overview) { margin-bottom: 26px; }
+.tm-library .tm-manual .replay-results { padding: clamp(12px, 2vw, 24px); }
+.tm-library .tm-manual :is(.filters-grid, .more-filters-panel, .filter-field, .filter-actions, .choice-toggle, .choice-menu) {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.tm-library .tm-manual .stat-card { border: 1px solid var(--tm-edge); background: #121211; }
+.tm-library .tm-manual .stat-card strong { font-variant-numeric: tabular-nums; color: var(--tm-fg); }
+.tm-library .tm-manual .stat-label { color: var(--tm-gold); }
+.tm-library .tm-manual .filter-actions { gap: 12px; }
+.tm-library .tm-manual :is(.choice-toggle, .hero-dropdown-toggle, .choice-option, .more-filters summary) {
+  min-height: 44px;
+}
+.tm-library .tm-manual .tm-filter-link { min-height: 44px; display: inline-flex; align-items: center; color: var(--tm-gold); font-weight: 500; text-underline-offset: 4px; }
+.tm-library .tm-manual .result-tools { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+.tm-library .tm-manual .result-tools .tm-filter-link { font-size: 14px; }
+.tm-library .tm-manual .result-tools p { margin: 0 0 6px; font-size: 14px; color: var(--tm-copy); }
+@media (max-width:760px) {
+  .tm-guide:is(.tm-meta,.tm-archive,.tm-seasons,.tm-press,.tm-war,.tm-library) .tm-manual { margin-top: 17px; }
+  .tm-guide .tm-cover .tm-copy > time { font-size: 15px; max-width: 62%; }
+  .tm-guide .tm-manual :is(.tm-context-copy, .news-hero > p, .war-intro p, .replay-library-panel > p) { font-size: 15px; }
+  .tm-guide .tm-manual .season-navigation { margin-bottom: 16px; gap: 0 10px; padding-block: 6px; font-size: 13px; }
+  .tm-guide .tm-manual .season-navigation a { min-width: 0; }
+  .tm-library .tm-manual .stat-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .tm-library .tm-manual .stat-grid .stat-card { box-sizing: border-box; padding: 11px; min-width: 0; width: auto; }
+  .tm-library .tm-manual .stat-card strong { font-size: 18px; }
+  .tm-library .tm-manual .stat-card .stat-label { font-size: 12px; white-space: normal; }
+  .tm-library .tm-manual .filters-grid :is(input, .choice-toggle, .hero-dropdown-toggle) { font-size: 16px; }
+  .tm-library .tm-manual .filters-grid :is(.choice-toggle, .choice-menu, .choice-filter-field, .range-filter-field,.range-filter,.date-filter,.more-filters,.hero-filter-field,.hero-dropdown-toggle) {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  .tm-library .tm-manual .filters-grid :is(.hero-dropdown-menu,.more-filters-panel) {
+    box-sizing: border-box; min-width: 0; max-width: 100%;
+  }
+  .tm-library .tm-manual .replay-results { padding: 12px; }
+  .tm-library .tm-manual .replay-results h2 { margin-bottom: .4rem; }
+  .tm-guide .tm-manual :is(.guide-controls, .panel, .news-panel, .archive-section, .content-section) { padding: 14px; }
+  .tm-guide.tm-seasons .tm-manual .guide-controls .filters { gap: 5px; }
+  .tm-guide.tm-seasons .tm-manual .guide-controls :is(button,input) { font-size: 14px; }
+}
+@media(max-width:425px) {
+  .tm-guide .tm-manual .season-navigation { justify-content: space-between; font-size: 12px; gap: 0 5px; }
+  .tm-guide .tm-manual .season-navigation .separator { display: none; }
+  .tm-guide.tm-war .tm-compact .tm-copy h1 { max-width: 68%; }
+  .tm-guide.tm-press .tm-cover.tm-compact .tm-copy h1 { max-width: 65%; }
+  .tm-guide.tm-library .tm-manual .replay-results { background: transparent; border: 0; padding: 0; }
+  .tm-guide.tm-library .tm-manual .replay-results .table-wrap { border: 0; }
+}
+@media(max-width:355px) {
+  .tm-guide .tm-manual .season-navigation a { font-size: 11px; }
+  .tm-guide .tm-manual .season-navigation [aria-hidden=true] { display: none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .tm-guide .tm-manual :is(.card,.news-card,.replay-row) { transition: none; }
+}
+
+/* Keep the advanced controls in the document flow, above the actions. */
+@media(min-width:701px) {
+  .tm-library .tm-manual .filters-grid {
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    align-items: start;
+    gap: 16px 12px;
+  }
+  .tm-library .tm-manual .filters-grid :is(.choice-toggle, .choice-menu,.filter-field, .hero-dropdown-toggle,.hero-dropdown-menu,.range-filter,.date-filter) {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .tm-library .tm-manual .filters-grid .choice-toggle { align-items: center; min-height: 54px; padding-inline: 10px; }
+  .tm-library .tm-manual .filters-grid :is(.hero-dropdown-toggle,.hero-checkbox-option,.choice-option,.tier-checkbox-option) {
+    min-height: 44px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .tm-library .tm-manual .filters-grid :is(.more-filters, .filter-actions) { grid-column: 1 / -1; width: 100%; }
+  .tm-library .tm-manual .filters-grid .more-filters-panel {
+    box-sizing: border-box;
+    position: static;
+    inset: auto;
+    width: 100%;
+    box-shadow: none;
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 18px;
+    padding: 18px;
+  }
+}
+@media(min-width:701px) and (max-width:1100px) {
+  .tm-library .tm-manual .filters-grid, .tm-library .tm-manual .stat-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .tm-library .tm-manual .filters-grid .more-filters-panel { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+.tm-library .tm-manual .hero-checkbox-option { min-height: 42px; }
+.tm-library .tm-manual .filter-actions { flex-wrap: wrap; }
+.tm-meta .tm-manual .boss-heading-icon:after, .tm-guide .team-summary-mow-icon:after {
+  white-space: normal;
+  text-align: center;
+  max-width: 96px;
+}
+.tm-library .tm-manual .filter-actions .tm-filter-link { font-size: 15px; }
+.tm-guide.tm-seasons .tm-manual .guide-card > h3 { color: var(--tm-fg); }
+.tm-guide.tm-seasons .tm-manual .guide-controls input { font-size: 16px; }
+@media(max-width:760px) {
+  .tm-guide.tm-meta .tm-compact .tm-copy h1 { max-width: 63%; }
+  .tm-guide.tm-press .tm-cover .tm-label { font-size: 10px; }
+  .tm-guide.tm-war .tm-feature .tm-copy p { max-width: 53%; }
+}
+/* Keep both multi-selects within reach on a single-column screen. */
+@media(max-width:700px) {
+  .tm-library .tm-manual .filters-grid .hero-dropdown-menu {
+    position: static;
+    margin-top: 0;
+    max-height: min(16rem, 42vh);
+    overscroll-behavior: contain;
+  }
+  .tm-library .tm-manual .hero-checkbox-option { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (scripting: none) {
+  .tm-library .tm-manual :is([data-replay-filters],.result-tools a) { display: none; }
+  .tm-library .replay-table .sort-button { pointer-events: none; }
+  @container runs (max-width:1100px) {
+    .tm-library .tm-manual .replay-table thead { display: none; }
+    .tm-library .tm-manual .table-wrap::before { content: none; }
+  }
+}

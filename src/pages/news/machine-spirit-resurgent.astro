@@ -1,4 +1,6 @@
 ---
+import GuideOpening from '../../components/art/GuideOpening.astro';
+import '../../styles/field-guides.css';
 import GuideByline from '../../components/GuideByline.astro';
 import EventContext from '../../components/news/EventContext.astro';
 import Layout from '../../layouts/Layout.astro';
@@ -41,319 +43,321 @@ const waveLabel = (wave: typeof eventData.waves[number]) => wave.clone ? 'Copies
   description="Actus Survival, December 3–9, 2026. A full eligible-hero tier list, team choices, wave rewards, missions and Cogs for Machine Spirit Resurgent."
   url={article.href} image={article.webImage} showReferralWidget={false}>
   <Header />
-  <main class="news-page spirit-page">
-    <article>
-      <a class="back-link" href="/news/">← News</a>
-      <header class="news-hero spirit-hero">
-        <p class="event-label">Survival · December 3–9, 2026</p>
-        <h1>Machine Spirit<br />Resurgent</h1>
-        <p class="news-meta">The December 3–9 event offers 7 days of Cyrus shards, coins and XP books, with up to 15 free tokens.</p>
-      <GuideByline published={article.published} /><EventContext article={article} />
-      </header>
+  <main class="tm-guide tm-press">
+    <GuideOpening title={article.title} kicker={`Past event · ${article.period}`} hero="admecManipulus"
+      cta="Teams" target="#team-plans" artwork={article.image} artworkTitle={article.title} />
+    <div class="tm-wrap tm-manual news-page spirit-page">
+      <article>
+        <a class="back-link" href="/news/">← News</a>
+        <header class="news-hero spirit-hero">
+          <p class="news-meta">The December 3–9 Survival event offered seven days of Cyrus shards, coins and XP books, with up to 15 free tokens.</p>
+        <GuideByline published={article.published} /><EventContext article={article} />
+        </header>
 
-      <nav class="jump-links spirit-primary-links" aria-label="On this page">
-        {[[ 'reward-summary','Rewards'],['webstore-code','Bonus Shipment'],['team-plans','Teams'],['event-mechanics','Event mechanics']].map(([id,label]) => <a href={`#${id}`}>{label}</a>)}
-      </nav>
+        <nav class="jump-links spirit-primary-links" aria-label="On this page">
+          {[[ 'reward-summary','Rewards'],['webstore-code','Bonus Shipment'],['team-plans','Teams'],['event-mechanics','Event mechanics']].map(([id,label]) => <a href={`#${id}`}>{label}</a>)}
+        </nav>
 
-      <section id="infographic" aria-label="Machine Spirit Resurgent infographic">
-        <figure class="infographic-figure">
-          <a href={article.image} target="_blank" rel="noopener noreferrer" data-ga4-infographic-open data-ga4-infographic-title={article.title} data-ga4-link-source="image">
-            <img src={article.webImage} width="700" height="392" alt="Machine Spirit Resurgent Survival infographic: top heroes, Last Stand strategy, eligible factions, rewards and the TERMINUS Web Store creator code. Details follow below." fetchpriority="high" />
-          </a>
-          <figcaption><a href={article.image} target="_blank" rel="noopener noreferrer" data-ga4-infographic-open data-ga4-infographic-title={article.title} data-ga4-link-source="caption">Open full-size infographic</a></figcaption>
-        </figure>
-      </section>
+        <section id="infographic" aria-label="Machine Spirit Resurgent infographic">
+          <figure class="infographic-figure">
+            <a href={article.image} target="_blank" rel="noopener noreferrer" data-ga4-infographic-open data-ga4-infographic-title={article.title} data-ga4-link-source="image">
+              <img src={article.webImage} width="700" height="392" alt="Machine Spirit Resurgent Survival infographic: top heroes, Last Stand strategy, eligible factions, rewards and the TERMINUS Web Store creator code. Details follow below." fetchpriority="high" />
+            </a>
+            <figcaption><a href={article.image} target="_blank" rel="noopener noreferrer" data-ga4-infographic-open data-ga4-infographic-title={article.title} data-ga4-link-source="caption">Open full-size infographic</a></figcaption>
+          </figure>
+        </section>
 
-      <section id="featured-hero" class="spirit-overview" aria-label="Featured hero: Actus">
-        <div class="spirit-featured">
-          <img src={actus.icon.src} alt="Actus" width="112" height="112" loading="lazy" />
-          <div><p class="event-label">Featured hero</p><h2>Actus changes the team</h2>
-            <p>Hold both Strategic Points and Actus can repair living allies too. His repairs trigger an extra attack when the target has an enemy in range.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="reward-summary" aria-labelledby="estimated-rewards-heading">
-        <h2 id="estimated-rewards-heading">Estimated Rewards</h2>
-        <div class="spirit-reward-grid">
-          <div class="spirit-total spirit-total-wide"><img src={cyrus.icon.src} alt="Cyrus" width="88" height="88" loading="lazy" /><div><strong>{rewardPlan.crate.totalShards}</strong><h3>Cyrus shards</h3><p>From crates 1–{rewardPlan.crate.number}</p></div></div>
-          <div class="spirit-total spirit-total-wide"><img src="/images/news/rewards/coins.webp" alt="" width="72" height="72" loading="lazy" /><div><strong class="spirit-coin-total">{number(rewardPlan.crate.totalCoins[0])}–{number(rewardPlan.crate.totalCoins[1])}</strong><h3>Crate coins</h3><p>From crates 1–{rewardPlan.crate.number}</p></div></div>
-          {rewardPlan.books.map(book => <div class="spirit-total spirit-total-book"><img src={artwork[book.key].src} alt="" width="64" height="64" loading="lazy" /><div><strong>{book.total}</strong><h3>{book.label}</h3><p>{book.perAttempt} per run · Wave {book.wave}</p></div></div>)}
-        </div>
-        <div class="spirit-reward-assumptions">
-          <p><strong>Shards & coins:</strong> Crate {rewardPlan.crate.number} estimate with the Bonus Shipment, wave {rewardPlan.clearedWave} cleared on all {rewardPlan.attempts} attempts, every free, daily and premium mission, free offers, both Against the Tide Cog payouts and sufficient leaderboard rewards.</p>
-          <p><strong>XP books:</strong> Reach waves 6, 11 and 13 on each of the {rewardPlan.attempts} free attempts. No purchase required.</p>
-        </div>
-        <details class="spirit-calculation"><summary id="reward-summary-heading">Reward assumptions and calculation</summary>
-        <p><strong>Crate {rewardPlan.crate.number} is a sensible planning target</strong> if you clear wave 13 on all {rewardPlan.attempts} free attempts and buy the Bonus Shipment. Finish every free, daily and premium mission, claim the free offers, and collect both <a href="#against-the-tide">Against the Tide Cog payouts</a>. Your leaderboard payouts decide the final crate; clearing wave 13 alone does not guarantee a rank.</p>
-        <p class="note">The shards and coins are the crate-{rewardPlan.crate.number} estimate. The books come from clearing waves 6, 11 and 13 on every run. Leaderboard-chest coins and leftover-currency conversion are extra.</p>
-
-          <p>Wave 13 gives {rewardPlan.pointsPerAttempt} event points per run: four rarity increases and three point medals. Across {rewardPlan.attempts} attempts, plus {number(rewardPlan.missionPoints)} mission points, that is <strong>{number(rewardPlan.eventPoints)} points</strong>—enough for every Cog milestone.</p>
-          <dl class="spirit-cog-calculation">
-            <div><dt>Event-point milestones</dt><dd>{number(rewardPlan.milestoneCogs)} Cogs</dd></div>
-            <div><dt>Shipment upfront</dt><dd>{rewardPlan.shipmentCogs} Cogs</dd></div>
-            <div><dt>Ten premium missions</dt><dd>{rewardPlan.premiumMissionCogs} Cogs</dd></div>
-            <div><dt>{rewardPlan.bonusPayoutCount} qualifying payouts × {rewardPlan.bonusPerPayout} shipment bonus</dt><dd>{rewardPlan.shipmentBonusCogs} Cogs</dd></div>
-            <div><dt>Both Against the Tide payouts</dt><dd>{rewardPlan.tideCogs} Cogs</dd></div>
-            <div><dt>Free offers</dt><dd>{rewardPlan.freeOfferCogs} Cogs</dd></div>
-            <div><dt>Subtotal before base leaderboard rewards</dt><dd>{number(rewardPlan.cogsBeforeLeaderboard)} Cogs</dd></div>
-          </dl>
-          <p>The {rewardPlan.bonusPayoutCount} bonuses come from {new Intl.ListFormat('en-US', { style: 'long', type: 'conjunction' }).format(rewardPlan.bonusSources.map(source => `${source.count} ${source.label}`))}. That makes the shipment worth <strong>{number(rewardPlan.shipmentTotalCogs)} Cogs</strong> in this plan: {rewardPlan.shipmentCogs} upfront, {rewardPlan.premiumMissionCogs} from missions and {rewardPlan.shipmentBonusCogs} in bonuses.</p>
-          <p>Crates 1–{rewardPlan.crate.number} cost <strong>{number(rewardPlan.crate.totalCost)} Cogs</strong>, so you need at least {rewardPlan.minimumLeaderboardCogs} more from base leaderboard rewards. There are {rewardPlan.dailyLeaderboardPayouts} daily payouts and one final reward. The final reward gives eight times the daily base Cogs for that rank, but earns the shipment’s +{rewardPlan.bonusPerPayout} bonus only once.</p>
-          <div class="table-scroll" tabindex="0" role="region" aria-label="Leaderboard reward examples">
-            <table><thead><tr><th scope="col">Rank for every payout</th><th scope="col">Base leaderboard Cogs</th><th scope="col">Total Cogs</th><th scope="col">Crate reached</th></tr></thead><tbody>
-              {rewardPlan.leaderboardScenarios.map(scenario => <tr><th scope="row">Top {number(scenario.rank)}</th><td>{rewardPlan.dailyLeaderboardPayouts} × {scenario.dailyCogs} + {scenario.finalCogs} = {scenario.leaderboardCogs}</td><td>{number(scenario.totalCogs)}</td><td>{scenario.crate.number}</td></tr>)}
-            </tbody></table>
-          </div>
-          <p class="note">These examples keep the same rank bracket for all seven daily payouts and the final reward. Your ranks can vary; add the actual payouts. The +10 leaderboard bonuses are already in the subtotal above. No extra paid offers or Survival tokens are included.</p>
-        </details>
-      </section>
-
-      <section id="webstore-code" class="spirit-support" aria-labelledby="support-heading">
-        <div class="spirit-shipment-heading"><img src={artwork['bonus-shipment'].src} alt="Bonus Shipment chest" width="128" height="101" loading="lazy" /><div><h2 id="support-heading">Bonus Shipment</h2><p>An optional purchase with extra Cogs, Blackstone and ten premium missions.</p></div></div>
-        <div class="spirit-shipment-benefits">
-          <div><img src="/images/blackstone.webp" alt="" width="48" height="48" loading="lazy" /><strong>1,000</strong><h3>Blackstone</h3><p>Included with the shipment.</p></div>
-          <div><img src={artwork.cogs.src} alt="" width="48" height="48" loading="lazy" /><strong>200</strong><h3>Cogs upfront</h3><p>Added when you buy it.</p></div>
-          <div><img src={artwork.cogs.src} alt="" width="48" height="48" loading="lazy" /><strong>+10</strong><h3>Cogs per payout</h3><p>On qualifying currency payouts.</p></div>
-          <div><img src={artwork['event-points'].src} alt="" width="48" height="48" loading="lazy" /><strong>10</strong><h3>Premium missions</h3><p>Finish them for 500 Cogs and 1,000 event points.</p></div>
-        </div>
-        <p class="note">Complete the missions and collect every qualifying free payout for <strong>{number(rewardPlan.shipmentTotalCogs)} extra Cogs</strong> from the shipment. Crate 30 and the event theme cost 3,800 Cogs in total. See the <a href="#reward-summary-heading">reward assumptions and calculation</a> for the leaderboard requirement.</p>
-        <div class="spirit-referral">
-          <div>
-            <h3>Support Terminus Maximus</h3>
-            <p>If you’re buying the shipment or anything else from the Web Store, you can support my work with Creator Code <strong>TERMINUS</strong>.</p>
-            <ol class="spirit-code-instructions">
-              <li>At Web Store checkout, find <strong>Add creator code</strong> beneath the promo-code field.</li>
-              <li>Enter <strong>TERMINUS</strong> and select <strong>APPLY</strong>.</li>
-              <li>Check for the green applied confirmation.</li>
-            </ol>
-          </div>
-          <div class="spirit-code">
-            <label for="creator-code">Creator code</label>
-            <div class="spirit-code-control"><input id="creator-code" type="text" value="TERMINUS" readonly spellcheck="false" /><button type="button" id="copy-creator-code">Copy TERMINUS</button></div>
-            <p id="copy-code-status" role="status" aria-live="polite"></p>
-            <a href="https://hub.tacticusgame.com/store" target="_blank" rel="noopener noreferrer">Open Web Store</a>
-          </div>
-        </div>
-        <CreatorCheckoutDemo productIcon={artwork['bonus-shipment'].src} />
-        <p class="spirit-disclosure">Creator partnership: I receive Blackstone from qualifying purchases. The code does not change your price or rewards.</p>
-      </section>
-
-      <section id="team-plans" aria-labelledby="teams-heading">
-        <h2 id="teams-heading">Two teams to start from</h2>
-        <p>Choose the team that fits your roster, then use reinforcements to cover losses. These are starting lineups; you may need different heroes as the run goes on.</p>
-        <p class="note">Hold both Strategic Points so Actus can repair living allies as well as Mechanical units. Keep an enemy in the repaired ally’s range for the extra attack. <a href="#last-stand">Read the full Last Stand rules</a>.</p>
-        <div class="two-column">
-          {teams.map(team => <div class="news-panel spirit-team"><h3>{team.title}</h3><NewsIcons items={team.ids.map(id => hero(id).icon)} /><p>{team.copy}</p></div>)}
-        </div>
-        <div class="callout"><strong>A point-defence alternative:</strong> Give Tyrith (if you have her built) the southwest point. Try her beside Actus, Tan, Kariyan and Dreir if you prefer retaliation to Vindicta’s fire control.</div>
-        <p class="note">Investment matters: a built B-tier hero can be a better practical choice than an underlevelled S-tier one.</p>
-        <nav class="jump-links spirit-secondary-links" aria-label="More team advice"><a href="#tier-list">Tier list & alternatives</a><a href="#hero-notes">Individual hero advice</a></nav>
-      </section>
-
-      <section id="tier-list" aria-labelledby="tier-heading">
-        <p class="event-label">My take</p>
-        <h2 id="tier-heading">The Survival tier list</h2>
-        <p class="spirit-lead"><strong>Start with Tan Gi’da and Kariyan. Add Dreir for summons, then choose the fourth partner for the team you want to play.</strong> Vindicta handles ranged groups; Exitor-Rho rewards a Mechanical team; Tyrith can hold a point.</p>
-        <p>This list assumes comparable investment and does not require relics. A built B-tier hero can be a better choice than an underlevelled S-tier one. Actus is the featured hero, so he sits outside the 34 partner rankings.</p>
-        <p class="note">Order within a tier is not a separate ranking.</p>
-
-        <div class="spirit-tier-board" aria-label="Eligible partner tier list">
-          {tiers.filter(group => group.tier === 'S' || group.tier === 'A').map(group => <div class={`spirit-tier spirit-tier-${group.tier.toLowerCase()}`}>
-            <div class="spirit-tier-letter" aria-label={`${group.tier} tier`}>{group.tier}</div>
-            <div class="spirit-tier-content">
-              <h3>{group.title}</h3><p>{group.description}</p>
-              <ul class="spirit-portraits">
-                {roster.filter(pick => pick.tier === group.tier).map(pick => <li>
-                  <a href={`#pick-${pick.hero.slug}`} title={`${pick.hero.name}: ${pick.role}`}>
-                    <img src={pick.hero.icon.src} alt="" width="80" height="80" loading="lazy" />
-                    <span>{pick.hero.name}</span>
-                  </a>
-                </li>)}
-              </ul>
+        <section id="featured-hero" class="spirit-overview" aria-label="Featured hero: Actus">
+          <div class="spirit-featured">
+            <img src={actus.icon.src} alt="Actus" width="112" height="112" loading="lazy" />
+            <div><p class="event-label">Featured hero</p><h2>Actus changes the team</h2>
+              <p>Hold both Strategic Points and Actus can repair living allies too. His repairs trigger an extra attack when the target has an enemy in range.</p>
             </div>
-          </div>)}
-          {lowerTiers.map(group => <details class={`spirit-tier-fold spirit-tier-${group.tier.toLowerCase()}`}>
-            <summary>
-              <span class="spirit-tier-letter" aria-label={`${group.tier} tier`}>{group.tier}</span>
-              <span class="spirit-tier-heading"><strong>{group.title}</strong><span>{roster.filter(pick => pick.tier === group.tier).length} heroes · Expand tier</span></span>
-              <span class="spirit-chevron" aria-hidden="true"></span>
-            </summary>
-            <div class="spirit-tier-content">
-              <p>{group.description}</p>
-              <ul class="spirit-portraits">
-                {roster.filter(pick => pick.tier === group.tier).map(pick => <li>
-                  <a href={`#pick-${pick.hero.slug}`} title={`${pick.hero.name}: ${pick.role}`}>
-                    <img src={pick.hero.icon.src} alt="" width="80" height="80" loading="lazy" />
-                    <span>{pick.hero.name}</span>
-                  </a>
-                </li>)}
-              </ul>
-            </div>
-          </details>)}
-        </div>
-        <p class="note">Tap a portrait for the hero’s recommendation. Expand B or C if you need alternatives from the rest of your roster.</p>
+          </div>
+        </section>
 
-      <div id="hero-notes" aria-labelledby="picks-heading">
-        <h2 id="picks-heading">Why these heroes make the cut</h2>
-        <div class="spirit-pick-list">
-          {topPicks.map(pick => <div class="spirit-pick" id={`pick-${pick.hero.slug}`}>
-            <a href={pick.hero.href}><img src={pick.hero.icon.src} alt={pick.hero.name} width="88" height="88" loading="lazy" /></a>
-            <div><p class="event-label">S tier · {pick.role}</p><h3><a href={pick.hero.href}>{pick.hero.name}</a></h3><p><strong>{pick.note}</strong></p><p>{pick.detail}</p></div>
-          </div>)}
-        </div>
-        <h3 class="spirit-subheading">A tier: choose the job you need</h3>
-        <p class="note">Expand a hero for positioning, power-ups and the tradeoffs.</p>
-        <div class="spirit-a-picks">
-          {strongPicks.map(pick => <details class="spirit-hero-fold" id={`pick-${pick.hero.slug}`}>
-            <summary>
-              <img src={pick.hero.icon.src} alt="" width="52" height="52" loading="lazy" />
-              <span><strong>{pick.hero.name}</strong><span class="spirit-fold-role">{pick.role}</span></span>
-              <span class="spirit-chevron" aria-hidden="true"></span>
-            </summary>
-            <div class="spirit-hero-body"><p><strong>{pick.note}</strong></p><p>{pick.detail}</p><a href={pick.hero.href}>{pick.hero.name} Hero Guide →</a></div>
-          </details>)}
-        </div>
-        {lowerTiers.map(group => <details class="spirit-roster-fold">
-          <summary><span><strong>{group.tier} tier · {group.title}</strong><span class="spirit-fold-role">{roster.filter(pick => pick.tier === group.tier).length} heroes · Expand recommendations</span></span><span class="spirit-chevron" aria-hidden="true"></span></summary>
-          <div class="spirit-rest">
-            {roster.filter(pick => pick.tier === group.tier).map(pick => <div class="spirit-rest-pick" id={`pick-${pick.hero.slug}`}>
-              <a href={pick.hero.href} aria-label={`${pick.hero.name} Hero Guide`}><img src={pick.hero.icon.src} alt="" width="52" height="52" loading="lazy" /></a>
-              <div><h4><span class={`spirit-grade spirit-grade-${pick.tier.toLowerCase()}`}>{pick.tier}</span> <a href={pick.hero.href}>{pick.hero.name}</a></h4><p>{pick.note}</p></div>
+        <section id="reward-summary" aria-labelledby="estimated-rewards-heading">
+          <h2 id="estimated-rewards-heading">Estimated Rewards</h2>
+          <div class="spirit-reward-grid">
+            <div class="spirit-total spirit-total-wide"><img src={cyrus.icon.src} alt="Cyrus" width="88" height="88" loading="lazy" /><div><strong>{rewardPlan.crate.totalShards}</strong><h3>Cyrus shards</h3><p>From crates 1–{rewardPlan.crate.number}</p></div></div>
+            <div class="spirit-total spirit-total-wide"><img src="/images/news/rewards/coins.webp" alt="" width="72" height="72" loading="lazy" /><div><strong class="spirit-coin-total">{number(rewardPlan.crate.totalCoins[0])}–{number(rewardPlan.crate.totalCoins[1])}</strong><h3>Crate coins</h3><p>From crates 1–{rewardPlan.crate.number}</p></div></div>
+            {rewardPlan.books.map(book => <div class="spirit-total spirit-total-book"><img src={artwork[book.key].src} alt="" width="64" height="64" loading="lazy" /><div><strong>{book.total}</strong><h3>{book.label}</h3><p>{book.perAttempt} per run · Wave {book.wave}</p></div></div>)}
+          </div>
+          <div class="spirit-reward-assumptions">
+            <p><strong>Shards & coins:</strong> Crate {rewardPlan.crate.number} estimate with the Bonus Shipment, wave {rewardPlan.clearedWave} cleared on all {rewardPlan.attempts} attempts, every free, daily and premium mission, free offers, both Against the Tide Cog payouts and sufficient leaderboard rewards.</p>
+            <p><strong>XP books:</strong> Reach waves 6, 11 and 13 on each of the {rewardPlan.attempts} free attempts. No purchase required.</p>
+          </div>
+          <details class="spirit-calculation"><summary id="reward-summary-heading">Reward assumptions and calculation</summary>
+          <p><strong>Crate {rewardPlan.crate.number} is a sensible planning target</strong> if you clear wave 13 on all {rewardPlan.attempts} free attempts and buy the Bonus Shipment. Finish every free, daily and premium mission, claim the free offers, and collect both <a href="#against-the-tide">Against the Tide Cog payouts</a>. Your leaderboard payouts decide the final crate; clearing wave 13 alone does not guarantee a rank.</p>
+          <p class="note">The shards and coins are the crate-{rewardPlan.crate.number} estimate. The books come from clearing waves 6, 11 and 13 on every run. Leaderboard-chest coins and leftover-currency conversion are extra.</p>
+
+            <p>Wave 13 gives {rewardPlan.pointsPerAttempt} event points per run: four rarity increases and three point medals. Across {rewardPlan.attempts} attempts, plus {number(rewardPlan.missionPoints)} mission points, that is <strong>{number(rewardPlan.eventPoints)} points</strong>—enough for every Cog milestone.</p>
+            <dl class="spirit-cog-calculation">
+              <div><dt>Event-point milestones</dt><dd>{number(rewardPlan.milestoneCogs)} Cogs</dd></div>
+              <div><dt>Shipment upfront</dt><dd>{rewardPlan.shipmentCogs} Cogs</dd></div>
+              <div><dt>Ten premium missions</dt><dd>{rewardPlan.premiumMissionCogs} Cogs</dd></div>
+              <div><dt>{rewardPlan.bonusPayoutCount} qualifying payouts × {rewardPlan.bonusPerPayout} shipment bonus</dt><dd>{rewardPlan.shipmentBonusCogs} Cogs</dd></div>
+              <div><dt>Both Against the Tide payouts</dt><dd>{rewardPlan.tideCogs} Cogs</dd></div>
+              <div><dt>Free offers</dt><dd>{rewardPlan.freeOfferCogs} Cogs</dd></div>
+              <div><dt>Subtotal before base leaderboard rewards</dt><dd>{number(rewardPlan.cogsBeforeLeaderboard)} Cogs</dd></div>
+            </dl>
+            <p>The {rewardPlan.bonusPayoutCount} bonuses come from {new Intl.ListFormat('en-US', { style: 'long', type: 'conjunction' }).format(rewardPlan.bonusSources.map(source => `${source.count} ${source.label}`))}. That makes the shipment worth <strong>{number(rewardPlan.shipmentTotalCogs)} Cogs</strong> in this plan: {rewardPlan.shipmentCogs} upfront, {rewardPlan.premiumMissionCogs} from missions and {rewardPlan.shipmentBonusCogs} in bonuses.</p>
+            <p>Crates 1–{rewardPlan.crate.number} cost <strong>{number(rewardPlan.crate.totalCost)} Cogs</strong>, so you need at least {rewardPlan.minimumLeaderboardCogs} more from base leaderboard rewards. There are {rewardPlan.dailyLeaderboardPayouts} daily payouts and one final reward. The final reward gives eight times the daily base Cogs for that rank, but earns the shipment’s +{rewardPlan.bonusPerPayout} bonus only once.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Leaderboard reward examples">
+              <table><thead><tr><th scope="col">Rank for every payout</th><th scope="col">Base leaderboard Cogs</th><th scope="col">Total Cogs</th><th scope="col">Crate reached</th></tr></thead><tbody>
+                {rewardPlan.leaderboardScenarios.map(scenario => <tr><th scope="row">Top {number(scenario.rank)}</th><td>{rewardPlan.dailyLeaderboardPayouts} × {scenario.dailyCogs} + {scenario.finalCogs} = {scenario.leaderboardCogs}</td><td>{number(scenario.totalCogs)}</td><td>{scenario.crate.number}</td></tr>)}
+              </tbody></table>
+            </div>
+            <p class="note">These examples keep the same rank bracket for all seven daily payouts and the final reward. Your ranks can vary; add the actual payouts. The +10 leaderboard bonuses are already in the subtotal above. No extra paid offers or Survival tokens are included.</p>
+          </details>
+        </section>
+
+        <section id="webstore-code" class="spirit-support" aria-labelledby="support-heading">
+          <div class="spirit-shipment-heading"><img src={artwork['bonus-shipment'].src} alt="Bonus Shipment chest" width="128" height="101" loading="lazy" /><div><h2 id="support-heading">Bonus Shipment</h2><p>An optional purchase with extra Cogs, Blackstone and ten premium missions.</p></div></div>
+          <div class="spirit-shipment-benefits">
+            <div><img src="/images/blackstone.webp" alt="" width="48" height="48" loading="lazy" /><strong>1,000</strong><h3>Blackstone</h3><p>Included with the shipment.</p></div>
+            <div><img src={artwork.cogs.src} alt="" width="48" height="48" loading="lazy" /><strong>200</strong><h3>Cogs upfront</h3><p>Added when you buy it.</p></div>
+            <div><img src={artwork.cogs.src} alt="" width="48" height="48" loading="lazy" /><strong>+10</strong><h3>Cogs per payout</h3><p>On qualifying currency payouts.</p></div>
+            <div><img src={artwork['event-points'].src} alt="" width="48" height="48" loading="lazy" /><strong>10</strong><h3>Premium missions</h3><p>Finish them for 500 Cogs and 1,000 event points.</p></div>
+          </div>
+          <p class="note">Complete the missions and collect every qualifying free payout for <strong>{number(rewardPlan.shipmentTotalCogs)} extra Cogs</strong> from the shipment. Crate 30 and the event theme cost 3,800 Cogs in total. See the <a href="#reward-summary-heading">reward assumptions and calculation</a> for the leaderboard requirement.</p>
+          <div class="spirit-referral">
+            <div>
+              <h3>Support Terminus Maximus</h3>
+              <p>If you’re buying the shipment or anything else from the Web Store, you can support my work with Creator Code <strong>TERMINUS</strong>.</p>
+              <ol class="spirit-code-instructions">
+                <li>At Web Store checkout, find <strong>Add creator code</strong> beneath the promo-code field.</li>
+                <li>Enter <strong>TERMINUS</strong> and select <strong>APPLY</strong>.</li>
+                <li>Check for the green applied confirmation.</li>
+              </ol>
+            </div>
+            <div class="spirit-code">
+              <label for="creator-code">Creator code</label>
+              <div class="spirit-code-control"><input id="creator-code" type="text" value="TERMINUS" readonly spellcheck="false" /><button type="button" id="copy-creator-code">Copy TERMINUS</button></div>
+              <p id="copy-code-status" role="status" aria-live="polite"></p>
+              <a href="https://hub.tacticusgame.com/store" target="_blank" rel="noopener noreferrer">Open Web Store</a>
+            </div>
+          </div>
+          <CreatorCheckoutDemo productIcon={artwork['bonus-shipment'].src} />
+          <p class="spirit-disclosure">Creator partnership: I receive Blackstone from qualifying purchases. The code does not change your price or rewards.</p>
+        </section>
+
+        <section id="team-plans" aria-labelledby="teams-heading">
+          <h2 id="teams-heading">Two teams to start from</h2>
+          <p>Choose the team that fits your roster, then use reinforcements to cover losses. These are starting lineups; you may need different heroes as the run goes on.</p>
+          <p class="note">Hold both Strategic Points so Actus can repair living allies as well as Mechanical units. Keep an enemy in the repaired ally’s range for the extra attack. <a href="#last-stand">Read the full Last Stand rules</a>.</p>
+          <div class="two-column">
+            {teams.map(team => <div class="news-panel spirit-team"><h3>{team.title}</h3><NewsIcons items={team.ids.map(id => hero(id).icon)} /><p>{team.copy}</p></div>)}
+          </div>
+          <div class="callout"><strong>A point-defence alternative:</strong> Give Tyrith (if you have her built) the southwest point. Try her beside Actus, Tan, Kariyan and Dreir if you prefer retaliation to Vindicta’s fire control.</div>
+          <p class="note">Investment matters: a built B-tier hero can be a better practical choice than an underlevelled S-tier one.</p>
+          <nav class="jump-links spirit-secondary-links" aria-label="More team advice"><a href="#tier-list">Tier list & alternatives</a><a href="#hero-notes">Individual hero advice</a></nav>
+        </section>
+
+        <section id="tier-list" aria-labelledby="tier-heading">
+          <p class="event-label">My take</p>
+          <h2 id="tier-heading">The Survival tier list</h2>
+          <p class="spirit-lead"><strong>Start with Tan Gi’da and Kariyan. Add Dreir for summons, then choose the fourth partner for the team you want to play.</strong> Vindicta handles ranged groups; Exitor-Rho rewards a Mechanical team; Tyrith can hold a point.</p>
+          <p>This list assumes comparable investment and does not require relics. A built B-tier hero can be a better choice than an underlevelled S-tier one. Actus is the featured hero, so he sits outside the 34 partner rankings.</p>
+          <p class="note">Order within a tier is not a separate ranking.</p>
+
+          <div class="spirit-tier-board" aria-label="Eligible partner tier list">
+            {tiers.filter(group => group.tier === 'S' || group.tier === 'A').map(group => <div class={`spirit-tier spirit-tier-${group.tier.toLowerCase()}`}>
+              <div class="spirit-tier-letter" aria-label={`${group.tier} tier`}>{group.tier}</div>
+              <div class="spirit-tier-content">
+                <h3>{group.title}</h3><p>{group.description}</p>
+                <ul class="spirit-portraits">
+                  {roster.filter(pick => pick.tier === group.tier).map(pick => <li>
+                    <a href={`#pick-${pick.hero.slug}`} title={`${pick.hero.name}: ${pick.role}`}>
+                      <img src={pick.hero.icon.src} alt="" width="80" height="80" loading="lazy" />
+                      <span>{pick.hero.name}</span>
+                    </a>
+                  </li>)}
+                </ul>
+              </div>
+            </div>)}
+            {lowerTiers.map(group => <details class={`spirit-tier-fold spirit-tier-${group.tier.toLowerCase()}`}>
+              <summary>
+                <span class="spirit-tier-letter" aria-label={`${group.tier} tier`}>{group.tier}</span>
+                <span class="spirit-tier-heading"><strong>{group.title}</strong><span>{roster.filter(pick => pick.tier === group.tier).length} heroes · Expand tier</span></span>
+                <span class="spirit-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="spirit-tier-content">
+                <p>{group.description}</p>
+                <ul class="spirit-portraits">
+                  {roster.filter(pick => pick.tier === group.tier).map(pick => <li>
+                    <a href={`#pick-${pick.hero.slug}`} title={`${pick.hero.name}: ${pick.role}`}>
+                      <img src={pick.hero.icon.src} alt="" width="80" height="80" loading="lazy" />
+                      <span>{pick.hero.name}</span>
+                    </a>
+                  </li>)}
+                </ul>
+              </div>
+            </details>)}
+          </div>
+          <p class="note">Tap a portrait for the hero’s recommendation. Expand B or C if you need alternatives from the rest of your roster.</p>
+
+        <div id="hero-notes" aria-labelledby="picks-heading">
+          <h2 id="picks-heading">Why these heroes make the cut</h2>
+          <div class="spirit-pick-list">
+            {topPicks.map(pick => <div class="spirit-pick" id={`pick-${pick.hero.slug}`}>
+              <a href={pick.hero.href}><img src={pick.hero.icon.src} alt={pick.hero.name} width="88" height="88" loading="lazy" /></a>
+              <div><p class="event-label">S tier · {pick.role}</p><h3><a href={pick.hero.href}>{pick.hero.name}</a></h3><p><strong>{pick.note}</strong></p><p>{pick.detail}</p></div>
             </div>)}
           </div>
-        </details>)}
-      </div>
-      </section>
+          <h3 class="spirit-subheading">A tier: choose the job you need</h3>
+          <p class="note">Expand a hero for positioning, power-ups and the tradeoffs.</p>
+          <div class="spirit-a-picks">
+            {strongPicks.map(pick => <details class="spirit-hero-fold" id={`pick-${pick.hero.slug}`}>
+              <summary>
+                <img src={pick.hero.icon.src} alt="" width="52" height="52" loading="lazy" />
+                <span><strong>{pick.hero.name}</strong><span class="spirit-fold-role">{pick.role}</span></span>
+                <span class="spirit-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="spirit-hero-body"><p><strong>{pick.note}</strong></p><p>{pick.detail}</p><a href={pick.hero.href}>{pick.hero.name} Hero Guide →</a></div>
+            </details>)}
+          </div>
+          {lowerTiers.map(group => <details class="spirit-roster-fold">
+            <summary><span><strong>{group.tier} tier · {group.title}</strong><span class="spirit-fold-role">{roster.filter(pick => pick.tier === group.tier).length} heroes · Expand recommendations</span></span><span class="spirit-chevron" aria-hidden="true"></span></summary>
+            <div class="spirit-rest">
+              {roster.filter(pick => pick.tier === group.tier).map(pick => <div class="spirit-rest-pick" id={`pick-${pick.hero.slug}`}>
+                <a href={pick.hero.href} aria-label={`${pick.hero.name} Hero Guide`}><img src={pick.hero.icon.src} alt="" width="52" height="52" loading="lazy" /></a>
+                <div><h4><span class={`spirit-grade spirit-grade-${pick.tier.toLowerCase()}`}>{pick.tier}</span> <a href={pick.hero.href}>{pick.hero.name}</a></h4><p>{pick.note}</p></div>
+              </div>)}
+            </div>
+          </details>)}
+        </div>
+        </section>
 
-      <nav id="event-mechanics" class="spirit-mechanics-nav" aria-labelledby="mechanics-heading">
-        <h2 id="mechanics-heading">Event mechanics</h2>
-        <div class="jump-links spirit-secondary-links">
-          {[[ 'last-stand','Last Stand rules'],['waves','Waves & XP'],['power-ups','Power-ups'],['rewards','Cogs & crates'],['missions','Missions'],['against-the-tide','Against the Tide']].map(([id,label]) => <a href={`#${id}`}>{label}</a>)}
-        </div>
-      </nav>
+        <nav id="event-mechanics" class="spirit-mechanics-nav" aria-labelledby="mechanics-heading">
+          <h2 id="mechanics-heading">Event mechanics</h2>
+          <div class="jump-links spirit-secondary-links">
+            {[[ 'last-stand','Last Stand rules'],['waves','Waves & XP'],['power-ups','Power-ups'],['rewards','Cogs & crates'],['missions','Missions'],['against-the-tide','Against the Tide']].map(([id,label]) => <a href={`#${id}`}>{label}</a>)}
+          </div>
+        </nav>
 
-      <section id="last-stand" aria-labelledby="rules-heading">
-        <h2 id="rules-heading">Last Stand: keep both points working</h2>
-        <div class="eligible-factions"><h3>Eligible factions</h3><NewsIcons items={factions} /><p class="note">35 heroes including Actus. No Machines of War.</p></div>
-        <figure class="spirit-map">
-          <img src={artwork.map.src} width={artwork.map.width} height={artwork.map.height} alt="Last Stand map with two gold Strategic Points, one southwest and one northeast, connected by lower central ground and raised outer walkways." loading="lazy" />
-          <figcaption>The two gold pads are your Strategic Points. Watch the raised walkways around the centre.</figcaption>
-        </figure>
-        <div class="spirit-three spirit-rule-cards">
-          <div><strong>+20% Health</strong><h3>For each held point</h3><p>Both points provide a total +40% Health bonus to your team.</p></div>
-          <div><strong>+25% score</strong><h3>For each held point</h3><p>Both points provide +50% to the battle-scoring multiplier. This affects leaderboard score, not the fixed event-point rewards below.</p></div>
-          <div><strong>Both points</strong><h3>Repair living units</h3><p>Bionic Endurance lets repairers work on non-Mechanical allies. Actus adds his own attack trigger when he repairs them.</p></div>
-        </div>
-        <p>A captured point stays yours until an enemy takes it. You can leave it briefly, but watch the next wave and flying enemies. The centre is low ground; enemies on the raised edges can punish a hero sent out alone.</p>
-        <p>As the featured hero, Actus scales with the battle’s rarity cap.</p>
-        <p><strong>Check attack range before repairing.</strong> Actus can repair a full-health ally, but his passive needs a target in that ally’s range. Repair Kariyan before his normal action when that gives him something useful to attack. Check Vindicta’s firing line before triggering her.</p>
-        <div class="spirit-token-grid" aria-label="Survival tokens">
-          {[
-            {value: '2', label: 'Starting tokens', copy: 'Ready when the event opens.'},
-            {value: '~12h', label: 'One token recharges', copy: 'Use them regularly to keep the timer running.'},
-            {value: '5', label: 'Maximum held', copy: 'Spend a token before you reach the cap.'},
-            {value: String(rewardPlan.attempts), label: 'Free attempts', copy: 'Over seven days, if you use them before the event ends.'},
-          ].map(item => <div class="spirit-token-card"><img src={artwork['survival-token'].src} alt="" width="52" height="58" loading="lazy" /><strong>{item.value}</strong><h3>{item.label}</h3><p>{item.copy}</p></div>)}
-        </div>
-      </section>
+        <section id="last-stand" aria-labelledby="rules-heading">
+          <h2 id="rules-heading">Last Stand: keep both points working</h2>
+          <div class="eligible-factions"><h3>Eligible factions</h3><NewsIcons items={factions} /><p class="note">35 heroes including Actus. No Machines of War.</p></div>
+          <figure class="spirit-map">
+            <img src={artwork.map.src} width={artwork.map.width} height={artwork.map.height} alt="Last Stand map with two gold Strategic Points, one southwest and one northeast, connected by lower central ground and raised outer walkways." loading="lazy" />
+            <figcaption>The two gold pads are your Strategic Points. Watch the raised walkways around the centre.</figcaption>
+          </figure>
+          <div class="spirit-three spirit-rule-cards">
+            <div><strong>+20% Health</strong><h3>For each held point</h3><p>Both points provide a total +40% Health bonus to your team.</p></div>
+            <div><strong>+25% score</strong><h3>For each held point</h3><p>Both points provide +50% to the battle-scoring multiplier. This affects leaderboard score, not the fixed event-point rewards below.</p></div>
+            <div><strong>Both points</strong><h3>Repair living units</h3><p>Bionic Endurance lets repairers work on non-Mechanical allies. Actus adds his own attack trigger when he repairs them.</p></div>
+          </div>
+          <p>A captured point stays yours until an enemy takes it. You can leave it briefly, but watch the next wave and flying enemies. The centre is low ground; enemies on the raised edges can punish a hero sent out alone.</p>
+          <p>As the featured hero, Actus scales with the battle’s rarity cap.</p>
+          <p><strong>Check attack range before repairing.</strong> Actus can repair a full-health ally, but his passive needs a target in that ally’s range. Repair Kariyan before his normal action when that gives him something useful to attack. Check Vindicta’s firing line before triggering her.</p>
+          <div class="spirit-token-grid" aria-label="Survival tokens">
+            {[
+              {value: '2', label: 'Starting tokens', copy: 'Ready when the event opens.'},
+              {value: '~12h', label: 'One token recharges', copy: 'Use them regularly to keep the timer running.'},
+              {value: '5', label: 'Maximum held', copy: 'Spend a token before you reach the cap.'},
+              {value: String(rewardPlan.attempts), label: 'Free attempts', copy: 'Over seven days, if you use them before the event ends.'},
+            ].map(item => <div class="spirit-token-card"><img src={artwork['survival-token'].src} alt="" width="52" height="58" loading="lazy" /><strong>{item.value}</strong><h3>{item.label}</h3><p>{item.copy}</p></div>)}
+          </div>
+        </section>
 
-      <section id="waves" aria-labelledby="waves-heading">
-        <h2 id="waves-heading">The waves worth planning around</h2>
-        <div class="spirit-three spirit-checkpoints">
-          <div><span>Clear wave 6</span><strong>5 Epic books</strong><p>First XP checkpoint.</p></div>
-          <div><span>Clear wave 11</span><strong>3 Legendary books</strong><p>Aeldari, including Lhykhis.</p></div>
-          <div><span>Clear wave 13</span><strong>1 Mythic book</strong><p>Orks, including Snotflogga.</p></div>
-        </div>
-        <p><strong>The Mythic book is at wave 13; the Mythic rarity cap is after wave 14.</strong> These are different rewards. Clear the relevant wave to earn its book reward; later waves add battle score but no further XP-book checkpoint.</p>
-        <div class="spirit-wave-notes">
-          {[13,16,19,20].map(n => <div><span>Wave {n}</span><p>{waveNotes[n]}</p></div>)}
-        </div>
-        <details>
-          <summary>All 20 waves: enemies, pickups and rarity increases</summary>
-          <p class="note">Wave numbers refer to the enemy groups, not turns. Pickups and rarity increases listed here arrive after clearing that wave. The cap column assumes earlier cap-raising waves have been cleared; overlapping unfinished waves can delay an increase.</p>
-          <p class="spirit-scroll-hint">Swipe across the table for pickups and rewards.</p>
-          <div class="table-scroll" tabindex="0" role="region" aria-label="All Survival waves">
-            <table class="spirit-wave-table"><thead><tr><th scope="col">Wave / cap</th><th scope="col">Enemies</th><th scope="col">After the clear</th></tr></thead><tbody>
-              {eventData.waves.map(wave => <tr><th scope="row">{wave.wave}<small>{wave.cap}</small></th>
-                <td><strong>{waveLabel(wave)}</strong><p>{wave.clone ? 'Copies of your fighters at 80% Health.' : wave.enemies.map(enemy => `${enemy.count}× ${enemy.name}`).join(' · ')}</p>{waveNotes[wave.wave] && <small>{waveNotes[wave.wave]}</small>}</td>
-                <td>{wave.medalReward && <strong class="spirit-wave-reward">{wave.medalReward}</strong>}{wave.nextCap && <strong class="spirit-cap">{wave.nextCap} cap · +15 event points</strong>}<span>{wave.pickups.join(' · ') || 'No pickup'}</span></td>
+        <section id="waves" aria-labelledby="waves-heading">
+          <h2 id="waves-heading">The waves worth planning around</h2>
+          <div class="spirit-three spirit-checkpoints">
+            <div><span>Clear wave 6</span><strong>5 Epic books</strong><p>First XP checkpoint.</p></div>
+            <div><span>Clear wave 11</span><strong>3 Legendary books</strong><p>Aeldari, including Lhykhis.</p></div>
+            <div><span>Clear wave 13</span><strong>1 Mythic book</strong><p>Orks, including Snotflogga.</p></div>
+          </div>
+          <p><strong>The Mythic book is at wave 13; the Mythic rarity cap is after wave 14.</strong> These are different rewards. Clear the relevant wave to earn its book reward; later waves add battle score but no further XP-book checkpoint.</p>
+          <div class="spirit-wave-notes">
+            {[13,16,19,20].map(n => <div><span>Wave {n}</span><p>{waveNotes[n]}</p></div>)}
+          </div>
+          <details>
+            <summary>All 20 waves: enemies, pickups and rarity increases</summary>
+            <p class="note">Wave numbers refer to the enemy groups, not turns. Pickups and rarity increases listed here arrive after clearing that wave. The cap column assumes earlier cap-raising waves have been cleared; overlapping unfinished waves can delay an increase.</p>
+            <p class="spirit-scroll-hint">Swipe across the table for pickups and rewards.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="All Survival waves">
+              <table class="spirit-wave-table"><thead><tr><th scope="col">Wave / cap</th><th scope="col">Enemies</th><th scope="col">After the clear</th></tr></thead><tbody>
+                {eventData.waves.map(wave => <tr><th scope="row">{wave.wave}<small>{wave.cap}</small></th>
+                  <td><strong>{waveLabel(wave)}</strong><p>{wave.clone ? 'Copies of your fighters at 80% Health.' : wave.enemies.map(enemy => `${enemy.count}× ${enemy.name}`).join(' · ')}</p>{waveNotes[wave.wave] && <small>{waveNotes[wave.wave]}</small>}</td>
+                  <td>{wave.medalReward && <strong class="spirit-wave-reward">{wave.medalReward}</strong>}{wave.nextCap && <strong class="spirit-cap">{wave.nextCap} cap · +15 event points</strong>}<span>{wave.pickups.join(' · ') || 'No pickup'}</span></td>
+                </tr>)}
+              </tbody></table>
+            </div>
+          </details>
+          <p class="note spirit-after-details">Within-run cap increases: clear waves 3 → Uncommon, 5 → Rare, 7 → Epic, 10 → Legendary, 14 → Mythic. Clearing all five cap milestones and the three event-point medals yields 135 event points per attempt.</p>
+        </section>
+
+        <section id="power-ups" aria-labelledby="power-heading">
+          <h2 id="power-heading">Who gets each power-up</h2>
+          <p>Pick one or two main killers and keep them alive. Spreading every pickup across five characters can leave you with nobody able to remove the dangerous enemies.</p>
+          <div class="table-scroll spirit-power-scroll" tabindex="0" role="region" aria-label="Power-up priorities">
+            <table class="spirit-power-table"><thead><tr><th scope="col"><span class="spirit-sr-only">Power-up</span></th><th scope="col">Effect</th><th scope="col">Priority 1</th><th scope="col">Priority 2</th></tr></thead><tbody>
+              {powerUps.map(row => <tr>
+                <th scope="row"><img class="spirit-power-icon" src={artwork[row.icon].src} alt={row.name} title={row.name} width="64" height="64" loading="lazy" /></th>
+                <td>{row.effect}</td>
+                {[row.priority1, row.priority2].map(id => <td><a class="spirit-power-hero" href={id === eventData.event.featuredId ? '#featured-hero' : `#pick-${hero(id).slug}`} aria-label={`${hero(id).name}: ${row.name}`} title={hero(id).name}><img src={hero(id).icon.src} alt={hero(id).name} width="60" height="60" loading="lazy" /></a></td>)}
               </tr>)}
             </tbody></table>
           </div>
-        </details>
-        <p class="note spirit-after-details">Within-run cap increases: clear waves 3 → Uncommon, 5 → Rare, 7 → Epic, 10 → Legendary, 14 → Mythic. Clearing all five cap milestones and the three event-point medals yields 135 event points per attempt.</p>
-      </section>
+          <p class="note">Use the priority that fits your team: Rho in a Mechanical lineup, Tyrith when she holds a point, and Sy-gex when you need ranged damage. Keep defensive pickups on the hero taking the hits.</p>
+          <p>The wave drops also include heals, shields, reinforcements, a resurrection and Adeptus Mechanicus NPCs. Use the extra bodies, but do not assume a summon placed at an early rarity will scale with your characters.</p>
+        </section>
 
-      <section id="power-ups" aria-labelledby="power-heading">
-        <h2 id="power-heading">Who gets each power-up</h2>
-        <p>Pick one or two main killers and keep them alive. Spreading every pickup across five characters can leave you with nobody able to remove the dangerous enemies.</p>
-        <div class="table-scroll spirit-power-scroll" tabindex="0" role="region" aria-label="Power-up priorities">
-          <table class="spirit-power-table"><thead><tr><th scope="col"><span class="spirit-sr-only">Power-up</span></th><th scope="col">Effect</th><th scope="col">Priority 1</th><th scope="col">Priority 2</th></tr></thead><tbody>
-            {powerUps.map(row => <tr>
-              <th scope="row"><img class="spirit-power-icon" src={artwork[row.icon].src} alt={row.name} title={row.name} width="64" height="64" loading="lazy" /></th>
-              <td>{row.effect}</td>
-              {[row.priority1, row.priority2].map(id => <td><a class="spirit-power-hero" href={id === eventData.event.featuredId ? '#featured-hero' : `#pick-${hero(id).slug}`} aria-label={`${hero(id).name}: ${row.name}`} title={hero(id).name}><img src={hero(id).icon.src} alt={hero(id).name} width="60" height="60" loading="lazy" /></a></td>)}
-            </tr>)}
-          </tbody></table>
-        </div>
-        <p class="note">Use the priority that fits your team: Rho in a Mechanical lineup, Tyrith when she holds a point, and Sy-gex when you need ranged damage. Keep defensive pickups on the hero taking the hits.</p>
-        <p>The wave drops also include heals, shields, reinforcements, a resurrection and Adeptus Mechanicus NPCs. Use the extra bodies, but do not assume a summon placed at an early rarity will scale with your characters.</p>
-      </section>
-
-      <section id="rewards" aria-labelledby="rewards-heading">
-        <h2 id="rewards-heading">Event points earn Cogs. Cogs open crates.</h2>
-        <div class="spirit-reward-intro">
-          <a href={cyrus.href}><img src={cyrus.icon.src} alt="Cyrus" width="88" height="88" loading="lazy" /></a>
-          <div><p><strong>The shard reward is Cyrus.</strong> Actus is the featured fighter. The 35-crate reward track also contains coins, Imperial ability badges, Forge Badges and upgrades. Crate 30 includes the event theme.</p><p>Reach 3,980 event points to collect all <strong>2,120 Cogs</strong> from the point milestones. Further milestones give a Requisition Order at 4,400 points and 100 Energy at 5,000.</p></div>
-        </div>
-        <div class="spirit-three spirit-paths">
-          <div><h3>Battle score</h3><p>Used for leaderboard placement. The Strategic Points improve this score.</p></div>
-          <div><h3>Event points</h3><p>Earned from missions, wave medals and rarity milestones. They unlock the fixed reward track.</p></div>
-          <div><h3>Cogs</h3><p>Spend them on sequential crates. They also come from Against the Tide, leaderboard rewards and offers.</p></div>
-        </div>
-        <p><strong>Without the shipment:</strong> the free mission chain and seven daily objectives total 2,020 points. Fifteen attempts at the maximum 135 points add 2,025, for <strong>4,045 points</strong>. That is enough for every Cog milestone, with little room to miss points.</p>
-        <h3 class="spirit-subheading">Useful crate targets</h3>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Cumulative crate costs and rewards"><table class="spirit-crate-table"><thead><tr><th scope="col">Through crate</th><th scope="col">Total Cogs spent</th><th scope="col">Total Cyrus shards</th><th scope="col">Total coins</th></tr></thead><tbody>
-          {checkpoints.map(crate => <tr><th scope="row">{crate.number}{crate.theme && <small>Event theme</small>}</th><td>{number(crate.totalCost)}</td><td>{number(crate.totalShards)}</td><td>{number(crate.totalCoins[0])}–{number(crate.totalCoins[1])}</td></tr>)}
-        </tbody></table></div>
-        <p class="note">Totals include all earlier crates. Your final crate depends on your missions, battle results and leaderboard payouts.</p>
-        <details>
-          <summary>All event-point milestones and 35 crate costs</summary>
-          <div class="two-column"><div><h3>Point milestones</h3><div class="table-scroll" tabindex="0" role="region" aria-label="Event point milestones"><table><thead><tr><th scope="col">Points required</th><th scope="col">Reward</th></tr></thead><tbody>{eventData.milestones.map(row => <tr><th scope="row">{number(row.points)}</th><td>{row.reward}</td></tr>)}</tbody></table></div></div>
-          <div><h3>Crates</h3><div class="table-scroll" tabindex="0" role="region" aria-label="All 35 crate costs"><table><thead><tr><th scope="col">Crate</th><th scope="col">Cogs / total</th><th scope="col">Cyrus shards / total</th></tr></thead><tbody>{eventData.crates.map(row => <tr><th scope="row">{row.number}{row.theme && <small>Theme</small>}</th><td>{number(row.cost)} / {number(row.totalCost)}</td><td>{row.shards} / {row.totalShards}</td></tr>)}</tbody></table></div></div></div>
-        </details>
-
-      <div id="missions" class="spirit-mission-section" aria-labelledby="missions-heading">
-        <h3 id="missions-heading">Finish the missions to strengthen Actus</h3>
-        <p>Each of the 20 free-chain missions gives 76 event points and adds 7% Health and Damage to Actus. Finish the chain for <strong>+140% Health and Damage</strong>. Armour is not part of that boost.</p>
-        <p>Keep a Survival token ready for missions 1, 6, 10 and 15. Missions 3 and 18 require wave clears, so saved Onslaught and Salvage Run tokens help. Several later missions need ability damage; check the next objective before using your remaining tokens.</p>
-        <details>
-          <summary>The full 20-mission chain</summary>
-          <div class="table-scroll" tabindex="0" role="region" aria-label="Free Survival mission chain"><table class="spirit-mission-table"><thead><tr><th scope="col">Mission</th><th scope="col">Complete all objectives</th></tr></thead><tbody>
-            {eventData.missions.free.map(mission => <tr><th scope="row">{mission.number}</th><td>{mission.tasks.map(task => <p>{task}</p>)}</td></tr>)}
-          </tbody></table></div>
-          <p class="note">Every mission gives 76 event points and one Actus stat boost. The chain totals 1,520 points.</p>
-        </details>
-        <details>
-          <summary>Daily missions and the premium chain</summary>
-          <div class="two-column">
-            <div><h3>Seven daily objectives</h3><p class="note">The seven daily objectives total 500 event points. They do not add the free-chain Actus boosts.</p><ol class="spirit-missions">{eventData.missions.daily.map(mission => <li>{mission.tasks.join('; ')} <strong>({mission.points} points)</strong></li>)}</ol></div>
-            <div><h3>Ten premium missions</h3><p class="note">Unlocked by the Bonus Shipment. Each mission gives 100 event points and 50 Cogs; all ten give 1,000 points and 500 Cogs.</p><ol class="spirit-missions">{eventData.missions.premium.map(mission => <li>{mission.tasks.join(' and ')}</li>)}</ol></div>
+        <section id="rewards" aria-labelledby="rewards-heading">
+          <h2 id="rewards-heading">Event points earn Cogs. Cogs open crates.</h2>
+          <div class="spirit-reward-intro">
+            <a href={cyrus.href}><img src={cyrus.icon.src} alt="Cyrus" width="88" height="88" loading="lazy" /></a>
+            <div><p><strong>The shard reward is Cyrus.</strong> Actus is the featured fighter. The 35-crate reward track also contains coins, Imperial ability badges, Forge Badges and upgrades. Crate 30 includes the event theme.</p><p>Reach 3,980 event points to collect all <strong>2,120 Cogs</strong> from the point milestones. Further milestones give a Requisition Order at 4,400 points and 100 Energy at 5,000.</p></div>
           </div>
-        </details>
-      </div>
-      </section>
+          <div class="spirit-three spirit-paths">
+            <div><h3>Battle score</h3><p>Used for leaderboard placement. The Strategic Points improve this score.</p></div>
+            <div><h3>Event points</h3><p>Earned from missions, wave medals and rarity milestones. They unlock the fixed reward track.</p></div>
+            <div><h3>Cogs</h3><p>Spend them on sequential crates. They also come from Against the Tide, leaderboard rewards and offers.</p></div>
+          </div>
+          <p><strong>Without the shipment:</strong> the free mission chain and seven daily objectives total 2,020 points. Fifteen attempts at the maximum 135 points add 2,025, for <strong>4,045 points</strong>. That is enough for every Cog milestone, with little room to miss points.</p>
+          <h3 class="spirit-subheading">Useful crate targets</h3>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Cumulative crate costs and rewards"><table class="spirit-crate-table"><thead><tr><th scope="col">Through crate</th><th scope="col">Total Cogs spent</th><th scope="col">Total Cyrus shards</th><th scope="col">Total coins</th></tr></thead><tbody>
+            {checkpoints.map(crate => <tr><th scope="row">{crate.number}{crate.theme && <small>Event theme</small>}</th><td>{number(crate.totalCost)}</td><td>{number(crate.totalShards)}</td><td>{number(crate.totalCoins[0])}–{number(crate.totalCoins[1])}</td></tr>)}
+          </tbody></table></div>
+          <p class="note">Totals include all earlier crates. Your final crate depends on your missions, battle results and leaderboard payouts.</p>
+          <details>
+            <summary>All event-point milestones and 35 crate costs</summary>
+            <div class="two-column"><div><h3>Point milestones</h3><div class="table-scroll" tabindex="0" role="region" aria-label="Event point milestones"><table><thead><tr><th scope="col">Points required</th><th scope="col">Reward</th></tr></thead><tbody>{eventData.milestones.map(row => <tr><th scope="row">{number(row.points)}</th><td>{row.reward}</td></tr>)}</tbody></table></div></div>
+            <div><h3>Crates</h3><div class="table-scroll" tabindex="0" role="region" aria-label="All 35 crate costs"><table><thead><tr><th scope="col">Crate</th><th scope="col">Cogs / total</th><th scope="col">Cyrus shards / total</th></tr></thead><tbody>{eventData.crates.map(row => <tr><th scope="row">{row.number}{row.theme && <small>Theme</small>}</th><td>{number(row.cost)} / {number(row.totalCost)}</td><td>{row.shards} / {row.totalShards}</td></tr>)}</tbody></table></div></div></div>
+          </details>
 
-      <section id="against-the-tide" aria-labelledby="tide-heading">
-        <div class="spirit-section-heading"><h2 id="tide-heading">Against the Tide</h2><img src={relicBoltPistol.src} alt="Relic Bolt Pistol" width="64" height="64" loading="lazy" /></div>
-        <p>The accompanying Home Screen Event runs December 3–9. Every defeated wave in Survival, Onslaught or Salvage Run gives one point. Each reward track includes <strong>130 Cogs</strong>; the high track also offers a Relic Bolt Pistol.</p>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Against the Tide currency thresholds"><table><thead><tr><th scope="col">Your reward track</th><th scope="col">First 50 Cogs</th><th scope="col">Next 80 Cogs</th><th scope="col">Relic Bolt Pistol</th></tr></thead><tbody>
-          {eventData.againstTheTide.map(row => <tr><th scope="row">{row.tier === 'low' ? 'Low' : row.tier === 'mid' ? 'Middle' : 'High'}</th><td>{row.cogs[0].waves} waves</td><td>{row.cogs[1].waves} waves</td><td>{row.relicWaves ? `${row.relicWaves} waves` : 'Not on this track'}</td></tr>)}
-        </tbody></table></div>
-        <p class="note">Thresholds are cumulative across the event. Use the reward track assigned in your game. Saved tokens help, but there is no need to clear all 20 Survival waves to collect both Cog payouts.</p>
-      </section>
-    </article>
+        <div id="missions" class="spirit-mission-section" aria-labelledby="missions-heading">
+          <h3 id="missions-heading">Finish the missions to strengthen Actus</h3>
+          <p>Each of the 20 free-chain missions gives 76 event points and adds 7% Health and Damage to Actus. Finish the chain for <strong>+140% Health and Damage</strong>. Armour is not part of that boost.</p>
+          <p>Keep a Survival token ready for missions 1, 6, 10 and 15. Missions 3 and 18 require wave clears, so saved Onslaught and Salvage Run tokens help. Several later missions need ability damage; check the next objective before using your remaining tokens.</p>
+          <details>
+            <summary>The full 20-mission chain</summary>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Free Survival mission chain"><table class="spirit-mission-table"><thead><tr><th scope="col">Mission</th><th scope="col">Complete all objectives</th></tr></thead><tbody>
+              {eventData.missions.free.map(mission => <tr><th scope="row">{mission.number}</th><td>{mission.tasks.map(task => <p>{task}</p>)}</td></tr>)}
+            </tbody></table></div>
+            <p class="note">Every mission gives 76 event points and one Actus stat boost. The chain totals 1,520 points.</p>
+          </details>
+          <details>
+            <summary>Daily missions and the premium chain</summary>
+            <div class="two-column">
+              <div><h3>Seven daily objectives</h3><p class="note">The seven daily objectives total 500 event points. They do not add the free-chain Actus boosts.</p><ol class="spirit-missions">{eventData.missions.daily.map(mission => <li>{mission.tasks.join('; ')} <strong>({mission.points} points)</strong></li>)}</ol></div>
+              <div><h3>Ten premium missions</h3><p class="note">Unlocked by the Bonus Shipment. Each mission gives 100 event points and 50 Cogs; all ten give 1,000 points and 500 Cogs.</p><ol class="spirit-missions">{eventData.missions.premium.map(mission => <li>{mission.tasks.join(' and ')}</li>)}</ol></div>
+            </div>
+          </details>
+        </div>
+        </section>
+
+        <section id="against-the-tide" aria-labelledby="tide-heading">
+          <div class="spirit-section-heading"><h2 id="tide-heading">Against the Tide</h2><img src={relicBoltPistol.src} alt="Relic Bolt Pistol" width="64" height="64" loading="lazy" /></div>
+          <p>The accompanying Home Screen Event runs December 3–9. Every defeated wave in Survival, Onslaught or Salvage Run gives one point. Each reward track includes <strong>130 Cogs</strong>; the high track also offers a Relic Bolt Pistol.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Against the Tide currency thresholds"><table><thead><tr><th scope="col">Your reward track</th><th scope="col">First 50 Cogs</th><th scope="col">Next 80 Cogs</th><th scope="col">Relic Bolt Pistol</th></tr></thead><tbody>
+            {eventData.againstTheTide.map(row => <tr><th scope="row">{row.tier === 'low' ? 'Low' : row.tier === 'mid' ? 'Middle' : 'High'}</th><td>{row.cogs[0].waves} waves</td><td>{row.cogs[1].waves} waves</td><td>{row.relicWaves ? `${row.relicWaves} waves` : 'Not on this track'}</td></tr>)}
+          </tbody></table></div>
+          <p class="note">Thresholds are cumulative across the event. Use the reward track assigned in your game. Saved tokens help, but there is no need to clear all 20 Survival waves to collect both Cog payouts.</p>
+        </section>
+      </article>
+    </div>
   </main>
   <Footer />
 </Layout>

@@ -28,8 +28,7 @@ const mowOptions = team.mows.filter(option => option.share !== null && option.sh
     <ObservedTeams evidence={team.observed} core={team.heroes} title={team.title} registry={units} defense linkHeroes />
     <details class="counters"><summary>Counters</summary><div class="disclosure-body">
       <p>Attack teams ranked by total clears, highest first. These results cover defenses sharing <strong>at least three of these five heroes</strong>, with any Machine of War. Select a team name to explore it on the <a href="/guild-wars/attack/">attack page</a>.</p>
-      <p class="scroll-hint">Scroll the table sideways to compare all four metrics →</p>
-      <div class="context-scroll" role="region" tabindex="0" aria-label={`${team.title} counters, horizontally scrollable`}>
+      <div class="context-scroll" role="region" tabindex="0" aria-label={`${team.title} counters`}>
         <table class="counter-table"><caption>{team.title}: most common counters</caption>
           <thead><tr><th scope="col">Attack team · clears ↓</th><th scope="col">Clear Rate</th><th scope="col">Meds Up<br />Clear Rate</th><th scope="col">Perfect share<br />of Attempts</th><th scope="col">Perfect share<br />of Clears</th></tr></thead>
           <tbody>{team.counters.map(counter => <tr data-counter-id={counter.id}>
@@ -39,10 +38,10 @@ const mowOptions = team.mows.filter(option => option.share !== null && option.sh
               <span class="counter-count">{number(counter.clears)} clears <span aria-hidden="true">·</span> {number(counter.wars)} wars</span>
               <span class:list={['evidence-label', { 'low-support': counter.evidence !== 'Supported' }]}>{counter.evidence}</span>
             </th>
-            <td><strong>{percent(counter.clearRate)}</strong><small>{ratio(counter.clears, counter.attempts)}</small></td>
-            <td><strong>{percent(counter.medsUp.clearRate)}</strong><small>{ratio(counter.medsUp.clears, counter.medsUp.attempts)}</small></td>
-            <td><strong>{percent(counter.perfectPerAttempt)}</strong><small>{ratio(counter.perfect, counter.attempts)}</small></td>
-            <td><strong>{percent(counter.perfectPerClear)}</strong><small>{ratio(counter.perfect, counter.clears)}</small></td>
+            <td><span class="field-name" aria-hidden="true">Clear Rate</span><strong>{percent(counter.clearRate)}</strong><small>{ratio(counter.clears, counter.attempts)}</small></td>
+            <td><span class="field-name" aria-hidden="true">Meds Up Clear Rate</span><strong>{percent(counter.medsUp.clearRate)}</strong><small>{ratio(counter.medsUp.clears, counter.medsUp.attempts)}</small></td>
+            <td><span class="field-name" aria-hidden="true">Perfect share of Attempts</span><strong>{percent(counter.perfectPerAttempt)}</strong><small>{ratio(counter.perfect, counter.attempts)}</small></td>
+            <td><span class="field-name" aria-hidden="true">Perfect share of Clears</span><strong>{percent(counter.perfectPerClear)}</strong><small>{ratio(counter.perfect, counter.clears)}</small></td>
           </tr>)}</tbody>
         </table>
       </div>
@@ -50,15 +49,14 @@ const mowOptions = team.mows.filter(option => option.share !== null && option.sh
     </div></details>
     <details class="battlefield-tiers"><summary>Battlefield Tiers</summary><div class="disclosure-body">
       <p>Where this team appears across its {number(team.attempts)} eligible attempts, listed from BF{team.tiers[0].tier} to BF{team.tiers.at(-1)!.tier}. Results use all five heroes with {units[team.mow].name}.</p>
-      <p class="scroll-hint">Scroll the table sideways to see both failure rates →</p>
-      <div class="context-scroll" role="region" tabindex="0" aria-label={`${team.title} Battlefield results, horizontally scrollable`}>
+      <div class="context-scroll" role="region" tabindex="0" aria-label={`${team.title} Battlefield results`}>
         <table class="battlefield-table"><caption>{team.title}: Battlefield composition and failure rates</caption>
           <thead><tr><th scope="col">Battlefield</th><th scope="col">Share of attacks</th><th scope="col">Failure Rate</th><th scope="col">Meds Up Failure Rate</th></tr></thead>
           <tbody>{team.tiers.map(tier => <tr data-tier={tier.tier}>
             <th scope="row">BF{tier.tier}</th>
-            <td><strong>{percent(tier.share)}</strong><small>{ratio(tier.attempts, team.attempts)} attempts</small><span class="share-bar" aria-hidden="true"><span style={`width: ${(tier.share ?? 0) * 100}%`}></span></span></td>
-            <td><strong>{percent(tier.failureRate)}</strong><small>{ratio(tier.failures, tier.attempts)} failures / attempts</small></td>
-            <td><strong>{percent(tier.medsUp.failureRate)}</strong><small>{ratio(tier.medsUp.failures, tier.medsUp.attempts)} failures / Meds Up attempts</small></td>
+            <td><span class="field-name" aria-hidden="true">Share of attacks</span><strong>{percent(tier.share)}</strong><small>{ratio(tier.attempts, team.attempts)} attempts</small><span class="share-bar" aria-hidden="true"><span style={`width: ${(tier.share ?? 0) * 100}%`}></span></span></td>
+            <td><span class="field-name" aria-hidden="true">Failure Rate</span><strong>{percent(tier.failureRate)}</strong><small>{ratio(tier.failures, tier.attempts)} failures / attempts</small></td>
+            <td><span class="field-name" aria-hidden="true">Meds Up Failure Rate</span><strong>{percent(tier.medsUp.failureRate)}</strong><small>{ratio(tier.medsUp.failures, tier.medsUp.attempts)} failures / Meds Up attempts</small></td>
           </tr>)}</tbody>
         </table>
       </div>

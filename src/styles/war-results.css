@@ -1,0 +1,70 @@
+/* In narrow panels, keep the field labels beside the same recorded values. */
+.tm-war .gw-guide .evidence :is(.context-scroll,.table-scroll) { container: results / inline-size; }
+.tm-war .gw-guide .evidence :is(.scroll-hint,.table-hint,.field-name) { display: none; }
+@container results (max-width: 795px) {
+  .tm-war .gw-guide .evidence :is(table,caption,tbody) { display: block; max-width: 100%; }
+  .tm-war .gw-guide .evidence table { width: 100%; min-width: 0; }
+  .tm-war .gw-guide .evidence table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .tm-war .gw-guide .evidence tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    align-items: start;
+    background: #111110;
+    gap: 10px 12px;
+    border-block-start: 1px solid #5b5037;
+    margin-bottom: 16px;
+    padding: 13px;
+  }
+  .tm-war .gw-guide .evidence tbody tr:last-child { margin-bottom: 0; }
+  .tm-war .gw-guide .evidence tbody tr :is(td, th) {
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .tm-war .gw-guide .evidence tbody th[scope="row"] {
+    order: -1;
+    grid-column: 1/-1;
+    color: var(--tm-fg);
+    font-weight: 600;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--tm-edge);
+  }
+  .tm-war .gw-guide .evidence .field-name {
+    display: block;
+    font-size: 12px;
+    color: var(--tm-muted);
+    line-height: 1.35;
+    margin-bottom: .4em;
+  }
+  .tm-war .gw-guide .evidence .counter-portraits { flex-wrap: wrap; }
+  .tm-war .gw-guide .evidence .lineup {
+    min-width: 0;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 12px 5px;
+  }
+  .tm-war .gw-guide .evidence .lineup .unit.compact {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-width: 0;
+    font-weight: 400;
+  }
+  .tm-war .gw-guide .evidence .lineup .unit-name { font-size: 12px; }
+}
+@container results (max-width: 300px) {
+  .tm-war .gw-guide .evidence tbody tr { padding: 12px 6px; gap: 10px 8px; }
+  .tm-war .gw-guide .evidence tbody tr .counter-portraits { gap: 3px; }
+  .tm-war .gw-guide .evidence tbody tr .counter-portraits a { width: min(44px,calc((100% - 12px) / 5)); }
+  .tm-war .gw-guide .evidence tbody tr .counter-portraits a img { max-width: 100%; height: auto; }
+}
+
+/* Bring focused controls clear of the return link on long team pages. */
+html:has([data-floating-team-list]:not([hidden])) { scroll-padding-block-end: calc(76px + env(safe-area-inset-bottom)); }

@@ -1,4 +1,7 @@
 ---
+import GuideOpening from './art/GuideOpening.astro';
+import { historicalRaidBoss, raidArt } from '../lib/raidArt';
+import '../styles/field-guides.css';
 import Layout from "../layouts/Layout.astro";
 import Header from "./Header.astro";
 import Footer from "./Footer.astro";
@@ -241,90 +244,97 @@ const guideReplaySections = guides.map((guide) => {
 >
   <Header />
 
-  <main>
-  <SeasonNavigation seasonNumber={seasonNumber} />
-  <section class="infographic-section">
-    <header class="guide-heading">
-      <h1>{title}</h1>
-      <p><time datetime={startDate}>{formatGuildRaidStartDate(startDate)}</time></p>
-    </header>
+  <main class="tm-guide tm-seasons">
+    <GuideOpening title={`Season ${seasonNumber}`} prefix="Tacticus" kicker="Guild Raid"
+      {...raidArt(historicalRaidBoss[seasonNumber])}
+      cta="Boss guides" target="#season-guides"
+      artwork={pageImageGuide?.imageSrc} artworkTitle={pageImageGuide && `${title} - ${pageImageGuide.title}`}>
+      <time datetime={startDate}>{formatGuildRaidStartDate(startDate)}</time>
+    </GuideOpening>
+    <div class="tm-wrap tm-manual">
+      <SeasonNavigation seasonNumber={seasonNumber} />
+      <section class="infographic-section">
+        <h2 id="season-guides">Season {seasonNumber} infographics</h2>
 
-    <div class="guide-grid">
-      {guideReplaySections.map(({ guide, replayGroups }) => (
-        <article class="guide-card">
-          <h3>{guide.title}</h3>
+        <nav class="tm-shortcuts" aria-label="Boss guides by tier">
+          {guides.filter(guide => /Bosses/.test(guide.title)).map(guide => <a href={`#${guide.title.toLowerCase().split(' ')[0]}`}>{guide.title}</a>)}
+        </nav>
+        <div class="guide-grid">
+          {guideReplaySections.map(({ guide, replayGroups }) => (
+            <article class="guide-card" id={guide.title.toLowerCase().split(" ")[0]}>
+              <h3>{guide.imageSrc.endsWith('-coming-soon.png') ? 'Original season preview' : guide.title}</h3>
 
-          {guide.imageAvailable === false ? (
-            <p class="infographic-placeholder">Infographic in progress</p>
-          ) : (
-            <>
-              <a
-                href={guide.imageSrc}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="image-link"
-                data-ga4-infographic-open
-                data-ga4-infographic-title={`${title} - ${guide.title}`}
-                data-ga4-link-source="image"
-              >
-                <img
-                  src={guide.webImageSrc || guide.imageSrc}
-                  alt={guide.imageAlt}
-                  class="infographic"
-                  loading="lazy"
-                />
-              </a>
+              {guide.imageAvailable === false ? (
+                <p class="infographic-placeholder">Infographic in progress</p>
+              ) : (
+                <>
+                  <a
+                    href={guide.imageSrc}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="image-link"
+                    data-ga4-infographic-open
+                    data-ga4-infographic-title={`${title} - ${guide.title}`}
+                    data-ga4-link-source="image"
+                  >
+                    <img
+                      src={guide.webImageSrc || guide.imageSrc}
+                      alt={guide.imageAlt}
+                      class="infographic"
+                      loading="lazy"
+                    />
+                  </a>
 
-              <p class="caption">
-                <a
-                  href={guide.imageSrc}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="caption-link"
-                  data-ga4-infographic-open
-                  data-ga4-infographic-title={`${title} - ${guide.title}`}
-                  data-ga4-link-source="caption"
-                >
-                  CLICK FULL-SIZE INFOGRAPHIC
-                </a>
-              </p>
-            </>
-          )}
+                  <p class="caption">
+                    <a
+                      href={guide.imageSrc}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="caption-link"
+                      data-ga4-infographic-open
+                      data-ga4-infographic-title={`${title} - ${guide.title}`}
+                      data-ga4-link-source="caption"
+                    >
+                      CLICK FULL-SIZE INFOGRAPHIC
+                    </a>
+                  </p>
+                </>
+              )}
 
-          {replayGroups.length > 0 && (
-            <p class="replay-tier-note">Box headings show this season’s boss tiers. The Replay Tier column shows the tier recorded in each video, which may differ.</p>
-          )}
-          {replayGroups.map((group) => (
-            <div class="guide-replay-box">
-              <h4 id={group.headingId}>
-                <span>{group.tier}</span>
-                <span aria-hidden="true"><ReplayIcon type="bosses" value={group.boss} title={group.bossName} /></span>
-                <span class="replay-boss-name">{group.bossName}</span>
-              </h4>
-              <CuratedReplayTable
-                replays={group.replays}
-                teamIconMap={teamIconMap}
-                labelledBy={group.headingId}
-                showTierDividers={false}
-                tierColumnLabel="Replay Tier"
-              />
-            </div>
+              {replayGroups.length > 0 && (
+                <p class="replay-tier-note">Box headings show this season’s boss tiers. The Replay Tier column shows the tier recorded in each video, which may differ.</p>
+              )}
+              {replayGroups.map((group) => (
+                <div class="guide-replay-box">
+                  <h4 id={group.headingId}>
+                    <span>{group.tier}</span>
+                    <span aria-hidden="true"><ReplayIcon type="bosses" value={group.boss} title={group.bossName} /></span>
+                    <span class="replay-boss-name">{group.bossName}</span>
+                  </h4>
+                  <CuratedReplayTable
+                    replays={group.replays}
+                    teamIconMap={teamIconMap}
+                    labelledBy={group.headingId}
+                    showTierDividers={false}
+                    tierColumnLabel="Replay Tier"
+                  />
+                </div>
+              ))}
+              {replayGroups.length > 0 && (
+                <p class="replay-library-cta">
+                  <a class="replay-library-cta-link" href="/replay-library/"><strong>Need a different replay?</strong></a>
+                  <span> Search 1,000+ analyzed replays in the </span>
+                  <a class="replay-library-cta-link" href="/replay-library/">Replay Library</a><span>.</span>
+                </p>
+              )}
+
+            </article>
           ))}
-          {replayGroups.length > 0 && (
-            <p class="replay-library-cta">
-              <a class="replay-library-cta-link" href="/replay-library/"><strong>Need a different replay?</strong></a>
-              <span> Search 1,000+ analyzed replays in the </span>
-              <a class="replay-library-cta-link" href="/replay-library/">Replay Library</a><span>.</span>
-            </p>
-          )}
+        </div>
+      </section>
 
-        </article>
-      ))}
+      <RecommendationSections />
     </div>
-  </section>
-
-<RecommendationSections />
-
   </main>
 
   <Footer />
@@ -339,30 +349,6 @@ const guideReplaySections = guides.map((guide) => {
     overflow-x: hidden;
   }
 
-  main {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2rem;
-  }
-
-  .hero {
-    text-align: center;
-    margin-bottom: 3rem;
-  }
-
-  .hero h1 {
-    font-size: clamp(2rem, 6vw, 3rem);
-    margin-bottom: 1rem;
-  }
-
-  .hero p {
-    font-size: clamp(1rem, 2vw, 1.2rem);
-    line-height: 1.6;
-    max-width: 700px;
-    margin: 0 auto;
-    color: #cccccc;
-  }
-
   .infographic-section {
     background: #1e1e1e;
     border: 1px solid #333;
@@ -374,24 +360,6 @@ const guideReplaySections = guides.map((guide) => {
   .guide-card h3 {
     color: #d4af37;
     margin-top: 0;
-  }
-
-  .guide-heading {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: .5rem 1rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .guide-heading h1 {
-    margin: 0;
-  }
-
-  .guide-heading p {
-    margin: 0 0 0 auto;
-    color: #aaa;
-    font-size: .85rem;
   }
 
   .guide-grid {
@@ -453,17 +421,6 @@ const guideReplaySections = guides.map((guide) => {
     }
 
   @media (max-width: 700px) {
-    .guide-heading p {
-      margin-left: 0;
-    }
-
-    main {
-      padding: 1.25rem;
-    }
-
-    .hero {
-      margin-bottom: 2rem;
-    }
 
     .infographic-section {
       padding: 1.25rem;

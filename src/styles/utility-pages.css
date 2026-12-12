@@ -1,0 +1,80 @@
+/* Keep the visitor's task front and center on contact, community and error pages. */
+html body:has(main.tm-utility) {
+  color: var(--tm-fg);
+  background: var(--tm-bg);
+  font-family: Lexend, sans-serif;
+}
+html body main.tm-utility {
+  box-sizing: border-box;
+  padding: clamp(25px, 4vw, 56px) 0 48px;
+  width: 90%;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+.tm-utility :is(.content-section, .panel), .tm-utility .hero {
+  border-color: var(--tm-edge);
+  background: var(--tm-surface);
+}
+main.tm-utility :is(h1,#page-title) {
+  color: var(--tm-fg);
+  margin: 0 0 .35em;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.07;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.tm-utility :is(a,h2) {
+  color: var(--tm-gold);
+  text-underline-offset: .22em;
+}
+main.tm-utility :is(.tm-small-title,.eyebrow), main.tm-feedback .feedback-intro p.tm-small-title {
+  margin: 0 0 1rem;
+  font-size: .78rem;
+  font-weight: 670;
+  text-transform: uppercase;
+  color: var(--tm-gold);
+  letter-spacing: .14em;
+}
+.tm-utility .intro-section, .tm-utility .feedback-intro {
+  padding-block: clamp(24px, 4vw, 48px);
+}
+.tm-utility .intro-section {
+  background: linear-gradient(108deg,#29251c,#131312 67%);
+  border-top: 2px solid var(--tm-brand);
+}
+.tm-utility.tm-feedback .feedback-intro { padding-bottom: 0; }
+.tm-utility.tm-feedback :is(input,textarea,button) { font-family: inherit; font-size: 1rem; }
+.tm-utility.tm-feedback .form-actions button { min-height: 48px; }
+.tm-utility.tm-feedback :is(input,textarea):focus-visible { outline: 2px solid var(--tm-gold); outline-offset: 2px; }
+.tm-utility.tm-missing { border-top: 1px solid var(--tm-edge); }
+.tm-utility.tm-missing nav { margin-top: 27px; gap: 10px; }
+.tm-utility.tm-missing a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 18px;
+  font-weight: 610;
+  text-decoration: none;
+  color: var(--tm-fg);
+  background: var(--tm-surface);
+  border-radius: 6px;
+  border: 1px solid var(--tm-edge);
+}
+.tm-utility.tm-missing :is(a:first-child, a:hover) { background: var(--tm-gold); color: #100e08; }
+@media(max-width:760px) {
+  main.tm-utility .content-section { padding: 1rem; }
+  .tm-utility .intro-section { gap: 18px; align-items: flex-start; }
+  .tm-utility .intro-section .profile-image { width: min(100%, 175px); }
+  .tm-utility .intro-section .intro-text { text-align: left; }
+  .tm-utility .intro-section h1 { font-size: clamp(33px, 8.5vw, 40px); }
+  .tm-utility.tm-feedback .content-section { padding: 14px; }
+}
+@media(max-width:365px) {
+  main.tm-utility.tm-feedback .content-section { padding: 10px 0; border: none; background: transparent; }
+}
+
+/* Reserve room for the standard 300px challenge on small screens. */
+@media (max-width: 380px) {
+  html body main.tm-utility.tm-feedback { width: calc(100% - 20px); }
+  main.tm-utility.tm-feedback .content-section { padding-inline: 0; border: 0; background: transparent; }
+}

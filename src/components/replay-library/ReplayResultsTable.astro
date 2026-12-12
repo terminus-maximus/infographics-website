@@ -11,12 +11,17 @@ const { replays, teamIconMap, initialBoss } = Astro.props;
 <section class="content-section replay-library-panel replay-results" aria-labelledby="replay-results-heading">
   <h2 id="replay-results-heading">Replay Results</h2>
 
+  <div class="result-tools">
+    <p role="status" data-match-label>{replays.length.toLocaleString('en-US')} matching replays</p>
+    <a class="tm-filter-link" href="#replay-filters-heading">Edit filters ↑</a>
+  </div>
+
   <p class="empty-state" data-empty-state hidden={replays.length > 0}>
     No matching replays found.
   </p>
 
   <div class="table-wrap" data-results-wrap data-default-boss={initialBoss} hidden={replays.length === 0}>
-    <table class="replay-table">
+    <table class="replay-table" aria-labelledby="replay-results-heading">
       <thead>
         <tr>
           <th data-sort-header="boss">

@@ -31,9 +31,9 @@ const mowOptions = team.mows.rows
   <div class="evidence">
     <ObservedTeams evidence={team.observed} core={team.core} title={team.title} registry={units} linkHeroes />
     <details><summary>Hard Maps</summary><div class="disclosure-body">
-      <div class="context-scroll" role="region" tabindex="0" aria-label={`${team.title} map and Medicae results, horizontally scrollable`}>
+      <div class="context-scroll" role="region" tabindex="0" aria-label={`${team.title} map and Medicae results`}>
         <table><caption>Recorded map × Medicae results</caption><thead><tr><th scope="col">Clear rate</th><th scope="col">Map</th><th scope="col">Medicae</th><th scope="col">Attempts</th><th scope="col">Clears</th><th scope="col">Failures</th><th scope="col">Perfects</th><th scope="col">Clears with deaths</th></tr></thead>
-        <tbody>{team.contexts.map(row => <tr><td>{percent(row.clearRate)}</td><th scope="row">{mapLabels[row.map]}</th><td>{medicaeLabels[row.medicae]}</td><td>{number(row.attempts)}</td><td>{number(row.clears)}</td><td>{number(row.failures)}</td><td>{number(row.perfect)}</td><td>{number(row.withDeaths)}</td></tr>)}</tbody></table>
+        <tbody>{team.contexts.map(row => <tr><td><span class="field-name" aria-hidden="true">Clear rate</span>{percent(row.clearRate)}</td><th scope="row">{mapLabels[row.map]}</th><td><span class="field-name" aria-hidden="true">Medicae</span>{medicaeLabels[row.medicae]}</td><td><span class="field-name" aria-hidden="true">Attempts</span>{number(row.attempts)}</td><td><span class="field-name" aria-hidden="true">Clears</span>{number(row.clears)}</td><td><span class="field-name" aria-hidden="true">Failures</span>{number(row.failures)}</td><td><span class="field-name" aria-hidden="true">Perfects</span>{number(row.perfect)}</td><td><span class="field-name" aria-hidden="true">Clears with deaths</span>{number(row.withDeaths)}</td></tr>)}</tbody></table>
       </div>
     </div></details>
     <details class="team-tips">
