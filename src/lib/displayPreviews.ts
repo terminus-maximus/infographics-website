@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import sharp from 'sharp';
+import retainedPreviews from './displayPreviews.retained.json';
 import { discoveryGraphics } from '../data/graphics';
 import { heroes } from './heroes.mjs';
 
@@ -98,11 +99,24 @@ export async function tileScene(source: string) {
   return size ? url(size) : source;
 }
 export async function displaySizes() {
+  // Some encoders produce slightly different bytes for the same source and recipe.
+  // Reuse the reviewed public file only for that key. Changed sources get new keys.
+  const retained = new Map(Object.entries(retainedPreviews));
   const all = new Map<string, DisplaySize>();
   for (const [profile, sources] of catalog) {
     for (const source of sources) {
       if (!/\.webp$/i.test(source)) continue;
-      for (const size of (await preview(profile, source)).sizes) all.set(size.key, size);
+      for (const size of (await preview(profile, source)).sizes) {
+        const expected = retained.get(size.key);
+        if (expected === undefined) {
+          all.set(size.key, size);
+          continue;
+        }
+        const bytes = await readFile(sourceFile(url(size)));
+        if (createHash('sha256').update(bytes).digest('hex') !== expected) {
+          throw new Error(`Retained display preview differs from the approved file: ${url(size)}`);
+        }
+      }
     }
   }
   return Array.from(all.values());

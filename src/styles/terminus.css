@@ -905,6 +905,10 @@ html:has(:is(.tm-viewer, .tm-finder)[open]) {
   }
 }
 @media (min-width: 761px) and (max-width: 1110px) {
+  .tm-tile .tm-mini,
+  .tm-guide .tm-feature .tm-copy p {
+    text-shadow: 0 0 2px #080806, 0 1px 4px #080806;
+  }
   .tm-mainstory .tm-copy p,
   .tm-raids .tm-copy p,
   .tm-directory .tm-copy p {
