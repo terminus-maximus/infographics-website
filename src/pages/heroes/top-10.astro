@@ -1,4 +1,7 @@
 ---
+import Cover from '../../components/art/Cover.astro';
+import Viewer from '../../components/art/Viewer.astro';
+import { heroArt } from '../../lib/heroArt';
 import HeroLayout from '../../layouts/HeroLayout.astro';
 import FeaturedInfographic from '../../components/FeaturedInfographic.astro';
 import InfographicUpdated from '../../components/InfographicUpdated.astro';
@@ -20,15 +23,19 @@ for (const hero of ranked) {
   const summary = summaries[hero.unit_id];
   if (!summary?.trim() || summary.trim().split(/\s+/u).length > 15) throw new Error(`Top 10 summary must contain 1–15 words: ${publication?.month}/${hero.unit_id}`);
 }
+const first = ranked[0];
+const leader = first ? heroArt(first.unit_id) : {scene:'orbit'};
 ---
 <HeroLayout title="Best Tacticus Heroes — Top 10 Rankings | Terminus Maximus" description="Monthly Tacticus Top 10 hero rankings, with Guild Raid, Guild War, Horde and Popularity scores, concise explanations and links to hero guides." image={publicationGraphic ? publicationGraphic.src : undefined} path="/heroes/top-10/" crumbs={[{name:'Top 10',url:'/heroes/top-10/'}]}>
-  <header class="directory-heading top-ranking-heading"><h1>Best Tacticus Heroes — Top 10</h1></header>
+  <Cover slot="cover" variant="compact" prefix="Tacticus" kicker={publication ? monthLabel(publication.month) : 'Hero rankings'} title="Top 10 Heroes" {...leader}
+    cta={publication ? "See rankings" : "All heroes"} target={publication ? "#rankings" : "/heroes/"} artwork={publicationGraphic?.fullSizeSrc} artworkTitle={publicationGraphic?.alt} />
+  <Viewer slot="viewer" />
   {publication && publicationGraphic && <><FeaturedInfographic title={`${monthLabel(publication.month)} Top 10 Heroes`} asset={publicationGraphic} /><InfographicUpdated imageSrc={publicationGraphic.fullSizeSrc} /></>}
   <div class="top-ranking-meta">{publication && <p class="muted">{monthLabel(publication.month)} rankings · Published {readableDate(publication.published_date)}</p>}<a href="/heroes/#scoring">How scoring works</a></div>
   {publication ? <>
     {ranked.length > publication.cutoff_count && <p class="muted">{ranked.length} heroes share this edition’s Top {publication.cutoff_count}, including ties.</p>}
     {ranked.length < publication.cutoff_count && <p class="muted">{ranked.length} heroes have complete ratings in this edition.</p>}
-    <div class="top-ranking">{ranked.map(hero => { const identity = heroById.get(hero.unit_id)!; return <article class="hero-section ranked-hero" id={hero.slug} aria-labelledby={`ranked-${hero.slug}`}>
+    <div id="rankings" class="top-ranking">{ranked.map(hero => { const identity = heroById.get(hero.unit_id)!; return <article class="hero-section ranked-hero" id={hero.slug} aria-labelledby={`ranked-${hero.slug}`}>
       <header class="hero-identity ranked-hero-identity">
         <a class="ranked-portrait" href={heroHref(hero)} aria-label={`${hero.name} guide`}><Portrait hero={hero} /></a>
         <div>

@@ -29,5 +29,5 @@ const guideHref = (url:string) => url.replace(/^https:\/\/terminusmaximus\.com(?
     {showGauges && <RatingGauge value={rating.recommended_score} label={`${modeNames[mode]} Rating`} />}
     <p><ModeText text={explanations?.[mode] ?? (mode === 'popularity' ? popularityInsight(rating,popularityBenchmark) : rating.short_justification || 'Assessment pending.')} /></p>
   </article>; })}
-  {bonus > 0 && <article class="mode-panel bonus-panel"><Heading class="mode-title">Bonus Score <strong>+{bonus}</strong></Heading><p>Required in:</p><ul>{required.map(guide=><li><a href={guideHref(guide.url)}>{guide.title}</a></li>)}</ul></article>}
+  {bonus > 0 && <article class="mode-panel bonus-panel" id={heroPortrait ? undefined : "bonus"}><Heading class="mode-title">Bonus Score <strong>+{bonus}</strong></Heading><p>Required in:</p><ul>{required.map(guide=><li><a href={guideHref(guide.url)}>{guide.title}</a></li>)}</ul></article>}
 </div>

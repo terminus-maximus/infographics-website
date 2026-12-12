@@ -15,7 +15,8 @@ test('pending stays neutral and invalid scores cannot become pessimistic ratings
 });
 
 test('missing copy and score-band changes require an editorial review',()=>{
-  assert.match(overallSummary('custoBladeChampion',9.5),/powerhouse/);
+  assert.equal(overallSummary('custoBladeChampion',9.5),
+    'Outstanding Raid and Horde damage put him first, backed by the roster’s highest Popularity score.');
   assert.throws(()=>overallSummary('custoBladeChampion',5),/score band change/);
   assert.throws(()=>overallSummary('lostaBile',7),/score band change/);
   assert.throws(()=>overallSummary('unknown',7),/1–15 words/);

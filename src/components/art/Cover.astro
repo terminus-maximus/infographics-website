@@ -1,4 +1,5 @@
 ---
+import '../../styles/focal-art.css';
 import Arrow from "./Arrow.astro";
 interface Props {
   title: string;
@@ -20,10 +21,11 @@ const { title, kicker, prefix, summary, scene, figure, variant = 'compact', feat
         artwork, artworkTitle = title, cta, anchor, framing } = Astro.props;
 const figures = figure?.split(' ').filter(Boolean) ?? [];
 ---
-<section class:list={['tm-cover', 'tm-'+variant]} data-home-feature={feature} style={framing}>
+<section class:list={['tm-cover', 'tm-'+variant, {'tm-framed': framing}]} data-home-feature={feature} style={framing}>
   <div class="tm-scene" style={`background-image:url(/design/${scene}.webp)`}></div>
   <div class="tm-wrap tm-stage">
     <div class="tm-cast" aria-hidden="true">
+      <slot name="cast" />
       {figures.map(name => <img class={'tm-person tm-'+name.replace(/^.*\//,'')} src={`/design/${name}.webp`} alt="" decoding="async" />)}
     </div>
     <div class="tm-copy">

@@ -1,4 +1,7 @@
 ---
+import Cover from '../../../components/art/Cover.astro';
+import Viewer from '../../../components/art/Viewer.astro';
+import { heroArt } from '../../../lib/heroArt';
 import HeroLayout from '../../../layouts/HeroLayout.astro';
 import FeaturedInfographic from '../../../components/FeaturedInfographic.astro';
 import Portrait from '../../../components/heroes/Portrait.astro';
@@ -11,15 +14,19 @@ import '../../../styles/hero-rankings.css';
 // This route reads only its frozen edition, never the current publication or research.
 const ranked = archive.heroes;
 const heroHref = (hero: {slug:string}) => `/heroes/${hero.slug}/`;
+const first = ranked[0];
+const leader = first ? heroArt(first.unit_id) : {scene:'orbit'};
 ---
 <HeroLayout title="November 2026 Tacticus Top 10 Heroes — Archive | Terminus Maximus" description="Archived November 2026 Tacticus Top 10 hero rankings, preserving the original ratings, explanations and infographic." image={archive.graphic.src} path="/heroes/top-10/nov2026/" crumbs={[{name:'Top 10',url:'/heroes/top-10/'},{name:'November 2026',url:'/heroes/top-10/nov2026/'}]}>
-  <header class="directory-heading top-ranking-heading"><h1>Best Tacticus Heroes — November 2026 Top 10</h1></header>
+  <Cover slot="cover" variant="compact" prefix="Archived rankings" kicker="November 2026" title="Top 10 Heroes" {...leader}
+    cta="See rankings" target="#rankings" artwork={archive.graphic.fullSizeSrc} artworkTitle="November 2026 Top 10 Heroes" />
+  <Viewer slot="viewer" />
   <p class="archive-notice">November 2026 archive. Ratings, explanations and artwork are preserved from this edition. <a href="/heroes/top-10/">View the current Top 10</a>. Hero guide links open the current guides.</p>
   <FeaturedInfographic title="November 2026 Top 10 Heroes" asset={archive.graphic} />
   <p class="archive-infographic-date">Infographic updated on <time datetime={archive.infographic_updated_on}>{formatInfographicDate(archive.infographic_updated_on)}</time></p>
   <div class="top-ranking-meta"><p class="muted">November 2026 rankings · Published {formatInfographicDate(archive.published_date)}</p><a href="/heroes/#scoring">How scoring works</a></div>
   {ranked.length > archive.cutoff_count && <p class="muted">{ranked.length} heroes share this edition’s Top {archive.cutoff_count}, including ties.</p>}
-  <div class="top-ranking">{ranked.map(hero => <article class="hero-section ranked-hero" id={hero.slug} aria-labelledby={`ranked-${hero.slug}`}>
+  <div id="rankings" class="top-ranking">{ranked.map(hero => <article class="hero-section ranked-hero" id={hero.slug} aria-labelledby={`ranked-${hero.slug}`}>
     <header class="hero-identity ranked-hero-identity">
       <a class="ranked-portrait" href={heroHref(hero)} aria-label={`${hero.name} guide`}><Portrait hero={hero} /></a>
       <div>

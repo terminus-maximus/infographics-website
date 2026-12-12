@@ -1,29 +1,48 @@
 ---
 import HeroLayout from '../../layouts/HeroLayout.astro';
+import Cover from '../../components/art/Cover.astro';
 import Portrait from '../../components/heroes/Portrait.astro';
 import ScorePanel from '../../components/heroes/ScorePanel.astro';
 import ReferenceStats from '../../components/heroes/ReferenceStats.astro';
 import GuideLinks from '../../components/heroes/GuideLinks.astro';
 import { heroes, heroHref, currentRelease, readableDate } from '../../lib/heroes.mjs';
+import { heroArt } from '../../lib/heroArt';
 import { formatOverall } from '../../lib/hero-scoring.mjs';
+import { overallSummary } from '../../lib/hero-summaries.mjs';
 import type { Hero } from '../../lib/hero-types';
 interface Props { hero: Hero; }
 export function getStaticPaths() { return heroes.map(hero => ({ params:{slug:hero.slug}, props:{hero} })); }
 const { hero } = Astro.props;
 const description = `${hero.name}, ${hero.faction} (${hero.alliance}). Reference stats, abilities and assessed Guild Raid, Guild War and Horde ratings for Tacticus.`;
+const art = heroArt(hero.unit_id);
+const { final_score: score, rank, guide_bonus: bonus } = hero.overall;
+const summary = overallSummary(hero.unit_id,score);
+const longSummary = summary.length>150;
+const preview = !hero.updated_on && (hero.availability_status?.includes('preview') || hero.availability_status?.includes('upcoming'));
+const longName = hero.name.split(/\s+/u).some(part=>part.length>11);
 ---
 <HeroLayout title={`${hero.name} Tacticus Guide — Stats & Hero Rating | Terminus Maximus`} description={description} image={hero.portrait?.src || undefined} path={heroHref(hero)} crumbs={[{name:hero.name,url:heroHref(hero)}]}>
-  <header class="hero-identity">
-    <Portrait hero={hero} large />
-    <div>
-      <p class="eyebrow">{hero.alliance} · {hero.faction}</p>
-      <h1>{hero.name}</h1>
-      <p class="hero-title">{hero.title}</p>
-      <a class="identity-rating" href="#analysis">Overall hero rating <strong>{formatOverall(hero.overall.final_score)}{hero.overall.final_score !== null && ' / 10'}</strong></a>
-      <p class="muted score-updated">{!hero.updated_on && (hero.availability_status?.includes('preview') || hero.availability_status?.includes('upcoming')) ? 'Preview record · ' : ''}{hero.updated_on ? 'Guide updated' : 'Score updated'}: {readableDate(hero.updated_on ?? currentRelease.date)}</p>
+  <Cover slot="cover" variant="profile" title={hero.name} prefix="Hero Guides" kicker={`${hero.alliance}  /  ${hero.faction}`} {...art}>
+    {!art.figure && <div slot="cast" class="portrait-setting"><Portrait hero={hero} large /></div>}
+    <div class="hero-verdict" data-long-name={longName || undefined}>
+      {longSummary ? <p>{hero.title}</p> : <p class="overall-summary-copy" data-overall-summary>{summary}</p>}
     </div>
-  </header>
-  <ScorePanel hero={hero} />
+    <div class="tm-scoreline">
+      <div>
+        <a href="#analysis" aria-label={`Overall hero rating ${formatOverall(score)}. See mode ratings`}>
+          {score === null
+            ? <strong>Pending</strong>
+            : <strong role="meter" aria-label="Overall Hero Rating" aria-valuemin="1" aria-valuemax="10" aria-valuenow={score} aria-valuetext={`${formatOverall(score)} out of 10`}>{formatOverall(score)}<small> / 10</small></strong>}
+          Overall
+        </a>
+      </div>
+      {rank && <div><strong>#{rank}</strong>Hero rank</div>}
+      {bonus > 0 && <div><a href="#bonus"><strong>+{bonus}</strong>Campaign</a></div>}
+      {score === null && <div><a class="pending-link" href="#analysis">Mode ratings ↓</a></div>}
+    </div>
+  </Cover>
+  <span slot="edition" class="profile-edition">{!longSummary && <span>{hero.title} · </span>}{preview ? 'Preview record · ' : ''}{hero.updated_on ? 'Guide updated' : 'Score updated'} {readableDate(hero.updated_on ?? currentRelease.date)}</span>
+  <ScorePanel hero={hero} summary={longSummary ? summary : undefined} />
   <ReferenceStats hero={hero} />
   <GuideLinks hero={hero} />
 </HeroLayout>

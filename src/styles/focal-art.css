@@ -1,0 +1,28 @@
+/* Position a subject by its face or focal detail. Restrict smaller source art
+   to the original pixel dimensions. All crop data is assigned at build time. */
+.tm-cover.tm-framed .tm-person {
+  left: var(--art-left, 76%);
+  right: auto;
+  top: var(--art-top, 36%);
+  width: auto;
+  max-width: none;
+  height: var(--art-h);
+  max-height: var(--art-limit, none);
+  transform: translate(calc(-1 * var(--art-x)), calc(-1 * var(--art-y)));
+}
+.tm-framed .tm-cast:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0b0b0b 15%, #0b0b0bd9 37%, #0b0b0b64 51%, transparent 68%);
+}
+@media (max-width: 760px) {
+  .tm-cover.tm-framed .tm-person {
+    left: var(--art-mobile-left, 76%);
+    top: var(--art-mobile-top, 42%);
+    height: var(--art-phone);
+  }
+  .tm-framed .tm-cast:after {
+    background: linear-gradient(90deg, #0b0b0b 4%, #0b0b0bde 41%, #0b0b0ba8 53%, transparent 70%);
+  }
+}

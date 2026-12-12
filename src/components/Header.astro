@@ -12,7 +12,7 @@ const groups: [string,string,string,string[][]][] = [
   ['Hero Guides','/heroes/','heroes',[['All heroes','/heroes/'],['Monthly Top 10','/heroes/top-10/'],['How scoring works','/heroes/#scoring']]],
   ['Guild Raid','/guild-raid/','guild_raid',[[currentGuildRaidSeason.title,currentGuildRaidSeason.href],[nextGuildRaidSeason.title,nextGuildRaidSeason.href],['Boss Meta Guide','/guild-raid/boss-meta/'],['Replay Library','/replay-library/'],['Season archive','/guild-raid/archive/']]],
   ['Campaign Guides','/campaigns/','campaigns',[['Indomitus','/campaigns/indomitus/'],['Indomitus Mirror','/campaigns/indomitus-mirror/'],['All campaigns','/campaigns/']]],
-  ['Campaign Events','/campaign-event/','ce_guides',[['AdMech','/campaign-event/admech/'],['Blood Angels','/campaign-event/blood-angels/'],['Tyranids','/campaign-event/tyranids/'],['All campaign events','/campaign-event/']]],
+  ['Campaign Events','/campaign-event/','ce_guides',[['AdMech','/campaign-event/admech/'],['Blood Angels','/campaign-event/blood-angels/'],['Tyranids','/campaign-event/tyranids/'],['Explore All Guides','/campaign-event/']]],
   ['Guild Wars','/guild-wars/','guild_wars',[['Attack','/guild-wars/attack/'],['Defense','/guild-wars/defend/']]],
   ['Incursion','/incursion-mow/','incursion',[['Biovore','/incursion-mow/biovore/'],['Plagueburst Crawler','/incursion-mow/plagueburst-crawler/'],['Zkar','/incursion-mow/zkar/']]],
   ['Events','/events/','game_events',[['Campaign Event','/campaign-event/'],['Hero Release Event','/hre/'],['Incursion','/incursion-mow/']]],
@@ -42,7 +42,7 @@ const selected = (href:string) => path===href ? 'page' : href!=='/' && path.star
           <a class="tm-replays" href="/replay-library/" data-ga4-nav-section="replay_library">Replay Library</a>
           {groups.map(([name,href,section,items]) => <div class="tm-menu-row">
             <a href={href} data-ga4-nav-section={section}>{name}</a>
-            <details name="sections">
+            <details name="sections" id={section === "ce_guides" ? "ce-guides-menu" : undefined}>
               <summary aria-label={'More in '+name}><span aria-hidden="true">⌄</span></summary>
               {items.map(([label,link]) => <a href={link} data-ga4-nav-section={section}>{label}</a>)}
             </details>

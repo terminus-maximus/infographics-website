@@ -1,0 +1,571 @@
+/* Guide mastheads and metadata */
+html body:has(.hero-guide) {
+  background: var(--tm-bg);
+  color: var(--tm-fg);
+}
+.tm-wrap.heroes-page {
+  padding: 0 0 4rem;
+  margin-inline: auto;
+}
+.hero-context,
+.hero-context nav,
+.rating-links {
+  display: flex;
+  gap: 8px 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.hero-context {
+  justify-content: space-between;
+  margin-top: 16px;
+  color: var(--tm-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.hero-context nav {
+  margin: 0;
+  gap: 5px 10px;
+  font-size: inherit;
+}
+.hero-context nav a {
+  text-decoration: none;
+  color: var(--tm-muted);
+}
+.hero-context nav a:hover {
+  color: var(--tm-gold);
+  text-decoration: underline;
+}
+.hero-context nav a[aria-current] {
+  color: var(--tm-fg);
+}
+.tm-profile .hero-verdict p {
+  color: #f5f2e9;
+  max-width: min(465px, 96%);
+  line-height: 1.57;
+  text-wrap: pretty;
+}
+.tm-profile h1 {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.tm-profile:has([data-long-name]) h1 {
+  font-size: clamp(44px, 5.25vw, 75px);
+}
+.tm-profile .tm-scoreline a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.tm-profile .tm-scoreline a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.tm-profile .tm-scoreline small {
+  font-size: 0.5em;
+  font-weight: 440;
+  color: var(--tm-copy);
+  letter-spacing: normal;
+}
+.tm-profile .tm-scoreline a.pending-link {
+  color: var(--tm-gold);
+  padding: 10px 0;
+}
+.portrait-setting {
+  position: absolute;
+  top: 50%;
+  left: 76%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border: 1px solid #caa352;
+  border-radius: 17px;
+  padding: 6px;
+  background: linear-gradient(144deg, #2e271c, #100e0c);
+  box-shadow:
+    0 24px 38px #0008,
+    0 0 120px #fcdf7844;
+}
+.portrait-setting .hero-portrait.large {
+  width: min(175px, 32vw);
+}
+/* Reading order, game mode cards and controls */
+.heroes-page .hero-section {
+  border-color: var(--tm-edge);
+  margin-top: 42px;
+  padding-top: 42px;
+}
+.heroes-page .hero-section:is(.roster-section, .profile-ratings) {
+  margin-top: 25px;
+  padding: 0;
+  border: 0;
+}
+.heroes-page h2 {
+  font-size: clamp(28px, 2.5vw, 38px);
+  font-weight: 740;
+  line-height: 1.16;
+  letter-spacing: -0.036em;
+  color: var(--tm-fg);
+  text-wrap: balance;
+}
+.heroes-page .section-heading {
+  gap: 5px 14px;
+  margin-bottom: 22px;
+}
+.heroes-page .section-heading h2 {
+  margin: 0;
+}
+.heroes-page .section-heading a,
+.heroes-page .rating-links a {
+  color: var(--tm-gold);
+  font-size: 14px;
+  font-weight: 490;
+  text-decoration: none;
+  padding-block: 7px;
+}
+.heroes-page .section-heading a:hover,
+.heroes-page .rating-links a:hover {
+  text-decoration: underline;
+}
+.heroes-page .hero-rating-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.hero-rating-grid .mode-panel {
+  border-radius: 12px;
+  background: var(--tm-surface);
+  border: 1px solid #413f37;
+  padding: clamp(18px, 1.75vw, 27px);
+  color: var(--tm-copy);
+}
+.hero-rating-grid .mode-panel .mode-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: clamp(18px, 1.6vw, 23px);
+  font-weight: 680;
+  gap: 5px 12px;
+  color: var(--tm-fg);
+  line-height: 1.45;
+  margin: 0;
+  letter-spacing: -0.035em;
+}
+.hero-rating-grid .mode-panel .mode-title strong {
+  margin: 0;
+  font-size: 1em;
+  font-weight: 740;
+  letter-spacing: -0.025em;
+  color: var(--tm-gold);
+}
+.hero-rating-grid .mode-panel .mode-title strong small {
+  font-size: 13px;
+  color: var(--tm-copy);
+}
+.hero-rating-grid .mode-title .hero-mode-label {
+  --mode-token-size: 1.25em;
+}
+.hero-rating-grid .mode-panel p,
+.hero-rating-grid .bonus-panel ul {
+  font-size: 15px;
+  line-height: 1.65;
+}
+.hero-rating-grid .bonus-panel {
+  grid-column: 1/-1;
+}
+.hero-rating-grid .bonus-panel ul {
+  display: flex;
+  gap: 10px 22px;
+  list-style: none;
+  padding: 0;
+  flex-wrap: wrap;
+}
+.hero-rating-grid .bonus-panel li + li {
+  margin: 0;
+}
+.rating-links {
+  justify-content: space-between;
+  margin-top: 18px;
+}
+.heroes-page .rating-gauge {
+  margin: 14px auto 17px;
+}
+.heroes-page .rating-gauge-track {
+  height: 4px;
+  border-radius: 3px;
+  background: #393931;
+  overflow: hidden;
+}
+.heroes-page .rating-gauge-track:before,
+.heroes-page .rating-gauge-track:after {
+  content: none;
+}
+.rating-gauge-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #d69e30, #f7d56d);
+}
+.heroes-page .compact-rating.rating-summary {
+  background: #201e19;
+  border-color: #615337;
+}
+.heroes-page .compact-rating .rating-gauge {
+  margin: 0;
+  flex: 1 1 180px;
+  max-width: 380px;
+}
+.heroes-page
+  :is(
+    .stat-picker,
+    .stat-picker fieldset,
+    .reference-values > div,
+    .combat-card,
+    .ability-card,
+    .guide-thumbnail-grid > li,
+    .hero-jump-links a,
+    .reference-disclosure,
+    .trait-card
+  ) {
+  background: var(--tm-surface);
+  border-color: #46433a;
+  box-shadow: none;
+  color: var(--tm-fg);
+}
+.heroes-page .stat-picker fieldset {
+  background: #201f1c;
+  box-shadow: 0 15px 35px #0009;
+}
+.heroes-page :is(.reference-values dt, .picker-label, .combat-card h3) {
+  color: var(--tm-copy);
+}
+.heroes-page summary:hover,
+.heroes-page .hero-jump-links a:hover {
+  color: var(--tm-gold);
+}
+.heroes-page .reference-disclosure[open] {
+  border-color: #9e8042;
+}
+.heroes-page input[type='range'] {
+  accent-color: var(--tm-gold);
+}
+/* A one-line search, an optional panel and a sticky name column */
+.heroes-page .roster-section .search-row {
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.heroes-page .roster-section .hero-search {
+  position: relative;
+  flex: 1 1 210px;
+  max-width: 458px;
+}
+.hero-search svg {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: #d7d2c3;
+  pointer-events: none;
+}
+.heroes-page .roster-section .search-row .hero-search input[type='search'] {
+  height: 48px;
+  background: #1b1b19;
+  border-color: #555144;
+  padding: 8px 12px 8px 44px;
+  font-size: 16px;
+  min-width: 0;
+}
+.heroes-page .roster-section input::placeholder {
+  color: #c7c4b9;
+}
+.directory-controls .show-filters,
+.directory-controls .reset-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  border: 1px solid #555144;
+  border-radius: 7px;
+  background: #191916;
+  padding: 6px 17px;
+  color: var(--tm-fg);
+  font-size: 14px;
+}
+.directory-controls .show-filters[aria-expanded='true'],
+.directory-controls .reset-button,
+.directory-controls button:hover {
+  border-color: #a68543;
+  color: var(--tm-gold);
+}
+.directory-controls [data-result-count] {
+  margin: 0 0 0 auto;
+  color: var(--tm-copy);
+  font-size: 13px;
+}
+.directory-controls .filter-grid fieldset {
+  min-width: 0;
+}
+.directory-controls .filter-grid label {
+  min-height: 44px;
+}
+.heroes-page .hero-directory-scroll {
+  margin-top: 17px;
+  background: #151514;
+  border-color: var(--tm-edge);
+  scroll-padding-left: 180px;
+}
+.heroes-page .hero-directory {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 840px;
+}
+.heroes-page .hero-directory :is(th, td) {
+  padding: 11px 17px;
+  text-align: right;
+  font-weight: 440;
+}
+.heroes-page .hero-directory th:first-child {
+  width: 32%;
+  text-align: left;
+}
+.heroes-page .hero-directory thead th {
+  background: #252420;
+  padding-block: 5px;
+}
+.heroes-page .hero-directory thead th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+}
+.heroes-page .hero-directory thead button {
+  color: var(--tm-gold);
+  font-weight: 570;
+  min-height: 44px;
+  font-size: 14px;
+}
+.heroes-page .hero-directory tbody th {
+  background: #151514;
+}
+.heroes-page .hero-directory tbody tr:hover,
+.heroes-page .hero-directory tbody tr:hover th {
+  background: #24231f;
+}
+.hero-directory .hero-table-name {
+  font-size: 16px;
+  gap: 14px;
+  color: var(--tm-fg);
+  text-decoration: none;
+  font-weight: 530;
+  line-height: 1.3;
+}
+.hero-directory .hero-table-name:hover {
+  color: var(--tm-gold);
+}
+.hero-directory .hero-portrait {
+  width: 35px;
+  border: 0;
+}
+.hero-directory .score-cell strong {
+  font-weight: 690;
+  color: var(--tm-gold);
+}
+.hero-directory .score-cell {
+  background: #ffffff04;
+}
+.heroes-page .scroll-hint {
+  display: none;
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  .tm-profile h1 {
+    font-size: 5.9vw;
+  }
+  .hero-rating-grid .mode-title .mode-heading-label {
+    font-size: 17px;
+  }
+}
+@media (max-width: 960px) {
+  .heroes-page .scroll-hint {
+    display: block;
+    margin: 7px 0 0;
+    color: var(--tm-muted);
+    font-size: 12px;
+  }
+  .heroes-page .hero-directory-scroll {
+    margin-top: 10px;
+  }
+  .heroes-page .hero-directory th:first-child {
+    width: 180px;
+    min-width: 180px;
+  }
+  .heroes-page .hero-directory :is(th, td) {
+    padding-inline: 10px;
+  }
+  .heroes-page .hero-directory {
+    min-width: 715px;
+  }
+}
+@media (max-width: 760px) {
+  .tm-profile .hero-verdict p {
+    max-width: 54%;
+    font-size: clamp(14px, 3.65vw, 17px);
+  }
+  .tm-profile .tm-copy h1 {
+    max-width: 72%;
+    font-size: clamp(31px, 9.1vw, 52px);
+  }
+  .tm-profile:has([data-long-name]) h1 {
+    max-width: 75%;
+    font-size: clamp(26px, 7.8vw, 41px);
+  }
+  .tm-profile .tm-label {
+    max-width: 84%;
+    text-shadow: 0 1px 5px #000;
+  }
+  .tm-profile .tm-scoreline {
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .tm-profile .tm-scoreline > div + div {
+    padding-left: 15px;
+  }
+  .tm-profile .tm-scoreline > div {
+    flex: 1;
+    text-align: center;
+  }
+  .tm-profile .tm-scoreline > div:first-child {
+    text-align: left;
+  }
+  .tm-profile .tm-scoreline > div:last-child {
+    text-align: right;
+  }
+  .tm-profile .tm-scoreline strong {
+    white-space: nowrap;
+  }
+  .portrait-setting {
+    top: 37%;
+  }
+  .hero-context {
+    margin-top: 12px;
+    font-size: 11px;
+    gap: 4px 12px;
+  }
+  .hero-context nav {
+    gap: 3px 6px;
+  }
+  .heroes-page .hero-section:is(.roster-section, .profile-ratings) {
+    margin-top: 21px;
+  }
+  .heroes-page h2 {
+    font-size: clamp(23px, 6.55vw, 31px);
+  }
+  .heroes-page .section-heading {
+    margin-bottom: 16px;
+  }
+  .heroes-page .section-heading a {
+    font-size: 12px;
+  }
+  .heroes-page .hero-rating-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+  .hero-rating-grid .mode-panel p {
+    font-size: 14px;
+  }
+  .hero-rating-grid .mode-panel .mode-title {
+    font-size: 19px;
+  }
+  .hero-rating-grid .mode-panel .mode-title strong {
+    font-size: 18px;
+  }
+  .heroes-page .roster-section .search-row {
+    gap: 9px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .heroes-page .roster-section .hero-search {
+    min-width: 0;
+  }
+  .directory-controls .reset-button,
+  .directory-controls .show-filters {
+    font-size: 13px;
+    padding-inline: 11px;
+    gap: 5px;
+  }
+  .directory-controls [data-result-count] {
+    font-size: 12px;
+    text-align: right;
+    grid-column: 2;
+  }
+  .heroes-page .hero-directory-scroll {
+    margin-top: 8px;
+  }
+  .roster-section:has([data-filters]:not([hidden]) .reset-button[hidden]) .scroll-hint {
+    margin-top: -19px;
+    width: 58%;
+  }
+  .roster-section:has([data-filters]:not([hidden]) .filter-grid:not([hidden])) .scroll-hint {
+    margin-top: 7px;
+    width: auto;
+  }
+  .heroes-page .hero-directory {
+    min-width: 630px;
+    font-size: 14px;
+  }
+  .heroes-page .hero-directory :is(th, td) {
+    padding: 8px 10px;
+  }
+  .heroes-page .hero-directory thead button {
+    font-size: 13px;
+  }
+  .heroes-page .hero-directory thead th {
+    padding-block: 2px;
+  }
+  .heroes-page .hero-directory th:first-child {
+    width: clamp(137px, 42vw, 180px);
+    min-width: clamp(137px, 42vw, 180px);
+    border-right: 1px solid var(--tm-edge);
+  }
+  .hero-directory .hero-table-name {
+    gap: 9px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  .hero-directory .hero-portrait {
+    width: 31px;
+  }
+  .directory-controls .filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .directory-controls .filter-grid label {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 365px) {
+  .heroes-page .section-heading {
+    gap: 4px 9px;
+  }
+  .heroes-page .section-heading a {
+    font-size: 11px;
+  }
+  .tm-profile .tm-snot {
+    right: calc(17% - 127px);
+  }
+  .tm-profile .tm-scoreline {
+    gap: 5px;
+    padding: 11px 10px;
+  }
+  .tm-profile .tm-scoreline > div + div {
+    padding-left: 8px;
+  }
+  .tm-profile .tm-scoreline strong {
+    font-size: 20px;
+  }
+  .directory-controls .filter-grid {
+    grid-template-columns: 1fr;
+  }
+  .roster-section .scroll-hint {
+    font-size: 11px;
+  }
+}

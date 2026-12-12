@@ -385,7 +385,7 @@ if (process.argv.includes('--built')) {
     if (revision.status === 'unverified') {
       assert.ok(html.includes('Infographic update date unverified'), `${guide.id}: uncommitted artwork stays unverified`);
     } else {
-      assert.ok(html.includes('Last updated on ') && html.includes(`datetime="${revision.updatedOn}"`), `${guide.id}: date follows the committed PNG revision`);
+      assert.ok(html.includes(`Infographic updated on <time datetime="${revision.updatedOn}"`), `${guide.id}: date follows the committed PNG revision`);
       assert.ok(!html.includes('Infographic update date unverified'), `${guide.id}: committed artwork has a verified date`);
     }
     assert.ok(!html.includes('noindex'), `${guide.id}: ready for site discovery`);
