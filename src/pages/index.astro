@@ -1,4 +1,5 @@
 ---
+import { displaySources } from "../lib/displayPreviews";
 import Cover from "../components/art/Cover.astro";
 import Tile from "../components/art/Tile.astro";
 import Sheet from "../components/art/Sheet.astro";
@@ -90,6 +91,9 @@ const gameEvents = discoveryGraphics.filter(
   (g) => g.category === "event" && !g.href.startsWith("/incursion-mow/"),
 );
 const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
+const previews = new Map(await Promise.all(discoveryGraphics.map(async g =>
+  [g.thumbnail, await displaySources('thumbnail', g.thumbnail)] as const
+)));
 ---
 
 <Layout description="Plan your Tacticus roster with hero ratings, campaign guides, Guild War analysis and searchable Guild Raid replays from Terminus Maximus." image="/images/web/TerminusMaximusInfographics.webp">
@@ -146,6 +150,7 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
           <div class="card-image-wrap">
             <img
               src={graphic.thumbnail}
+              {...previews.get(graphic.thumbnail)}
               alt={`${graphic.title} preview`}
               class="card-image"
               loading="lazy"
@@ -174,6 +179,7 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
           <div class="card-image-wrap">
             <img
               src={graphic.thumbnail}
+              {...previews.get(graphic.thumbnail)}
               alt={`${graphic.title} preview`}
               class="card-image"
               loading="lazy"
@@ -202,6 +208,7 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
           <div class="card-image-wrap">
             <img
               src={graphic.thumbnail}
+              {...previews.get(graphic.thumbnail)}
               alt={`${graphic.title} preview`}
               class="card-image"
               loading="lazy"
@@ -229,6 +236,7 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
           <div class="card-image-wrap">
             <img
               src={graphic.thumbnail}
+              {...previews.get(graphic.thumbnail)}
               alt={`${graphic.title} preview`}
               class="card-image"
               loading="lazy"
@@ -253,6 +261,7 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
           <div class="card-image-wrap">
             <img
               src={graphic.thumbnail}
+              {...previews.get(graphic.thumbnail)}
               alt={`${graphic.title} preview`}
               class="card-image"
               loading="lazy"
@@ -277,6 +286,7 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
           <div class="card-image-wrap">
             <img
               src={graphic.thumbnail}
+              {...previews.get(graphic.thumbnail)}
               alt={`${graphic.title} preview`}
               class="card-image"
               loading="lazy"
@@ -303,6 +313,7 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
           <div class="card-image-wrap">
             <img
               src={graphic.thumbnail}
+              {...previews.get(graphic.thumbnail)}
               alt={`${graphic.title} preview`}
               class="card-image"
               loading="lazy"
@@ -327,6 +338,7 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
           <div class="card-image-wrap">
             <img
               src={graphic.thumbnail}
+              {...previews.get(graphic.thumbnail)}
               alt={`${graphic.title} preview`}
               class="card-image"
               loading="lazy"
@@ -351,6 +363,7 @@ const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
           <div class="card-image-wrap">
             <img
               src={graphic.thumbnail}
+              {...previews.get(graphic.thumbnail)}
               alt={`${graphic.title} preview`}
               class="card-image"
               loading="lazy"

@@ -1,0 +1,109 @@
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import sharp from 'sharp';
+import { discoveryGraphics } from '../data/graphics';
+import { heroes } from './heroes.mjs';
+
+// Additional display sizes only. Keep each selected source and the original guide intact.
+const profiles = {
+  portrait: { widths: [72, 108], quality: 87, sizes: '(max-width: 760px) 31px, 35px' },
+  thumbnail: {
+    widths: [288],
+    quality: 86,
+    sizes: '(max-width: 600px) calc(25vw - 5px), (max-width: 850px) 45vw, 360px',
+  },
+  figure: {
+    widths: [448, 704],
+    quality: 87,
+    sizes: '(max-width: 760px) 60vw, (max-width: 1200px) 30vw, 380px',
+  },
+  scene: { widths: [720], quality: 76, sizes: '' },
+};
+type Profile = keyof typeof profiles;
+export type DisplaySize = { key: string; source: string; width: number; quality: number };
+type Preview = { originalWidth: number; sizes: DisplaySize[] };
+const catalog = new Map<Profile, Set<string>>([
+  ['portrait', new Set<string>(heroes.flatMap((h) => (h.portrait?.src ? [h.portrait.src] : [])))],
+  ['thumbnail', new Set(discoveryGraphics.map((g) => g.thumbnail))],
+  [
+    'figure',
+    new Set(
+      ['bellator', 'snot', 'magnus', 'titus', 'cawl', 'anuphet', 'tank', 'lysander'].map(
+        (name) => `/design/${name}.webp`,
+      ),
+    ),
+  ],
+  [
+    'scene',
+    new Set(
+      ['hall', 'ork', 'chaos', 'stars', 'meridian', 'green', 'city', 'ruins'].map(
+        (name) => `/design/${name}.webp`,
+      ),
+    ),
+  ],
+]);
+const cache = new Map<string, Promise<Preview>>();
+export const sourceFile = (source: string) => {
+  if (!/^\/(design|images)\//.test(source) || source.includes('..') || source.includes('\\')) {
+    throw new Error(`Expected local artwork, received ${source}`);
+  }
+  return join(process.cwd(), 'public', source);
+};
+function preview(profile: Profile, source: string): Promise<Preview> {
+  const id = profile + ':' + source;
+  if (!cache.has(id)) {
+    cache.set(
+      id,
+      (async () => {
+        const bytes = await readFile(sourceFile(source));
+        const { width, pages } = await sharp(bytes).metadata();
+        if (!width || (pages && pages > 1)) return { originalWidth: 0, sizes: [] };
+        const { widths, quality } = profiles[profile];
+        const hash = createHash('sha256')
+          .update('display-v1:' + quality + ':')
+          .update(bytes)
+          .digest('hex')
+          .slice(0, 20);
+        return {
+          originalWidth: width,
+          sizes: widths
+            .filter((size) => size < width)
+            .map((size) => ({
+              source,
+              width: size,
+              quality,
+              key: `${hash}-${size}`,
+            })),
+        };
+      })(),
+    );
+  }
+  return cache.get(id)!;
+}
+const url = (size: DisplaySize) => `/design/scaled/${size.key}.webp`;
+export async function displaySources(profile: Exclude<Profile, 'scene'>, source: string) {
+  if (!catalog.get(profile)?.has(source) || !/\.webp$/i.test(source)) return {};
+  const { originalWidth, sizes } = await preview(profile, source);
+  if (!sizes.length) return {};
+  const candidates = sizes.map((size) => `${url(size)} ${size.width}w`);
+  return {
+    srcset: [...candidates, `${source} ${originalWidth}w`].join(', '),
+    sizes: profiles[profile].sizes,
+  };
+}
+export async function tileScene(source: string) {
+  if (!catalog.get('scene')!.has(source)) return source;
+  const [size] = (await preview('scene', source)).sizes;
+  return size ? url(size) : source;
+}
+export async function displaySizes() {
+  const all = new Map<string, DisplaySize>();
+  for (const [profile, sources] of catalog) {
+    for (const source of sources) {
+      if (!/\.webp$/i.test(source)) continue;
+      for (const size of (await preview(profile, source)).sizes) all.set(size.key, size);
+    }
+  }
+  return Array.from(all.values());
+}

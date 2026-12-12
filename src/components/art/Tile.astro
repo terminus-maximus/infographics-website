@@ -1,14 +1,18 @@
 ---
+import { displaySources, tileScene } from "../../lib/displayPreviews";
 import Arrow from "./Arrow.astro";
 interface Props {
   label:string; title:string; href:string; figure?:string; scene:string;
   feature?:string; section?:string; detail?:string; season?:boolean;
 }
 const { label, title, href, figure, scene, feature, section, detail, season } = Astro.props;
+const background = await tileScene(`/design/${scene}.webp`);
+const image = figure ? `/design/${figure}.webp` : "";
+const sources = image ? await displaySources("figure", image) : {};
 ---
 <article class:list={["tm-tile",figure && "tm-t-"+figure,season && "tm-season-link"]} data-home-feature={feature} data-home-directory={section}>
-  <div class="tm-wash" style={`background-image:url(/design/${scene}.webp)`}></div>
-  {figure && <img src={`/design/${figure}.webp`} class="tm-figure" loading="lazy" alt="" />}
+  <div class="tm-wash" style={`background-image:url(${background})`}></div>
+  {figure && <img src={image} {...sources} class="tm-figure" loading="lazy" alt="" />}
   <div class="tm-tiletext">
     <span class="tm-mini">{label}</span>
     <h3><a href={href} data-home-feature-link={feature ? 'heading' : undefined} title={detail} aria-label={detail ? [title,detail].join(". ") : title}>{title==='Your first 7 days' ? <>Your first<br/>7 days</> : title==='Boss Meta Guide' ? <>Boss Meta<br/>Guide</> : title==='Top 10 Heroes' ? <>Top 10<br/>Heroes</> : title}</a></h3>
