@@ -1,4 +1,5 @@
 ---
+import GuideOpening from '../../components/art/GuideOpening.astro';
 import FeaturedInfographicPage from "../../components/FeaturedInfographicPage.astro";
 import { incursionGuides } from "../../data/incursion";
 import { machines, machineHref } from "../../lib/machines.mjs";
@@ -73,6 +74,10 @@ Because your Machine of War choice is locked for the event, it is worth reviewin
       })}
     </div>
   </section>
+  <GuideOpening slot="cover" title="Incursion" variant="feature" kicker="Machines of War" prefix="Tacticus"
+    figure="machines/tsonji" scene="worlds/ice" framing="--art-x:39%;--art-y:42%;--art-h:103%;--art-phone:94%;--art-top:49%"
+    summary="Compare star ratings, try ability levels and plan your next Machine of War unlock."
+    cta="All machines" target="#machines" artwork="/images/incursion-mow.png" artworkTitle="Incursion & Machine of War" />
 </FeaturedInfographicPage>
 
 <style>

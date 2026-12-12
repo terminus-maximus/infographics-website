@@ -70,7 +70,7 @@ const rankMap = Object.fromEntries(
 >
   <Header />
 
-  <main class="campaign-page">
+  <main class="tm-guide">
     <CampaignHero
       title={indomitusMirrorPage.title}
       subtitle={indomitusMirrorPage.subtitle}
@@ -78,7 +78,7 @@ const rankMap = Object.fromEntries(
       backHref="/campaigns/"
       backLabel="All Campaign Guides"
     />
-
+    <div class="tm-wrap tm-manual campaign-page">
     <section class="featured-section" aria-labelledby="featured-infographic-heading">
       <h2 id="featured-infographic-heading">Featured Infographic</h2>
       <a
@@ -171,6 +171,7 @@ const rankMap = Object.fromEntries(
 
     <RecommendationSections />
   <GuideHeroLinks groups={campaignHeroProfileGroups["indomitus-mirror"]} />
+    </div>
   </main>
 
   <Footer />

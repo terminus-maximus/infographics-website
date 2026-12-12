@@ -18,14 +18,12 @@ import { campaignLanding } from "../../data/campaigns/campaignCatalog";
 >
   <Header />
 
-  <main class="campaign-page">
+  <main class="tm-guide">
     <CampaignHero
       title={campaignLanding.title}
       subtitle={campaignLanding.subtitle}
-      image={campaignLanding.heroImage}
-      imageAlt="Terminus Maximus Campaign Guides for Warhammer 40,000: Tacticus"
     />
-
+    <div class="tm-wrap tm-manual campaign-page">
     <section class="content-section" aria-labelledby="campaign-guides-heading">
       <h2 id="campaign-guides-heading">Campaign Guides</h2>
       <CampaignGuideGrid />
@@ -96,6 +94,7 @@ import { campaignLanding } from "../../data/campaigns/campaignCatalog";
     </section>
 
     <RecommendationSections />
+    </div>
   </main>
 
   <Footer />

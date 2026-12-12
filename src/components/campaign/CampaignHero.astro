@@ -1,91 +1,43 @@
 ---
 import InfographicUpdated from '../InfographicUpdated.astro';
-
+import GuideOpening from '../art/GuideOpening.astro';
 interface Props {
-  title: string;
-  subtitle: string;
-  image?: string;
-  imageAlt?: string;
-  infographicSrc?: string;
-  updatedAt?: string;
-  backHref?: string;
-  backLabel?: string;
+  title:string;
+  subtitle:string;
+  infographicSrc?:string;
+  backHref?:string;
+  backLabel?:string;
 }
-
-const { title, subtitle, image, imageAlt = "", infographicSrc, updatedAt, backHref, backLabel } = Astro.props;
-const updatedLabel = updatedAt ? new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(`${updatedAt}T00:00:00Z`)) : undefined;
+const {title,subtitle,infographicSrc,backHref,backLabel} = Astro.props;
+const covers: Record<string,[string,string]> = {
+  'indomitus':['ultraInceptorSgt','green'],
+  'indomitus-mirror':['necroSpyder','worlds/perimeter'],
+  'fall-of-cadia':['blackPossession','meridian'],
+  'fall-of-cadia-mirror':['astraOrdnance','worlds/plague'],
+  'octarius':['orksWarboss','worlds/badlands'],
+  'octarius-mirror':['templAggressor','ork'],
+  'saim-hann':['eldarFarseer','worlds/ice'],
+  'saim-hann-mirror':['thousInfernalMaster','worlds/webway'],
+};
+const slug=Astro.url.pathname.split('/').filter(Boolean)[1];
+const [hero,scene]=covers[slug] ?? ['ultraCalgar','march'];
+const shortTitle=infographicSrc ? title.replace(/^Tacticus /,'').replace(/ Campaign Guide$/,'') : 'Campaigns';
 ---
-
-<section class="campaign-hero">
-  {backHref && backLabel && (
-    <a class="back-link" href={backHref}>&larr; {backLabel}</a>
-  )}
-
-  {image && (
-    <img class="hero-image" src={image} alt={imageAlt} width="1200" height="592" />
-  )}
-
-  <h1>{title}</h1>
-  <p class="subtitle">{subtitle}</p>
-
-  {infographicSrc && <InfographicUpdated imageSrc={infographicSrc} />}
-  {!infographicSrc && updatedAt && <p class="last-updated">Last updated on <time datetime={updatedAt}>{updatedLabel}</time></p>}
-</section>
-
-<style>
-  .last-updated {
-    margin: 1rem auto 0;
-    font-size: .95rem;
-    line-height: 1.6;
-    color: var(--guide-accent, #d4af37);
-  }
-  .campaign-hero {
-    margin-bottom: 3rem;
-    text-align: center;
-  }
-
-  .back-link {
-    display: block;
-    margin-bottom: 1.25rem;
-    color: var(--guide-accent, #d4af37);
-    text-align: left;
-    text-decoration: none;
-  }
-
-  .back-link:hover,
-  .back-link:focus-visible {
-    color: var(--guide-accent-hover, #f5d76e);
-    text-decoration: underline;
-    outline: none;
-  }
-
-  .hero-image {
-    display: block;
-    width: 100%;
-    max-width: 900px;
-    height: auto;
-    margin: 0 auto 1.5rem;
-    border-radius: 8px;
-  }
-
-  h1 {
-    max-width: 950px;
-    margin: 0 auto 1.25rem;
-    font-size: clamp(2rem, 6vw, 3rem);
-    line-height: 1.2;
-  }
-
-  .subtitle {
-    max-width: 850px;
-    margin: 0 auto;
-    color: var(--guide-muted, #cccccc);
-    font-size: clamp(1rem, 2vw, 1.2rem);
-    line-height: 1.6;
-  }
-
-  @media (max-width: 700px) {
-    .campaign-hero {
-      margin-bottom: 2rem;
-    }
-  }
-</style>
+<GuideOpening title={shortTitle} kicker={infographicSrc ? "Normal & Elite" : "Normal & Elite campaigns"}
+  prefix={infographicSrc ? "Campaigns" : "Tacticus"} hero={hero} scene={scene}
+  variant={infographicSrc ? 'compact' : 'feature'}
+  summary={infographicSrc ? undefined : subtitle}
+  artwork={infographicSrc} artworkTitle={title} cta={infographicSrc ? "Team guides" : "Choose a campaign"}
+  target={infographicSrc ? "#required-heroes" : "#campaign-guides-heading"}>
+  {!infographicSrc && <a slot="buttons" class="tm-button" href="#recommended-investment-heading">Investment ↓</a>}
+</GuideOpening>
+{infographicSrc && <div class="tm-wrap tm-companion">
+  <nav class="tm-shortcuts" aria-label="Campaign sections">
+    {backHref && <a href={backHref}>← <span class="tm-long-back">{backLabel}</span><span class="tm-short-back">Campaigns</span></a>}
+    <a href="#table-of-contents-heading">Contents</a>
+    <a href="#campaign-replay-filters">Filters</a>
+    <a href="#campaign-replays">Replays</a>
+  </nav>
+  <p class="tm-context-copy">{subtitle}</p>
+  <InfographicUpdated imageSrc={infographicSrc} />
+</div>}

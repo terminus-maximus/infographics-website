@@ -1,0 +1,533 @@
+/* Illustrated guides keep the original content, table and evidence landmarks. */
+html body:has(main.tm-guide) {
+  background: var(--tm-bg);
+  color: var(--tm-fg);
+}
+html body main.tm-guide {
+  padding: 0 0 47px;
+  margin: 0;
+  max-width: none;
+  width: 100%;
+  --guide-surface: var(--tm-surface);
+  --guide-accent: var(--tm-gold);
+  --guide-border: var(--tm-edge);
+}
+.tm-guide > .tm-cover {
+  margin: 0;
+  max-width: none;
+  width: 100%;
+  text-align: left;
+}
+.tm-guide .tm-manual.tm-wrap {
+  padding: 0;
+  margin: 32px auto 0;
+  max-width: 1180px;
+  min-width: 0;
+  --guide-ink: var(--tm-fg);
+  --guide-muted: var(--tm-copy);
+  --guide-surface: var(--tm-surface);
+  --guide-accent: var(--tm-gold);
+  --guide-border: var(--tm-edge);
+}
+.tm-guide
+  > :is(
+    .infographic-section,
+    .content-section,
+    .machine-guides,
+    .lre-planner,
+    .hre-missions,
+    .daras-guide,
+    .resources-section,
+    .related-discussions,
+    .related-guides,
+    .related-section,
+    .recommendation-sections,
+    .guide-hero-links
+  ),
+.tm-guide > section:not(.tm-cover) {
+  width: min(1180px, 90%);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+.tm-guide > .tm-companion {
+  margin-block: 10px 24px;
+}
+.tm-guide > .tm-cover + .tm-manual {
+  margin-top: 31px;
+}
+.tm-guide > :is(.tm-cover, dialog) + .infographic-section {
+  margin-top: 30px;
+}
+.tm-guide .tm-cover .tm-copy h1 {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.tm-guide :is(.tm-feature, .tm-machine) .tm-stage {
+  min-height: clamp(338px, 29vw, 415px);
+  padding-block: 44px 52px;
+}
+.tm-guide :is(.tm-feature, .tm-machine) h1 {
+  font-size: clamp(52px, 5.8vw, 80px);
+}
+.tm-guide :is(.tm-feature, .tm-machine) .tm-copy {
+  max-width: 58%;
+}
+.tm-guide .tm-machine h1 {
+  font-size: clamp(45px, 5.2vw, 74px);
+}
+.tm-guide .tm-machine .tm-rating {
+  display: flex;
+  align-items: center;
+  gap: 9px 16px;
+  flex-wrap: wrap;
+  font-size: 15px;
+}
+.tm-guide .tm-machine .tm-rating .machine-rating {
+  font-size: 20px;
+}
+.tm-guide .tm-compact .tm-copy p {
+  font-size: clamp(15px, 1.3vw, 17px);
+  text-wrap: pretty;
+}
+.tm-guide .tm-compact .tm-stage {
+  min-height: clamp(243px, 21vw, 322px);
+  padding-block: 36px 43px;
+}
+.tm-schedule {
+  display: grid;
+  gap: 2px;
+  line-height: 1.6;
+  text-shadow: 0 2px 4px #0008;
+  font-size: 15px;
+  color: var(--tm-copy);
+}
+.tm-schedule time {
+  font-size: 20px;
+  font-weight: 610;
+  color: var(--tm-fg);
+}
+.tm-schedule [data-local-time] {
+  color: var(--tm-gold);
+  font-size: 14px;
+}
+.tm-guide .tm-shortcuts,
+.tm-guide .tm-attribution,
+.tm-guide .tm-path {
+  display: flex;
+  align-items: center;
+  gap: 5px 23px;
+  flex-wrap: wrap;
+}
+.tm-guide .tm-shortcuts a,
+.tm-guide .tm-path a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--tm-gold);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  margin: 0;
+}
+.tm-guide .tm-shortcuts a:is(:hover, :focus-visible),
+.tm-guide .tm-path a:hover {
+  color: var(--tm-fg);
+  text-decoration: underline;
+}
+.tm-guide .tm-attribution {
+  font-size: 13px;
+  color: var(--tm-muted);
+  gap: 4px 22px;
+  margin-top: 8px;
+}
+.tm-guide .tm-context-copy {
+  max-width: 850px;
+  line-height: 1.6;
+  color: var(--tm-copy);
+  font-size: 15px;
+  margin: 0.35rem 0;
+}
+.tm-guide :is(.tm-companion, .ce-hero) .last-updated {
+  margin: 0 !important;
+  font-size: 13px !important;
+  line-height: 1.65;
+  color: var(--tm-muted) !important;
+}
+.tm-guide .tm-companion + .tm-manual {
+  margin-top: 0;
+}
+.tm-guide .tm-manual .tm-shortcuts {
+  margin-bottom: 17px;
+}
+.tm-guide :is(.tm-manual, .tm-companion) .tm-path {
+  justify-content: space-between;
+}
+.tm-guide .tm-manual .hero-heading .intro {
+  margin: 6px 0;
+  color: var(--tm-copy);
+  font-size: 15px;
+}
+.tm-guide .tm-manual .hero-heading {
+  gap: 13px;
+  margin: 9px 0 12px;
+}
+.tm-guide .tm-manual .hero-heading > img {
+  width: 44px;
+  height: 44px;
+}
+.tm-guide .tm-manual .ce-hero {
+  margin-bottom: 25px;
+}
+.tm-guide .tm-manual .hero-breadcrumbs {
+  font-size: 12px;
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+.tm-guide .tm-manual .machine-identity {
+  grid-template-columns: 54px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin: 19px 0 23px;
+}
+.tm-guide .tm-manual .machine-identity .eyebrow {
+  color: var(--tm-gold);
+  font-size: 11px;
+  margin: 0;
+}
+.tm-guide .tm-manual .machine-identity .hero-title {
+  font-size: 15px;
+  color: var(--tm-fg);
+  margin: 0;
+}
+.tm-guide .tm-manual .machine-verdict {
+  font-size: 15px;
+  color: var(--tm-copy);
+  margin: 4px 0;
+}
+.tm-guide .tm-manual .machine-rating-source {
+  color: var(--tm-muted);
+  margin: 0;
+  font-size: 12px;
+}
+.tm-guide .tm-manual .machine-intro {
+  gap: 18px;
+}
+.tm-guide .tm-manual .machine-recommendations {
+  background: var(--tm-surface);
+  border: 1px solid var(--tm-edge);
+}
+.tm-guide .tm-manual .machine-recommendations dd {
+  margin: 0;
+  color: var(--tm-gold);
+}
+.tm-guide .tm-manual .machine-jump-links {
+  margin-block: 10px 25px;
+}
+main.tm-guide
+  :is(
+    .featured-section,
+    .featured-infographic,
+    .infographic-section,
+    .ce-infographic,
+    .content-section,
+    .machine-guides,
+    .statistics-section,
+    .related-section,
+    .guide-panel,
+    .planner-section,
+    .machine-abilities,
+    .machine-ability,
+    .ability-card,
+    .mission-card,
+    .card,
+    .reference-values > div,
+    .mission-details,
+    .ability-card.reference-disclosure
+  ) {
+  background: var(--tm-surface);
+  border-color: var(--tm-edge);
+  box-shadow: none;
+}
+main.tm-guide :is(.infographic-section, .featured-section, .featured-infographic) {
+  padding: clamp(15px, 2.2vw, 28px);
+  margin-bottom: 32px;
+}
+main.tm-guide
+  :is(.tm-manual, .lre-planner, .content-section, .infographic-section, .machine-guides, .hre-missions)
+  h2 {
+  color: var(--tm-fg);
+  font-weight: 720;
+  line-height: 1.23;
+  letter-spacing: -0.034em;
+  font-size: clamp(24px, 2.18vw, 32px);
+  text-wrap: balance;
+  border-color: var(--tm-edge);
+}
+main.tm-guide :is(.featured-section, .featured-infographic, .infographic-section, .guide-panel) h2 {
+  font-size: clamp(21px, 1.95vw, 28px);
+}
+main.tm-guide
+  :is(.infographic-section, .featured-section, .featured-infographic)
+  :is(.caption-link, .caption a) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 510;
+  letter-spacing: 0.015em;
+  text-decoration: none;
+  color: var(--tm-gold);
+}
+main.tm-guide :is(.infographic-section, .featured-section, .featured-infographic) img {
+  border-radius: 7px;
+  height: auto;
+  max-width: 100%;
+}
+.tm-guide
+  :is(.machine-guide-link, .guide-panel, .guide-disclosure, .track, .combination, .card-grid .card) {
+  border-color: var(--tm-edge);
+}
+.tm-guide .lre-planner .track,
+.tm-guide .lre-planner .combination {
+  background: #10100f;
+  border-color: #454137;
+}
+.tm-guide .lre-planner .track {
+  border-top-color: var(--track-accent);
+}
+.tm-guide .lre-planner .track-heading {
+  background: #201f1c;
+}
+.tm-guide .lre-planner .requirement {
+  min-height: 49px;
+  line-height: 1.45;
+}
+.tm-guide .lre-planner .track-summary {
+  background: #242119;
+  color: var(--tm-fg);
+}
+.tm-guide .lre-planner .track-selector-button[aria-pressed='true'] {
+  border-color: var(--tm-gold);
+  color: #f9d777;
+  background: #322910;
+}
+.tm-guide .lre-planner [data-use-combo] {
+  color: var(--tm-gold);
+  font-weight: 550;
+}
+.tm-guide .lre-planner .combination h3 {
+  color: var(--tm-fg);
+}
+.tm-guide .lre-planner .track-selector {
+  gap: 8px;
+}
+.tm-guide .lre-planner :is(h2, .planner-section, .track),
+.tm-guide .tm-manual [id] {
+  scroll-margin-top: 18px;
+}
+.tm-guide .lre-planner :is(.planner-section, .track, .combination) {
+  border-radius: 11px;
+}
+.tm-guide
+  .tm-manual
+  :is(
+    .guide-panel,
+    .card-grid,
+    .table-of-contents,
+    .investment-groups,
+    .statistics-section,
+    .overview-grid,
+    .card
+  ) {
+  min-width: 0;
+}
+@media (max-width: 1150px) {
+  .tm-guide > section:not(.tm-cover),
+  .tm-guide > .lre-planner {
+    width: 92%;
+  }
+}
+@media (max-width: 760px) {
+  .tm-guide .tm-manual.tm-wrap,
+  .tm-guide > section:not(.tm-cover),
+  .tm-guide > .lre-planner {
+    width: 91%;
+  }
+  .tm-guide .tm-manual.tm-wrap {
+    margin-top: 23px;
+  }
+  .tm-guide :is(.tm-feature, .tm-machine) .tm-stage {
+    min-height: 0;
+    padding-block: 29px 40px;
+  }
+  .tm-guide :is(.tm-feature, .tm-machine) .tm-copy {
+    max-width: none;
+    width: 100%;
+  }
+  .tm-guide :is(.tm-feature, .tm-machine) h1 {
+    font-size: clamp(33px, 9vw, 58px);
+    max-width: 72%;
+    margin-block: 13px 16px;
+  }
+  .tm-guide .tm-machine h1 {
+    font-size: clamp(30px, 8.4vw, 50px);
+    max-width: 69%;
+  }
+  .tm-guide .tm-machine .tm-rating {
+    max-width: 51%;
+    gap: 0 7px;
+    font-size: 13px;
+  }
+  .tm-guide .tm-machine .tm-rating .machine-rating {
+    font-size: 15px;
+  }
+  .tm-guide .tm-feature .tm-copy p {
+    max-width: 57%;
+    font-size: clamp(14px, 3.5vw, 16px);
+  }
+  .tm-guide .tm-compact .tm-stage {
+    min-height: 200px;
+    padding-block: 25px 32px;
+  }
+  .tm-guide .tm-compact .tm-copy p {
+    max-width: 57%;
+    font-size: 14px;
+  }
+  .tm-guide .tm-compact .tm-copy h1 {
+    font-size: clamp(29px, 8.2vw, 45px);
+    max-width: 75%;
+  }
+  .tm-guide .tm-compact .tm-copy .tm-buttons {
+    margin-top: 21px;
+  }
+
+  .tm-guide .tm-buttons {
+    gap: 8px;
+  }
+  .tm-guide .tm-button {
+    min-width: 0;
+    text-wrap: balance;
+    text-align: center;
+  }
+  .tm-guide .tm-shortcuts {
+    gap: 1px 15px;
+  }
+  .tm-guide .tm-shortcuts a,
+  .tm-guide .tm-path a {
+    font-size: 12px;
+  }
+  .tm-guide .tm-manual .tm-path {
+    gap: 0 12px;
+  }
+  .tm-guide .tm-attribution {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .tm-guide .tm-manual .hero-heading {
+    align-items: flex-start;
+  }
+  .tm-guide .tm-manual .hero-heading .intro {
+    font-size: 14px;
+    margin: 0;
+  }
+  .tm-guide .tm-context-copy {
+    font-size: 14px;
+  }
+  .tm-guide .tm-companion + .tm-manual {
+    margin-top: 0;
+  }
+  .tm-guide .tm-schedule {
+    max-width: 61%;
+    font-size: 13px;
+    line-height: 1.45;
+    gap: 6px;
+  }
+  .tm-guide .tm-schedule time {
+    font-size: 16px;
+  }
+  .tm-guide .tm-schedule [data-local-time] {
+    font-size: 12px;
+  }
+  .tm-guide .tm-compact .tm-cover {
+    margin: 0;
+  }
+  .tm-guide .tm-manual .machine-identity {
+    gap: 10px;
+    margin-block: 14px;
+  }
+  .tm-guide .tm-manual .machine-recommendations {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  main.tm-guide .lre-planner .planner-section {
+    padding: 14px;
+    margin-bottom: 27px;
+  }
+  main.tm-guide .lre-planner .track-selector-button {
+    padding-inline: 6px;
+  }
+  main.tm-guide .lre-planner .intro {
+    font-size: 14px;
+  }
+  main.tm-guide .lre-planner .track-summary {
+    gap: 5px;
+  }
+  main.tm-guide .lre-planner .track .character-grid {
+    grid-template-columns: repeat(auto-fill, minmax(71px, 1fr));
+  }
+}
+@media (max-width: 360px) {
+  .tm-guide .tm-button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .tm-guide .tm-button svg {
+    width: 14px;
+  }
+  .tm-guide .tm-machine h1 {
+    font-size: 27px;
+  }
+  .tm-guide .tm-compact .tm-copy h1 {
+    font-size: 27px;
+  }
+  .tm-guide .tm-shortcuts {
+    gap: 0 12px;
+  }
+}
+
+.tm-short-back {
+  display: none;
+}
+.tm-companion .tm-shortcuts a:has(.tm-long-back) {
+  gap: 5px;
+}
+@media (max-width: 760px) {
+  .tm-long-back {
+    display: none;
+  }
+  .tm-short-back {
+    display: inline;
+  }
+  .tm-guide .tm-companion .tm-shortcuts {
+    gap: 0 clamp(10px, 3vw, 22px);
+  }
+  .tm-guide .tm-companion .tm-shortcuts a {
+    font-size: clamp(11px, 3.1vw, 13px);
+  }
+  .tm-guide .tm-compact.tm-framed .tm-person {
+    top: 36%;
+  }
+  .tm-guide .tm-compact.tm-framed:has(.tm-schedule) .tm-person {
+    top: 40%;
+  }
+  .tm-guide .tm-compact.tm-framed .tm-cast:after {
+    background: linear-gradient(90deg, #0b0b0b 10%, #0b0b0bde 43%, #0b0b0b9e 58%, transparent 77%);
+  }
+  .tm-guide .tm-machine.tm-framed .tm-person {
+    top: 36%;
+  }
+  .tm-guide .tm-machine .tm-cast:after {
+    background: linear-gradient(90deg, #0b0b0b 10%, #0b0b0bde 42%, #0b0b0b9e 58%, transparent 77%);
+  }
+}

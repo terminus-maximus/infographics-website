@@ -1,4 +1,5 @@
 ---
+import GuideOpening from '../../components/art/GuideOpening.astro';
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
@@ -38,14 +39,16 @@ const lreGuides = [
 >
   <Header />
 
-  <main>
-    <section class="hero">
-      <h1>Legendary Release Events</h1>
-      <p>Guides for unlock planning, team building, and event requirements.</p>
-    </section>
+  <main class="tm-guide">
+    <GuideOpening title="Legendary Release Events" variant="feature" hero="astarLysander" scene="ruins"
+      prefix="Tacticus" kicker="Unlock planning" cta="LRE guides" target="#lre-guides">
+      <p>Compare requirements and build teams for each track.</p>
+      <a slot="buttons" class="tm-button" href="#lre-basics">LRE basics</a>
+    </GuideOpening>
+    <div class="tm-wrap tm-manual ">
 
     <section>
-      <h2>LRE Guides</h2>
+      <h2 id="lre-guides">LRE Guides</h2>
 
       <div class="card-grid">
         {lreGuides.map((guide) => (
@@ -67,7 +70,7 @@ const lreGuides = [
     </section>
 
     <section class="content-section">
-      <h2>LRE Basics</h2>
+      <h2 id="lre-basics">LRE Basics</h2>
 
       <div class="markdown-content">
         <h3>Legendary Release Events Are Roster Checks</h3>
@@ -140,6 +143,7 @@ const lreGuides = [
         </p>
       </div>
     </section>
+    </div>
   </main>
 
   <Footer />

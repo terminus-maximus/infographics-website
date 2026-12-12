@@ -1,4 +1,5 @@
 ---
+import GuideOpening from '../../components/art/GuideOpening.astro';
 import FeaturedInfographicPage from "../../components/FeaturedInfographicPage.astro";
 import { getLreBasicsContent } from "../../data/lreBasics";
 import { heroHrefById } from "../../lib/heroes.mjs";
@@ -11,4 +12,7 @@ import { heroHrefById } from "../../lib/heroes.mjs";
   imageAlt="Lucius Legendary Release Event Infographic"
   basicsTitle="Lucius LRE Basics"
   basicsContent={getLreBasicsContent("Lucius", heroHrefById("emperLucius"))}
-/>
+>
+  <GuideOpening slot="cover" title="Lucius" hero="emperLucius" prefix="Tacticus" kicker="Legendary Release Event"
+    cta="Event basics" target="#event-basics" artwork="/images/lucius-lre.png" artworkTitle="Lucius Legendary Release Event" />
+</FeaturedInfographicPage>

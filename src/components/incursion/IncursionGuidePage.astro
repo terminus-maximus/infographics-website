@@ -1,4 +1,5 @@
 ---
+import MachineOpening from "./MachineOpening.astro";
 import "../../styles/campaign-layout.css";
 import "../../styles/heroes.css";
 import "../../styles/incursion-guide.css";
@@ -35,7 +36,9 @@ const tocGroups = guide ? [
   image={guide?.infographic?.src ?? machine.portrait.src} url={`https://terminusmaximus.com${machineHref(machine)}`}>
   <Fragment slot="head">{guide?.draft && <meta name="robots" content="noindex, nofollow" />}<script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbs).replace(/</g,'\u003c')} /></Fragment>
   <Header />
-  <main class="campaign-page heroes-page incursion-guide mow-profile" id="guide-content">
+  <main class="tm-guide" id="guide-content">
+    <MachineOpening machine={machine} png={guide?.infographic?.fullSizeSrc} />
+    <div class="tm-wrap tm-manual campaign-page heroes-page incursion-guide mow-profile">
     <nav class="hero-breadcrumbs" aria-label="Breadcrumb">{trail.map((crumb,index) => <><a href={crumb.url} aria-current={index === trail.length - 1 ? 'page' : undefined}>{crumb.name}</a>{index < trail.length - 1 && <span aria-hidden="true">/</span>}</>)}</nav>
     <MachineIdentity machine={machine} hasGuide={!!guide} hasInfographic={!!guide?.infographic} />
 
@@ -98,6 +101,7 @@ const tocGroups = guide ? [
     </>}
     <RelatedDiscussions />
     <nav class="machine-bottom-nav" aria-label="Machine of War navigation"><a href="/incursion-mow/#machines">← All Machines of War</a><a href="/heroes/">Explore Hero Guides →</a></nav>
+    </div>
   </main>
   <Footer />
 </Layout>

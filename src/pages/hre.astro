@@ -1,4 +1,5 @@
 ---
+import GuideOpening from '../components/art/GuideOpening.astro';
 import FeaturedInfographicPage from "../components/FeaturedInfographicPage.astro";
 import portraits from "../data/heroes/round-portraits.json";
 import HreMissions from "../components/HreMissions.astro";
@@ -64,6 +65,9 @@ Players pursuing Legendary promotions should expect to plan ahead, optimize miss
     </a>
   </section>
   <HreMissions slot="after-basics" />
+  <GuideOpening slot="cover" title="Hero Release Events" hero="lostaFearmonger" scene="chaos" kicker="Mission guides" prefix="Tacticus"
+    cta="Missions" target="#missions" artwork="/images/hre.png" />
+  <nav slot="shortcuts" class="tm-shortcuts" aria-label="Event sections"><a href="#event-basics">Event basics</a><a href="#mission-bonus">Mission bonus</a><a href="#daras-guide-heading">Daras guide</a></nav>
 </FeaturedInfographicPage>
 
 <style>

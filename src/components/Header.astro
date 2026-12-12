@@ -19,6 +19,12 @@ const groups: [string,string,string,string[][]][] = [
   ['Legendary Events','/lre/','legendary',[['Lysander','/lre/lysander/'],['Farsight','/lre/farsight/'],['Uthar','/lre/uthar/'],['Fabius Bile','/lre/fabius/'],['Lucius','/lre/lucius/']]],
   ['News','/news/','news',newsArticles.map(a => [a.title,a.href])],
 ];
+// Preserve the section anchors used by existing guide links and checks.
+const menuId: Record<string,string> = {
+  graphics:'start-here-menu', heroes:'hero-guides-menu', guild_raid:'guild-raid-menu',
+  campaigns:'campaign-guides-menu', ce_guides:'ce-guides-menu', guild_wars:'guild-wars-menu',
+  incursion:'incursion-menu', game_events:'events-menu', legendary:'lre-menu', news:'news-menu',
+};
 const path = Astro.url.pathname;
 const selected = (href:string) => path===href ? 'page' : href!=='/' && path.startsWith(href) ? 'location' : undefined;
 ---
@@ -42,7 +48,7 @@ const selected = (href:string) => path===href ? 'page' : href!=='/' && path.star
           <a class="tm-replays" href="/replay-library/" data-ga4-nav-section="replay_library">Replay Library</a>
           {groups.map(([name,href,section,items]) => <div class="tm-menu-row">
             <a href={href} data-ga4-nav-section={section}>{name}</a>
-            <details name="sections" id={section === "ce_guides" ? "ce-guides-menu" : undefined}>
+            <details name="sections" id={menuId[section]}>
               <summary aria-label={'More in '+name}><span aria-hidden="true">⌄</span></summary>
               {items.map(([label,link]) => <a href={link} data-ga4-nav-section={section}>{label}</a>)}
             </details>

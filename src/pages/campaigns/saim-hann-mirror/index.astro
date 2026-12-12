@@ -50,9 +50,9 @@ const rankMap = Object.fromEntries(Object.values(rankReferences).map((rank) => [
 
 <Layout title={saimHannMirrorPage.title} description={saimHannMirrorPage.description} image={saimHannMirrorPage.featuredWebImage} url="https://terminusmaximus.com/campaigns/saim-hann-mirror/">
   <Header />
-  <main class="campaign-page">
+  <main class="tm-guide">
     <CampaignHero title={saimHannMirrorPage.title} subtitle={saimHannMirrorPage.subtitle} infographicSrc={saimHannMirrorPage.featuredImage} backHref="/campaigns/" backLabel="All Campaign Guides" />
-
+    <div class="tm-wrap tm-manual campaign-page">
     <section class="featured-section" aria-labelledby="featured-infographic-heading">
       <h2 id="featured-infographic-heading">Featured Infographic</h2>
       <a class="image-link" href={saimHannMirrorPage.featuredImage} target="_blank" rel="noopener noreferrer" data-ga4-infographic-open data-ga4-infographic-title="Saim-Hann Mirror Campaign Guide" data-ga4-link-source="image">
@@ -92,6 +92,7 @@ const rankMap = Object.fromEntries(Object.values(rankReferences).map((rank) => [
 
     <RecommendationSections />
   <GuideHeroLinks groups={campaignHeroProfileGroups["saim-hann-mirror"]} />
+    </div>
   </main>
   <Footer />
 </Layout>

@@ -144,7 +144,7 @@ const combinations = highPointsCombinations(data.characters, data.tracks[0]);
       trackCards.forEach(card => { card.hidden = card.dataset.track !== trackId; });
     }
 
-    function updateTrack(card: HTMLElement) {
+    function updateTrack(card: HTMLElement, resetScroll = true) {
       const track = data.tracks.find(track => track.id === card.dataset.track)!;
       const selected = [...card.querySelectorAll<HTMLInputElement>('input:checked')].map(input => input.value);
       const matches = eligibleCharacters(data.characters, track.id, selected);
@@ -153,12 +153,13 @@ const combinations = highPointsCombinations(data.characters, data.tracks[0]);
       card.querySelector('[data-match-count]')!.textContent = `${matches.length} matching character${matches.length === 1 ? '' : 's'}`;
       card.querySelector('[data-selected-points]')!.textContent = `${selectedPoints(track, selected)} selected bonus points per battle`;
       card.querySelector<HTMLElement>('[data-empty]')!.hidden = matches.length > 0;
-      card.querySelector<HTMLElement>('.roster-scroll')!.scrollTop = 0;
+      if (resetScroll) card.querySelector<HTMLElement>('.roster-scroll')!.scrollTop = 0;
     }
 
     function resetTrack(card: HTMLElement) {
       card.querySelectorAll<HTMLInputElement>('input').forEach(input => { input.checked = false; });
       updateTrack(card);
+      remember();
     }
 
     const element = <K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text: string) => {
@@ -229,11 +230,48 @@ const combinations = highPointsCombinations(data.characters, data.tracks[0]);
       planner.querySelector('[data-combo-status]')!.textContent = `${combinations.length} ${track.name} combinations`;
     }
 
+    // Store only IDs, on this history entry. Tabs and other events stay independent.
+    // History restoration can happen after the module runs. Reconcile again after
+    // pageshow, and preserve focus and roster scroll when returning from a guide.
+    const version = location.pathname + ':' + data.characterBuild;
+    type Selection = { version: string; active: string; checked: Record<string, string[]> };
+    function remember() {
+      const checked = Object.fromEntries(trackCards.map(card => [
+        card.dataset.track!,
+        [...card.querySelectorAll<HTMLInputElement>('input:checked')].map(input=>input.value),
+      ]));
+      const selection: Selection = {version, active:selectedTrackId, checked};
+      try {
+        history.replaceState({...history.state, tmPlanner:selection}, '');
+      } catch {
+        // The current controls still work when history writes are unavailable.
+      }
+    }
+    function reconcile() {
+      const saved = history.state?.tmPlanner as Selection | undefined;
+      const valid = saved?.version === version && data.tracks.some(track => track.id === saved.active);
+      if (valid && saved.active !== selectedTrackId) {
+        selectTrack(saved.active);
+        renderCombinations();
+      }
+      for (const card of trackCards) {
+        const ids = valid ? saved.checked?.[card.dataset.track!] : undefined;
+        if (Array.isArray(ids)) {
+          card.querySelectorAll<HTMLInputElement>('input').forEach(input=>{ input.checked = ids.includes(input.value); });
+        }
+        updateTrack(card, false);
+      }
+    }
+    const afterRestore = () => requestAnimationFrame(reconcile);
+    window.addEventListener('pageshow', afterRestore);
+    window.addEventListener('popstate', afterRestore);
+
     planner.querySelectorAll<HTMLElement>('[data-interactive]').forEach(control => { control.hidden = false; });
     planner.querySelectorAll<HTMLFieldSetElement>('fieldset').forEach(fieldset => { fieldset.disabled = false; });
     selectTrack(selectedTrackId);
+    reconcile();
     trackCards.forEach(card => {
-      card.addEventListener('change', () => updateTrack(card));
+      card.addEventListener('change', () => { updateTrack(card); remember(); });
       card.querySelector('[data-clear-track]')!.addEventListener('click', () => resetTrack(card));
     });
     trackButtons.forEach(button => {
@@ -241,6 +279,7 @@ const combinations = highPointsCombinations(data.characters, data.tracks[0]);
         if (button.dataset.selectTrack === selectedTrackId) return;
         const buttonTop = button.getBoundingClientRect().top;
         selectTrack(button.dataset.selectTrack!);
+        remember();
         renderCombinations();
         // Updating combinations above the lower selector must not move it out of view.
         window.scrollBy({ top: button.getBoundingClientRect().top - buttonTop, behavior: 'instant' });
@@ -253,6 +292,7 @@ const combinations = highPointsCombinations(data.characters, data.tracks[0]);
       const selected = new Set(button.dataset.useCombo!.split(' '));
       card.querySelectorAll<HTMLInputElement>('input').forEach(input => { input.checked = selected.has(input.value); });
       updateTrack(card);
+      remember();
       card.querySelector<HTMLElement>('h3')!.focus({ preventScroll: true });
       trackGrid.closest('section')!.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
     });

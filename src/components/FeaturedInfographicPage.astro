@@ -61,7 +61,16 @@ const dimensions = await imageDimensions(displayImageSrc);
   </Fragment>
   <Header />
 
-  <main class:list={{ "has-introduction": Astro.slots.has('introduction') }}>
+  <main class:list={{ "has-introduction": Astro.slots.has('introduction'), "tm-guide": Astro.slots.has('cover') }}>
+  <slot name="cover" />
+  {Astro.slots.has('cover') && <div class="tm-wrap tm-companion">
+    <slot name="shortcuts" />
+    <div class="tm-attribution">
+      <InfographicUpdated imageSrc={imageSrc} />
+      {rosterVersion && <span>Roster data as of Version {rosterVersion}</span>}
+    </div>
+  </div>}
+  {!Astro.slots.has('cover') && <>
   <slot name="introduction">
   <section class="hero">
     <h1>{title}</h1>
@@ -74,6 +83,7 @@ const dimensions = await imageDimensions(displayImageSrc);
   </section>
 
   </slot>
+  </>}
   <section class="infographic-section" id={infographicId}>
     <h2>{Astro.slots.has('introduction') ? title+' infographic' : 'Featured Infographic'}</h2>
     {Astro.slots.has('introduction') && <InfographicUpdated imageSrc={imageSrc} />}
@@ -115,7 +125,7 @@ const dimensions = await imageDimensions(displayImageSrc);
   <slot name="guides" />
 
   {basicsContent && (
-    <section class="content-section" id={basicsCollapsed ? 'event-basics' : undefined}>
+    <section class="content-section" id={basicsCollapsed || Astro.slots.has('cover') ? 'event-basics' : undefined}>
       <BasicsContainer class:list={{ 'basics-disclosure': basicsCollapsed }}>
       {basicsCollapsed ? (
         <summary>

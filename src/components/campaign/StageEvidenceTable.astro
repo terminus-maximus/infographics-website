@@ -98,7 +98,7 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
       <span class="filter-label">Supporting Heroes</span>
       <button class="filter-toggle" type="button" aria-expanded="false" data-menu-toggle data-hero-toggle="supporting">
         <span class="toggle-content">
-          <img class="toggle-icon" data-toggle-icon src="" alt="" width="26" height="26" hidden />
+          <img class="toggle-icon" data-toggle-icon alt="" width="26" height="26" hidden />
           <span data-toggle-text>Select all that apply</span>
         </span>
         <span class="chevron" aria-hidden="true">▾</span>
@@ -146,7 +146,7 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
               data-max-sort=""
             >
               <span class="toggle-content">
-                <img class="toggle-icon" data-toggle-icon src="" alt="" width="26" height="26" hidden />
+                <img class="toggle-icon" data-toggle-icon alt="" width="26" height="26" hidden />
                 <span data-toggle-text>Any rank</span>
               </span>
               <span class="chevron" aria-hidden="true">▾</span>
@@ -186,7 +186,7 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
           <span class="filter-label">Excluded Heroes</span>
           <button class="filter-toggle" type="button" aria-expanded="false" data-menu-toggle data-hero-toggle="excluded">
             <span class="toggle-content">
-              <img class="toggle-icon" data-toggle-icon src="" alt="" width="26" height="26" hidden />
+              <img class="toggle-icon" data-toggle-icon alt="" width="26" height="26" hidden />
               <span data-toggle-text>Select all that apply</span>
             </span>
             <span class="chevron" aria-hidden="true">▾</span>
@@ -423,7 +423,8 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
     if (icon instanceof HTMLImageElement) {
       const firstSelected = selected[0];
       const iconPath = firstSelected instanceof HTMLInputElement ? firstSelected.dataset.icon || "" : "";
-      icon.src = iconPath;
+      if (iconPath) icon.src = iconPath;
+      else icon.removeAttribute("src");
       icon.hidden = !iconPath;
     }
   };
@@ -702,7 +703,8 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
     const icon = toggle.querySelector("[data-toggle-icon]");
     if (text) text.textContent = option.dataset.rankLabel || "Any rank";
     if (icon instanceof HTMLImageElement) {
-      icon.src = option.dataset.rankBadge || "";
+      if (option.dataset.rankBadge) icon.src = option.dataset.rankBadge;
+      else icon.removeAttribute("src");
       icon.hidden = !option.dataset.rankBadge;
     }
     field?.querySelectorAll("[data-rank-option]").forEach((candidate) => {
@@ -781,7 +783,7 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
       const icon = toggle.querySelector("[data-toggle-icon]");
       if (text) text.textContent = "Any rank";
       if (icon instanceof HTMLImageElement) {
-        icon.src = "";
+        icon.removeAttribute("src");
         icon.hidden = true;
       }
     });
@@ -846,7 +848,7 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
         const icon = toggle.querySelector("[data-toggle-icon]");
         if (text) text.textContent = "Any rank";
         if (icon instanceof HTMLImageElement) {
-          icon.src = "";
+          icon.removeAttribute("src");
           icon.hidden = true;
         }
       });
@@ -1324,6 +1326,8 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
 
   .supporting-characters {
     display: flex;
+    flex-wrap: wrap;
+    min-width: 0;
     align-items: center;
     gap: 0.35rem;
   }
@@ -1593,5 +1597,28 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
       padding: 0.5rem 0.35rem;
     }
 
+  }
+  .stage-row > summary:focus-visible { outline: 2px solid var(--tm-gold); outline-offset: -3px; }
+  @media (max-width: 850px) {
+    .table-header { display: none; }
+    .stage-row > summary {
+      min-width: 0;
+      grid-template-columns: 30px auto 2.4em minmax(0, 1fr);
+      padding: 9px 8px;
+      gap: 2px;
+    }
+    .stage-row > summary > span,
+    .stage-number { padding: 4px 2px; }
+    .stage-row > summary .supporting-characters {
+      grid-column: 2 / -1;
+      gap: 5px;
+    }
+    .stage-row > summary .supporting-characters img { width: 32px; height: 32px; }
+    .stage-row > summary .replay-count { text-align: right; padding-right: 5px; font-size: 13px; }
+    .stage-row > summary .expand-indicator { grid-row: 1 / 3; }
+    .stage-row .evidence-list { padding: 8px; }
+    .stage-row .evidence-card { padding: 10px; }
+    .stage-row .evidence-card .video-link { width: 100%; max-width: 100%; }
+    .stage-row .evidence-card .roster { grid-template-columns: repeat(2,minmax(0,1fr)); }
   }
 </style>

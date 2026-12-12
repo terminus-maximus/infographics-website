@@ -1,0 +1,32 @@
+---
+import GuideOpening from '../art/GuideOpening.astro';
+import type { Machine } from '../../lib/machine-types';
+import MachineRating from './MachineRating.astro';
+interface Props { machine: Machine; png?: string }
+const {machine,png} = Astro.props;
+
+// The focal point belongs to the subject rather than the transparent canvas.
+const scenes: Record<string,[string,number,number,number,number]> = {
+  biovore: ['worlds/swarm',53,43,123,101],
+  boudicari: ['hall',53,50,111,95],
+  exorcist: ['worlds/abbey',53,49,126,102],
+  forgefiend: ['worlds/eye',46,40,111,87],
+  galatian: ['march',49,39,120,98],
+  'malleus-rocket-launcher': ['meridian',46,45,92,74],
+  'plagueburst-crawler': ['worlds/plague',49,52,99,82],
+  reanimator: ['green',47,34,149,125],
+  rukkatrukk: ['worlds/badlands',49,46,108,76],
+  'storm-speeder': ['city',49,40,122,92],
+  tsonji: ['worlds/fleet',40,42,99,82],
+  zkar: ['worlds/web',51,38,119,107],
+};
+const art=scenes[machine.slug];
+const [scene,x,y,size,phone]=art ?? ['orbit',50,50,100,100];
+const framing=`--art-x:${x}%;--art-y:${y}%;--art-h:${size}%;--art-phone:${phone}%;--art-top:47%;--art-limit:${machine.slug==='boudicari'?'512px':'none'}`;
+---
+<GuideOpening variant="machine" title={machine.name} kicker={machine.faction} prefix="Machines of War"
+  figure={art ? 'machines/'+machine.slug : undefined} scene={scene} framing={framing}
+  cta="Abilities" target="#abilities" artwork={png} artworkTitle={machine.name+' Unlock Guide'}>
+  <div class="tm-rating"><span>My rating</span><MachineRating rating={machine.rating} /></div>
+  {!png && <a slot="buttons" class="tm-button" href="/incursion-mow/#machines">All machines</a>}
+</GuideOpening>

@@ -1,4 +1,5 @@
 ---
+import GuideOpening from '../components/art/GuideOpening.astro';
 import '../styles/campaign-events.css';
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
@@ -8,8 +9,12 @@ import EventGuideGrid from '../components/campaign-events/EventGuideGrid.astro';
 import InfographicUpdated from '../components/InfographicUpdated.astro';
 ---
 <Layout title="Campaign Event Guides | Terminus Maximus" description="Choose your Campaign Event path. Explore all seven CE guides with required heroes, Lowest Seen teams, Safe Bet investment, replays, and Extremis rewards." image="/images/web/campaign-event.webp" url="https://terminusmaximus.com/campaign-event/">
-  <Header /><main class="ce-page">
-    <header class="ce-hero"><p class="eyebrow">Seven paths. Build your team.</p><h1>Campaign Event Guides</h1><p class="intro">Pick the path that fits your roster. Start with the overview, then explore the teams, investment targets, and replays for each Campaign Event.</p></header>
+  <Header /><main class="tm-guide">
+    <GuideOpening title="Campaign Events" kicker="Seven paths" prefix="Tacticus" variant="feature" hero="bloodDante" scene="worlds/horizon"
+      summary="Pick a path for your roster. Compare teams, investment targets and replays for every Campaign Event."
+      cta="Choose a path" target="#guides" artwork="/images/campaign-event.png" artworkTitle="Campaign Event Guides" />
+    <div class="tm-wrap tm-manual ce-page">
+
     <nav class="jump-links" aria-label="On this page"><a href="#guides">Choose your CE</a><a href="#overview">Overview Infographic</a><a href="#basics">How Campaign Events work</a></nav>
     <figure class="ce-infographic" id="overview"><a href="/images/campaign-event.png" target="_blank" rel="noopener noreferrer" data-ga4-infographic-open data-ga4-infographic-title="Campaign Event Overview" data-ga4-link-source="image"><img src="/images/web/campaign-event.webp" alt="Campaign Event overview: seven Campaign Event paths, required characters, rewards, and a speculative eighth-path panel" width="1200" height="675" fetchpriority="high" /></a><figcaption><InfographicUpdated imageSrc="/images/campaign-event.png" /><a href="/images/campaign-event.png" target="_blank" rel="noopener noreferrer" data-ga4-infographic-open data-ga4-infographic-title="Campaign Event Overview" data-ga4-link-source="full-size-link">Open full-size infographic ↗</a></figcaption></figure>
     <section id="guides" aria-labelledby="guides-heading"><div class="section-heading"><h2 id="guides-heading">Choose your CE</h2></div><p class="section-intro">Each card shows the heroes and factions you can bring. The Blood Angels path is called Armageddon in-game and features mixed Imperial enemies with Blood Angels shard rewards.</p><p class="callout"><strong>New: Blood Angels / Armageddon.</strong> The Orks-only guide includes provisional team targets and rewards. Lowest Seen and replays await clear evidence. The infographic’s “8th CE: What if?” panel is speculation, so it has no guide page.</p><EventGuideGrid /></section>
@@ -20,5 +25,6 @@ import InfographicUpdated from '../components/InfographicUpdated.astro';
       <article class="tip"><span>04 · Push into Extremis</span><h3>Bring your own roster</h3><p>Extremis has no borrowed heroes. These guides focus on three medals at E30, the final main-path battle, with earlier replays to help you get there.</p></article>
     </div><p class="callout">Start with the path your roster can support. A strong supporting pair, good equipment, and the right ability levels can matter as much as the ranks on your required trio.</p></section>
     <RecommendationSections />
+    </div>
   </main><Footer />
 </Layout>

@@ -1,0 +1,28 @@
+---
+interface Props { start: string; end: string }
+const { start, end } = Astro.props;
+const utc = new Intl.DateTimeFormat('en-US', {month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+const startDate = new Date(start);
+const endDate = new Date(end);
+---
+<div class="tm-schedule" data-guide-time data-start={start} data-end={end}>
+  <div><time datetime={start}>{utc.formatRange(startDate,endDate)}</time></div>
+  <span>Starts and ends at 00:00 UTC</span>
+  <span data-local-time hidden></span>
+</div>
+<script>
+  for (const windowLabel of document.querySelectorAll<HTMLElement>('[data-guide-time]')) {
+    const start = new Date(windowLabel.dataset.start!);
+    const end = new Date(windowLabel.dataset.end!);
+    if (start.getTimezoneOffset() === 0 && end.getTimezoneOffset() === 0) continue;
+    const local = windowLabel.querySelector<HTMLElement>('[data-local-time]')!;
+    const day = new Intl.DateTimeFormat('en-US',{ month:'short',day:'numeric' });
+    const time = new Intl.DateTimeFormat('en-US',{ hour:'numeric',minute:'2-digit',timeZoneName:'short' });
+    if (day.formatRange) {
+      local.textContent = "Local · " + (time.format(start) === time.format(end)
+        ? `${day.formatRange(start,end)} · ${time.format(start)}`
+        : `${day.format(start)}, ${time.format(start)} – ${day.format(end)}, ${time.format(end)}`);
+      local.hidden = false;
+    }
+  }
+</script>

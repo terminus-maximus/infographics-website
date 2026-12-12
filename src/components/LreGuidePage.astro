@@ -1,4 +1,6 @@
 ---
+import GuideOpening from './art/GuideOpening.astro';
+import GuideSchedule from './art/GuideSchedule.astro';
 import FeaturedInfographicPage from './FeaturedInfographicPage.astro';
 import LrePlanner from './LrePlanner.astro';
 import GuideHeroLinks from './heroes/GuideHeroLinks.astro';
@@ -30,5 +32,19 @@ const detailsStart = basics.indexOf('## Event Goal');
   basicsDetailsContent={basics.slice(detailsStart)}
   resources={resources}
 >
+  <GuideOpening slot="cover" title={character} hero={heroGuideId}
+    scene={character === 'Lysander' ? 'ruins' : undefined}
+    kicker="Legendary Release Event" prefix="Tacticus"
+    cta="Plan a team" target="#tracks-heading" artwork={imageSrc} artworkTitle={`${character} Legendary Release Event`}>
+    {character === 'Lysander'
+      ? <GuideSchedule start="2026-12-13T00:00:00Z" end="2026-12-20T00:00:00Z" />
+      : <p>Choose a track and find the heroes who meet its requirements.</p>}
+  </GuideOpening>
+  <nav slot="shortcuts" class="tm-shortcuts" aria-label="Event sections">
+    <a href="#combinations-heading">High points ↓</a>
+    <a href="#event-basics">LRE basics</a>
+    {heroGuideId && <a href={heroHrefById(heroGuideId)}>Hero guide →</a>}
+    <a href="/lre/">All LREs</a>
+  </nav>
   <Fragment slot="after-basics"><LrePlanner data={data} linkHeroes={Boolean(heroGuideId)} />{!heroGuideId && <GuideHeroLinks />}</Fragment>
 </FeaturedInfographicPage>

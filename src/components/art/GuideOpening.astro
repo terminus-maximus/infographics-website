@@ -1,0 +1,31 @@
+---
+import Cover from './Cover.astro';
+import Viewer from './Viewer.astro';
+import { heroArt } from '../../lib/heroArt';
+import '../../styles/guide-opening.css';
+
+interface Props {
+  title: string;
+  kicker: string;
+  prefix?: string;
+  hero?: string;
+  scene?: string;
+  figure?: string;
+  framing?: string;
+  variant?: 'feature' | 'compact' | 'machine';
+  summary?: string;
+  cta?: string;
+  target?: string;
+  artwork?: string;
+  artworkTitle?: string;
+  anchor?: string;
+}
+const {hero, scene, figure, framing, variant='compact', ...copy} = Astro.props;
+const art = heroArt(hero ?? '');
+const frame = art.figure === 'snot' ? '--art-x:57%;--art-y:52%;--art-h:189%;--art-phone:156%' : art.framing;
+---
+<Cover {...copy} variant={variant} scene={scene ?? art.scene} figure={figure ?? art.figure} framing={framing ?? frame}>
+  <slot />
+  {Astro.slots.has('buttons') && <Fragment slot="buttons"><slot name="buttons" /></Fragment>}
+</Cover>
+{copy.artwork && <Viewer />}

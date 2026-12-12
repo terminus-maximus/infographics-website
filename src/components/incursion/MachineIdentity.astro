@@ -1,7 +1,6 @@
 ---
 import type { Machine } from '../../lib/machine-types';
 import Portrait from '../heroes/Portrait.astro';
-import MachineRating from './MachineRating.astro';
 import { machineRatingSource } from '../../lib/machines.mjs';
 import { getInfographicRevision } from '../../lib/infographicDates';
 import { readableDate } from '../../lib/heroes.mjs';
@@ -10,12 +9,10 @@ const { machine, hasGuide, hasInfographic = hasGuide } = Astro.props;
 const revision = getInfographicRevision(machineRatingSource);
 ---
 <header class="hero-identity machine-identity">
-  <Portrait hero={machine} large />
+  <Portrait hero={machine} />
   <div>
     <p class="eyebrow">{machine.alliance} · {machine.faction}</p>
-    <h1>{machine.name}</h1>
     <p class="hero-title">{machine.title}</p>
-    <div class="machine-identity-rating"><span>My Rating</span><MachineRating rating={machine.rating} /></div>
     <p class="machine-verdict">{machine.verdict}</p>
     <p class="machine-rating-source">{machine.rating_updated_on ? <>Rating updated: <time datetime={machine.rating_updated_on}>{readableDate(machine.rating_updated_on)}</time></> : <>From the <a href="/incursion-mow/#infographic">Incursion: MoW Guide</a> · <time datetime={revision.updatedOn}>{revision.formattedDate}</time></>}</p>
   </div>

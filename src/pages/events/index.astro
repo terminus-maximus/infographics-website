@@ -1,4 +1,5 @@
 ---
+import GuideOpening from '../../components/art/GuideOpening.astro';
 import { thumbnailUrl } from '../../lib/imageMetadata';
 import EventGuideGrid from "../../components/campaign-events/EventGuideGrid.astro";
 import Layout from "../../layouts/Layout.astro";
@@ -40,19 +41,22 @@ const basics = [
 >
   <Header />
 
-  <main>
-    <section class="hero">
-      <h1>Events</h1>
-      <p>Guides for recurring game modes</p>
-    </section>
+  <main class="tm-guide">
+    <GuideOpening title="Events" variant="feature" hero="worldKharn" scene="fire"
+      prefix="Tacticus" kicker="Event guides" cta="Game events" target="#game-events">
+      <p>Choose your next unlock. Check mission goals, required heroes and teams.</p>
+      <a slot="buttons" class="tm-button" href="#ce-events">Campaigns</a>
+    </GuideOpening>
+    <div class="tm-wrap tm-manual ">
 
     <section>
-      <h2>CE Guides</h2>
+      <nav class="tm-shortcuts" aria-label="More events"><a href="/lre/">Legendary releases</a><a href="/hre/">Hero releases</a><a href="/incursion-mow/">Incursion</a></nav>
+      <h2 id="ce-events">Campaign Events</h2>
       <EventGuideGrid />
     </section>
 
     <section>
-      <h2>Game Event Guides</h2>
+      <h2 id="game-events">Game Event Guides</h2>
 
       <div class="card-grid">
         {eventGuides.map((guide) => (
@@ -89,6 +93,7 @@ const basics = [
     </section>
 
     <RecommendationSections />
+    </div>
   </main>
 
   <Footer />
