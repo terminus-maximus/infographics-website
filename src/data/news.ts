@@ -15,6 +15,7 @@ export const gameUpdate144 = {
 
 export const skullHarvest = {
   title: 'Skull Harvest',
+  archiveSummary: 'World Eaters priorities and what to buy in the Chaos Mythic Shop.',
   lifecycle: 'retired' as const,
   href: '/news/skull-harvest/',
   description: 'Skull Harvest: World Eaters priorities and the November 23–29, 2026 Mythic Shop.',
@@ -31,7 +32,8 @@ export const skullHarvest = {
 
 export const machineSpiritResurgent = {
   title: 'Machine Spirit Resurgent',
-  lifecycle: 'active' as const,
+  archiveSummary: 'Actus Survival teams, wave rewards and Cyrus shards.',
+  lifecycle: 'retired' as const,
   href: '/news/machine-spirit-resurgent/',
   description: 'Actus Survival: teams, Gold, XP Books and Cyrus shards for December 3–9, 2026.',
   image: '/images/machine-spirit-resurgent.png',
@@ -47,4 +49,5 @@ export const machineSpiritResurgent = {
 
 export const allNewsArticles = [machineSpiritResurgent, skullHarvest, gameUpdate144];
 export const newsArticles = allNewsArticles.filter(article => article.lifecycle === 'active');
+export const pastEvents = allNewsArticles.filter(article => article.lifecycle === 'retired' && 'endsOn' in article);
 export type NewsArticle = typeof allNewsArticles[number];

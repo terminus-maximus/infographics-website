@@ -1,6 +1,6 @@
 ---
 import { currentGuildRaidSeason } from "../data/guildRaid";
-import { machineSpiritResurgent } from "../data/news";
+import { newsArticles } from "../data/news";
 ---
 
 <header class="site-header" data-ga4-nav-location="header">
@@ -172,7 +172,6 @@ import { machineSpiritResurgent } from "../data/news";
           </div>
 
           <div class="submenu-menu" id="events-menu">
-            <a href={machineSpiritResurgent.href} data-ga4-nav-section="game_events">Actus Survival</a>
             <a href="/campaign-event" data-ga4-nav-section="game_events">Campaign Event</a>
             <a href="/hre" data-ga4-nav-section="game_events">HRE</a>
             <a href="/incursion-mow" data-ga4-nav-section="game_events">Incursion</a>
@@ -206,8 +205,9 @@ import { machineSpiritResurgent } from "../data/news";
           </div>
           <div class="submenu-menu" id="news-menu">
             <a href="/news/" data-ga4-nav-section="news">All News</a>
-            <a href={machineSpiritResurgent.href} data-ga4-nav-section="news">{machineSpiritResurgent.title}</a>
-            <a href="/news/game-update-1-44/" data-ga4-nav-section="news">Game Update 1.44</a>
+            {newsArticles.map(article => (
+              <a href={article.href} data-ga4-nav-section="news">{article.title}</a>
+            ))}
           </div>
         </div>
       </div>

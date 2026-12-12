@@ -11,9 +11,10 @@ const description = article.href === gameUpdate144.href
   <div class="news-card-image">
     <img src={article.thumbnail} alt={article.thumbnailAlt} width="600" height="337" loading="lazy" />
   </div>
+  {article.lifecycle === 'retired' && <p class="news-card-date">{article.period}</p>}
   {showDate && <p class="news-card-date">Published <time datetime={article.published}>{article.publishedLabel}</time></p>}
   <div class="news-card-title-row"><h3 class="news-card-title">{article.title}</h3></div>
-  <p class="news-card-description">{description}</p>
+  <p class="news-card-description">{article.lifecycle === 'retired' ? article.archiveSummary : description}</p>
 </a>
 
 <style>
