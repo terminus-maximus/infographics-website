@@ -61,7 +61,8 @@ const dimensions = await imageDimensions(displayImageSrc);
   </Fragment>
   <Header />
 
-  <main>
+  <main class:list={{ "has-introduction": Astro.slots.has('introduction') }}>
+  <slot name="introduction">
   <section class="hero">
     <h1>{title}</h1>
     <p>{description}</p>
@@ -72,8 +73,10 @@ const dimensions = await imageDimensions(displayImageSrc);
     )}
   </section>
 
+  </slot>
   <section class="infographic-section" id={infographicId}>
-    <h2>Featured Infographic</h2>
+    <h2>{Astro.slots.has('introduction') ? title+' infographic' : 'Featured Infographic'}</h2>
+    {Astro.slots.has('introduction') && <InfographicUpdated imageSrc={imageSrc} />}
 
     <a
       href={imageSrc}
@@ -407,4 +410,6 @@ const dimensions = await imageDimensions(displayImageSrc);
       height: 110px;
     }
   }
+  main.has-introduction {max-width:none;padding:0}
+  .has-introduction > :global(section) {width:min(1180px,91%);box-sizing:border-box;margin-inline:auto}
 </style>

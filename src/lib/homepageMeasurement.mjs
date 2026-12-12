@@ -63,7 +63,7 @@ export function installHomepageMeasurement(root, win = window, doc = document) {
   }, { threshold: [0, 0.5] }) : null;
   const click = event => {
     const link = event.target?.closest?.('a[href]');
-    if (!link || !root.contains(link)) return;
+    if (!link || !root.contains(link) || link.hasAttribute?.('data-ga4-infographic-open')) return;
     const feature = link.closest('[data-home-feature]');
     const directory = link.closest('[data-home-directory]');
     if (!feature && !directory) return; // Header and News retain their existing listener.

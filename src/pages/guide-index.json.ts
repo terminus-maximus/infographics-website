@@ -1,0 +1,53 @@
+import { sitePaths } from '../lib/sitePaths';
+import { heroes } from '../lib/heroes.mjs';
+import { machines } from '../lib/machines.mjs';
+import { graphics } from '../data/graphics';
+import { allNewsArticles } from '../data/news';
+import { canonicalPath } from '../lib/siteMetadata.mjs';
+
+export function GET() {
+  const names = new Map<string, [string, string]>();
+  for (const { title, href } of [...graphics, ...allNewsArticles])
+    names.set(canonicalPath(href), [title, '']);
+  for (const hero of heroes)
+    names.set('/heroes/' + hero.slug + '/', [
+      hero.name,
+      [hero.full_name, ...hero.aliases, hero.faction].join(' '),
+    ]);
+  for (const machine of machines)
+    names.set('/incursion-mow/' + machine.slug + '/', [machine.name, 'Incursion MoW']);
+  names.set('/', ['Home', 'Tacticus Terminus Maximus']);
+  names.set('/beginner-guide/', ['Your first 7 days', 'New player beginner guide']);
+  names.set('/heroes/', ['Hero Guides', 'ratings rankings directory']);
+  names.set('/guild-raid/', ['Guild Raid', 'bosses teams']);
+  names.set('/heroes/top-10/', ['Top 10 Heroes', 'rankings']);
+  names.set('/replay-library/', ['Replay Library', 'Guild Raid videos Raidman']);
+  const paths = sitePaths();
+  const common = [
+    '/beginner-guide/',
+    '/heroes/',
+    '/heroes/top-10/',
+    '/guild-raid/',
+    '/campaigns/',
+    '/replay-library/',
+    '/lre/',
+    '/guild-wars/',
+    '/events/',
+    '/news/',
+    '/',
+  ];
+  const entries = [...new Set([...common.filter((p) => paths.includes(p)), ...paths])].map((path) => {
+    const season = path.match(/^\/guild-raid\/s(\d+)\/$/);
+    const [title, tags] = names.get(path) ?? [
+      path
+        .split('/')
+        .filter(Boolean)
+        .join(' · ')
+        .replace(/-/g, ' ')
+        .replace(/\b\w/g, (c) => c.toUpperCase()),
+      '',
+    ];
+    return [season ? 'Guild Raid Season ' + Number(season[1]) : title, path, tags];
+  });
+  return Response.json(entries);
+}

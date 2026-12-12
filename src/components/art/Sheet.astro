@@ -1,0 +1,8 @@
+---
+import Arrow from './Arrow.astro';
+interface Props { name:string; href:string; preview:string }
+const {name,href,preview} = Astro.props;
+---
+<a class="tm-sheet" href={href} target="_blank" rel="noopener" data-tm-view data-ga4-infographic-open data-ga4-infographic-title={name} data-ga4-link-source="image">
+  <img loading="lazy" src={preview} alt="" /><span>{name}<Arrow zoom /></span>
+</a>

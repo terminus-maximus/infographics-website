@@ -1,500 +1,64 @@
 ---
 import { currentGuildRaidSeason } from "../data/guildRaid";
+import { nextGuildRaidSeason } from "../data/nextGuildRaidSeason";
 import { newsArticles } from "../data/news";
+const primary = [
+  ['Home','/','brand'], ['New players','/beginner-guide/','graphics'],
+  ['Heroes','/heroes/','heroes'], ['Guild Raid','/guild-raid/','guild_raid'],
+  ['Campaigns','/campaigns/','campaigns'], ['Replay Library','/replay-library/','replay_library'],
+];
+const groups: [string,string,string,string[][]][] = [
+  ['New players','/beginner-guide/','graphics',[['Your first 7 days','/beginner-guide/'],['Beginner infographic','/beginner-guide/#beginner-infographic'],['Elite Campaigns','/elite-campaigns/']]],
+  ['Hero Guides','/heroes/','heroes',[['All heroes','/heroes/'],['Monthly Top 10','/heroes/top-10/'],['How scoring works','/heroes/#scoring']]],
+  ['Guild Raid','/guild-raid/','guild_raid',[[currentGuildRaidSeason.title,currentGuildRaidSeason.href],[nextGuildRaidSeason.title,nextGuildRaidSeason.href],['Boss Meta Guide','/guild-raid/boss-meta/'],['Replay Library','/replay-library/'],['Season archive','/guild-raid/archive/']]],
+  ['Campaign Guides','/campaigns/','campaigns',[['Indomitus','/campaigns/indomitus/'],['Indomitus Mirror','/campaigns/indomitus-mirror/'],['All campaigns','/campaigns/']]],
+  ['Campaign Events','/campaign-event/','ce_guides',[['AdMech','/campaign-event/admech/'],['Blood Angels','/campaign-event/blood-angels/'],['Tyranids','/campaign-event/tyranids/'],['All campaign events','/campaign-event/']]],
+  ['Guild Wars','/guild-wars/','guild_wars',[['Attack','/guild-wars/attack/'],['Defense','/guild-wars/defend/']]],
+  ['Incursion','/incursion-mow/','incursion',[['Biovore','/incursion-mow/biovore/'],['Plagueburst Crawler','/incursion-mow/plagueburst-crawler/'],['Zkar','/incursion-mow/zkar/']]],
+  ['Events','/events/','game_events',[['Campaign Event','/campaign-event/'],['Hero Release Event','/hre/'],['Incursion','/incursion-mow/']]],
+  ['Legendary Events','/lre/','legendary',[['Lysander','/lre/lysander/'],['Farsight','/lre/farsight/'],['Uthar','/lre/uthar/'],['Fabius Bile','/lre/fabius/'],['Lucius','/lre/lucius/']]],
+  ['News','/news/','news',newsArticles.map(a => [a.title,a.href])],
+];
+const path = Astro.url.pathname;
+const selected = (href:string) => path===href ? 'page' : href!=='/' && path.startsWith(href) ? 'location' : undefined;
 ---
-
-<header class="site-header" data-ga4-nav-location="header">
-  <a class="logo" href="/" data-ga4-nav-section="brand">Terminus Maximus</a>
-
-  <nav class="nav-links" aria-label="Primary navigation">
-    <div class="dropdown">
-      <button
-        class="dropdown-button"
-        type="button"
-        aria-expanded="false"
-        aria-controls="explore-menu"
-      >
-        <span class="menu-icon" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-        </span>
-        <span>Menu</span>
+<a class="tm-skip" href="#tm-content">Skip to content</a>
+<header class="site-header tm-header" data-ga4-nav-location="header">
+  <div class="tm-wrap tm-hrow">
+    <a class="tm-logo" href="/" data-ga4-nav-section="brand"><img src="/design/brand.webp" width="40" height="40" alt="" />Terminus Maximus</a>
+    <nav class="tm-primary-nav" aria-label="Primary navigation">
+      {primary.map(([label,href,section]) => <a href={href} data-ga4-nav-section={section} aria-current={selected(href)}>{label}</a>)}
+    </nav>
+    <div class="tm-head-actions">
+      <div data-support-slot></div>
+      <button class="tm-search" type="button" data-open-search aria-label="Search guides and heroes" aria-haspopup="dialog" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 5 5" /></svg><span>Search</span>
       </button>
-
-      <div class="dropdown-menu" id="explore-menu">
-        <div class="submenu">
-          <div class="submenu-header">
-            <a class="submenu-link" href="/beginner-guide" data-ga4-nav-section="graphics">New Player</a>
-            <button
-              class="submenu-button"
-              type="button"
-              aria-label="Open New Player menu"
-              aria-expanded="false"
-              aria-controls="start-here-menu"
-            >
-              <span class="submenu-arrow" aria-hidden="true">▾</span>
-            </button>
-          </div>
-
-          <div class="submenu-menu" id="start-here-menu">
-            <a href="/beginner-guide" data-ga4-nav-section="graphics">Beginner Guide</a>
-            <a href="/elite-campaigns" data-ga4-nav-section="campaigns">Elite Campaigns</a>
-            <a href="/campaigns/" data-ga4-nav-section="campaigns">Campaign Guides</a>
-            <a href="/heroes/" data-ga4-nav-section="heroes">Hero Guides</a>
-          </div>
-        </div>
-        <div class="submenu">
-          <div class="submenu-header">
-            <a class="submenu-link" href="/campaigns/" data-ga4-nav-section="campaigns">Campaign Guides</a>
-            <button
-              class="submenu-button"
-              type="button"
-              aria-label="Open Campaign Guides menu"
-              aria-expanded="false"
-              aria-controls="campaign-guides-menu"
-            >
-              <span class="submenu-arrow" aria-hidden="true">▾</span>
-            </button>
-          </div>
-
-          <div class="submenu-menu" id="campaign-guides-menu">
-            <a href="/campaigns/indomitus/" data-ga4-nav-section="campaigns">Indomitus</a>
-            <a href="/campaigns/indomitus-mirror/" data-ga4-nav-section="campaigns">Indomitus Mirror</a>
-            <a href="/campaigns/" data-ga4-nav-section="campaigns">Explore All Guides</a>
-          </div>
-        </div>
-        <div class="submenu">
-          <div class="submenu-header">
-            <a class="submenu-link" href="/campaign-event/" data-ga4-nav-section="ce_guides">CE Guides</a>
-            <button
-              class="submenu-button"
-              type="button"
-              aria-label="Open CE Guides menu"
-              aria-expanded="false"
-              aria-controls="ce-guides-menu"
-            >
-              <span class="submenu-arrow" aria-hidden="true">▾</span>
-            </button>
-          </div>
-
-          <div class="submenu-menu" id="ce-guides-menu">
-            <a href="/campaign-event/admech/" data-ga4-nav-section="ce_guides">AdMech</a>
-            <a href="/campaign-event/blood-angels/" data-ga4-nav-section="ce_guides">Blood Angels</a>
-            <a href="/campaign-event/tyranids/" data-ga4-nav-section="ce_guides">Tyranids</a>
-            <a href="/campaign-event/" data-ga4-nav-section="ce_guides">Explore All Guides</a>
-          </div>
-        </div>
-        <div class="submenu">
-          <div class="submenu-header">
-            <a class="submenu-link" href="/guild-raid" data-ga4-nav-section="guild_raid">Guild Raid</a>
-            <button
-              class="submenu-button"
-              type="button"
-              aria-label="Open Guild Raid menu"
-              aria-expanded="false"
-              aria-controls="guild-raid-menu"
-            >
-              <span class="submenu-arrow" aria-hidden="true">▾</span>
-            </button>
-          </div>
-
-          <div class="submenu-menu" id="guild-raid-menu">
-            <a href={currentGuildRaidSeason.href} data-ga4-nav-section="guild_raid">Current Season</a>
-            <a href="/guild-raid/boss-meta/" data-ga4-nav-section="guild_raid">Boss Meta Guide</a>
-            <a href="/replay-library" data-ga4-nav-section="guild_raid">Replay Library</a>
-            <a href="/guild-raid/archive/" data-ga4-nav-section="guild_raid">Complete Archive</a>
-          </div>
-        </div>
-        <div class="submenu">
-          <div class="submenu-header">
-            <a class="submenu-link" href="/guild-wars/" data-ga4-nav-section="guild_wars">Guild Wars</a>
-            <button
-              class="submenu-button"
-              type="button"
-              aria-label="Open Guild Wars menu"
-              aria-expanded="false"
-              aria-controls="guild-wars-menu"
-            >
-              <span class="submenu-arrow" aria-hidden="true">▾</span>
-            </button>
-          </div>
-
-          <div class="submenu-menu" id="guild-wars-menu">
-            <a href="/guild-wars/attack/" data-ga4-nav-section="guild_wars">Attackers</a>
-            <a href="/guild-wars/defend/" data-ga4-nav-section="guild_wars">Defenders</a>
-          </div>
-        </div>
-        <div class="submenu">
-          <div class="submenu-header">
-            <a class="submenu-link" href="/heroes/" data-ga4-nav-section="heroes">Hero Guides</a>
-            <button class="submenu-button" type="button" aria-label="Open Hero Guides menu" aria-expanded="false" aria-controls="hero-guides-menu"><span class="submenu-arrow" aria-hidden="true">▾</span></button>
-          </div>
-          <div class="submenu-menu" id="hero-guides-menu">
-            <a href="/heroes/" data-ga4-nav-section="heroes">All Heroes</a>
-            <a href="/heroes/top-10/" data-ga4-nav-section="heroes">Monthly Top 10</a>
-            <a href="/heroes/#scoring" data-ga4-nav-section="heroes">How Scoring Works</a>
-          </div>
-        </div>
-        <div class="submenu">
-          <div class="submenu-header">
-            <a class="submenu-link" href="/incursion-mow" data-ga4-nav-section="incursion">Incursion</a>
-            <button
-              class="submenu-button"
-              type="button"
-              aria-label="Open Incursion menu"
-              aria-expanded="false"
-              aria-controls="incursion-menu"
-            >
-              <span class="submenu-arrow" aria-hidden="true">▾</span>
-            </button>
-          </div>
-
-          <div class="submenu-menu" id="incursion-menu">
-            <a href="/incursion-mow" data-ga4-nav-section="incursion">Overview</a>
-            <a href="/incursion-mow/biovore/" data-ga4-nav-section="incursion">Biovore</a>
-            <a href="/incursion-mow/plagueburst-crawler/" data-ga4-nav-section="incursion">PBC</a>
-            <a href="/incursion-mow/zkar/" data-ga4-nav-section="incursion">Zkar</a>
-          </div>
-        </div>
-        <div class="submenu">
-          <div class="submenu-header">
-            <a class="submenu-link" href="/events" data-ga4-nav-section="game_events">Events</a>
-            <button
-              class="submenu-button"
-              type="button"
-              aria-label="Open Events menu"
-              aria-expanded="false"
-              aria-controls="events-menu"
-            >
-              <span class="submenu-arrow" aria-hidden="true">▾</span>
-            </button>
-          </div>
-
-          <div class="submenu-menu" id="events-menu">
-            <a href="/campaign-event" data-ga4-nav-section="game_events">Campaign Event</a>
-            <a href="/hre" data-ga4-nav-section="game_events">HRE</a>
-            <a href="/incursion-mow" data-ga4-nav-section="game_events">Incursion</a>
-          </div>
-        </div>
-        <div class="submenu">
-          <div class="submenu-header">
-            <a class="submenu-link" href="/lre" data-ga4-nav-section="legendary">LRE</a>
-            <button
-              class="submenu-button"
-              type="button"
-              aria-label="Open LRE menu"
-              aria-expanded="false"
-              aria-controls="lre-menu"
-            >
-              <span class="submenu-arrow" aria-hidden="true">▾</span>
-            </button>
-          </div>
-
-          <div class="submenu-menu" id="lre-menu">
-            <a href="/lre/lysander" data-ga4-nav-section="legendary">Lysander</a>
-            <a href="/lre/farsight" data-ga4-nav-section="legendary">Farsight</a>
-            <a href="/lre/uthar" data-ga4-nav-section="legendary">Uthar</a>
-            <a href="/lre/fabius" data-ga4-nav-section="legendary">Fabius Bile</a>
-          </div>
-        </div>
-        <div class="submenu">
-          <div class="submenu-header">
-            <a class="submenu-link" href="/news/" data-ga4-nav-section="news">News</a>
-            <button class="submenu-button" type="button" aria-label="Open News menu" aria-expanded="false" aria-controls="news-menu"><span class="submenu-arrow" aria-hidden="true">▾</span></button>
-          </div>
-          <div class="submenu-menu" id="news-menu">
-            <a href="/news/" data-ga4-nav-section="news">All News</a>
-            {newsArticles.map(article => (
-              <a href={article.href} data-ga4-nav-section="news">{article.title}</a>
-            ))}
-          </div>
-        </div>
-      </div>
+      <details class="tm-menu">
+        <summary aria-label="Menu" aria-controls="explore-menu">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+        </summary>
+        <nav id="explore-menu" aria-label="All sections">
+          <a class="tm-replays" href="/replay-library/" data-ga4-nav-section="replay_library">Replay Library</a>
+          {groups.map(([name,href,section,items]) => <div class="tm-menu-row">
+            <a href={href} data-ga4-nav-section={section}>{name}</a>
+            <details name="sections">
+              <summary aria-label={'More in '+name}><span aria-hidden="true">⌄</span></summary>
+              {items.map(([label,link]) => <a href={link} data-ga4-nav-section={section}>{label}</a>)}
+            </details>
+          </div>)}
+        </nav>
+      </details>
     </div>
-
-    <a class="campaign-guides-link" href="/campaigns" data-ga4-nav-section="campaigns">
-      Campaign Guides
-    </a>
-
-    <a class="replay-library-link" href="/replay-library" data-ga4-nav-section="replay_library">
-      Replay<br />Library
-    </a>
-  </nav>
+  </div>
+  <dialog class="tm-finder" aria-labelledby="tm-search-heading">
+    <div class="tm-tools"><h2 id="tm-search-heading">Find a guide</h2><button type="button" aria-label="Close search" data-close>Close ×</button></div>
+    <input type="search" aria-label="Search heroes, guides and events" placeholder="Hero, guide or event" autocomplete="off" autofocus />
+    <div class="tm-search-status" role="status"></div>
+    <div class="tm-results"></div>
+  </dialog>
 </header>
-
-<script is:inline>
-  const dropdown = document.querySelector(".site-header .dropdown");
-  const dropdownButton = document.querySelector(".site-header .dropdown-button");
-  const submenus = Array.from(document.querySelectorAll(".site-header .submenu"));
-  const submenuButtons = Array.from(document.querySelectorAll(".site-header .submenu-button"));
-
-  const closeSubmenus = () => {
-    submenus.forEach((submenu) => submenu.classList.remove("is-open"));
-    submenuButtons.forEach((button) => button.setAttribute("aria-expanded", "false"));
-  };
-
-  if (dropdown instanceof HTMLElement && dropdownButton instanceof HTMLButtonElement) {
-    dropdownButton.addEventListener("click", () => {
-      const isOpen = dropdown.classList.toggle("is-open");
-      dropdownButton.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    document.addEventListener("click", (event) => {
-      if (!(event.target instanceof Node) || dropdown.contains(event.target)) return;
-
-      dropdown.classList.remove("is-open");
-      closeSubmenus();
-      dropdownButton.setAttribute("aria-expanded", "false");
-    });
-
-    dropdown.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape") return;
-
-      dropdown.classList.remove("is-open");
-      closeSubmenus();
-      dropdownButton.setAttribute("aria-expanded", "false");
-      dropdownButton.focus();
-    });
-  }
-
-  submenus.forEach((submenu) => {
-    const submenuButton = submenu.querySelector(".submenu-button");
-
-    if (!(submenuButton instanceof HTMLButtonElement)) return;
-
-    submenuButton.addEventListener("click", (event) => {
-      event.stopPropagation();
-
-      submenus
-        .filter((otherSubmenu) => otherSubmenu !== submenu)
-        .forEach((otherSubmenu) => otherSubmenu.classList.remove("is-open"));
-      submenuButtons
-        .filter((button) => button !== submenuButton)
-        .forEach((button) => button.setAttribute("aria-expanded", "false"));
-
-      const isOpen = submenu.classList.toggle("is-open");
-      submenuButton.setAttribute("aria-expanded", String(isOpen));
-    });
-  });
+<div id="tm-content" tabindex="-1"></div>
+<script>
+  import '../scripts/navigation';
 </script>
-
-<style>
-  .site-header {
-    background: #1e1e1e;
-    border-bottom: 1px solid #333;
-    padding: 1rem 2rem;
-    font-family: 'Lexend', sans-serif;
-  }
-
-  .logo {
-    display: block;
-    color: #d4af37;
-    font-size: 2.75rem;
-    font-weight: bold;
-    text-decoration: none;
-    margin-bottom: 0.75rem;
-  }
-
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .nav-links > a,
-  .dropdown-button {
-    color: #f5f5f5;
-    text-decoration: none;
-    font-size: 1.1rem;
-    background: #252525;
-    border: 1px solid #333;
-    border-radius: 10px;
-    cursor: pointer;
-    font-family: inherit;
-    padding: 0.75rem 1.25rem;
-    transition: all 0.2s ease;
-  }
-
-  .dropdown-button,
-  .campaign-guides-link,
-  .replay-library-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 7.25rem;
-    height: 3.25rem;
-    box-sizing: border-box;
-    text-align: center;
-  }
-
-  .menu-icon {
-    display: inline-flex;
-    flex-direction: column;
-    gap: 3px;
-    margin-right: 0.45rem;
-  }
-
-  .menu-icon span {
-    display: block;
-    width: 0.9rem;
-    height: 2px;
-    border-radius: 1px;
-    background: currentColor;
-  }
-
-  .campaign-guides-link,
-  .replay-library-link {
-    font-size: 0.9rem !important;
-    line-height: 1.05;
-  }
-
-  .nav-links > a:hover,
-  .dropdown-button:hover {
-    color: #d4af37;
-    border-color: #d4af37;
-    transform: translateY(-2px);
-  }
-
-  .dropdown {
-    position: relative;
-  }
-
-  .dropdown-menu {
-    display: none;
-    position: absolute;
-    top: calc(100% - 1px);
-    left: 0;
-    margin-top: 0;
-    background: #1e1e1e;
-    border: 1px solid #333;
-    border-radius: 8px;
-    min-width: 240px;
-    padding: 0.5rem 0;
-    z-index: 1000;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-  }
-
-  .dropdown:hover .dropdown-menu,
-  .dropdown:focus-within .dropdown-menu,
-  .dropdown.is-open .dropdown-menu {
-    display: block;
-  }
-
-  .dropdown-menu a {
-    display: block;
-    width: 100%;
-    padding: 0.75rem 1rem;
-    white-space: nowrap;
-    color: #f5f5f5;
-    text-decoration: none;
-    box-sizing: border-box;
-  }
-
-  .submenu-header {
-    display: flex;
-    align-items: stretch;
-  }
-
-  .submenu-link {
-    display: flex !important;
-    align-items: center;
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-
-  .submenu-button {
-    display: flex;
-    flex: 0 0 3rem;
-    align-items: center;
-    justify-content: center;
-    padding: 0.75rem 0;
-    background: transparent;
-    border: 0;
-    border-left: 1px solid rgba(51, 51, 51, 0.8);
-    color: #f5f5f5;
-    cursor: pointer;
-    font: inherit;
-  }
-
-  .dropdown-menu a:hover,
-  .submenu-button:hover,
-  .submenu-button:focus-visible {
-    background: #2a2a2a;
-    color: #d4af37;
-    outline: none;
-  }
-
-  .submenu {
-    border-top: 1px solid rgba(51, 51, 51, 0.6);
-    border-bottom: 1px solid rgba(51, 51, 51, 0.6);
-  }
-
-  .submenu-arrow {
-    color: #d4af37;
-    font-size: 0.85rem;
-    line-height: 1;
-    transition: transform 0.2s ease;
-  }
-
-  .submenu.is-open .submenu-arrow {
-    transform: rotate(180deg);
-  }
-
-  .submenu-menu {
-    display: none;
-    padding: 0 0 0.35rem;
-    background: #181818;
-  }
-
-  .submenu.is-open .submenu-menu {
-    display: block;
-  }
-
-  .submenu-menu a {
-    padding-left: 1.75rem;
-    font-size: 0.95rem;
-  }
-
-  @media (max-width: 700px) {
-  .site-header {
-    padding: 1rem 1.25rem;
-  }
-
-  .logo {
-    font-size: 2rem;
-    line-height: 1.1;
-  }
-
-  .nav-links {
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .nav-links > a,
-  .dropdown-button {
-    font-size: 0.95rem;
-    padding: 0.65rem 0.9rem;
-  }
-
-  .dropdown-button,
-  .campaign-guides-link,
-  .replay-library-link {
-    width: 6.5rem;
-    height: 3rem;
-  }
-
-  .campaign-guides-link,
-  .replay-library-link {
-    font-size: 0.8rem !important;
-  }
-
-  .dropdown-menu {
-    min-width: 200px;
-  }
-
-  .submenu-menu {
-    margin: 0;
-  }
-}
-</style>

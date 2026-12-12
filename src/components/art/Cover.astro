@@ -1,0 +1,43 @@
+---
+import Arrow from "./Arrow.astro";
+interface Props {
+  title: string;
+  kicker: string;
+  prefix?: string;
+  summary?: string;
+  scene: string;
+  figure?: string;
+  variant?: string;
+  feature?: string;
+  target?: string;
+  artwork?: string;
+  artworkTitle?: string;
+  cta?: string;
+  anchor?: string;
+  framing?: string;
+}
+const { title, kicker, prefix, summary, scene, figure, variant = 'compact', feature, target,
+        artwork, artworkTitle = title, cta, anchor, framing } = Astro.props;
+const figures = figure?.split(' ').filter(Boolean) ?? [];
+---
+<section class:list={['tm-cover', 'tm-'+variant]} data-home-feature={feature} style={framing}>
+  <div class="tm-scene" style={`background-image:url(/design/${scene}.webp)`}></div>
+  <div class="tm-wrap tm-stage">
+    <div class="tm-cast" aria-hidden="true">
+      {figures.map(name => <img class={'tm-person tm-'+name.replace(/^.*\//,'')} src={`/design/${name}.webp`} alt="" decoding="async" />)}
+    </div>
+    <div class="tm-copy">
+      <div class="tm-label">{prefix && <span class="tm-prefix">{prefix} &nbsp; / &nbsp;</span>} {kicker}</div>
+      <h1 id={anchor}>{feature && target ? <a href={target} data-home-feature-link="heading">{title}</a> : title}</h1>
+      {summary && <p>{summary}</p>}
+      <slot />
+      {(cta || artwork || Astro.slots.has('buttons')) && <div class="tm-buttons">
+        {cta && target && <a class="tm-button tm-primary" href={target} data-home-feature-link={feature ? 'cta' : undefined}>{cta}<Arrow /></a>}
+        {artwork && <a class="tm-button" href={artwork} target="_blank" rel="noopener" data-tm-view data-ga4-infographic-open data-ga4-infographic-title={artworkTitle} data-ga4-link-source="cover"><Arrow zoom />Infographic</a>}
+        <slot name="buttons" />
+      </div>}
+    </div>
+  </div>
+  {feature && target && <a class="tm-scene-link" href={target} data-home-feature-link="image" aria-label={artworkTitle} tabindex="-1"></a>}
+  <div class="tm-trim" aria-hidden="true"><i></i></div>
+</section>

@@ -1,0 +1,105 @@
+---
+import './first-week.css';
+import { answers } from './answers.js';
+---
+<div class="tm-first" id="first-week">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M14 5l7 7-7 7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="m2 6 2 2 4-5M11 6h10M2 16l2 2 4-5m3 3h10"/></symbol>
+<symbol id="closeIcon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+</svg>
+<div class="hero">
+ <div class="sky"></div>
+ <div class="wrap">
+ <img class="art" src="/design/first-week/bellator-ee58336e9e.webp" alt="" decoding="async">
+ <div class="hero-copy">
+ <div class="eyebrow">Tacticus &nbsp; / &nbsp; New player guide</div>
+ <h1>Your first <span>7 days</span></h1>
+ <p>Start with Indomitus. Build Bellator, keep Certus alive and find the Necrons you need for Mirror.</p>
+ <div class="heroactions"><button class="btn primary" data-answer="begin">Start here <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+ <a class="btn" href="#daily"><svg aria-hidden="true"><use href="#list"/></svg>Daily checklist</a></div>
+ </div>
+ </div>
+</div>
+<noscript><p class="wrap">Enable JavaScript for this interactive guide, or read the <a class="link" href="#beginner-infographic">Beginner Guide</a>.</p></noscript>
+<div class="wrap">
+<div class="chapter-links" aria-label="Guide sections">
+  <a href="#beginner-infographic">Beginner infographic ↓</a>
+  <a href="#upgrades">Upgrade finder</a>
+  <a href="#practice">Battle tips</a>
+  <a href="#daily">Daily plan</a>
+</div>
+<section class="block" id="questions" aria-labelledby="qtitle">
+ <div class="section-head"><h2 id="qtitle">Quick answers</h2><button data-search class="link"><span>All questions<span id="count" class="long"></span></span><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+ <div class="cards" id="cards"></div>
+</section>
+<section class="block" id="upgrades" aria-labelledby="utitle">
+ <div class="eyebrow">Upgrade finder</div><h2 id="utitle">Where do I get that upgrade?</h2>
+ <p class="intro">Pick a campaign, a hero and their <strong>current rank</strong>. Tap an upgrade to find its ingredients or battles. Fill all six slots to move up a rank. This covers Stone I through Bronze III.</p>
+ <div class="two panel">
+ <div class="pad">
+ <div class="tabs" id="army" role="group" aria-label="Choose your campaign"><button data-army="0" aria-pressed="true">Indomitus</button><button data-army="1" aria-pressed="false">Indomitus Mirror</button></div>
+ <div id="team" role="group" aria-label="Choose your hero"></div>
+ <div id="tip"></div><div class="flex" id="links"></div>
+ </div>
+ <div class="slotbox pad">
+ <div class="line" id="rankBar"><div class="flex"><img id="rankPic" alt=""><span id="heroRank"></span></div><label class="flex"><span class="mini">Current rank</span><select aria-label="Current rank" id="rank"></select></label></div>
+ <div class="slots" id="slots" role="group" aria-label="Select an upgrade"></div>
+ <div id="material" aria-live="polite"></div>
+ </div>
+ </div>
+ <div class="strip" id="strip"></div>
+</section>
+<section class="block" id="practice" aria-labelledby="btitle">
+ <div class="eyebrow">Battle tips</div><h2 id="btitle">When should I use Bellator’s active?</h2>
+ <p class="intro">Wait if your team is safe. Summon now if a Scarab Swarm is about to get through to Certus.</p>
+ <div class="panel two practice">
+  <div class="pad content">
+   <div class="flex"><img src="/design/first-week/active-652c177c4b.webp" width="58" height="58" alt=""><h3>Death From Above</h3></div>
+   <p>Bellator calls in one Inceptor for each round that’s started. They land next to the target and attack it immediately. Here Bellator takes one hex, leaving five possible landing spaces.</p>
+   <div class="mini">Choose a round</div><div class="tabs" id="rounds" role="group" aria-label="Round"></div>
+   <p id="why" aria-live="polite"></p>
+   <button class="link" data-answer="battle">Three ways to keep your team alive <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+  <div id="board">
+   <div id="outcome" role="status"></div>
+   <div class="hive" id="hive" role="group" aria-label="Landing spaces around a Scarab Swarm"></div>
+   <div class="small">Bellator is in red. Tap a blue or striped hex to change the landing spaces.</div>
+   <button class="link" id="clear">Reset the example</button>
+  </div>
+ </div>
+</section>
+<section class="block" id="daily" aria-labelledby="dtitle">
+ <div class="eyebrow">Daily plan</div><h2 id="dtitle">What should I do today?</h2>
+ <p class="intro">In your first week, one useful upgrade is a good goal for a short session. Skip any modes you haven’t unlocked yet.</p>
+ <div class="daily-grid">
+  <div class="panel pad">
+   <div class="line"><h3>Your checklist <span id="progress" aria-live="polite"></span></h3><button id="reset" class="link">Reset</button></div>
+   <progress id="meter" aria-label="Checklist progress" max="5" value="0"></progress>
+   <div id="checklist"></div><p class="small" id="storage" style="margin-top:17px"></p>
+  </div>
+  <div class="panel pad more" id="more"><h3>More questions from week one</h3></div>
+ </div>
+</section>
+</div>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+ <div class="dtop line"><span class="eyebrow" id="dialogTitle">Quick answers</span><button id="close" aria-label="Close"><svg aria-hidden="true"><use href="#closeIcon"/></svg></button></div>
+ <div id="library" class="pad" hidden><input type="search" id="query" placeholder="Try Bellator, Purity Seal, Blackstone…" aria-label="Search questions" autocomplete="off"><span id="hitcount" class="mini" role="status"></span><div id="results"></div></div>
+ <article class="pad" id="answer" hidden></article>
+</dialog>
+<section class="wrap week-questions" aria-labelledby="all-answers">
+  <h2 id="all-answers">First-week questions</h2>
+  {Object.entries(answers).map(([key,item]) => <details id={`answer-${key}`}>
+    <summary>{item.title}</summary>
+    <div set:html={item.content.replaceAll('<img ', '<img loading="lazy" ')} />
+    <a class="link" href={`#answer-${key}`}>Link to this answer</a>
+  </details>)}
+</section>
+<p class="wrap small data-version">Upgrade data from game version 1.44.88. Check the in-game reward preview for changes.</p>
+</div>
+<script>
+  import './guide.js';
+</script>

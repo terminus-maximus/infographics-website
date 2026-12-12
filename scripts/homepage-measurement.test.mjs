@@ -20,8 +20,8 @@ function setup({hidden = false, observer = true, tracking = true} = {}) {
     intersect(index,ratio){features[index].rect.top=ratio>=.5?0:900;features[index].rect.bottom=features[index].rect.top+400;observe([{target:features[index],isIntersecting:ratio>0,intersectionRatio:ratio}]);},
     advance(ms){tick+=ms;for(const [id,t] of [...timers])if(t.at<=tick){timers.delete(id);t.fn();}},
     visibility(state){doc.visibilityState=state;docHandlers.visibilitychange();},
-    click(index,area='image',{directory=false,global=false,external=false}={}){
-      const feature=features[index];const link={dataset:{homeFeatureLink:area},href:external?'https://outside.test/':`https://example.test/${directory?'campaigns':feature.dataset.homeFeature}/`,textContent:area==='image'?'':`  Guide \n title  `,
+    click(index,area='image',{directory=false,global=false,external=false,artwork=false}={}){
+      const feature=features[index];const link={hasAttribute:key=>key==='data-ga4-infographic-open' && artwork,dataset:{homeFeatureLink:area},href:external?'https://outside.test/':`https://example.test/${directory?'campaigns':feature.dataset.homeFeature}/`,textContent:area==='image'?'':`  Guide \n title  `,
         closest(sel){if(sel==='[data-ga4-nav-location]')return global?{}:null;if(sel==='[data-home-feature]')return directory?null:feature;if(sel==='[data-home-directory]')return directory?{dataset:{homeDirectory:'campaigns'}}:null;return null;}};
       root.click({target:{closest:()=>link}});
     }, restore(){winHandlers.pagehide();winHandlers.pageshow();}
@@ -61,4 +61,12 @@ test('unavailable or throwing analytics never blocks clicks; visible retry works
 test('BFCache restore keeps document identity and does not duplicate counted exposure',()=>{
  const h=setup();h.intersect(0,1);h.advance(1000);h.restore();h.advance(1000);assert.equal(events(h,'home_layout_view').length,1);assert.equal(events(h,'home_feature_view').filter(x=>x[2].feature_id==='incursion-mow').length,1);
  h.cleanup();h.advance(2000);assert.equal(h.root.click,undefined);
+});
+
+test('opening a full-resolution image does not count as navigating to its guide',()=>{
+  const h=setup();
+  h.click(0,'image',{artwork:true});
+  assert.equal(events(h,'nav_click').length,0);
+  h.click(0,'cta');
+  assert.equal(events(h,'nav_click').length,1);
 });

@@ -2,18 +2,20 @@
   <div class="footer-content">
 
     <a class="footer-brand" href="/">
-      Terminus Maximus Infographics
+      Terminus Maximus
     </a>
 
     <nav class="footer-nav" aria-label="Footer links">
+      <a href="/about/">About</a>
+      <a href="/feedback/">Feedback</a>
       <span>
-        Follow me:
+
         <a href="https://www.reddit.com/user/terminus_maximus/" target="_blank" rel="noopener noreferrer">
           Reddit
         </a>
       </span>
       <span>
-        Contact me:
+
         <a href="/about#contact-me">Discord</a>
       </span>
     </nav>
@@ -23,7 +25,7 @@
 
 <style>
   .site-footer {
-    background: #1e1e1e;
+    background: #0b0b0b;
     border-top: 1px solid #333;
     margin-top: 3rem;
     padding: 1.5rem 2rem;
@@ -31,7 +33,7 @@
   }
 
   .footer-content {
-    max-width: 1200px;
+    max-width: 1180px;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
@@ -40,7 +42,8 @@
   }
 
   .footer-brand {
-    color: #888;
+    font-weight: 720;
+    color: var(--tm-brand);
     font-size: 0.9rem;
     text-decoration: none;
     transition: color 0.2s ease;
@@ -49,7 +52,7 @@
   .footer-brand:hover,
   .footer-brand:focus-visible {
     color: #d4af37;
-    outline: none;
+    outline-color: var(--tm-gold);
   }
 
   .footer-nav {
@@ -57,12 +60,12 @@
     gap: 1rem;
     flex-wrap: wrap;
     align-items: center;
-    color: #888;
+    color: var(--tm-brand);
     font-size: 0.9rem;
   }
 
   .footer-nav a {
-    color: #aaa;
+    color: #d3d0c9;
     text-decoration: none;
     transition: color 0.2s ease;
   }
@@ -70,7 +73,7 @@
   .footer-nav a:hover,
   .footer-nav a:focus-visible {
     color: #d4af37;
-    outline: none;
+    outline-color: var(--tm-gold);
   }
 
   @media (max-width: 700px) {

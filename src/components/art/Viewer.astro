@@ -1,0 +1,37 @@
+---
+---
+<dialog class="tm-viewer" data-tm-zoom aria-label="Infographic">
+  <div class="tm-tools">
+    <button type="button" data-size>Full size</button>
+    <a data-original target="_blank" rel="noopener">Open original ↗</a>
+    <button type="button" data-close>Close ×</button>
+  </div>
+  <div class="tm-frame" tabindex="0"><img alt="" /></div>
+</dialog>
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('[data-tm-zoom]');
+  if (viewer && typeof viewer.showModal === 'function') {
+    const image = viewer.querySelector('img')!;
+    const frame = viewer.querySelector('.tm-frame')!;
+    const size = viewer.querySelector<HTMLButtonElement>('[data-size]')!;
+    const setZoom = (on:boolean) => {
+      image.classList.toggle('tm-big',on);
+      size.textContent = on ? 'Fit to screen' : 'Full size';
+      frame.scrollTo(0,0);
+    };
+    document.addEventListener('click', event => {
+      const a = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[data-tm-view]') : null;
+      if (!a || event.defaultPrevented || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey || event.button) return;
+      event.preventDefault();
+      viewer.querySelector<HTMLAnchorElement>('[data-original]')!.href = a.href;
+      image.alt = (a.dataset.ga4InfographicTitle || 'Guide') + ' infographic';
+      image.src = a.href;
+      viewer.showModal();
+      setZoom(false);
+    });
+    size.onclick = () => setZoom(!image.classList.contains('tm-big'));
+    viewer.querySelector<HTMLButtonElement>('[data-close]')!.onclick = () => viewer.close();
+    viewer.addEventListener('click',e => { if(e.target === viewer) viewer.close(); });
+    viewer.addEventListener('close',() => image.removeAttribute('src'));
+  }
+</script>

@@ -1,4 +1,5 @@
 ---
+import FirstWeek from '../components/new-player/FirstWeek.astro';
 import FeaturedInfographicPage from "../components/FeaturedInfographicPage.astro";
 ---
 
@@ -6,6 +7,7 @@ import FeaturedInfographicPage from "../components/FeaturedInfographicPage.astro
   title="Beginner Guide"
   description="New player priorities and Normal Campaign progression."
   imageSrc="/images/beginner-guide.png"
+  infographicId="beginner-infographic"
   imageAlt="Beginner Guide Infographic"
   basicsTitle="Beginner Guide Basics"
   basicsContent={`
@@ -68,4 +70,6 @@ This infographic recommends where new players should invest resources and which 
 Use it as a roadmap, not a rulebook. Every account is different, but Campaign progression remains one of the most reliable paths to long-term success.
 
 `}
-/>
+>
+  <FirstWeek slot="introduction" />
+</FeaturedInfographicPage>

@@ -28,3 +28,9 @@ Start at the exact verified deployment on December 4, and keep the incomplete cu
 - Record future feature removals, ordering, caption/artwork changes and layout revisions. The feature-set hash changes automatically. Four-to-three after Survival retirement is a new content cohort, not a controlled feature-count experiment.
 
 The earlier November 26–December 2 navigation baseline remains historical context: 1,150/1,525 homepage landings continued (75.4%). That uninstrumented two-feature period cannot provide slot CTR or establish that four causes a change.
+
+## Illustrated layout
+
+The December 12 design approval includes an illustrated opening and illustrated guide cards. The new layout is identified by `illustrated-v1`. Ordered feature definitions remain in `src/pages/index.astro`. The first record leads, the remaining records are the measured guide cards and the beginner guide occupies a separate directory slot. Count and position are always derived from the marked feature elements. Review the art map when rotating a feature. Keep descriptive copy, destinations, label, art and any deep link current. Omit unknown infographic links.
+
+Retain measurement version 1 and its visibility and click rules. Opening a full-size infographic goes through the dedicated existing image event only. Split this layout from the previous layout at verified deployment even when a guide ID is continuous.

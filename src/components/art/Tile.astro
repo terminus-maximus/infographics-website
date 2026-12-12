@@ -1,0 +1,18 @@
+---
+import Arrow from "./Arrow.astro";
+interface Props {
+  label:string; title:string; href:string; figure?:string; scene:string;
+  feature?:string; section?:string; detail?:string; season?:boolean;
+}
+const { label, title, href, figure, scene, feature, section, detail, season } = Astro.props;
+---
+<article class:list={["tm-tile",figure && "tm-t-"+figure,season && "tm-season-link"]} data-home-feature={feature} data-home-directory={section}>
+  <div class="tm-wash" style={`background-image:url(/design/${scene}.webp)`}></div>
+  {figure && <img src={`/design/${figure}.webp`} class="tm-figure" loading="lazy" alt="" />}
+  <div class="tm-tiletext">
+    <span class="tm-mini">{label}</span>
+    <h3><a href={href} data-home-feature-link={feature ? 'heading' : undefined} title={detail} aria-label={detail ? [title,detail].join(". ") : title}>{title==='Your first 7 days' ? <>Your first<br/>7 days</> : title==='Boss Meta Guide' ? <>Boss Meta<br/>Guide</> : title==='Top 10 Heroes' ? <>Top 10<br/>Heroes</> : title}</a></h3>
+    <a href={href} class="tm-tile-cta" tabindex="-1" aria-label={title} data-home-feature-link={feature ? 'cta' : undefined}><Arrow /></a>
+  </div>
+  <a class="tm-scene-link" href={href} data-home-feature-link={feature ? 'image' : undefined} aria-label={title} tabindex="-1"></a>
+</article>

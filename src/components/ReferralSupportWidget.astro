@@ -9,6 +9,7 @@
     type="button"
     aria-expanded="false"
     aria-controls="referral-support-card"
+    aria-label="Get 100 Blackstone" title="Get 100 Blackstone"
     data-referral-trigger
   >
     <img src="/images/blackstone.webp" alt="Blackstone" width="30" height="30" />
@@ -89,6 +90,8 @@
     );
 
     if (eligible) {
+      const dock = document.querySelector<HTMLElement>('[data-support-slot]');
+      if (dock) dock.appendChild(widget);
       widget.hidden = false;
       widget.classList.add("is-visible");
 
@@ -136,6 +139,9 @@
       if (restoreFocus) trigger.focus();
     };
 
+    document.addEventListener("click", (event) => {
+      if (card && !card.hidden && event.target instanceof Node && !widget.contains(event.target)) collapse();
+    });
     trigger?.addEventListener("click", () => {
       if (!card) return;
 
@@ -408,5 +414,31 @@
     .referral-widget.is-entering {
       animation: none;
     }
+  }
+  @media all {
+    .referral-widget .referral-trigger {
+      border:0; background:none; box-shadow:none; justify-content:center;
+      width:40px; min-height:44px; padding:0; gap:0;
+    }
+    .referral-trigger span { display:none }
+    .referral-widget .referral-trigger img { width:25px;height:25px }
+    .referral-card {
+      position:absolute; top:100%; right:3vw;
+      max-width:94vw; max-height:calc(100dvh - 84px); overflow:auto;
+      box-sizing:border-box; z-index:2;
+    }
+    .referral-widget.is-entering {animation:none}
+    .referral-widget .referral-trigger:hover,.referral-widget .referral-trigger:focus-visible {
+      background:#28251c;outline:2px solid var(--tm-gold);outline-offset:-2px;
+    }
+  }
+  @media(min-width:1201px) {
+    .referral-widget .referral-trigger {width:auto;padding:0 8px;gap:4px}
+    .referral-widget .referral-trigger::after {content:"100";color:var(--tm-gold);font-size:13px}
+    .referral-card {right:max(4%, (100% - 1180px)/2)}
+  }
+  @media(max-width:374px) {
+    .referral-widget .referral-trigger {width:32px}
+    .referral-widget .referral-trigger img {width:21px;height:21px}
   }
 </style>
