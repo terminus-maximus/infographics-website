@@ -5,14 +5,27 @@
   hidden
 >
   <button
+    class="referral-header-trigger"
+    type="button"
+    aria-expanded="false"
+    aria-controls="referral-support-card"
+    aria-label="Get 100 Blackstone"
+    title="Get 100 Blackstone"
+    data-referral-trigger
+    hidden
+  >
+    <img src="/images/blackstone.webp" alt="" width="25" height="25" />
+    <span>100</span>
+  </button>
+
+  <button
     class="referral-trigger"
     type="button"
     aria-expanded="false"
     aria-controls="referral-support-card"
-    aria-label="Get 100 Blackstone" title="Get 100 Blackstone"
-    data-referral-trigger
+    data-referral-reminder
   >
-    <img src="/images/blackstone.webp" alt="Blackstone" width="30" height="30" />
+    <img src="/images/blackstone.webp" alt="" width="30" height="30" />
     <span>Get 100 Blackstone</span>
     <span class="referral-trigger-icon" aria-hidden="true">+</span>
   </button>
@@ -57,69 +70,53 @@
     recordReferralPageview,
   } from "../lib/referralWidget";
 
-  const REFERRAL_CODE = "CRY-44-LID";
-
   type Gtag = (command: "event", eventName: string, parameters: Record<string, string>) => void;
 
-  const widget = document.querySelector<HTMLElement>("[data-referral-widget]");
-
-  if (widget && widget.dataset.initialized !== "true") {
-    widget.dataset.initialized = "true";
-
+  function setupReferralWidget(widget: HTMLElement) {
     let pageviewCount = 1;
     let shouldAnimate = true;
-    let permanentlyDismissed = false;
 
     try {
-      permanentlyDismissed = localStorage.getItem(REFERRAL_DISMISSED_KEY) !== null;
+      if (localStorage.getItem(REFERRAL_DISMISSED_KEY) !== null) return;
     } catch {
       // Local storage can be unavailable in privacy-restricted browsing contexts.
     }
 
-    if (!permanentlyDismissed) {
-      try {
-        pageviewCount = recordReferralPageview(window.sessionStorage);
-        shouldAnimate = sessionStorage.getItem(REFERRAL_ENTRANCE_KEY) !== "true";
-      } catch {
-        // Session storage can be unavailable in privacy-restricted browsing contexts.
-      }
+    try {
+      pageviewCount = recordReferralPageview(window.sessionStorage);
+      shouldAnimate = sessionStorage.getItem(REFERRAL_ENTRANCE_KEY) !== "true";
+    } catch {
+      // Session storage can be unavailable in privacy-restricted browsing contexts.
     }
 
-    const eligible = !permanentlyDismissed && (
-      isHighIntentReferralPath(window.location.pathname) || pageviewCount >= 2
-    );
+    if (pageviewCount < 2 && !isHighIntentReferralPath(window.location.pathname)) return;
 
-    if (eligible) {
-      const dock = document.querySelector<HTMLElement>('[data-support-slot]');
-      if (dock) dock.appendChild(widget);
-      widget.hidden = false;
-      widget.classList.add("is-visible");
-
-      if (shouldAnimate) {
-        widget.classList.add("is-entering");
-
-        try {
-          sessionStorage.setItem(REFERRAL_ENTRANCE_KEY, "true");
-        } catch {
-          // The widget remains usable when session storage is unavailable.
-        }
-      }
-
-      const browserWindow = window as typeof window & { gtag?: Gtag };
-      browserWindow.gtag?.("event", "referral_widget_impression", {
-        page_path: window.location.pathname,
-        page_title: document.title,
-      });
-    }
-
-    const trigger = widget.querySelector<HTMLButtonElement>("[data-referral-trigger]");
-    const card = widget.querySelector<HTMLElement>("[data-referral-card]");
-    const closeButton = widget.querySelector<HTMLButtonElement>("[data-referral-close]");
-    const copyButton = widget.querySelector<HTMLButtonElement>("[data-referral-copy]");
-    const copyLabel = widget.querySelector<HTMLElement>("[data-referral-copy-label]");
-    const copyStatus = widget.querySelector<HTMLElement>("[data-referral-copy-status]");
-    const dismissButton = widget.querySelector<HTMLButtonElement>("[data-referral-dismiss]");
+    const headerTrigger = widget.querySelector<HTMLButtonElement>("[data-referral-trigger]")!;
+    const reminder = widget.querySelector<HTMLButtonElement>("[data-referral-reminder]")!;
+    const card = widget.querySelector<HTMLElement>("[data-referral-card]")!;
+    const closeButton = widget.querySelector<HTMLButtonElement>("[data-referral-close]")!;
+    const copyButton = widget.querySelector<HTMLButtonElement>("[data-referral-copy]")!;
+    const code = copyButton.querySelector("strong")!.textContent.trim();
+    const copyLabel = widget.querySelector<HTMLElement>("[data-referral-copy-label]")!;
+    const copyStatus = widget.querySelector<HTMLElement>("[data-referral-copy-status]")!;
+    const dismissButton = widget.querySelector<HTMLButtonElement>("[data-referral-dismiss]")!;
+    let activeTrigger: HTMLButtonElement | null = null;
     let copyResetTimer: number | undefined;
+
+    const dock = document.querySelector<HTMLElement>("[data-support-slot]");
+    if (dock) {
+      dock.append(headerTrigger);
+      headerTrigger.hidden = false;
+    }
+    widget.hidden = false;
+    if (shouldAnimate) {
+      widget.classList.add("is-entering");
+      try {
+        sessionStorage.setItem(REFERRAL_ENTRANCE_KEY, "true");
+      } catch {
+        // The widget remains usable when session storage is unavailable.
+      }
+    }
 
     const track = (eventName: string) => {
       const browserWindow = window as typeof window & { gtag?: Gtag };
@@ -130,74 +127,90 @@
     };
 
     const collapse = (restoreFocus = false) => {
-      if (!trigger || !card) return;
-
-      trigger.hidden = false;
-      trigger.setAttribute("aria-expanded", "false");
+      if (!activeTrigger) return;
+      activeTrigger.setAttribute("aria-expanded", "false");
+      reminder.hidden = false;
       card.hidden = true;
-
-      if (restoreFocus) trigger.focus();
+      if (restoreFocus) activeTrigger.focus();
+      activeTrigger = null;
     };
 
-    document.addEventListener("click", (event) => {
-      if (card && !card.hidden && event.target instanceof Node && !widget.contains(event.target)) collapse();
+    // Keep a single card beside its opener, including in the floating Team list stack.
+    for (const trigger of [headerTrigger, reminder]) {
+      trigger.addEventListener("click", () => {
+        if (activeTrigger === trigger) return collapse(true);
+        collapse();
+        activeTrigger = trigger;
+        trigger.after(card);
+        trigger.setAttribute("aria-expanded", "true");
+        reminder.hidden = true;
+        card.hidden = false;
+        card.scrollTop = 0;
+        closeButton.focus();
+        track("referral_widget_expand");
+      });
+    }
+
+    const collapseOutside = (event: Event) => {
+      const target = event.target;
+      if (!activeTrigger || !(target instanceof Element)) return;
+      // A pointer needs to finish its click before the Team list link moves down.
+      if (event.type === "focusin" && !target.matches(":focus-visible")) return;
+      if (!card.contains(target) && !headerTrigger.contains(target) && !reminder.contains(target)) collapse();
+    };
+    document.addEventListener("click", collapseOutside);
+    document.addEventListener("focusin", collapseOutside);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && activeTrigger) collapse(true);
     });
-    trigger?.addEventListener("click", () => {
-      if (!card) return;
+    closeButton.addEventListener("click", () => collapse(true));
 
-      trigger.hidden = true;
-      trigger.setAttribute("aria-expanded", "true");
-      card.hidden = false;
-      closeButton?.focus();
-      track("referral_widget_expand");
-    });
-
-    closeButton?.addEventListener("click", () => collapse(true));
-
-    dismissButton?.addEventListener("click", () => {
+    dismissButton.addEventListener("click", () => {
       try {
         localStorage.setItem(REFERRAL_DISMISSED_KEY, "true");
       } catch {
         // Still honor the visitor's choice for the current page if persistence is unavailable.
       }
 
-      track("referral_widget_dismiss");
+      collapse();
+      headerTrigger.hidden = true;
       widget.hidden = true;
+      track("referral_widget_dismiss");
     });
 
-    widget.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && card?.hidden === false) collapse(true);
-    });
-
-    copyButton?.addEventListener("click", async () => {
-      let copied = false;
-
+    copyButton.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(REFERRAL_CODE);
-        copied = true;
+        await navigator.clipboard.writeText(code);
       } catch {
         // Clipboard access requires a secure context and can be denied by the browser.
+        return;
       }
 
-      if (!copied) return;
-
-      if (copyLabel) copyLabel.textContent = "Copied!";
-      if (copyStatus) copyStatus.textContent = "Referral code copied.";
+      copyLabel.textContent = "Copied!";
+      copyStatus.textContent = "Referral code copied.";
       track("referral_code_copy");
 
       window.clearTimeout(copyResetTimer);
       copyResetTimer = window.setTimeout(() => {
-        if (copyLabel) copyLabel.textContent = "Copy Code";
-        if (copyStatus) copyStatus.textContent = "";
+        copyLabel.textContent = "Copy Code";
+        copyStatus.textContent = "";
       }, 2000);
     });
+
+    track("referral_widget_impression");
+  }
+
+  const widget = document.querySelector<HTMLElement>("[data-referral-widget]");
+  if (widget && widget.dataset.initialized !== "true") {
+    widget.dataset.initialized = "true";
+    setupReferralWidget(widget);
   }
 </script>
 
 <style>
   .referral-widget {
     max-width: calc(100vw - 2rem);
-    color: #f5f5f5;
+    color: var(--tm-fg);
     font-family: 'Lexend', sans-serif;
   }
 
@@ -213,9 +226,9 @@
 
   .referral-trigger,
   .referral-card {
-    border: 1px solid #d4af37;
+    border: 1px solid var(--tm-brand);
     border-radius: 12px;
-    background: #1e1e1e;
+    background: var(--tm-surface);
     box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5);
   }
 
@@ -225,7 +238,7 @@
     align-items: center;
     gap: 0.55rem;
     padding: 0.5rem 0.75rem;
-    color: #f5f5f5;
+    color: var(--tm-fg);
     cursor: pointer;
     font: 600 0.9rem/1.2 'Lexend', sans-serif;
   }
@@ -238,7 +251,6 @@
   .referral-copy:focus-visible,
   .referral-dismiss:focus-visible {
     border-color: #efd46d;
-    outline: 2px solid transparent;
     color: #efd46d;
   }
 
@@ -250,7 +262,7 @@
   }
 
   .referral-trigger-icon {
-    color: #d4af37;
+    color: var(--tm-gold);
     font-size: 1.35rem;
     font-weight: 400;
     line-height: 1;
@@ -259,9 +271,11 @@
   .referral-card {
     box-sizing: border-box;
     width: min(22rem, calc(100vw - 2rem));
-    max-height: calc(100dvh - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom) - var(--floating-widget-reserve, 0px));
+    /* Leave room above the card for the site header or the Team list shortcut. */
+    max-height: calc(100dvh - 84px - max(1rem, env(safe-area-inset-bottom)) - env(safe-area-inset-top));
     overflow-y: auto;
     overscroll-behavior: contain;
+    overflow-wrap: anywhere;
     padding: 1rem;
   }
 
@@ -365,7 +379,7 @@
     border-radius: 6px;
     padding: 0.5rem 0.65rem;
     background: transparent;
-    color: #888;
+    color: var(--tm-muted);
     cursor: pointer;
     font: 400 0.72rem/1.3 'Lexend', sans-serif;
     text-decoration: underline;
@@ -410,35 +424,61 @@
     }
   }
 
+  @media (max-height: 440px) {
+    .referral-card { padding: 0.5rem 0.75rem; }
+    .referral-steps { gap: 0.25rem; margin: 0.5rem 0; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .referral-widget.is-entering {
       animation: none;
     }
   }
-  @media all {
-    .referral-widget .referral-trigger {
-      border:0; background:none; box-shadow:none; justify-content:center;
-      width:40px; min-height:44px; padding:0; gap:0;
+
+  .referral-header-trigger:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    color: var(--tm-gold);
+    font: 600 13px/1.2 'Lexend', sans-serif;
+  }
+
+  .referral-header-trigger:is(:hover, :focus-visible, [aria-expanded="true"]) {
+    background: #28251c;
+    outline: 2px solid var(--tm-gold);
+    outline-offset: -2px;
+  }
+
+  :global([data-support-slot]) .referral-card {
+    position: absolute;
+    top: 100%;
+    right: 3vw;
+    z-index: 2;
+  }
+
+  @media (min-width: 1201px) {
+    .referral-header-trigger:not([hidden]) {
+      width: auto;
+      padding: 0 8px;
+      gap: 4px;
     }
-    .referral-trigger span { display:none }
-    .referral-widget .referral-trigger img { width:25px;height:25px }
-    .referral-card {
-      position:absolute; top:100%; right:3vw;
-      max-width:94vw; max-height:calc(100dvh - 84px); overflow:auto;
-      box-sizing:border-box; z-index:2;
-    }
-    .referral-widget.is-entering {animation:none}
-    .referral-widget .referral-trigger:hover,.referral-widget .referral-trigger:focus-visible {
-      background:#28251c;outline:2px solid var(--tm-gold);outline-offset:-2px;
+    :global([data-support-slot]) .referral-card {
+      right: max(4%, (100% - 1180px) / 2);
     }
   }
-  @media(min-width:1201px) {
-    .referral-widget .referral-trigger {width:auto;padding:0 8px;gap:4px}
-    .referral-widget .referral-trigger::after {content:"100";color:var(--tm-gold);font-size:13px}
-    .referral-card {right:max(4%, (100% - 1180px)/2)}
+
+  @media (max-width: 1200px) {
+    .referral-header-trigger span { display: none; }
   }
-  @media(max-width:374px) {
-    .referral-widget .referral-trigger {width:32px}
-    .referral-widget .referral-trigger img {width:21px;height:21px}
+
+  @media (max-width: 374px) {
+    .referral-header-trigger:not([hidden]) { width: 32px; }
+    .referral-header-trigger img { width: 21px; height: 21px; }
   }
 </style>

@@ -149,8 +149,16 @@ const schema = structuredPage({ path: absoluteUrl, title, description, image: ab
 		pointer-events: none;
 	}
 	.floating-widgets > :global(*) { pointer-events: auto; }
-	:global(.floating-widgets:has(> [data-floating-team-list]:not([hidden]))) {
-		--floating-widget-reserve: 5rem;
+	/* Keep the last links and keyboard targets clear of the collapsed controls. */
+	:global(html:has(.floating-widgets > [data-floating-team-list]:not([hidden]))) {
+		--team-list-space: calc(48px + .75rem);
+	}
+	:global(html:has(.floating-widgets > [data-referral-widget]:not([hidden]))) {
+		--reminder-space: calc(48px + 1rem + env(safe-area-inset-bottom));
+		scroll-padding-block-end: calc(var(--reminder-space) + var(--team-list-space, 0px) + .75rem);
+	}
+	body {
+		padding-block-end: calc(var(--reminder-space, 0px) + var(--team-list-space, 0px));
 	}
 	@media (max-width: 480px) {
 		.floating-widgets {
