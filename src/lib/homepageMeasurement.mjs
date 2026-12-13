@@ -4,6 +4,9 @@ export function installHomepageMeasurement(root, win = window, doc = document) {
   if (!root || installed.has(root)) return;
   installed.add(root);
   const features = [...root.querySelectorAll('[data-home-feature]')];
+  // A directory tile has its own exposure. It never occupies a promotional slot.
+  const firstWeek = root.querySelector('[data-home-directory="first_week"]');
+  const targets = firstWeek ? [...features, firstWeek] : features;
   const viewed = new Set();
   const timers = new Map();
   const viewId = win.crypto?.randomUUID?.() || `home-${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -53,8 +56,12 @@ export function installHomepageMeasurement(root, win = window, doc = document) {
       timers.delete(el);
       if (stopped || doc.visibilityState !== 'visible' || !visibleEnough(el)) return;
       sendLayout();
-      if (layoutSent && emit('home_feature_view', {
-        ...featureParams(el), visible_fraction: 0.5, visible_msec: 1000,
+      const directory = el === firstWeek;
+      const params = directory
+        ? { directory_id: 'first_week', destination: new URL(el.querySelector('a[href]').href, win.location.href).pathname }
+        : featureParams(el);
+      if (layoutSent && emit(directory ? 'home_directory_view' : 'home_feature_view', {
+        ...params, visible_fraction: 0.5, visible_msec: 1000,
       })) { viewed.add(el); observer?.unobserve(el); }
     }, 1000));
   };
@@ -77,6 +84,10 @@ export function installHomepageMeasurement(root, win = window, doc = document) {
       nav_section: feature ? 'featured' : directory.dataset.homeDirectory,
       destination: url.pathname,
       link_text: link.textContent.trim().replace(/\s+/g, ' ') || feature?.querySelector('h2')?.textContent.trim() || '',
+      ...(directory && directory === firstWeek ? {
+        directory_id: 'first_week',
+        directory_viewed: viewed.has(directory) ? 1 : 0,
+      } : {}),
       ...(feature ? {
         ...featureParams(feature),
         link_area: link.dataset.homeFeatureLink || 'other',
@@ -86,13 +97,13 @@ export function installHomepageMeasurement(root, win = window, doc = document) {
   };
   const visibility = () => {
     sendLayout();
-    for (const el of features) {
+    for (const el of targets) {
       if (observer) observeVisibility(el, doc.visibilityState === 'visible' && visibleEnough(el));
     }
   };
-  const pageHide = () => { for (const el of features) cancel(el); };
+  const pageHide = () => { for (const el of targets) cancel(el); };
   sendLayout();
-  features.forEach(el => observer?.observe(el));
+  targets.forEach(el => observer?.observe(el));
   root.addEventListener('click', click);
   doc.addEventListener('visibilitychange', visibility);
   win.addEventListener('pagehide', pageHide);

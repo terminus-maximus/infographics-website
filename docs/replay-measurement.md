@@ -11,3 +11,11 @@ Analytics matches opens to exactly one earlier rendered state from the same pseu
 Existing Guild Raid pages retain their separate legacy event. Pre-cutover generic-click matching and its missing-view evidence are preserved. Historical events are not rewritten. Source-specific open counts are aggregate only; raw browser identifiers and ephemeral view IDs are not saved in reporting output.
 
 Validation: `node --test scripts/replay-measurement.test.mjs`, included in the existing prebuild checks. The exact verified deployment timestamp and warehouse evidence live in the analytics workspace under `reporting/metadata/replay-measurement-cutover.json` and `reporting/repairs/2026-12-01/`.
+
+## Boss destinations and open identity
+
+The follow-up retains measurement version 2. `replay_results_view.boss` carries the Replay Library filter key (such as `Hive Tyrant`), `all` or `unknown`, including zero-match states. An unknown requested boss has an explicit empty state. Default entry and Clear continue to select Avatar. The deliberate `replay_open` has a per-action `replay_open_id` shared only with its optional YouTube compatibility event. Deduplicate delivery retries by this key with the existing browser and result identity. A deliberate repeat gets another ID. Middle-button activation also counts, so keep the release boundary visible in comparisons. Neither the view nor the open ID is stored in persistent browser storage.
+
+Keep `boss_meta_action` with `action_type=team_examples_open` or `replay_example_click` separate from library actions. For `replay_library_click`, compare the selected boss slug to the first subsequent library result in the same session. Normalize catalog names to lowercase with spaces replaced by hyphens. A later filter change cannot repair a mismatched landing. Report absent state, missing key and different boss separately. Pre-release result events lack this key. Distinguish aggregate receipt in the export from local event emission and from full warehouse reconciliation.
+
+For opens per browser, include all eligible observed library browsers, even those without opens. Also report the share with at least one canonical open and source-specific outcomes. Report data gaps separately and retain the existing version 2 validation gates. A deliberate open provides no evidence of playback.

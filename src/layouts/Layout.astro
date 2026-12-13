@@ -59,14 +59,19 @@ const schema = structuredPage({ path: absoluteUrl, title, description, image: ab
 					navigationContainer instanceof HTMLElement &&
 					typeof gtag === "function"
 				) {
+					const { ga4NavSection, searchStateId, destinationType } = navigationLink.dataset;
 					const navigationParameters = {
 						nav_location: navigationContainer.dataset.ga4NavLocation || "unknown",
-						nav_section: navigationLink.dataset.ga4NavSection || "other",
+						nav_section: ga4NavSection || "other",
 						destination: new URL(navigationLink.href, window.location.href).pathname,
-						link_text: navigationLink.textContent.trim().replace(/\s+/g, " ")
+						// Search uses only an ephemeral state ID and a controlled destination type.
+						...(ga4NavSection === "search" ? {
+							...(searchStateId ? { search_state_id: searchStateId, search_version: 1 } : {}),
+							destination_type: destinationType || "guide",
+						} : { link_text: navigationLink.textContent.trim().replace(/\s+/g, " ") })
 					};
 
-					gtag("event", "nav_click", navigationParameters);
+					try { gtag("event", "nav_click", navigationParameters); } catch { /* Keep links usable. */ }
 				}
 
 				const infographicLink = target.closest("[data-ga4-infographic-open]");

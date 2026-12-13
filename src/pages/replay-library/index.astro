@@ -160,6 +160,7 @@ const teamIconMap = Object.fromEntries(
     const MULTI_VALUE_FILTERS = new Set(["tier", "includedHeroes", "excludedHeroes"]);
     const createDefaultFilterState = () => ({
       boss: defaultBoss,
+      unknownBoss: false,
       source: "",
       map: "",
       team: "",
@@ -260,13 +261,15 @@ const teamIconMap = Object.fromEntries(
       nextState.team = getFirstValidParam(params, "team", (value) => validTeams.has(value));
       nextState.source = getFirstValidParam(params, "source", value => ["youtube", "raidman"].includes(value));
 
-      // Only fresh/invalid primary searches get Avatar; shared team/source links keep their scope.
-      const explicitlyAllBosses = params.getAll(FILTER_QUERY_PARAMS.boss).includes("all");
-      if (!nextState.boss && !nextState.team && !nextState.source && !explicitlyAllBosses) {
+      // An unrecognized boss must never look like a successful Avatar lookup.
+      const requestedBosses = params.getAll(FILTER_QUERY_PARAMS.boss);
+      const explicitlyAllBosses = requestedBosses.includes("all");
+      nextState.unknownBoss = requestedBosses.length > 0 && !nextState.boss && !explicitlyAllBosses;
+      if (!requestedBosses.length && !nextState.team && !nextState.source) {
         nextState.boss = defaultBoss;
       }
 
-      if (nextState.boss || nextState.team || nextState.source || explicitlyAllBosses) {
+      if (nextState.boss || nextState.team || nextState.source || explicitlyAllBosses || nextState.unknownBoss) {
         const validMaps = new Set(getAvailableMaps(nextState));
         const validTiers = new Set(replayLibraryData.tiers);
         nextState.map = getFirstValidParam(params, "map", (value) => validMaps.has(value));
@@ -316,7 +319,8 @@ const teamIconMap = Object.fromEntries(
 
     const addActiveFiltersToUrl = (url) => {
       clearFilterParams(url);
-      if (!state.boss && !state.team && !state.source) url.searchParams.set(FILTER_QUERY_PARAMS.boss, "all");
+      if (state.unknownBoss) url.searchParams.set(FILTER_QUERY_PARAMS.boss, "unknown");
+      else if (!state.boss && !state.team && !state.source) url.searchParams.set(FILTER_QUERY_PARAMS.boss, "all");
       Object.entries(getActiveFilters()).forEach(([stateKey, value]) => {
         const queryParam = FILTER_QUERY_PARAMS[stateKey];
         if (MULTI_VALUE_FILTERS.has(stateKey)) {
@@ -418,7 +422,7 @@ const teamIconMap = Object.fromEntries(
 
     const setChoiceValue = (filterName, value) => {
       const placeholder = {
-        boss: "All Bosses",
+        boss: state.unknownBoss ? "Unknown boss" : "All Bosses",
         team: "All Teams",
         map: "All Maps",
         source: "All Sources"
@@ -433,7 +437,8 @@ const teamIconMap = Object.fromEntries(
       choiceMenus[filterName]
         .querySelectorAll("[data-choice-option]")
         .forEach((option) => {
-          option.setAttribute("aria-pressed", String(option.dataset.value === value));
+          const unavailable = filterName === "boss" && state.unknownBoss;
+          option.setAttribute("aria-pressed", String(!unavailable && option.dataset.value === value));
         });
     };
 
@@ -564,6 +569,7 @@ const teamIconMap = Object.fromEntries(
     };
 
     const filterReplays = () => {
+      if (state.unknownBoss) return [];
       return replayLibraryData.replays.filter((replay) => {
         if (state.source && replay.source !== state.source) return false;
         if (state.boss && replay.boss !== state.boss) return false;
@@ -643,7 +649,10 @@ const teamIconMap = Object.fromEntries(
 
       statElements.matchingReplays.textContent = count.toLocaleString();
       const label = document.querySelector("[data-match-label]");
-      if (label) label.textContent = `${count.toLocaleString()} matching replay${count === 1 ? "" : "s"}`;
+      if (label) {
+        const scope = state.unknownBoss ? "Unknown boss" : (state.boss || "All bosses");
+        label.textContent = `${scope} · ${count.toLocaleString()} matching replay${count === 1 ? "" : "s"}`;
+      }
       statElements.highestDamage.textContent = highestReplay ? highestReplay.damageLabel : "-";
       statElements.averageDamage.textContent = count ? formatDamage(averageDamage) : "-";
       statElements.newestVideo.textContent = newestReplay?.publishedAtLabel || "-";
@@ -750,7 +759,9 @@ const teamIconMap = Object.fromEntries(
     let displayedReplayIds = Array.from(resultsBody.rows, row => row.querySelector("[data-replay-id]")?.dataset.replayId);
     const updateResults = (replays) => {
       if (replays.length === 0) {
-        emptyState.textContent = "No matching replays found.";
+        emptyState.textContent = state.unknownBoss
+          ? "Unknown boss. Use Edit filters to choose a boss or show all replays."
+          : "No matching replays found.";
         emptyState.hidden = false;
         resultsWrap.hidden = true;
         resultsBody.innerHTML = "";
@@ -771,23 +782,37 @@ const teamIconMap = Object.fromEntries(
     let resultViewId = "";
     let trackedResultIds = [];
     let lastResultState = "";
+    const actionId = () => window.crypto?.randomUUID?.() || Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+    const emitReplay = (name, parameters) => {
+      try { window.gtag("event", name, parameters); return true; }
+      catch { return false; } // Blocked measurement must not interrupt the filters or Watch actions.
+    };
     const trackResultView = (replays) => {
       const ids = replays.map(replay => replay.id);
-      const stateKey = JSON.stringify([getActiveFilters(), ids]);
-      if (stateKey === lastResultState || typeof window.gtag !== "function") return;
-      lastResultState = stateKey;
-      trackedResultIds = ids;
-      resultViewId = window.crypto?.randomUUID?.() || Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+      const filters = getActiveFilters();
+      const boss = state.unknownBoss ? "unknown" : (filters.boss || "all");
+      const stateKey = JSON.stringify([boss, filters, ids]);
+      if (stateKey === lastResultState) return;
+      if (typeof window.gtag !== "function") {
+        lastResultState = resultViewId = "";
+        trackedResultIds = [];
+        return;
+      }
+      const viewId = actionId();
       // A rendered result state is not a video impression or proof of watching.
-      window.gtag("event", "replay_results_view", {
+      const sent = emitReplay("replay_results_view", {
         measurement_version: 2,
-        result_view_id: resultViewId,
+        result_view_id: viewId,
+        boss,
         result_count: ids.length,
-        active_filter_count: Object.keys(getActiveFilters()).length,
+        active_filter_count: Object.keys(filters).length,
         page_path: window.location.pathname,
       });
+      lastResultState = sent ? stateKey : "";
+      trackedResultIds = sent ? ids : [];
+      resultViewId = sent ? viewId : "";
     };
-    document.addEventListener("click", (event) => {
+    const trackOpen = (event) => {
       const link = event.target instanceof Element ? event.target.closest("a[data-replay-open]") : null;
       if (!link || typeof window.gtag !== "function") return;
       const replay = replayLibraryData.replays.find(row => row.id === link.dataset.replayId);
@@ -795,7 +820,7 @@ const teamIconMap = Object.fromEntries(
       const position = trackedResultIds.indexOf(replay.id) + 1;
       if (!resultViewId || position < 1) return;
       const parameters = {
-        measurement_version: 2, result_view_id: resultViewId,
+        measurement_version: 2, result_view_id: resultViewId, replay_open_id: actionId(),
         result_position: position, result_count: trackedResultIds.length,
         replay_id: replay.id, replay_source: replay.source || "youtube",
         ...(replay.source === "raidman" ? {} : { video_id: replay.videoId }),
@@ -803,8 +828,12 @@ const teamIconMap = Object.fromEntries(
         creator: replay.creator, map: replay.map, mow: replay.mow,
         link_url: replay.videoUrl, page_path: window.location.pathname,
       };
-      window.gtag("event", "replay_open", parameters);
-      if (replay.source !== "raidman") window.gtag("event", "replay_youtube_click", parameters);
+      emitReplay("replay_open", parameters);
+      if (replay.source !== "raidman") emitReplay("replay_youtube_click", parameters);
+    };
+    document.addEventListener("click", trackOpen);
+    document.addEventListener("auxclick", (event) => {
+      if (event.button === 1) trackOpen(event);
     });
     const render = ({ syncUrl = false, filterAction = "apply" } = {}) => {
       updateDependentFilters();
@@ -820,7 +849,7 @@ const teamIconMap = Object.fromEntries(
         const viewId = resultViewId;
         trackingTimer = setTimeout(() => {
           const filterKey = JSON.stringify(getActiveFilters());
-          if (filterKey === lastTrackedFilter || typeof window.gtag !== "function") return;
+          if (!viewId || viewId !== resultViewId || filterKey === lastTrackedFilter || typeof window.gtag !== "function") return;
           lastTrackedFilter = filterKey;
           const parameters = {
             measurement_version: 2, result_view_id: viewId,
@@ -828,8 +857,8 @@ const teamIconMap = Object.fromEntries(
             filter_value: filterKey, result_count: replays.length,
             active_filter_count: Object.keys(getActiveFilters()).length, page_path: window.location.pathname,
           };
-          window.gtag("event", "replay_filter_apply", parameters);
-          if (Object.keys(getActiveFilters()).length && !replays.length) window.gtag("event", "replay_zero_results", parameters);
+          emitReplay("replay_filter_apply", parameters);
+          if (Object.keys(getActiveFilters()).length && !replays.length) emitReplay("replay_zero_results", parameters);
         }, 300);
       }
     };
@@ -898,6 +927,7 @@ const teamIconMap = Object.fromEntries(
       state[filterName] = option.dataset.value || "";
 
       if (filterName === "boss") {
+        state.unknownBoss = false;
         state.map = "";
         state.tier = [];
         state.minimumDamage = 0;

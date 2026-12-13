@@ -10,7 +10,7 @@ function setup() {
   const youtube={id:'youtube:a',source:'youtube',videoId:'abcdefghijk',boss:'Avatar',team:'Neuro',tier:'L4',creator:'Test',videoUrl:'https://youtu.be/abcdefghijk'};
   const raidman={id:'raidman:b',source:'raidman',boss:'Avatar',team:'Neuro',tier:'L4',creator:'Test',videoUrl:'https://example.invalid/replay/b'};
   const ctx={window:{gtag:(...args)=>sent.push(args),crypto:{randomUUID:()=>`view-${++sequence}`},location:{pathname:'/replay-library'}},document:{addEventListener:(event,fn)=>handlers[event]=fn},Element,
-    replayLibraryData:{replays:[youtube,raidman]},filters:{},rows:[youtube,raidman],
+    replayLibraryData:{replays:[youtube,raidman]},state:{unknownBoss:false},filters:{},rows:[youtube,raidman],
     getActiveFilters:()=>ctx.filters,filterReplays:()=>ctx.rows,sortReplays:x=>x,
     updateDependentFilters(){},applyFiltersToControls(){},updateSortHeaders(){},updateStatistics(){},updateResults(){},writeFiltersToUrl(){},
     setTimeout:fn=>{timers.set(++timer,fn);return timer;},clearTimeout:id=>timers.delete(id)};
@@ -57,4 +57,45 @@ test('tracking unavailable does not prevent rendering and retries once available
 });
 test('browsers without randomUUID still get a nonempty view identifier',()=>{
  const h=setup();delete h.ctx.window.crypto;h.render();assert.ok(h.sent[0][2].result_view_id);
+});
+
+test('result boss represents the chosen filter even for empty and unknown states', () => {
+  const h = setup();
+  h.ctx.rows = [];
+  h.ctx.filters = {boss:'Hive Tyrant'};
+  h.render();
+  h.ctx.filters = {};
+  h.render();
+  h.ctx.state.unknownBoss = true;
+  h.render();
+  h.render();
+  assert.deepEqual(h.sent.map(x=>x[2].boss),['Hive Tyrant','all','unknown']);
+  assert.equal(new Set(h.sent.map(x=>x[2].result_view_id)).size,3);
+});
+test('one intentional open per action, with a distinct ID for a deliberate repeat', () => {
+  const h = setup();
+  h.ctx.filters = {boss:'Avatar'};
+  h.render();
+  h.click('youtube:a');
+  h.click('raidman:b');
+  const opens = () => h.sent.filter(e=>e[1]==='replay_open').map(e=>e[2]);
+  assert.deepEqual(opens().map(x=>x.replay_source),['youtube','raidman']);
+  assert.equal(h.sent[2][2].replay_open_id,opens()[0].replay_open_id);
+  h.click('youtube:a');
+  assert.equal(new Set(opens().map(x=>x.replay_open_id)).size,3);
+  assert.ok(opens().every(x=>x.replay_open_id && x.result_view_id===h.sent[0][2].result_view_id));
+});
+test('blocked result cannot attribute a click to a previous view', () => {
+  const h = setup(), gtag = h.ctx.window.gtag;
+  h.render();
+  h.ctx.filters = {boss:'Avatar'};
+  h.ctx.window.gtag = () => { throw Error('blocked'); };
+  assert.doesNotThrow(()=>h.render({syncUrl:true}));
+  h.ctx.window.gtag = gtag;
+  h.flush();
+  h.click('youtube:a');
+  assert.equal(h.sent.length,1);
+  h.render();
+  h.click('raidman:b');
+  assert.deepEqual(h.sent.map(e=>e[1]),['replay_results_view','replay_results_view','replay_open']);
 });

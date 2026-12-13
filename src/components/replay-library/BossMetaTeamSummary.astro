@@ -267,6 +267,99 @@ const formatWholeNumber = (value: number) => Math.round(Number(value) || 0).toLo
       margin-left: 0;
     }
   }
+
+  /* The compact season rows have their own layout. Respond to the usable
+     width of each full team, including enlarged type and nested panels. */
+  .team-summary:not(.compact-names) {
+    container: roster / inline-size;
+    padding-inline: clamp(10px, 3vw, 20px);
+  }
+  .team-summary:not(.compact-names) .summary-hero-name {
+    overflow-wrap: normal;
+    text-wrap: balance;
+    min-inline-size: min-content;
+  }
+  .team-summary:not(.compact-names) .summary-hero-link {
+    width: 5.5rem;
+    min-width: min-content;
+  }
+  .team-summary:not(.compact-names) :global(.team-summary-mow-icon::after) {
+    inline-size: max-content;
+    max-inline-size: 9rem;
+    line-height: 1.35;
+    overflow-wrap: normal;
+    white-space: normal;
+  }
+  @container roster (width < 50rem) {
+    .team-summary-topline {
+      align-items: stretch;
+      flex-direction: column;
+      gap: .875rem;
+    }
+    .team-lineup, .hero-lineup { width: 100%; }
+    .hero-lineup {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 1rem .5rem;
+    }
+    .team-summary:not(.compact-names) .summary-hero-link {
+      min-width: 0;
+      width: 100%;
+    }
+    .team-summary:not(.compact-names) .summary-hero-name {
+      font-size: .8125rem;
+      line-height: 1.32;
+    }
+    .team-summary:not(.compact-names) :global(.team-summary-icon .replay-icon) {
+      width: clamp(48px, 15cqi, 58px);
+      height: auto;
+      aspect-ratio: 1;
+    }
+    /* A permanent caption works on touch and keeps the machine's name
+       available without hover. The alt text remains its accessible name. */
+    .team-summary:not(.compact-names) :global(.team-summary-mow-icon) {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+    }
+    .team-summary:not(.compact-names) :global(.team-summary-mow-icon::after) {
+      content: attr(data-icon-title);
+      position: static;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      background: none;
+      box-shadow: none;
+      border: 0;
+      padding: 0;
+      color: var(--tm-copy);
+      font-size: .8125rem;
+      font-weight: 500;
+    }
+    .team-summary:not(.compact-names) :global(.team-summary-mow-icon:has(img[hidden])::after) { content: none; }
+  }
+  @container roster (width < 38rem) {
+    .hero-lineup { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .team-stats { grid-template-columns: 1fr; gap: .4rem; }
+    .team-stats div {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: .25rem .5rem;
+      justify-content: space-between;
+      padding: .65rem .8rem;
+    }
+    .team-stats dd { margin: 0; }
+  }
+  @container roster (width < 18rem) {
+    .hero-lineup { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @container roster (width < 12rem) {
+    .hero-lineup { grid-template-columns: minmax(0, 1fr); }
+    .team-choice-label { font-size: 1rem; letter-spacing: .02em; }
+    .team-stats div { padding: .5rem; }
+  }
 </style>
 
 <style>

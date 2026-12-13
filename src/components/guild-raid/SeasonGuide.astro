@@ -131,7 +131,12 @@ const sections = [
     requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
   };
   window.addEventListener('hashchange', openHash);
-  document.querySelectorAll<HTMLAnchorElement>('a[href^="#boss-"]').forEach(link => link.addEventListener('click', () => { if (link.hash === location.hash) openHash(); }));
+  // Reopen a filtered or collapsed encounter when a dynamic search link repeats the current hash.
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    const link = event.target instanceof Element ? event.target.closest('a') : null;
+    if (link?.hash.startsWith('#boss-') && link.href === location.href) openHash();
+  });
   const controls = document.querySelector<HTMLElement>('[data-guide-controls]');
   if (controls) controls.hidden = false;
   openHash();

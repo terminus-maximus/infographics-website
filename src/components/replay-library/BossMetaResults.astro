@@ -1,4 +1,5 @@
 ---
+import { bossDestination } from "../../lib/guideDestinations";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import BossMetaTeamSummary from "./BossMetaTeamSummary.astro";
@@ -66,7 +67,7 @@ function assetExists(type: Parameters<typeof getReplayIconPath>[0], value: strin
 }
 
 const bosses = bossOrder.map((boss) => {
-  if (!knownBosses.has(boss)) return null;
+  const destination = bossDestination(boss, replayLibraryData.bosses);
 
   if (!assetExists("bosses", boss)) console.warn(`Boss Meta: no boss icon was found for "${boss}".`);
 
@@ -97,10 +98,11 @@ const bosses = bossOrder.map((boss) => {
   return {
     name: boss,
     longName: bossLongNames[boss] || boss,
-    id: boss.toLowerCase().replaceAll(" ", "-"),
+    id: destination.id,
+    replayHref: destination.replayHref,
     teams
   };
-}).filter((boss) => boss !== null);
+});
 ---
 
 <div id="boss-jump-nav" tabindex="-1">
@@ -141,7 +143,7 @@ const bosses = bossOrder.map((boss) => {
                       <span id={`${headingId}-replays`} class="replay-examples-title">
                         {choice === "META" ? "Meta Team" : "Alternate Team"} Replay Examples
                       </span>
-                      <span class="replay-count-hint">{replays.length} examples</span>
+                      <span class="replay-count-hint">{replays.length} {replays.length === 1 ? "example" : "examples"}</span>
                     </summary>
                     <div class="replay-examples-content">
                       {replays.length > 0 ? (
@@ -158,19 +160,19 @@ const bosses = bossOrder.map((boss) => {
                       )}
                     </div>
                   </details>
-                  {choice === "ALTERNATE" && (
-                    <>
-                      <p class="replay-library-cta">
-                        <a href="/replay-library/" data-boss-meta-library><strong>Explore More Replays</strong></a>
-                        <span> in the full Replay Library, with filters for boss, team, hero, map, tier, and more.</span>
-                      </p>
-                      <p class="back-to-top"><a href="#boss-jump-nav">↑ Back to Boss List</a></p>
-                    </>
-                  )}
                 </div>
               </>
             ) : (
               <p class="empty-state">Insufficient replay evidence for a {choice === "META" ? "Meta" : "different-archetype Alternate"} team in the current or historical window.</p>
+            )}
+            {choice === "ALTERNATE" && (
+              <>
+                <p class="replay-library-cta">
+                  <a href={boss.replayHref} data-boss-meta-library><strong>Explore {boss.name} replays</strong></a>
+                  <span>Filter by team, hero, tier, map or source.</span>
+                </p>
+                <p class="back-to-top"><a href="#boss-jump-nav">↑ Back to Boss List</a></p>
+              </>
             )}
           </section>
         );
@@ -186,13 +188,15 @@ const bosses = bossOrder.map((boss) => {
       if (typeof gtag !== "function") return;
 
       const team = element.closest("[data-boss-meta-team]");
-      gtag("event", "boss_meta_action", {
-        action_type: action,
-        boss: team?.dataset.bossMetaBoss || element.dataset.bossMetaChoice,
-        team_choice: team?.dataset.bossMetaTeam,
-        page_path: window.location.pathname,
-        ...parameters,
-      });
+      try {
+        gtag("event", "boss_meta_action", {
+          action_type: action,
+          boss: team?.dataset.bossMetaBoss || element.dataset.bossMetaChoice,
+          team_choice: team?.dataset.bossMetaTeam,
+          page_path: window.location.pathname,
+          ...parameters,
+        });
+      } catch { /* Keep controls usable when measurement is blocked. */ }
     };
 
     document.querySelectorAll(".replay-examples-disclosure").forEach((details) => {
@@ -357,14 +361,19 @@ const bosses = bossOrder.map((boss) => {
 
   .replay-examples-disclosure summary::after {
     color: #d4af37;
-    content: "v";
+    content: "";
+    width: .5rem;
+    height: .5rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-20%) rotate(45deg);
     flex: 0 0 auto;
     font-size: 0.85rem;
     font-weight: 800;
   }
 
   .replay-examples-disclosure[open] summary::after {
-    content: "^";
+    transform: translateY(20%) rotate(225deg);
   }
 
   .replay-examples-disclosure summary:hover,
@@ -380,9 +389,39 @@ const bosses = bossOrder.map((boss) => {
   }
 
   .replay-count-hint {
-    color: #999;
-    font-size: 0.78rem;
+    color: var(--tm-copy);
+    font-size: .8125rem;
+    line-height: 1.4;
+    white-space: nowrap;
+    flex: none;
     margin-left: auto;
+  }
+
+  .replay-examples-disclosure summary:focus-visible {
+    outline: 2px solid var(--tm-gold);
+    outline-offset: 3px;
+  }
+
+  .replay-examples-disclosure { container: examples / inline-size; }
+  @container examples (width < 27rem) {
+    .replay-examples-disclosure summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .25rem .7rem;
+      padding: .75rem;
+    }
+    .replay-examples-title {
+      font-size: .9375rem;
+      line-height: 1.4;
+      text-wrap: balance;
+      overflow-wrap: normal;
+    }
+    .replay-examples-disclosure summary::after {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      margin-right: .25rem;
+    }
+    .replay-count-hint { margin-left: 0; }
   }
 
   .replay-examples-content {
@@ -408,6 +447,26 @@ const bosses = bossOrder.map((boss) => {
     text-decoration: underline;
   }
 
+  .replay-library-cta a, .back-to-top a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .replay-library-cta a { margin-right: .55rem; }
+  .replay-library-cta span { font-size: .9rem; color: var(--tm-copy); }
+  @media (max-width: 760px) {
+    .replay-library-cta a {
+      display: flex;
+      justify-content: center;
+      background: #2e291e;
+      border: 1px solid #7c6838;
+      border-radius: 8px;
+      margin: 0 0 .4rem;
+      padding: .2rem .5rem;
+      text-align: center;
+    }
+    .replay-library-cta span { display: block; text-align: center; }
+  }
   .back-to-top {
     margin: 1rem 0 0;
     text-align: right;

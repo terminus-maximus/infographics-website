@@ -2,14 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { installHomepageMeasurement } from '../src/lib/homepageMeasurement.mjs';
 
-function setup({hidden = false, observer = true, tracking = true} = {}) {
+function setup({hidden = false, observer = true, tracking = true, firstWeek = false} = {}) {
   const sent = [], timers = new Map(), docHandlers = {}, winHandlers = {};
   let timerId = 0, tick = 0, observe;
   const features = ['incursion-mow','boss-meta','machine-spirit-resurgent','lysander-lre'].map((id,index) => {
     const el = {dataset:{homeFeature:id}, index, rect:{left:0,right:300,top:0,bottom:400,width:300,height:400},getBoundingClientRect(){return this.rect;},querySelector(selector){return selector==='h2'?{textContent:id}:{href:`https://example.test/${id}/`};}};
     return el;
   });
-  const root = {dataset:{homeLayout:'stacked-webp-v1',homeFeatureSet:'set-v1'},querySelectorAll(){return features;},contains(){return true;},addEventListener(e,fn){this[e]=fn;},removeEventListener(e){delete this[e];}};
+  const tile = firstWeek ? {...features[0],dataset:{homeDirectory:'first_week'},querySelector:()=>({href:'https://example.test/beginner-guide/'})} : null;
+  const root = {querySelector:()=>tile,dataset:{homeLayout:'stacked-webp-v1',homeFeatureSet:'set-v1'},querySelectorAll(){return features;},contains(){return true;},addEventListener(e,fn){this[e]=fn;},removeEventListener(e){delete this[e];}};
   const doc = {visibilityState:hidden?'hidden':'visible',addEventListener(e,fn){docHandlers[e]=fn;},removeEventListener(e){delete docHandlers[e];}};
   const win = {location:{href:'https://example.test/',origin:'https://example.test'},innerWidth:390,innerHeight:844,crypto:{randomUUID:()=> 'view-1'},
     setTimeout(fn,ms){const id=++timerId;timers.set(id,{at:tick+ms,fn});return id;},clearTimeout(id){timers.delete(id);},addEventListener(e,fn){winHandlers[e]=fn;},removeEventListener(e){delete winHandlers[e];}};
@@ -17,6 +18,12 @@ function setup({hidden = false, observer = true, tracking = true} = {}) {
   if(observer) win.IntersectionObserver=class {constructor(fn){observe=fn;} observe(){} unobserve(){} disconnect(){}};
   const cleanup = installHomepageMeasurement(root,win,doc);
   return {sent,features,root,doc,win,cleanup,
+    tileVisible(ratio){observe([{target:tile,isIntersecting:ratio>0,intersectionRatio:ratio}]);},
+    tileClick(){
+      const link={dataset:{},href:'https://example.test/beginner-guide/',textContent:'Your first 7 days',
+        closest(sel){return sel==='[data-home-directory]'?tile:null;}};
+      root.click({target:{closest:()=>link}});
+    },
     intersect(index,ratio){features[index].rect.top=ratio>=.5?0:900;features[index].rect.bottom=features[index].rect.top+400;observe([{target:features[index],isIntersecting:ratio>0,intersectionRatio:ratio}]);},
     advance(ms){tick+=ms;for(const [id,t] of [...timers])if(t.at<=tick){timers.delete(id);t.fn();}},
     visibility(state){doc.visibilityState=state;docHandlers.visibilitychange();},
@@ -69,4 +76,35 @@ test('opening a full-resolution image does not count as navigating to its guide'
   assert.equal(events(h,'nav_click').length,0);
   h.click(0,'cta');
   assert.equal(events(h,'nav_click').length,1);
+});
+
+test('first-week tile qualifies independently and preserves promotion order on restore', () => {
+  const h = setup({firstWeek:true});
+  h.tileVisible(.5);
+  h.advance(999);
+  h.tileClick();
+  assert.equal(events(h,'nav_click')[0][2].directory_viewed,0);
+  h.tileVisible(.49);
+  h.advance(1001);
+  assert.equal(events(h,'home_directory_view').length,0);
+  h.tileVisible(1);
+  h.advance(1000);
+  h.tileClick();
+  h.restore();
+  h.advance(1100);
+  const views = events(h,'home_directory_view');
+  assert.equal(views.length,1);
+  const v = views[0][2], c = events(h,'nav_click')[1][2];
+  assert.equal(v.home_view_id,c.home_view_id);
+  assert.equal(v.destination,'/beginner-guide/');
+  assert.equal(v.directory_id,'first_week');
+  assert.equal(c.directory_viewed,1);
+  assert.equal(c.nav_location,'home_directory');
+  assert.equal(c.directory_id,v.directory_id);
+  assert.equal(v.feature_count,4);
+  assert.equal('feature_id' in v || 'feature_position' in c,false);
+  h.click(1);
+  assert.equal(events(h,'nav_click').at(-1)[2].feature_position,2);
+  h.click(0,'other',{directory:true});
+  assert.equal('directory_id' in events(h,'nav_click').at(-1)[2],false);
 });

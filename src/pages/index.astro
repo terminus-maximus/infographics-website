@@ -6,20 +6,21 @@ import Sheet from "../components/art/Sheet.astro";
 import Viewer from "../components/art/Viewer.astro";
 import Arrow from "../components/art/Arrow.astro";
 import { currentGuildRaidSeason } from "../data/guildRaid";
-import { publication, monthLabel } from "../lib/heroes.mjs";
+import { rankingDestination } from "../lib/guideDestinations";
+import { publication, publicationGraphic, monthLabel } from "../lib/heroes.mjs";
 import { topRows } from "../lib/hero-scoring.mjs";
 import { createHash } from "node:crypto";
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import RequiredHeroIcons from "../components/campaign/RequiredHeroIcons.astro";
-import NewsCard from "../components/news/NewsCard.astro";
 import { newsArticles } from "../data/news";
 import { discoveryGraphics } from "../data/graphics";
 
 // Keep featuredContent as the ordered promotion inventory. The beginner link is always directory navigation.
-const snotInRankings = publication && topRows(publication.heroes, publication.cutoff_count, publication.include_cutoff_ties)
-  .some(hero => hero.slug === "snotflogga");
+const ranked = publication ? topRows(publication.heroes, publication.cutoff_count, publication.include_cutoff_ties) : [];
+// The featured character controls only the artwork. The ranking always starts at the top.
+const snotInRankings = ranked.some(hero => hero.slug === "snotflogga");
 const featuredContent = [
   {
     id: "lysander-lre",
@@ -33,13 +34,13 @@ const featuredContent = [
   },
   {
     id: "top-10-heroes",
-    title: "Top 10 Heroes",
-    description: snotInRankings ? "See why Snotflogga joins the Top 10" : "Compare ratings by game mode",
-    cta: "View Top 10 Heroes",
-    href: snotInRankings ? "/heroes/top-10/#snotflogga" : "/heroes/top-10/",
-    image: "/images/web/top-10.webp",
-    imageAlt: "December 2026 Top 10 Tacticus Heroes infographic",
-    height: 396,
+    title: ranked.length ? "Top 10 Heroes" : "Hero Guides",
+    description: ranked.length ? "Compare the monthly rankings and scores by game mode." : "Browse hero scores and guides.",
+    cta: ranked.length ? "View Top 10 Heroes" : "View all heroes",
+    href: rankingDestination(ranked),
+    image: publicationGraphic?.src ?? "/images/web/top-10.webp",
+    imageAlt: publicationGraphic?.alt ?? "Top 10 Tacticus Heroes infographic",
+    height: publicationGraphic?.height ?? 396,
   },
   {
     id: "boss-meta",
@@ -56,7 +57,7 @@ const featuredContent = [
 const [lead, ...more] = featuredContent;
 const art: Record<string, {figure?:string; scene:string; label:string; png?:string}> = {
   "lysander-lre": { figure:"lysander", scene:"ruins", label:"Legendary Release Event", png:"/images/lysander-lre.png" },
-  "top-10-heroes": { figure:snotInRankings ? "snot" : "titus", scene:snotInRankings ? "ork" : "stars", label:publication ? monthLabel(publication.month).split(" ")[0]+" rankings" : "Hero rankings", png:"/images/top-10.png" },
+  "top-10-heroes": { figure:snotInRankings ? "snot" : "titus", scene:snotInRankings ? "ork" : "stars", label:publication && ranked.length ? monthLabel(publication.month).split(" ")[0]+" rankings" : "Profiles and scores", png:publicationGraphic?.fullSizeSrc },
   "boss-meta": { figure:"magnus", scene:"chaos", label:"Guild Raid", png:"/images/boss-meta.png" },
 };
 const leadArt = lead && art[lead.id];
@@ -84,22 +85,51 @@ const guildRaids = discoveryGraphics.filter(
   (g) => g.category === "raid" && g.href !== "/guild-raid/archive",
 );
 const guildWars = discoveryGraphics.filter((g) => g.category === "guild-war");
-const heroGuides = discoveryGraphics.filter((g) => g.category === "heroes");
+const heroGuides = discoveryGraphics
+  .filter(g => g.category === "heroes" && (ranked.length || g.href !== "/heroes/top-10/"))
+  .map(g => g.href === "/heroes/top-10/" ? { ...g, href: rankingDestination(ranked) } : g);
 const legendaryGuides = discoveryGraphics.filter((g) => g.category === "legendary");
 // Keep machine-specific guides in discovery while showing only the overview here.
 const gameEvents = discoveryGraphics.filter(
   (g) => g.category === "event" && !g.href.startsWith("/incursion-mow/"),
 );
 const aboutPages = discoveryGraphics.filter((g) => g.category === "about");
+// The campaign event overview already has its own card in Campaign Events.
+const groups = [
+  { key: "new_player", heading: "New Player Guides", cards: startHere },
+  { key: "campaigns", heading: "Campaign Guides", cards: campaignGuides },
+  { key: "campaign_events", heading: "Campaign Events", cards: ceGuides, anchor: "ce-guides" },
+  { key: "guild_raid", heading: "Guild Raids", cards: guildRaids },
+  { key: "guild_wars", heading: "Guild Wars", cards: guildWars },
+  { key: "heroes", heading: "Hero Guides", cards: heroGuides },
+  { key: "lre", heading: "Legendary Guides", cards: legendaryGuides },
+  { key: "events", heading: "Game Events", cards: gameEvents.filter(g => !ceGuides.some(ce => ce.href === g.href)) },
+  { key: "about", heading: "About", cards: aboutPages },
+].filter(group => group.cards.length);
 const previews = new Map(await Promise.all(discoveryGraphics.map(async g =>
   [g.thumbnail, await displaySources('thumbnail', g.thumbnail)] as const
 )));
+
+// Match the selected grid width. Keep the approved thumbnail as the high-density source.
+function previewProps(src: string, count: number, news = false) {
+  const props = previews.get(src);
+  if (!props?.srcset) return {};
+  // News pairs keep the preview above the story. Directory pairs put it beside the text.
+  const desktop = news && (count === 2 || count === 4) ? "min(44vw, 550px)"
+    : count === 1 ? "min(31vw, 370px)" : count === 2 ? "min(19vw, 240px)"
+    : count === 4 ? "min(21vw, 265px)" : "min(29vw, 360px)";
+  // For small phones, keep the 288px preview through 3x density instead of
+  // fetching every 600px original. Enlarged cards still link to the full guide.
+  const sizes = "(max-width: 480px) min(31vw, 96px), (max-width: 650px) 31vw, (max-width: 960px) " +
+    (count === 1 ? "33vw" : !news && count === 3 ? "28vw" : "44vw") + ", " + desktop;
+  return { ...props, sizes };
+}
 ---
 
 <Layout description="Plan your Tacticus roster with hero ratings, campaign guides, Guild War analysis and searchable Guild Raid replays from Terminus Maximus." image="/images/web/TerminusMaximusInfographics.webp">
   <Header />
 
-  <main class="tm-home" data-home-layout="illustrated-v1" data-home-feature-set={featureSetId}>
+  <main class="tm-home" data-home-layout="illustrated-v2" data-home-feature-set={featureSetId}>
     {lead ? <Cover variant={lead.id === 'lysander-lre' ? 'mainstory' : 'compact'}
       prefix="Tacticus" kicker={leadArt?.label ?? 'Featured guide'}
       title={lead.id === 'lysander-lre' ? 'Lysander' : lead.title} summary={lead.description}
@@ -109,7 +139,7 @@ const previews = new Map(await Promise.all(discoveryGraphics.map(async g =>
     <section class="tm-block tm-wrap">
       <div class="tm-row"><h2>Featured guides</h2><a href="/heroes/" data-home-directory="heroes">All heroes <Arrow /></a></div>
       <div class="tm-tiles">
-        <Tile section="new_player" label="New players" title="Your first 7 days" href="/beginner-guide/" figure="bellator" scene="hall" />
+        <Tile section="first_week" label="New players" title="Your first 7 days" href="/beginner-guide/" figure="bellator" scene="hall" />
         {more.map(f => <Tile feature={f.id} label={art[f.id]?.label ?? 'Tacticus'} title={f.title} href={f.href}
           detail={f.description} figure={art[f.id]?.figure} scene={art[f.id]?.scene ?? 'stars'} />)}
       </div>
@@ -123,7 +153,7 @@ const previews = new Map(await Promise.all(discoveryGraphics.map(async g =>
       </div>
       <div class="tm-linkrow">
         <a href="/guild-wars/">Guild Wars <Arrow /></a><a href="/events/">Events <Arrow /></a>
-        <a href="/news/">News <Arrow /></a><a href="/replay-library/">Replay Library <Arrow /></a>
+        <a id={newsArticles.length ? undefined : "news"} href="/news/">News <Arrow /></a><a href="/replay-library/">Replay Library <Arrow /></a>
         <a href="#directory">All guides <Arrow /></a>
       </div>
     </section>
@@ -134,250 +164,52 @@ const previews = new Map(await Promise.all(discoveryGraphics.map(async g =>
       </div>
     </section>}
     <div class="tm-wrap home-groups" id="directory">
-  <section id="news" data-ga4-nav-location="home_news">
-    <h2><a class="news-heading-link" href="/news/" data-ga4-nav-section="news">News</a></h2>
-    <div class="card-grid">
-      {newsArticles.map((article) => <NewsCard article={article} />)}
-    </div>
-  </section>
-
-  <section data-home-directory="new_player">
-    <h2>New Player Guides</h2>
-
-    <div class="card-grid">
-      {startHere.map((graphic) => (
-        <a class="card" href={graphic.href}>
-          <div class="card-image-wrap">
-            <img
-              src={graphic.thumbnail}
-              {...previews.get(graphic.thumbnail)}
-              alt={`${graphic.title} preview`}
-              class="card-image"
-              loading="lazy"
-            />
+      {newsArticles.length > 0 && (
+        <section id="news" data-ga4-nav-location="home_news">
+          <div class="tm-row">
+            <h2>News</h2>
+            <a href="/news/" data-ga4-nav-section="news">All news <Arrow /></a>
           </div>
-
-          <div class="card-title-row">
-            <h3>{graphic.title}</h3>
+          <div class="news-grid" data-count={newsArticles.length}>
+            {newsArticles.map(article => (
+              <a class="news-card" href={article.href} data-ga4-nav-section="news">
+                <div class="card-image-wrap">
+                  <img src={article.thumbnail} {...previewProps(article.thumbnail, newsArticles.length, true)}
+                    alt="" width="600" height="337" loading="lazy" />
+                </div>
+                <div class="news-title">
+                  <time datetime={article.published}>{article.publishedLabel}</time>
+                  <h3>{article.title} <Arrow /></h3>
+                </div>
+                <p>{article.description}</p>
+              </a>
+            ))}
           </div>
-          {graphic.requiredHeroes?.length ? (
-            <RequiredHeroIcons heroes={graphic.requiredHeroes} />
-          ) : (
-            <p>{graphic.description}</p>
-          )}
-        </a>
+        </section>
+      )}
+      {groups.map(({ key, heading, cards, anchor }) => (
+        <section id={anchor} class:list={[key === "heroes" && "hero-guides-section"]} data-home-directory={key}>
+          <h2>{heading}</h2>
+          <div class="card-grid" data-count={cards.length}>
+            {cards.map(graphic => (
+              <a class="card" href={graphic.href}>
+                <div class="card-image-wrap">
+                  <img src={graphic.thumbnail} {...previewProps(graphic.thumbnail, cards.length)}
+                    alt="" width="600" height="337" loading="lazy" />
+                </div>
+                <div class="card-copy">
+                  <h3>{graphic.title}</h3>
+                  {graphic.requiredHeroes?.length ? (
+                    <RequiredHeroIcons heroes={graphic.requiredHeroes} />
+                  ) : (
+                    <p>{graphic.description}</p>
+                  )}
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
       ))}
-    </div>
-  </section>
-
-  <section data-home-directory="campaigns">
-    <h2>Campaign Guides</h2>
-
-    <div class="card-grid">
-      {campaignGuides.map((graphic) => (
-        <a class="card" href={graphic.href}>
-          <div class="card-image-wrap">
-            <img
-              src={graphic.thumbnail}
-              {...previews.get(graphic.thumbnail)}
-              alt={`${graphic.title} preview`}
-              class="card-image"
-              loading="lazy"
-            />
-          </div>
-
-          <div class="card-title-row">
-            <h3>{graphic.title}</h3>
-          </div>
-          {graphic.requiredHeroes?.length ? (
-            <RequiredHeroIcons heroes={graphic.requiredHeroes} />
-          ) : (
-            <p>{graphic.description}</p>
-          )}
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <section id="ce-guides" data-home-directory="campaign_events">
-    <h2>CE Guides</h2>
-
-    <div class="card-grid">
-      {ceGuides.map((graphic) => (
-        <a class="card" href={graphic.href}>
-          <div class="card-image-wrap">
-            <img
-              src={graphic.thumbnail}
-              {...previews.get(graphic.thumbnail)}
-              alt={`${graphic.title} preview`}
-              class="card-image"
-              loading="lazy"
-            />
-          </div>
-          <div class="card-title-row">
-            <h3>{graphic.title}</h3>
-          </div>
-          {graphic.requiredHeroes?.length ? (
-            <RequiredHeroIcons heroes={graphic.requiredHeroes} />
-          ) : (
-            <p>{graphic.description}</p>
-          )}
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <section data-home-directory="guild_raid">
-    <h2>Guild Raids</h2>
-
-    <div class="card-grid">
-      {guildRaids.map((graphic) => (
-        <a class="card" href={graphic.href}>
-          <div class="card-image-wrap">
-            <img
-              src={graphic.thumbnail}
-              {...previews.get(graphic.thumbnail)}
-              alt={`${graphic.title} preview`}
-              class="card-image"
-              loading="lazy"
-            />
-          </div>
-
-          <div class="card-title-row">
-            <h3>{graphic.title}</h3>
-          </div>
-          <p>{graphic.description}</p>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <section data-home-directory="guild_wars">
-    <h2>Guild Wars</h2>
-
-    <div class="card-grid">
-      {guildWars.map((graphic) => (
-        <a class="card" href={graphic.href}>
-          <div class="card-image-wrap">
-            <img
-              src={graphic.thumbnail}
-              {...previews.get(graphic.thumbnail)}
-              alt={`${graphic.title} preview`}
-              class="card-image"
-              loading="lazy"
-            />
-          </div>
-
-          <div class="card-title-row">
-            <h3>{graphic.title}</h3>
-          </div>
-          <p>{graphic.description}</p>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <section class="hero-guides-section" data-home-directory="heroes">
-    <h2>Hero Guides</h2>
-
-    <div class="card-grid">
-      {heroGuides.map((graphic) => (
-        <a class="card" href={graphic.href}>
-          <div class="card-image-wrap">
-            <img
-              src={graphic.thumbnail}
-              {...previews.get(graphic.thumbnail)}
-              alt={`${graphic.title} preview`}
-              class="card-image"
-              loading="lazy"
-              width="600"
-              height="337"
-            />
-          </div>
-
-          <div class="card-title-row">
-            <h3>{graphic.title}</h3>
-          </div>
-          <p>{graphic.description}</p>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <section data-home-directory="lre">
-    <h2>Legendary Guides</h2>
-
-    <div class="card-grid">
-      {legendaryGuides.map((graphic) => (
-        <a class="card" href={graphic.href}>
-          <div class="card-image-wrap">
-            <img
-              src={graphic.thumbnail}
-              {...previews.get(graphic.thumbnail)}
-              alt={`${graphic.title} preview`}
-              class="card-image"
-              loading="lazy"
-            />
-          </div>
-
-          <div class="card-title-row">
-            <h3>{graphic.title}</h3>
-          </div>
-          <p>{graphic.description}</p>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <section data-home-directory="events">
-    <h2>Game Events</h2>
-
-    <div class="card-grid">
-      {gameEvents.map((graphic) => (
-        <a class="card" href={graphic.href}>
-          <div class="card-image-wrap">
-            <img
-              src={graphic.thumbnail}
-              {...previews.get(graphic.thumbnail)}
-              alt={`${graphic.title} preview`}
-              class="card-image"
-              loading="lazy"
-            />
-          </div>
-
-          <div class="card-title-row">
-            <h3>{graphic.title}</h3>
-          </div>
-          <p>{graphic.description}</p>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <section data-home-directory="about">
-    <h2>About</h2>
-
-    <div class="card-grid">
-      {aboutPages.map((graphic) => (
-        <a class="card" href={graphic.href}>
-          <div class="card-image-wrap">
-            <img
-              src={graphic.thumbnail}
-              {...previews.get(graphic.thumbnail)}
-              alt={`${graphic.title} preview`}
-              class="card-image"
-              loading="lazy"
-            />
-          </div>
-
-          <div class="card-title-row">
-            <h3>{graphic.title}</h3>
-          </div>
-          <p>{graphic.description}</p>
-        </a>
-      ))}
-    </div>
-  </section>
     </div>
   </main>
   <Viewer />
@@ -391,24 +223,144 @@ const previews = new Map(await Promise.all(discoveryGraphics.map(async g =>
 </script>
 
 <style>
-  .home-groups section { border-top:1px solid var(--tm-edge); padding:32px 0 40px }
-  .home-groups h2 { font-size:clamp(23px,2.5vw,36px);margin:0 0 22px;letter-spacing:-.036em }
-  .news-heading-link { color:inherit;text-decoration:none }
-  .news-heading-link:hover { color:var(--tm-gold) }
-  .card-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px }
-  .card { background:#171716;border:1px solid var(--tm-edge);border-radius:12px;padding:17px;text-decoration:none;color:inherit }
-  .card:hover,.card:focus-visible { border-color:var(--tm-gold) }
-  .card-image-wrap { display:flex;align-items:center;justify-content:center;aspect-ratio:16/8;background:#10100f;border-radius:6px;overflow:hidden }
-  .card-image { width:100%;height:100%;object-fit:contain }
-  .card h3 { font-size:19px;margin:15px 0 8px;color:var(--tm-gold);letter-spacing:-.022em }
-  .card p { margin:0;font-size:14px;line-height:1.6;color:var(--tm-copy) }
-  @media(max-width:850px) { .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
-  @media(max-width:600px) {
-    .home-groups section{padding:22px 0 26px}
-    .home-groups h2{margin-bottom:14px}
-    .card-grid{grid-template-columns:minmax(0,1fr);gap:12px}
-    .card{padding:13px;display:grid;grid-template-columns:28% minmax(0,1fr);gap:5px 14px}
-    .card-image-wrap{grid-row:1/3;align-self:center;aspect-ratio:1}
-    .card h3{margin:0;font-size:16px}.card p{font-size:13px}
+  .home-groups section {
+    padding-block: clamp(1.35rem, 2.4vw, 2rem) clamp(1.6rem, 2.8vw, 2.4rem);
+    border-top: 1px solid var(--tm-edge);
+  }
+  .home-groups h2 {
+    font-size: clamp(1.45rem, 2.25vw, 2.1rem);
+    line-height: 1.12;
+    font-weight: 740;
+    letter-spacing: -.036em;
+    margin: 0 0 1.1rem;
+  }
+  .home-groups .tm-row { flex-wrap: wrap; margin-bottom: 1rem; gap: .25rem 1rem; }
+  .home-groups .tm-row h2 { margin: 0; }
+  .home-groups .tm-row a { min-height: 44px; text-decoration: none; }
+  .news-grid, .card-grid {
+    display: grid;
+    gap: clamp(.75rem, 1.4vw, 1.125rem);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .news-card, .card {
+    box-sizing: border-box;
+    min-width: 0;
+    display: grid;
+    align-items: center;
+    grid-template-columns: 35% minmax(0, 1fr);
+    gap: .75rem;
+    padding: .75rem;
+    border: 1px solid var(--tm-edge);
+    border-radius: 12px;
+    background: var(--tm-surface);
+    color: var(--tm-fg);
+    text-decoration: none;
+    touch-action: manipulation;
+    --hero-portrait-size: clamp(32px, 9.5vw, 44px);
+  }
+  .news-card {
+    background: linear-gradient(105deg, #2b2518, var(--tm-surface) 70%);
+    border-color: #51462f;
+    padding: 1rem;
+    gap: .875rem 1rem;
+  }
+  .news-card p { grid-column: 1 / -1; }
+  .news-card time {
+    display: block;
+    font-size: .8125rem;
+    line-height: 1.4;
+    color: var(--tm-copy);
+    margin-bottom: .375rem;
+  }
+  .card-image-wrap {
+    width: 100%;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    background: #10100f;
+    border-radius: 6px;
+  }
+  .card-image-wrap img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .home-groups h3 {
+    font-weight: 660;
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    line-height: 1.25;
+    letter-spacing: -.022em;
+    margin: 0;
+    text-wrap: balance;
+    color: var(--tm-gold);
+  }
+  .news-card h3 { font-size: clamp(1.15rem, 1.8vw, 1.45rem); }
+  .news-card h3 :global(svg) { vertical-align: middle; width: 1em; height: 1em; }
+  .home-groups p {
+    font-size: clamp(.85rem, 1.1vw, .9375rem);
+    line-height: 1.5;
+    text-wrap: pretty;
+    margin: 0;
+    color: var(--tm-copy);
+  }
+  .card p { margin-top: .4rem; }
+  .home-groups :global(.required-heroes) { gap: .375rem; margin-top: .625rem; }
+  .home-groups :is(.card, .news-card):is(:hover, :focus-visible) {
+    border-color: var(--tm-gold);
+    background-color: #22211e;
+  }
+  .home-groups a:is(:hover, :focus-visible) h3 { color: var(--tm-fg); }
+
+  /* Give long guide names a full line at enlarged browser text sizes. */
+  @container reading (width < 14rem) {
+    .home-groups .card, .home-groups .news-card {
+      grid-template-columns: minmax(0, 1fr);
+      padding: .5rem;
+      gap: .5rem;
+    }
+    .home-groups .news-card h3 { font-size: 1.05rem; }
+  }
+
+  /* Match the opening's three columns, then adapt to the actual group size.
+     A lone active story always fills the row, including after a rotation. */
+  @container reading (width >= 41rem) {
+    .card-grid, .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    :is(.card-grid, .news-grid)[data-count="1"] { grid-template-columns: minmax(0, 1fr); }
+    .card-grid[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card, .news-card {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      align-items: start;
+      padding: 1rem;
+      gap: 1rem;
+    }
+    .news-card { row-gap: .65rem; }
+    .news-card .card-image-wrap { margin-bottom: .35rem; }
+    .news-grid[data-count="1"] .news-card {
+      grid-template-columns: 32% minmax(0, 1fr);
+      align-content: center;
+      padding: clamp(1rem, 1.6vw, 1.375rem);
+      gap: .625rem clamp(1.5rem, 3vw, 2.75rem);
+    }
+    .news-grid[data-count="1"] .card-image-wrap {
+      grid-row: 1 / 3;
+      margin: 0;
+      align-self: center;
+    }
+    .news-grid[data-count="1"] .news-title { align-self: end; }
+    .news-grid[data-count="1"] h3 { font-size: clamp(1.5rem, 2.45vw, 2.2rem); }
+    .news-grid[data-count="1"] p { grid-column: 2; max-width: 60ch; font-size: 1rem; }
+  }
+  @container reading (width >= 60rem) {
+    .card-grid[data-count="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .card-grid:is([data-count="1"], [data-count="2"]) .card {
+      grid-template-columns: 40% minmax(0, 1fr);
+      align-items: center;
+      align-content: center;
+      gap: 1.35rem;
+    }
+    .news-grid:not([data-count="1"], [data-count="2"], [data-count="4"]) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 </style>

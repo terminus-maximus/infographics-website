@@ -1,3 +1,6 @@
+import { currentGuildRaidSeasonNumber } from '../data/guildRaid';
+import { bossSearchEntries, currentBossGuide } from '../lib/guideDestinations';
+import type { GuideEntry } from '../lib/guideSearch';
 import { sitePaths } from '../lib/sitePaths';
 import { heroes } from '../lib/heroes.mjs';
 import { machines } from '../lib/machines.mjs';
@@ -20,6 +23,7 @@ export function GET() {
   names.set('/beginner-guide/', ['Your first 7 days', 'New player beginner guide']);
   names.set('/heroes/', ['Hero Guides', 'ratings rankings directory']);
   names.set('/guild-raid/', ['Guild Raid', 'bosses teams']);
+  names.set('/lre/', ['LRE · Legendary Release Events', 'legendary events']);
   names.set('/heroes/top-10/', ['Top 10 Heroes', 'rankings']);
   names.set('/replay-library/', ['Replay Library', 'Guild Raid videos Raidman']);
   const paths = sitePaths();
@@ -36,18 +40,25 @@ export function GET() {
     '/news/',
     '/',
   ];
-  const entries = [...new Set([...common.filter((p) => paths.includes(p)), ...paths])].map((path) => {
-    const season = path.match(/^\/guild-raid\/s(\d+)\/$/);
-    const [title, tags] = names.get(path) ?? [
-      path
-        .split('/')
-        .filter(Boolean)
-        .join(' · ')
-        .replace(/-/g, ' ')
-        .replace(/\b\w/g, (c) => c.toUpperCase()),
-      '',
-    ];
-    return [season ? 'Guild Raid Season ' + Number(season[1]) : title, path, tags];
-  });
+  const entries: GuideEntry[] = [...new Set([...common.filter((p) => paths.includes(p)), ...paths])].map(
+    (path) => {
+      const season = path.match(/^\/guild-raid\/s(\d+)\/$/);
+      const [title, tags] = names.get(path) ?? [
+        path
+          .split('/')
+          .filter(Boolean)
+          .join(' · ')
+          .replace(/-/g, ' ')
+          .replace(/\b\w/g, (c) => c.toUpperCase()),
+        '',
+      ];
+      return [
+        season ? 'Guild Raid Season ' + Number(season[1]) : title.replace(/\blre\b/gi, 'LRE'),
+        path,
+        tags,
+      ];
+    },
+  );
+  entries.push(...bossSearchEntries(currentBossGuide(currentGuildRaidSeasonNumber, paths)));
   return Response.json(entries);
 }

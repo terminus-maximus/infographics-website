@@ -37,7 +37,7 @@ const selected = (href:string) => path===href ? 'page' : href!=='/' && path.star
     </nav>
     <div class="tm-head-actions">
       <div data-support-slot></div>
-      <button class="tm-search" type="button" data-open-search aria-label="Search guides and heroes" aria-haspopup="dialog" hidden>
+      <button class="tm-search" type="button" data-open-search aria-label="Search guides, heroes and bosses" aria-haspopup="dialog" hidden>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 5 5" /></svg><span>Search</span>
       </button>
       <details class="tm-menu">
@@ -59,7 +59,7 @@ const selected = (href:string) => path===href ? 'page' : href!=='/' && path.star
   </div>
   <dialog class="tm-finder" aria-labelledby="tm-search-heading">
     <div class="tm-tools"><h2 id="tm-search-heading">Find a guide</h2><button type="button" aria-label="Close search" data-close>Close ×</button></div>
-    <input type="search" aria-label="Search heroes, guides and events" placeholder="Hero, guide or event" autocomplete="off" autofocus />
+    <input type="search" aria-label="Search heroes, guides, bosses and events" placeholder="Hero, boss, guide or event" autocomplete="off" autofocus />
     <div class="tm-search-status" role="status"></div>
     <div class="tm-results"></div>
   </dialog>
