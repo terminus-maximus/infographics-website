@@ -1,5 +1,6 @@
 ---
 import './first-week.css';
+import SummonChallenge from './SummonChallenge.astro';
 import { answers } from './answers.js';
 ---
 <div class="tm-first" id="first-week">
@@ -54,15 +55,18 @@ import { answers } from './answers.js';
  <div class="strip" id="strip"></div>
 </section>
 <section class="block" id="practice" aria-labelledby="btitle">
- <div class="eyebrow">Battle tips</div><h2 id="btitle">When should I use Bellator’s active?</h2>
- <p class="intro">Wait if your team is safe. Summon now if a Scarab Swarm is about to get through to Certus.</p>
+ <div class="eyebrow">Battle tips</div><h2 id="btitle">Who should Bellator target?</h2>
+ <p class="intro">It’s <strong>round 3</strong>. Pick the enemy that gives Bellator room to summon all three Inceptors.</p>
+ <SummonChallenge />
+ <details class="summon-timing">
+ <summary>What if I summon earlier or wait another round?</summary>
  <div class="panel two practice">
   <div class="pad content">
-   <div class="flex"><img src="/design/first-week/active-652c177c4b.webp" width="58" height="58" alt=""><h3>Death From Above</h3></div>
-   <p>Bellator calls in one Inceptor for each round that’s started. They land next to the target and attack it immediately. Here Bellator takes one hex, leaving five possible landing spaces.</p>
+   <h3>Try rounds 1–5</h3>
+   <p>Wait if your team is safe. Summon now if a Scarab Swarm is about to get through to Certus.</p>
+   <p>Bellator calls in one Inceptor for each round that’s started. They land next to the target and attack it immediately. Here Bellator already takes one hex, leaving five possible landing spaces.</p>
    <div class="mini">Choose a round</div><div class="tabs" id="rounds" role="group" aria-label="Round"></div>
    <p id="why" aria-live="polite"></p>
-   <button class="link" data-answer="battle">Three ways to keep your team alive <svg aria-hidden="true"><use href="#arrow"/></svg></button>
   </div>
   <div id="board">
    <div id="outcome" role="status"></div>
@@ -71,6 +75,8 @@ import { answers } from './answers.js';
    <button class="link" id="clear">Reset the example</button>
   </div>
  </div>
+ </details>
+ <button class="link" data-answer="battle">Three ways to keep your team alive <svg aria-hidden="true"><use href="#arrow"/></svg></button>
 </section>
 <section class="block" id="daily" aria-labelledby="dtitle">
  <div class="eyebrow">Daily plan</div><h2 id="dtitle">What should I do today?</h2>
