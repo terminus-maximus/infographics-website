@@ -44,7 +44,9 @@ for (const machine of Object.values(incursion.machines)) {
 assert.equal(incursion.machines.tyranBiovore.tierRewards.find(r => r.tier === 4).initialClear, 36);
 assert.equal(incursion.machines.deathCrawler.tierRewards.find(r => r.tier === 12).initialClear, 50);
 for (const source of read('src/data/guild-raid/season-sources.json').seasons) {
-  assert.equal(source.appVersion, version);
+  // The production server rotation can advance independently of the hero snapshot.
+  const raidVersion = [117, 118].includes(source.season) ? '1.44.648' : version;
+  assert.equal(source.appVersion, raidVersion);
   assert.equal(source.channel, 'production');
 }
 const artwork = read('src/data/news/artwork.json');

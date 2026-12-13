@@ -29,6 +29,12 @@ export async function snapshotFamily(root, id) {
     [`/images/thumbnails/${id}-thumb.png`, 'thumbnail'],
     [`/images/thumbnails/${id}-thumb.preview.webp`, 'optimized-thumbnail'],
   ].map(async ([src, role]) => ({...await imageRecord(root,src), role, policy:'linked'})));
+  if (['guild-raid-s117', 'guild-raid-s118'].includes(id)) {
+    derivatives.push(
+      { ...await imageRecord(root, `/images/web/${id}-1600.webp`), role: 'large-display', policy: 'linked' },
+      { ...await imageRecord(root, `/images/thumbnails/${id}-thumb.webp`), role: 'selected-thumbnail', policy: 'linked' },
+    );
+  }
   if(id === 'top-10') derivatives.push({...await imageRecord(root,'/images/thumbnails/top-10-thumb.webp'),role:'selected-thumbnail',policy:'linked'});
   if(id === 'skull-harvest-infographic') derivatives.push({...await imageRecord(root,'/images/thumbnails/skull-harvest-infographic-thumb.webp'),role:'selected-thumbnail',policy:'independent-selected-crop',reason:'Dan selected the artwork-only card crop on November 23, 2026. It is not a full-infographic derivative and must be preserved.'});
   return {source, derivatives};

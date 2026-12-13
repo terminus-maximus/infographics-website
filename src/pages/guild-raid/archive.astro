@@ -2,6 +2,7 @@
 import GuideOpening from '../../components/art/GuideOpening.astro';
 import { raidArt } from '../../lib/raidArt';
 import '../../styles/field-guides.css';
+import artwork from '../../data/artworkDerivatives.json';
 import { thumbnailUrl } from '../../lib/imageMetadata';
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
@@ -12,7 +13,11 @@ import { guildRaidSeasonStartDate, formatGuildRaidStartDate } from "../../lib/gu
 import { currentGuildRaidSeason, readyGuildRaidSeasons } from "../../data/guildRaid";
 
 const seasons = [
-  ...[...readyGuildRaidSeasons].reverse(),
+  ...[...readyGuildRaidSeasons].reverse().map(season => {
+    const key = `guild-raid-s${season.seasonNumber}` as keyof typeof artwork.families;
+    const selected = artwork.families[key]?.derivatives.find(image => image.role === 'selected-thumbnail');
+    return { ...season, thumbnail: selected?.src ?? season.thumbnail };
+  }),
   {
     title: "Season 113",
     href: "/guild-raid/s113",
@@ -128,7 +133,7 @@ const seasons = [
   <main class="tm-guide tm-archive">
     <GuideOpening title="Guild Raid Archive" prefix="Tacticus" kicker="Season guides" {...raidArt('Tyrant')}
       cta="All seasons" target="#available-seasons">
-      <a slot="buttons" class="tm-button" href={currentGuildRaidSeason.href}>Current season</a>
+      <a slot="buttons" class="tm-button" href={currentGuildRaidSeason.href + '/'}>Current season</a>
     </GuideOpening>
     <div class="tm-wrap tm-manual">
       <section class="archive-section">
@@ -136,7 +141,7 @@ const seasons = [
 
         <div class="card-grid">
           {seasons.map((season) => (
-            <a href={season.href} class="card">
+            <a href={season.href + '/'} class="card">
               <div class="card-image-wrapper">
                 {guildRaidImageExists(season.thumbnail) && <img
                   src={thumbnailUrl(season.thumbnail)}

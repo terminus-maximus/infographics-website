@@ -1,0 +1,230 @@
+{
+  "season": 117,
+  "provenance": {
+    "generatedAt": "2026-12-13T17:43:51.679Z",
+    "masterSha256": "3332ec489549afa1c68f5cd91ce486afbb5d156315c071a084c676a3597820b2",
+    "lineupSha256": "b0c596f99b4dd2f36fdccc8212960fbfe602abdd47344b3c2ed6554650f914cb",
+    "source": "Reviewed Replay Library master",
+    "lineupSource": {
+      "system": "LocalDatabase",
+      "schemaVersion": 1,
+      "channel": "production",
+      "appVersion": "1.44.648",
+      "generation": "a3015143b5ab27b37073",
+      "catalogSha256": "f26f816940f756bd23770004cf9eb9c6655d2a3f9b191fb3eff3a4cea03f6152",
+      "configFingerprint": "0e8b484f4d4ffebadf2a133c8b645ab6742366235b32f79c4c0475a0babfcb25",
+      "mappingsSha256": "cf061ce826d988e9a007b3c91dd6711fb6ee654fad41f1f1f3ea5a6f6a1b77df",
+      "seasonBindingSha256": "d20658f6ce100ce97ec84b0c82ee0ff6e5f6d785385259f107f19590cb150ead"
+    },
+    "policyVersion": 1
+  },
+  "policy": {
+    "minimumSample": 5,
+    "maximumTierDistance": 2,
+    "maximumArchetypes": 3
+  },
+  "note": "Observed arithmetic means across archetype variants. Pooled tiers are raw observations, not normalized predictions. Carry the source-tier label into the graphic. Only samples of at least three replays appear here; smaller samples remain visible on the page.",
+  "bosses": [
+    {
+      "tier": "M3",
+      "boss": "Szarekh",
+      "map": "Szarekh_02",
+      "bossIcon": "/images/replay-library/bosses/Szarekh.webp",
+      "mapImage": "/images/replay-library/maps/Szarekh_02.webp",
+      "recommendations": [
+        {
+          "archetype": "Laviscus",
+          "archetypeIcon": "/images/replay-library/heroes/Lav.webp",
+          "averageDamage": 2464889,
+          "sample": 9,
+          "sourceTiers": [
+            "M2"
+          ],
+          "kind": "pooled"
+        },
+        {
+          "archetype": "Battlesuits",
+          "archetypeIcon": "/images/replay-library/heroes/Farsight.webp",
+          "averageDamage": 1625714,
+          "sample": 7,
+          "sourceTiers": [
+            "M1",
+            "M2"
+          ],
+          "kind": "pooled"
+        },
+        {
+          "archetype": "AdMech",
+          "archetypeIcon": "/images/replay-library/heroes/Rho.webp",
+          "averageDamage": 1471005,
+          "sample": 7,
+          "sourceTiers": [
+            "M1",
+            "M2"
+          ],
+          "kind": "pooled"
+        }
+      ]
+    },
+    {
+      "tier": "M2",
+      "boss": "Mortarion",
+      "map": "Mortarion_03",
+      "bossIcon": "/images/replay-library/bosses/Mortarion.webp",
+      "mapImage": "/images/replay-library/maps/Mortarion_03.webp",
+      "recommendations": [
+        {
+          "archetype": "Laviscus",
+          "archetypeIcon": "/images/replay-library/heroes/Lav.webp",
+          "averageDamage": 1524074,
+          "sample": 27,
+          "sourceTiers": [
+            "M1",
+            "M2"
+          ],
+          "kind": "pooled"
+        },
+        {
+          "archetype": "Neuro",
+          "archetypeIcon": "/images/replay-library/heroes/Neuro.webp",
+          "averageDamage": 891667,
+          "sample": 6,
+          "sourceTiers": [
+            "L5",
+            "M1"
+          ],
+          "kind": "pooled"
+        },
+        {
+          "archetype": "AdMech",
+          "archetypeIcon": "/images/replay-library/heroes/Rho.webp",
+          "averageDamage": 860178,
+          "sample": 6,
+          "sourceTiers": [
+            "M1"
+          ],
+          "kind": "pooled"
+        }
+      ]
+    },
+    {
+      "tier": "M1",
+      "boss": "Riptide",
+      "map": "Riptide_01",
+      "bossIcon": "/images/replay-library/bosses/Riptide.webp",
+      "mapImage": "/images/replay-library/maps/Riptide_01.webp",
+      "recommendations": [
+        {
+          "archetype": "AdMech",
+          "archetypeIcon": "/images/replay-library/heroes/Rho.webp",
+          "averageDamage": 1149500,
+          "sample": 4,
+          "sourceTiers": [
+            "M3"
+          ],
+          "kind": "pooled"
+        },
+        {
+          "archetype": "Neuro",
+          "archetypeIcon": "/images/replay-library/heroes/Neuro.webp",
+          "averageDamage": 1072222,
+          "sample": 9,
+          "sourceTiers": [
+            "M3"
+          ],
+          "kind": "pooled"
+        },
+        {
+          "archetype": "Laviscus",
+          "archetypeIcon": "/images/replay-library/heroes/Lav.webp",
+          "averageDamage": 730800,
+          "sample": 15,
+          "sourceTiers": [
+            "M3"
+          ],
+          "kind": "pooled"
+        }
+      ]
+    },
+    {
+      "tier": "L5",
+      "boss": "Lion",
+      "map": "Lion_03",
+      "bossIcon": "/images/replay-library/bosses/Lion.webp",
+      "mapImage": "/images/replay-library/maps/Lion_03.webp",
+      "recommendations": [
+        {
+          "archetype": "Laviscus",
+          "archetypeIcon": "/images/replay-library/heroes/Lav.webp",
+          "averageDamage": 842231,
+          "sample": 39,
+          "sourceTiers": [
+            "M1"
+          ],
+          "kind": "pooled"
+        },
+        {
+          "archetype": "Neuro",
+          "archetypeIcon": "/images/replay-library/heroes/Neuro.webp",
+          "averageDamage": 770500,
+          "sample": 6,
+          "sourceTiers": [
+            "M1"
+          ],
+          "kind": "pooled"
+        },
+        {
+          "archetype": "Battlesuits",
+          "archetypeIcon": "/images/replay-library/heroes/Farsight.webp",
+          "averageDamage": 745714,
+          "sample": 7,
+          "sourceTiers": [
+            "M1"
+          ],
+          "kind": "pooled"
+        }
+      ]
+    },
+    {
+      "tier": "L4",
+      "boss": "Ghaz",
+      "map": "Ghaz_05",
+      "bossIcon": "/images/replay-library/bosses/Ghaz.webp",
+      "mapImage": "/images/replay-library/maps/Ghaz_05.webp",
+      "recommendations": [
+        {
+          "archetype": "Laviscus",
+          "archetypeIcon": "/images/replay-library/heroes/Lav.webp",
+          "averageDamage": 1541350,
+          "sample": 20,
+          "sourceTiers": [
+            "L4"
+          ],
+          "kind": "exact"
+        },
+        {
+          "archetype": "Battlesuits",
+          "archetypeIcon": "/images/replay-library/heroes/Farsight.webp",
+          "averageDamage": 1330000,
+          "sample": 9,
+          "sourceTiers": [
+            "L3",
+            "L4"
+          ],
+          "kind": "pooled"
+        },
+        {
+          "archetype": "Custodes",
+          "archetypeIcon": "/images/replay-library/heroes/Kari.webp",
+          "averageDamage": 961667,
+          "sample": 3,
+          "sourceTiers": [
+            "L3",
+            "L4"
+          ],
+          "kind": "pooled"
+        }
+      ]
+    }
+  ]
+}

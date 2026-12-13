@@ -1,0 +1,6050 @@
+{
+  "season": 117,
+  "startDate": "2026-12-30",
+  "status": "Ready",
+  "config": "guild_boss_season_config_3",
+  "source": {
+    "system": "LocalDatabase",
+    "schemaVersion": 1,
+    "channel": "production",
+    "appVersion": "1.44.648",
+    "generation": "a3015143b5ab27b37073",
+    "catalogSha256": "f26f816940f756bd23770004cf9eb9c6655d2a3f9b191fb3eff3a4cea03f6152",
+    "configFingerprint": "0e8b484f4d4ffebadf2a133c8b645ab6742366235b32f79c4c0475a0babfcb25",
+    "mappingsSha256": "cf061ce826d988e9a007b3c91dd6711fb6ee654fad41f1f1f3ea5a6f6a1b77df",
+    "seasonBindingSha256": "d20658f6ce100ce97ec84b0c82ee0ff6e5f6d785385259f107f19590cb150ead"
+  },
+  "loop": [
+    "M3",
+    "M2",
+    "M1",
+    "L5",
+    "L4"
+  ],
+  "slots": [
+    {
+      "tier": "C1",
+      "rarity": "Common",
+      "boss": "Tervigon",
+      "map": "Tervigon_01",
+      "loop": false,
+      "exactCount": 0,
+      "recommendations": [
+        {
+          "archetype": "AdMech",
+          "kind": "distant-tier",
+          "sample": 2,
+          "exactSample": 0,
+          "average": 2545207,
+          "minimum": 2200000,
+          "maximum": 2890414,
+          "tiers": [
+            "L2"
+          ],
+          "maps": [
+            "Tervigon_01"
+          ],
+          "creatorCount": 2,
+          "tierCounts": {
+            "L2": 2
+          },
+          "team": {
+            "heroes": [
+              "Rho",
+              "Tan",
+              "Anu",
+              "Vit",
+              "Ammuk"
+            ],
+            "mow": "Reanimator",
+            "sourceVideoId": "4Re2xNYFasg",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "4Re2xNYFasg",
+              "url": "https://www.youtube.com/watch?v=4Re2xNYFasg",
+              "boss": "Tervigon",
+              "tier": "L2",
+              "map": "Tervigon_01",
+              "archetype": "AdMech",
+              "damage": 2890414,
+              "heroes": [
+                "Rho",
+                "Tan",
+                "Anu",
+                "Vit",
+                "Ammuk"
+              ],
+              "mow": "Reanimator",
+              "teamText": "Rho, Tan, Anu, Vit, Ammuk, Reanimator",
+              "teamKey": "Ammuk|Anu|Rho|Tan|Vit",
+              "creator": "Malikyth",
+              "publishedAt": "9/26/2026 10:39 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "4Re2xNYFasg",
+            "qL1iJvWCDaA"
+          ],
+          "maxDistance": 18
+        },
+        {
+          "archetype": "Laviscus",
+          "kind": "distant-tier",
+          "sample": 2,
+          "exactSample": 0,
+          "average": 2108500,
+          "minimum": 1627000,
+          "maximum": 2590000,
+          "tiers": [
+            "L2"
+          ],
+          "maps": [
+            "Tervigon_01"
+          ],
+          "creatorCount": 2,
+          "tierCounts": {
+            "L2": 2
+          },
+          "team": {
+            "heroes": [
+              "Lav",
+              "Kari",
+              "Traj",
+              "Boss",
+              "Atla"
+            ],
+            "mow": "PBC",
+            "sourceVideoId": "k5Y36AoYfNE",
+            "sample": 2
+          },
+          "examples": [
+            {
+              "videoId": "k5Y36AoYfNE",
+              "url": "https://www.youtube.com/watch?v=k5Y36AoYfNE",
+              "boss": "Tervigon",
+              "tier": "L2",
+              "map": "Tervigon_01",
+              "archetype": "Laviscus",
+              "damage": 2590000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Atla"
+              ],
+              "mow": "PBC",
+              "teamText": "Lav, Kari, Traj, Boss, Atla, PBC",
+              "teamKey": "Atla|Boss|Kari|Lav|Traj",
+              "creator": "Loknar",
+              "publishedAt": "9/23/2026 12:11 PM"
+            },
+            {
+              "videoId": "5vCMvh9-xqI",
+              "url": "https://www.youtube.com/watch?v=5vCMvh9-xqI",
+              "boss": "Tervigon",
+              "tier": "L2",
+              "map": "Tervigon_01",
+              "archetype": "Laviscus",
+              "damage": 1627000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Atla"
+              ],
+              "mow": "FF",
+              "teamText": "Lav, Kari, Traj, Boss, Atla, FF",
+              "teamKey": "Atla|Boss|Kari|Lav|Traj",
+              "creator": "Primarch Samrat",
+              "publishedAt": "9/23/2026 10:50 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "k5Y36AoYfNE",
+            "5vCMvh9-xqI"
+          ],
+          "maxDistance": 18
+        },
+        {
+          "archetype": "Battlesuits",
+          "kind": "distant-tier",
+          "sample": 1,
+          "exactSample": 0,
+          "average": 1990000,
+          "minimum": 1990000,
+          "maximum": 1990000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Tervigon_01"
+          ],
+          "creatorCount": 1,
+          "tierCounts": {
+            "L1": 1
+          },
+          "team": {
+            "heroes": [
+              "Farsight",
+              "Revas",
+              "Actus",
+              "Darkstrider",
+              "Lhykis"
+            ],
+            "mow": "PBC",
+            "sourceVideoId": "OJWAl9ekrfE",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "OJWAl9ekrfE",
+              "url": "https://www.youtube.com/watch?v=OJWAl9ekrfE",
+              "boss": "Tervigon",
+              "tier": "L1",
+              "map": "Tervigon_01",
+              "archetype": "Battlesuits",
+              "damage": 1990000,
+              "heroes": [
+                "Farsight",
+                "Revas",
+                "Actus",
+                "Darkstrider",
+                "Lhykis"
+              ],
+              "mow": "PBC",
+              "teamText": "Farsight, Revas, Actus, Darkstrider, Lhykis, PBC",
+              "teamKey": "Actus|Darkstrider|Farsight|Lhykis|Revas",
+              "creator": "JurassicKyle",
+              "publishedAt": "11/18/2026 5:05 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "OJWAl9ekrfE"
+          ],
+          "maxDistance": 17
+        }
+      ]
+    },
+    {
+      "tier": "C2",
+      "rarity": "Common",
+      "boss": "Hive Tyrant",
+      "map": "Hive_Tyrant_02",
+      "loop": false,
+      "exactCount": 0,
+      "recommendations": [
+        {
+          "archetype": "AdMech",
+          "kind": "other-map",
+          "sample": 3,
+          "exactSample": 0,
+          "average": 1826667,
+          "minimum": 1460000,
+          "maximum": 2500000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Hive Tyrant_02",
+            "Hive Tyrant_06"
+          ],
+          "creatorCount": 3,
+          "tierCounts": {
+            "L1": 3
+          },
+          "team": {
+            "heroes": [
+              "Rho",
+              "Tan",
+              "Anu",
+              "Vit",
+              "Helb"
+            ],
+            "mow": "Reanimator",
+            "sourceVideoId": "WLcOHxY0gjA",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "WLcOHxY0gjA",
+              "url": "https://www.youtube.com/watch?v=WLcOHxY0gjA",
+              "boss": "Hive Tyrant",
+              "tier": "L1",
+              "map": "Hive Tyrant_06",
+              "archetype": "AdMech",
+              "damage": 2500000,
+              "heroes": [
+                "Rho",
+                "Tan",
+                "Anu",
+                "Vit",
+                "Helb"
+              ],
+              "mow": "Reanimator",
+              "teamText": "Rho, Tan, Anu, Vit, Helb, Reanimator",
+              "teamKey": "Anu|Helb|Rho|Tan|Vit",
+              "creator": "Mawg",
+              "publishedAt": "9/9/2026 9:20 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "WLcOHxY0gjA",
+            "KqyEIJ386Ok",
+            "I6TE1SviXrw"
+          ],
+          "maxDistance": 16
+        },
+        {
+          "archetype": "Battlesuits",
+          "kind": "other-map",
+          "sample": 3,
+          "exactSample": 0,
+          "average": 1780000,
+          "minimum": 1400000,
+          "maximum": 2340000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Hive Tyrant_06"
+          ],
+          "creatorCount": 1,
+          "tierCounts": {
+            "L1": 3
+          },
+          "team": {
+            "heroes": [
+              "Farsight",
+              "Revas",
+              "Actus",
+              "Darkstrider",
+              "Lhykis"
+            ],
+            "mow": "PBC",
+            "sourceVideoId": "phwXsxbhmbY",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "phwXsxbhmbY",
+              "url": "https://www.youtube.com/watch?v=phwXsxbhmbY",
+              "boss": "Hive Tyrant",
+              "tier": "L1",
+              "map": "Hive Tyrant_06",
+              "archetype": "Battlesuits",
+              "damage": 2340000,
+              "heroes": [
+                "Farsight",
+                "Revas",
+                "Actus",
+                "Darkstrider",
+                "Lhykis"
+              ],
+              "mow": "PBC",
+              "teamText": "Farsight, Revas, Actus, Darkstrider, Lhykis, PBC",
+              "teamKey": "Actus|Darkstrider|Farsight|Lhykis|Revas",
+              "creator": "JurassicKyle",
+              "publishedAt": "9/10/2026 2:16 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "phwXsxbhmbY",
+            "04-7MH1xYn4",
+            "XH-9HkhkszE"
+          ],
+          "maxDistance": 16
+        },
+        {
+          "archetype": "Laviscus",
+          "kind": "other-map",
+          "sample": 9,
+          "exactSample": 0,
+          "average": 1582222,
+          "minimum": 1300000,
+          "maximum": 1940000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Hive Tyrant_02",
+            "Hive Tyrant_06"
+          ],
+          "creatorCount": 8,
+          "tierCounts": {
+            "L1": 9
+          },
+          "team": {
+            "heroes": [
+              "Lav",
+              "Kari",
+              "Traj",
+              "Boss",
+              "Atla"
+            ],
+            "mow": "Galatian",
+            "sourceVideoId": "D6T29ec9uWI",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "D6T29ec9uWI",
+              "url": "https://www.youtube.com/watch?v=D6T29ec9uWI",
+              "boss": "Hive Tyrant",
+              "tier": "L1",
+              "map": "Hive Tyrant_06",
+              "archetype": "Laviscus",
+              "damage": 1940000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Atla"
+              ],
+              "mow": "Galatian",
+              "teamText": "Lav, Kari, Traj, Boss, Atla, Galatian",
+              "teamKey": "Atla|Boss|Kari|Lav|Traj",
+              "creator": "Painhawk",
+              "publishedAt": "3/30/2026 3:09 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "D6T29ec9uWI",
+            "yPTRQk8zkA8",
+            "KjAoKhrBt04",
+            "PRufHoz5RTU",
+            "NlqRSI55pzs",
+            "PKEoidz8_18",
+            "r7CmIHmwIuE",
+            "CXtgcZ8yfcw",
+            "sdUcPF5EiJE"
+          ],
+          "maxDistance": 16
+        }
+      ]
+    },
+    {
+      "tier": "C3",
+      "rarity": "Common",
+      "boss": "Tervigon",
+      "map": "Tervigon_03",
+      "loop": false,
+      "exactCount": 0,
+      "recommendations": [
+        {
+          "archetype": "Laviscus",
+          "kind": "other-map",
+          "sample": 9,
+          "exactSample": 0,
+          "average": 1847444,
+          "minimum": 1100000,
+          "maximum": 2780000,
+          "tiers": [
+            "L2"
+          ],
+          "maps": [
+            "Tervigon_01",
+            "Tervigon_04",
+            "Tervigon_05"
+          ],
+          "creatorCount": 8,
+          "tierCounts": {
+            "L2": 9
+          },
+          "team": {
+            "heroes": [
+              "Lav",
+              "Kari",
+              "Traj",
+              "Boss",
+              "Helb"
+            ],
+            "mow": "PBC",
+            "sourceVideoId": "2Q-iQfjjOLw",
+            "sample": 2
+          },
+          "examples": [
+            {
+              "videoId": "2Q-iQfjjOLw",
+              "url": "https://www.youtube.com/watch?v=2Q-iQfjjOLw",
+              "boss": "Tervigon",
+              "tier": "L2",
+              "map": "Tervigon_04",
+              "archetype": "Laviscus",
+              "damage": 2780000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Helb"
+              ],
+              "mow": "PBC",
+              "teamText": "Lav, Kari, Traj, Boss, Helb, PBC",
+              "teamKey": "Boss|Helb|Kari|Lav|Traj",
+              "creator": "Painhawk",
+              "publishedAt": "5/13/2026 11:41 AM"
+            },
+            {
+              "videoId": "jfX1FQLAM-E",
+              "url": "https://www.youtube.com/watch?v=jfX1FQLAM-E",
+              "boss": "Tervigon",
+              "tier": "L2",
+              "map": "Tervigon_04",
+              "archetype": "Laviscus",
+              "damage": 2400000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Helb"
+              ],
+              "mow": "PBC",
+              "teamText": "Lav, Kari, Traj, Boss, Helb, PBC",
+              "teamKey": "Boss|Helb|Kari|Lav|Traj",
+              "creator": "Lyell",
+              "publishedAt": "5/14/2026 10:05 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "2Q-iQfjjOLw",
+            "k5Y36AoYfNE",
+            "jfX1FQLAM-E",
+            "3sogVZM5xDM",
+            "0WRjQRo5PZY",
+            "5vCMvh9-xqI",
+            "W2wtferkKbc",
+            "ZtGtkDIyUAs",
+            "JCMvElcmeQ4"
+          ],
+          "maxDistance": 16
+        },
+        {
+          "archetype": "AdMech",
+          "kind": "other-map",
+          "sample": 1,
+          "exactSample": 0,
+          "average": 2800000,
+          "minimum": 2800000,
+          "maximum": 2800000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Tervigon_05"
+          ],
+          "creatorCount": 1,
+          "tierCounts": {
+            "L1": 1
+          },
+          "team": {
+            "heroes": [
+              "Rho",
+              "Tan",
+              "Anu",
+              "Vit",
+              "Ammuk"
+            ],
+            "mow": "Reanimator",
+            "sourceVideoId": "mQIfleMXYV4",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "mQIfleMXYV4",
+              "url": "https://www.youtube.com/watch?v=mQIfleMXYV4",
+              "boss": "Tervigon",
+              "tier": "L1",
+              "map": "Tervigon_05",
+              "archetype": "AdMech",
+              "damage": 2800000,
+              "heroes": [
+                "Rho",
+                "Tan",
+                "Anu",
+                "Vit",
+                "Ammuk"
+              ],
+              "mow": "Reanimator",
+              "teamText": "Rho, Tan, Anu, Vit, Ammuk, Reanimator",
+              "teamKey": "Ammuk|Anu|Rho|Tan|Vit",
+              "creator": "Lyell",
+              "publishedAt": "12/2/2026 7:21 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "mQIfleMXYV4"
+          ],
+          "maxDistance": 15
+        },
+        {
+          "archetype": "Battlesuits",
+          "kind": "other-map",
+          "sample": 1,
+          "exactSample": 0,
+          "average": 1990000,
+          "minimum": 1990000,
+          "maximum": 1990000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Tervigon_01"
+          ],
+          "creatorCount": 1,
+          "tierCounts": {
+            "L1": 1
+          },
+          "team": {
+            "heroes": [
+              "Farsight",
+              "Revas",
+              "Actus",
+              "Darkstrider",
+              "Lhykis"
+            ],
+            "mow": "PBC",
+            "sourceVideoId": "OJWAl9ekrfE",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "OJWAl9ekrfE",
+              "url": "https://www.youtube.com/watch?v=OJWAl9ekrfE",
+              "boss": "Tervigon",
+              "tier": "L1",
+              "map": "Tervigon_01",
+              "archetype": "Battlesuits",
+              "damage": 1990000,
+              "heroes": [
+                "Farsight",
+                "Revas",
+                "Actus",
+                "Darkstrider",
+                "Lhykis"
+              ],
+              "mow": "PBC",
+              "teamText": "Farsight, Revas, Actus, Darkstrider, Lhykis, PBC",
+              "teamKey": "Actus|Darkstrider|Farsight|Lhykis|Revas",
+              "creator": "JurassicKyle",
+              "publishedAt": "11/18/2026 5:05 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "OJWAl9ekrfE"
+          ],
+          "maxDistance": 15
+        }
+      ]
+    },
+    {
+      "tier": "C4",
+      "rarity": "Common",
+      "boss": "Screamer",
+      "map": "Screamer_03",
+      "loop": false,
+      "exactCount": 0,
+      "recommendations": [
+        {
+          "archetype": "AdMech",
+          "kind": "distant-tier",
+          "sample": 11,
+          "exactSample": 0,
+          "average": 2156364,
+          "minimum": 1300000,
+          "maximum": 3200000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Screamer_03"
+          ],
+          "creatorCount": 7,
+          "tierCounts": {
+            "L1": 11
+          },
+          "team": {
+            "heroes": [
+              "Rho",
+              "Tan",
+              "Actus",
+              "Vit",
+              "Ammuk"
+            ],
+            "mow": "Reanimator",
+            "sourceVideoId": "vATL6B1RExA",
+            "sample": 6
+          },
+          "examples": [
+            {
+              "videoId": "vATL6B1RExA",
+              "url": "https://www.youtube.com/watch?v=vATL6B1RExA",
+              "boss": "Screamer",
+              "tier": "L1",
+              "map": "Screamer_03",
+              "archetype": "AdMech",
+              "damage": 3200000,
+              "heroes": [
+                "Rho",
+                "Tan",
+                "Actus",
+                "Vit",
+                "Ammuk"
+              ],
+              "mow": "Reanimator",
+              "teamText": "Rho, Tan, Actus, Vit, Ammuk, Reanimator",
+              "teamKey": "Actus|Ammuk|Rho|Tan|Vit",
+              "creator": "BuretRD",
+              "publishedAt": "6/9/2026 6:40 PM"
+            },
+            {
+              "videoId": "CNLZt8TyNfQ",
+              "url": "https://www.youtube.com/watch?v=CNLZt8TyNfQ",
+              "boss": "Screamer",
+              "tier": "L1",
+              "map": "Screamer_03",
+              "archetype": "AdMech",
+              "damage": 2550000,
+              "heroes": [
+                "Rho",
+                "Tan",
+                "Actus",
+                "Vit",
+                "Ammuk"
+              ],
+              "mow": "Reanimator",
+              "teamText": "Rho, Tan, Actus, Vit, Ammuk, Reanimator",
+              "teamKey": "Actus|Ammuk|Rho|Tan|Vit",
+              "creator": "Yagyuu",
+              "publishedAt": "6/18/2026 6:07 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "vATL6B1RExA",
+            "CNLZt8TyNfQ",
+            "Gf__j0mwL50",
+            "7O-tMUwsBS0",
+            "bvqRKZkOsCs",
+            "zNoL_YsZCXM",
+            "xh2Uly-SOR0",
+            "kX3ncIq8hIs",
+            "EqtTKJAblGY",
+            "XNBmY0QT2QY",
+            "xmHBrAXkcEA"
+          ],
+          "maxDistance": 14
+        },
+        {
+          "archetype": "Laviscus",
+          "kind": "distant-tier",
+          "sample": 6,
+          "exactSample": 0,
+          "average": 1840000,
+          "minimum": 1400000,
+          "maximum": 2680000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Screamer_03"
+          ],
+          "creatorCount": 6,
+          "tierCounts": {
+            "L1": 6
+          },
+          "team": {
+            "heroes": [
+              "Lav",
+              "Kari",
+              "Traj",
+              "Boss",
+              "Aesoth"
+            ],
+            "mow": "PBC",
+            "sourceVideoId": "0w8R1cLKUWA",
+            "sample": 4
+          },
+          "examples": [
+            {
+              "videoId": "0w8R1cLKUWA",
+              "url": "https://www.youtube.com/watch?v=0w8R1cLKUWA",
+              "boss": "Screamer",
+              "tier": "L1",
+              "map": "Screamer_03",
+              "archetype": "Laviscus",
+              "damage": 2680000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Aesoth"
+              ],
+              "mow": "PBC",
+              "teamText": "Lav, Kari, Traj, Boss, Aesoth, PBC",
+              "teamKey": "Aesoth|Boss|Kari|Lav|Traj",
+              "creator": "Baldrick",
+              "publishedAt": "11/4/2026 6:29 AM"
+            },
+            {
+              "videoId": "UeLI_8LDGAs",
+              "url": "https://www.youtube.com/watch?v=UeLI_8LDGAs",
+              "boss": "Screamer",
+              "tier": "L1",
+              "map": "Screamer_03",
+              "archetype": "Laviscus",
+              "damage": 2400000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Aesoth"
+              ],
+              "mow": "PBC",
+              "teamText": "Lav, Kari, Traj, Boss, Aesoth, PBC",
+              "teamKey": "Aesoth|Boss|Kari|Lav|Traj",
+              "creator": "GarviLoken",
+              "publishedAt": "6/17/2026 10:23 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "0w8R1cLKUWA",
+            "UeLI_8LDGAs",
+            "H6b3ofcOSTI",
+            "31w1vaSuZ0I",
+            "9ZIxkQKf2jo",
+            "k_F_Jwsx90Q"
+          ],
+          "maxDistance": 14
+        },
+        {
+          "archetype": "Battlesuits",
+          "kind": "distant-tier",
+          "sample": 3,
+          "exactSample": 0,
+          "average": 1770000,
+          "minimum": 1400000,
+          "maximum": 2230000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Screamer_03"
+          ],
+          "creatorCount": 1,
+          "tierCounts": {
+            "L1": 3
+          },
+          "team": {
+            "heroes": [
+              "Farsight",
+              "Revas",
+              "Actus",
+              "Darkstrider",
+              "Lhykis"
+            ],
+            "mow": "PBC",
+            "sourceVideoId": "O5p_dKN6L4M",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "O5p_dKN6L4M",
+              "url": "https://www.youtube.com/watch?v=O5p_dKN6L4M",
+              "boss": "Screamer",
+              "tier": "L1",
+              "map": "Screamer_03",
+              "archetype": "Battlesuits",
+              "damage": 2230000,
+              "heroes": [
+                "Farsight",
+                "Revas",
+                "Actus",
+                "Darkstrider",
+                "Lhykis"
+              ],
+              "mow": "PBC",
+              "teamText": "Farsight, Revas, Actus, Darkstrider, Lhykis, PBC",
+              "teamKey": "Actus|Darkstrider|Farsight|Lhykis|Revas",
+              "creator": "JurassicKyle",
+              "publishedAt": "11/5/2026 12:09 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "O5p_dKN6L4M",
+            "_eN3MlQePPo",
+            "FMMTtIF2Hzo"
+          ],
+          "maxDistance": 14
+        }
+      ]
+    },
+    {
+      "tier": "U1",
+      "rarity": "Uncommon",
+      "boss": "Hive Tyrant",
+      "map": "Hive_Tyrant_06",
+      "loop": false,
+      "exactCount": 0,
+      "recommendations": [
+        {
+          "archetype": "AdMech",
+          "kind": "other-map",
+          "sample": 3,
+          "exactSample": 0,
+          "average": 1826667,
+          "minimum": 1460000,
+          "maximum": 2500000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Hive Tyrant_02",
+            "Hive Tyrant_06"
+          ],
+          "creatorCount": 3,
+          "tierCounts": {
+            "L1": 3
+          },
+          "team": {
+            "heroes": [
+              "Rho",
+              "Tan",
+              "Anu",
+              "Vit",
+              "Helb"
+            ],
+            "mow": "Reanimator",
+            "sourceVideoId": "WLcOHxY0gjA",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "WLcOHxY0gjA",
+              "url": "https://www.youtube.com/watch?v=WLcOHxY0gjA",
+              "boss": "Hive Tyrant",
+              "tier": "L1",
+              "map": "Hive Tyrant_06",
+              "archetype": "AdMech",
+              "damage": 2500000,
+              "heroes": [
+                "Rho",
+                "Tan",
+                "Anu",
+                "Vit",
+                "Helb"
+              ],
+              "mow": "Reanimator",
+              "teamText": "Rho, Tan, Anu, Vit, Helb, Reanimator",
+              "teamKey": "Anu|Helb|Rho|Tan|Vit",
+              "creator": "Mawg",
+              "publishedAt": "9/9/2026 9:20 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "WLcOHxY0gjA",
+            "KqyEIJ386Ok",
+            "I6TE1SviXrw"
+          ],
+          "maxDistance": 13
+        },
+        {
+          "archetype": "Battlesuits",
+          "kind": "other-map",
+          "sample": 3,
+          "exactSample": 0,
+          "average": 1780000,
+          "minimum": 1400000,
+          "maximum": 2340000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Hive Tyrant_06"
+          ],
+          "creatorCount": 1,
+          "tierCounts": {
+            "L1": 3
+          },
+          "team": {
+            "heroes": [
+              "Farsight",
+              "Revas",
+              "Actus",
+              "Darkstrider",
+              "Lhykis"
+            ],
+            "mow": "PBC",
+            "sourceVideoId": "phwXsxbhmbY",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "phwXsxbhmbY",
+              "url": "https://www.youtube.com/watch?v=phwXsxbhmbY",
+              "boss": "Hive Tyrant",
+              "tier": "L1",
+              "map": "Hive Tyrant_06",
+              "archetype": "Battlesuits",
+              "damage": 2340000,
+              "heroes": [
+                "Farsight",
+                "Revas",
+                "Actus",
+                "Darkstrider",
+                "Lhykis"
+              ],
+              "mow": "PBC",
+              "teamText": "Farsight, Revas, Actus, Darkstrider, Lhykis, PBC",
+              "teamKey": "Actus|Darkstrider|Farsight|Lhykis|Revas",
+              "creator": "JurassicKyle",
+              "publishedAt": "9/10/2026 2:16 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "phwXsxbhmbY",
+            "04-7MH1xYn4",
+            "XH-9HkhkszE"
+          ],
+          "maxDistance": 13
+        },
+        {
+          "archetype": "Laviscus",
+          "kind": "other-map",
+          "sample": 9,
+          "exactSample": 0,
+          "average": 1582222,
+          "minimum": 1300000,
+          "maximum": 1940000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Hive Tyrant_02",
+            "Hive Tyrant_06"
+          ],
+          "creatorCount": 8,
+          "tierCounts": {
+            "L1": 9
+          },
+          "team": {
+            "heroes": [
+              "Lav",
+              "Kari",
+              "Traj",
+              "Boss",
+              "Atla"
+            ],
+            "mow": "Galatian",
+            "sourceVideoId": "D6T29ec9uWI",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "D6T29ec9uWI",
+              "url": "https://www.youtube.com/watch?v=D6T29ec9uWI",
+              "boss": "Hive Tyrant",
+              "tier": "L1",
+              "map": "Hive Tyrant_06",
+              "archetype": "Laviscus",
+              "damage": 1940000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Atla"
+              ],
+              "mow": "Galatian",
+              "teamText": "Lav, Kari, Traj, Boss, Atla, Galatian",
+              "teamKey": "Atla|Boss|Kari|Lav|Traj",
+              "creator": "Painhawk",
+              "publishedAt": "3/30/2026 3:09 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "D6T29ec9uWI",
+            "yPTRQk8zkA8",
+            "KjAoKhrBt04",
+            "PRufHoz5RTU",
+            "NlqRSI55pzs",
+            "PKEoidz8_18",
+            "r7CmIHmwIuE",
+            "CXtgcZ8yfcw",
+            "sdUcPF5EiJE"
+          ],
+          "maxDistance": 13
+        }
+      ]
+    },
+    {
+      "tier": "U2",
+      "rarity": "Uncommon",
+      "boss": "Tervigon",
+      "map": "Tervigon_05",
+      "loop": false,
+      "exactCount": 0,
+      "recommendations": [
+        {
+          "archetype": "AdMech",
+          "kind": "distant-tier",
+          "sample": 1,
+          "exactSample": 0,
+          "average": 2800000,
+          "minimum": 2800000,
+          "maximum": 2800000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Tervigon_05"
+          ],
+          "creatorCount": 1,
+          "tierCounts": {
+            "L1": 1
+          },
+          "team": {
+            "heroes": [
+              "Rho",
+              "Tan",
+              "Anu",
+              "Vit",
+              "Ammuk"
+            ],
+            "mow": "Reanimator",
+            "sourceVideoId": "mQIfleMXYV4",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "mQIfleMXYV4",
+              "url": "https://www.youtube.com/watch?v=mQIfleMXYV4",
+              "boss": "Tervigon",
+              "tier": "L1",
+              "map": "Tervigon_05",
+              "archetype": "AdMech",
+              "damage": 2800000,
+              "heroes": [
+                "Rho",
+                "Tan",
+                "Anu",
+                "Vit",
+                "Ammuk"
+              ],
+              "mow": "Reanimator",
+              "teamText": "Rho, Tan, Anu, Vit, Ammuk, Reanimator",
+              "teamKey": "Ammuk|Anu|Rho|Tan|Vit",
+              "creator": "Lyell",
+              "publishedAt": "12/2/2026 7:21 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "mQIfleMXYV4"
+          ],
+          "maxDistance": 12
+        },
+        {
+          "archetype": "Custodes",
+          "kind": "distant-tier",
+          "sample": 1,
+          "exactSample": 0,
+          "average": 1370000,
+          "minimum": 1370000,
+          "maximum": 1370000,
+          "tiers": [
+            "L2"
+          ],
+          "maps": [
+            "Tervigon_05"
+          ],
+          "creatorCount": 1,
+          "tierCounts": {
+            "L2": 1
+          },
+          "team": {
+            "heroes": [
+              "Kari",
+              "Traj",
+              "Kharn",
+              "Rag",
+              "Helb"
+            ],
+            "mow": "Galatian",
+            "sourceVideoId": "HQPkbMio-iM",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "HQPkbMio-iM",
+              "url": "https://www.youtube.com/watch?v=HQPkbMio-iM",
+              "boss": "Tervigon",
+              "tier": "L2",
+              "map": "Tervigon_05",
+              "archetype": "Custodes",
+              "damage": 1370000,
+              "heroes": [
+                "Kari",
+                "Traj",
+                "Kharn",
+                "Rag",
+                "Helb"
+              ],
+              "mow": "Galatian",
+              "teamText": "Kari, Traj, Kharn, Rag, Helb, Galatian",
+              "teamKey": "Helb|Kari|Kharn|Rag|Traj",
+              "creator": "GarviLoken",
+              "publishedAt": "3/25/2026 10:39 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "HQPkbMio-iM"
+          ],
+          "maxDistance": 13
+        },
+        {
+          "archetype": "Laviscus",
+          "kind": "distant-tier",
+          "sample": 2,
+          "exactSample": 0,
+          "average": 1255000,
+          "minimum": 1100000,
+          "maximum": 1410000,
+          "tiers": [
+            "L2"
+          ],
+          "maps": [
+            "Tervigon_05"
+          ],
+          "creatorCount": 2,
+          "tierCounts": {
+            "L2": 2
+          },
+          "team": {
+            "heroes": [
+              "Lav",
+              "Kari",
+              "Traj",
+              "Kharn",
+              "Atla"
+            ],
+            "mow": "Galatian",
+            "sourceVideoId": "W2wtferkKbc",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "W2wtferkKbc",
+              "url": "https://www.youtube.com/watch?v=W2wtferkKbc",
+              "boss": "Tervigon",
+              "tier": "L2",
+              "map": "Tervigon_05",
+              "archetype": "Laviscus",
+              "damage": 1410000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Kharn",
+                "Atla"
+              ],
+              "mow": "Galatian",
+              "teamText": "Lav, Kari, Traj, Kharn, Atla, Galatian",
+              "teamKey": "Atla|Kari|Kharn|Lav|Traj",
+              "creator": "GarviLoken",
+              "publishedAt": "3/25/2026 10:49 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "W2wtferkKbc",
+            "JCMvElcmeQ4"
+          ],
+          "maxDistance": 13
+        }
+      ]
+    },
+    {
+      "tier": "U3",
+      "rarity": "Uncommon",
+      "boss": "Hive Tyrant",
+      "map": "Hive_Tyrant_04",
+      "loop": false,
+      "exactCount": 0,
+      "recommendations": [
+        {
+          "archetype": "AdMech",
+          "kind": "other-map",
+          "sample": 3,
+          "exactSample": 0,
+          "average": 1826667,
+          "minimum": 1460000,
+          "maximum": 2500000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Hive Tyrant_02",
+            "Hive Tyrant_06"
+          ],
+          "creatorCount": 3,
+          "tierCounts": {
+            "L1": 3
+          },
+          "team": {
+            "heroes": [
+              "Rho",
+              "Tan",
+              "Anu",
+              "Vit",
+              "Helb"
+            ],
+            "mow": "Reanimator",
+            "sourceVideoId": "WLcOHxY0gjA",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "WLcOHxY0gjA",
+              "url": "https://www.youtube.com/watch?v=WLcOHxY0gjA",
+              "boss": "Hive Tyrant",
+              "tier": "L1",
+              "map": "Hive Tyrant_06",
+              "archetype": "AdMech",
+              "damage": 2500000,
+              "heroes": [
+                "Rho",
+                "Tan",
+                "Anu",
+                "Vit",
+                "Helb"
+              ],
+              "mow": "Reanimator",
+              "teamText": "Rho, Tan, Anu, Vit, Helb, Reanimator",
+              "teamKey": "Anu|Helb|Rho|Tan|Vit",
+              "creator": "Mawg",
+              "publishedAt": "9/9/2026 9:20 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "WLcOHxY0gjA",
+            "KqyEIJ386Ok",
+            "I6TE1SviXrw"
+          ],
+          "maxDistance": 11
+        },
+        {
+          "archetype": "Battlesuits",
+          "kind": "other-map",
+          "sample": 3,
+          "exactSample": 0,
+          "average": 1780000,
+          "minimum": 1400000,
+          "maximum": 2340000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Hive Tyrant_06"
+          ],
+          "creatorCount": 1,
+          "tierCounts": {
+            "L1": 3
+          },
+          "team": {
+            "heroes": [
+              "Farsight",
+              "Revas",
+              "Actus",
+              "Darkstrider",
+              "Lhykis"
+            ],
+            "mow": "PBC",
+            "sourceVideoId": "phwXsxbhmbY",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "phwXsxbhmbY",
+              "url": "https://www.youtube.com/watch?v=phwXsxbhmbY",
+              "boss": "Hive Tyrant",
+              "tier": "L1",
+              "map": "Hive Tyrant_06",
+              "archetype": "Battlesuits",
+              "damage": 2340000,
+              "heroes": [
+                "Farsight",
+                "Revas",
+                "Actus",
+                "Darkstrider",
+                "Lhykis"
+              ],
+              "mow": "PBC",
+              "teamText": "Farsight, Revas, Actus, Darkstrider, Lhykis, PBC",
+              "teamKey": "Actus|Darkstrider|Farsight|Lhykis|Revas",
+              "creator": "JurassicKyle",
+              "publishedAt": "9/10/2026 2:16 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "phwXsxbhmbY",
+            "04-7MH1xYn4",
+            "XH-9HkhkszE"
+          ],
+          "maxDistance": 11
+        },
+        {
+          "archetype": "Laviscus",
+          "kind": "other-map",
+          "sample": 9,
+          "exactSample": 0,
+          "average": 1582222,
+          "minimum": 1300000,
+          "maximum": 1940000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Hive Tyrant_02",
+            "Hive Tyrant_06"
+          ],
+          "creatorCount": 8,
+          "tierCounts": {
+            "L1": 9
+          },
+          "team": {
+            "heroes": [
+              "Lav",
+              "Kari",
+              "Traj",
+              "Boss",
+              "Atla"
+            ],
+            "mow": "Galatian",
+            "sourceVideoId": "D6T29ec9uWI",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "D6T29ec9uWI",
+              "url": "https://www.youtube.com/watch?v=D6T29ec9uWI",
+              "boss": "Hive Tyrant",
+              "tier": "L1",
+              "map": "Hive Tyrant_06",
+              "archetype": "Laviscus",
+              "damage": 1940000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Atla"
+              ],
+              "mow": "Galatian",
+              "teamText": "Lav, Kari, Traj, Boss, Atla, Galatian",
+              "teamKey": "Atla|Boss|Kari|Lav|Traj",
+              "creator": "Painhawk",
+              "publishedAt": "3/30/2026 3:09 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "D6T29ec9uWI",
+            "yPTRQk8zkA8",
+            "KjAoKhrBt04",
+            "PRufHoz5RTU",
+            "NlqRSI55pzs",
+            "PKEoidz8_18",
+            "r7CmIHmwIuE",
+            "CXtgcZ8yfcw",
+            "sdUcPF5EiJE"
+          ],
+          "maxDistance": 11
+        }
+      ]
+    },
+    {
+      "tier": "U4",
+      "rarity": "Uncommon",
+      "boss": "Screamer",
+      "map": "Screamer_01",
+      "loop": false,
+      "exactCount": 0,
+      "recommendations": [
+        {
+          "archetype": "AdMech",
+          "kind": "distant-tier",
+          "sample": 3,
+          "exactSample": 0,
+          "average": 2672333,
+          "minimum": 2067000,
+          "maximum": 3600000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Screamer_01"
+          ],
+          "creatorCount": 3,
+          "tierCounts": {
+            "L1": 3
+          },
+          "team": {
+            "heroes": [
+              "Rho",
+              "Tan",
+              "Anu",
+              "Vit",
+              "Ammuk"
+            ],
+            "mow": "Reanimator",
+            "sourceVideoId": "0HEHAo7wk-Q",
+            "sample": 2
+          },
+          "examples": [
+            {
+              "videoId": "0HEHAo7wk-Q",
+              "url": "https://www.youtube.com/watch?v=0HEHAo7wk-Q",
+              "boss": "Screamer",
+              "tier": "L1",
+              "map": "Screamer_01",
+              "archetype": "AdMech",
+              "damage": 3600000,
+              "heroes": [
+                "Rho",
+                "Tan",
+                "Anu",
+                "Vit",
+                "Ammuk"
+              ],
+              "mow": "Reanimator",
+              "teamText": "Rho, Tan, Anu, Vit, Ammuk, Reanimator",
+              "teamKey": "Ammuk|Anu|Rho|Tan|Vit",
+              "creator": "BuretRD",
+              "publishedAt": "7/28/2026 6:59 AM"
+            },
+            {
+              "videoId": "n77jUc_PmpI",
+              "url": "https://www.youtube.com/watch?v=n77jUc_PmpI",
+              "boss": "Screamer",
+              "tier": "L1",
+              "map": "Screamer_01",
+              "archetype": "AdMech",
+              "damage": 2350000,
+              "heroes": [
+                "Rho",
+                "Tan",
+                "Anu",
+                "Vit",
+                "Ammuk"
+              ],
+              "mow": "Reanimator",
+              "teamText": "Rho, Tan, Anu, Vit, Ammuk, Reanimator",
+              "teamKey": "Ammuk|Anu|Rho|Tan|Vit",
+              "creator": "Lyell",
+              "publishedAt": "8/12/2026 10:07 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "0HEHAo7wk-Q",
+            "n77jUc_PmpI",
+            "Hzq0OY-ywr4"
+          ],
+          "maxDistance": 10
+        },
+        {
+          "archetype": "Laviscus",
+          "kind": "distant-tier",
+          "sample": 4,
+          "exactSample": 0,
+          "average": 2212500,
+          "minimum": 1780000,
+          "maximum": 2870000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Screamer_01"
+          ],
+          "creatorCount": 4,
+          "tierCounts": {
+            "L1": 4
+          },
+          "team": {
+            "heroes": [
+              "Lav",
+              "Kari",
+              "Traj",
+              "Boss",
+              "Aesoth"
+            ],
+            "mow": "PBC",
+            "sourceVideoId": "b_SdxyJBPEs",
+            "sample": 4
+          },
+          "examples": [
+            {
+              "videoId": "b_SdxyJBPEs",
+              "url": "https://www.youtube.com/watch?v=b_SdxyJBPEs",
+              "boss": "Screamer",
+              "tier": "L1",
+              "map": "Screamer_01",
+              "archetype": "Laviscus",
+              "damage": 2870000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Aesoth"
+              ],
+              "mow": "PBC",
+              "teamText": "Lav, Kari, Traj, Boss, Aesoth, PBC",
+              "teamKey": "Aesoth|Boss|Kari|Lav|Traj",
+              "creator": "Mawg",
+              "publishedAt": "8/12/2026 3:15 PM"
+            },
+            {
+              "videoId": "hKsfCeNedn4",
+              "url": "https://www.youtube.com/watch?v=hKsfCeNedn4",
+              "boss": "Screamer",
+              "tier": "L1",
+              "map": "Screamer_01",
+              "archetype": "Laviscus",
+              "damage": 2400000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Aesoth"
+              ],
+              "mow": "PBC",
+              "teamText": "Lav, Kari, Traj, Boss, Aesoth, PBC",
+              "teamKey": "Aesoth|Boss|Kari|Lav|Traj",
+              "creator": "WongsKing",
+              "publishedAt": "8/16/2026 12:34 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "b_SdxyJBPEs",
+            "hKsfCeNedn4",
+            "Tv79R2dlQPQ",
+            "y8_r2QTxYc8"
+          ],
+          "maxDistance": 10
+        },
+        {
+          "archetype": "Battlesuits",
+          "kind": "distant-tier",
+          "sample": 1,
+          "exactSample": 0,
+          "average": 2100000,
+          "minimum": 2100000,
+          "maximum": 2100000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Screamer_01"
+          ],
+          "creatorCount": 1,
+          "tierCounts": {
+            "L1": 1
+          },
+          "team": {
+            "heroes": [
+              "Farsight",
+              "Revas",
+              "Actus",
+              "Darkstrider",
+              "Eldy"
+            ],
+            "mow": "PBC",
+            "sourceVideoId": "YOga6EexzN4",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "YOga6EexzN4",
+              "url": "https://www.youtube.com/watch?v=YOga6EexzN4",
+              "boss": "Screamer",
+              "tier": "L1",
+              "map": "Screamer_01",
+              "archetype": "Battlesuits",
+              "damage": 2100000,
+              "heroes": [
+                "Farsight",
+                "Revas",
+                "Actus",
+                "Darkstrider",
+                "Eldy"
+              ],
+              "mow": "PBC",
+              "teamText": "Farsight, Revas, Actus, Darkstrider, Eldy, PBC",
+              "teamKey": "Actus|Darkstrider|Eldy|Farsight|Revas",
+              "creator": "JurassicKyle",
+              "publishedAt": "8/13/2026 12:17 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "YOga6EexzN4"
+          ],
+          "maxDistance": 10
+        }
+      ]
+    },
+    {
+      "tier": "R1",
+      "rarity": "Rare",
+      "boss": "Riptide",
+      "map": "Riptide_03",
+      "loop": false,
+      "exactCount": 0,
+      "recommendations": [
+        {
+          "archetype": "AdMech",
+          "kind": "distant-tier",
+          "sample": 6,
+          "exactSample": 0,
+          "average": 1440295,
+          "minimum": 1100000,
+          "maximum": 2128023,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Riptide_03"
+          ],
+          "creatorCount": 5,
+          "tierCounts": {
+            "L1": 6
+          },
+          "team": {
+            "heroes": [
+              "Rho",
+              "Tan",
+              "Anu",
+              "Vit",
+              "Ammuk"
+            ],
+            "mow": "Reanimator",
+            "sourceVideoId": "JJe2DQJG1oA",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "JJe2DQJG1oA",
+              "url": "https://www.youtube.com/watch?v=JJe2DQJG1oA",
+              "boss": "Riptide",
+              "tier": "L1",
+              "map": "Riptide_03",
+              "archetype": "AdMech",
+              "damage": 2128023,
+              "heroes": [
+                "Rho",
+                "Tan",
+                "Anu",
+                "Vit",
+                "Ammuk"
+              ],
+              "mow": "Reanimator",
+              "teamText": "Rho, Tan, Anu, Vit, Ammuk, Reanimator",
+              "teamKey": "Ammuk|Anu|Rho|Tan|Vit",
+              "creator": "Malikyth",
+              "publishedAt": "10/12/2026 3:36 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "JJe2DQJG1oA",
+            "HnahjSFBR1k",
+            "REGZiCh0NCk",
+            "oGhbtHk-ZAA",
+            "kNaVZNdz4Mc",
+            "o7LuTi-xpf8"
+          ],
+          "maxDistance": 9
+        },
+        {
+          "archetype": "Laviscus",
+          "kind": "distant-tier",
+          "sample": 3,
+          "exactSample": 0,
+          "average": 1104333,
+          "minimum": 810000,
+          "maximum": 1370000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Riptide_03"
+          ],
+          "creatorCount": 2,
+          "tierCounts": {
+            "L1": 3
+          },
+          "team": {
+            "heroes": [
+              "Lav",
+              "Kari",
+              "Traj",
+              "Boss",
+              "Aesoth"
+            ],
+            "mow": "Biovore",
+            "sourceVideoId": "PtyaTWSy0l4",
+            "sample": 3
+          },
+          "examples": [
+            {
+              "videoId": "PtyaTWSy0l4",
+              "url": "https://www.youtube.com/watch?v=PtyaTWSy0l4",
+              "boss": "Riptide",
+              "tier": "L1",
+              "map": "Riptide_03",
+              "archetype": "Laviscus",
+              "damage": 1370000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Aesoth"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Boss, Aesoth, Biovore",
+              "teamKey": "Aesoth|Boss|Kari|Lav|Traj",
+              "creator": "Loknar",
+              "publishedAt": "10/7/2026 5:41 PM"
+            },
+            {
+              "videoId": "n8oxoinyXWU",
+              "url": "https://www.youtube.com/watch?v=n8oxoinyXWU",
+              "boss": "Riptide",
+              "tier": "L1",
+              "map": "Riptide_03",
+              "archetype": "Laviscus",
+              "damage": 1133000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Aesoth"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Boss, Aesoth, Biovore",
+              "teamKey": "Aesoth|Boss|Kari|Lav|Traj",
+              "creator": "Primarch Samrat",
+              "publishedAt": "10/7/2026 6:28 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "PtyaTWSy0l4",
+            "n8oxoinyXWU",
+            "ZIJIPmigRLg"
+          ],
+          "maxDistance": 9
+        },
+        {
+          "archetype": "Neuro",
+          "kind": "distant-tier",
+          "sample": 2,
+          "exactSample": 0,
+          "average": 1180000,
+          "minimum": 1150000,
+          "maximum": 1210000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Riptide_03"
+          ],
+          "creatorCount": 2,
+          "tierCounts": {
+            "L1": 2
+          },
+          "team": {
+            "heroes": [
+              "Neuro",
+              "Abrax",
+              "Ahri",
+              "Abaddon",
+              "Archi"
+            ],
+            "mow": "Zkar",
+            "sourceVideoId": "3qgSv-Zn768",
+            "sample": 2
+          },
+          "examples": [
+            {
+              "videoId": "3qgSv-Zn768",
+              "url": "https://www.youtube.com/watch?v=3qgSv-Zn768",
+              "boss": "Riptide",
+              "tier": "L1",
+              "map": "Riptide_03",
+              "archetype": "Neuro",
+              "damage": 1210000,
+              "heroes": [
+                "Neuro",
+                "Abrax",
+                "Ahri",
+                "Abaddon",
+                "Archi"
+              ],
+              "mow": "Zkar",
+              "teamText": "Neuro, Abrax, Ahri, Abaddon, Archi, Zkar",
+              "teamKey": "Abaddon|Abrax|Ahri|Archi|Neuro",
+              "creator": "Mawg",
+              "publishedAt": "8/26/2026 8:45 AM"
+            },
+            {
+              "videoId": "Q1FQXn_4_KM",
+              "url": "https://www.youtube.com/watch?v=Q1FQXn_4_KM",
+              "boss": "Riptide",
+              "tier": "L1",
+              "map": "Riptide_03",
+              "archetype": "Neuro",
+              "damage": 1150000,
+              "heroes": [
+                "Neuro",
+                "Abrax",
+                "Ahri",
+                "Abaddon",
+                "Archi"
+              ],
+              "mow": "Zkar",
+              "teamText": "Neuro, Abrax, Ahri, Abaddon, Archi, Zkar",
+              "teamKey": "Abaddon|Abrax|Ahri|Archi|Neuro",
+              "creator": "Peste",
+              "publishedAt": "8/26/2026 6:15 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "3qgSv-Zn768",
+            "Q1FQXn_4_KM"
+          ],
+          "maxDistance": 9
+        }
+      ]
+    },
+    {
+      "tier": "R2",
+      "rarity": "Rare",
+      "boss": "Cawl",
+      "map": "Cawl_02",
+      "loop": false,
+      "exactCount": 0,
+      "recommendations": [
+        {
+          "archetype": "Laviscus",
+          "kind": "distant-tier",
+          "sample": 5,
+          "exactSample": 0,
+          "average": 1135000,
+          "minimum": 885000,
+          "maximum": 1400000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Cawl_02"
+          ],
+          "creatorCount": 4,
+          "tierCounts": {
+            "L1": 5
+          },
+          "team": {
+            "heroes": [
+              "Lav",
+              "Kari",
+              "Traj",
+              "Kharn",
+              "Dante"
+            ],
+            "mow": "Biovore",
+            "sourceVideoId": "zjx4MbPxvcM",
+            "sample": 4
+          },
+          "examples": [
+            {
+              "videoId": "zjx4MbPxvcM",
+              "url": "https://www.youtube.com/watch?v=zjx4MbPxvcM",
+              "boss": "Cawl",
+              "tier": "L1",
+              "map": "Cawl_02",
+              "archetype": "Laviscus",
+              "damage": 1400000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Kharn",
+                "Dante"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Kharn, Dante, Biovore",
+              "teamKey": "Dante|Kari|Kharn|Lav|Traj",
+              "creator": "Ulf",
+              "publishedAt": "4/22/2026 11:01 AM"
+            },
+            {
+              "videoId": "lYzWvJs47m4",
+              "url": "https://www.youtube.com/watch?v=lYzWvJs47m4",
+              "boss": "Cawl",
+              "tier": "L1",
+              "map": "Cawl_02",
+              "archetype": "Laviscus",
+              "damage": 1200000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Kharn",
+                "Dante"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Kharn, Dante, Biovore",
+              "teamKey": "Dante|Kari|Kharn|Lav|Traj",
+              "creator": "Kitty Bebop",
+              "publishedAt": "5/4/2026 9:37 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "zjx4MbPxvcM",
+            "lYzWvJs47m4",
+            "fycU2EkMVJo",
+            "OGX7UZ2HbI4",
+            "J8VnVaj_C9g"
+          ],
+          "maxDistance": 8
+        },
+        {
+          "archetype": "Custodes",
+          "kind": "distant-tier",
+          "sample": 1,
+          "exactSample": 0,
+          "average": 1109000,
+          "minimum": 1109000,
+          "maximum": 1109000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Cawl_02"
+          ],
+          "creatorCount": 1,
+          "tierCounts": {
+            "L1": 1
+          },
+          "team": {
+            "heroes": [
+              "Kari",
+              "Traj",
+              "Kharn",
+              "Rag",
+              "Dante"
+            ],
+            "mow": "Biovore",
+            "sourceVideoId": "sxonG8GaV1w",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "sxonG8GaV1w",
+              "url": "https://www.youtube.com/watch?v=sxonG8GaV1w",
+              "boss": "Cawl",
+              "tier": "L1",
+              "map": "Cawl_02",
+              "archetype": "Custodes",
+              "damage": 1109000,
+              "heroes": [
+                "Kari",
+                "Traj",
+                "Kharn",
+                "Rag",
+                "Dante"
+              ],
+              "mow": "Biovore",
+              "teamText": "Kari, Traj, Kharn, Rag, Dante, Biovore",
+              "teamKey": "Dante|Kari|Kharn|Rag|Traj",
+              "creator": "BuretRD",
+              "publishedAt": "4/22/2026 11:17 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "sxonG8GaV1w"
+          ],
+          "maxDistance": 8
+        },
+        {
+          "archetype": "Neuro",
+          "kind": "distant-tier",
+          "sample": 1,
+          "exactSample": 0,
+          "average": 1100000,
+          "minimum": 1100000,
+          "maximum": 1100000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Cawl_02"
+          ],
+          "creatorCount": 1,
+          "tierCounts": {
+            "L1": 1
+          },
+          "team": {
+            "heroes": [
+              "Neuro",
+              "Abrax",
+              "Ahri",
+              "Abaddon",
+              "Archi"
+            ],
+            "mow": "Zkar",
+            "sourceVideoId": "6lHOzCTbm4w",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "6lHOzCTbm4w",
+              "url": "https://www.youtube.com/watch?v=6lHOzCTbm4w",
+              "boss": "Cawl",
+              "tier": "L1",
+              "map": "Cawl_02",
+              "archetype": "Neuro",
+              "damage": 1100000,
+              "heroes": [
+                "Neuro",
+                "Abrax",
+                "Ahri",
+                "Abaddon",
+                "Archi"
+              ],
+              "mow": "Zkar",
+              "teamText": "Neuro, Abrax, Ahri, Abaddon, Archi, Zkar",
+              "teamKey": "Abaddon|Abrax|Ahri|Archi|Neuro",
+              "creator": "Stringer de Los Redimidos",
+              "publishedAt": "4/22/2026 9:57 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "6lHOzCTbm4w"
+          ],
+          "maxDistance": 8
+        }
+      ]
+    },
+    {
+      "tier": "R3",
+      "rarity": "Rare",
+      "boss": "Ghaz",
+      "map": "Ghaz_02",
+      "loop": false,
+      "exactCount": 0,
+      "recommendations": [
+        {
+          "archetype": "Battlesuits",
+          "kind": "distant-tier",
+          "sample": 6,
+          "exactSample": 0,
+          "average": 1509167,
+          "minimum": 995000,
+          "maximum": 2000000,
+          "tiers": [
+            "L3"
+          ],
+          "maps": [
+            "Ghaz_02"
+          ],
+          "creatorCount": 5,
+          "tierCounts": {
+            "L3": 6
+          },
+          "team": {
+            "heroes": [
+              "Farsight",
+              "Revas",
+              "Actus",
+              "Darkstrider",
+              "Eldy"
+            ],
+            "mow": "PBC",
+            "sourceVideoId": "UQ7pOzF1ZU8",
+            "sample": 6
+          },
+          "examples": [
+            {
+              "videoId": "UQ7pOzF1ZU8",
+              "url": "https://www.youtube.com/watch?v=UQ7pOzF1ZU8",
+              "boss": "Ghaz",
+              "tier": "L3",
+              "map": "Ghaz_02",
+              "archetype": "Battlesuits",
+              "damage": 2000000,
+              "heroes": [
+                "Farsight",
+                "Revas",
+                "Actus",
+                "Darkstrider",
+                "Eldy"
+              ],
+              "mow": "PBC",
+              "teamText": "Farsight, Revas, Actus, Darkstrider, Eldy, PBC",
+              "teamKey": "Actus|Darkstrider|Eldy|Farsight|Revas",
+              "creator": "Mawg",
+              "publishedAt": "7/29/2026 10:28 AM"
+            },
+            {
+              "videoId": "ExInOMFKyd8",
+              "url": "https://www.youtube.com/watch?v=ExInOMFKyd8",
+              "boss": "Ghaz",
+              "tier": "L3",
+              "map": "Ghaz_02",
+              "archetype": "Battlesuits",
+              "damage": 1930000,
+              "heroes": [
+                "Farsight",
+                "Revas",
+                "Actus",
+                "Darkstrider",
+                "Eldy"
+              ],
+              "mow": "PBC",
+              "teamText": "Farsight, Revas, Actus, Darkstrider, Eldy, PBC",
+              "teamKey": "Actus|Darkstrider|Eldy|Farsight|Revas",
+              "creator": "2MuchPie",
+              "publishedAt": "7/30/2026 11:21 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "UQ7pOzF1ZU8",
+            "ExInOMFKyd8",
+            "_p35klKUlCo",
+            "i1YgoVnKY0c",
+            "739qA__leOU",
+            "IEcw0Pqoqts"
+          ],
+          "maxDistance": 9
+        },
+        {
+          "archetype": "Laviscus",
+          "kind": "distant-tier",
+          "sample": 10,
+          "exactSample": 0,
+          "average": 1482700,
+          "minimum": 1150000,
+          "maximum": 2100000,
+          "tiers": [
+            "L3"
+          ],
+          "maps": [
+            "Ghaz_02"
+          ],
+          "creatorCount": 8,
+          "tierCounts": {
+            "L3": 10
+          },
+          "team": {
+            "heroes": [
+              "Lav",
+              "Kari",
+              "Traj",
+              "Aesoth",
+              "Vit"
+            ],
+            "mow": "Biovore",
+            "sourceVideoId": "_McXHUisI4w",
+            "sample": 2
+          },
+          "examples": [
+            {
+              "videoId": "_McXHUisI4w",
+              "url": "https://www.youtube.com/watch?v=_McXHUisI4w",
+              "boss": "Ghaz",
+              "tier": "L3",
+              "map": "Ghaz_02",
+              "archetype": "Laviscus",
+              "damage": 2100000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Aesoth",
+                "Vit"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Aesoth, Vit, Biovore",
+              "teamKey": "Aesoth|Kari|Lav|Traj|Vit",
+              "creator": "Jordan",
+              "publishedAt": "8/2/2026 4:14 PM"
+            },
+            {
+              "videoId": "jzbrjD0Xej0",
+              "url": "https://www.youtube.com/watch?v=jzbrjD0Xej0",
+              "boss": "Ghaz",
+              "tier": "L3",
+              "map": "Ghaz_02",
+              "archetype": "Laviscus",
+              "damage": 1977000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Aesoth",
+                "Vit"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Aesoth, Vit, Biovore",
+              "teamKey": "Aesoth|Kari|Lav|Traj|Vit",
+              "creator": "Baldrick",
+              "publishedAt": "8/1/2026 1:44 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "_McXHUisI4w",
+            "jzbrjD0Xej0",
+            "7PpePYE6beo",
+            "b7EbFQ6kLCs",
+            "kuOU7gpXJW4",
+            "w5Hu9XiYX1Q",
+            "MV837QmdmDc",
+            "D9D0qGassao",
+            "7YGFJmme9MM",
+            "g-c2x4l1bf4"
+          ],
+          "maxDistance": 9
+        },
+        {
+          "archetype": "Custodes",
+          "kind": "distant-tier",
+          "sample": 1,
+          "exactSample": 0,
+          "average": 1000000,
+          "minimum": 1000000,
+          "maximum": 1000000,
+          "tiers": [
+            "L2"
+          ],
+          "maps": [
+            "Ghaz_02"
+          ],
+          "creatorCount": 1,
+          "tierCounts": {
+            "L2": 1
+          },
+          "team": {
+            "heroes": [
+              "Kari",
+              "Traj",
+              "Kharn",
+              "Rag",
+              "Dante"
+            ],
+            "mow": "Galatian",
+            "sourceVideoId": "wQHjfHO5Odo",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "wQHjfHO5Odo",
+              "url": "https://www.youtube.com/watch?v=wQHjfHO5Odo",
+              "boss": "Ghaz",
+              "tier": "L2",
+              "map": "Ghaz_02",
+              "archetype": "Custodes",
+              "damage": 1000000,
+              "heroes": [
+                "Kari",
+                "Traj",
+                "Kharn",
+                "Rag",
+                "Dante"
+              ],
+              "mow": "Galatian",
+              "teamText": "Kari, Traj, Kharn, Rag, Dante, Galatian",
+              "teamKey": "Dante|Kari|Kharn|Rag|Traj",
+              "creator": "ge0desic",
+              "publishedAt": "2/4/2026 5:04 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "wQHjfHO5Odo"
+          ],
+          "maxDistance": 8
+        }
+      ]
+    },
+    {
+      "tier": "R4",
+      "rarity": "Rare",
+      "boss": "Avatar",
+      "map": "Avatar_01",
+      "loop": false,
+      "exactCount": 0,
+      "recommendations": [
+        {
+          "archetype": "Laviscus",
+          "kind": "other-map",
+          "sample": 8,
+          "exactSample": 0,
+          "average": 1927750,
+          "minimum": 1050000,
+          "maximum": 2409000,
+          "tiers": [
+            "L2"
+          ],
+          "maps": [
+            "Avatar_05"
+          ],
+          "creatorCount": 6,
+          "tierCounts": {
+            "L2": 8
+          },
+          "team": {
+            "heroes": [
+              "Lav",
+              "Kari",
+              "Traj",
+              "Boss",
+              "Aesoth"
+            ],
+            "mow": "Biovore",
+            "sourceVideoId": "JT6lJe_WPmY",
+            "sample": 4
+          },
+          "examples": [
+            {
+              "videoId": "JT6lJe_WPmY",
+              "url": "https://www.youtube.com/watch?v=JT6lJe_WPmY",
+              "boss": "Avatar",
+              "tier": "L2",
+              "map": "Avatar_05",
+              "archetype": "Laviscus",
+              "damage": 2409000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Aesoth"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Boss, Aesoth, Biovore",
+              "teamKey": "Aesoth|Boss|Kari|Lav|Traj",
+              "creator": "Baldrick",
+              "publishedAt": "8/7/2026 7:27 PM"
+            },
+            {
+              "videoId": "C791jx7Zw2I",
+              "url": "https://www.youtube.com/watch?v=C791jx7Zw2I",
+              "boss": "Avatar",
+              "tier": "L2",
+              "map": "Avatar_05",
+              "archetype": "Laviscus",
+              "damage": 2260000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Aesoth"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Boss, Aesoth, Biovore",
+              "teamKey": "Aesoth|Boss|Kari|Lav|Traj",
+              "creator": "Mawg",
+              "publishedAt": "7/29/2026 10:27 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "JT6lJe_WPmY",
+            "Z3v6ZWPfi64",
+            "C791jx7Zw2I",
+            "9Lz_sdxPxgg",
+            "DtmAeO2JEt8",
+            "TQm3nUX2Pko",
+            "qcBaHl4qvyw",
+            "wH_RRapPzYM"
+          ],
+          "maxDistance": 7
+        },
+        {
+          "archetype": "Custodes",
+          "kind": "other-map",
+          "sample": 8,
+          "exactSample": 0,
+          "average": 1036750,
+          "minimum": 944000,
+          "maximum": 1160000,
+          "tiers": [
+            "L3"
+          ],
+          "maps": [
+            "Avatar_02",
+            "Avatar_03"
+          ],
+          "creatorCount": 5,
+          "tierCounts": {
+            "L3": 8
+          },
+          "team": {
+            "heroes": [
+              "Kari",
+              "Traj",
+              "Kharn",
+              "Rag",
+              "Dante"
+            ],
+            "mow": "Galatian",
+            "sourceVideoId": "t8DrHhk8zHQ",
+            "sample": 8
+          },
+          "examples": [
+            {
+              "videoId": "t8DrHhk8zHQ",
+              "url": "https://www.youtube.com/watch?v=t8DrHhk8zHQ",
+              "boss": "Avatar",
+              "tier": "L3",
+              "map": "Avatar_03",
+              "archetype": "Custodes",
+              "damage": 1160000,
+              "heroes": [
+                "Kari",
+                "Traj",
+                "Kharn",
+                "Rag",
+                "Dante"
+              ],
+              "mow": "Galatian",
+              "teamText": "Kari, Traj, Kharn, Rag, Dante, Galatian",
+              "teamKey": "Dante|Kari|Kharn|Rag|Traj",
+              "creator": "ge0desic",
+              "publishedAt": "2/4/2026 3:29 PM"
+            },
+            {
+              "videoId": "utL-9l97wXY",
+              "url": "https://www.youtube.com/watch?v=utL-9l97wXY",
+              "boss": "Avatar",
+              "tier": "L3",
+              "map": "Avatar_03",
+              "archetype": "Custodes",
+              "damage": 1110000,
+              "heroes": [
+                "Kari",
+                "Traj",
+                "Kharn",
+                "Rag",
+                "Dante"
+              ],
+              "mow": "Galatian",
+              "teamText": "Kari, Traj, Kharn, Rag, Dante, Galatian",
+              "teamKey": "Dante|Kari|Kharn|Rag|Traj",
+              "creator": "Stringer de Los Redimidos",
+              "publishedAt": "2/9/2026 7:02 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "t8DrHhk8zHQ",
+            "utL-9l97wXY",
+            "epXdTo3yJmA",
+            "4ovNJ01Lv5w",
+            "4QKg0CggnfY",
+            "xVXmKG1l8BY",
+            "w-0Xh2HK6aE",
+            "jK9Y6HnWjsY"
+          ],
+          "maxDistance": 8
+        },
+        {
+          "archetype": "Battlesuits",
+          "kind": "other-map",
+          "sample": 1,
+          "exactSample": 0,
+          "average": 1730000,
+          "minimum": 1730000,
+          "maximum": 1730000,
+          "tiers": [
+            "L2"
+          ],
+          "maps": [
+            "Avatar_05"
+          ],
+          "creatorCount": 1,
+          "tierCounts": {
+            "L2": 1
+          },
+          "team": {
+            "heroes": [
+              "Farsight",
+              "Revas",
+              "Actus",
+              "Darkstrider",
+              "Eldy"
+            ],
+            "mow": "PBC",
+            "sourceVideoId": "wrJpxN0VexI",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "wrJpxN0VexI",
+              "url": "https://www.youtube.com/watch?v=wrJpxN0VexI",
+              "boss": "Avatar",
+              "tier": "L2",
+              "map": "Avatar_05",
+              "archetype": "Battlesuits",
+              "damage": 1730000,
+              "heroes": [
+                "Farsight",
+                "Revas",
+                "Actus",
+                "Darkstrider",
+                "Eldy"
+              ],
+              "mow": "PBC",
+              "teamText": "Farsight, Revas, Actus, Darkstrider, Eldy, PBC",
+              "teamKey": "Actus|Darkstrider|Eldy|Farsight|Revas",
+              "creator": "JurassicKyle",
+              "publishedAt": "7/30/2026 7:03 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "wrJpxN0VexI"
+          ],
+          "maxDistance": 7
+        }
+      ]
+    },
+    {
+      "tier": "E1",
+      "rarity": "Epic",
+      "boss": "Screamer",
+      "map": "Screamer_03",
+      "loop": false,
+      "exactCount": 0,
+      "recommendations": [
+        {
+          "archetype": "AdMech",
+          "kind": "distant-tier",
+          "sample": 11,
+          "exactSample": 0,
+          "average": 2156364,
+          "minimum": 1300000,
+          "maximum": 3200000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Screamer_03"
+          ],
+          "creatorCount": 7,
+          "tierCounts": {
+            "L1": 11
+          },
+          "team": {
+            "heroes": [
+              "Rho",
+              "Tan",
+              "Actus",
+              "Vit",
+              "Ammuk"
+            ],
+            "mow": "Reanimator",
+            "sourceVideoId": "vATL6B1RExA",
+            "sample": 6
+          },
+          "examples": [
+            {
+              "videoId": "vATL6B1RExA",
+              "url": "https://www.youtube.com/watch?v=vATL6B1RExA",
+              "boss": "Screamer",
+              "tier": "L1",
+              "map": "Screamer_03",
+              "archetype": "AdMech",
+              "damage": 3200000,
+              "heroes": [
+                "Rho",
+                "Tan",
+                "Actus",
+                "Vit",
+                "Ammuk"
+              ],
+              "mow": "Reanimator",
+              "teamText": "Rho, Tan, Actus, Vit, Ammuk, Reanimator",
+              "teamKey": "Actus|Ammuk|Rho|Tan|Vit",
+              "creator": "BuretRD",
+              "publishedAt": "6/9/2026 6:40 PM"
+            },
+            {
+              "videoId": "CNLZt8TyNfQ",
+              "url": "https://www.youtube.com/watch?v=CNLZt8TyNfQ",
+              "boss": "Screamer",
+              "tier": "L1",
+              "map": "Screamer_03",
+              "archetype": "AdMech",
+              "damage": 2550000,
+              "heroes": [
+                "Rho",
+                "Tan",
+                "Actus",
+                "Vit",
+                "Ammuk"
+              ],
+              "mow": "Reanimator",
+              "teamText": "Rho, Tan, Actus, Vit, Ammuk, Reanimator",
+              "teamKey": "Actus|Ammuk|Rho|Tan|Vit",
+              "creator": "Yagyuu",
+              "publishedAt": "6/18/2026 6:07 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "vATL6B1RExA",
+            "CNLZt8TyNfQ",
+            "Gf__j0mwL50",
+            "7O-tMUwsBS0",
+            "bvqRKZkOsCs",
+            "zNoL_YsZCXM",
+            "xh2Uly-SOR0",
+            "kX3ncIq8hIs",
+            "EqtTKJAblGY",
+            "XNBmY0QT2QY",
+            "xmHBrAXkcEA"
+          ],
+          "maxDistance": 5
+        },
+        {
+          "archetype": "Laviscus",
+          "kind": "distant-tier",
+          "sample": 6,
+          "exactSample": 0,
+          "average": 1840000,
+          "minimum": 1400000,
+          "maximum": 2680000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Screamer_03"
+          ],
+          "creatorCount": 6,
+          "tierCounts": {
+            "L1": 6
+          },
+          "team": {
+            "heroes": [
+              "Lav",
+              "Kari",
+              "Traj",
+              "Boss",
+              "Aesoth"
+            ],
+            "mow": "PBC",
+            "sourceVideoId": "0w8R1cLKUWA",
+            "sample": 4
+          },
+          "examples": [
+            {
+              "videoId": "0w8R1cLKUWA",
+              "url": "https://www.youtube.com/watch?v=0w8R1cLKUWA",
+              "boss": "Screamer",
+              "tier": "L1",
+              "map": "Screamer_03",
+              "archetype": "Laviscus",
+              "damage": 2680000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Aesoth"
+              ],
+              "mow": "PBC",
+              "teamText": "Lav, Kari, Traj, Boss, Aesoth, PBC",
+              "teamKey": "Aesoth|Boss|Kari|Lav|Traj",
+              "creator": "Baldrick",
+              "publishedAt": "11/4/2026 6:29 AM"
+            },
+            {
+              "videoId": "UeLI_8LDGAs",
+              "url": "https://www.youtube.com/watch?v=UeLI_8LDGAs",
+              "boss": "Screamer",
+              "tier": "L1",
+              "map": "Screamer_03",
+              "archetype": "Laviscus",
+              "damage": 2400000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Aesoth"
+              ],
+              "mow": "PBC",
+              "teamText": "Lav, Kari, Traj, Boss, Aesoth, PBC",
+              "teamKey": "Aesoth|Boss|Kari|Lav|Traj",
+              "creator": "GarviLoken",
+              "publishedAt": "6/17/2026 10:23 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "0w8R1cLKUWA",
+            "UeLI_8LDGAs",
+            "H6b3ofcOSTI",
+            "31w1vaSuZ0I",
+            "9ZIxkQKf2jo",
+            "k_F_Jwsx90Q"
+          ],
+          "maxDistance": 5
+        },
+        {
+          "archetype": "Battlesuits",
+          "kind": "distant-tier",
+          "sample": 3,
+          "exactSample": 0,
+          "average": 1770000,
+          "minimum": 1400000,
+          "maximum": 2230000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Screamer_03"
+          ],
+          "creatorCount": 1,
+          "tierCounts": {
+            "L1": 3
+          },
+          "team": {
+            "heroes": [
+              "Farsight",
+              "Revas",
+              "Actus",
+              "Darkstrider",
+              "Lhykis"
+            ],
+            "mow": "PBC",
+            "sourceVideoId": "O5p_dKN6L4M",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "O5p_dKN6L4M",
+              "url": "https://www.youtube.com/watch?v=O5p_dKN6L4M",
+              "boss": "Screamer",
+              "tier": "L1",
+              "map": "Screamer_03",
+              "archetype": "Battlesuits",
+              "damage": 2230000,
+              "heroes": [
+                "Farsight",
+                "Revas",
+                "Actus",
+                "Darkstrider",
+                "Lhykis"
+              ],
+              "mow": "PBC",
+              "teamText": "Farsight, Revas, Actus, Darkstrider, Lhykis, PBC",
+              "teamKey": "Actus|Darkstrider|Farsight|Lhykis|Revas",
+              "creator": "JurassicKyle",
+              "publishedAt": "11/5/2026 12:09 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "O5p_dKN6L4M",
+            "_eN3MlQePPo",
+            "FMMTtIF2Hzo"
+          ],
+          "maxDistance": 5
+        }
+      ]
+    },
+    {
+      "tier": "E2",
+      "rarity": "Epic",
+      "boss": "Riptide",
+      "map": "Riptide_01",
+      "loop": false,
+      "exactCount": 0,
+      "recommendations": [
+        {
+          "archetype": "AdMech",
+          "kind": "distant-tier",
+          "sample": 15,
+          "exactSample": 0,
+          "average": 1331533,
+          "minimum": 876000,
+          "maximum": 1777000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Riptide_01"
+          ],
+          "creatorCount": 10,
+          "tierCounts": {
+            "L1": 15
+          },
+          "team": {
+            "heroes": [
+              "Rho",
+              "Tan",
+              "Actus",
+              "Vit",
+              "Traj"
+            ],
+            "mow": "Reanimator",
+            "sourceVideoId": "b7uGtHX4NSA",
+            "sample": 11
+          },
+          "examples": [
+            {
+              "videoId": "b7uGtHX4NSA",
+              "url": "https://www.youtube.com/watch?v=b7uGtHX4NSA",
+              "boss": "Riptide",
+              "tier": "L1",
+              "map": "Riptide_01",
+              "archetype": "AdMech",
+              "damage": 1777000,
+              "heroes": [
+                "Rho",
+                "Tan",
+                "Actus",
+                "Vit",
+                "Traj"
+              ],
+              "mow": "Reanimator",
+              "teamText": "Rho, Tan, Actus, Vit, Traj, Reanimator",
+              "teamKey": "Actus|Rho|Tan|Traj|Vit",
+              "creator": "Yagyuu",
+              "publishedAt": "7/9/2026 6:17 AM"
+            },
+            {
+              "videoId": "hjKR5GN77ic",
+              "url": "https://www.youtube.com/watch?v=hjKR5GN77ic",
+              "boss": "Riptide",
+              "tier": "L1",
+              "map": "Riptide_01",
+              "archetype": "AdMech",
+              "damage": 1500000,
+              "heroes": [
+                "Rho",
+                "Tan",
+                "Actus",
+                "Vit",
+                "Traj"
+              ],
+              "mow": "Galatian",
+              "teamText": "Rho, Tan, Actus, Vit, Traj, Galatian",
+              "teamKey": "Actus|Rho|Tan|Traj|Vit",
+              "creator": "Painhawk",
+              "publishedAt": "7/10/2026 3:54 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "b7uGtHX4NSA",
+            "-EMJ5hshW4k",
+            "k37Ca3a_SAM",
+            "hjKR5GN77ic",
+            "CemyXtub9Lg",
+            "hf9jH3tnvPE",
+            "Fu_6ms5HHtE",
+            "HozsULydwMk",
+            "cgzPZGRfyTY",
+            "al0_POMR6Cw",
+            "_3xOSaCOTP0",
+            "5frA--xoZO0",
+            "0USL-TybPT0",
+            "vQl1yHOQFTQ",
+            "uZXRVjZMP5I"
+          ],
+          "maxDistance": 4
+        },
+        {
+          "archetype": "Laviscus",
+          "kind": "distant-tier",
+          "sample": 4,
+          "exactSample": 0,
+          "average": 1260000,
+          "minimum": 1000000,
+          "maximum": 1470000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Riptide_01"
+          ],
+          "creatorCount": 4,
+          "tierCounts": {
+            "L1": 4
+          },
+          "team": {
+            "heroes": [
+              "Lav",
+              "Kari",
+              "Traj",
+              "Boss",
+              "Aesoth"
+            ],
+            "mow": "Biovore",
+            "sourceVideoId": "Mrpiynu9dMM",
+            "sample": 3
+          },
+          "examples": [
+            {
+              "videoId": "Mrpiynu9dMM",
+              "url": "https://www.youtube.com/watch?v=Mrpiynu9dMM",
+              "boss": "Riptide",
+              "tier": "L1",
+              "map": "Riptide_01",
+              "archetype": "Laviscus",
+              "damage": 1470000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Aesoth"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Boss, Aesoth, Biovore",
+              "teamKey": "Aesoth|Boss|Kari|Lav|Traj",
+              "creator": "Mawg",
+              "publishedAt": "7/1/2026 8:55 AM"
+            },
+            {
+              "videoId": "acAUmgKyTvI",
+              "url": "https://www.youtube.com/watch?v=acAUmgKyTvI",
+              "boss": "Riptide",
+              "tier": "L1",
+              "map": "Riptide_01",
+              "archetype": "Laviscus",
+              "damage": 1430000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Aesoth"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Boss, Aesoth, Biovore",
+              "teamKey": "Aesoth|Boss|Kari|Lav|Traj",
+              "creator": "UltraBrother",
+              "publishedAt": "7/2/2026 7:55 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "Mrpiynu9dMM",
+            "acAUmgKyTvI",
+            "2ZjxLkrMzZs",
+            "atIz869I-D0"
+          ],
+          "maxDistance": 4
+        },
+        {
+          "archetype": "Neuro",
+          "kind": "distant-tier",
+          "sample": 8,
+          "exactSample": 0,
+          "average": 1066500,
+          "minimum": 800000,
+          "maximum": 1250000,
+          "tiers": [
+            "L1"
+          ],
+          "maps": [
+            "Riptide_01"
+          ],
+          "creatorCount": 5,
+          "tierCounts": {
+            "L1": 8
+          },
+          "team": {
+            "heroes": [
+              "Neuro",
+              "Abrax",
+              "Ahri",
+              "Abaddon",
+              "Archi"
+            ],
+            "mow": "Zkar",
+            "sourceVideoId": "EPfZRTgu9mQ",
+            "sample": 6
+          },
+          "examples": [
+            {
+              "videoId": "EPfZRTgu9mQ",
+              "url": "https://www.youtube.com/watch?v=EPfZRTgu9mQ",
+              "boss": "Riptide",
+              "tier": "L1",
+              "map": "Riptide_01",
+              "archetype": "Neuro",
+              "damage": 1250000,
+              "heroes": [
+                "Neuro",
+                "Abrax",
+                "Ahri",
+                "Abaddon",
+                "Archi"
+              ],
+              "mow": "Zkar",
+              "teamText": "Neuro, Abrax, Ahri, Abaddon, Archi, Zkar",
+              "teamKey": "Abaddon|Abrax|Ahri|Archi|Neuro",
+              "creator": "WongsKing",
+              "publishedAt": "11/4/2026 9:31 PM"
+            },
+            {
+              "videoId": "imd44xEf0kU",
+              "url": "https://www.youtube.com/watch?v=imd44xEf0kU",
+              "boss": "Riptide",
+              "tier": "L1",
+              "map": "Riptide_01",
+              "archetype": "Neuro",
+              "damage": 1200000,
+              "heroes": [
+                "Neuro",
+                "Abrax",
+                "Ahri",
+                "Abaddon",
+                "Archi"
+              ],
+              "mow": "Zkar",
+              "teamText": "Neuro, Abrax, Ahri, Abaddon, Archi, Zkar",
+              "teamKey": "Abaddon|Abrax|Ahri|Archi|Neuro",
+              "creator": "Un4given",
+              "publishedAt": "7/9/2026 2:14 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "EPfZRTgu9mQ",
+            "imd44xEf0kU",
+            "F_AQ70HJOkE",
+            "Kyx7FjHaIyI",
+            "3M8LaYqBDB8",
+            "-ZIH-rhR5bw",
+            "zspRmQQx5Gg",
+            "lrNc7JH9sQ4"
+          ],
+          "maxDistance": 4
+        }
+      ]
+    },
+    {
+      "tier": "E3",
+      "rarity": "Epic",
+      "boss": "Cawl",
+      "map": "Cawl_03",
+      "loop": false,
+      "exactCount": 0,
+      "recommendations": [
+        {
+          "archetype": "Laviscus",
+          "kind": "distant-tier",
+          "sample": 4,
+          "exactSample": 0,
+          "average": 1558454,
+          "minimum": 1390000,
+          "maximum": 1893000,
+          "tiers": [
+            "L4"
+          ],
+          "maps": [
+            "Cawl_03"
+          ],
+          "creatorCount": 4,
+          "tierCounts": {
+            "L4": 4
+          },
+          "team": {
+            "heroes": [
+              "Lav",
+              "Kari",
+              "Traj",
+              "Kharn",
+              "Dante"
+            ],
+            "mow": "Biovore",
+            "sourceVideoId": "9plkWUjNCdg",
+            "sample": 4
+          },
+          "examples": [
+            {
+              "videoId": "9plkWUjNCdg",
+              "url": "https://www.youtube.com/watch?v=9plkWUjNCdg",
+              "boss": "Cawl",
+              "tier": "L4",
+              "map": "Cawl_03",
+              "archetype": "Laviscus",
+              "damage": 1893000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Kharn",
+                "Dante"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Kharn, Dante, Biovore",
+              "teamKey": "Dante|Kari|Kharn|Lav|Traj",
+              "creator": "Baldrick",
+              "publishedAt": "10/18/2026 10:25 PM"
+            },
+            {
+              "videoId": "kqzc8IsGdHY",
+              "url": "https://www.youtube.com/watch?v=kqzc8IsGdHY",
+              "boss": "Cawl",
+              "tier": "L4",
+              "map": "Cawl_03",
+              "archetype": "Laviscus",
+              "damage": 1520000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Kharn",
+                "Dante"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Kharn, Dante, Biovore",
+              "teamKey": "Dante|Kari|Kharn|Lav|Traj",
+              "creator": "UltraBrother",
+              "publishedAt": "10/10/2026 6:42 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "9plkWUjNCdg",
+            "kqzc8IsGdHY",
+            "3XgGpp3wEzQ",
+            "3kNT-gyAgOc"
+          ],
+          "maxDistance": 6
+        },
+        {
+          "archetype": "Custodes",
+          "kind": "distant-tier",
+          "sample": 12,
+          "exactSample": 0,
+          "average": 1014917,
+          "minimum": 815000,
+          "maximum": 1260000,
+          "tiers": [
+            "L4"
+          ],
+          "maps": [
+            "Cawl_03"
+          ],
+          "creatorCount": 9,
+          "tierCounts": {
+            "L4": 12
+          },
+          "team": {
+            "heroes": [
+              "Kari",
+              "Traj",
+              "Kharn",
+              "Abaddon",
+              "Dante"
+            ],
+            "mow": "FF",
+            "sourceVideoId": "OgQYFulrwA8",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "OgQYFulrwA8",
+              "url": "https://www.youtube.com/watch?v=OgQYFulrwA8",
+              "boss": "Cawl",
+              "tier": "L4",
+              "map": "Cawl_03",
+              "archetype": "Custodes",
+              "damage": 1260000,
+              "heroes": [
+                "Kari",
+                "Traj",
+                "Kharn",
+                "Abaddon",
+                "Dante"
+              ],
+              "mow": "FF",
+              "teamText": "Kari, Traj, Kharn, Abaddon, Dante, FF",
+              "teamKey": "Abaddon|Dante|Kari|Kharn|Traj",
+              "creator": "HozzMidnight",
+              "publishedAt": "1/4/2026 6:57 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "OgQYFulrwA8",
+            "n0xJZlZHLhE",
+            "tFLPxtJTssk",
+            "O0WJnoEwvos",
+            "yQZMdmMYvDk",
+            "58dZlrX9dbA",
+            "euEpUnIjLOY",
+            "ExeG9HgFSAU",
+            "f4bdLx5tQCY",
+            "ITHbqSLMXhk",
+            "DbiJ-_6qhTU",
+            "ay5EIwFOW3c"
+          ],
+          "maxDistance": 6
+        },
+        {
+          "archetype": "Neuro",
+          "kind": "distant-tier",
+          "sample": 1,
+          "exactSample": 0,
+          "average": 1370000,
+          "minimum": 1370000,
+          "maximum": 1370000,
+          "tiers": [
+            "L4"
+          ],
+          "maps": [
+            "Cawl_03"
+          ],
+          "creatorCount": 1,
+          "tierCounts": {
+            "L4": 1
+          },
+          "team": {
+            "heroes": [
+              "Neuro",
+              "Abrax",
+              "Ahri",
+              "Abaddon",
+              "Archi"
+            ],
+            "mow": "Zkar",
+            "sourceVideoId": "i7N_q_CFo3E",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "i7N_q_CFo3E",
+              "url": "https://www.youtube.com/watch?v=i7N_q_CFo3E",
+              "boss": "Cawl",
+              "tier": "L4",
+              "map": "Cawl_03",
+              "archetype": "Neuro",
+              "damage": 1370000,
+              "heroes": [
+                "Neuro",
+                "Abrax",
+                "Ahri",
+                "Abaddon",
+                "Archi"
+              ],
+              "mow": "Zkar",
+              "teamText": "Neuro, Abrax, Ahri, Abaddon, Archi, Zkar",
+              "teamKey": "Abaddon|Abrax|Ahri|Archi|Neuro",
+              "creator": "Un4given",
+              "publishedAt": "10/13/2026 2:47 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "i7N_q_CFo3E"
+          ],
+          "maxDistance": 6
+        }
+      ]
+    },
+    {
+      "tier": "E4",
+      "rarity": "Epic",
+      "boss": "Ghaz",
+      "map": "Ghaz_01",
+      "loop": false,
+      "exactCount": 0,
+      "recommendations": [
+        {
+          "archetype": "Laviscus",
+          "kind": "distant-tier",
+          "sample": 1,
+          "exactSample": 0,
+          "average": 1430000,
+          "minimum": 1430000,
+          "maximum": 1430000,
+          "tiers": [
+            "L2"
+          ],
+          "maps": [
+            "Ghaz_01"
+          ],
+          "creatorCount": 1,
+          "tierCounts": {
+            "L2": 1
+          },
+          "team": {
+            "heroes": [
+              "Lav",
+              "Kari",
+              "Traj",
+              "Aesoth",
+              "Vit"
+            ],
+            "mow": "Biovore",
+            "sourceVideoId": "mdizWSEOWfg",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "mdizWSEOWfg",
+              "url": "https://www.youtube.com/watch?v=mdizWSEOWfg",
+              "boss": "Ghaz",
+              "tier": "L2",
+              "map": "Ghaz_01",
+              "archetype": "Laviscus",
+              "damage": 1430000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Aesoth",
+                "Vit"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Aesoth, Vit, Biovore",
+              "teamKey": "Aesoth|Kari|Lav|Traj|Vit",
+              "creator": "Painhawk",
+              "publishedAt": "2/8/2026 2:40 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "mdizWSEOWfg"
+          ],
+          "maxDistance": 3
+        },
+        {
+          "archetype": "Custodes",
+          "kind": "distant-tier",
+          "sample": 2,
+          "exactSample": 0,
+          "average": 936500,
+          "minimum": 923000,
+          "maximum": 950000,
+          "tiers": [
+            "L2"
+          ],
+          "maps": [
+            "Ghaz_01"
+          ],
+          "creatorCount": 2,
+          "tierCounts": {
+            "L2": 2
+          },
+          "team": {
+            "heroes": [
+              "Kari",
+              "Traj",
+              "Kharn",
+              "Rag",
+              "Dante"
+            ],
+            "mow": "Galatian",
+            "sourceVideoId": "oF_Gr2sHLD8",
+            "sample": 2
+          },
+          "examples": [
+            {
+              "videoId": "oF_Gr2sHLD8",
+              "url": "https://www.youtube.com/watch?v=oF_Gr2sHLD8",
+              "boss": "Ghaz",
+              "tier": "L2",
+              "map": "Ghaz_01",
+              "archetype": "Custodes",
+              "damage": 950000,
+              "heroes": [
+                "Kari",
+                "Traj",
+                "Kharn",
+                "Rag",
+                "Dante"
+              ],
+              "mow": "Galatian",
+              "teamText": "Kari, Traj, Kharn, Rag, Dante, Galatian",
+              "teamKey": "Dante|Kari|Kharn|Rag|Traj",
+              "creator": "GarviLoken",
+              "publishedAt": "1/28/2026 12:13 PM"
+            },
+            {
+              "videoId": "Wpy5gLKHwJs",
+              "url": "https://www.youtube.com/watch?v=Wpy5gLKHwJs",
+              "boss": "Ghaz",
+              "tier": "L2",
+              "map": "Ghaz_01",
+              "archetype": "Custodes",
+              "damage": 923000,
+              "heroes": [
+                "Kari",
+                "Traj",
+                "Kharn",
+                "Rag",
+                "Dante"
+              ],
+              "mow": "Biovore",
+              "teamText": "Kari, Traj, Kharn, Rag, Dante, Biovore",
+              "teamKey": "Dante|Kari|Kharn|Rag|Traj",
+              "creator": "UltraBrother",
+              "publishedAt": "1/29/2026 9:09 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "oF_Gr2sHLD8",
+            "Wpy5gLKHwJs"
+          ],
+          "maxDistance": 3
+        },
+        {
+          "archetype": "Battlesuits",
+          "kind": "distant-tier",
+          "sample": 1,
+          "exactSample": 0,
+          "average": 859000,
+          "minimum": 859000,
+          "maximum": 859000,
+          "tiers": [
+            "L2"
+          ],
+          "maps": [
+            "Ghaz_01"
+          ],
+          "creatorCount": 1,
+          "tierCounts": {
+            "L2": 1
+          },
+          "team": {
+            "heroes": [
+              "Farsight",
+              "Revas",
+              "Actus",
+              "Darkstrider",
+              "Eldy"
+            ],
+            "mow": "Galatian",
+            "sourceVideoId": "wFXsPta1VxI",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "wFXsPta1VxI",
+              "url": "https://www.youtube.com/watch?v=wFXsPta1VxI",
+              "boss": "Ghaz",
+              "tier": "L2",
+              "map": "Ghaz_01",
+              "archetype": "Battlesuits",
+              "damage": 859000,
+              "heroes": [
+                "Farsight",
+                "Revas",
+                "Actus",
+                "Darkstrider",
+                "Eldy"
+              ],
+              "mow": "Galatian",
+              "teamText": "Farsight, Revas, Actus, Darkstrider, Eldy, Galatian",
+              "teamKey": "Actus|Darkstrider|Eldy|Farsight|Revas",
+              "creator": "zelots1991",
+              "publishedAt": "2/3/2026 12:23 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "wFXsPta1VxI"
+          ],
+          "maxDistance": 3
+        }
+      ]
+    },
+    {
+      "tier": "E5",
+      "rarity": "Epic",
+      "boss": "Avatar",
+      "map": "Avatar_01",
+      "loop": false,
+      "exactCount": 0,
+      "recommendations": [
+        {
+          "archetype": "Laviscus",
+          "kind": "other-map",
+          "sample": 8,
+          "exactSample": 0,
+          "average": 1927750,
+          "minimum": 1050000,
+          "maximum": 2409000,
+          "tiers": [
+            "L2"
+          ],
+          "maps": [
+            "Avatar_05"
+          ],
+          "creatorCount": 6,
+          "tierCounts": {
+            "L2": 8
+          },
+          "team": {
+            "heroes": [
+              "Lav",
+              "Kari",
+              "Traj",
+              "Boss",
+              "Aesoth"
+            ],
+            "mow": "Biovore",
+            "sourceVideoId": "JT6lJe_WPmY",
+            "sample": 4
+          },
+          "examples": [
+            {
+              "videoId": "JT6lJe_WPmY",
+              "url": "https://www.youtube.com/watch?v=JT6lJe_WPmY",
+              "boss": "Avatar",
+              "tier": "L2",
+              "map": "Avatar_05",
+              "archetype": "Laviscus",
+              "damage": 2409000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Aesoth"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Boss, Aesoth, Biovore",
+              "teamKey": "Aesoth|Boss|Kari|Lav|Traj",
+              "creator": "Baldrick",
+              "publishedAt": "8/7/2026 7:27 PM"
+            },
+            {
+              "videoId": "C791jx7Zw2I",
+              "url": "https://www.youtube.com/watch?v=C791jx7Zw2I",
+              "boss": "Avatar",
+              "tier": "L2",
+              "map": "Avatar_05",
+              "archetype": "Laviscus",
+              "damage": 2260000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Aesoth"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Boss, Aesoth, Biovore",
+              "teamKey": "Aesoth|Boss|Kari|Lav|Traj",
+              "creator": "Mawg",
+              "publishedAt": "7/29/2026 10:27 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "JT6lJe_WPmY",
+            "Z3v6ZWPfi64",
+            "C791jx7Zw2I",
+            "9Lz_sdxPxgg",
+            "DtmAeO2JEt8",
+            "TQm3nUX2Pko",
+            "qcBaHl4qvyw",
+            "wH_RRapPzYM"
+          ],
+          "maxDistance": 2
+        },
+        {
+          "archetype": "Custodes",
+          "kind": "other-map",
+          "sample": 8,
+          "exactSample": 0,
+          "average": 1036750,
+          "minimum": 944000,
+          "maximum": 1160000,
+          "tiers": [
+            "L3"
+          ],
+          "maps": [
+            "Avatar_02",
+            "Avatar_03"
+          ],
+          "creatorCount": 5,
+          "tierCounts": {
+            "L3": 8
+          },
+          "team": {
+            "heroes": [
+              "Kari",
+              "Traj",
+              "Kharn",
+              "Rag",
+              "Dante"
+            ],
+            "mow": "Galatian",
+            "sourceVideoId": "t8DrHhk8zHQ",
+            "sample": 8
+          },
+          "examples": [
+            {
+              "videoId": "t8DrHhk8zHQ",
+              "url": "https://www.youtube.com/watch?v=t8DrHhk8zHQ",
+              "boss": "Avatar",
+              "tier": "L3",
+              "map": "Avatar_03",
+              "archetype": "Custodes",
+              "damage": 1160000,
+              "heroes": [
+                "Kari",
+                "Traj",
+                "Kharn",
+                "Rag",
+                "Dante"
+              ],
+              "mow": "Galatian",
+              "teamText": "Kari, Traj, Kharn, Rag, Dante, Galatian",
+              "teamKey": "Dante|Kari|Kharn|Rag|Traj",
+              "creator": "ge0desic",
+              "publishedAt": "2/4/2026 3:29 PM"
+            },
+            {
+              "videoId": "utL-9l97wXY",
+              "url": "https://www.youtube.com/watch?v=utL-9l97wXY",
+              "boss": "Avatar",
+              "tier": "L3",
+              "map": "Avatar_03",
+              "archetype": "Custodes",
+              "damage": 1110000,
+              "heroes": [
+                "Kari",
+                "Traj",
+                "Kharn",
+                "Rag",
+                "Dante"
+              ],
+              "mow": "Galatian",
+              "teamText": "Kari, Traj, Kharn, Rag, Dante, Galatian",
+              "teamKey": "Dante|Kari|Kharn|Rag|Traj",
+              "creator": "Stringer de Los Redimidos",
+              "publishedAt": "2/9/2026 7:02 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "t8DrHhk8zHQ",
+            "utL-9l97wXY",
+            "epXdTo3yJmA",
+            "4ovNJ01Lv5w",
+            "4QKg0CggnfY",
+            "xVXmKG1l8BY",
+            "w-0Xh2HK6aE",
+            "jK9Y6HnWjsY"
+          ],
+          "maxDistance": 3
+        },
+        {
+          "archetype": "Battlesuits",
+          "kind": "other-map",
+          "sample": 1,
+          "exactSample": 0,
+          "average": 1730000,
+          "minimum": 1730000,
+          "maximum": 1730000,
+          "tiers": [
+            "L2"
+          ],
+          "maps": [
+            "Avatar_05"
+          ],
+          "creatorCount": 1,
+          "tierCounts": {
+            "L2": 1
+          },
+          "team": {
+            "heroes": [
+              "Farsight",
+              "Revas",
+              "Actus",
+              "Darkstrider",
+              "Eldy"
+            ],
+            "mow": "PBC",
+            "sourceVideoId": "wrJpxN0VexI",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "wrJpxN0VexI",
+              "url": "https://www.youtube.com/watch?v=wrJpxN0VexI",
+              "boss": "Avatar",
+              "tier": "L2",
+              "map": "Avatar_05",
+              "archetype": "Battlesuits",
+              "damage": 1730000,
+              "heroes": [
+                "Farsight",
+                "Revas",
+                "Actus",
+                "Darkstrider",
+                "Eldy"
+              ],
+              "mow": "PBC",
+              "teamText": "Farsight, Revas, Actus, Darkstrider, Eldy, PBC",
+              "teamKey": "Actus|Darkstrider|Eldy|Farsight|Revas",
+              "creator": "JurassicKyle",
+              "publishedAt": "7/30/2026 7:03 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "wrJpxN0VexI"
+          ],
+          "maxDistance": 2
+        }
+      ]
+    },
+    {
+      "tier": "L1",
+      "rarity": "Legendary",
+      "boss": "Screamer",
+      "map": "Screamer_01",
+      "loop": false,
+      "exactCount": 8,
+      "recommendations": [
+        {
+          "archetype": "AdMech",
+          "kind": "pooled",
+          "sample": 9,
+          "exactSample": 3,
+          "average": 2231333,
+          "minimum": 1360000,
+          "maximum": 3600000,
+          "tiers": [
+            "L1",
+            "L2",
+            "L3"
+          ],
+          "maps": [
+            "Screamer_01"
+          ],
+          "creatorCount": 7,
+          "tierCounts": {
+            "L1": 3,
+            "L2": 1,
+            "L3": 5
+          },
+          "team": {
+            "heroes": [
+              "Rho",
+              "Tan",
+              "Anu",
+              "Vit",
+              "Ammuk"
+            ],
+            "mow": "Reanimator",
+            "sourceVideoId": "0HEHAo7wk-Q",
+            "sample": 3
+          },
+          "examples": [
+            {
+              "videoId": "0HEHAo7wk-Q",
+              "url": "https://www.youtube.com/watch?v=0HEHAo7wk-Q",
+              "boss": "Screamer",
+              "tier": "L1",
+              "map": "Screamer_01",
+              "archetype": "AdMech",
+              "damage": 3600000,
+              "heroes": [
+                "Rho",
+                "Tan",
+                "Anu",
+                "Vit",
+                "Ammuk"
+              ],
+              "mow": "Reanimator",
+              "teamText": "Rho, Tan, Anu, Vit, Ammuk, Reanimator",
+              "teamKey": "Ammuk|Anu|Rho|Tan|Vit",
+              "creator": "BuretRD",
+              "publishedAt": "7/28/2026 6:59 AM"
+            },
+            {
+              "videoId": "M_PFvdSrKIM",
+              "url": "https://www.youtube.com/watch?v=M_PFvdSrKIM",
+              "boss": "Screamer",
+              "tier": "L2",
+              "map": "Screamer_01",
+              "archetype": "AdMech",
+              "damage": 3300000,
+              "heroes": [
+                "Rho",
+                "Tan",
+                "Anu",
+                "Vit",
+                "Ammuk"
+              ],
+              "mow": "Reanimator",
+              "teamText": "Rho, Tan, Anu, Vit, Ammuk, Reanimator",
+              "teamKey": "Ammuk|Anu|Rho|Tan|Vit",
+              "creator": "Lyell",
+              "publishedAt": "12/2/2026 8:08 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "0HEHAo7wk-Q",
+            "M_PFvdSrKIM",
+            "n77jUc_PmpI",
+            "JR_BIQyVoeM",
+            "Hzq0OY-ywr4",
+            "tXJrGZpYdng",
+            "o59nwRprbG4",
+            "3IAdhicx5X4",
+            "84FOwvOZQgE"
+          ],
+          "maxDistance": 2
+        },
+        {
+          "archetype": "Laviscus",
+          "kind": "pooled",
+          "sample": 15,
+          "exactSample": 4,
+          "average": 2094667,
+          "minimum": 1700000,
+          "maximum": 2870000,
+          "tiers": [
+            "L1",
+            "L3"
+          ],
+          "maps": [
+            "Screamer_01"
+          ],
+          "creatorCount": 12,
+          "tierCounts": {
+            "L1": 4,
+            "L3": 11
+          },
+          "team": {
+            "heroes": [
+              "Lav",
+              "Kari",
+              "Traj",
+              "Boss",
+              "Aesoth"
+            ],
+            "mow": "PBC",
+            "sourceVideoId": "b_SdxyJBPEs",
+            "sample": 13
+          },
+          "examples": [
+            {
+              "videoId": "b_SdxyJBPEs",
+              "url": "https://www.youtube.com/watch?v=b_SdxyJBPEs",
+              "boss": "Screamer",
+              "tier": "L1",
+              "map": "Screamer_01",
+              "archetype": "Laviscus",
+              "damage": 2870000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Aesoth"
+              ],
+              "mow": "PBC",
+              "teamText": "Lav, Kari, Traj, Boss, Aesoth, PBC",
+              "teamKey": "Aesoth|Boss|Kari|Lav|Traj",
+              "creator": "Mawg",
+              "publishedAt": "8/12/2026 3:15 PM"
+            },
+            {
+              "videoId": "JedfR5QadFc",
+              "url": "https://www.youtube.com/watch?v=JedfR5QadFc",
+              "boss": "Screamer",
+              "tier": "L3",
+              "map": "Screamer_01",
+              "archetype": "Laviscus",
+              "damage": 2500000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Aesoth"
+              ],
+              "mow": "PBC",
+              "teamText": "Lav, Kari, Traj, Boss, Aesoth, PBC",
+              "teamKey": "Aesoth|Boss|Kari|Lav|Traj",
+              "creator": "Kitty Bebop",
+              "publishedAt": "6/14/2026 4:10 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "b_SdxyJBPEs",
+            "JedfR5QadFc",
+            "hKsfCeNedn4",
+            "rtjNpZRUS60",
+            "8ZEymzv04zE",
+            "Hf4GoZgK2fY",
+            "JpA8JqrgdMY",
+            "qHFsjtUx0e4",
+            "7DzJJBL6c9E",
+            "vRIRmDUrdaw",
+            "Tv79R2dlQPQ",
+            "y8_r2QTxYc8",
+            "btUDht_QHe8",
+            "Gdg01sQ3r-A",
+            "o4nCwXnuJdA"
+          ],
+          "maxDistance": 2
+        },
+        {
+          "archetype": "Battlesuits",
+          "kind": "pooled",
+          "sample": 2,
+          "exactSample": 1,
+          "average": 1650000,
+          "minimum": 1200000,
+          "maximum": 2100000,
+          "tiers": [
+            "L1",
+            "L3"
+          ],
+          "maps": [
+            "Screamer_01"
+          ],
+          "creatorCount": 1,
+          "tierCounts": {
+            "L1": 1,
+            "L3": 1
+          },
+          "team": {
+            "heroes": [
+              "Farsight",
+              "Revas",
+              "Actus",
+              "Darkstrider",
+              "Eldy"
+            ],
+            "mow": "PBC",
+            "sourceVideoId": "YOga6EexzN4",
+            "sample": 2
+          },
+          "examples": [
+            {
+              "videoId": "YOga6EexzN4",
+              "url": "https://www.youtube.com/watch?v=YOga6EexzN4",
+              "boss": "Screamer",
+              "tier": "L1",
+              "map": "Screamer_01",
+              "archetype": "Battlesuits",
+              "damage": 2100000,
+              "heroes": [
+                "Farsight",
+                "Revas",
+                "Actus",
+                "Darkstrider",
+                "Eldy"
+              ],
+              "mow": "PBC",
+              "teamText": "Farsight, Revas, Actus, Darkstrider, Eldy, PBC",
+              "teamKey": "Actus|Darkstrider|Eldy|Farsight|Revas",
+              "creator": "JurassicKyle",
+              "publishedAt": "8/13/2026 12:17 AM"
+            },
+            {
+              "videoId": "auQkxI1OOAs",
+              "url": "https://www.youtube.com/watch?v=auQkxI1OOAs",
+              "boss": "Screamer",
+              "tier": "L3",
+              "map": "Screamer_01",
+              "archetype": "Battlesuits",
+              "damage": 1200000,
+              "heroes": [
+                "Farsight",
+                "Revas",
+                "Actus",
+                "Darkstrider",
+                "Eldy"
+              ],
+              "mow": "PBC",
+              "teamText": "Farsight, Revas, Actus, Darkstrider, Eldy, PBC",
+              "teamKey": "Actus|Darkstrider|Eldy|Farsight|Revas",
+              "creator": "JurassicKyle",
+              "publishedAt": "6/5/2026 5:29 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "YOga6EexzN4",
+            "auQkxI1OOAs"
+          ],
+          "maxDistance": 2
+        }
+      ]
+    },
+    {
+      "tier": "L2",
+      "rarity": "Legendary",
+      "boss": "Riptide",
+      "map": "Riptide_02",
+      "loop": false,
+      "exactCount": 10,
+      "recommendations": [
+        {
+          "archetype": "AdMech",
+          "kind": "exact",
+          "sample": 6,
+          "exactSample": 6,
+          "average": 1084167,
+          "minimum": 775000,
+          "maximum": 1400000,
+          "tiers": [
+            "L2"
+          ],
+          "maps": [
+            "Riptide_02"
+          ],
+          "creatorCount": 5,
+          "tierCounts": {
+            "L2": 6
+          },
+          "team": {
+            "heroes": [
+              "Rho",
+              "Tan",
+              "Actus",
+              "Vit",
+              "Traj"
+            ],
+            "mow": "Galatian",
+            "sourceVideoId": "HqbOrDj0VZ0",
+            "sample": 6
+          },
+          "examples": [
+            {
+              "videoId": "HqbOrDj0VZ0",
+              "url": "https://www.youtube.com/watch?v=HqbOrDj0VZ0",
+              "boss": "Riptide",
+              "tier": "L2",
+              "map": "Riptide_02",
+              "archetype": "AdMech",
+              "damage": 1400000,
+              "heroes": [
+                "Rho",
+                "Tan",
+                "Actus",
+                "Vit",
+                "Traj"
+              ],
+              "mow": "Galatian",
+              "teamText": "Rho, Tan, Actus, Vit, Traj, Galatian",
+              "teamKey": "Actus|Rho|Tan|Traj|Vit",
+              "creator": "Prufrock",
+              "publishedAt": "3/22/2026 2:05 AM"
+            },
+            {
+              "videoId": "TsGBrCRDKPw",
+              "url": "https://www.youtube.com/watch?v=TsGBrCRDKPw",
+              "boss": "Riptide",
+              "tier": "L2",
+              "map": "Riptide_02",
+              "archetype": "AdMech",
+              "damage": 1180000,
+              "heroes": [
+                "Rho",
+                "Tan",
+                "Actus",
+                "Vit",
+                "Traj"
+              ],
+              "mow": "Galatian",
+              "teamText": "Rho, Tan, Actus, Vit, Traj, Galatian",
+              "teamKey": "Actus|Rho|Tan|Traj|Vit",
+              "creator": "Yagyuu",
+              "publishedAt": "3/11/2026 4:30 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "HqbOrDj0VZ0",
+            "TsGBrCRDKPw",
+            "I9oYhmLbx78",
+            "OQmtLmsPXzs",
+            "D9RTevw5SEI",
+            "yxCHdmWznu8"
+          ],
+          "maxDistance": 0
+        },
+        {
+          "archetype": "Custodes",
+          "kind": "exact",
+          "sample": 1,
+          "exactSample": 1,
+          "average": 900000,
+          "minimum": 900000,
+          "maximum": 900000,
+          "tiers": [
+            "L2"
+          ],
+          "maps": [
+            "Riptide_02"
+          ],
+          "creatorCount": 1,
+          "tierCounts": {
+            "L2": 1
+          },
+          "team": {
+            "heroes": [
+              "Kari",
+              "Traj",
+              "Kharn",
+              "Rag",
+              "Dante"
+            ],
+            "mow": "Galatian",
+            "sourceVideoId": "rHTF2uGzv5I",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "rHTF2uGzv5I",
+              "url": "https://www.youtube.com/watch?v=rHTF2uGzv5I",
+              "boss": "Riptide",
+              "tier": "L2",
+              "map": "Riptide_02",
+              "archetype": "Custodes",
+              "damage": 900000,
+              "heroes": [
+                "Kari",
+                "Traj",
+                "Kharn",
+                "Rag",
+                "Dante"
+              ],
+              "mow": "Galatian",
+              "teamText": "Kari, Traj, Kharn, Rag, Dante, Galatian",
+              "teamKey": "Dante|Kari|Kharn|Rag|Traj",
+              "creator": "Kyle UK 40k",
+              "publishedAt": "3/21/2026 2:32 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "rHTF2uGzv5I"
+          ],
+          "maxDistance": 0
+        },
+        {
+          "archetype": "Neuro",
+          "kind": "pooled",
+          "sample": 6,
+          "exactSample": 0,
+          "average": 1084167,
+          "minimum": 910000,
+          "maximum": 1280000,
+          "tiers": [
+            "L1",
+            "L3",
+            "L4"
+          ],
+          "maps": [
+            "Riptide_02"
+          ],
+          "creatorCount": 6,
+          "tierCounts": {
+            "L1": 1,
+            "L3": 3,
+            "L4": 2
+          },
+          "team": {
+            "heroes": [
+              "Neuro",
+              "Abrax",
+              "Ahri",
+              "Abaddon",
+              "Archi"
+            ],
+            "mow": "Zkar",
+            "sourceVideoId": "xLoIiIX6fK0",
+            "sample": 5
+          },
+          "examples": [
+            {
+              "videoId": "xLoIiIX6fK0",
+              "url": "https://www.youtube.com/watch?v=xLoIiIX6fK0",
+              "boss": "Riptide",
+              "tier": "L4",
+              "map": "Riptide_02",
+              "archetype": "Neuro",
+              "damage": 1280000,
+              "heroes": [
+                "Neuro",
+                "Abrax",
+                "Ahri",
+                "Abaddon",
+                "Archi"
+              ],
+              "mow": "Zkar",
+              "teamText": "Neuro, Abrax, Ahri, Abaddon, Archi, Zkar",
+              "teamKey": "Abaddon|Abrax|Ahri|Archi|Neuro",
+              "creator": "Ulf",
+              "publishedAt": "11/19/2026 5:30 AM"
+            },
+            {
+              "videoId": "1qyGmoc2VE8",
+              "url": "https://www.youtube.com/watch?v=1qyGmoc2VE8",
+              "boss": "Riptide",
+              "tier": "L3",
+              "map": "Riptide_02",
+              "archetype": "Neuro",
+              "damage": 1130000,
+              "heroes": [
+                "Neuro",
+                "Abrax",
+                "Ahri",
+                "Abaddon",
+                "Archi"
+              ],
+              "mow": "Zkar",
+              "teamText": "Neuro, Abrax, Ahri, Abaddon, Archi, Zkar",
+              "teamKey": "Abaddon|Abrax|Ahri|Archi|Neuro",
+              "creator": "Peste",
+              "publishedAt": "6/29/2026 10:58 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "xLoIiIX6fK0",
+            "1qyGmoc2VE8",
+            "1JAoXGqzBRE",
+            "1Ckq18o9Gtw",
+            "UMCJZwPr9mo",
+            "51Dua-Ii-eU"
+          ],
+          "maxDistance": 2
+        }
+      ]
+    },
+    {
+      "tier": "L3",
+      "rarity": "Legendary",
+      "boss": "Cawl",
+      "map": "Cawl_01",
+      "loop": false,
+      "exactCount": 0,
+      "recommendations": [
+        {
+          "archetype": "Laviscus",
+          "kind": "pooled",
+          "sample": 15,
+          "exactSample": 0,
+          "average": 1344667,
+          "minimum": 1000000,
+          "maximum": 1660000,
+          "tiers": [
+            "L2",
+            "L4"
+          ],
+          "maps": [
+            "Cawl_01"
+          ],
+          "creatorCount": 10,
+          "tierCounts": {
+            "L2": 1,
+            "L4": 14
+          },
+          "team": {
+            "heroes": [
+              "Lav",
+              "Kari",
+              "Traj",
+              "Aesoth",
+              "Kharn"
+            ],
+            "mow": "Biovore",
+            "sourceVideoId": "zXV9tfSCOq4",
+            "sample": 3
+          },
+          "examples": [
+            {
+              "videoId": "zXV9tfSCOq4",
+              "url": "https://www.youtube.com/watch?v=zXV9tfSCOq4",
+              "boss": "Cawl",
+              "tier": "L4",
+              "map": "Cawl_01",
+              "archetype": "Laviscus",
+              "damage": 1660000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Aesoth",
+                "Kharn"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Aesoth, Kharn, Biovore",
+              "teamKey": "Aesoth|Kari|Kharn|Lav|Traj",
+              "creator": "Jordan",
+              "publishedAt": "7/26/2026 1:44 PM"
+            },
+            {
+              "videoId": "O4tfzzATd90",
+              "url": "https://www.youtube.com/watch?v=O4tfzzATd90",
+              "boss": "Cawl",
+              "tier": "L4",
+              "map": "Cawl_01",
+              "archetype": "Laviscus",
+              "damage": 1500000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Aesoth",
+                "Kharn"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Aesoth, Kharn, Biovore",
+              "teamKey": "Aesoth|Kari|Kharn|Lav|Traj",
+              "creator": "Un4given",
+              "publishedAt": "7/20/2026 7:52 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "zXV9tfSCOq4",
+            "VJbAFgOcRgY",
+            "dsLkP2l_8uM",
+            "O4tfzzATd90",
+            "5UIhSWE6o-k",
+            "zCHEyg7OX6A",
+            "nGNwrr1KV5s",
+            "wQ-E_CaNKAI",
+            "yEWeumLRdXA",
+            "SfebeEbMnvQ",
+            "_lYbuO0KLMA",
+            "aPEz0RqiWEM",
+            "d9qjLLWP2DA",
+            "TS6mkXEzQC4",
+            "ZkhaPtFK8Ek"
+          ],
+          "maxDistance": 1
+        },
+        {
+          "archetype": "Neuro",
+          "kind": "pooled",
+          "sample": 3,
+          "exactSample": 0,
+          "average": 931667,
+          "minimum": 903000,
+          "maximum": 960000,
+          "tiers": [
+            "L5"
+          ],
+          "maps": [
+            "Cawl_01"
+          ],
+          "creatorCount": 3,
+          "tierCounts": {
+            "L5": 3
+          },
+          "team": {
+            "heroes": [
+              "Neuro",
+              "Abrax",
+              "Ahri",
+              "Abaddon",
+              "Archi"
+            ],
+            "mow": "Zkar",
+            "sourceVideoId": "OtGeKDHCdy0",
+            "sample": 2
+          },
+          "examples": [
+            {
+              "videoId": "OtGeKDHCdy0",
+              "url": "https://www.youtube.com/watch?v=OtGeKDHCdy0",
+              "boss": "Cawl",
+              "tier": "L5",
+              "map": "Cawl_01",
+              "archetype": "Neuro",
+              "damage": 960000,
+              "heroes": [
+                "Neuro",
+                "Abrax",
+                "Ahri",
+                "Abaddon",
+                "Archi"
+              ],
+              "mow": "Zkar",
+              "teamText": "Neuro, Abrax, Ahri, Abaddon, Archi, Zkar",
+              "teamKey": "Abaddon|Abrax|Ahri|Archi|Neuro",
+              "creator": "Stringer de Los Redimidos",
+              "publishedAt": "4/10/2026 12:13 AM"
+            },
+            {
+              "videoId": "W-pznfDfNSI",
+              "url": "https://www.youtube.com/watch?v=W-pznfDfNSI",
+              "boss": "Cawl",
+              "tier": "L5",
+              "map": "Cawl_01",
+              "archetype": "Neuro",
+              "damage": 932000,
+              "heroes": [
+                "Neuro",
+                "Abrax",
+                "Ahri",
+                "Abaddon",
+                "Archi"
+              ],
+              "mow": "Zkar",
+              "teamText": "Neuro, Abrax, Ahri, Abaddon, Archi, Zkar",
+              "teamKey": "Abaddon|Abrax|Ahri|Archi|Neuro",
+              "creator": "Dev",
+              "publishedAt": "4/12/2026 8:41 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "OtGeKDHCdy0",
+            "W-pznfDfNSI",
+            "ZNE5p2XacxU"
+          ],
+          "maxDistance": 2
+        },
+        {
+          "archetype": "Custodes",
+          "kind": "pooled",
+          "sample": 4,
+          "exactSample": 0,
+          "average": 686750,
+          "minimum": 400000,
+          "maximum": 879000,
+          "tiers": [
+            "L5"
+          ],
+          "maps": [
+            "Cawl_01"
+          ],
+          "creatorCount": 4,
+          "tierCounts": {
+            "L5": 4
+          },
+          "team": {
+            "heroes": [
+              "Kari",
+              "Traj",
+              "Kharn",
+              "Rag",
+              "Dante"
+            ],
+            "mow": "FF",
+            "sourceVideoId": "qDwCl6nlD1g",
+            "sample": 4
+          },
+          "examples": [
+            {
+              "videoId": "qDwCl6nlD1g",
+              "url": "https://www.youtube.com/watch?v=qDwCl6nlD1g",
+              "boss": "Cawl",
+              "tier": "L5",
+              "map": "Cawl_01",
+              "archetype": "Custodes",
+              "damage": 879000,
+              "heroes": [
+                "Kari",
+                "Traj",
+                "Kharn",
+                "Rag",
+                "Dante"
+              ],
+              "mow": "FF",
+              "teamText": "Kari, Traj, Kharn, Rag, Dante, FF",
+              "teamKey": "Dante|Kari|Kharn|Rag|Traj",
+              "creator": "Kyle UK 40k",
+              "publishedAt": "4/13/2026 5:07 AM"
+            },
+            {
+              "videoId": "xYetfBPWliU",
+              "url": "https://www.youtube.com/watch?v=xYetfBPWliU",
+              "boss": "Cawl",
+              "tier": "L5",
+              "map": "Cawl_01",
+              "archetype": "Custodes",
+              "damage": 768000,
+              "heroes": [
+                "Kari",
+                "Traj",
+                "Kharn",
+                "Rag",
+                "Dante"
+              ],
+              "mow": "FF",
+              "teamText": "Kari, Traj, Kharn, Rag, Dante, FF",
+              "teamKey": "Dante|Kari|Kharn|Rag|Traj",
+              "creator": "Dev",
+              "publishedAt": "4/12/2026 8:52 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "qDwCl6nlD1g",
+            "xYetfBPWliU",
+            "igaOLlYV94Y",
+            "CIqcM3AAIXM"
+          ],
+          "maxDistance": 2
+        }
+      ]
+    },
+    {
+      "tier": "L4",
+      "rarity": "Legendary",
+      "boss": "Ghaz",
+      "map": "Ghaz_05",
+      "loop": true,
+      "exactCount": 26,
+      "recommendations": [
+        {
+          "archetype": "Laviscus",
+          "kind": "exact",
+          "sample": 20,
+          "exactSample": 20,
+          "average": 1541350,
+          "minimum": 877000,
+          "maximum": 2120000,
+          "tiers": [
+            "L4"
+          ],
+          "maps": [
+            "Ghaz_05"
+          ],
+          "creatorCount": 10,
+          "tierCounts": {
+            "L4": 20
+          },
+          "team": {
+            "heroes": [
+              "Lav",
+              "Kari",
+              "Traj",
+              "Aesoth",
+              "Vit"
+            ],
+            "mow": "Biovore",
+            "sourceVideoId": "JlRWPKEdzac",
+            "sample": 14
+          },
+          "examples": [
+            {
+              "videoId": "JlRWPKEdzac",
+              "url": "https://www.youtube.com/watch?v=JlRWPKEdzac",
+              "boss": "Ghaz",
+              "tier": "L4",
+              "map": "Ghaz_05",
+              "archetype": "Laviscus",
+              "damage": 2120000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Aesoth",
+                "Vit"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Aesoth, Vit, Biovore",
+              "teamKey": "Aesoth|Kari|Lav|Traj|Vit",
+              "creator": "Don’t Call Me Shirley Tacticus Replays",
+              "publishedAt": "6/6/2026 5:33 PM"
+            },
+            {
+              "videoId": "c06IsvJK_J4",
+              "url": "https://www.youtube.com/watch?v=c06IsvJK_J4",
+              "boss": "Ghaz",
+              "tier": "L4",
+              "map": "Ghaz_05",
+              "archetype": "Laviscus",
+              "damage": 2050000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Aesoth",
+                "Vit"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Aesoth, Vit, Biovore",
+              "teamKey": "Aesoth|Kari|Lav|Traj|Vit",
+              "creator": "Prufrock",
+              "publishedAt": "6/3/2026 3:22 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "JlRWPKEdzac",
+            "c06IsvJK_J4",
+            "K25Vmrm7vR4",
+            "dIiPcOWrTWk",
+            "_V-uY1e7SMk",
+            "VJ87nVa3YYs",
+            "IJyOlFtJuGk",
+            "jE66S3ipFgg",
+            "_qKlL3YGGTg",
+            "gP9reOCM6-Q",
+            "iI-LdaFFkjM",
+            "VvjkOreJNyI",
+            "IRlEP1FWdWg",
+            "gA56nnaaqbI",
+            "v6Gq-Hfhjrc",
+            "aI_5F2ZtYmQ",
+            "SkguZxRu07A",
+            "mhiAsPBKypI",
+            "OQr2xIpnJZg",
+            "P5JpvhZuZEA"
+          ],
+          "maxDistance": 0
+        },
+        {
+          "archetype": "Battlesuits",
+          "kind": "pooled",
+          "sample": 9,
+          "exactSample": 4,
+          "average": 1330000,
+          "minimum": 1060000,
+          "maximum": 1630000,
+          "tiers": [
+            "L3",
+            "L4"
+          ],
+          "maps": [
+            "Ghaz_05"
+          ],
+          "creatorCount": 4,
+          "tierCounts": {
+            "L3": 5,
+            "L4": 4
+          },
+          "team": {
+            "heroes": [
+              "Farsight",
+              "Revas",
+              "Actus",
+              "Darkstrider",
+              "Eldy"
+            ],
+            "mow": "PBC",
+            "sourceVideoId": "3ZVgv3lyZEg",
+            "sample": 9
+          },
+          "examples": [
+            {
+              "videoId": "3ZVgv3lyZEg",
+              "url": "https://www.youtube.com/watch?v=3ZVgv3lyZEg",
+              "boss": "Ghaz",
+              "tier": "L3",
+              "map": "Ghaz_05",
+              "archetype": "Battlesuits",
+              "damage": 1630000,
+              "heroes": [
+                "Farsight",
+                "Revas",
+                "Actus",
+                "Darkstrider",
+                "Eldy"
+              ],
+              "mow": "PBC",
+              "teamText": "Farsight, Revas, Actus, Darkstrider, Eldy, PBC",
+              "teamKey": "Actus|Darkstrider|Eldy|Farsight|Revas",
+              "creator": "JurassicKyle",
+              "publishedAt": "8/14/2026 10:58 PM"
+            },
+            {
+              "videoId": "7CM5hWUd-Fk",
+              "url": "https://www.youtube.com/watch?v=7CM5hWUd-Fk",
+              "boss": "Ghaz",
+              "tier": "L3",
+              "map": "Ghaz_05",
+              "archetype": "Battlesuits",
+              "damage": 1610000,
+              "heroes": [
+                "Farsight",
+                "Revas",
+                "Actus",
+                "Darkstrider",
+                "Eldy"
+              ],
+              "mow": "PBC",
+              "teamText": "Farsight, Revas, Actus, Darkstrider, Eldy, PBC",
+              "teamKey": "Actus|Darkstrider|Eldy|Farsight|Revas",
+              "creator": "Machiep",
+              "publishedAt": "8/12/2026 8:14 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "3ZVgv3lyZEg",
+            "7CM5hWUd-Fk",
+            "kzgSE0HGWjQ",
+            "LBHexN7SW6w",
+            "eBPeFKbArWg",
+            "w9n12Nt-60Y",
+            "rswBYMUnkG4",
+            "SYyD93-Adts",
+            "M2HfiWBEcFQ"
+          ],
+          "maxDistance": 1
+        },
+        {
+          "archetype": "Custodes",
+          "kind": "pooled",
+          "sample": 3,
+          "exactSample": 2,
+          "average": 961667,
+          "minimum": 934000,
+          "maximum": 1000000,
+          "tiers": [
+            "L3",
+            "L4"
+          ],
+          "maps": [
+            "Ghaz_05"
+          ],
+          "creatorCount": 3,
+          "tierCounts": {
+            "L3": 1,
+            "L4": 2
+          },
+          "team": {
+            "heroes": [
+              "Kari",
+              "Traj",
+              "Kharn",
+              "Rag",
+              "Dante"
+            ],
+            "mow": "Biovore",
+            "sourceVideoId": "6-VlzfmMYtA",
+            "sample": 3
+          },
+          "examples": [
+            {
+              "videoId": "6-VlzfmMYtA",
+              "url": "https://www.youtube.com/watch?v=6-VlzfmMYtA",
+              "boss": "Ghaz",
+              "tier": "L3",
+              "map": "Ghaz_05",
+              "archetype": "Custodes",
+              "damage": 1000000,
+              "heroes": [
+                "Kari",
+                "Traj",
+                "Kharn",
+                "Rag",
+                "Dante"
+              ],
+              "mow": "Biovore",
+              "teamText": "Kari, Traj, Kharn, Rag, Dante, Biovore",
+              "teamKey": "Dante|Kari|Kharn|Rag|Traj",
+              "creator": "Stringer de Los Redimidos",
+              "publishedAt": "3/19/2026 5:57 AM"
+            },
+            {
+              "videoId": "pxak6NwlS-o",
+              "url": "https://www.youtube.com/watch?v=pxak6NwlS-o",
+              "boss": "Ghaz",
+              "tier": "L4",
+              "map": "Ghaz_05",
+              "archetype": "Custodes",
+              "damage": 951000,
+              "heroes": [
+                "Kari",
+                "Traj",
+                "Kharn",
+                "Rag",
+                "Dante"
+              ],
+              "mow": "Biovore",
+              "teamText": "Kari, Traj, Kharn, Rag, Dante, Biovore",
+              "teamKey": "Dante|Kari|Kharn|Rag|Traj",
+              "creator": "Kyle UK 40k",
+              "publishedAt": "3/14/2026 2:15 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "6-VlzfmMYtA",
+            "pxak6NwlS-o",
+            "xA7121HeIjk"
+          ],
+          "maxDistance": 1
+        }
+      ]
+    },
+    {
+      "tier": "L5",
+      "rarity": "Legendary",
+      "boss": "Lion",
+      "map": "Lion_03",
+      "loop": true,
+      "exactCount": 0,
+      "recommendations": [
+        {
+          "archetype": "Laviscus",
+          "kind": "pooled",
+          "sample": 39,
+          "exactSample": 0,
+          "average": 842231,
+          "minimum": 400000,
+          "maximum": 1150000,
+          "tiers": [
+            "M1"
+          ],
+          "maps": [
+            "Lion_03"
+          ],
+          "creatorCount": 15,
+          "tierCounts": {
+            "M1": 39
+          },
+          "team": {
+            "heroes": [
+              "Lav",
+              "Kari",
+              "Traj",
+              "Aesoth",
+              "Dante"
+            ],
+            "mow": "Biovore",
+            "sourceVideoId": "YutJy3WcLzI",
+            "sample": 14
+          },
+          "examples": [
+            {
+              "videoId": "YutJy3WcLzI",
+              "url": "https://www.youtube.com/watch?v=YutJy3WcLzI",
+              "boss": "Lion",
+              "tier": "M1",
+              "map": "Lion_03",
+              "archetype": "Laviscus",
+              "damage": 1150000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Aesoth",
+                "Dante"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Aesoth, Dante, Biovore",
+              "teamKey": "Aesoth|Dante|Kari|Lav|Traj",
+              "creator": "Jordan",
+              "publishedAt": "8/9/2026 12:21 AM"
+            },
+            {
+              "videoId": "EHgSAHBnVvA",
+              "url": "https://www.youtube.com/watch?v=EHgSAHBnVvA",
+              "boss": "Lion",
+              "tier": "M1",
+              "map": "Lion_03",
+              "archetype": "Laviscus",
+              "damage": 1120000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Aesoth",
+                "Dante"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Aesoth, Dante, Biovore",
+              "teamKey": "Aesoth|Dante|Kari|Lav|Traj",
+              "creator": "Prufrock",
+              "publishedAt": "11/20/2026 4:36 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "YutJy3WcLzI",
+            "EHgSAHBnVvA",
+            "MW5kb3lYFwI",
+            "nsI_EyWjBlc",
+            "J1W3UKxpo-U",
+            "SFNg7g3QJTo",
+            "kX-4G6fzI7U",
+            "H5ulwKSektg",
+            "Qo18E9rYH1o",
+            "1H1VrYAHfbU",
+            "-MSupXYAHGQ",
+            "ZCcm7k2Ihd0",
+            "X9xHwdGkFlQ",
+            "gi4EpevEQEc",
+            "X_xd94lMwio",
+            "su-6wAn1fU4",
+            "OOm9SwyEjEw",
+            "XmTkD7AVqCo",
+            "wgDelnMm11Q",
+            "rkEdanPAFVo",
+            "-LmKaXOCSpk",
+            "ZTWVzn6qgR8",
+            "oDRIuIcJ4sc",
+            "4jXVZRN0xdY",
+            "hRwn-_J8fJc",
+            "JmnGV8Z3t1U",
+            "EfDB1ETvbzs",
+            "cLO2ZDSOF0k",
+            "WJi2d9OzOQM",
+            "4O0uF1P_z0U",
+            "OntxA7UxX5A",
+            "AV9nJs23REg",
+            "hPrIgMIQ_i0",
+            "gLu9VSh6Zzw",
+            "QLj2ILImqEA",
+            "DLMGWV_KHHc",
+            "euhen452Uck",
+            "-7LgJOVEAIc",
+            "Yx6Tz2UHCZ4"
+          ],
+          "maxDistance": 1
+        },
+        {
+          "archetype": "Neuro",
+          "kind": "pooled",
+          "sample": 6,
+          "exactSample": 0,
+          "average": 770500,
+          "minimum": 556000,
+          "maximum": 1010000,
+          "tiers": [
+            "M1"
+          ],
+          "maps": [
+            "Lion_03"
+          ],
+          "creatorCount": 3,
+          "tierCounts": {
+            "M1": 6
+          },
+          "team": {
+            "heroes": [
+              "Neuro",
+              "Abrax",
+              "Ahri",
+              "Abaddon",
+              "Archi"
+            ],
+            "mow": "Zkar",
+            "sourceVideoId": "f6qQjd92_nM",
+            "sample": 6
+          },
+          "examples": [
+            {
+              "videoId": "f6qQjd92_nM",
+              "url": "https://www.youtube.com/watch?v=f6qQjd92_nM",
+              "boss": "Lion",
+              "tier": "M1",
+              "map": "Lion_03",
+              "archetype": "Neuro",
+              "damage": 1010000,
+              "heroes": [
+                "Neuro",
+                "Abrax",
+                "Ahri",
+                "Abaddon",
+                "Archi"
+              ],
+              "mow": "Zkar",
+              "teamText": "Neuro, Abrax, Ahri, Abaddon, Archi, Zkar",
+              "teamKey": "Abaddon|Abrax|Ahri|Archi|Neuro",
+              "creator": "Peste",
+              "publishedAt": "8/4/2026 1:39 PM"
+            },
+            {
+              "videoId": "iRk7K7gYFAA",
+              "url": "https://www.youtube.com/watch?v=iRk7K7gYFAA",
+              "boss": "Lion",
+              "tier": "M1",
+              "map": "Lion_03",
+              "archetype": "Neuro",
+              "damage": 900000,
+              "heroes": [
+                "Neuro",
+                "Abrax",
+                "Ahri",
+                "Abaddon",
+                "Archi"
+              ],
+              "mow": "Zkar",
+              "teamText": "Neuro, Abrax, Ahri, Abaddon, Archi, Zkar",
+              "teamKey": "Abaddon|Abrax|Ahri|Archi|Neuro",
+              "creator": "Un4given",
+              "publishedAt": "8/8/2026 4:22 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "f6qQjd92_nM",
+            "iRk7K7gYFAA",
+            "p1ORmVgDfUY",
+            "m58LbWxKArw",
+            "xrh6gexykDk",
+            "dR9ZjH95CaE"
+          ],
+          "maxDistance": 1
+        },
+        {
+          "archetype": "Battlesuits",
+          "kind": "pooled",
+          "sample": 7,
+          "exactSample": 0,
+          "average": 745714,
+          "minimum": 488000,
+          "maximum": 1300000,
+          "tiers": [
+            "M1"
+          ],
+          "maps": [
+            "Lion_03"
+          ],
+          "creatorCount": 4,
+          "tierCounts": {
+            "M1": 7
+          },
+          "team": {
+            "heroes": [
+              "Farsight",
+              "Revas",
+              "Anu",
+              "Darkstrider",
+              "Lhykis"
+            ],
+            "mow": "Reanimator",
+            "sourceVideoId": "558swJL0434",
+            "sample": 2
+          },
+          "examples": [
+            {
+              "videoId": "558swJL0434",
+              "url": "https://www.youtube.com/watch?v=558swJL0434",
+              "boss": "Lion",
+              "tier": "M1",
+              "map": "Lion_03",
+              "archetype": "Battlesuits",
+              "damage": 1300000,
+              "heroes": [
+                "Farsight",
+                "Revas",
+                "Anu",
+                "Darkstrider",
+                "Lhykis"
+              ],
+              "mow": "Reanimator",
+              "teamText": "Farsight, Revas, Anu, Darkstrider, Lhykis, Reanimator",
+              "teamKey": "Anu|Darkstrider|Farsight|Lhykis|Revas",
+              "creator": "GarviLoken",
+              "publishedAt": "11/28/2026 4:23 AM"
+            },
+            {
+              "videoId": "pEBHklwXP70",
+              "url": "https://www.youtube.com/watch?v=pEBHklwXP70",
+              "boss": "Lion",
+              "tier": "M1",
+              "map": "Lion_03",
+              "archetype": "Battlesuits",
+              "damage": 1000000,
+              "heroes": [
+                "Farsight",
+                "Revas",
+                "Anu",
+                "Darkstrider",
+                "Lhykis"
+              ],
+              "mow": "PBC",
+              "teamText": "Farsight, Revas, Anu, Darkstrider, Lhykis, PBC",
+              "teamKey": "Anu|Darkstrider|Farsight|Lhykis|Revas",
+              "creator": "Machiep",
+              "publishedAt": "11/30/2026 5:37 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "558swJL0434",
+            "pEBHklwXP70",
+            "kTdLI7CC-zs",
+            "NExqfm61SIg",
+            "x9Bvn5xXJk0",
+            "620XFSJlkTw",
+            "m1NHKcBDd5I"
+          ],
+          "maxDistance": 1
+        }
+      ]
+    },
+    {
+      "tier": "M1",
+      "rarity": "Mythic",
+      "boss": "Riptide",
+      "map": "Riptide_01",
+      "loop": true,
+      "exactCount": 0,
+      "recommendations": [
+        {
+          "archetype": "AdMech",
+          "kind": "pooled",
+          "sample": 4,
+          "exactSample": 0,
+          "average": 1149500,
+          "minimum": 868000,
+          "maximum": 1480000,
+          "tiers": [
+            "M3"
+          ],
+          "maps": [
+            "Riptide_01"
+          ],
+          "creatorCount": 2,
+          "tierCounts": {
+            "M3": 4
+          },
+          "team": {
+            "heroes": [
+              "Rho",
+              "Tan",
+              "Anu",
+              "Ammuk",
+              "Traj"
+            ],
+            "mow": "Reanimator",
+            "sourceVideoId": "JfKx2gooE_4",
+            "sample": 3
+          },
+          "examples": [
+            {
+              "videoId": "JfKx2gooE_4",
+              "url": "https://www.youtube.com/watch?v=JfKx2gooE_4",
+              "boss": "Riptide",
+              "tier": "M3",
+              "map": "Riptide_01",
+              "archetype": "AdMech",
+              "damage": 1480000,
+              "heroes": [
+                "Rho",
+                "Tan",
+                "Anu",
+                "Ammuk",
+                "Traj"
+              ],
+              "mow": "Reanimator",
+              "teamText": "Rho, Tan, Anu, Ammuk, Traj, Reanimator",
+              "teamKey": "Ammuk|Anu|Rho|Tan|Traj",
+              "creator": "Yagyuu",
+              "publishedAt": "9/4/2026 8:50 PM"
+            },
+            {
+              "videoId": "9Gqb90Lkq7E",
+              "url": "https://www.youtube.com/watch?v=9Gqb90Lkq7E",
+              "boss": "Riptide",
+              "tier": "M3",
+              "map": "Riptide_01",
+              "archetype": "AdMech",
+              "damage": 1150000,
+              "heroes": [
+                "Rho",
+                "Tan",
+                "Anu",
+                "Ammuk",
+                "Traj"
+              ],
+              "mow": "Reanimator",
+              "teamText": "Rho, Tan, Anu, Ammuk, Traj, Reanimator",
+              "teamKey": "Ammuk|Anu|Rho|Tan|Traj",
+              "creator": "Yagyuu",
+              "publishedAt": "8/28/2026 9:37 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "JfKx2gooE_4",
+            "9Gqb90Lkq7E",
+            "ZMG2-1QwubU",
+            "m0j7Ow-HnAM"
+          ],
+          "maxDistance": 2
+        },
+        {
+          "archetype": "Neuro",
+          "kind": "pooled",
+          "sample": 9,
+          "exactSample": 0,
+          "average": 1072222,
+          "minimum": 900000,
+          "maximum": 1230000,
+          "tiers": [
+            "M3"
+          ],
+          "maps": [
+            "Riptide_01"
+          ],
+          "creatorCount": 5,
+          "tierCounts": {
+            "M3": 9
+          },
+          "team": {
+            "heroes": [
+              "Neuro",
+              "Abrax",
+              "Ahri",
+              "Abaddon",
+              "Archi"
+            ],
+            "mow": "Zkar",
+            "sourceVideoId": "jwPFwrtQSdE",
+            "sample": 8
+          },
+          "examples": [
+            {
+              "videoId": "jwPFwrtQSdE",
+              "url": "https://www.youtube.com/watch?v=jwPFwrtQSdE",
+              "boss": "Riptide",
+              "tier": "M3",
+              "map": "Riptide_01",
+              "archetype": "Neuro",
+              "damage": 1230000,
+              "heroes": [
+                "Neuro",
+                "Abrax",
+                "Ahri",
+                "Abaddon",
+                "Archi"
+              ],
+              "mow": "Zkar",
+              "teamText": "Neuro, Abrax, Ahri, Abaddon, Archi, Zkar",
+              "teamKey": "Abaddon|Abrax|Ahri|Archi|Neuro",
+              "creator": "Painhawk",
+              "publishedAt": "9/7/2026 12:38 PM"
+            },
+            {
+              "videoId": "ysAk4iq4Ovk",
+              "url": "https://www.youtube.com/watch?v=ysAk4iq4Ovk",
+              "boss": "Riptide",
+              "tier": "M3",
+              "map": "Riptide_01",
+              "archetype": "Neuro",
+              "damage": 1160000,
+              "heroes": [
+                "Neuro",
+                "Abrax",
+                "Ahri",
+                "Abaddon",
+                "Archi"
+              ],
+              "mow": "Zkar",
+              "teamText": "Neuro, Abrax, Ahri, Abaddon, Archi, Zkar",
+              "teamKey": "Abaddon|Abrax|Ahri|Archi|Neuro",
+              "creator": "Peste",
+              "publishedAt": "8/29/2026 4:47 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "jwPFwrtQSdE",
+            "ysAk4iq4Ovk",
+            "HLk-PoGbuuQ",
+            "Mm7sLIKS0Co",
+            "RXhPLVISKFE",
+            "CAUZf1dIe04",
+            "IwV1BRmF0vE",
+            "r5oeK5b2DMs",
+            "vUegM79-SsE"
+          ],
+          "maxDistance": 2
+        },
+        {
+          "archetype": "Laviscus",
+          "kind": "pooled",
+          "sample": 15,
+          "exactSample": 0,
+          "average": 730800,
+          "minimum": 530000,
+          "maximum": 885000,
+          "tiers": [
+            "M3"
+          ],
+          "maps": [
+            "Riptide_01"
+          ],
+          "creatorCount": 8,
+          "tierCounts": {
+            "M3": 15
+          },
+          "team": {
+            "heroes": [
+              "Lav",
+              "Kari",
+              "Traj",
+              "Boss",
+              "Aesoth"
+            ],
+            "mow": "Biovore",
+            "sourceVideoId": "A4eS_c600yI",
+            "sample": 8
+          },
+          "examples": [
+            {
+              "videoId": "A4eS_c600yI",
+              "url": "https://www.youtube.com/watch?v=A4eS_c600yI",
+              "boss": "Riptide",
+              "tier": "M3",
+              "map": "Riptide_01",
+              "archetype": "Laviscus",
+              "damage": 885000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Aesoth"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Boss, Aesoth, Biovore",
+              "teamKey": "Aesoth|Boss|Kari|Lav|Traj",
+              "creator": "zelots1991",
+              "publishedAt": "9/6/2026 10:28 PM"
+            },
+            {
+              "videoId": "ltKYNn9-VbY",
+              "url": "https://www.youtube.com/watch?v=ltKYNn9-VbY",
+              "boss": "Riptide",
+              "tier": "M3",
+              "map": "Riptide_01",
+              "archetype": "Laviscus",
+              "damage": 860000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Aesoth"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Boss, Aesoth, Biovore",
+              "teamKey": "Aesoth|Boss|Kari|Lav|Traj",
+              "creator": "Blackmane Gaming",
+              "publishedAt": "9/7/2026 4:44 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "A4eS_c600yI",
+            "ltKYNn9-VbY",
+            "xlzf4eCdPFU",
+            "pG6SojnEdJ4",
+            "g7Ysoo42eqk",
+            "SJpsbOT9YrE",
+            "GlV4N9AYGYo",
+            "V6y0DmUmbqE",
+            "m9CDcR61oEM",
+            "4AJihU8qHLI",
+            "d3oVTDNr0fk",
+            "_DX-1eHOtEw",
+            "IEHvgm-eQOc",
+            "o_OpWt36iNU",
+            "YFNrSRHYbpM"
+          ],
+          "maxDistance": 2
+        }
+      ]
+    },
+    {
+      "tier": "M2",
+      "rarity": "Mythic",
+      "boss": "Mortarion",
+      "map": "Mortarion_03",
+      "loop": true,
+      "exactCount": 4,
+      "recommendations": [
+        {
+          "archetype": "Laviscus",
+          "kind": "pooled",
+          "sample": 27,
+          "exactSample": 4,
+          "average": 1524074,
+          "minimum": 860000,
+          "maximum": 1900000,
+          "tiers": [
+            "M1",
+            "M2"
+          ],
+          "maps": [
+            "Mortarion_03"
+          ],
+          "creatorCount": 16,
+          "tierCounts": {
+            "M1": 23,
+            "M2": 4
+          },
+          "team": {
+            "heroes": [
+              "Lav",
+              "Kari",
+              "Traj",
+              "Boss",
+              "Atla"
+            ],
+            "mow": "Biovore",
+            "sourceVideoId": "pNYHfhR1Y5o",
+            "sample": 27
+          },
+          "examples": [
+            {
+              "videoId": "pNYHfhR1Y5o",
+              "url": "https://www.youtube.com/watch?v=pNYHfhR1Y5o",
+              "boss": "Mortarion",
+              "tier": "M1",
+              "map": "Mortarion_03",
+              "archetype": "Laviscus",
+              "damage": 1900000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Atla"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Boss, Atla, Biovore",
+              "teamKey": "Atla|Boss|Kari|Lav|Traj",
+              "creator": "Don’t Call Me Shirley Tacticus Replays",
+              "publishedAt": "7/16/2026 7:49 PM"
+            },
+            {
+              "videoId": "FuPJxGJkgfo",
+              "url": "https://www.youtube.com/watch?v=FuPJxGJkgfo",
+              "boss": "Mortarion",
+              "tier": "M1",
+              "map": "Mortarion_03",
+              "archetype": "Laviscus",
+              "damage": 1890000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Atla"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Boss, Atla, Biovore",
+              "teamKey": "Atla|Boss|Kari|Lav|Traj",
+              "creator": "Adeptus Gorditas",
+              "publishedAt": "7/18/2026 7:18 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "pNYHfhR1Y5o",
+            "FuPJxGJkgfo",
+            "H1PooCACALo",
+            "YcWzYwgqLaQ",
+            "ah-S2zoZSns",
+            "mKklG-BPM_Y",
+            "_3oF1faM61o",
+            "4Ppo_melPoY",
+            "qIHaXRH-giI",
+            "2nKV3vm5Dos",
+            "74P5m2fTfoM",
+            "MPmUN3UYmYQ",
+            "pRz6bxMTC-c",
+            "-Ascje1UOLo",
+            "xtQ36biaMCg",
+            "1SNC3Pkotzs",
+            "EGUmIid8Akk",
+            "SI0grrU32iw",
+            "hFQagkMc-N8",
+            "jzciXEglSt0",
+            "NF6giFNoTHg",
+            "9PRnZMHF3E8",
+            "HzzF9QxogKw",
+            "E2G6g_XTevQ",
+            "nv9WfWRmAMk",
+            "6orCD5_Q5rA",
+            "if6jhVMsuU0"
+          ],
+          "maxDistance": 1
+        },
+        {
+          "archetype": "Neuro",
+          "kind": "pooled",
+          "sample": 6,
+          "exactSample": 0,
+          "average": 891667,
+          "minimum": 792000,
+          "maximum": 1000000,
+          "tiers": [
+            "L5",
+            "M1"
+          ],
+          "maps": [
+            "Mortarion_03"
+          ],
+          "creatorCount": 3,
+          "tierCounts": {
+            "L5": 3,
+            "M1": 3
+          },
+          "team": {
+            "heroes": [
+              "Neuro",
+              "Abrax",
+              "Ahri",
+              "Yaz",
+              "Rosie"
+            ],
+            "mow": "Zkar",
+            "sourceVideoId": "ndbqPq9NXTM",
+            "sample": 5
+          },
+          "examples": [
+            {
+              "videoId": "ndbqPq9NXTM",
+              "url": "https://www.youtube.com/watch?v=ndbqPq9NXTM",
+              "boss": "Mortarion",
+              "tier": "M1",
+              "map": "Mortarion_03",
+              "archetype": "Neuro",
+              "damage": 1000000,
+              "heroes": [
+                "Neuro",
+                "Abrax",
+                "Ahri",
+                "Yaz",
+                "Rosie"
+              ],
+              "mow": "Zkar",
+              "teamText": "Neuro, Abrax, Ahri, Yaz, Rosie, Zkar",
+              "teamKey": "Abrax|Ahri|Neuro|Rosie|Yaz",
+              "creator": "Un4given",
+              "publishedAt": "7/26/2026 3:23 AM"
+            },
+            {
+              "videoId": "0m5N-GCmpKE",
+              "url": "https://www.youtube.com/watch?v=0m5N-GCmpKE",
+              "boss": "Mortarion",
+              "tier": "L5",
+              "map": "Mortarion_03",
+              "archetype": "Neuro",
+              "damage": 950000,
+              "heroes": [
+                "Neuro",
+                "Abrax",
+                "Ahri",
+                "Yaz",
+                "Rosie"
+              ],
+              "mow": "Zkar",
+              "teamText": "Neuro, Abrax, Ahri, Yaz, Rosie, Zkar",
+              "teamKey": "Abrax|Ahri|Neuro|Rosie|Yaz",
+              "creator": "Un4given",
+              "publishedAt": "6/18/2026 12:36 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "ndbqPq9NXTM",
+            "0m5N-GCmpKE",
+            "MPlwqArCK8A",
+            "aO6nrwWR-fM",
+            "BdWP2FUpkg8",
+            "RmTncdplo8Y"
+          ],
+          "maxDistance": 2
+        },
+        {
+          "archetype": "AdMech",
+          "kind": "pooled",
+          "sample": 6,
+          "exactSample": 0,
+          "average": 860178,
+          "minimum": 744000,
+          "maximum": 1090000,
+          "tiers": [
+            "M1"
+          ],
+          "maps": [
+            "Mortarion_03"
+          ],
+          "creatorCount": 3,
+          "tierCounts": {
+            "M1": 6
+          },
+          "team": {
+            "heroes": [
+              "Rho",
+              "Tan",
+              "Actus",
+              "Helb",
+              "Aleph"
+            ],
+            "mow": "Reanimator",
+            "sourceVideoId": "XvdTbyXnc8U",
+            "sample": 6
+          },
+          "examples": [
+            {
+              "videoId": "XvdTbyXnc8U",
+              "url": "https://www.youtube.com/watch?v=XvdTbyXnc8U",
+              "boss": "Mortarion",
+              "tier": "M1",
+              "map": "Mortarion_03",
+              "archetype": "AdMech",
+              "damage": 1090000,
+              "heroes": [
+                "Rho",
+                "Tan",
+                "Actus",
+                "Helb",
+                "Aleph"
+              ],
+              "mow": "Reanimator",
+              "teamText": "Rho, Tan, Actus, Helb, Aleph, Reanimator",
+              "teamKey": "Actus|Aleph|Helb|Rho|Tan",
+              "creator": "Yagyuu",
+              "publishedAt": "7/26/2026 8:41 PM"
+            },
+            {
+              "videoId": "5q0d2uYvC6c",
+              "url": "https://www.youtube.com/watch?v=5q0d2uYvC6c",
+              "boss": "Mortarion",
+              "tier": "M1",
+              "map": "Mortarion_03",
+              "archetype": "AdMech",
+              "damage": 957068,
+              "heroes": [
+                "Rho",
+                "Tan",
+                "Actus",
+                "Helb",
+                "Aleph"
+              ],
+              "mow": "Reanimator",
+              "teamText": "Rho, Tan, Actus, Helb, Aleph, Reanimator",
+              "teamKey": "Actus|Aleph|Helb|Rho|Tan",
+              "creator": "Malikyth",
+              "publishedAt": "9/26/2026 10:35 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "XvdTbyXnc8U",
+            "5q0d2uYvC6c",
+            "FbgfZKZhSjk",
+            "N9TGcFAAMtY",
+            "rAcBYVy8XQg",
+            "M-LUfIbKhCs"
+          ],
+          "maxDistance": 1
+        }
+      ]
+    },
+    {
+      "tier": "M3",
+      "rarity": "Mythic",
+      "boss": "Szarekh",
+      "map": "Szarekh_02",
+      "loop": true,
+      "exactCount": 0,
+      "recommendations": [
+        {
+          "archetype": "Laviscus",
+          "kind": "pooled",
+          "sample": 9,
+          "exactSample": 0,
+          "average": 2464889,
+          "minimum": 1940000,
+          "maximum": 2839000,
+          "tiers": [
+            "M2"
+          ],
+          "maps": [
+            "Szarekh_02"
+          ],
+          "creatorCount": 6,
+          "tierCounts": {
+            "M2": 9
+          },
+          "team": {
+            "heroes": [
+              "Lav",
+              "Kari",
+              "Traj",
+              "Boss",
+              "Aesoth"
+            ],
+            "mow": "Biovore",
+            "sourceVideoId": "s5jcqHD4nYI",
+            "sample": 9
+          },
+          "examples": [
+            {
+              "videoId": "s5jcqHD4nYI",
+              "url": "https://www.youtube.com/watch?v=s5jcqHD4nYI",
+              "boss": "Szarekh",
+              "tier": "M2",
+              "map": "Szarekh_02",
+              "archetype": "Laviscus",
+              "damage": 2839000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Aesoth"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Boss, Aesoth, Biovore",
+              "teamKey": "Aesoth|Boss|Kari|Lav|Traj",
+              "creator": "Loknar",
+              "publishedAt": "9/18/2026 7:56 AM"
+            },
+            {
+              "videoId": "5zIoAVAHhCM",
+              "url": "https://www.youtube.com/watch?v=5zIoAVAHhCM",
+              "boss": "Szarekh",
+              "tier": "M2",
+              "map": "Szarekh_02",
+              "archetype": "Laviscus",
+              "damage": 2835000,
+              "heroes": [
+                "Lav",
+                "Kari",
+                "Traj",
+                "Boss",
+                "Aesoth"
+              ],
+              "mow": "Biovore",
+              "teamText": "Lav, Kari, Traj, Boss, Aesoth, Biovore",
+              "teamKey": "Aesoth|Boss|Kari|Lav|Traj",
+              "creator": "Baldrick",
+              "publishedAt": "9/13/2026 3:18 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "s5jcqHD4nYI",
+            "5zIoAVAHhCM",
+            "CFFPq_2dteo",
+            "m0FGENS2Pf8",
+            "WwyXmWZSVd8",
+            "cQflEzkx3Sw",
+            "FnGQ1t-7B_E",
+            "74gEJ272GYQ",
+            "lS_zlQKa08o"
+          ],
+          "maxDistance": 1
+        },
+        {
+          "archetype": "Battlesuits",
+          "kind": "pooled",
+          "sample": 7,
+          "exactSample": 0,
+          "average": 1625714,
+          "minimum": 1000000,
+          "maximum": 2380000,
+          "tiers": [
+            "M1",
+            "M2"
+          ],
+          "maps": [
+            "Szarekh_02"
+          ],
+          "creatorCount": 2,
+          "tierCounts": {
+            "M1": 3,
+            "M2": 4
+          },
+          "team": {
+            "heroes": [
+              "Farsight",
+              "Revas",
+              "Actus",
+              "Darkstrider",
+              "Lhykis"
+            ],
+            "mow": "PBC",
+            "sourceVideoId": "Z0VoQPeQHFc",
+            "sample": 4
+          },
+          "examples": [
+            {
+              "videoId": "Z0VoQPeQHFc",
+              "url": "https://www.youtube.com/watch?v=Z0VoQPeQHFc",
+              "boss": "Szarekh",
+              "tier": "M2",
+              "map": "Szarekh_02",
+              "archetype": "Battlesuits",
+              "damage": 2380000,
+              "heroes": [
+                "Farsight",
+                "Revas",
+                "Actus",
+                "Darkstrider",
+                "Lhykis"
+              ],
+              "mow": "PBC",
+              "teamText": "Farsight, Revas, Actus, Darkstrider, Lhykis, PBC",
+              "teamKey": "Actus|Darkstrider|Farsight|Lhykis|Revas",
+              "creator": "JurassicKyle",
+              "publishedAt": "9/21/2026 11:58 PM"
+            },
+            {
+              "videoId": "L-Q6gxkYVME",
+              "url": "https://www.youtube.com/watch?v=L-Q6gxkYVME",
+              "boss": "Szarekh",
+              "tier": "M2",
+              "map": "Szarekh_02",
+              "archetype": "Battlesuits",
+              "damage": 2360000,
+              "heroes": [
+                "Farsight",
+                "Revas",
+                "Actus",
+                "Darkstrider",
+                "Lhykis"
+              ],
+              "mow": "PBC",
+              "teamText": "Farsight, Revas, Actus, Darkstrider, Lhykis, PBC",
+              "teamKey": "Actus|Darkstrider|Farsight|Lhykis|Revas",
+              "creator": "Lyell",
+              "publishedAt": "9/14/2026 9:45 PM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "Z0VoQPeQHFc",
+            "L-Q6gxkYVME",
+            "Lh-VTuJ6-rE",
+            "H9CyJ8TNztg",
+            "p7uTYO4vvS8",
+            "RJTv4D73t-g",
+            "hQLH3d60XXo"
+          ],
+          "maxDistance": 2
+        },
+        {
+          "archetype": "AdMech",
+          "kind": "pooled",
+          "sample": 7,
+          "exactSample": 0,
+          "average": 1471005,
+          "minimum": 1060000,
+          "maximum": 1847037,
+          "tiers": [
+            "M1",
+            "M2"
+          ],
+          "maps": [
+            "Szarekh_02"
+          ],
+          "creatorCount": 3,
+          "tierCounts": {
+            "M1": 6,
+            "M2": 1
+          },
+          "team": {
+            "heroes": [
+              "Rho",
+              "Tan",
+              "Actus",
+              "Vit",
+              "Ammuk"
+            ],
+            "mow": "Biovore",
+            "sourceVideoId": "0aNsNpIb4wk",
+            "sample": 1
+          },
+          "examples": [
+            {
+              "videoId": "0aNsNpIb4wk",
+              "url": "https://www.youtube.com/watch?v=0aNsNpIb4wk",
+              "boss": "Szarekh",
+              "tier": "M2",
+              "map": "Szarekh_02",
+              "archetype": "AdMech",
+              "damage": 1847037,
+              "heroes": [
+                "Rho",
+                "Tan",
+                "Actus",
+                "Vit",
+                "Ammuk"
+              ],
+              "mow": "Biovore",
+              "teamText": "Rho, Tan, Actus, Vit, Ammuk, Biovore",
+              "teamKey": "Actus|Ammuk|Rho|Tan|Vit",
+              "creator": "Malikyth",
+              "publishedAt": "9/26/2026 10:36 AM"
+            }
+          ],
+          "evidenceVideoIds": [
+            "0aNsNpIb4wk",
+            "EKdFo4ypgbY",
+            "OtaC3x0dBls",
+            "3RjFPeww3as",
+            "mZoxjvM4og8",
+            "mKpXz9BItAQ",
+            "mwSeDqP4PAk"
+          ],
+          "maxDistance": 2
+        }
+      ]
+    }
+  ],
+  "policy": {
+    "minimumSample": 5,
+    "maximumTierDistance": 2,
+    "maximumArchetypes": 3
+  },
+  "eligibleReplayCount": 2318,
+  "rejected": [
+    {
+      "videoId": "tCe07HgytEk",
+      "reason": "Incomplete five-hero team"
+    },
+    {
+      "videoId": "T-NK9O9CCVs",
+      "reason": "Incomplete five-hero team"
+    },
+    {
+      "videoId": "VOJRHrofOtI",
+      "reason": "Incomplete five-hero team"
+    },
+    {
+      "videoId": "f8AzedwaS9Q",
+      "reason": "Incomplete five-hero team"
+    },
+    {
+      "videoId": "Nu5NMhP-IMM",
+      "reason": "Incomplete five-hero team"
+    },
+    {
+      "videoId": "B_E80nEo7N4",
+      "reason": "Incomplete five-hero team"
+    },
+    {
+      "videoId": "OH9oEgYEUyg",
+      "reason": "Incomplete five-hero team"
+    },
+    {
+      "videoId": "NsF3QA04TWI",
+      "reason": "Missing or conflicting MoW"
+    },
+    {
+      "videoId": "gCxaP6OCz1I",
+      "reason": "Missing or conflicting MoW"
+    },
+    {
+      "videoId": "7GzHpdTEV3U",
+      "reason": "Missing or conflicting MoW"
+    },
+    {
+      "videoId": "ySnI4yKpxrc",
+      "reason": "Missing or conflicting MoW"
+    },
+    {
+      "videoId": "dVup0yoDuRM",
+      "reason": "Missing or conflicting MoW"
+    }
+  ],
+  "provenance": {
+    "generatedAt": "2026-12-13T17:43:51.679Z",
+    "masterSha256": "3332ec489549afa1c68f5cd91ce486afbb5d156315c071a084c676a3597820b2",
+    "lineupSha256": "b0c596f99b4dd2f36fdccc8212960fbfe602abdd47344b3c2ed6554650f914cb",
+    "source": "Reviewed Replay Library master",
+    "lineupSource": {
+      "system": "LocalDatabase",
+      "schemaVersion": 1,
+      "channel": "production",
+      "appVersion": "1.44.648",
+      "generation": "a3015143b5ab27b37073",
+      "catalogSha256": "f26f816940f756bd23770004cf9eb9c6655d2a3f9b191fb3eff3a4cea03f6152",
+      "configFingerprint": "0e8b484f4d4ffebadf2a133c8b645ab6742366235b32f79c4c0475a0babfcb25",
+      "mappingsSha256": "cf061ce826d988e9a007b3c91dd6711fb6ee654fad41f1f1f3ea5a6f6a1b77df",
+      "seasonBindingSha256": "d20658f6ce100ce97ec84b0c82ee0ff6e5f6d785385259f107f19590cb150ead"
+    },
+    "policyVersion": 1
+  }
+}

@@ -22,11 +22,15 @@ const { guide, promo } = Astro.props;
 const title = `Guild Raid Season ${guide.season}`;
 const imageSrc = `/images/guild-raid-s${guide.season}.png`;
 const webImageSrc = `/images/web/guild-raid-s${guide.season}.webp`;
+const wideImageSrc = `/images/web/guild-raid-s${guide.season}-1600.webp`;
 const imageAvailable = guildRaidImageExists(imageSrc);
 const displayImage = guildRaidImageExists(webImageSrc) ? webImageSrc : imageSrc;
 // Share the same approved graphic shown on the page; the build versions this source.
 const shareImage = displayImage;
 const displaySize = imageAvailable ? await imageMetadata(await readFile(resolve('public', displayImage.slice(1)))) : undefined;
+const displaySrcset = displaySize && displayImage === webImageSrc && guildRaidImageExists(wideImageSrc)
+  ? `${webImageSrc} ${displaySize.width}w, ${wideImageSrc} 1600w`
+  : undefined;
 const infographicTitle = `${title} - Legendary 4 to Mythic 3`;
 const descending = <T extends { tier: string }>(slots: T[]) => [...slots].sort((a, b) => TIERS.indexOf(b.tier) - TIERS.indexOf(a.tier));
 const sections = [
@@ -53,7 +57,15 @@ const sections = [
           <h2>Legendary 4 – Mythic 3</h2>
           {imageAvailable ? <>
             <a href={imageSrc} target="_blank" rel="noopener noreferrer" class="image-link" data-ga4-infographic-open data-ga4-infographic-title={infographicTitle} data-ga4-link-source="image">
-              <img src={displayImage} alt={`${infographicTitle}: bosses, maps, and archetype average and maximum damage.`} width={displaySize?.width} height={displaySize?.height} class="infographic" />
+              <img
+                src={displayImage}
+                srcset={displaySrcset}
+                sizes={displaySrcset ? '(max-width: 760px) calc(91vw - 32px), (max-width: 1180px) 87.6vw, min(85.6vw, 1122px)' : undefined}
+                alt={`${infographicTitle}: bosses, maps, and archetype average and maximum damage.`}
+                width={displaySize?.width}
+                height={displaySize?.height}
+                class="infographic"
+              />
             </a>
             <p class="caption"><a href={imageSrc} target="_blank" rel="noopener noreferrer" class="caption-link" data-ga4-infographic-open data-ga4-infographic-title={infographicTitle} data-ga4-link-source="caption">CLICK FULL-SIZE INFOGRAPHIC</a></p>
           </> : <p class="infographic-placeholder">Infographic in progress</p>}
