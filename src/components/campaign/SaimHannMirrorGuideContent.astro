@@ -1,4 +1,5 @@
 ---
+import CampaignBattleTips from "../battle-tips/CampaignBattleTips.astro";
 import type { CampaignMode, CampaignVideo, CharacterReference, RankReference } from "../../lib/campaigns";
 import {
   alsoGoodSupportingHero,
@@ -28,7 +29,7 @@ const findStage = (modeId: string, stageNumber: number) =>
   findMode(modeId).stages.find((stage) => stage.number === stageNumber);
 
 const tocGroups = [
-  { title: "Guide", links: [["Overview", "#overview"], ["Required Heroes", "#required-heroes"], ["Supporting Heroes", "#supporting-heroes"], ["Difficult Stages", "#difficult-stages"]] },
+  { title: "Guide", links: [["Overview", "#overview"], ["Battle tips", "#battle-tips"], ["Required Heroes", "#required-heroes"], ["Supporting Heroes", "#supporting-heroes"], ["Difficult Stages", "#difficult-stages"]] },
   { title: "Supporting Heroes", links: [["Best — Rotbone", "#best-supporting-hero"], ["Also Good — Archimatos", "#also-good-supporting-hero"], ["Other Options", "#other-supporting-heroes"]] },
   { title: "Difficult Stages", links: [["Normal", "#difficult-normal-stages"], ["Elite", "#difficult-elite-stages"], ["Bosses", "#campaign-bosses"]] },
   { title: "Replay Data", links: [["Replay Filters", "#campaign-replay-filters"], ["Campaign Replays", "#campaign-replays"], ["Replay Statistics", "#campaign-replay-statistics"], ["Related Guides", "#related-guides"]] },
@@ -81,6 +82,8 @@ const tocGroups = [
     <article class="overview-card"><span class="section-icon" aria-hidden="true">✦</span><div><h3>Strategy &amp; Tips</h3><div class="tip-list">{overviewContent.strategyTips.map(([title, copy]) => <section class="tip-card"><h4>{title}</h4><p>{copy}</p></section>)}</div></div></article>
   </div>
 </section>
+
+<CampaignBattleTips guide="saim-hann-mirror" />
 
 <section class="guide-panel" id="required-heroes" aria-labelledby="required-heroes-heading">
   <h2 id="required-heroes-heading">Required Heroes</h2>

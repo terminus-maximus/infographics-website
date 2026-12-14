@@ -1,4 +1,5 @@
 ---
+import CampaignBattleTips from "../battle-tips/CampaignBattleTips.astro";
 import type { CampaignMode, CampaignVideo, CharacterReference, RankReference } from "../../lib/campaigns";
 import {
   bossContent,
@@ -31,6 +32,7 @@ const tocGroups = [
     title: "Guide",
     links: [
       ["Overview", "#overview"],
+      ["Battle tips", "#battle-tips"],
       ["Required Heroes", "#required-heroes"],
       ["Supporting Heroes", "#supporting-heroes"],
       ["Difficult Stages", "#difficult-stages"],
@@ -168,6 +170,8 @@ const tocGroups = [
     </article>
   </div>
 </section>
+
+<CampaignBattleTips guide="indomitus" />
 
 <section class="guide-panel" id="required-heroes" aria-labelledby="required-heroes-heading">
   <h2 id="required-heroes-heading">Required Heroes</h2>

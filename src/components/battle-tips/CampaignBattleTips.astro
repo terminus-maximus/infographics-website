@@ -1,0 +1,20 @@
+---
+import BattleTips from './BattleTips.astro';
+import { guides, type Guide } from './guides';
+interface Props { guide: Guide }
+const { guide } = Astro.props;
+---
+<section class="campaign-practice" id="battle-tips" aria-labelledby="battle-tips-title">
+  <div class="practice-heading">
+    <h2 id="battle-tips-title">Battle tips</h2>
+    <span>Practice positions · Normal &amp; Elite</span>
+  </div>
+  <BattleTips lessons={guides[guide]} />
+</section>
+<style>
+  .campaign-practice { scroll-margin-top: 16px; margin: 0 0 clamp(2rem, 4vw, 3rem); }
+  .practice-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 14px; }
+  .practice-heading h2 { font-size: clamp(1.45rem, 2.6vw, 2rem); line-height: 1.12; letter-spacing: -.03em; color: #faf8f0; padding: 0; border: none; margin: 0; }
+  .practice-heading span { color: #c9c6c0; font-size: .875rem; }
+  @media(max-width:460px){.practice-heading span{font-size:.8rem}}
+</style>

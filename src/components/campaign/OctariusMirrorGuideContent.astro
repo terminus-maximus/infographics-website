@@ -1,4 +1,5 @@
 ---
+import CampaignBattleTips from "../battle-tips/CampaignBattleTips.astro";
 import type { CampaignMode, CampaignVideo, CharacterReference, RankReference } from "../../lib/campaigns";
 import {
   bestSupportingHero,
@@ -27,7 +28,7 @@ const findStage = (modeId: string, stageNumber: number) =>
   findMode(modeId).stages.find((stage) => stage.number === stageNumber);
 
 const tocGroups = [
-  { title: "Guide", links: [["Overview", "#overview"], ["Required Heroes", "#required-heroes"], ["Supporting Heroes", "#supporting-heroes"], ["Difficult Stages", "#difficult-stages"]] },
+  { title: "Guide", links: [["Overview", "#overview"], ["Battle tips", "#battle-tips"], ["Required Heroes", "#required-heroes"], ["Supporting Heroes", "#supporting-heroes"], ["Difficult Stages", "#difficult-stages"]] },
   { title: "Supporting Heroes", links: [["Best — Isabella", "#best-supporting-hero"], ["Campaign Comrades", "#campaign-comrades"], ["Elite Heroes", "#elite-heroes"]] },
   { title: "Difficult Stages", links: [["Normal", "#difficult-normal-stages"], ["Elite", "#difficult-elite-stages"], ["Bosses", "#campaign-bosses"]] },
   { title: "Replay Data", links: [["Replay Filters", "#campaign-replay-filters"], ["Campaign Replays", "#campaign-replays"], ["Replay Statistics", "#campaign-replay-statistics"], ["Related Guides", "#related-guides"]] },
@@ -112,6 +113,8 @@ const tocGroups = [
     </article>
   </div>
 </section>
+
+<CampaignBattleTips guide="octarius-mirror" />
 
 <section class="guide-panel" id="required-heroes" aria-labelledby="required-heroes-heading">
   <h2 id="required-heroes-heading">Required Heroes</h2>

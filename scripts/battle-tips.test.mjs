@@ -1,0 +1,284 @@
+// node --experimental-strip-types --test scripts/battle-tips.test.mjs scripts/bellator-summons.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { guides } from '../src/components/battle-tips/guides.ts';
+import { boardCells, distance, near, area, id } from '../src/components/battle-tips/position.ts';
+import { token } from '../src/components/battle-tips/pieces.ts';
+import { summonLessons } from '../src/components/new-player/summon-challenge.js';
+
+const all = [...Object.values(guides).flat(), ...summonLessons];
+const lesson = (key) => all.find((l) => l.key === key);
+const placements = (s, key) => s.pieces.filter((p) => p[1] === key).map(([h]) => h);
+const hero = (s, key) => placements(s, key)[0];
+const locations = (key, name) => placements(lesson(key).start, name);
+const choices = (key) => lesson(key).choices;
+const spots = (key) => choices(key).map((c) => c.at);
+const solution = (key) => choices(key).find((c) => c.correct);
+const final = (c) => c.frames.at(-1);
+const reference = JSON.parse(
+  readFileSync(new URL('../src/data/heroes/reference.json', import.meta.url)),
+).heroes;
+const info = (key) => reference.find((h) => h.name === key);
+const publicFile = (path) => assert.ok(existsSync(new URL('../public' + path, import.meta.url)), path);
+
+test('all nine destinations have unique, bounded and non-overlapping practice positions', () => {
+  assert.equal(Object.keys(guides).length, 8);
+  assert.equal(all.length, 22);
+  assert.equal(new Set(all.map((l) => l.key)).size, all.length);
+  for (const map of all) {
+    publicFile('/images/abilities/' + map.icon + '.webp');
+    const cells = new Set(boardCells(map).map(id));
+    const inBounds = (h) => assert.ok(cells.has(id(h)), map.key + ' missing ' + h);
+    assert.equal(choices(map.key).filter((c) => c.correct).length, 1, map.key);
+    assert.equal(new Set(spots(map.key).map(id)).size, map.choices.length);
+    assert.ok([2, 3].includes(map.choices.length));
+    for (const c of map.choices) {
+      inBounds(c.at);
+      assert.ok(c.result && c.describe && c.reason && c.frames.length);
+      assert.ok(!c.result.includes('Incorrect') && !c.result.includes('Correct'));
+    }
+    for (const s of [
+      map.start,
+      ...(map.earlier ? [map.earlier] : []),
+      ...map.choices.flatMap((c) => c.frames),
+    ]) {
+      const occupied = new Set();
+      for (const [h, key] of s.pieces ?? map.start.pieces) {
+        inBounds(h);
+        assert.ok(!occupied.has(id(h)), map.key + ' overlap ' + h);
+        occupied.add(id(h));
+        if (token(key).src) publicFile(token(key).src);
+      }
+      for (const [a, b] of s.arrows ?? []) {
+        inBounds(a);
+        inBounds(b);
+        assert.notDeepEqual(a, b);
+      }
+      for (const [h] of s.tags ?? []) inBounds(h);
+      for (const [, hexes] of s.layers ?? []) hexes.forEach(inBounds);
+    }
+  }
+});
+
+test('Bellator preserves the original three boards, including blockers and a different winning target on each', () => {
+  assert.deepEqual(
+    summonLessons.map((l) => l.choices.map((c) => c.count)),
+    [
+      [1, 3, 2],
+      [2, 1, 3],
+      [3, 2, 1],
+    ],
+  );
+  assert.deepEqual(
+    summonLessons[0].choices.map((c) => c.label),
+    ['Scarab Swarm', 'Aleph-Null', 'Makhotep'],
+  );
+  for (const m of summonLessons)
+    for (const c of m.choices) {
+      assert.equal(placements(final(c), 'inceptor').length, c.count);
+      assert.equal(c.correct, c.count === 3);
+      assert.ok(near(c.at, hero(final(c), 'Bella')));
+    }
+});
+
+test('Screamers prefer the only unoccupied shared hex, then the swap leaves room for the normal shot', () => {
+  const start = lesson('first-screamer').start;
+  const caster = hero(start, 'Abrax'),
+    enemy = hero(start, 'enemy');
+  const open = area(caster).filter((h) => !start.pieces.some(([p]) => id(h) === id(p)));
+  assert.equal(distance(hero(start, 'pink'), enemy), 2);
+  assert.deepEqual(
+    open.filter((h) => near(h, enemy)),
+    [solution('first-screamer').at],
+  );
+  assert.deepEqual(
+    spots('first-screamer').map((h) => [near(h, caster), near(h, enemy)]),
+    [
+      [false, true],
+      [true, false],
+      [true, true],
+    ],
+  );
+  const ring = lesson('swap').start,
+    old = hero(ring, 'Abrax'),
+    yaz = hero(ring, 'Yaz'),
+    foe = hero(ring, 'enemy');
+  assert.equal(ring.pieces.filter(([h]) => near(h, old)).length, 6);
+  assert.equal(distance(yaz, foe), 2);
+  const swap = solution('swap');
+  assert.deepEqual(swap.at, yaz);
+  assert.deepEqual(
+    swap.frames.map((s) => s.title),
+    ['Attack', 'Swap', 'Room'],
+  );
+  assert.deepEqual(hero(final(swap), 'Yaz'), old);
+  assert.deepEqual(hero(final(swap), 'Abrax'), yaz);
+  const after = lesson('toth-shot').start;
+  for (const name of ['Abrax', 'Toth', 'enemy']) assert.deepEqual(hero(after, name), hero(final(swap), name));
+  const wrong = final(choices('swap').find((c) => !c.correct));
+  assert.equal(distance(hero(wrong, 'Toth'), foe), 2);
+  assert.ok(!near(hero(wrong, 'Toth'), old));
+  assert.equal(
+    info('Toth').traits.some((t) => t.id === 'Daemon'),
+    false,
+  );
+  assert.deepEqual(
+    spots('toth-shot').map((h) => [distance(h, yaz), distance(h, foe)]),
+    [
+      [2, 2],
+      [1, 1],
+      [1, 2],
+    ],
+  );
+  for (const c of choices('toth-shot')) {
+    assert.ok(distance(hero(after, 'Toth'), c.at) <= info('Toth').movement);
+    assert.equal(c.correct, near(c.at, yaz) && distance(c.at, foe) === 2);
+    assert.equal(placements(final(c), 'screamer').length, c.correct ? 1 : 0);
+  }
+  const win = solution('toth-shot');
+  assert.deepEqual(
+    win.frames.map((f) => f.title),
+    ['Flame', 'Psychic', 'Summon'],
+  );
+  const summoned = hero(final(win), 'screamer');
+  assert.ok(near(summoned, yaz) && near(summoned, foe));
+  const rack = lesson('missiles').start;
+  assert.deepEqual(
+    rack.tags.map(([h]) => distance(hero(rack, 'Toth'), h)),
+    [3, 4],
+  );
+  assert.ok(choices('missiles').every((c) => distance(hero(rack, 'Toth'), c.at) <= 3));
+  assert.deepEqual(solution('missiles').at, rack.tags[0][0]);
+});
+
+test('Doom checks the enemy ring, Path of Command checks the ally and the same target stays in place', () => {
+  const marines = locations('doom', 'rubric');
+  assert.deepEqual(
+    spots('doom').map((h) => marines.map((m) => distance(h, m))),
+    [
+      [1, 2],
+      [2, 3],
+      [2, 2],
+    ],
+  );
+  const cal = locations('doom', 'Calandis')[0];
+  assert.deepEqual(locations('command', 'Calandis'), [cal]);
+  assert.deepEqual(locations('command', 'rubric'), marines);
+  for (const c of choices('doom')) {
+    const ring = final(c).layers.find(([name]) => name === 'ring')[1];
+    assert.equal(ring.length, 12);
+    assert.ok(ring.every((h) => distance(h, c.at) === 2));
+  }
+  for (const c of choices('command')) {
+    assert.equal(c.correct, distance(c.at, cal) <= 2);
+    assert.ok(distance(c.at, locations('command', 'Aethana')[0]) <= info('Aethana').movement);
+  }
+});
+
+test('Sibyll checks adjacency at turn start, both allies can step into a range-two lane', () => {
+  const { earlier, start } = lesson('nightshroud');
+  const havoc = hero(start, 'havoc');
+  const a = hero(earlier, 'Sibyll'),
+    b = hero(start, 'Sibyll');
+  assert.ok(distance(a, b) <= info('Sibyll').movement);
+  assert.ok([a, b].every((h) => distance(h, havoc) > 2));
+  for (const c of choices('nightshroud')) {
+    assert.equal(near(c.at, a), c.correct);
+    assert.equal(near(c.at, b), !c.correct);
+    const end = hero(final(c), c.icon);
+    assert.ok(distance(c.at, havoc) > 2 && near(c.at, end) && distance(end, havoc) === 2);
+    assert.ok(start.layers[0][1].map(id).includes(id(end)));
+    assert.equal(
+      final(c).layers.some(([n]) => n === 'lane'),
+      c.correct,
+    );
+  }
+  const blast = lesson('frag-bomb').start;
+  for (const c of choices('frag-bomb')) {
+    assert.ok(near(c.at, hero(blast, 'Kut')));
+    assert.equal(placements(blast, 'enemy').filter((h) => distance(h, c.at) <= 1).length, 2);
+    assert.equal(final(c).layers[0][1].length, 7);
+    assert.equal(c.correct, !near(c.at, hero(blast, 'Sibyll')));
+  }
+});
+
+test('Varro and Burchard use different secondary targeting rules', () => {
+  const active = info('Tigurius').abilities.find((a) => a.kind === 'active');
+  for (const levels of Object.values(active.levels_by_rarity)) assert.equal(levels[7].maxAdjacentTargets, 3);
+  const warriors = locations('wrath', 'warrior');
+  assert.deepEqual(
+    warriors.map((h) => distance(h, [0, 0])),
+    [2, 2, 2, 3, 3, 3, 3],
+  );
+  assert.deepEqual(
+    spots('wrath').map((at) => warriors.filter((h) => distance(at, h) <= 1).length),
+    [1, 4, 2],
+  );
+  const orks = locations('boltstorm', 'ork');
+  assert.deepEqual(
+    orks.map((h) => distance(h, [0, 0])),
+    [2, 2, 2, 3],
+  );
+  assert.deepEqual(
+    spots('boltstorm').map(
+      (at) => orks.filter((h) => distance(at, h) <= 1 && distance(h, [0, 0]) <= 2).length,
+    ),
+    [2, 3, 2],
+  );
+  assert.ok(near(orks[3], orks[0]));
+  assert.equal(
+    placements(final(solution('shock')), 'inceptor').filter(
+      (h) => near(h, solution('shock').at) && near(h, [0, 0]),
+    ).length,
+    2,
+  );
+});
+
+test('Makhotep, Angrax and Imospekh use eligible units, departure hexes and a separate interception after the kill', () => {
+  const swarms = locations('strategy', 'scarab');
+  assert.deepEqual(
+    spots('strategy').map((h) => swarms.filter((a) => near(a, h)).length),
+    [1, 2, 0],
+  );
+  const guards = locations('assault', 'guard');
+  assert.deepEqual(
+    spots('assault').map((h) => guards.filter((g) => near(g, h)).length),
+    [2, 1, 0],
+  );
+  for (const [from, to] of lesson('assault').start.arrows) assert.ok(near(from, to));
+  assert.ok(near(spots('assault')[2], lesson('assault').start.arrows[0][1]));
+  for (const [from, to] of lesson('overwatch').start.arrows) {
+    assert.equal(distance(from, [0, 0]), 3);
+    assert.equal(distance(to, [0, 0]), 2);
+  }
+  assert.deepEqual(
+    solution('overwatch').frames.map((f) => f.tags[0][1]),
+    ['×6', '×5'],
+  );
+  assert.deepEqual(hero(final(solution('horror')), 'blue'), locations('horror', 'guard')[0]);
+  assert.deepEqual(hero(final(solution('bloodletter')), 'bloodletter'), locations('bloodletter', 'guard')[0]);
+  assert.notDeepEqual(solution('horror').at, solution('bloodletter').at);
+});
+
+test('the two Ork sequences and Godswyl’s push show both intermediate and final positions', () => {
+  const board = lesson('power-trip').start;
+  assert.equal(distance(hero(board, 'Snappa'), hero(board, 'enemy')), 3);
+  assert.ok(near(hero(board, 'Snappa'), hero(board, 'Gibba')));
+  assert.deepEqual(
+    [board, ...solution('power-trip').frames].map((f) => f.tags.map((t) => t[1])),
+    [
+      ['95%', 'Full'],
+      ['100%', 'Full'],
+      ['95%', 'Lower'],
+    ],
+  );
+  assert.equal(final(choices('power-trip').find((c) => !c.correct)).tags[1][1], 'Full');
+  const [summon, charged] = solution('waaagh').frames;
+  assert.ok(placements(summon, 'boy').every((h) => near(h, hero(summon, 'Boss'))));
+  assert.equal(placements(summon, 'boy').length, 2);
+  assert.ok(near(hero(charged, 'Boss'), hero(charged, 'enemy')));
+  const [pushed, moved] = solution('push').frames;
+  assert.deepEqual(hero(pushed, 'ork'), [2, 0]);
+  assert.deepEqual(hero(moved, 'Godswyl'), locations('push', 'ork')[0]);
+});

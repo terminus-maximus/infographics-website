@@ -1,4 +1,5 @@
 ---
+import CampaignBattleTips from "../battle-tips/CampaignBattleTips.astro";
 import type { CampaignMode, CampaignVideo, CharacterReference, RankReference } from "../../lib/campaigns";
 import * as defaultGuideContent from "../../data/campaigns/indomitusMirrorGuideContent";
 import {
@@ -15,6 +16,7 @@ interface Props {
   modes: CampaignMode[];
   videos: Record<string, CampaignVideo>;
   ranks: Record<string, RankReference>;
+  battleGuide?: "indomitus-mirror" | "saim-hann";
   content?: typeof defaultGuideContent;
   equipmentRecommendation?: (terminusName: string) => EquipmentRecommendation;
   requiredHeroesIntroduction?: string;
@@ -27,6 +29,7 @@ const {
   modes,
   videos,
   ranks,
+  battleGuide = "indomitus-mirror",
   content = defaultGuideContent,
   equipmentRecommendation = getIndomitusMirrorEquipmentRecommendation,
   requiredHeroesIntroduction = "Makhotep, Imospekh, and Aleph-Null are required throughout Indomitus Mirror. Every recommendation below is loaded from the campaign recommendation JSON, so rank, ability, and equipment targets stay synchronized as those files change.",
@@ -44,6 +47,7 @@ const tocGroups = [
     title: "Guide",
     links: [
       ["Overview", "#overview"],
+      ["Battle tips", "#battle-tips"],
       ["Required Heroes", "#required-heroes"],
       ["Supporting Heroes", "#supporting-heroes"],
       ["Difficult Stages", "#difficult-stages"],
@@ -173,6 +177,8 @@ const tocGroups = [
     </article>
   </div>
 </section>
+
+<CampaignBattleTips guide={battleGuide} />
 
 <section class="guide-panel" id="required-heroes" aria-labelledby="required-heroes-heading">
   <h2 id="required-heroes-heading">Required Heroes</h2>

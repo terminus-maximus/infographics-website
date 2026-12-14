@@ -35,9 +35,18 @@ const shortTitle=infographicSrc ? title.replace(/^Tacticus /,'').replace(/ Campa
   <nav class="tm-shortcuts" aria-label="Campaign sections">
     {backHref && <a href={backHref}>← <span class="tm-long-back">{backLabel}</span><span class="tm-short-back">Campaigns</span></a>}
     <a href="#table-of-contents-heading">Contents</a>
+    <a href="#battle-tips">Battle tips</a>
     <a href="#campaign-replay-filters">Filters</a>
     <a href="#campaign-replays">Replays</a>
   </nav>
   <p class="tm-context-copy">{subtitle}</p>
   <InfographicUpdated imageSrc={infographicSrc} />
 </div>}
+<style>
+  @media (max-width: 360px) {
+    :global(.tm-guide) .tm-companion .tm-shortcuts {
+      gap: 0 7px;
+      justify-content: space-between;
+    }
+  }
+</style>
