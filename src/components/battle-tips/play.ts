@@ -30,16 +30,18 @@ export function connect(root: HTMLElement) {
     const reminder = document.querySelector('[data-referral-reminder]')?.getBoundingClientRect();
     return Math.min(innerHeight, reminder?.height ? reminder.top : innerHeight) - 10;
   }
-  function keepVisible(el: HTMLElement, also?: HTMLElement) {
+  function keepVisible(el: HTMLElement, ...extras: HTMLElement[]) {
     const r = el.getBoundingClientRect();
-    const other = also?.getBoundingClientRect();
     const bottom = availableHeight();
     const top = 8;
     let start = r.top,
       end = r.bottom;
-    if (other && Math.max(end, other.bottom) - Math.min(start, other.top) <= bottom - top) {
-      start = Math.min(start, other.top);
-      end = Math.max(end, other.bottom);
+    for (const extra of extras) {
+      const other = extra.getBoundingClientRect();
+      if (Math.max(end, other.bottom) - Math.min(start, other.top) <= bottom - top) {
+        start = Math.min(start, other.top);
+        end = Math.max(end, other.bottom);
+      }
     }
     const dy = start < top ? start - top : end > bottom ? end - bottom : 0;
     if (Math.abs(dy) > 1) window.scrollBy({ top: dy, behavior: 'instant' });
@@ -108,7 +110,10 @@ export function connect(root: HTMLElement) {
     steps.hidden = c.frames.length < 2;
     frames.replaceChildren(
       ...c.frames.map((f, j) => {
-        const b = make('button', 'bt-step', j + 1 + ' · ' + f.title);
+        const b = make('button', 'bt-step', String(j + 1));
+        b.append(make('span', 'bt-step-name', ' · ' + f.title));
+        b.setAttribute('aria-label', 'Step ' + (j + 1) + ' · ' + f.title);
+        b.title = f.title;
         b.type = 'button';
         b.dataset.frame = String(j);
         b.setAttribute('aria-description', f.text);
@@ -152,7 +157,7 @@ export function connect(root: HTMLElement) {
         if (fit) keepVisible(fit, grid);
         else keepVisible(line, selected);
       } else {
-        keepVisible(actions, grid);
+        keepVisible(actions, grid, ...(!steps.hidden ? [frames] : []));
       }
     }
   }
@@ -188,6 +193,7 @@ export function connect(root: HTMLElement) {
     // A replay reflects every coordinate together and changes which letter wins.
     lesson = mirrored ? { ...original, choices: [...choices.slice(1), choices[0]] } : original;
     root.dataset.map = lesson.key;
+    root.dataset.sequence = String(lesson.choices.some((c) => c.frames.length > 1));
     get('ability').textContent = lesson.ability;
     get('when').textContent = lesson.when;
     get<HTMLImageElement>('ability-icon').src = '/images/abilities/' + lesson.icon + '.webp';
@@ -238,7 +244,8 @@ export function connect(root: HTMLElement) {
     if (go !== undefined) return start(Number(go));
     if (frame !== undefined) {
       showFrame(Number(frame));
-      keepVisible(frames, get('grid'));
+      const link = root.querySelector<HTMLElement>('.bt-link:not([hidden])');
+      keepVisible(get('grid'), get('result'), frames, get('caption'), ...(link ? [link] : []));
       return;
     }
     if (time && lesson.earlier) {

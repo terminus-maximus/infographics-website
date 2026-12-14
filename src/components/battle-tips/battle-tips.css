@@ -644,6 +644,22 @@
   .bt .bt-choices[data-compact='true'] .bt-outcome {
     display: none;
   }
+  /* At high magnification the paragraph can fill an entire column.
+     Keep the step selector beside the diagram, ahead of that explanation. */
+  @container battle (width < 40rem) {
+    .bt .bt-detail {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+    .bt .bt-frames {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+    }
+    .bt .bt-step-name {
+      display: none;
+    }
+  }
   @container answers (width < 21rem) {
     .bt .bt-choices[data-compact='true'] .bt-label,
     .bt .bt-option .bt-outcome {
@@ -939,7 +955,7 @@
   }
   .bt .bt-body,
   .bt[data-map='toth-shot'] .bt-body {
-    grid-template-areas: 'intro' 'field' 'line' 'actions' 'detail' 'steps' 'options' 'link';
+    grid-template-areas: 'intro' 'field' 'line' 'actions' 'steps' 'detail' 'options' 'link';
   }
   .bt .bt-options {
     padding-bottom: 14px;
@@ -951,8 +967,17 @@
   .bt .bt-actions button {
     padding-inline: 6px;
   }
-  .bt .bt-replay {
-    padding-bottom: 14px;
+  .bt[data-sequence='true'] .bt-stage {
+    width: min(96%, calc(min(32svh, 350px) * var(--ratio)));
+  }
+  .bt[data-sequence='true'] .bt-field {
+    padding-bottom: 5px;
+  }
+  .bt[data-sequence='true'] .bt-line {
+    padding-block: 6px;
+  }
+  .bt .bt-step-name {
+    display: none;
   }
   .bt .bt-choices:not([data-compact='true']) {
     grid-template-columns: 100%;
@@ -969,12 +994,9 @@
   .bt .bt-choices[data-compact='true'] .bt-option {
     justify-content: center;
   }
-  .bt .bt-frames {
-    display: flex;
-  }
   .bt .bt-frames .bt-step {
-    height: auto;
-    flex-basis: 100%;
+    padding: 5px;
+    min-height: 44px;
   }
   .bt a.bt-link {
     margin-bottom: 14px;
