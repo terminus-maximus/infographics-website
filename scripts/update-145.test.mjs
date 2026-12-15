@@ -6,6 +6,7 @@ import update from '../src/data/news/update145-heroes.json' with { type: 'json' 
 import items from '../src/data/news/update145-relics.json' with { type: 'json' };
 import calendar from '../src/data/news/update145-schedule.json' with { type: 'json' };
 import event from '../src/data/hre/reszan.json' with { type: 'json' };
+import { weeklyShardsForCrate32, minBlueStarBonus, reszanTargets } from '../src/lib/reszan-oaths.mjs';
 
 test('Game Version 1.45 uses the same public version on each new reference', () => {
   for (const section of [update, items, event]) assert.equal(section.app_version, '1.45');
@@ -71,6 +72,36 @@ test('Know No Fear keeps free Oaths separate from both premium tracks', () => {
   const ids = [...free, ...event.premium.weeks.flat(), ...event.daily, ...event.weekly].map(m => m.id);
   assert.equal(ids.length, 72);
   assert.equal(new Set(ids).size, ids.length);
+});
+
+test('Reszan targets follow his hero profile from Rare unlock to Legendary Blue Star', () => {
+  const tiers = reszanTargets();
+  const profile = heroes.find(h => h.slug === 'reszan').progression;
+  const steps = profile.filter(step => step.unlocked && step.rarity !== 'Mythic');
+  assert.deepEqual(tiers.map(t => [t.rarity, t.stars]), steps.map(s => [s.rarity, s.stars]));
+  assert.deepEqual(tiers.map(t => t.shards), [280, 330, 390, 460, 510, 570, 670, 770, 885, 1010]);
+  assert.deepEqual(tiers.map(t => t.crate?.number), [16, 18, 20, 22, 23, 25, 27, 29, 31, undefined]);
+  assert.deepEqual(tiers.map(t => t.crate?.oaths), [4000, 4950, 6100, 7450, 8200, 9850, 11750, 13750, 15750, undefined]);
+});
+
+test('weekly chest shards can save a whole crate at each Epic promotion', () => {
+  for (const [index, bonus, before, after] of [[3, 11, 7450, 6750], [4, 26, 8200, 7450], [5, 10, 9850, 9000]]) {
+    assert.equal(reszanTargets(bonus - 1)[index].crate.oaths, before);
+    assert.equal(reszanTargets(bonus)[index].crate.oaths, after);
+  }
+  const epic = reszanTargets()[3];
+  assert.deepEqual(epic.crate, { number: 22, oaths: 7450, shards: 484 });
+  assert.equal(epic.crate.shards + 26, reszanTargets()[4].shards);
+});
+
+test('the Blue Star footnote accounts for both weekly chest thresholds', () => {
+  assert.equal(minBlueStarBonus, 6);
+  assert.equal(weeklyShardsForCrate32, 66);
+  assert.equal(reszanTargets(5).at(-1).crate, undefined);
+  for (const weekly of [6, 65, 66, 99]) {
+    const crate = reszanTargets(weekly).at(-1).crate;
+    assert.deepEqual([crate.number, crate.oaths], weekly < 66 ? [33, 17750] : [32, 16750]);
+  }
 });
 
 test('Battle Pass mission dates follow the daily IDs without assigning an HRE closing date', () => {

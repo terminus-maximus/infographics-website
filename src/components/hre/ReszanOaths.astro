@@ -1,0 +1,70 @@
+---
+import GameIcon from '../heroes/GameIcon.astro';
+import icons from '../../data/heroes/profile-icons.json';
+import { reszanTargets, minBlueStarBonus, weeklyShardsForCrate32 } from '../../lib/reszan-oaths.mjs';
+
+const targets = reszanTargets();
+// Only Blue Star needs help from the weekly chests, even after all 33 shard crates.
+const blueStar = reszanTargets(minBlueStarBonus).at(-1)!;
+const earlierCrate = reszanTargets(weeklyShardsForCrate32).at(-1)!.crate!;
+---
+
+<table aria-labelledby="oaths-heading" aria-describedby="oath-basis blue-star-cost">
+  <thead>
+    <tr><th scope="col">Rarity and stars</th><th scope="col">Shards</th><th scope="col">Crate</th><th scope="col">Oaths</th></tr>
+  </thead>
+  <tbody>
+    {targets.map((tier, index) => {
+      const isBlueStar = tier.stars === blueStar.stars;
+      const crate = (isBlueStar ? blueStar : tier).crate!;
+      return (
+        <tr class:list={{ promotion: index > 0 && tier.rarity !== targets[index - 1].rarity }}>
+          <th scope="row" aria-label={index === 0 ? tier.label + ' (unlock)' : tier.label}>
+            <span class="tier">
+              <span>{tier.rarity}</span>
+              <GameIcon icon={icons.stars[String(tier.stars) as keyof typeof icons.stars]} />
+              {index === 0 && <span class="unlock">Unlock</span>}
+            </span>
+          </th>
+          <td>{tier.shards.toLocaleString('en-US')}</td>
+          <td>{crate.number}</td>
+          <td>{crate.oaths.toLocaleString('en-US')}{isBlueStar && <sup>*</sup>}</td>
+        </tr>
+      );
+    })}
+  </tbody>
+</table>
+<p id="blue-star-cost">* Blue Star also needs at least {minBlueStarBonus} shards from weekly chests. With {weeklyShardsForCrate32} or more, you can stop at <strong>crate {earlierCrate.number} for {earlierCrate.oaths.toLocaleString('en-US')} Oaths</strong>.</p>
+
+<style>
+  table { width: 100%; line-height: 1.5; font-size: .92rem; font-variant-numeric: tabular-nums; border-spacing: 0; text-align: right; color: var(--tm-copy); background: var(--tm-surface); border: 1px solid var(--tm-edge); border-radius: 10px; overflow: hidden; }
+  th, td { padding: .53rem .85rem; border-top: 1px solid #302f2b; }
+  th:first-child { text-align: left; }
+  thead th { font-size: .8rem; background: #22211e; border: 0; color: var(--tm-muted); font-weight: 500; }
+  tbody th { color: var(--tm-fg); font-weight: 500; }
+  .promotion > * { border-color: #62583b; }
+  td:last-child { font-weight: 650; color: var(--tm-gold); }
+  sup { line-height: 0; }
+  .tier { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .55rem; }
+  .tier > span:first-child { width: 5.6rem; }
+  .tier :global(.game-icon) { display: inline-flex; align-items: center; }
+  .tier :global(img) { width: 1.1rem; height: 1.1rem; object-fit: contain; }
+  tr:last-child .tier :global(img) { width: 1.55rem; }
+  .unlock { color: var(--tm-muted); font-size: .75rem; }
+  p { margin: .65rem 0 0; color: var(--tm-muted); font-size: .83rem; }
+  strong { color: var(--tm-copy); }
+  @media (max-width: 38rem) {
+    table { font-size: .84rem; }
+    th, td { padding: .5rem .38rem; }
+    thead th { font-size: .74rem; }
+    .tier { gap: .12rem .35rem; }
+    .tier > span:first-child { width: auto; }
+    .tier :global(img) { width: .9rem; height: .9rem; }
+    .unlock { font-size: .68rem; }
+  }
+  @media (max-width: 23rem) {
+    th, td { padding: .35rem .2rem; }
+    .tier { flex-direction: column; align-items: flex-start; }
+    .tier :global(img) { width: .82rem; height: .82rem; }
+  }
+</style>

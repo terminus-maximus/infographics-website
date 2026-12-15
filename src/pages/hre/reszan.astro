@@ -10,6 +10,7 @@ import Footer from '../../components/Footer.astro';
 import UpdateDate from '../../components/news/UpdateDate.astro';
 import Mission from '../../components/hre/ReszanMission.astro';
 import Rewards from '../../components/hre/ReszanRewards.astro';
+import ReszanOaths from '../../components/hre/ReszanOaths.astro';
 import data from '../../data/hre/reszan.json';
 import schedule from '../../data/news/update145-schedule.json';
 
@@ -38,7 +39,7 @@ const missionNotes: Record<string, string> = {
 ---
 
 <Layout title="Reszan Moradus HRE Missions | Terminus Maximus"
-  description="Plan Reszan’s Know No Fear event with all 18 free missions, 42 Battle Pass dailies, weekly rewards and the Oaths needed for Legendary Blue Star."
+  description="Check how many Oaths you need for each Reszan rarity and star, from Rare to Legendary Blue Star. Plan all 18 free missions and 42 Battle Pass dailies."
   url="/hre/reszan/" image={sheets[0].preview}>
   <Header />
   <main class="tm-guide">
@@ -51,7 +52,7 @@ const missionNotes: Record<string, string> = {
     <Viewer />
     <div class="tm-wrap tm-companion">
       <nav class="tm-shortcuts" aria-label="Reszan guides">
-        <a href="#blue-star">Blue Star costs</a>
+        <a href="#oaths">Oaths by rarity</a>
         <a href="#event-premium">Event Premium</a>
         <a href="/heroes/reszan/">Reszan Hero Guide</a>
         <a href="/news/game-update-1-45/#hre">Game Update 1.45</a>
@@ -71,33 +72,44 @@ const missionNotes: Record<string, string> = {
         </div>
         <p><strong>All three free chains start together on Day 1</strong> at Power Level 6 or higher. Work on damage, kills and loot in parallel. Your first task in Rite of Ascension is to unlock Reszan.</p>
         <p>Complete every objective on a card to claim its rewards and move to the next mission in that chain. Save your upgrades until the right mission is active. Earlier progress may not count.</p>
-        <div class="totals" aria-label="Free mission rewards">
-          <div><span>All three free chains</span><Rewards rewards={[total(sum(allFree, 'hreCurrency'), 'Oaths', 'hre', 'hreCurrency'), total(sum(allFree, 'questXp'), 'Mission XP', 'mission-xp', 'questXp')]} /></div>
-          <div><span>Rite of Ascension extras</span><Rewards rewards={[total(60, 'Energy', 'energy', 'stamina'), total(10, 'Raid Tickets', 'tickets', 'raidTicket'), total(1, 'Requisition Order', 'requisition', 'summoningToken')]} /></div>
-        </div>
         <nav class="mission-jumps" aria-label="Jump to mission chain">
           {data.chains.map(chain => <a href={`#${chain.id}`}><img src={assets[chain.icon].src} alt="" width="28" height="28" />{chain.name}<span>{chain.missions.length}</span></a>)}
           <a href="#event-premium"><img src={assets.onslaught.src} alt="" width="28" height="28" />Event Premium</a>
           <a href="#dailies"><img src={assets['battle-pass-xp'].src} alt="" width="28" height="28" />Free dailies<span>42</span></a>
           <a href="#battle-pass"><img src={assets['battle-pass-xp'].src} alt="" width="28" height="28" />Battle Pass rewards</a>
         </nav>
-      </section>
-
-      <section id="blue-star" aria-labelledby="blue-star-heading">
-        <h2 id="blue-star-heading">How far do free Oaths take you?</h2>
-        <p>The three chains pay <strong>1,685 Oaths</strong>. All 42 free dailies add 504, giving you <strong>2,189 Oaths from missions</strong>. Spend Oaths on crates to collect Know No Fear shards.</p>
-        <p><strong>The free rewards fall short of Legendary Blue Star.</strong> You need 1,010 Know No Fear shards to reach Blue Star and open Reszan’s Mythic Journey after the event. Even with first place every day and both weeks, you’ll need paid offers unless extra Oaths or shards become available. Add up the shards from both weekly chests to find your target.</p>
-        <dl class="crate-costs">
-          <div><dt>6–65 weekly shards in total</dt><dd>Crate 33 <strong>17,750 Oaths</strong></dd></div>
-          <div><dt>66+ weekly shards in total</dt><dd>Crate 32 <strong>16,750 Oaths</strong></dd></div>
-        </dl>
+        <div class="mission-rewards">
+          <div class="free-rewards">
+            <h3>Free mission rewards</h3>
+            <div class="totals">
+              <div><span>All three mission chains</span><Rewards rewards={[total(sum(allFree, 'hreCurrency'), 'Oaths', 'hre', 'hreCurrency'), total(sum(allFree, 'questXp'), 'Mission XP', 'mission-xp', 'questXp')]} /></div>
+              <div><span>Rite of Ascension extras</span><Rewards rewards={[total(60, 'Energy', 'energy', 'stamina'), total(10, 'Raid Tickets', 'tickets', 'raidTicket'), total(1, 'Requisition Order', 'requisition', 'summoningToken')]} /></div>
+            </div>
+            <p>The 42 <a href="#dailies">Battle Pass dailies</a> add 504 Oaths, bringing the free mission total to <strong>2,189 Oaths</strong>. You can only earn the 315 from Rite of Ascension after unlocking Reszan.</p>
+          </div>
+          <div id="oaths">
+            <h3 id="oaths-heading">Oaths by rarity</h3>
+            <p id="oath-basis">Oath costs include all earlier crates. Shards from weekly chests can get you there sooner.</p>
+            <ReszanOaths />
+          </div>
+          <div class="chest-rewards">
+            <h3>Weekly leaderboard chests</h3>
+            <p>The first 22 crates cost <strong>7,450 Oaths</strong> and give you 484 Know No Fear shards. That’s Epic 1 red star. Add <strong>26 shards</strong> from weekly chests and you’re at Epic 2 for the same Oaths.</p>
+            <div id="blue-star">
+              <h3>How far can you get for free?</h3>
+              <p>A perfect free run gets you to <strong>Legendary 4 red stars</strong> with 835 shards, 50 short of the fifth. Unless extra rewards turn up, you’ll need paid offers to reach Blue Star and open Reszan’s Mythic Journey after the event.</p>
+            </div>
+          </div>
+        </div>
         <details class="mission-group">
           <summary>See the best-case free rewards</summary>
           <div class="oath-math">
-            <p>Even if you finish all 42 milestones and rank first every day and both weeks, the most you can earn is <strong>12,799 Oaths</strong>. That includes 2,189 from missions, 7,560 from milestones, 1,400 from daily rankings and 1,650 from weekly rankings.</p>
+            <p>Finish all 42 milestones and rank first every day and both weeks for <strong>12,799 Oaths</strong>. That includes 2,189 from missions, 7,560 from milestones, 1,400 from daily rankings and 1,650 from weekly rankings.</p>
             <p>That buys 28 crates for 736 shards. The two weekly chests add up to 99 more, for a maximum of <strong>835 shards</strong>. Even in that best case, you’re <strong>3,951 Oaths short</strong> of crate 32. This assumes 14 daily payouts and excludes purchases, personal offers and extra gifts.</p>
+            <p>Crate 33 brings you to 1,004 shards. The last five crates give no more shards. You need 1,010 for Legendary Blue Star.</p>
           </div>
         </details>
+        <p class="event-note">Based on the 1.45 preview. Check the rewards in game when Know No Fear starts.</p>
       </section>
 
       {data.chains.map(chain => <section id={chain.id} class={`chain chain-${chain.id}`} aria-labelledby={`${chain.id}-heading`}>
@@ -175,13 +187,18 @@ const missionNotes: Record<string, string> = {
 <style>
   .hre-page { line-height: 1.65; }
   .hre-page :is(h2, h3, p, a) { overflow-wrap: anywhere; }
-  .event-sheets, .crate-costs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin: 1rem 0 1.5rem; }
+  .event-sheets { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin: 1rem 0 1.5rem; }
   .event-sheets :global(.last-updated) { padding-top: .4rem; }
   .event-date { color: var(--tm-fg); }
-  .crate-costs > div { border: 1px solid var(--tm-edge); background: var(--tm-surface); padding: 1rem; border-radius: 10px; }
-  .crate-costs dt { color: var(--tm-copy); font-size: .9rem; }
-  .crate-costs dd { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem; margin: .45rem 0 0; }
-  .crate-costs dd strong { color: var(--tm-gold); font-variant-numeric: tabular-nums; }
+  .mission-rewards { border-top: 1px solid #46413a; padding-top: 1.3rem; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); column-gap: clamp(1.5rem, 3vw, 2.5rem); align-items: start; }
+  .mission-rewards h3 { margin: 0 0 .6rem; color: #dfc16b; font-size: 1.1rem; line-height: 1.4; }
+  .mission-rewards p { margin: 0 0 1.1rem; color: var(--tm-copy); font-size: .94rem; }
+  #oaths { grid-column: 2; grid-row: 1 / 3; }
+  #oath-basis { margin-bottom: .85rem; font-size: .88rem; }
+  @media (max-width: 61rem) {
+    .mission-rewards { display: block; }
+    #oaths { margin: .4rem 0 1.35rem; }
+  }
   .oath-math { padding: 0 1.2rem .4rem; font-size: .92rem; }
   #dailies { scroll-margin-top: 1rem; }
   .hre-page * { box-sizing: border-box; }
@@ -195,8 +212,10 @@ const missionNotes: Record<string, string> = {
   .mission-jumps a:hover { background: #302b1d; border-color: #d4af37; }
   .section-heading { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
   .section-heading img, .chain-heading > img { object-fit: contain; flex-shrink: 0; }
-  .totals { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.3rem 0; }
-  .totals > div, .daily-rates > div { padding: 1rem 1.2rem; border: 1px solid #45402f; border-radius: 10px; background: #242119; }
+  .totals { margin: .85rem 0 1rem; border: 1px solid #45402f; border-radius: 10px; background: #242119; padding: 0 1rem; }
+  .totals > div { padding: .65rem 0; }
+  .totals > div + div { border-top: 1px solid #45402f; }
+  .daily-rates > div { padding: 1rem 1.2rem; border: 1px solid #45402f; border-radius: 10px; background: #242119; }
   .totals > div > span, .daily-rates > div > span, .chain-total > span { display: block; margin-bottom: .5rem; color: #bdb59d; font-size: .72rem; }
   .mission-jumps { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.4rem 0; }
   .mission-jumps a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .35rem .8rem; border: 1px solid #424039; border-radius: 7px; text-decoration: none; font-size: .8rem; }
@@ -228,11 +247,20 @@ const missionNotes: Record<string, string> = {
   .daily-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
   .subheading { margin-top: 2rem; color: #dfc16b; font-size: 1.1rem; }
   .guide-footer { padding: 1.25rem 1.5rem; border: 1px solid #5d5033; border-radius: 10px; background: #242119; font-size: .9rem; }
+  @media (max-width: 76rem) {
+    .mission-jumps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mission-jumps span { margin-left: auto; }
+  }
+  @media (max-width: 43rem) {
+    .mission-jumps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+    .mission-jumps a { padding: .3rem .5rem; gap: .35rem; font-size: .76rem; line-height: 1.35; }
+    .mission-jumps img { width: 24px; height: 24px; }
+  }
   @media (max-width: 380px) { .daily-rates { grid-template-columns: 1fr; } }
   @media (max-width: 950px) { .chain-ascension .mission-grid, .daily-grid { grid-template-columns: 1fr; } }
   @media (max-width: 700px) {
     .section-heading img { width: 64px; height: 64px; }
-    .totals, .mission-grid, .event-sheets, .crate-costs { grid-template-columns: minmax(0,1fr); }
+    .mission-grid, .event-sheets { grid-template-columns: minmax(0,1fr); }
     .chain-heading { flex-wrap: wrap; gap: .75rem; }
     .chain-heading > div:not(.chain-total) { flex: 1; }
     .chain-total { margin-left: 0; padding: .75rem 0 0; max-width: none; flex-basis: 100%; border-top: 1px solid #34312a; }
