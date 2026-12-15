@@ -11,6 +11,7 @@ import UpdateDate from '../../components/news/UpdateDate.astro';
 import Mission from '../../components/hre/ReszanMission.astro';
 import Rewards from '../../components/hre/ReszanRewards.astro';
 import ReszanOaths from '../../components/hre/ReszanOaths.astro';
+import ReszanChests from '../../components/hre/ReszanChests.astro';
 import data from '../../data/hre/reszan.json';
 import schedule from '../../data/news/update145-schedule.json';
 
@@ -53,6 +54,7 @@ const missionNotes: Record<string, string> = {
     <div class="tm-wrap tm-companion">
       <nav class="tm-shortcuts" aria-label="Reszan guides">
         <a href="#oaths">Oaths by rarity</a>
+        <a href="#weekly-chests">Weekly chests</a>
         <a href="#event-premium">Event Premium</a>
         <a href="/heroes/reszan/">Reszan Hero Guide</a>
         <a href="/news/game-update-1-45/#hre">Game Update 1.45</a>
@@ -89,18 +91,22 @@ const missionNotes: Record<string, string> = {
           </div>
           <div id="oaths">
             <h3 id="oaths-heading">Oaths by rarity</h3>
-            <p id="oath-basis">Oath costs include all earlier crates. Shards from weekly chests can get you there sooner.</p>
+            <p id="oath-basis">Oath costs include all earlier crates. Shards from <a href="#weekly-chests">weekly chests</a> can get you there sooner.</p>
             <ReszanOaths />
           </div>
           <div class="chest-rewards">
             <h3>Weekly leaderboard chests</h3>
-            <p>The first 22 crates cost <strong>7,450 Oaths</strong> and give you 484 Know No Fear shards. That’s Epic 1 red star. Add <strong>26 shards</strong> from weekly chests and you’re at Epic 2 for the same Oaths.</p>
+            <p>The first 22 crates cost <strong>7,450 Oaths</strong> and give you 484 Know No Fear shards. That’s Epic 1 red star. Finish Week 2 at rank 5,001–10,000 and the chest adds <strong>26 shards</strong>, enough for Epic 2 without another crate.</p>
             <div id="blue-star">
               <h3>How far can you get for free?</h3>
               <p>A perfect free run gets you to <strong>Legendary 4 red stars</strong> with 835 shards, 50 short of the fifth. Unless extra rewards turn up, you’ll need paid offers to reach Blue Star and open Reszan’s Mythic Journey after the event.</p>
             </div>
           </div>
         </div>
+        <details class="mission-group" id="weekly-chests">
+          <summary><span id="weekly-chests-heading">Weekly chest rewards by rank</span><span class="summary-meta">Week 1 and Week 2</span></summary>
+          <ReszanChests />
+        </details>
         <details class="mission-group">
           <summary>See the best-case free rewards</summary>
           <div class="oath-math">
@@ -168,21 +174,21 @@ const missionNotes: Record<string, string> = {
   <Footer />
 </Layout>
 <script>
-  const dailyList = document.querySelector<HTMLDetailsElement>('#dailies');
-  const openDailies = () => {
-    if (dailyList) dailyList.open = true;
-  };
-  const followDate = () => {
-    if (!dailyList) return;
+  const followLink = () => {
     const target = document.getElementById(location.hash.slice(1));
-    if (target && dailyList.contains(target)) {
-      openDailies();
+    const group = target?.closest<HTMLDetailsElement>('#dailies, #weekly-chests');
+    if (target && group) {
+      group.open = true;
       target.scrollIntoView({ block: 'start' });
     }
   };
-  document.querySelectorAll('a[href="#dailies"]').forEach(link => link.addEventListener('click', openDailies));
-  window.addEventListener('hashchange', followDate);
-  followDate();
+  document.querySelectorAll<HTMLAnchorElement>('a[href="#dailies"], a[href="#weekly-chests"]').forEach(link => {
+    link.addEventListener('click', () => {
+      if (link.hash === location.hash) followLink();
+    });
+  });
+  window.addEventListener('hashchange', followLink);
+  followLink();
 </script>
 <style>
   .hre-page { line-height: 1.65; }
@@ -200,7 +206,7 @@ const missionNotes: Record<string, string> = {
     #oaths { margin: .4rem 0 1.35rem; }
   }
   .oath-math { padding: 0 1.2rem .4rem; font-size: .92rem; }
-  #dailies { scroll-margin-top: 1rem; }
+  #weekly-chests[open] { overflow: visible; }
   .hre-page * { box-sizing: border-box; }
   .hre-page a { color: #dfc16b; text-underline-offset: .2em; }
   a:focus-visible, summary:focus-visible { outline: 2px solid #edcc63; outline-offset: 4px; }

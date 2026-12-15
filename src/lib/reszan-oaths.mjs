@@ -28,6 +28,41 @@ export const minBlueStarBonus = tiers.at(-1).shards - crates.at(-1).shards;
 
 export const weeklyShardsForCrate32 = tiers.at(-1).shards - crates.at(-2).shards;
 
+// First displayed rank in the bracket, Week 1 Oaths and shards.
+// Both Week 2 amounts double at the same rank in the 1.45 preview.
+export const weeklyChests = [
+  [1, 550, 33],
+  [2, 520, 29],
+  [3, 490, 26],
+  [4, 460, 24],
+  [11, 430, 23],
+  [26, 400, 22],
+  [51, 380, 21],
+  [101, 360, 20],
+  [151, 340, 19],
+  [251, 320, 18],
+  [501, 300, 17],
+  [1001, 280, 16],
+  [1501, 260, 15],
+  [2501, 240, 14],
+  [5001, 220, 13],
+  [10001, 200, 12],
+  [15001, 190, 11],
+  [20001, 180, 10],
+  [25001, 170, 9],
+  [35001, 160, 8],
+  [50001, 150, 7],
+  [75001, 140, 6],
+  [100001, 130, 5],
+  [150001, 120, 4],
+  [200001, 110, 3],
+].map(([first, oaths, shards], i, brackets) => ({
+  first,
+  last: brackets[i + 1] ? brackets[i + 1][0] - 1 : null,
+  week1: { oaths, shards },
+  week2: { oaths: oaths * 2, shards: shards * 2 },
+}));
+
 export function reszanTargets(weeklyShards = 0) {
   return tiers.map(tier => ({
     ...tier,

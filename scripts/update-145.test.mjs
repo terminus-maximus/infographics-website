@@ -6,7 +6,7 @@ import update from '../src/data/news/update145-heroes.json' with { type: 'json' 
 import items from '../src/data/news/update145-relics.json' with { type: 'json' };
 import calendar from '../src/data/news/update145-schedule.json' with { type: 'json' };
 import event from '../src/data/hre/reszan.json' with { type: 'json' };
-import { weeklyShardsForCrate32, minBlueStarBonus, reszanTargets } from '../src/lib/reszan-oaths.mjs';
+import { weeklyChests, weeklyShardsForCrate32, minBlueStarBonus, reszanTargets } from '../src/lib/reszan-oaths.mjs';
 
 test('Game Version 1.45 uses the same public version on each new reference', () => {
   for (const section of [update, items, event]) assert.equal(section.app_version, '1.45');
@@ -82,6 +82,28 @@ test('Reszan targets follow his hero profile from Rare unlock to Legendary Blue 
   assert.deepEqual(tiers.map(t => t.shards), [280, 330, 390, 460, 510, 570, 670, 770, 885, 1010]);
   assert.deepEqual(tiers.map(t => t.crate?.number), [16, 18, 20, 22, 23, 25, 27, 29, 31, undefined]);
   assert.deepEqual(tiers.map(t => t.crate?.oaths), [4000, 4950, 6100, 7450, 8200, 9850, 11750, 13750, 15750, undefined]);
+});
+
+test('Reszan weekly chests use inclusive leaderboard ranks for each week', () => {
+  assert.equal(weeklyChests.length, 25);
+  let nextRank = 1;
+  for (const { first, last, week1, week2 } of weeklyChests) {
+    assert.equal(first, nextRank);
+    assert.ok(last === null || last >= first);
+    assert.deepEqual(week2, { oaths: week1.oaths * 2, shards: week1.shards * 2 });
+    nextRank = last === null ? null : last + 1;
+  }
+  assert.equal(nextRank, null);
+  const atRank = rank => weeklyChests.find(row => rank >= row.first && (row.last === null || rank <= row.last));
+  assert.equal(atRank(0), undefined);
+  assert.deepEqual(atRank(1).week1, { oaths: 550, shards: 33 });
+  assert.equal(atRank(4), atRank(10));
+  assert.deepEqual(atRank(11).week2, { oaths: 860, shards: 46 });
+  assert.deepEqual(atRank(10000).week1, { oaths: 220, shards: 13 });
+  assert.deepEqual(atRank(10001).week1, { oaths: 200, shards: 12 });
+  assert.deepEqual(atRank(200000).week2, { oaths: 240, shards: 8 });
+  assert.deepEqual(atRank(200001).week2, { oaths: 220, shards: 6 });
+  assert.equal(reszanTargets(atRank(10000).week2.shards)[4].crate.number, 22);
 });
 
 test('weekly chest shards can save a whole crate at each Epic promotion', () => {

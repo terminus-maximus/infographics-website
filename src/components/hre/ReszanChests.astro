@@ -1,0 +1,59 @@
+---
+import { weeklyChests } from '../../lib/reszan-oaths.mjs';
+
+const format = (value: number) => value.toLocaleString('en-US');
+---
+
+<p id="weekly-rank">Use your rank <strong>at the end of each week</strong> to find your chest. At the same rank, Week 2 gives you twice the Oaths and shards. Daily Oaths use your best rank that day.</p>
+<table aria-labelledby="weekly-chests-heading" aria-describedby="weekly-rank">
+  <colgroup span="1"></colgroup>
+  <colgroup span="2"></colgroup>
+  <colgroup span="2"></colgroup>
+  <thead>
+    <tr>
+      <th scope="col" rowspan="2">Rank</th>
+      <th scope="colgroup" colspan="2">Week 1</th>
+      <th scope="colgroup" colspan="2">Week 2</th>
+    </tr>
+    <tr>
+      <th scope="col">Oaths</th><th scope="col">Shards</th>
+      <th scope="col">Oaths</th><th scope="col">Shards</th>
+    </tr>
+  </thead>
+  <tbody>
+    {weeklyChests.map(({ first, last, week1, week2 }) => (
+      <tr>
+        <th scope="row">{format(first)}{last === null ? '+' : last !== first && <>–<wbr />{format(last)}</>}</th>
+        <td>{format(week1.oaths)}</td><td>{week1.shards}</td>
+        <td>{format(week2.oaths)}</td><td>{week2.shards}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  p { margin: 0 1.2rem 1rem; color: var(--tm-copy); font-size: .9rem; }
+  strong { color: var(--tm-fg); }
+  table { width: 100%; border-spacing: 0; font-variant-numeric: tabular-nums; font-size: .9rem; line-height: 1.4; color: var(--tm-copy); background: var(--tm-surface); border-radius: 0 0 10px 10px; }
+  th, td { padding: .48rem .75rem; text-align: center; border-top: 1px solid #302f2b; }
+  th { font-weight: 500; }
+  thead { position: sticky; top: 0; }
+  thead th { background: #25231e; color: var(--tm-fg); }
+  thead tr + tr th { width: 18%; font-size: .8rem; color: var(--tm-muted); }
+  th[rowspan], th[scope="row"] { text-align: left; padding-left: 1.2rem; color: var(--tm-fg); }
+  th[colspan], thead tr + tr th:nth-child(odd), td:nth-of-type(odd) { border-left: 1px solid #484332; }
+  td:nth-of-type(odd) { color: var(--tm-gold); font-weight: 600; }
+  tbody tr:nth-child(even) { background: #ffffff04; }
+  tbody tr:hover { background: #322e20; }
+  @media (max-width: 38rem) {
+    p { margin-inline: 1rem; font-size: .85rem; }
+    table { font-size: .82rem; }
+    th, td { padding: .5rem .22rem; }
+    th[rowspan], th[scope="row"] { padding-left: .55rem; }
+    thead tr + tr th { width: auto; font-size: .72rem; }
+  }
+  @media (max-width: 23rem) {
+    th, td { padding-inline: .12rem; }
+    th[rowspan], th[scope="row"] { padding-left: .35rem; }
+  }
+</style>
