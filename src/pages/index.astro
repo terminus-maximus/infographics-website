@@ -7,58 +7,46 @@ import Viewer from "../components/art/Viewer.astro";
 import Arrow from "../components/art/Arrow.astro";
 import { currentGuildRaidSeason } from "../data/guildRaid";
 import { rankingDestination } from "../lib/guideDestinations";
-import { publication, publicationGraphic, monthLabel } from "../lib/heroes.mjs";
+import { publication } from "../lib/heroes.mjs";
 import { topRows } from "../lib/hero-scoring.mjs";
 import { createHash } from "node:crypto";
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import RequiredHeroIcons from "../components/campaign/RequiredHeroIcons.astro";
-import { newsArticles } from "../data/news";
+import { newsArticles, gameUpdate145 } from "../data/news";
 import { discoveryGraphics } from "../data/graphics";
 
 // Keep featuredContent as the ordered promotion inventory. The beginner link is always directory navigation.
 const ranked = publication ? topRows(publication.heroes, publication.cutoff_count, publication.include_cutoff_ties) : [];
-// The featured character controls only the artwork. The ranking always starts at the top.
-const snotInRankings = ranked.some(hero => hero.slug === "snotflogga");
 const featuredContent = [
   {
-    id: "lysander-lre",
-    title: "Lysander LRE Guide",
-    description: "See who qualifies for Alpha, Beta and Gamma before you spend a token.",
-    cta: "View event guide",
-    href: "/lre/lysander/",
-    image: "/images/web/lysander-lre.webp",
-    imageAlt: "Lysander Legendary Release Event guide infographic",
-    height: 392,
+    id: "game-update-1-45", href: gameUpdate145.href, title: gameUpdate145.title,
+    description: "Three new heroes, ten support buffs and two weeks of Grotmas. See what changes and when.",
+    cta: "Read the update", image: gameUpdate145.webImage,
   },
   {
-    id: "top-10-heroes",
-    title: ranked.length ? "Top 10 Heroes" : "Hero Guides",
-    description: ranked.length ? "Compare the monthly rankings and scores by game mode." : "Browse hero scores and guides.",
-    cta: ranked.length ? "View Top 10 Heroes" : "View all heroes",
-    href: rankingDestination(ranked),
-    image: publicationGraphic?.src ?? "/images/web/top-10.webp",
-    imageAlt: publicationGraphic?.alt ?? "Top 10 Tacticus Heroes infographic",
-    height: publicationGraphic?.height ?? 396,
+    id: "reszan-hre", href: "/hre/reszan/", title: "Reszan HRE Missions",
+    description: "Plan all three free chains and 14 days of Battle Pass missions from Dec 27.",
+    image: "/images/web/hre-reszan.webp",
   },
   {
-    id: "boss-meta",
-    title: "Boss Meta Guide",
-    description: "Updated raid teams for December",
-    cta: "View Boss Meta Guide",
-    href: "/guild-raid/boss-meta/",
-    image: "/images/web/boss-meta.webp",
-    imageAlt: "Guild Raid Boss Meta guide infographic showing Meta and alternate teams",
-    height: 394,
+    id: "grimaldus", href: "/heroes/grimaldus/", title: "Grimaldus",
+    description: "See why his melee buff looks so good for Laviscus teams.",
+    image: "/design/heroes/grimaldus.webp",
+  },
+  {
+    id: "reszan", href: "/heroes/reszan/", title: "Reszan Moradus",
+    description: "Get your Guild War attackers past Overwatch with Shrouding.",
+    image: "/design/heroes/reszan.webp",
   },
 ];
-// The entire first panel is a guide link, apart from its direct infographic action.
 const [lead, ...more] = featuredContent;
-const art: Record<string, {figure?:string; scene:string; label:string; png?:string}> = {
-  "lysander-lre": { figure:"lysander", scene:"ruins", label:"Legendary Release Event", png:"/images/lysander-lre.png" },
-  "top-10-heroes": { figure:snotInRankings ? "snot" : "titus", scene:snotInRankings ? "ork" : "stars", label:publication && ranked.length ? monthLabel(publication.month).split(" ")[0]+" rankings" : "Profiles and scores", png:publicationGraphic?.fullSizeSrc },
-  "boss-meta": { figure:"magnus", scene:"chaos", label:"Guild Raid", png:"/images/boss-meta.png" },
+const art: Record<string, {figure: string; scene: string; label: string; png?: string}> = {
+  "game-update-1-45": { figure:"grimaldus-update", scene:"ruins", label:"Dec 20 – Jan 23", png:gameUpdate145.image },
+  "reszan-hre": { figure:"reszan-hre", scene:"hall", label:"Know No Fear", png:"/images/hre-reszan.png" },
+  grimaldus: { figure:"heroes/grimaldus", scene:"worlds/chapel", label:"Hero Guide · Raid" },
+  reszan: { figure:"heroes/reszan", scene:"worlds/perimeter", label:"Hero Guide · War" },
 };
 const leadArt = lead && art[lead.id];
 // Changes in content, order or artwork produce a new measurable feature set.
@@ -129,23 +117,24 @@ function previewProps(src: string, count: number, news = false) {
 <Layout description="Plan your Tacticus roster with hero ratings, campaign guides, Guild War analysis and searchable Guild Raid replays from Terminus Maximus." image="/images/web/TerminusMaximusInfographics.webp">
   <Header />
 
-  <main class="tm-home" data-home-layout="illustrated-v2" data-home-feature-set={featureSetId}>
-    {lead ? <Cover variant={lead.id === 'lysander-lre' ? 'mainstory' : 'compact'}
-      prefix="Tacticus" kicker={leadArt?.label ?? 'Featured guide'}
-      title={lead.id === 'lysander-lre' ? 'Lysander' : lead.title} summary={lead.description}
-      figure={leadArt?.figure} scene={leadArt?.scene ?? 'stars'} feature={lead.id}
-      target={lead.href} cta={lead.cta} artwork={leadArt?.png} artworkTitle={lead.title} />
-      : <Cover variant="compact" title="Tacticus guides" kicker="Terminus Maximus" scene="stars" figure="titus" />}
-    <section class="tm-block tm-wrap">
-      <div class="tm-row"><h2>Featured guides</h2><a href="/heroes/" data-home-directory="heroes">All heroes <Arrow /></a></div>
+  <main class="tm-home" data-home-layout="illustrated-v3" data-home-feature-set={featureSetId}>
+    <Cover variant="mainstory" prefix="Tacticus" kicker={leadArt.label}
+      title={lead.title} summary={lead.description}
+      figure={leadArt.figure} scene={leadArt.scene} feature={lead.id}
+      framing="--art-x:61%;--art-y:35%;--art-h:180%;--art-phone:137%;--art-mobile-left:81%"
+      target={lead.href} cta={lead.cta} artwork={leadArt.png} artworkTitle={lead.title} />
+    <section class="tm-block tm-wrap featured-guides">
+      <div class="tm-row">
+        <h2>Featured guides</h2>
+        <span data-home-directory="first_week"><a href="/beginner-guide/">Your first 7 days <Arrow /></a></span>
+      </div>
       <div class="tm-tiles">
-        <Tile section="first_week" label="New players" title="Your first 7 days" href="/beginner-guide/" figure="bellator" scene="hall" />
-        {more.map(f => <Tile feature={f.id} label={art[f.id]?.label ?? 'Tacticus'} title={f.title} href={f.href}
-          detail={f.description} figure={art[f.id]?.figure} scene={art[f.id]?.scene ?? 'stars'} />)}
+        {more.map(f => <Tile feature={f.id} label={art[f.id].label} title={f.title} href={f.href}
+          detail={f.description} figure={art[f.id].figure} scene={art[f.id].scene} />)}
       </div>
     </section>
     <section class="tm-block tm-wrap" data-home-directory="guides">
-      <div class="tm-row"><h2>Explore Tacticus</h2></div>
+      <div class="tm-row"><h2>Explore Tacticus</h2><a href="/heroes/" data-home-directory="heroes">All heroes <Arrow /></a></div>
       <div class="tm-tiles">
         <Tile label="Rankings & stats" title="Hero Guides" href="/heroes/" figure="titus" scene="stars" />
         <Tile label={`Season ${currentGuildRaidSeason.seasonNumber}`} title="Guild Raid" href="/guild-raid/" figure="cawl" scene="meridian" />
@@ -161,6 +150,7 @@ function previewProps(src: string, count: number, news = false) {
       <div class="tm-row"><h2>Infographics</h2></div>
       <div class="tm-tiles">
         {featuredContent.map(f => art[f.id]?.png && <Sheet name={f.title} href={art[f.id].png!} preview={f.image} />)}
+        <Sheet name="Reszan HRE Dailies" href="/images/hre-reszan-dailies.png" preview="/images/web/hre-reszan-dailies.webp" />
       </div>
     </section>}
     <div class="tm-wrap home-groups" id="directory">
@@ -223,6 +213,37 @@ function previewProps(src: string, count: number, news = false) {
 </script>
 
 <style>
+  @media (min-width: 761px) {
+    .tm-home :global(.tm-mainstory[data-home-feature="game-update-1-45"] h1) {
+      font-size: clamp(50px, 6.5vw, 86px);
+    }
+  }
+  .featured-guides .tm-row { flex-wrap: wrap; gap: .5rem 1rem; }
+  .featured-guides :global(.tm-tile .tm-figure) {
+    left: 79%;
+    top: 37%;
+    width: auto;
+    max-width: none;
+    height: 167%;
+    transform: translate(-50%, -35%);
+  }
+  .featured-guides :global([data-home-feature="reszan-hre"] .tm-figure) {
+    height: 132%;
+    transform: translate(-64%, -13%);
+  }
+  .featured-guides :global([data-home-feature="reszan"] .tm-figure) {
+    height: 127%;
+    transform: translate(-48%, -14%);
+  }
+  .featured-guides :global(.tm-tiletext h3) { overflow-wrap: anywhere; }
+  @media (max-width: 760px) {
+    .featured-guides :global(.tm-tile:not(:first-child) .tm-figure) { top: 62%; left: 70%; }
+    .featured-guides :global(.tm-tile:not(:first-child) .tm-tiletext h3) {
+      max-width: 100%;
+      margin: 6px 0 0;
+      font-size: clamp(1rem, 5.3vw, 1.5rem);
+    }
+  }
   .home-groups section {
     padding-block: clamp(1.35rem, 2.4vw, 2rem) clamp(1.6rem, 2.8vw, 2.4rem);
     border-top: 1px solid var(--tm-edge);

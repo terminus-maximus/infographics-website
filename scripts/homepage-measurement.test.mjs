@@ -27,8 +27,8 @@ function setup({hidden = false, observer = true, tracking = true, firstWeek = fa
     intersect(index,ratio){features[index].rect.top=ratio>=.5?0:900;features[index].rect.bottom=features[index].rect.top+400;observe([{target:features[index],isIntersecting:ratio>0,intersectionRatio:ratio}]);},
     advance(ms){tick+=ms;for(const [id,t] of [...timers])if(t.at<=tick){timers.delete(id);t.fn();}},
     visibility(state){doc.visibilityState=state;docHandlers.visibilitychange();},
-    click(index,area='image',{directory=false,global=false,external=false,artwork=false}={}){
-      const feature=features[index];const link={hasAttribute:key=>key==='data-ga4-infographic-open' && artwork,dataset:{homeFeatureLink:area},href:external?'https://outside.test/':`https://example.test/${directory?'campaigns':feature.dataset.homeFeature}/`,textContent:area==='image'?'':`  Guide \n title  `,
+    click(index,area='image',{directory=false,global=false,external=false,artwork=false,accessible=''}={}){
+      const feature=features[index];const link={getAttribute:key=>key==='aria-label'?accessible:null,hasAttribute:key=>key==='data-ga4-infographic-open' && artwork,dataset:{homeFeatureLink:area},href:external?'https://outside.test/':`https://example.test/${directory?'campaigns':feature.dataset.homeFeature}/`,textContent:area==='image'?'':`  Guide \n title  `,
         closest(sel){if(sel==='[data-ga4-nav-location]')return global?{}:null;if(sel==='[data-home-feature]')return directory?null:feature;if(sel==='[data-home-directory]')return directory?{dataset:{homeDirectory:'campaigns'}}:null;return null;}};
       root.click({target:{closest:()=>link}});
     }, restore(){winHandlers.pagehide();winHandlers.pageshow();}
@@ -107,4 +107,11 @@ test('first-week tile qualifies independently and preserves promotion order on r
   assert.equal(events(h,'nav_click').at(-1)[2].feature_position,2);
   h.click(0,'other',{directory:true});
   assert.equal('directory_id' in events(h,'nav_click').at(-1)[2],false);
+});
+test('icon-only links keep their accessible feature name', () => {
+  const h = setup();
+  h.click(0, 'image', { accessible: 'Game Update 1.45' });
+  const [click] = events(h, 'nav_click');
+  assert.equal(click[2].link_text, 'Game Update 1.45');
+  assert.equal(click[2].link_area, 'image');
 });

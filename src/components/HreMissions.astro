@@ -13,9 +13,9 @@ const numberParts = (text: string) => text.split(/(\d[\d,]*)/g);
       <img src={icons.daras.src} alt="" width="88" height="88" loading="lazy" />
     </a>
     <div>
-      <p class="eyebrow">{data.event.name}</p>
+      <p class="eyebrow">Past event · {data.event.name}</p>
       <h2 id="hre-missions-heading">Daras Carrow’s missions</h2>
-      <p class="event-meta"><time datetime={data.event.start_date}>Starts Nov 22, 2026</time><span aria-hidden="true">·</span>20 missions + bonus</p>
+      <p class="event-meta"><time datetime={data.event.start_date}>Nov 22, 2026</time><span aria-hidden="true">·</span>20 missions + bonus</p>
     </div>
   </header>
   <nav class="mission-jumps" aria-label="Jump to mission">

@@ -1,4 +1,5 @@
 ---
+import { relicDescription } from '../../lib/hero-reference.mjs';
 import GameIcon from './GameIcon.astro';
 import type { Relic } from '../../lib/hero-types';
 interface Props { relics: Relic[]; }
@@ -13,7 +14,10 @@ const { relics } = Astro.props;
       <div class="ability-range"><span aria-hidden="true">1</span><input type="range" id={`relic-rank-${relic.id}`} aria-label={`${relic.name} relic rank`} min="1" max="10" step="1" value="10" /><span aria-hidden="true">10</span></div>
     </div>
     <p data-relic-description>{relic.description}</p>
-    <script is:inline type="application/json" data-relic-json set:html={JSON.stringify({id:relic.id,template:relic.template,ranks:relic.ranks}).replace(/</g,'\u003c')} />
+    {'granted_abilities' in relic && relic.granted_abilities.map((ability,i) =>
+      <p><strong>{ability.name}</strong><br /><span data-granted={i}>{relicDescription(ability,10)}</span></p>
+    )}
+    <script is:inline type="application/json" data-relic-json set:html={JSON.stringify({id:relic.id,template:relic.template,ranks:relic.ranks,granted:'granted_abilities' in relic ? relic.granted_abilities : undefined}).replace(/</g,'\u003c')} />
   </details>)}</div>
 </div>}
 <script>
@@ -25,6 +29,9 @@ document.querySelectorAll<HTMLElement>('[data-relic]').forEach(panel => {
     const rank = Number(slider.value);
     panel.querySelector('[data-relic-rank]')!.textContent = String(rank);
     panel.querySelector('[data-relic-description]')!.textContent = relicDescription(relic,rank);
+    panel.querySelectorAll<HTMLElement>('[data-granted]').forEach(node => {
+      node.textContent = relicDescription(relic.granted[Number(node.dataset.granted)],rank);
+    });
   };
   slider.addEventListener('input',update);
   update();

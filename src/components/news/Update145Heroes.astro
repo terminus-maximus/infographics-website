@@ -1,0 +1,143 @@
+---
+import heroData from '../../data/news/update145-heroes.json';
+import { abilityDescription, traitDescription } from '../../lib/hero-reference.mjs';
+import UpdateDate from './UpdateDate.astro';
+import IconValue from './IconValue.astro';
+
+const releases = [
+  { id: 'astarTerminator', slug: 'obael', event: 'deathwatch' as const, route: 'Deathwatch Vigil · HSE', summary: 'Mark a quarry, then build Damage against matching enemies and Xenos. Normal attacks ignore Armour and pass leftover hits to another enemy adjacent to the target and within two hexes of Obael.', link: '#home-events', linkText: 'HSE rewards →' },
+  { id: 'astarLibrarian', slug: 'reszan', event: 'reszan' as const, route: 'Know No Fear · HRE', summary: 'Give adjacent allies Infiltrate and extra damage from High Ground or against Overwatch. His active lowers the chance and damage of incoming critical hits. Reszan and affected allies regenerate health next turn.', link: '#hre', linkText: 'What changes in his HRE →' },
+  { id: 'templGrimaldus', slug: 'grimaldus', event: 'grimaldus' as const, route: 'Crusade Season 3 · Shop', summary: 'Mark an enemy for extra melee damage, with a larger bonus against Chaos and Xenos. Nearby allies build a lasting Damage bonus each time they make a normal melee attack, up to a cap.', link: '#crusade', linkText: 'Crusade shop & relics →' },
+];
+const credits = { label: 'Crusade Credits', src: '/images/news/update-1-45/crusade-credits.png' };
+---
+<div class="hero-release-list">
+  {releases.map(release => {
+    const hero = heroData.heroes.find(item => item.unit_id === release.id)!;
+    const payload = { abilities: hero.abilities, rarities: hero.rarities };
+    return <article class="hero-release" id={`arrival-${release.slug}`} aria-labelledby={`arrival-${release.slug}-heading`} data-release-hero={hero.unit_id}>
+      <div class="hero-intro">
+        <p class="release-date"><UpdateDate event={release.event} startOnly /></p>
+        <div class="hero-identity"><img src={hero.portrait} alt="" width="88" height="88" loading="lazy" /><div><h3 id={`arrival-${release.slug}-heading`}>{hero.name}</h3><p>{hero.initial_rarity} · {hero.title}</p></div></div>
+        <p class="release-route">{release.route}</p>
+        <p class="kit-summary">{release.summary}</p>
+        {release.slug === 'obael' && <p class="unlock-note"><strong>130 shards</strong> from Deathwatch Vigil’s fixed milestones will unlock him.</p>}
+        {release.slug === 'grimaldus' && <p class="unlock-note"><IconValue icon={credits}>50</IconValue> per shard · 500 shards to unlock.</p>}
+        <div class="hero-links">
+          <a href={`/heroes/${release.slug}/`}>{hero.name} Hero Guide →</a>
+          <a href={release.link}>{release.linkText}</a>
+          {release.slug === 'reszan' && <a href="/hre/reszan/">Reszan’s HRE missions →</a>}
+        </div>
+      </div>
+      <div class="hero-kit" data-preview-hero>
+        <table class="hero-facts" aria-label={`${hero.name} alliance, faction and traits`}>
+          <tbody>
+            <tr><th scope="row">Alliance</th><td>{hero.alliance}</td></tr>
+            <tr><th scope="row">Faction</th><td><span class="fact-icon"><img src={hero.faction_icon.src} alt="" width="32" height="32" /><span>{hero.faction}{hero.subfaction && <small>{hero.subfaction}</small>}</span></span></td></tr>
+            <tr><th scope="row">Traits</th><td><div class="hero-traits">{hero.traits.map(trait => <span class="fact-icon" title={traitDescription(trait)}><img src={trait.icon.src} alt="" width="28" height="28" /><span>{trait.name}</span></span>)}</div></td></tr>
+          </tbody>
+        </table>
+        <div class="ability-toolbar"><h4>Abilities</h4><label hidden data-rarity-control for={`rarity-${hero.unit_id}`}>Ability rarity <select id={`rarity-${hero.unit_id}`} data-ability-rarity>{hero.rarities.map(rarity => <option value={rarity.name} selected={rarity.name === hero.default_rarity}>{rarity.name}</option>)}</select></label></div>
+        <noscript><p class="ability-note">Descriptions show Mythic values at level 60.</p></noscript>
+        <div class="preview-abilities">{hero.abilities.map(ability => <details class="preview-ability" data-preview-ability={ability.id}>
+          <summary><img class="ability-icon" src={ability.icon.src} alt="" width="60" height="60" loading="lazy" /><span><small>{ability.kind} ability</small><strong>{ability.name}</strong></span><span class="ability-chevron" aria-hidden="true"></span></summary>
+          <div class="ability-level-control" data-level-control hidden><label for={`preview-level-${ability.id}`}>Level <output data-level-output for={`preview-level-${ability.id}`}>60</output></label><div class="ability-range"><span aria-hidden="true">1</span><input id={`preview-level-${ability.id}`} type="range" aria-label={`${hero.name}: ${ability.name} level`} min="1" max="60" step="1" value="60" /><span aria-hidden="true">60</span></div></div>
+          <p class="ability-description" data-ability-description>{abilityDescription(ability, hero.default_rarity, 60)}</p>
+          <p class="ability-note" data-ability-note hidden></p>
+        </details>)}</div>
+        <script is:inline type="application/json" data-preview-hero-json set:html={JSON.stringify(payload).replace(/</g, '\\u003c')} />
+      </div>
+    </article>;
+  })}
+</div>
+<details class="arrival-notes"><summary>Unlock & equipment notes</summary><ul>
+  <li><strong>Obael:</strong> His third equipment slot changes to a block booster.</li>
+  <li><strong>Grimaldus:</strong> Buying all 500 shards costs 25,000 Crusade Credits. Shop stock and season limits apply.</li>
+</ul></details>
+<script>
+  import { abilityDescription } from '../../lib/hero-reference.mjs';
+  import type heroData from '../../data/news/update145-heroes.json';
+  type Hero = (typeof heroData.heroes)[number];
+  document.querySelectorAll<HTMLElement>('[data-preview-hero]').forEach(root => {
+    const data = JSON.parse(root.querySelector('[data-preview-hero-json]')!.textContent!) as Pick<Hero, 'abilities' | 'rarities'>;
+    const rarity = root.querySelector<HTMLSelectElement>('[data-ability-rarity]')!;
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-preview-ability]')].map(panel => ({
+      panel, ability: data.abilities.find(ability => ability.id === panel.dataset.previewAbility)!, slider: panel.querySelector<HTMLInputElement>('input[type=range]')!,
+    }));
+    const update = ({panel, ability, slider}: typeof panels[number]) => {
+      const level = Number(slider.value);
+      const context = data.rarities.find(context => context.name === rarity.value)!;
+      panel.querySelector('output')!.textContent = String(level);
+      panel.querySelector('[data-ability-description]')!.textContent = abilityDescription(ability, context.name, level);
+      const note = panel.querySelector<HTMLElement>('[data-ability-note]')!;
+      note.textContent = level > context.max_level ? `${context.name} level cap: ${context.max_level} · preview` : '';
+      note.hidden = !note.textContent;
+    };
+    for (const item of panels) {
+      item.panel.querySelector<HTMLElement>('[data-level-control]')!.hidden = false;
+      item.slider.addEventListener('input', () => update(item));
+    }
+    root.querySelector<HTMLElement>('[data-rarity-control]')!.hidden = false;
+    rarity.addEventListener('change', () => panels.forEach(update));
+  });
+</script>
+<style>
+  .hero-release-list { display: grid; gap: 1.25rem; }
+  .hero-release { display: grid; grid-template-columns: minmax(230px, .9fr) minmax(0, 2fr); gap: 1.75rem; padding: 1.5rem; border: 1px solid #444038; border-radius: 12px; background: #1e1e1e; }
+  .hero-release [hidden] { display: none !important; }
+  .hero-intro, .hero-kit { min-width: 0; }
+  .hero-intro .release-date { color: #e5c66d; font-size: .85rem; font-weight: 600; margin-bottom: 1rem; }
+  .hero-identity { display: flex; align-items: center; gap: .85rem; margin-bottom: 1rem; }
+  .hero-identity > img { object-fit: contain; flex-shrink: 0; }
+  .hero-identity h3 { font-size: 1.35rem; margin: 0 0 .3rem; }
+  .hero-identity p { color: #aaa; font-size: .78rem; margin: 0; }
+  .hero-intro .release-route { color: #d4af37; font-size: .8rem; margin-bottom: .65rem; }
+  .kit-summary, .unlock-note { font-size: .88rem; line-height: 1.65; }
+  .hero-links { display: grid; justify-items: start; }
+  .hero-links a { display: inline-flex; min-height: 44px; align-items: center; font-size: .87rem; }
+  .hero-links a:first-child { font-weight: 600; }
+  .hero-identity > div, .fact-icon > span, .hero-facts { overflow-wrap: anywhere; }
+  .hero-release { scroll-margin-top: 24px; }
+  .hero-facts { font-size: .82rem; }
+  .hero-kit .hero-facts th, .hero-kit .hero-facts td { min-width: 0; padding: .55rem .7rem; vertical-align: middle; }
+  .hero-facts th { width: 85px; color: #b4a473; font-weight: 400; }
+  .hero-facts tr:nth-child(even) { background: transparent; }
+  .fact-icon { display: inline-flex; align-items: center; gap: .45rem; }
+  .fact-icon img { object-fit: contain; flex-shrink: 0; }
+  .fact-icon small { line-height: 1.5; }
+  .hero-traits { display: flex; flex-wrap: wrap; gap: .5rem 1rem; font-size: .76rem; }
+  .ability-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; margin: 1rem 0 .65rem; }
+  .ability-toolbar h4 { margin: 0; color: #e5c66d; font-size: .9rem; }
+  .ability-toolbar label { display: flex; align-items: center; gap: .5rem; color: #aaa; font-size: .72rem; }
+  .ability-toolbar select { font: inherit; color: #eee; background: #14191d; border: 1px solid #555c62; border-radius: 5px; padding: .45rem .5rem; min-height: 36px; }
+  .preview-abilities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; align-items: start; }
+  .hero-release .preview-ability { margin: 0; padding: 0; border: 1px solid #555c62; border-radius: 9px; background: linear-gradient(145deg,#282e34,#1e2227); min-width: 0; }
+  .hero-release .preview-ability > summary { display: flex; align-items: center; gap: .7rem; min-height: 112px; margin: 0; padding: .85rem; list-style: none; border-radius: 9px; }
+  .preview-ability > summary::-webkit-details-marker { display: none; }
+  .preview-ability > summary::marker { content: ''; }
+  .preview-ability > summary:hover { background: #ffffff08; }
+  .ability-icon { width: 56px; height: 56px; object-fit: contain; border-radius: 7px; flex-shrink: 0; }
+  summary > span:not(.ability-chevron) { min-width: 0; }
+  .preview-ability summary small { display: block; color: #c6ad68; font-size: .64rem; text-transform: uppercase; letter-spacing: .07em; margin-bottom: .35rem; }
+  .preview-ability summary strong { display: block; font-size: .86rem; line-height: 1.4; overflow-wrap: anywhere; }
+  .ability-chevron { width: 18px; height: 18px; flex-shrink: 0; margin-left: auto; position: relative; }
+  .ability-chevron::after { content: ''; position: absolute; top: 3px; left: 4px; width: 8px; height: 8px; border-right: 2px solid #efce72; border-bottom: 2px solid #efce72; transform: rotate(45deg); }
+  .preview-ability[open] > summary { border-bottom: 1px solid #555c62; border-radius: 9px 9px 0 0; }
+  .preview-ability[open] .ability-chevron::after { top: 7px; transform: rotate(225deg); }
+  .ability-level-control { margin: .85rem; padding: .7rem .8rem; background: #14191dbb; border-radius: 7px; }
+  .ability-level-control label { display: flex; justify-content: space-between; font-size: .8rem; }
+  .ability-level-control output { color: #efda8d; font-weight: 600; }
+  .ability-range { display: flex; align-items: center; gap: .6rem; font-size: .7rem; color: #b6bfc4; }
+  .ability-range input { flex: 1; min-width: 0; width: 100%; height: 32px; accent-color: #d6b45f; cursor: pointer; }
+  .hero-release .ability-description { margin: .85rem; font-size: .82rem; white-space: pre-line; line-height: 1.75; }
+  .hero-release .ability-note { margin: .85rem; color: #e1c58e; font-size: .75rem; }
+  .hero-release :is(input,select,summary):focus-visible { outline: 2px solid #efce72; outline-offset: 3px; }
+  @media(max-width:420px) {
+    .hero-kit .hero-facts :is(th,td) { padding-inline: .35rem; }
+    .fact-icon { gap: .3rem; }
+    .hero-intro .hero-identity { gap: .6rem; }
+    .hero-intro .hero-identity > img { width: 62px; height: 62px; }
+  }
+  @media(max-width:1000px) { .hero-release { grid-template-columns: minmax(200px, .8fr) minmax(0, 1.4fr); gap: 1.25rem; } .preview-abilities { grid-template-columns: minmax(0, 1fr); } .hero-release .preview-ability > summary { min-height: 90px; } }
+  @media(max-width:700px) { .hero-release { grid-template-columns: minmax(0, 1fr); padding: 1rem; gap: 1.25rem; } .hero-identity > img { width: 76px; height: 76px; } .hero-identity h3 { font-size: 1.25rem; } .hero-facts th { width: 72px; } .hero-facts th, .hero-facts td { padding-inline: .4rem; } .hero-traits { gap: .5rem .75rem; } }
+</style>

@@ -1,0 +1,245 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import GuideOpening from '../../components/art/GuideOpening.astro';
+import Viewer from '../../components/art/Viewer.astro';
+import Sheet from '../../components/art/Sheet.astro';
+import InfographicUpdated from '../../components/InfographicUpdated.astro';
+import GuideByline from '../../components/GuideByline.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import UpdateDate from '../../components/news/UpdateDate.astro';
+import Mission from '../../components/hre/ReszanMission.astro';
+import Rewards from '../../components/hre/ReszanRewards.astro';
+import data from '../../data/hre/reszan.json';
+import schedule from '../../data/news/update145-schedule.json';
+
+const sheets = [
+  { name: 'Reszan HRE Missions', href: '/images/hre-reszan.png', preview: '/images/web/hre-reszan.webp' },
+  { name: 'Reszan HRE Dailies', href: '/images/hre-reszan-dailies.png', preview: '/images/web/hre-reszan-dailies.webp' },
+];
+const assets: Record<string, {src: string}> = data.assets;
+const allFree = data.chains.flatMap(chain => chain.missions);
+const sum = (missions: typeof allFree, id: string) => missions.flatMap(mission => mission.rewards).filter(reward => reward.id === id).reduce((n, reward) => n + reward.quantity, 0);
+const total = (quantity: number, label: string, icon: string, id: string) => ({ quantity, label, icon, id });
+const dayMs = 86_400_000;
+const dailySets = Array.from({length: 14}, (_, i) => {
+  const missions = data.daily.slice(i * 3, i * 3 + 3);
+  const bpDay = Number(missions[0].id.match(/_day_(\d+)_/)![1]);
+  const date = new Date(Date.parse(schedule.events.battlePass.start) + (bpDay - 1) * dayMs);
+  return { number: i + 1, bpDay, missions, iso: date.toISOString().slice(0, 10), label: date.toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'}) };
+});
+const weekDates = ['reszanWeek1', 'reszanWeek2'] as const;
+const difficulty = ['Easy', 'Medium', 'Hard'];
+const missionNotes: Record<string, string> = {
+  hre1_bonus_chain_q2: 'Any characters can receive the upgrades. Ability upgrades can also go to Machines of War. Neither objective is restricted to Reszan.',
+  hre1_bonus_chain_q3: 'All three objectives must be completed with Reszan.',
+};
+---
+
+<Layout title="Reszan Moradus HRE Missions | Terminus Maximus"
+  description="Plan Reszan’s Know No Fear event with all 18 free missions, 42 Battle Pass dailies, weekly rewards and the Oaths needed for Legendary Blue Star."
+  url="/hre/reszan/" image={sheets[0].preview}>
+  <Header />
+  <main class="tm-guide">
+    <GuideOpening title="Reszan Moradus" prefix="Hero Release Event" kicker="Know No Fear"
+      figure="reszan-hre" scene="hall" framing="--art-x:64%;--art-y:13%;--art-h:188%;--art-phone:137%;--art-mobile-left:81%"
+      cta="Missions" target="#missions">
+      <p class="event-date"><UpdateDate event="reszan" /> · UTC</p>
+      <a slot="buttons" class="tm-button" href="#dailies">Dailies ↓</a>
+    </GuideOpening>
+    <Viewer />
+    <div class="tm-wrap tm-companion">
+      <nav class="tm-shortcuts" aria-label="Reszan guides">
+        <a href="#blue-star">Blue Star costs</a>
+        <a href="#event-premium">Event Premium</a>
+        <a href="/heroes/reszan/">Reszan Hero Guide</a>
+        <a href="/news/game-update-1-45/#hre">Game Update 1.45</a>
+      </nav>
+      <div class="event-sheets">
+        {sheets.map(sheet => <div>
+          <Sheet {...sheet} />
+          <InfographicUpdated imageSrc={sheet.href} />
+        </div>)}
+      </div>
+    </div>
+    <div class="tm-wrap tm-manual hre-page">
+      <section id="missions" aria-labelledby="missions-heading">
+        <div class="section-heading">
+          <img src={assets.reszan.src} alt="" width="80" height="80" loading="lazy" />
+          <div><p class="eyebrow">18 free missions · Power Level 6+</p><h2 id="missions-heading">Reszan’s mission guide</h2></div>
+        </div>
+        <p><strong>All three free chains start together on Day 1</strong> at Power Level 6 or higher. Work on damage, kills and loot in parallel. Your first task in Rite of Ascension is to unlock Reszan.</p>
+        <p>Complete every objective on a card to claim its rewards and move to the next mission in that chain. Save your upgrades until the right mission is active. Earlier progress may not count.</p>
+        <div class="totals" aria-label="Free mission rewards">
+          <div><span>All three free chains</span><Rewards rewards={[total(sum(allFree, 'hreCurrency'), 'Oaths', 'hre', 'hreCurrency'), total(sum(allFree, 'questXp'), 'Mission XP', 'mission-xp', 'questXp')]} /></div>
+          <div><span>Rite of Ascension extras</span><Rewards rewards={[total(60, 'Energy', 'energy', 'stamina'), total(10, 'Raid Tickets', 'tickets', 'raidTicket'), total(1, 'Requisition Order', 'requisition', 'summoningToken')]} /></div>
+        </div>
+        <nav class="mission-jumps" aria-label="Jump to mission chain">
+          {data.chains.map(chain => <a href={`#${chain.id}`}><img src={assets[chain.icon].src} alt="" width="28" height="28" />{chain.name}<span>{chain.missions.length}</span></a>)}
+          <a href="#event-premium"><img src={assets.onslaught.src} alt="" width="28" height="28" />Event Premium</a>
+          <a href="#dailies"><img src={assets['battle-pass-xp'].src} alt="" width="28" height="28" />Free dailies<span>42</span></a>
+          <a href="#battle-pass"><img src={assets['battle-pass-xp'].src} alt="" width="28" height="28" />Battle Pass rewards</a>
+        </nav>
+      </section>
+
+      <section id="blue-star" aria-labelledby="blue-star-heading">
+        <h2 id="blue-star-heading">How far do free Oaths take you?</h2>
+        <p>The three chains pay <strong>1,685 Oaths</strong>. All 42 free dailies add 504, giving you <strong>2,189 Oaths from missions</strong>. Spend Oaths on crates to collect Know No Fear shards.</p>
+        <p><strong>The free rewards fall short of Legendary Blue Star.</strong> You need 1,010 Know No Fear shards to reach Blue Star and open Reszan’s Mythic Journey after the event. Even with first place every day and both weeks, you’ll need paid offers unless extra Oaths or shards become available. Add up the shards from both weekly chests to find your target.</p>
+        <dl class="crate-costs">
+          <div><dt>6–65 weekly shards in total</dt><dd>Crate 33 <strong>17,750 Oaths</strong></dd></div>
+          <div><dt>66+ weekly shards in total</dt><dd>Crate 32 <strong>16,750 Oaths</strong></dd></div>
+        </dl>
+        <details class="mission-group">
+          <summary>See the best-case free rewards</summary>
+          <div class="oath-math">
+            <p>Even if you finish all 42 milestones and rank first every day and both weeks, the most you can earn is <strong>12,799 Oaths</strong>. That includes 2,189 from missions, 7,560 from milestones, 1,400 from daily rankings and 1,650 from weekly rankings.</p>
+            <p>That buys 28 crates for 736 shards. The two weekly chests add up to 99 more, for a maximum of <strong>835 shards</strong>. Even in that best case, you’re <strong>3,951 Oaths short</strong> of crate 32. This assumes 14 daily payouts and excludes purchases, personal offers and extra gifts.</p>
+          </div>
+        </details>
+      </section>
+
+      {data.chains.map(chain => <section id={chain.id} class={`chain chain-${chain.id}`} aria-labelledby={`${chain.id}-heading`}>
+        <header class="chain-heading">
+          <img src={assets[chain.icon].src} alt="" width="56" height="56" loading="lazy" />
+          <div><p class="eyebrow">Free · {chain.missions.length} missions</p><h2 id={`${chain.id}-heading`}>{chain.name}</h2><p>{chain.summary}</p></div>
+          <div class="chain-total"><span>Chain total</span><Rewards rewards={[total(sum(chain.missions, 'hreCurrency'), 'Oaths', 'hre', 'hreCurrency'), total(sum(chain.missions, 'questXp'), 'Mission XP', 'mission-xp', 'questXp')]} /></div>
+        </header>
+        <div class="mission-grid">{chain.missions.map(mission => <Mission mission={mission} note={missionNotes[mission.id]} />)}</div>
+      </section>)}
+
+      <section id="event-premium" aria-labelledby="event-premium-heading">
+        <header class="chain-heading">
+          <img src={assets.onslaught.src} alt="" width="56" height="56" loading="lazy" />
+          <div><p class="eyebrow">Paid · Event Premium Pass</p><h2 id="event-premium-heading">Relentless Advance</h2><p>Defeat waves and spend Energy.</p></div>
+          <div class="chain-total"><span>Each weekly chain</span><Rewards rewards={[total(300, 'Oaths', 'hre', 'hreCurrency'), total(100, 'Mission XP', 'mission-xp', 'questXp')]} /></div>
+        </header>
+        <p>The <strong>Event Premium Pass</strong> adds five missions each week. Both weeks use the same targets and rewards. This is separate from the Premium Battle Pass.</p>
+        <p class="event-note">Waves count in any wave-based mode. Plan to finish each chain during its own week. The exact reset and whether unfinished missions carry over remain unconfirmed.</p>
+        {data.premium.weeks.map((week, i) => <details class="mission-group" open={i === 0}>
+          <summary><span>Week {i + 1} · 5 missions<span class="week-date"><UpdateDate event={weekDates[i]} /></span></span><span class="summary-meta">300 Oaths + 100 Mission XP</span></summary>
+          <div class="mission-grid">{week.map(mission => <Mission mission={mission} />)}</div>
+        </details>)}
+      </section>
+
+      <section id="battle-pass" aria-labelledby="battle-pass-heading">
+        <header class="chain-heading">
+          <img src={assets['battle-pass-xp'].src} alt="" width="56" height="56" loading="lazy" />
+          <div><p class="eyebrow">During the HRE</p><h2 id="battle-pass-heading">Battle Pass missions add Oaths</h2><p>Daily missions are free. Premium weekly missions require the Premium Battle Pass.</p></div>
+        </header>
+        <div class="daily-rates">
+          {difficulty.map((label, i) => <div><span>{label} daily</span><Rewards rewards={[total((i + 1) * 6, 'Oaths', 'hre', 'hreCurrency')]} /></div>)}
+        </div>
+        <p>Finish all three each day for <strong>36 Oaths</strong>. All 14 sets add <strong>504</strong>, bringing the free mission total to <strong>2,189 Oaths</strong>.</p>
+        <details class="mission-group daily-list" id="dailies">
+          <summary><span>All 42 daily missions</span><span class="summary-meta">14 sets · Easy / Medium / Hard</span></summary>
+          <p class="event-note">Expect these 14 sets on Battle Pass days 8–21, December 27–January 9 UTC. Exact reset times are still unconfirmed.</p>
+          {dailySets.map(set => <section class="daily-set" data-bp-day={set.bpDay} data-mission-date={set.iso} aria-labelledby={`daily-set-${set.number}`}>
+            <h3 id={`daily-set-${set.number}`}>Daily set {set.number}<time datetime={set.iso}>{set.label}</time><span>Battle Pass day {set.bpDay}</span></h3>
+            <div class="daily-grid">{set.missions.map((mission, i) => <Mission mission={mission} label={difficulty[i]} />)}</div>
+          </section>)}
+        </details>
+        <h3 class="subheading">Premium Battle Pass weeklies</h3>
+        <p>Two weekly missions award <strong>100 Oaths each</strong> alongside Battle Pass XP. Look for them in Battle Pass weeks 2 and 3. The exact reset time is still unconfirmed.</p>
+        <div class="mission-grid">{data.weekly.map((mission, i) => <div class="weekly-mission"><p class="week-date"><UpdateDate event={weekDates[i]} /></p><Mission mission={mission} label={`Battle Pass week ${i + 2}`} /></div>)}</div>
+      </section>
+
+      <nav class="guide-footer tm-shortcuts" aria-label="More guides">
+        <a href="/heroes/reszan/">Reszan’s stats and abilities →</a>
+        <a href="/news/game-update-1-45/#hre">HRE changes in Game Version 1.45 →</a>
+        <a href="#missions">Back to missions ↑</a>
+      </nav>
+      <GuideByline />
+    </div>
+  </main>
+  <Footer />
+</Layout>
+<script>
+  const dailyList = document.querySelector<HTMLDetailsElement>('#dailies');
+  const openDailies = () => {
+    if (dailyList) dailyList.open = true;
+  };
+  const followDate = () => {
+    if (!dailyList) return;
+    const target = document.getElementById(location.hash.slice(1));
+    if (target && dailyList.contains(target)) {
+      openDailies();
+      target.scrollIntoView({ block: 'start' });
+    }
+  };
+  document.querySelectorAll('a[href="#dailies"]').forEach(link => link.addEventListener('click', openDailies));
+  window.addEventListener('hashchange', followDate);
+  followDate();
+</script>
+<style>
+  .hre-page { line-height: 1.65; }
+  .hre-page :is(h2, h3, p, a) { overflow-wrap: anywhere; }
+  .event-sheets, .crate-costs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin: 1rem 0 1.5rem; }
+  .event-sheets :global(.last-updated) { padding-top: .4rem; }
+  .event-date { color: var(--tm-fg); }
+  .crate-costs > div { border: 1px solid var(--tm-edge); background: var(--tm-surface); padding: 1rem; border-radius: 10px; }
+  .crate-costs dt { color: var(--tm-copy); font-size: .9rem; }
+  .crate-costs dd { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem; margin: .45rem 0 0; }
+  .crate-costs dd strong { color: var(--tm-gold); font-variant-numeric: tabular-nums; }
+  .oath-math { padding: 0 1.2rem .4rem; font-size: .92rem; }
+  #dailies { scroll-margin-top: 1rem; }
+  .hre-page * { box-sizing: border-box; }
+  .hre-page a { color: #dfc16b; text-underline-offset: .2em; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid #edcc63; outline-offset: 4px; }
+  .eyebrow { margin: 0 0 .3rem; color: #c1b185; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
+  h2 { margin: 0; color: #d4af37; font-size: clamp(1.35rem, 3vw, 1.8rem); line-height: 1.3; }
+  p { color: #c8c8ce; margin: .7rem 0 1rem; }
+  strong { color: #f2efe4; }
+  section { margin-bottom: 3rem; scroll-margin-top: 100px; }
+  .mission-jumps a:hover { background: #302b1d; border-color: #d4af37; }
+  .section-heading { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+  .section-heading img, .chain-heading > img { object-fit: contain; flex-shrink: 0; }
+  .totals { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.3rem 0; }
+  .totals > div, .daily-rates > div { padding: 1rem 1.2rem; border: 1px solid #45402f; border-radius: 10px; background: #242119; }
+  .totals > div > span, .daily-rates > div > span, .chain-total > span { display: block; margin-bottom: .5rem; color: #bdb59d; font-size: .72rem; }
+  .mission-jumps { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.4rem 0; }
+  .mission-jumps a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .35rem .8rem; border: 1px solid #424039; border-radius: 7px; text-decoration: none; font-size: .8rem; }
+  .mission-jumps img { object-fit: contain; }
+  .mission-jumps span { color: #aaa; font-size: .7rem; }
+  .event-note { color: var(--tm-copy); font-size: .88rem; }
+  .chain-heading { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.3rem; padding-bottom: 1rem; border-bottom: 1px solid #46413a; }
+  .chain-heading p:last-child { margin-bottom: 0; font-size: .9rem; }
+  .chain-heading .eyebrow { margin-top: 0; }
+  .chain-total { margin-left: auto; padding-left: 1rem; flex-shrink: 0; max-width: 190px; }
+  .mission-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .chain-ascension .mission-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mission-group { margin: 1rem 0; border: 1px solid #5d5033; border-radius: 10px; background: #201e19; overflow: hidden; }
+  .mission-group > summary { display: flex; overflow-wrap: anywhere; align-items: center; justify-content: space-between; gap: .8rem; padding: 1rem 1.2rem; color: #e0c479; cursor: pointer; list-style: none; font-size: .9rem; min-height: 54px; }
+  summary::-webkit-details-marker { display: none; }
+  .mission-group > summary::after { content: '+'; font-size: 1.4rem; line-height: 1; }
+  .mission-group[open] > summary::after { content: '−'; }
+  .summary-meta { margin-left: auto; color: #b5ac91; font-size: .72rem; }
+  .mission-group > .mission-grid { padding: 0 1rem 1rem; }
+  .daily-rates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .daily-rates :global(.rewards li) { flex-wrap: wrap; }
+  .daily-list > .event-note { margin-inline: 1rem; }
+  .daily-set { padding: 0 1rem; margin: 1.5rem 0; }
+  .daily-set h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .7rem; color: #e1ce97; font-size: 1rem; }
+  .daily-set h3 > span { color: #aaa; font-size: .72rem; font-weight: 400; }
+  .daily-set time { color: #edda9d; font-size: .85rem; }
+  .week-date { display: block; margin: .35rem 0 0; color: #d5c293; font-size: .8rem; font-weight: 400; }
+  .weekly-mission > .week-date { margin: 0 0 .65rem; }
+  .daily-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+  .subheading { margin-top: 2rem; color: #dfc16b; font-size: 1.1rem; }
+  .guide-footer { padding: 1.25rem 1.5rem; border: 1px solid #5d5033; border-radius: 10px; background: #242119; font-size: .9rem; }
+  @media (max-width: 380px) { .daily-rates { grid-template-columns: 1fr; } }
+  @media (max-width: 950px) { .chain-ascension .mission-grid, .daily-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 700px) {
+    .section-heading img { width: 64px; height: 64px; }
+    .totals, .mission-grid, .event-sheets, .crate-costs { grid-template-columns: minmax(0,1fr); }
+    .chain-heading { flex-wrap: wrap; gap: .75rem; }
+    .chain-heading > div:not(.chain-total) { flex: 1; }
+    .chain-total { margin-left: 0; padding: .75rem 0 0; max-width: none; flex-basis: 100%; border-top: 1px solid #34312a; }
+    .chain-total > span { display: inline-block; margin-right: .7rem; }
+    .daily-rates { gap: .5rem; }
+    .daily-rates > div { padding: .8rem .5rem; }
+    .summary-meta { display: none; }
+    .mission-group > summary { padding: .9rem 1rem; }
+    section { margin-bottom: 2.5rem; }
+  }
+</style>

@@ -30,7 +30,7 @@ const catalog = new Map<Profile, Set<string>>([
   [
     'figure',
     new Set(
-      ['bellator', 'snot', 'magnus', 'titus', 'cawl', 'anuphet', 'tank', 'lysander'].map(
+      ['bellator', 'snot', 'magnus', 'titus', 'cawl', 'anuphet', 'tank', 'lysander', 'reszan-hre', 'heroes/grimaldus', 'heroes/reszan'].map(
         (name) => `/design/${name}.webp`,
       ),
     ),
@@ -38,7 +38,7 @@ const catalog = new Map<Profile, Set<string>>([
   [
     'scene',
     new Set(
-      ['hall', 'ork', 'chaos', 'stars', 'meridian', 'green', 'city', 'ruins'].map(
+      ['hall', 'ork', 'chaos', 'stars', 'meridian', 'green', 'city', 'ruins', 'worlds/perimeter', 'worlds/chapel'].map(
         (name) => `/design/${name}.webp`,
       ),
     ),

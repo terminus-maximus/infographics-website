@@ -1,0 +1,18 @@
+---
+import schedule from '../../data/news/update145-schedule.json';
+
+interface Props { event: keyof typeof schedule.events; startOnly?: boolean; }
+const { event, startOnly = false } = Astro.props;
+const entry = schedule.events[event];
+const label = startOnly && entry.start
+  ? `From ${new Date(entry.start).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}`
+  : entry.label;
+const qualifier = entry.status === 'expected'
+  ? 'expected'
+  : !startOnly && 'endInferred' in entry && entry.endInferred ? 'end date estimated' : '';
+---
+<span class="event-window">{label}{qualifier && <span> ({qualifier})</span>}</span>
+<style>
+  .event-window { text-transform: none; letter-spacing: normal; }
+  .event-window > span { font-weight: 400; }
+</style>

@@ -70,6 +70,61 @@ html body:has(.hero-guide) {
   color: var(--tm-gold);
   padding: 10px 0;
 }
+.tm-profile .kit-overview {
+  display: block;
+  width: min(100%, 370px);
+  margin-top: 20px;
+  padding: 12px 16px;
+  border: 1px solid #ffffff30;
+  border-radius: 10px;
+  background: #11110fe8;
+  color: var(--tm-fg);
+  text-decoration: none;
+}
+.tm-profile .kit-overview:is(:hover, :focus-visible) {
+  border-color: var(--tm-gold);
+}
+.tm-profile .kit-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--tm-copy);
+  font-size: 12px;
+  font-weight: 520;
+}
+.tm-profile .kit-label span { color: var(--tm-gold); }
+.tm-profile .kit-scores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 8px;
+  font-size: 13px;
+}
+.tm-profile .kit-scores > span { white-space: nowrap; }
+.tm-profile .kit-scores > span + span { border-left: 1px solid #615842; text-align: center; }
+.tm-profile .kit-scores > span:last-child { text-align: right; }
+.tm-profile .kit-scores strong {
+  display: block;
+  color: var(--tm-gold);
+  font-size: clamp(21px, 4.3vw, 28px);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+.tm-profile .kit-scores small {
+  font-size: 12px;
+  font-weight: 440;
+  color: var(--tm-copy);
+  letter-spacing: normal;
+}
+@media (max-width: 760px) {
+  .tm-profile .tm-person:is(.tm-grimaldus, .tm-reszan) {
+    --art-mobile-top: 29%;
+    --art-mobile-left: 79%;
+  }
+}
+@media (max-width: 360px) {
+  .tm-profile .kit-overview { padding-inline: 12px; }
+  .tm-profile .kit-scores { font-size: 12px; }
+}
 .portrait-setting {
   position: absolute;
   top: 50%;

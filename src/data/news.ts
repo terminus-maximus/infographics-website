@@ -1,4 +1,18 @@
 import { thumbnailUrl } from '../lib/imageMetadata';
+export const gameUpdate145 = {
+  title: 'Game Update 1.45',
+  lifecycle: 'active' as const,
+  href: '/news/game-update-1-45/',
+  description: 'How to unlock Obael, Reszan and Grimaldus, who gets a support buff and what to buy with your Grotmas Stikkbombs.',
+  image: '/images/Game-Update-145.png',
+  webImage: '/images/web/Game-Update-145.webp',
+  thumbnail: thumbnailUrl('/images/thumbnails/Game-Update-145-thumb.png'),
+  thumbnailAlt: 'Game Update 1.45 event calendar and three new heroes',
+  published: '2026-12-15',
+  publishedLabel: 'Dec 15, 2026',
+  period: 'Dec 20, 2026 – Jan 23, 2027',
+};
+
 export const gameUpdate144 = {
   title: 'Game Update 1.44',
   lifecycle: 'active' as const,
@@ -47,7 +61,7 @@ export const machineSpiritResurgent = {
   endsOn: '2026-12-09',
 };
 
-export const allNewsArticles = [machineSpiritResurgent, skullHarvest, gameUpdate144];
+export const allNewsArticles = [gameUpdate145, machineSpiritResurgent, skullHarvest, gameUpdate144];
 export const newsArticles = allNewsArticles.filter(article => article.lifecycle === 'active');
 export const pastEvents = allNewsArticles.filter(article => article.lifecycle === 'retired' && 'endsOn' in article);
 export type NewsArticle = typeof allNewsArticles[number];

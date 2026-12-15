@@ -20,6 +20,7 @@ const rarities = [...new Set(contexts.map(p => p.rarity))];
 const rankOptions = initial.stats.map(row => ({value:row[0],label:rankName(reference.ranks.find(r => r.index === row[0])),icon:icons.ranks[row[0]]}));
 const compactIcons = (group:string) => Object.fromEntries(Object.entries(icons[group]).map(([key,{src,width,height,count}]) => [key,{src,width,height,...(count !== undefined ? {count} : {})}]));
 const payload = {contexts,ranks:reference.ranks.map(r => ({...r,name:rankName(r)})),initial:hero.default_progression,rank:hero.default_rank,icons:{rarity:compactIcons('rarities'),stars:compactIcons('stars'),rank:compactIcons('ranks')}};
+const slotLabels: Record<string,string> = { I_Crit: 'Crit item', I_Defensive: 'Defensive item', I_Block: 'Block item', I_Booster_Crit: 'Crit booster' };
 const traits = hero.traits.filter(trait => trait.id !== 'Hero');
 ---
 <section class="hero-section reference-section" id="reference" aria-labelledby="reference-heading" data-hero-reference>
@@ -50,6 +51,7 @@ const traits = hero.traits.filter(trait => trait.id !== 'Hero');
     <p data-ability-description>{ability.description}</p><p class="muted" data-ability-note hidden></p>
     <script is:inline type="application/json" data-ability-json set:html={JSON.stringify({id:ability.id,template:ability.template,levels_by_rarity:ability.levels_by_rarity,unlock_progression:ability.unlock_progression}).replace(/</g,'\u003c')} />
   </details>)}</div>
+  {hero.unlock && <><h3>Equipment slots</h3><p>{hero.equipment_slot_ids.map(id => slotLabels[id]).join(' · ')}</p></>}
   <Relics relics={hero.relics} />
 </section>
 <script>
