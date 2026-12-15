@@ -47,10 +47,14 @@ body:has(.campaign-page) .floating-widgets {
   bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + var(--battle-lift, 0px));
 }
 @media (max-width: 1640px) {
+  /* Text zoom must not make the icon cover a long hero name or the end of a line. */
+  body:has(.campaign-page) .floating-widgets[data-near-plan]:has([data-referral-reminder]:not([hidden])) {
+    right: max(12px, env(safe-area-inset-right));
+  }
   body:has(.campaign-page) .floating-widgets[data-near-plan] [data-referral-reminder] {
     min-width: 44px;
     min-height: 44px;
-    padding: 0.38rem;
+    padding: 6px;
     justify-content: center;
   }
   body:has(.campaign-page) .floating-widgets[data-near-plan] [data-referral-reminder] span {
