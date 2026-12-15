@@ -73,17 +73,45 @@ test('Know No Fear keeps free Oaths separate from both premium tracks', () => {
   assert.equal(new Set(ids).size, ids.length);
 });
 
-test('the first Reszan daily lines up with Battle Pass day eight in UTC', () => {
-  const { battlePass, reszan, reszanWeek1, reszanWeek2 } = calendar.events;
-  assert.equal(Date.parse(reszan.start) - Date.parse(battlePass.start), 7 * 86_400_000);
-  assert.equal(reszan.start, reszanWeek1.start);
-  assert.equal(reszanWeek1.endExclusive, reszanWeek2.start);
-  assert.equal(reszanWeek2.endExclusive, reszan.endExclusive);
-  for (const [id, entry] of Object.entries(calendar.events)) {
-    assert.ok(['scheduled', 'published', 'expected'].includes(entry.status));
-    assert.ok(entry.label);
-    // These summaries span multiple pools or tournaments, each with its own date.
-    if (id === 'blessed' || id === 'ta') assert.equal(entry.start, null);
-    else assert.ok(Number.isFinite(Date.parse(entry.start)), id);
+test('Battle Pass mission dates follow the daily IDs without assigning an HRE closing date', () => {
+  const { battlePass, reszan } = calendar.events;
+  const missionDays = [...new Set(event.daily.map(m => Number(m.id.match(/_day_(\d+)_/)[1])))];
+  const dateForDay = day => new Date(Date.parse(battlePass.start) + (day - 1) * 86_400_000).toISOString().slice(0, 10);
+  assert.equal(battlePass.start, '2026-12-20');
+  assert.equal(dateForDay(missionDays[0]), reszan.start);
+  assert.equal(dateForDay(missionDays.at(-1)), '2027-01-09');
+});
+
+test('the official 1.45 calendar distinguishes starts, durations and inclusive last days', () => {
+  const events = calendar.events;
+  for (const [id, date] of Object.entries({
+    campaign: '2026-12-24', reszan: '2026-12-27', grimaldus: '2026-12-29',
+    darasQuest: '2026-12-30', guildWar: '2027-01-02', incursion: '2027-01-11',
+    farsight: '2027-01-17', anuphetQuest: '2027-01-20', crusadeTerminus: '2027-02-27',
+  })) assert.deepEqual(events[id], { start: date }, id);
+  assert.deepEqual(events.taFactionWar, { start: '2026-12-22', hours: 80 });
+  assert.deepEqual(events.taPowerUps, { start: '2027-01-05', hours: 80 });
+  for (const [id, [start, lastDay]] of Object.entries({
+    cezare: ['2026-12-19', '2026-12-25'],
+    grotmas: ['2026-12-25', '2027-01-07'],
+    grotmasWeek1: ['2026-12-25', '2026-12-31'],
+    grotmasWeek2: ['2027-01-01', '2027-01-07'],
+    gobbo: ['2026-12-28', '2026-12-30'],
+    squig: ['2027-01-04', '2027-01-06'],
+    emperor: ['2027-01-11', '2027-01-14'],
+    darkGods: ['2027-01-11', '2027-01-14'],
+    training: ['2027-01-18', '2027-01-21'],
+  })) assert.deepEqual(events[id], { start, lastDay }, id);
+});
+
+test('seven Blessed Requisition pools cover December 18 through January 22 without overlap', () => {
+  const pools = ['reqTerminus', 'reqArena', 'reqInfiltrate', 'reqTemplars', 'reqHereticWar', 'reqSororitas', 'reqFarsight'];
+  let nextDay = '2026-12-18';
+  for (const [index, id] of pools.entries()) {
+    const { start, lastDay } = calendar.events[id];
+    assert.equal(start, nextDay, id);
+    assert.equal(Date.parse(lastDay) - Date.parse(start), (index === 6 ? 5 : 4) * 86_400_000, id);
+    nextDay = new Date(Date.parse(lastDay) + 86_400_000).toISOString().slice(0, 10);
   }
+  assert.equal(nextDay, '2027-01-23');
 });

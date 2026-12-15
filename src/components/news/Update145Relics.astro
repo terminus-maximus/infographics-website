@@ -5,9 +5,9 @@ import { relicDescription } from '../../lib/hero-reference.mjs';
 import { heroIcon, type NewsIcon } from '../../data/news/icons';
 
 const owners: Record<string, { icon: NewsIcon; slot: string; summary: string }> = {
-  templGrimaldus: { icon: { label: 'Grimaldus', src: '/images/news/update-1-45/templGrimaldus.png', href: '/heroes/grimaldus/' }, slot: 'Critical booster', summary: 'Give a nearby ally movement, a normal attack or damage reduction.' },
-  emperLucius: { icon: heroIcon('lucius'), slot: 'Critical-hit item', summary: 'Add a six-hit Power attack after qualifying normal attacks. Resurrecting refreshes Lucius’s active.' },
-  genesMagus: { icon: heroIcon('xybia'), slot: 'Block booster', summary: 'Gain damage from adjacent friendly Summons and Decoys. Take control of an enemy Summon.' },
+  templGrimaldus: { icon: { label: 'Grimaldus', src: '/images/news/update-1-45/templGrimaldus.png', href: '/heroes/grimaldus/' }, slot: 'Critical booster', summary: 'Choose an ally within two hexes. Give them +1 Movement this turn before they move, reduce damage for one round or have them make a normal attack.' },
+  emperLucius: { icon: heroIcon('lucius'), slot: 'Critical-hit item', summary: 'Lucius makes an extra attack after a normal attack against an enemy character or a Taunted enemy.' },
+  genesMagus: { icon: heroIcon('xybia'), slot: 'Block booster', summary: 'Each adjacent friendly Summon or Decoy boosts Xybia’s damage. Use Mind Control on an enemy Summon to bring it over to her side for several rounds and refresh Mind Control immediately.' },
 };
 ---
 <div class="crusade-relic-list">

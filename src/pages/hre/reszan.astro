@@ -28,7 +28,8 @@ const dailySets = Array.from({length: 14}, (_, i) => {
   const date = new Date(Date.parse(schedule.events.battlePass.start) + (bpDay - 1) * dayMs);
   return { number: i + 1, bpDay, missions, iso: date.toISOString().slice(0, 10), label: date.toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'}) };
 });
-const weekDates = ['reszanWeek1', 'reszanWeek2'] as const;
+// These ranges describe Battle Pass missions, independently of the HRE closing time.
+const weekDates = [0, 7].map(first => `${dailySets[first].label} – ${dailySets[first + 6].label}`);
 const difficulty = ['Easy', 'Medium', 'Hard'];
 const missionNotes: Record<string, string> = {
   hre1_bonus_chain_q2: 'Any characters can receive the upgrades. Ability upgrades can also go to Machines of War. Neither objective is restricted to Reszan.',
@@ -114,10 +115,10 @@ const missionNotes: Record<string, string> = {
           <div><p class="eyebrow">Paid · Event Premium Pass</p><h2 id="event-premium-heading">Relentless Advance</h2><p>Defeat waves and spend Energy.</p></div>
           <div class="chain-total"><span>Each weekly chain</span><Rewards rewards={[total(300, 'Oaths', 'hre', 'hreCurrency'), total(100, 'Mission XP', 'mission-xp', 'questXp')]} /></div>
         </header>
-        <p>The <strong>Event Premium Pass</strong> adds five missions each week. Both weeks use the same targets and rewards. This is separate from the Premium Battle Pass.</p>
-        <p class="event-note">Waves count in any wave-based mode. Plan to finish each chain during its own week. The exact reset and whether unfinished missions carry over remain unconfirmed.</p>
+        <p>The <strong>Event Premium Pass</strong> gives you Oaths and Blackstone up front, a daily Oath payout and five missions each week. Both weeks use the same targets and rewards. The Premium Battle Pass has its own weekly missions.</p>
+        <p class="event-note">Waves count in any wave-based mode. Aim to finish each chain during its own week.</p>
         {data.premium.weeks.map((week, i) => <details class="mission-group" open={i === 0}>
-          <summary><span>Week {i + 1} · 5 missions<span class="week-date"><UpdateDate event={weekDates[i]} /></span></span><span class="summary-meta">300 Oaths + 100 Mission XP</span></summary>
+          <summary><span>Week {i + 1} · 5 missions</span><span class="summary-meta">300 Oaths + 100 Mission XP</span></summary>
           <div class="mission-grid">{week.map(mission => <Mission mission={mission} />)}</div>
         </details>)}
       </section>
@@ -133,15 +134,15 @@ const missionNotes: Record<string, string> = {
         <p>Finish all three each day for <strong>36 Oaths</strong>. All 14 sets add <strong>504</strong>, bringing the free mission total to <strong>2,189 Oaths</strong>.</p>
         <details class="mission-group daily-list" id="dailies">
           <summary><span>All 42 daily missions</span><span class="summary-meta">14 sets · Easy / Medium / Hard</span></summary>
-          <p class="event-note">Expect these 14 sets on Battle Pass days 8–21, December 27–January 9 UTC. Exact reset times are still unconfirmed.</p>
+          <p class="event-note">These 14 sets cover Battle Pass days 8–21, {dailySets[0].label} – {dailySets.at(-1)!.label} UTC.</p>
           {dailySets.map(set => <section class="daily-set" data-bp-day={set.bpDay} data-mission-date={set.iso} aria-labelledby={`daily-set-${set.number}`}>
             <h3 id={`daily-set-${set.number}`}>Daily set {set.number}<time datetime={set.iso}>{set.label}</time><span>Battle Pass day {set.bpDay}</span></h3>
             <div class="daily-grid">{set.missions.map((mission, i) => <Mission mission={mission} label={difficulty[i]} />)}</div>
           </section>)}
         </details>
         <h3 class="subheading">Premium Battle Pass weeklies</h3>
-        <p>Two weekly missions award <strong>100 Oaths each</strong> alongside Battle Pass XP. Look for them in Battle Pass weeks 2 and 3. The exact reset time is still unconfirmed.</p>
-        <div class="mission-grid">{data.weekly.map((mission, i) => <div class="weekly-mission"><p class="week-date"><UpdateDate event={weekDates[i]} /></p><Mission mission={mission} label={`Battle Pass week ${i + 2}`} /></div>)}</div>
+        <p>Two weekly missions award <strong>100 Oaths each</strong> alongside Battle Pass XP. Complete one in Battle Pass week 2 and the other in week 3.</p>
+        <div class="mission-grid">{data.weekly.map((mission, i) => <div class="weekly-mission"><p class="week-date">{weekDates[i]}</p><Mission mission={mission} label={`Battle Pass week ${i + 2}`} /></div>)}</div>
       </section>
 
       <nav class="guide-footer tm-shortcuts" aria-label="More guides">

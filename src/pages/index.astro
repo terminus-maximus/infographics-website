@@ -22,7 +22,7 @@ const ranked = publication ? topRows(publication.heroes, publication.cutoff_coun
 const featuredContent = [
   {
     id: "game-update-1-45", href: gameUpdate145.href, title: gameUpdate145.title,
-    description: "Three new heroes, ten support buffs and two weeks of Grotmas. See what changes and when.",
+    description: "Unlock Reszan and Grimaldus, plan two weeks of Grotmas and check all ten support buffs.",
     cta: "Read the update", image: gameUpdate145.webImage,
   },
   {
@@ -43,7 +43,7 @@ const featuredContent = [
 ];
 const [lead, ...more] = featuredContent;
 const art: Record<string, {figure: string; scene: string; label: string; png?: string}> = {
-  "game-update-1-45": { figure:"grimaldus-update", scene:"ruins", label:"Dec 20 – Jan 23", png:gameUpdate145.image },
+  "game-update-1-45": { figure:"grimaldus-update", scene:"ruins", label:gameUpdate145.period, png:gameUpdate145.image },
   "reszan-hre": { figure:"reszan-hre", scene:"hall", label:"Know No Fear", png:"/images/hre-reszan.png" },
   grimaldus: { figure:"heroes/grimaldus", scene:"worlds/chapel", label:"Hero Guide · Raid" },
   reszan: { figure:"heroes/reszan", scene:"worlds/perimeter", label:"Hero Guide · War" },

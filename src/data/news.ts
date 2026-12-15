@@ -3,14 +3,14 @@ export const gameUpdate145 = {
   title: 'Game Update 1.45',
   lifecycle: 'active' as const,
   href: '/news/game-update-1-45/',
-  description: 'How to unlock Obael, Reszan and Grimaldus, who gets a support buff and what to buy with your Grotmas Stikkbombs.',
+  description: 'How to unlock Reszan and Grimaldus, spend your Grotmas Stikkbombs and plan for the final Farsight event. Includes all ten support buffs.',
   image: '/images/Game-Update-145.png',
   webImage: '/images/web/Game-Update-145.webp',
   thumbnail: thumbnailUrl('/images/thumbnails/Game-Update-145-thumb.png'),
-  thumbnailAlt: 'Game Update 1.45 event calendar and three new heroes',
+  thumbnailAlt: 'Game Update 1.45 event calendar featuring Reszan Moradus and Chaplain Grimaldus',
   published: '2026-12-15',
   publishedLabel: 'Dec 15, 2026',
-  period: 'Dec 20, 2026 – Jan 23, 2027',
+  period: 'Dec 2026 – Jan 2027',
 };
 
 export const gameUpdate144 = {

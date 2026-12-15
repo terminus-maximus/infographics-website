@@ -1,18 +1,20 @@
 ---
 import schedule from '../../data/news/update145-schedule.json';
 
-interface Props { event: keyof typeof schedule.events; startOnly?: boolean; }
-const { event, startOnly = false } = Astro.props;
-const entry = schedule.events[event];
-const label = startOnly && entry.start
-  ? `From ${new Date(entry.start).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}`
-  : entry.label;
-const qualifier = entry.status === 'expected'
-  ? 'expected'
-  : !startOnly && 'endInferred' in entry && entry.endInferred ? 'end date estimated' : '';
+interface Props { event: keyof typeof schedule.events }
+const entry = schedule.events[Astro.props.event];
+const { start } = entry;
+const lastDay = 'lastDay' in entry ? entry.lastDay : undefined;
+const sameMonth = lastDay && start.slice(0, 7) === lastDay.slice(0, 7);
+const shortDate = (iso: string) => new Date(iso).toLocaleDateString('en-US', {
+  month: 'short', day: 'numeric', timeZone: 'UTC',
+});
 ---
-<span class="event-window">{label}{qualifier && <span> ({qualifier})</span>}</span>
+<span class="event-window">
+  {!lastDay && 'From '}<time datetime={start}>{shortDate(start)}</time>{lastDay && (
+    <>{sameMonth ? '–' : ' – '}<time datetime={lastDay}>{sameMonth ? Number(lastDay.slice(-2)) : shortDate(lastDay)}</time></>
+  )}{'hours' in entry && ` · ${entry.hours} hours`}
+</span>
 <style>
   .event-window { text-transform: none; letter-spacing: normal; }
-  .event-window > span { font-weight: 400; }
 </style>

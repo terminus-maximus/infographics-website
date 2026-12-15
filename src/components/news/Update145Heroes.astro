@@ -1,27 +1,35 @@
 ---
 import heroData from '../../data/news/update145-heroes.json';
+import reszan from '../../data/updates/reszan-reference.json' with { type: 'json' };
+import grimaldus from '../../data/updates/grimaldus-reference.json' with { type: 'json' };
 import { abilityDescription, traitDescription } from '../../lib/hero-reference.mjs';
 import UpdateDate from './UpdateDate.astro';
 import IconValue from './IconValue.astro';
 
 const releases = [
-  { id: 'astarTerminator', slug: 'obael', event: 'deathwatch' as const, route: 'Deathwatch Vigil · HSE', summary: 'Mark a quarry, then build Damage against matching enemies and Xenos. Normal attacks ignore Armour and pass leftover hits to another enemy adjacent to the target and within two hexes of Obael.', link: '#home-events', linkText: 'HSE rewards →' },
-  { id: 'astarLibrarian', slug: 'reszan', event: 'reszan' as const, route: 'Know No Fear · HRE', summary: 'Give adjacent allies Infiltrate and extra damage from High Ground or against Overwatch. His active lowers the chance and damage of incoming critical hits. Reszan and affected allies regenerate health next turn.', link: '#hre', linkText: 'What changes in his HRE →' },
-  { id: 'templGrimaldus', slug: 'grimaldus', event: 'grimaldus' as const, route: 'Crusade Season 3 · Shop', summary: 'Mark an enemy for extra melee damage, with a larger bonus against Chaos and Xenos. Nearby allies build a lasting Damage bonus each time they make a normal melee attack, up to a cap.', link: '#crusade', linkText: 'Crusade shop & relics →' },
-];
+  {
+    ref: reszan, slug: 'reszan', event: 'reszan', route: 'Know No Fear · HRE',
+    summary: 'Start Reszan’s turn beside the allies you want to move past Overwatch. They get Infiltrate for one round. Reszan and those allies deal extra damage from High Ground or against Overwatching enemies. His active reduces the chance and damage of critical hits against him and adjacent allies for one round. He and adjacent allies regenerate Health at the start of his next turn.',
+    link: '#hre', linkText: 'What changes in his HRE →',
+  },
+  {
+    ref: grimaldus, slug: 'grimaldus', event: 'grimaldus', route: 'Crusade Season 3 · Shop',
+    summary: 'Use his active on an adjacent enemy before your team attacks. For two rounds, further melee attacks against that target deal extra damage, with a bigger bonus against Chaos or Xenos. Allies within two hexes build up their Damage with each normal melee attack. The bonus has a cap and lasts until the battle ends.',
+    link: '#crusade', linkText: 'Crusade shop & relics →',
+  },
+] as const;
 const credits = { label: 'Crusade Credits', src: '/images/news/update-1-45/crusade-credits.png' };
 ---
 <div class="hero-release-list">
   {releases.map(release => {
-    const hero = heroData.heroes.find(item => item.unit_id === release.id)!;
+    const hero = heroData.heroes.find(item => item.unit_id === release.ref.unit_id)!;
     const payload = { abilities: hero.abilities, rarities: hero.rarities };
     return <article class="hero-release" id={`arrival-${release.slug}`} aria-labelledby={`arrival-${release.slug}-heading`} data-release-hero={hero.unit_id}>
       <div class="hero-intro">
-        <p class="release-date"><UpdateDate event={release.event} startOnly /></p>
-        <div class="hero-identity"><img src={hero.portrait} alt="" width="88" height="88" loading="lazy" /><div><h3 id={`arrival-${release.slug}-heading`}>{hero.name}</h3><p>{hero.initial_rarity} · {hero.title}</p></div></div>
+        <p class="release-date"><UpdateDate event={release.event} /></p>
+        <div class="hero-identity"><img src={hero.portrait} alt="" width="88" height="88" loading="lazy" /><div><h3 id={`arrival-${release.slug}-heading`}>{release.slug === 'grimaldus' ? 'Chaplain Grimaldus' : hero.name}</h3><p>{hero.initial_rarity} · {hero.title}</p></div></div>
         <p class="release-route">{release.route}</p>
         <p class="kit-summary">{release.summary}</p>
-        {release.slug === 'obael' && <p class="unlock-note"><strong>130 shards</strong> from Deathwatch Vigil’s fixed milestones will unlock him.</p>}
         {release.slug === 'grimaldus' && <p class="unlock-note"><IconValue icon={credits}>50</IconValue> per shard · 500 shards to unlock.</p>}
         <div class="hero-links">
           <a href={`/heroes/${release.slug}/`}>{hero.name} Hero Guide →</a>
@@ -30,10 +38,14 @@ const credits = { label: 'Crusade Credits', src: '/images/news/update-1-45/crusa
         </div>
       </div>
       <div class="hero-kit" data-preview-hero>
-        <table class="hero-facts" aria-label={`${hero.name} alliance, faction and traits`}>
+        <table class="hero-facts" aria-label={`${hero.name} stats and traits`}>
           <tbody>
             <tr><th scope="row">Alliance</th><td>{hero.alliance}</td></tr>
             <tr><th scope="row">Faction</th><td><span class="fact-icon"><img src={hero.faction_icon.src} alt="" width="32" height="32" /><span>{hero.faction}{hero.subfaction && <small>{hero.subfaction}</small>}</span></span></td></tr>
+            <tr><th scope="row">Movement</th><td>{hero.movement}</td></tr>
+            <tr><th scope="row">Attacks</th><td>{release.ref.weapons.map(attack => (
+              <div>{attack.hits} × {attack.damage_type} · {attack.kind === 'melee' ? 'Melee' : `Range ${attack.range}`}</div>
+            ))}</td></tr>
             <tr><th scope="row">Traits</th><td><div class="hero-traits">{hero.traits.map(trait => <span class="fact-icon" title={traitDescription(trait)}><img src={trait.icon.src} alt="" width="28" height="28" /><span>{trait.name}</span></span>)}</div></td></tr>
           </tbody>
         </table>
@@ -50,10 +62,6 @@ const credits = { label: 'Crusade Credits', src: '/images/news/update-1-45/crusa
     </article>;
   })}
 </div>
-<details class="arrival-notes"><summary>Unlock & equipment notes</summary><ul>
-  <li><strong>Obael:</strong> His third equipment slot changes to a block booster.</li>
-  <li><strong>Grimaldus:</strong> Buying all 500 shards costs 25,000 Crusade Credits. Shop stock and season limits apply.</li>
-</ul></details>
 <script>
   import { abilityDescription } from '../../lib/hero-reference.mjs';
   import type heroData from '../../data/news/update145-heroes.json';
@@ -100,7 +108,7 @@ const credits = { label: 'Crusade Credits', src: '/images/news/update-1-45/crusa
   .hero-release { scroll-margin-top: 24px; }
   .hero-facts { font-size: .82rem; }
   .hero-kit .hero-facts th, .hero-kit .hero-facts td { min-width: 0; padding: .55rem .7rem; vertical-align: middle; }
-  .hero-facts th { width: 85px; color: #b4a473; font-weight: 400; }
+  .hero-facts th { width: 1%; white-space: nowrap; color: #b4a473; font-weight: 400; }
   .hero-facts tr:nth-child(even) { background: transparent; }
   .fact-icon { display: inline-flex; align-items: center; gap: .45rem; }
   .fact-icon img { object-fit: contain; flex-shrink: 0; }
@@ -139,5 +147,5 @@ const credits = { label: 'Crusade Credits', src: '/images/news/update-1-45/crusa
     .hero-intro .hero-identity > img { width: 62px; height: 62px; }
   }
   @media(max-width:1000px) { .hero-release { grid-template-columns: minmax(200px, .8fr) minmax(0, 1.4fr); gap: 1.25rem; } .preview-abilities { grid-template-columns: minmax(0, 1fr); } .hero-release .preview-ability > summary { min-height: 90px; } }
-  @media(max-width:700px) { .hero-release { grid-template-columns: minmax(0, 1fr); padding: 1rem; gap: 1.25rem; } .hero-identity > img { width: 76px; height: 76px; } .hero-identity h3 { font-size: 1.25rem; } .hero-facts th { width: 72px; } .hero-facts th, .hero-facts td { padding-inline: .4rem; } .hero-traits { gap: .5rem .75rem; } }
+  @media(max-width:700px) { .hero-release { grid-template-columns: minmax(0, 1fr); padding: 1rem; gap: 1.25rem; } .hero-identity > img { width: 76px; height: 76px; } .hero-identity h3 { font-size: 1.25rem; } .hero-facts th, .hero-facts td { padding-inline: .4rem; } .hero-traits { gap: .5rem .75rem; } }
 </style>
