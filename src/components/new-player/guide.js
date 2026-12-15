@@ -119,7 +119,7 @@ function itemAnswer(id) {
       item.drops
         .map((d) => {
           const [name, route] = locationInfo(d);
-          return ext(route + '#overview', name, 'result');
+          return ext(route + '?mode=normal&stage=normal%3A' + Number(d[1]) + '#stage-help', name, 'result');
         })
         .join('')
     : '';
@@ -347,7 +347,7 @@ function drawMaterial(focus = false) {
           .slice(1)
           .map((d) => {
             const [name, route] = locationInfo(d);
-            return ext(route + '#overview', name);
+            return ext(route + '?mode=normal&stage=normal%3A' + Number(d[1]) + '#stage-help', name);
           })
           .join('') +
         '</details>';
@@ -360,7 +360,7 @@ function drawMaterial(focus = false) {
         '. Replaying for that medal won’t pay it twice.</p>';
     html +=
       '<p class="flex" style="flex-wrap:wrap;gap:0 15px">' +
-      ext(url + '#overview', battle.replace(/ [0-9]+$/, '') + ' guide') +
+      ext(url + '?mode=normal&stage=normal%3A' + Number(item.drops[0][1]) + '#stage-help', battle + ' plan') +
       ask('locked', 'Campaign locked?') +
       '</p>';
   } else {

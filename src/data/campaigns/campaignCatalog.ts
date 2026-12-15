@@ -1,7 +1,7 @@
 export const campaignLanding = {
   title: "Warhammer 40,000: Tacticus Campaign Guides",
   subtitle:
-    "Complete every Normal and Elite campaign with recommended teams, minimum character ranks, and real player replays.",
+    "Pick your next campaign or find a first move for the battle in front of you.",
   description:
     "Warhammer 40,000: Tacticus campaign guides with Normal and Elite campaign teams, character ranks, and replay-backed stage strategies.",
   heroImage: "/images/web/CampaignGuideBanner.webp",
@@ -10,12 +10,12 @@ export const campaignLanding = {
 export const indomitusPage = {
   title: "Tacticus Indomitus Campaign Guide",
   subtitle:
-    "Beat every Indomitus Normal and Indomitus Elite stage with recommended teams, minimum character ranks, and replay-backed strategies.",
+    "Beat every Indomitus Normal and Indomitus Elite stage with recommended teams, suggested ranks, and replay-backed strategies.",
   description:
-    "Tacticus Indomitus campaign guide with complete Elite campaign replay evidence, available Normal stage strategies, teams, and observed character ranks.",
+    "Find the required Indomitus team, danger and first move for Normal and Elite. Compare Bellator upgrades with full replay teams.",
   featuredImage: "/images/indomitus.png",
   featuredWebImage: "/images/web/indomitus.webp",
-  featuredImageAlt: "Tacticus Indomitus Campaign Guide infographic",
+  featuredImageAlt: "Indomitus targets for Varro, Certus and Bellator with Inceptor placement and a plan for Scarab Swarms.",
 };
 
 export const indomitusMirrorPage = {
@@ -26,7 +26,7 @@ export const indomitusMirrorPage = {
     "Tacticus Indomitus Mirror campaign guide with Normal and Elite teams, dynamic hero recommendations, difficult-stage strategies, and replay evidence.",
   featuredImage: "/images/indomitus-mirror.png",
   featuredWebImage: "/images/web/indomitus-mirror.webp",
-  featuredImageAlt: "Tacticus Indomitus Mirror Campaign Guide infographic",
+  featuredImageAlt: "Indomitus Mirror ranks for Makhotep, Imospekh and Aleph-Null, with Vindicta first and Bellator second in the boss order.",
 };
 
 export const fallOfCadiaPage = {
@@ -37,7 +37,7 @@ export const fallOfCadiaPage = {
     "Tacticus Fall of Cadia campaign guide with Normal and Elite teams, required and supporting hero recommendations, difficult-stage strategies, and replay evidence.",
   featuredImage: "/images/fall-of-cadia.png",
   featuredWebImage: "/images/web/fall-of-cadia.webp",
-  featuredImageAlt: "Tacticus Fall of Cadia Campaign Guide infographic",
+  featuredImageAlt: "Fall of Cadia targets for Angrax, Archimatos and Haarken and ways around Lascannon Overwatch.",
 };
 
 export const fallOfCadiaMirrorPage = {
@@ -48,7 +48,7 @@ export const fallOfCadiaMirrorPage = {
     "Tacticus Fall of Cadia Mirror campaign guide with Normal and Elite teams, required and supporting hero recommendations, difficult-stage strategies, and replay evidence.",
   featuredImage: "/images/fall-of-cadia-mirror.png",
   featuredWebImage: "/images/web/fall-of-cadia-mirror.webp",
-  featuredImageAlt: "Tacticus Fall of Cadia Mirror Campaign Guide infographic",
+  featuredImageAlt: "Fall of Cadia Mirror ranks for Kut, Sibyll and Thaddeus, plus ways to cross a Havoc firing lane.",
 };
 
 export const octariusPage = {
@@ -59,7 +59,7 @@ export const octariusPage = {
     "Tacticus Octarius campaign guide with Normal and Elite Ork teams, required and supporting hero recommendations, difficult-stage strategies, and replay evidence.",
   featuredImage: "/images/octarius.png",
   featuredWebImage: "/images/web/octarius.webp",
-  featuredImageAlt: "Tacticus Octarius Campaign Guide infographic",
+  featuredImageAlt: "Octarius targets for Gulgortz, Gibbascrapz and Snappawrecka with the order for repair and shooting.",
 };
 
 export const octariusMirrorPage = {
@@ -70,7 +70,7 @@ export const octariusMirrorPage = {
     "Tacticus Octarius Mirror campaign guide with Normal and Elite teams, required and supporting hero recommendations, difficult-stage strategies, and replay evidence.",
   featuredImage: "/images/octarius-mirror.png",
   featuredWebImage: "/images/web/octarius-mirror.webp",
-  featuredImageAlt: "Tacticus Octarius Mirror Campaign Guide infographic",
+  featuredImageAlt: "Octarius Mirror ranks for Godswyl, Burchard and Thoread and how to approach Grot Tanks.",
 };
 
 export const saimHannPage = {
@@ -81,7 +81,7 @@ export const saimHannPage = {
     "Tacticus Saim-Hann campaign guide with Normal and Elite Aeldari teams, required and supporting hero recommendations, difficult-stage strategies, and replay evidence.",
   featuredImage: "/images/saim-hann.png",
   featuredWebImage: "/images/web/saim-hann.webp",
-  featuredImageAlt: "Tacticus Saim-Hann Campaign Guide infographic",
+  featuredImageAlt: "Saim-Hann targets for Calandis, Aethana and Eldryon with Doom placement and time ghost advice.",
 };
 
 export const saimHannMirrorPage = {
@@ -92,5 +92,5 @@ export const saimHannMirrorPage = {
     "Tacticus Saim-Hann Mirror campaign guide with Normal and Elite teams, required and supporting hero recommendations, difficult-stage strategies, and replay evidence.",
   featuredImage: "/images/saim-hann-mirror.png",
   featuredWebImage: "/images/web/saim-hann-mirror.webp",
-  featuredImageAlt: "Tacticus Saim-Hann Mirror Campaign Guide infographic",
+  featuredImageAlt: "Saim-Hann Mirror targets for Yazaghor, Abraxas and Toth, with three, four and five slots on Elite 38 to 40.",
 };

@@ -1,5 +1,6 @@
 import { buildBoard, letters, make } from './board';
 import type { Lesson, Choice } from './position';
+import { exerciseRun } from '../../scripts/campaignMeasurement';
 
 type Progress = { solved: boolean; misses: number; scores: Map<number, string> };
 const fresh = (): Progress => ({ solved: false, misses: 0, scores: new Map() });
@@ -18,11 +19,23 @@ export function connect(root: HTMLElement) {
     reveal = get('reveal'),
     status = get('status');
   const progress = maps.map(fresh);
+  let runNumber = 1;
+  let runs = maps.map((map) => exerciseRun(map.key, runNumber, false));
+  const stageLink = get<HTMLAnchorElement>('tip-stage');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let index = 0,
     mirrored = false,
     timer: number | undefined;
   let lesson: Lesson, board: ReturnType<typeof buildBoard>, answer: Choice | undefined;
+
+  // The fixed prompt can cover the link below Bellator on a phone.
+  // Keep its labelled control available and leave its timing to the widget.
+  const dock = document.querySelector<HTMLElement>('.floating-widgets');
+  if (dock && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      dock.toggleAttribute('data-near-practice', entry.isIntersecting);
+    }).observe(root);
+  }
 
   // Measure the real bottom obstruction, including when the player enlarges text.
   // Only move a clipped view, and never move focus away from a tapped answer.
@@ -64,7 +77,9 @@ export function connect(root: HTMLElement) {
           ? 'Play again ↻'
           : 'Next map →';
     // The three-map Maelstrom lesson is complete at the first new Screamer.
-    if (get('elite')) get('elite').hidden = !progress.slice(0, 3).every((p) => p.solved) || index < 2;
+    if (stageLink) stageLink.hidden = stageLink.hasAttribute('data-elite')
+      ? !progress.slice(0, 3).every((p) => p.solved) || index < 2
+      : !progress[index].solved;
     if (get('follow')) get('follow').hidden = !progress.every((p) => p.solved);
   }
 
@@ -91,7 +106,9 @@ export function connect(root: HTMLElement) {
     const c = lesson.choices[i];
     answer = c;
     const grade = demo ? '★ Solution' : c.correct ? '✓ Correct' : '✕ Incorrect';
+    if (demo) runs[index].reveal();
     if (mode === 'try') {
+      runs[index].answer(c.correct);
       if (c.correct) p.solved = true;
       else p.misses++;
       p.scores.set(i, c.count == null ? (c.correct ? '✓' : '✕') : c.count + ' / 3');
@@ -218,7 +235,7 @@ export function connect(root: HTMLElement) {
 
   // Reuse the campaign guide’s stage picker so players can return to their solved maps.
   // The native URL still works in a new tab and when the table isn't present.
-  get<HTMLAnchorElement>('elite')?.addEventListener('click', (event) => {
+  stageLink?.addEventListener('click', (event) => {
     if (
       event.defaultPrevented ||
       event.button !== 0 ||
@@ -228,11 +245,18 @@ export function connect(root: HTMLElement) {
       event.shiftKey
     )
       return;
-    const row = document.querySelector<HTMLDetailsElement>('[data-stage-row][data-stage="elite:38"]');
+    const stageKey = stageLink.dataset.tipStage!;
+    const lessonId = progress[index].solved ? lesson.key : maps[2]?.key;
+    // The Maelstrom example has a time-coded clip on its battle advice card.
+    if (stageLink.dataset.pick) {
+      stageLink.dataset.tipLesson = lessonId;
+      return;
+    }
+    const row = document.querySelector<HTMLDetailsElement>('[data-stage-row][data-stage="' + stageKey + '"]');
     if (!row) return;
-    document.dispatchEvent(
-      new CustomEvent('campaign:filter-stage', { detail: { modeId: 'elite', stageKey: 'elite:38' } }),
-    );
+    document.dispatchEvent(new CustomEvent('campaign:filter-stage', {
+      detail: { modeId: stageKey.split(':')[0], stageKey, lessonId },
+    }));
     if (row.open && !row.hidden) event.preventDefault();
   });
 
@@ -264,6 +288,7 @@ export function connect(root: HTMLElement) {
       }
     }
     if (b === retry) {
+      runs[index].retry();
       reset();
       get('grid').querySelector<HTMLButtonElement>('[data-choice="0"]')!.focus({ preventScroll: true });
       keepVisible(get('grid'), get('setup'));
@@ -278,6 +303,8 @@ export function connect(root: HTMLElement) {
       const unanswered = progress.findIndex((p) => !p.solved);
       if (unanswered !== -1) return start(unanswered);
       mirrored = !mirrored;
+      runNumber++;
+      runs = maps.map((map) => exerciseRun(map.key, runNumber, mirrored));
       progress.forEach((_, i) => (progress[i] = fresh()));
       start(0);
     }

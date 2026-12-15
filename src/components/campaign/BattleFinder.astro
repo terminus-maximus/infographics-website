@@ -1,0 +1,125 @@
+---
+import { battles, orders } from '../../lib/battle-help';
+---
+<section aria-labelledby="find-battle-title" id="find-battle">
+  <h2 id="find-battle-title">Stuck on a battle?</h2>
+  <form hidden data-battle-finder>
+    <label>Campaign<select name="guide">{Object.keys(orders).map(slug=><option value={slug}>{battles[slug].name}</option>)}</select></label>
+    <label>Difficulty<select name="mode"><option value="normal">Normal</option><option value="elite">Elite</option></select></label>
+    <label>Battle<input name="battle" inputmode="numeric" type="number" min="1" max="75" placeholder="1–75" required /></label>
+    <button type="submit">Show plan →</button>
+  </form>
+  <noscript>Choose a guide below. Open the matching Normal or Elite battle at the top of its page.</noscript>
+  <p>Try <a href="/campaigns/indomitus/?mode=elite&stage=elite%3A40#stage-help">Indomitus Elite 40</a> or <a href="/campaigns/saim-hann-mirror/?mode=elite&stage=elite%3A38#stage-help">Saim-Hann Mirror Elite 38</a>.</p>
+</section>
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-battle-finder]')!;
+  const mode = form.querySelector<HTMLSelectElement>('[name=mode]')!;
+  const battle = form.querySelector('input')!;
+  const update = () => {
+    battle.max = mode.value === 'normal' ? '75' : '40';
+    battle.placeholder = '1–' + battle.max;
+  };
+  form.hidden = false;
+  mode.addEventListener('change', update);
+  update();
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const campaign = form.querySelector<HTMLSelectElement>('[name=guide]')!.value;
+    const url = new URL('/campaigns/' + campaign + '/', location.href);
+    url.searchParams.set('mode', mode.value);
+    url.searchParams.set('stage', mode.value + ':' + battle.valueAsNumber);
+    url.hash = 'stage-help';
+    location.assign(url);
+  });
+</script>
+<style>
+  section {
+    border: 1px solid #65552f;
+    border-radius: 1rem;
+    background: linear-gradient(130deg, #221f17, #151616);
+    padding: clamp(0.9rem, 2vw, 1.6rem);
+    margin-bottom: 1.25rem;
+    scroll-margin-top: 5rem;
+  }
+  h2 {
+    font-size: 1.42rem;
+    letter-spacing: -0.04em;
+    margin: 0 0 0.8rem;
+  }
+  form {
+    display: flex;
+    gap: 0.65rem;
+    align-items: end;
+    flex-wrap: wrap;
+  }
+  form[hidden] {
+    display: none;
+  }
+  @media (scripting: enabled) {
+    form[hidden] {
+      display: flex;
+      visibility: hidden;
+    }
+  }
+  label {
+    color: #ccc;
+    min-width: 0;
+    flex: 1.4 1 6rem;
+    font-size: 0.84rem;
+  }
+  label:first-child {
+    flex: 3 1 13rem;
+  }
+  label:last-of-type {
+    flex: 1 1 4.4rem;
+  }
+  input,
+  select,
+  button {
+    display: block;
+    font:
+      500 1rem Lexend,
+      sans-serif;
+    border-radius: 0.5rem;
+    padding: 0.6rem;
+    border: 1px solid #635f50;
+    min-height: 2.85rem;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    background: #101010;
+    color: white;
+    margin-top: 0.25rem;
+  }
+  button {
+    background: linear-gradient(#ffdb7f, #dfac3b);
+    color: #171410;
+    cursor: pointer;
+    flex: 1 1 8.4rem;
+    font-weight: 700;
+  }
+  a {
+    color: #f6d27a;
+    font-weight: 600;
+    text-underline-offset: 0.2rem;
+  }
+  p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: #dbd9d4;
+    margin: 0.9rem 0 0;
+  }
+  :is(input, select, a, button):focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+  @media (max-width: 660px) {
+    label:first-child,
+    button {
+      flex-basis: 100%;
+    }
+  }
+</style>

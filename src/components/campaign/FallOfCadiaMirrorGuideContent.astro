@@ -24,8 +24,6 @@ interface Props {
 
 const { characters, modes, videos, ranks } = Astro.props;
 const findMode = (modeId: string) => modes.find((mode) => mode.id === modeId)!;
-const findStage = (modeId: string, stageNumber: number) =>
-  findMode(modeId).stages.find((stage) => stage.number === stageNumber);
 
 const tocGroups = [
   { title: "Guide", links: [["Overview", "#overview"], ["Battle tips", "#battle-tips"], ["Required Heroes", "#required-heroes"], ["Supporting Heroes", "#supporting-heroes"], ["Difficult Stages", "#difficult-stages"]] },
@@ -87,7 +85,7 @@ const tocGroups = [
                   return (
                     <tr>
                       <td><img class="table-hero" src={character.portrait} alt={character.name} title={character.name} width="42" height="42" loading="lazy" /></td>
-                      <td><img class="table-rank-icon" src={rank.badge} alt={`${rank.name} rank`} title={rank.name} width="42" height="42" loading="lazy" /></td>
+                      <td><img class="table-rank-icon" src={rank.badge} alt={`${rank.name} rank`} title={rank.name} width="42" height="42" loading="lazy" /><span class="rank-name">{rank.name}</span></td>
                       <td><span class="table-ability"><img src={`/images/abilities/${row.abilityIconName}-Active.webp`} alt={`${character.shortName} active ability`} width="38" height="38" loading="lazy" /><strong>{row.active}</strong></span></td>
                       <td><span class="table-ability"><img src={`/images/abilities/${row.abilityIconName}-Passive.webp`} alt={`${character.shortName} passive ability`} width="38" height="38" loading="lazy" /><strong>{row.passive}</strong></span></td>
                       <td><span class="table-equipment"><EquipmentBadge equipment={equipment.weapon} size={42} /><strong>{equipment.weapon.rank}</strong></span></td>
@@ -118,7 +116,7 @@ const tocGroups = [
 
 <section class="guide-panel" id="required-heroes" aria-labelledby="required-heroes-heading">
   <h2 id="required-heroes-heading">Required Heroes</h2>
-  <p class="section-intro">Kut Skoden, Sibyll Devine, and Thaddeus Noble are mandatory throughout Fall of Cadia Mirror. Elite 2, 12, 29, and 36 restrict deployment to this trio, making focused required-hero investment essential.</p>
+  <p class="section-intro">Bring Kut, Sibyll and Thaddeus. Elite 2, 12, 29 and 36 give them no support slots. Put Kut between the enemy and Sibyll.</p>
   <div class="hero-grid required-grid">
     {requiredHeroContent.map((guide) => (
       <HeroGuideCard guide={guide} character={characters[guide.characterId]} ranks={ranks} equipment={getFallOfCadiaMirrorEquipmentRecommendation(guide.abilityTargets!.iconName)} />
@@ -128,7 +126,7 @@ const tocGroups = [
 
 <section class="guide-panel" id="supporting-heroes" aria-labelledby="supporting-heroes-heading">
   <h2 id="supporting-heroes-heading">Supporting Heroes</h2>
-  <p class="section-intro">Supporting heroes dramatically reduce the difficulty of open-deployment stages, but they do not replace Kut, Sibyll, and Thaddeus on restricted Elite battles.</p>
+  <p class="section-intro">If you already built Bellator, try his summons before upgrading another Imperial. A healer can help if the first hit leaves your hero alive.</p>
 
   <section class="best-support" id="best-supporting-hero" aria-labelledby="best-supporting-hero-heading">
     <h3 id="best-supporting-hero-heading" class="bucket-heading">Best</h3>
@@ -150,26 +148,21 @@ const tocGroups = [
 
 <section class="guide-panel" id="difficult-stages" aria-labelledby="difficult-stages-heading">
   <h2 id="difficult-stages-heading">Difficult Stages</h2>
-  <p class="section-intro">Deployment restrictions define the most important Fall of Cadia Mirror gates. Replay ranks vary widely, so use low-investment clears as proof of possibility—not as a universal beginner baseline.</p>
+  <p class="section-intro">Stuck on Elite 29? Check the Havoc lanes and where Sibyll starts before buying another upgrade.</p>
   <div class="disclosure-stack">
     {difficultStageGroups.map((group) => (
       <details class="guide-disclosure" id={group.id}>
         <summary>{group.title}</summary>
         <div class="disclosure-content stage-grid">
           {group.stages.map((stage) => {
-            const replayStage = findStage(group.modeId, stage.number);
-            return <article class="stage-card">
+            return <article class="stage-card" id={"strategy-"+group.modeId+"-"+stage.number}>
               <span class="stage-number">{stage.number}</span>
               <div>
                 <h3>{group.title} {stage.number} — {stage.title}</h3>
-                <h4>Why players struggle</h4><p>{stage.why}</p>
+                <h4>Watch for</h4><p>{stage.why}</p>
                 <h4>Strategy</h4><ul>{stage.strategy.map((item) => <li>{item}</li>)}</ul>
-                <h4>Closing note</h4><p>{stage.closing}</p>
-                {replayStage ? (
-                  <StageReplayPreview mode={findMode(group.modeId)} stage={replayStage} videos={videos} characters={characters} ranks={ranks} />
-                ) : (
-                  <p class="replay-gap">No dedicated replay row is available for this stage yet. Use the campaign filters and the trio formation principles above.</p>
-                )}
+                <p class="stage-takeaway">{stage.closing}</p>
+                <StageReplayPreview mode={findMode(group.modeId)} stageNumber={stage.number} videos={videos} characters={characters} ranks={ranks} />
               </div>
             </article>;
           })}
@@ -184,7 +177,7 @@ const tocGroups = [
         <div class="boss-grid">
           {bossContent.map((boss) => {
             const character = characters[boss.characterId];
-            return <article class="boss-card"><img src={character.portrait} alt={`${character.name} portrait`} width="64" height="64" loading="lazy" /><div><h3>{boss.heading}</h3><div class="appearance-list">{boss.appearances.map((appearance) => <span>{appearance}</span>)}</div><div class="copy-stack">{boss.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div></div></article>;
+            return <article class="boss-card"><img src={character.portrait} alt={`${character.name} portrait`} width="64" height="64" loading="lazy" /><div><h3>{boss.heading}</h3><div class="appearance-list">{boss.appearances.map((appearance) => <a href={"?mode="+appearance.split(" ")[0].toLowerCase()+"&stage="+appearance.toLowerCase().replace(" ","%3A")+"#stage-help"}>{appearance}</a>)}</div><div class="copy-stack">{boss.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div></div></article>;
           })}
         </div>
       </div>
@@ -236,8 +229,7 @@ const tocGroups = [
   .boss-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; padding: 1rem; border: 1px solid #333; border-radius: 8px; background: #181818; }
   .boss-card > img { border: 1px solid #444; border-radius: 50%; object-fit: cover; }
   .appearance-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0 0.7rem; }
-  .appearance-list span { padding: 0.2rem 0.5rem; border: 1px solid #4b421f; border-radius: 999px; color: #d8c575; font-size: 0.72rem; font-weight: 800; }
-  .replay-gap { margin-top: 1rem; padding: 0.75rem 0.85rem; border-left: 3px solid #666; background: #121212; }
+  .appearance-list a { padding: 0.2rem 0.5rem; border: 1px solid #4b421f; border-radius: 999px; color: #d8c575; font-size: 0.72rem; font-weight: 800; }
   @media (max-width: 900px) { .toc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tip-list { grid-template-columns: 1fr; } }
   @media (max-width: 700px) { .guide-panel { margin-bottom: 2rem; padding: 1rem; } .toc-grid { grid-template-columns: 1fr; } .overview-card { grid-template-columns: 1fr; padding: 0.9rem; } .stage-card { grid-template-columns: 1fr; } .boss-card { grid-template-columns: 1fr; } summary { align-items: flex-start; } }
 </style>

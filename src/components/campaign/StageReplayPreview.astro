@@ -1,8 +1,8 @@
 ---
 import {
   getTeamScheduledEnergy,
+  replayCue,
   type CampaignMode,
-  type CampaignStage,
   type CampaignVideo,
   type CharacterReference,
   type RankReference,
@@ -10,17 +10,22 @@ import {
 
 interface Props {
   mode: CampaignMode;
-  stage: CampaignStage;
+  stageNumber: number;
   videos: Record<string, CampaignVideo>;
   characters: Record<string, CharacterReference>;
   ranks: Record<string, RankReference>;
 }
 
-const { mode, stage, videos, characters, ranks } = Astro.props;
-const stageKey = `${mode.id}:${stage.number}`;
-const previewEvidence = [...stage.evidence]
-  .sort((left, right) => getTeamScheduledEnergy(left.roster) - getTeamScheduledEnergy(right.roster))
-  .slice(0, 2);
+const { mode, stageNumber, videos, characters, ranks } = Astro.props;
+const stage = mode.stages.find(entry => entry.number === stageNumber);
+const stageKey = `${mode.id}:${stageNumber}`;
+const stageLabel = `${mode.name} ${stageNumber}`;
+const sorted = [...(stage?.evidence ?? [])]
+  .sort((left, right) => getTeamScheduledEnergy(left.roster) - getTeamScheduledEnergy(right.roster));
+const members = (row: typeof sorted[number]) => row.roster.map(m => m.characterId).sort().join(",");
+const alternative = sorted.find(row => members(row) !== members(sorted[0])) ?? sorted[1];
+const previewEvidence = sorted.length ? [sorted[0], ...(alternative ? [alternative] : [])] : [];
+const tie = sorted.length > 1 && getTeamScheduledEnergy(sorted[0].roster) === getTeamScheduledEnergy(sorted[1].roster);
 const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
   if (timestampSeconds == null) return url;
   const timestampedUrl = new URL(url);
@@ -29,13 +34,18 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
 };
 ---
 
+{!stage || !previewEvidence.length ? (
+  <p class="compare-note">No suitable replay yet.
+    <a data-pick={stageKey} href={`?mode=${mode.id}&stage=${encodeURIComponent(stageKey)}#plan-${mode.id}-${stageNumber}`}>{`Check the team and opening move for ${stageLabel}`}</a>.
+  </p>
+) : (
 <aside class="strategy-replays" aria-label={`${mode.name} ${stage.number} strategy replays`}>
   <div class="replay-panel-heading">
     <div>
       <span class="eyebrow">Strategy Replays</span>
-      <h4>{stage.evidence.length} {stage.evidence.length === 1 ? "replay" : "replays"} available</h4>
+      <h4>{`${sorted.length} ${sorted.length === 1 ? "replay" : "replays"} available`}</h4>
     </div>
-    <span class:list={["mode-badge", `mode-${mode.id}`]}>{mode.name} {stage.number}</span>
+    <span class:list={["mode-badge", `mode-${mode.id}`]}>{stageLabel}</span>
   </div>
 
   <div class="replay-previews">
@@ -48,19 +58,22 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
           href={getTimestampedVideoUrl(video.url, evidence.timestampSeconds)}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Open ${video.creator} ${mode.name} ${stage.number} replay on YouTube`}
+          aria-label={`Open ${video.creator} ${mode.name} ${stage.number} replay on YouTube. ${replayCue(evidence)}. ${evidence.roster.map(m => characters[m.characterId].name + " " + ranks[m.rankId].name).join(", ")}. Team Energy ${teamEnergy}.`}
         >
           <span class="preview-roster" aria-label={`${evidence.roster.length} hero roster`}>
             {evidence.roster.map(({ characterId, rankId }) => (
               <span class="preview-hero" title={`${characters[characterId].shortName}: ${ranks[rankId].name}`}>
                 <img src={characters[characterId].portrait} alt="" width="34" height="34" loading="lazy" />
                 <img class="preview-rank" src={ranks[rankId].badge} alt="" width="22" height="22" loading="lazy" />
+                <span>{characters[characterId].shortName}</span>
+                <strong>{ranks[rankId].name}</strong>
               </span>
             ))}
           </span>
           <span class="preview-meta">
             <strong>{video.creator}</strong>
-            <small><img src="/images/ranks/energy.webp" alt="" width="16" height="16" loading="lazy" /> {teamEnergy.toLocaleString("en-US")}</small>
+            <small><img src="/images/ranks/energy.webp" alt="" width="16" height="16" loading="lazy" /> {teamEnergy.toLocaleString("en-US")} Team Energy</small>
+            <small>{replayCue(evidence)}</small>
           </span>
           <span class="youtube-play" aria-hidden="true">▶</span>
         </a>
@@ -68,22 +81,27 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
     })}
   </div>
 
-  <p class="compare-note">Compare successful clears with different ranks, supporting heroes, and turn strategies.</p>
+  <p class="compare-note">{sorted.length === 1 ? "One clear shows one possible team. Your gear and abilities may differ."
+    : tie ? "Several teams share the lowest energy estimate. Check their ranks and your own abilities."
+    : alternative && members(alternative) !== members(sorted[0]) ? "The first team has the lowest energy estimate. The second uses different heroes."
+    : "These are separate clears. Compare the full lineups before choosing upgrades."}</p>
 
-  <button
+  <a
     class="view-replays-button"
-    type="button"
+    href={`?mode=${mode.id}&stage=${encodeURIComponent(stageKey)}#campaign-replays`}
     data-strategy-replay-filter
     data-mode-target={mode.id}
     data-stage-target={stageKey}
-  >View {mode.name} {stage.number} Replays</button>
+  >{`View ${stageLabel} ${sorted.length === 1 ? "replay" : "replays"}`}</a>
 </aside>
+)}
 
 <script>
   document.addEventListener("click", (event) => {
-    if (!(event.target instanceof Element)) return;
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
     const trigger = event.target.closest("[data-strategy-replay-filter]");
-    if (!(trigger instanceof HTMLButtonElement)) return;
+    if (!(trigger instanceof HTMLAnchorElement) || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
     document.dispatchEvent(new CustomEvent("campaign:filter-stage", {
       detail: {
         modeId: trigger.dataset.modeTarget || "",
@@ -94,8 +112,11 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
 </script>
 
 <style>
+  .compare-note a { color: var(--tm-gold, #e7c361); text-underline-offset: .18em; }
   .strategy-replays {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
     gap: 0.85rem;
     margin-top: 1rem;
     padding: 1rem;
@@ -106,6 +127,7 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
 
   .replay-panel-heading {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
@@ -179,14 +201,23 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
   .preview-hero {
     position: relative;
     display: inline-block;
+    width: min(5.15rem,100%);
+    text-align: center;
+    font-size: .72rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .preview-hero span, .preview-hero strong { display: block; }
+  .preview-hero strong { color: #ffdc80; }
+  .preview-hero > img:first-child {
     width: 2.15rem;
     height: 2.15rem;
+    margin: 0 auto .4rem;
   }
 
   .preview-hero > img:first-child {
     display: block;
-    width: 100%;
-    height: 100%;
     border: 1px solid #444;
     border-radius: 50%;
     object-fit: cover;
@@ -194,15 +225,17 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
 
   .preview-rank {
     position: absolute;
-    right: -0.3rem;
-    bottom: -0.3rem;
+    left: 53%;
+    top: 1.05rem;
     width: 1.35rem;
     height: 1.35rem;
     object-fit: contain;
   }
 
   .preview-meta {
-    min-width: 6rem;
+    min-width: 0;
+    max-width: 12rem;
+    overflow-wrap: anywhere;
     text-align: right;
   }
 
@@ -253,6 +286,10 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
   }
 
   .view-replays-button {
+    display: block;
+    text-align: center;
+    box-sizing: border-box;
+    text-decoration: none;
     width: 100%;
     min-height: 2.65rem;
     padding: 0.6rem 0.9rem;

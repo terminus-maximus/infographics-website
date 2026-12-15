@@ -22,6 +22,17 @@ const reference = JSON.parse(
 const info = (key) => reference.find((h) => h.name === key);
 const publicFile = (path) => assert.ok(existsSync(new URL('../public' + path, import.meta.url)), path);
 
+test('every scored choice gives one immediate sentence of explanation', () => {
+  const sentences = new Intl.Segmenter('en', { granularity: 'sentence' });
+  for (const map of all) {
+    for (const [index, option] of map.choices.entries()) {
+      const context = map.key + ' choice ' + (index + 1);
+      assert.equal([...sentences.segment(option.reason)].length, 1, context);
+      assert.match(option.reason, /[.!?]$/u, context);
+    }
+  }
+});
+
 test('all nine destinations have unique, bounded and non-overlapping practice positions', () => {
   assert.equal(Object.keys(guides).length, 8);
   assert.equal(all.length, 22);

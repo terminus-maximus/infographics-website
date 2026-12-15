@@ -24,8 +24,6 @@ interface Props {
 const { characters, modes, videos, ranks } = Astro.props;
 
 const findMode = (modeId: string) => modes.find((mode) => mode.id === modeId)!;
-const findStage = (modeId: string, stageNumber: number) =>
-  findMode(modeId).stages.find((stage) => stage.number === stageNumber)!;
 
 const tocGroups = [
   {
@@ -119,7 +117,7 @@ const tocGroups = [
               return (
                 <tr>
                   <td><span class="table-hero"><img src={character.portrait} alt={character.name} title={character.name} width="42" height="42" loading="lazy" /></span></td>
-                  <td><img class="table-rank-icon" src={rank.badge} alt={`${rank.name} rank`} title={rank.name} width="42" height="42" loading="lazy" /></td>
+                  <td><img class="table-rank-icon" src={rank.badge} alt={`${rank.name} rank`} title={rank.name} width="42" height="42" loading="lazy" /><span class="rank-name">{rank.name}</span></td>
                   <td><span class="table-ability"><img src={`/images/abilities/${row.abilityIconName}-Active.webp`} alt={`${character.shortName} active ability`} width="38" height="38" loading="lazy" /><strong>{row.active}</strong></span></td>
                   <td><span class="table-ability"><img src={`/images/abilities/${row.abilityIconName}-Passive.webp`} alt={`${character.shortName} passive ability`} width="38" height="38" loading="lazy" /><strong>{row.passive}</strong></span></td>
                   <td><span class="table-equipment"><EquipmentBadge equipment={equipment.weapon} size={42} /><strong>{equipment.weapon.rank}</strong></span></td>
@@ -141,7 +139,7 @@ const tocGroups = [
               return (
                 <tr>
                   <td><span class="table-hero"><img src={character.portrait} alt={character.name} title={character.name} width="42" height="42" loading="lazy" /></span></td>
-                  <td><img class="table-rank-icon" src={rank.badge} alt={`${rank.name} rank`} title={rank.name} width="42" height="42" loading="lazy" /></td>
+                  <td><img class="table-rank-icon" src={rank.badge} alt={`${rank.name} rank`} title={rank.name} width="42" height="42" loading="lazy" /><span class="rank-name">{rank.name}</span></td>
                   <td><span class="table-ability"><img src={`/images/abilities/${row.abilityIconName}-Active.webp`} alt={`${character.shortName} active ability`} width="38" height="38" loading="lazy" /><strong>{row.active}</strong></span></td>
                   <td><span class="table-ability"><img src={`/images/abilities/${row.abilityIconName}-Passive.webp`} alt={`${character.shortName} passive ability`} width="38" height="38" loading="lazy" /><strong>{row.passive}</strong></span></td>
                   <td><span class="table-equipment"><EquipmentBadge equipment={equipment.weapon} size={42} /><strong>{equipment.weapon.rank}</strong></span></td>
@@ -175,7 +173,7 @@ const tocGroups = [
 
 <section class="guide-panel" id="required-heroes" aria-labelledby="required-heroes-heading">
   <h2 id="required-heroes-heading">Required Heroes</h2>
-  <p class="section-intro">Varro Tigurius, Certus, and Bellator are required throughout Indomitus. Later Elite stages restrict deployment to this trio, so premium supporting heroes cannot eliminate the need to keep all three alive.</p>
+  <p class="section-intro">Normal 1–4 are tutorial battles. From 5 onward, bring Varro, Certus and Bellator. Normal 9 also requires Vindicta. On Elite 35, the trio fights alone.</p>
   <div class="hero-grid required-grid">
     {requiredHeroContent.map((guide) => (
       <HeroGuideCard
@@ -190,7 +188,7 @@ const tocGroups = [
 
 <section class="guide-panel" id="supporting-heroes" aria-labelledby="supporting-heroes-heading">
   <h2 id="supporting-heroes-heading">Supporting Heroes</h2>
-  <p class="section-intro">Supporting heroes can make open-deployment stages much easier, but remember that several Elite maps allow only Varro, Certus, and Bellator. Build supports that improve your wider roster rather than expecting one premium hero to solve every stage.</p>
+  <p class="section-intro">Use Incisus to heal a survivor or Vindicta to deal with a cluster. If an extra hero keeps dying, leave that slot empty.</p>
   <div class="disclosure-stack">
     {supportingHeroGroups.map((group) => (
       <details class="guide-disclosure" id={group.id}>
@@ -212,30 +210,23 @@ const tocGroups = [
 
 <section class="guide-panel" id="difficult-stages" aria-labelledby="difficult-stages-heading">
   <h2 id="difficult-stages-heading">Difficult Stages</h2>
-  <p class="section-intro">The stages below generated the strongest concentration of community help requests, difficult replay searches, and “final missing medal” complaints. Difficulty is not determined by rank alone—deployment, equipment, target priority, and enemy behavior can be just as important.</p>
+  <p class="section-intro">Open a difficulty and choose the battle costing you a medal. Try the first move before changing equipment.</p>
   <div class="disclosure-stack">
     {difficultStageGroups.map((group) => (
       <details class="guide-disclosure" id={group.id}>
         <summary>{group.title}</summary>
         <div class="disclosure-content stage-grid">
           {group.stages.map((stage) => (
-            <article class="stage-card">
+            <article class="stage-card" id={"strategy-"+group.modeId+"-"+stage.number}>
               <span class="stage-number">{stage.number}</span>
               <div>
                 <h3>{group.title} {stage.number} — {stage.title}</h3>
-                <h4>Why players struggle</h4>
+                <h4>Watch for</h4>
                 <p>{stage.why}</p>
                 <h4>Strategy</h4>
                 <ul>{stage.strategy.map((item) => <li>{item}</li>)}</ul>
-                <h4>Closing note</h4>
-                <p>{stage.closing}</p>
-                <StageReplayPreview
-                  mode={findMode(group.modeId)}
-                  stage={findStage(group.modeId, stage.number)}
-                  videos={videos}
-                  characters={characters}
-                  ranks={ranks}
-                />
+                <p class="stage-takeaway">{stage.closing}</p>
+                <StageReplayPreview mode={findMode(group.modeId)} stageNumber={stage.number} videos={videos} characters={characters} ranks={ranks} />
               </div>
             </article>
           ))}
@@ -256,7 +247,7 @@ const tocGroups = [
               <div>
                 <h3>{boss.heading}</h3>
                 <div class="appearance-list" aria-label={`${boss.heading} stage appearances`}>
-                  {boss.appearances.map((appearance) => <span>{appearance}</span>)}
+                  {boss.appearances.map((appearance) => <a href={"?mode="+appearance.split(" ")[0].toLowerCase()+"&stage="+appearance.toLowerCase().replace(" ","%3A")+"#stage-help"}>{appearance}</a>)}
                 </div>
                 <div class="copy-stack">{boss.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div>
               </div>
@@ -548,7 +539,7 @@ const tocGroups = [
     margin: 0.35rem 0 0.75rem;
   }
 
-  .appearance-list span {
+  .appearance-list a {
     padding: 0.25rem 0.55rem;
     border: 1px solid #49411f;
     border-radius: 999px;

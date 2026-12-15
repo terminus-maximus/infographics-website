@@ -2,6 +2,8 @@
 import GuideHeroLinks from "../../../components/heroes/GuideHeroLinks.astro";
 import { campaignHeroProfileGroups } from "../../../lib/campaign-hero-profiles";
 import "../../../styles/campaign-layout.css";
+import StageHelp from "../../../components/campaign/StageHelp.astro";
+import InfographicUpdated from "../../../components/InfographicUpdated.astro";
 import CampaignHero from "../../../components/campaign/CampaignHero.astro";
 import RecommendationSections from "../../../components/RecommendationSections.astro";
 import SaimHannGuideContent from "../../../components/campaign/IndomitusMirrorGuideContent.astro";
@@ -81,8 +83,10 @@ const rankMap = Object.fromEntries(
       backLabel="All Campaign Guides"
     />
     <div class="tm-wrap tm-manual campaign-page">
+    <StageHelp />
     <section class="featured-section" aria-labelledby="featured-infographic-heading">
       <h2 id="featured-infographic-heading">Featured Infographic</h2>
+      <InfographicUpdated imageSrc={saimHannPage.featuredImage} />
       <a
         class="image-link"
         href={saimHannPage.featuredImage}
@@ -93,13 +97,14 @@ const rankMap = Object.fromEntries(
         data-ga4-link-source="image"
       >
         <img
-          class="infographic"
+          class="infographic" width="700" height="394"
           src={saimHannPage.featuredWebImage}
           alt={saimHannPage.featuredImageAlt}
           loading="lazy"
         />
       </a>
-      <p class="caption"><a href={saimHannPage.featuredImage} target="_blank" rel="noopener noreferrer">CLICK FULL-SIZE INFOGRAPHIC</a></p>
+      <p class="caption"><a href={saimHannPage.featuredImage} data-ga4-infographic-open data-ga4-infographic-title={saimHannPage.title} data-ga4-link-source="caption" target="_blank" rel="noopener noreferrer">Open full-size infographic ↗</a></p>
+      <p class="gear-key">The graphic shows the higher item level for each hero. Unc means Uncommon and Leg means Legendary. <a href="#required-heroes">See both equipment targets</a>.</p>
     </section>
 
     <SaimHannGuideContent
@@ -110,8 +115,8 @@ const rankMap = Object.fromEntries(
       battleGuide="saim-hann"
       content={saimHannGuideContent}
       equipmentRecommendation={getSaimHannEquipmentRecommendation}
-      requiredHeroesIntroduction="Calandis, Aethana, and Eldryon are required throughout Saim-Hann. Rank and equipment targets come directly from the campaign recommendation data; no exact ability levels were supplied, so those fields remain unprescribed."
-      supportingHeroesIntroduction="Only three Supporting Heroes are currently relevant. They are shown directly in recommendation order: Maugan Ra is the proven best option, Lhykhis is the new but unproven candidate, and Jain Zar is the last-resort control choice."
+      requiredHeroesIntroduction="Calandis, Aethana and Eldryon fight together on every stage. Check Doom’s distance before spending badges or energy."
+      supportingHeroesIntroduction="Bring Maugan Ra for a long firing lane. Choose Jain Zar to tie up a shooter or Lhykhis to reach a vulnerable target."
       bossesIntroduction="The five Saim-Hann bosses appear at Normal Stages 15, 30, 45, 60, and 75. Their Elite chapter encounters occur at Stages 8, 16, 24, 32, and 40."
     />
 
@@ -123,11 +128,7 @@ const rankMap = Object.fromEntries(
       requiredCharacterIds={requiredCharacterIds}
       campaignName="Saim-Hann"
     >
-      <div class="filter-introduction" slot="filter-introduction">
-        <p class="filter-callout"><strong>Stuck on a specific stage?</strong> Select the difficulty and stage number to compare team compositions, hero ranks, and successful strategies.</p>
-        <p>Every recommendation on this page is supported by campaign research, documented clears, or the Terminus Maximus Campaign Replay Library. Use the filters below to find successful Saim-Hann runs for any available Normal or Elite stage.</p>
-        <p>Compare teams carefully. A low-rank clear may depend on stronger equipment, a premium supporting hero, a heavily developed carry, favorable enemy movement, or exact turn-by-turn positioning. The most useful replay is not always the one with the lowest ranks—it is the one whose roster and investment most closely resemble your own.</p>
-      </div>
+      <div class="filter-introduction" slot="filter-introduction"><p>Filter by a hero you own or the highest rank you can field. Compare whole teams. A lower rank can depend on stronger abilities or equipment.</p></div>
     </StageEvidenceTable>
 
     <section
@@ -138,7 +139,7 @@ const rankMap = Object.fromEntries(
       data-rank-map={JSON.stringify(rankMap)}
     >
       <h2 id="campaign-statistics-heading">Campaign Replay Statistics</h2>
-      <p class="statistics-note">These ranks change as you apply Filters</p>
+      <p class="statistics-note">Highest rank seen in each hero’s matching clears. These observations come from different teams.</p>
       <div class="statistics-grid" data-statistics-grid>
         {statisticCharacterIds.map((characterId) => {
           const character = characterReferences[characterId];

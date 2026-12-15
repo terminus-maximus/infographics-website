@@ -38,12 +38,11 @@ const enemies: Lesson = {
       'First Marine ' + distances[0] + ' away, second ' + distances[1] + ' away.',
       win,
       affected.length + ' of 2 enemies affected.',
-      (win
-        ? 'Both Marines are exactly two hexes away.'
+      win
+        ? 'Both Marines stand on Doom’s ring, exactly two hexes from Eldryon.'
         : distances[0] === 1
-          ? 'The first Marine is only one hex away. Too close.'
-          : 'The second Marine is three hexes away. Too far.') +
-        ' Doom checks the distance to each enemy. Only the hollow ring counts.',
+          ? 'The first Marine is only one hex from Eldryon, and Doom needs exactly two.'
+          : 'The second Marine is three hexes from Eldryon, one beyond Doom’s ring.',
       [
         frame('Doom', '', {
           pieces: [...team, unit('Aethana', aethana), unit('Eldy', at)],
@@ -61,7 +60,7 @@ const ally: Lesson = {
   icon: 'Aethana-Passive',
   when: 'Same targets',
   question: 'Where can Aethana help Calandis?',
-  setup: 'Eldryon has both Marines under Doom. Move Aethana so Calandis gets Path of Command too.',
+  setup: 'Both Marines stand on Doom’s purple ring, exactly two hexes from Eldryon. Move Aethana so her blue area covers Calandis too.',
   start: { pieces: [...team, unit('Aethana', aethana), unit('Eldy', best)], layers: [doom(best)] },
   legend,
   reading:
@@ -75,9 +74,9 @@ const ally: Lesson = {
       d + ' hexes from Calandis. ' + distance(at, marines[0]) + ' from her target.',
       win,
       win ? 'Both bonuses apply.' : 'Only Doom applies.',
-      'Calandis is ' +
-        d +
-        ' hexes from Aethana. The blue area shows allies within two of Aethana. The purple ring shows enemies exactly two from Eldryon.',
+      win
+        ? 'Calandis is two hexes from Aethana, and her target stays on Eldryon’s Doom ring.'
+        : 'Calandis is ' + d + ' hexes from Aethana, beyond the two-hex reach of Path of Command.',
       [
         frame('Both ranges', '', {
           pieces: [...team, unit('Eldy', best), unit('Aethana', at)],

@@ -37,15 +37,15 @@ function firstScreamer(): Lesson {
         byCaster
           ? byTarget
             ? 'Beside Abraxas and the enemy.'
-            : 'Beside Abraxas, two hexes from the enemy.'
+            : 'Beside Abraxas, three hexes from the enemy.'
           : 'Beside the enemy, two hexes from Abraxas.',
         win,
         win ? 'A Screamer lands.' : byCaster ? 'Lower priority.' : 'Out of reach.',
         win
-          ? 'It lands beside both units. The Screamer is a Daemon, so Infernal Pacts adds a Psychic hit to its normal melee attack. That can summon another Screamer.'
+          ? 'The Screamer lands beside both Abraxas and the enemy, so it can attack immediately without moving.'
           : byCaster
-            ? 'The Screamer can’t move on arrival. A free hex beside Abraxas and an enemy takes priority.'
-            : 'A Screamer has to land next to Abraxas. This hex only touches the enemy.',
+            ? 'Screamers can’t move on arrival, so a free hex beside both Abraxas and an enemy takes priority.'
+            : 'This hex touches the enemy, but the Screamer has to land beside Abraxas.',
         win
           ? [
               frame('Psychic hit', 'The Pink Horror triggers Malefic Maelstrom.', {
@@ -58,7 +58,7 @@ function firstScreamer(): Lesson {
               }),
               frame(
                 'Next hit',
-                'Infernal Pacts adds a Psychic hit. The chain can continue while there’s room.',
+                'Infernal Pacts adds a Psychic hit to this Daemon’s normal melee attack. That can summon another Screamer if there’s room.',
                 {
                   pieces,
                   arrows: [[at, target, 'power']],
@@ -103,18 +103,18 @@ function swap(): Lesson {
         'Attack and swap with Abraxas.',
         true,
         'Yazaghor makes room.',
-        'Yazaghor attacks first, while the ring is full. Then he swaps with Abraxas. Maelstrom is still active. The swap itself adds no hit, so you still need Toth’s shot.',
+        'Yazaghor hits before he swaps, so save Toth’s shot for when Abraxas has room to summon.',
         [
           frame('Attack', 'Yazaghor’s hit comes before the swap. There’s nowhere to summon.', {
             layers: [full],
             arrows: [[centre, foe, 'power']],
           }),
-          frame('Swap', 'Abraxas changes places with Yazaghor. His active moves with him.', {
+          frame('Swap', 'Abraxas takes Maelstrom with him when he swaps places with Yazaghor.', {
             pieces: [...fixed, unit('Abrax', centre), unit('Yaz', old), unit('Toth', toth)],
             arrows: [[old, centre, 'swap']],
             layers: [mark('aura', area(centre))],
           }),
-          frame('Room', 'Space is open. Toth still has a normal attack.', {
+          frame('Room', 'The swap adds no hit, so use Toth’s normal attack now that there’s space.', {
             pieces: [...fixed, unit('Abrax', centre), unit('Yaz', old), unit('Toth', toth)],
             layers: [mark('aura', area(centre)), mark('hit', [toth])],
           }),
@@ -127,7 +127,7 @@ function swap(): Lesson {
         'Move up and shoot before the swap.',
         false,
         'Toth spent his shot too early.',
-        'Toth fired outside Abraxas’s aura. Every landing hex was full, too. Swap first so he can fire from beside Abraxas.',
+        'Before the swap, Toth fires outside Abraxas’s aura while all six landing hexes are full.',
         [
           frame('Shot', '', {
             pieces: [...fixed, unit('Abrax', old), unit('Yaz', centre), unit('Toth', shot)],
@@ -151,7 +151,7 @@ function followUp(): Lesson {
     when: active,
     question: 'Where can Toth trigger one more Screamer?',
     setup:
-      'After the swap, Toth has a normal attack left. The enemy will survive his Flame hits. Pick his firing hex.',
+      'After the swap, Toth can still shoot. In this exercise the enemy survives his Flame hits. Pick his firing hex.',
     start: { pieces: [...fixed, unit('Toth', toth)] },
     legend: ['Abrax', 'Toth', 'enemy'],
     reading:
@@ -168,18 +168,18 @@ function followUp(): Lesson {
         win,
         win ? 'Another Screamer!' : inAura ? 'Toth used melee.' : 'No Psychic hit.',
         win
-          ? 'Toth shoots from beside Abraxas. Infernal Pacts adds a Psychic hit to his normal ranged attack. Further summons depend on targets, damage and space.'
+          ? 'At range two, Toth’s normal shot gains a Psychic hit from Infernal Pacts because he’s beside Abraxas.'
           : inAura
-            ? 'Next to the enemy, Toth uses melee. Only Daemons get this bonus in melee. Step back one hex and stay beside Abraxas.'
-            : 'Toth can shoot, but he’s two hexes from Abraxas. He needs to stand beside him for Infernal Pacts.',
+            ? 'Only Daemons get this bonus in melee, so keep Toth beside Abraxas and two hexes from the enemy.'
+            : 'Toth is two hexes from Abraxas, but Infernal Pacts only boosts his shot when they stand side by side.',
         win
           ? [
-              frame('Flame', 'The enemy survives Toth’s five Flame hits.', {
+              frame('Flame', 'Toth fires five Flame hits. In this example the enemy survives.', {
                 pieces,
                 layers: [aura],
                 arrows: [[at, foe, 'attack']],
               }),
-              frame('Psychic', 'Infernal Pacts adds one Psychic hit to the shot.', {
+              frame('Psychic', 'Infernal Pacts adds one Psychic hit to the shot. The next step shows one possible landing.', {
                 pieces,
                 layers: [aura],
                 arrows: [
@@ -187,7 +187,7 @@ function followUp(): Lesson {
                   [at, foe, 'power'],
                 ],
               }),
-              frame('Summon', 'One possible landing. The first new Screamer completes the goal.', {
+              frame('Summon', 'The first new Screamer completes the goal. In Caoryn’s Elite 39 replay at 13:09, Toth’s normal shot drops the target and a Screamer still lands.', {
                 pieces: [...pieces, unit('screamer', landing)],
                 layers: [aura, mark('hit', [landing])],
               }),
@@ -236,8 +236,8 @@ function missiles(): Lesson {
         win,
         win ? 'Two hits on one enemy.' : 'Only one hit on this target.',
         win
-          ? 'One hit comes from selecting it. The earlier Psychic damage adds a second. The marked enemy beyond range also gets one.'
-          : 'The direct hit lands here. The extra hits go to the two marked enemies. Pick one of them within range.',
+          ? 'The marked target takes both hits, while the marked enemy beyond range takes only the extra hit.'
+          : 'Only the two enemies marked Ψ get an extra hit, so target the one within range three.',
         [
           frame('Hits', '', {
             layers: [mark('hit', [marked, distant]), ...(!win ? [mark('miss', [at])] : [])],

@@ -28,30 +28,23 @@ const targetsFor = (terminusName: string) => {
 
 export const overviewContent = {
   timing: {
+    callout: "Start once you have Yazaghor, Abraxas and Toth. Save your first Chaos badges for Abraxas.",
     paragraphs: [
-      "Unlock and three-medal Normal in the early-to-mid game once Yazaghor, Abraxas, and Toth are available. Mirror nodes are already efficient farms, so Normal completion has value even if Elite is not yet realistic.",
-      "Progress Elite while existing Chaos supports can carry unrestricted stages. Stop when the next required-trio gate demands disproportionate Toth or Yazaghor investment, then return as Abraxas and the wider Chaos roster grow naturally.",
-      "Elite becomes most valuable for rare and legendary materials, character shards, and a wider selection of efficient farms. Full completion is a mid-to-late-game efficiency project rather than an urgent early-account requirement.",
+      "Missing one? Saim-Hann Normal 15 drops Toth shards, 30 drops Abraxas and 45 drops Yazaghor. Compare your shard counts before you start farming.",
+      "Use the three-hero battles to practise making a second group of summons. That is the skill you will need on Elite 38.",
     ],
-    callout: "Complete Normal for efficient Mirror farming. Push Elite to useful nodes, but do not over-invest until you truly need to progress.",
   },
   progression: {
-    introduction: "Treat Saim-Hann Mirror as an Abraxas campaign on restricted stages and a shared Chaos campaign everywhere else.",
+    callout: "Plan where Abraxas will finish before you summon.",
+    introduction: "Find two places with empty hexes beside enemies. Check that Yazaghor can reach the second and still have an enemy in range.",
     steps: [
-      "Unlock Yazaghor, Abraxas, and Toth through Saim-Hann progression.",
-      "Build Abraxas first, especially Malefic Maelstrom, then add only enough Toth and Yazaghor durability to preserve medals.",
-      "Complete Normal and collect all 225 medals to unlock Elite.",
-      "Use Rotbone for survival and Archimatos for psychic summon pressure on unrestricted stages.",
-      "Test Elite 1–2, 11, 17, and 28 as required-trio investment checks.",
-      "Prepare Abraxas's summon geometry and Yazaghor swap sequence for the final trio-only gate at Elite 38.",
-      "After Elite 38, bring the strongest justified Chaos supports to Elite 39–40.",
-      "Pursue full completion only when the farming nodes or Maugan Ra shards justify the cost.",
+      "Cast Malefic Maelstrom at the first spot. It starts with a Pink Horror. Each time an enemy takes Psychic Damage this turn, a Screamer can appear beside Abraxas if there is space.",
+      "Take Yazaghor to the second spot and choose Abraxas for Sorcerous Facade. Yazaghor attacks the nearest enemy before they swap.",
+      "After the swap, stand Toth beside Abraxas and use his normal ranged attack. Try it first against a sturdy target. Watch the free space beside Abraxas for a Screamer when the bonus Psychic hit lands.",
     ],
     paragraphs: [
-      "Recommended Investment targets are practical planning goals, not universal minimums. Replay clears vary with ability levels, equipment, summon placement, enemy movement, and exact turn order.",
-      "The most efficient cross-campaign core is Abraxas, Archimatos, and Rotbone. Archimatos overlaps directly with Fall of Cadia, while Rotbone protects underbuilt required heroes wherever support slots are open.",
+      "If nothing appears, check the hexes around Abraxas and whether the enemy took Psychic Damage this turn. A move by itself does nothing. A new summon needs an enemy in range to attack immediately.",
     ],
-    callout: "Required Carry: Abraxas. Investment priority: Abraxas first, Toth second, and Yazaghor only as high as restricted-stage survival demands.",
   },
   normalInvestment: investmentRows.map((row) => ({
     characterId: row.characterId,
@@ -68,124 +61,231 @@ export const overviewContent = {
     passive: row.elite.passive,
   })),
   strategyTips: [
-    ["Reserve Summon Hexes", "Position Abraxas where several adjacent hexes are open and new Screamers can immediately attack. A crowded starting position can waste most of Malefic Maelstrom's value."],
-    ["Sequence Psychic Damage", "Activate Malefic Maelstrom before the turn's useful Psychic attacks. Let Abraxas, Yazaghor, Archimatos, or Ahriman trigger Screamers while the effect remains active."],
-    ["Preserve the Yazaghor Swap", "Keep an enemy in Yazaghor's range and do not spend Sorcerous Facade too early. Swapping Abraxas into a second open area can create another cluster of summons in the same turn."],
-    ["Let Toth Hold the Line", "Use Toth's durability, Suppressive Fire, and Time Flux to protect Yazaghor and Abraxas. His passive is the important medal-preservation investment when restricted stages become lethal."],
-    ["Control Wraithguard", "Suppress Elite Wraithguard with Toth or Volk to remove Overwatch, or engage them with an expendable summon. Avoid lining required heroes up for Wraithcannon splash."],
-    ["Remove the Warlock System", "Warlocks improve nearby Aeldari survival and accuracy. Prioritize them when their support is making Guardians or other threats harder to remove."],
-    ["Sacrifice the Summons", "Summons are successful when they absorb attacks or block dangerous routes. Keep Rotbone adjacent to the required hero most likely to die on open-deployment stages."],
+    ["Check where Yazaghor lands", "Yazaghor inherits Abraxas’s first position. If a Harlequin can reach it, clear that side first or use a safer starting hex."],
+    ["Choose the right Toth attack", "Infernal Pacts adds Psychic Damage to Toth’s normal ranged attack beside Abraxas. His melee attack and Hellfyre Missile Rack do not qualify. Use the missiles to finish already damaged enemies instead."],
+    ["Plan for a block", "A Harlequin’s first block each turn ends the rest of that attack and can bring it one hex closer. Keep a second attacker in reach."],
   ] as Array<[string, string]>,
 };
 
 export const requiredHeroContent: HeroGuide[] = [
   {
     heading: "Yazaghor",
-    role: "Mobile psychic enabler, Abraxas repositioner, and required-trio survivor.",
+    role: "Swap Abraxas into open space",
     ...targetsFor("Yaz"),
-    paragraphs: [
-      "Yazaghor's four movement and Flying let him reach the square that unlocks the campaign's signature combo. Sorcerous Facade attacks and then swaps him with a friendly Psyker, allowing Abraxas to continue Malefic Maelstrom from a second cluster of open hexes.",
-      "The swap works without heavy ability investment, so Yazaghor is the best candidate for deliberate under-investment. Raise him when a required-trio stage proves that he cannot reach the needed position and survive.",
-      "Reality Unbound is secondary for campaign progression. Prioritize defensive equipment and careful post-swap placement before adding badges or an entire rank solely for more damage.",
-    ],
-    callout: "Keep Yazaghor cheap, mobile, and alive; preserve Sorcerous Facade until it can relocate Abraxas safely.",
+    paragraphs: ["Sorcerous Facade needs an enemy within Yazaghor’s reach. Check the nearest target before you use it. If his shot kills the only enemy at the destination, new summons may have nobody to hit."],
+    callout: "A low ability level still buys the swap. Spend on his survival if he dies where Abraxas started.",
   },
   {
     heading: "Abraxas",
-    role: "Required Carry, psychic summon engine, and board-control specialist.",
+    role: "Summons and the extra Psychic hit",
     ...targetsFor("Abrax"),
-    paragraphs: [
-      "Abraxas is the Required Carry. Malefic Maelstrom creates immediate damage, fills routes with expendable bodies, and turns later Psychic attacks into Screamers while free adjacent hexes remain.",
-      "Ability level matters independently of character rank because the active directly controls summon health and damage. Prioritize Malefic Maelstrom and plan the turn around open hexes, available Psychic attacks, and the Yazaghor swap.",
-      "Abraxas remains the safest long-term investment of the required trio. His summon engine supports other Chaos teams and game modes, while excess Yazaghor or Toth ranks are more campaign-specific.",
-    ],
-    callout: "Required Carry: fund his Abilities heavily and treat open adjacent hexes as a limited resource.",
+    paragraphs: ["Gold II with both abilities at 35 or higher is the Elite target. Two creators who cleared Elite 38 with Gold I Abraxas report his active and passive levels as 38/38 and 41/41. Both invested more heavily in abilities than the 35/35 starting point.", "Malefic Maelstrom sets the strength of the summons. Infernal Pacts adds a Psychic hit to adjacent Chaos allies’ normal ranged attacks and to adjacent Daemons’ normal melee attacks."],
+    callout: "If summons appear and die too soon, raise the active. If none appear, check the attack and the space first.",
     featured: true,
   },
   {
     heading: "Toth",
-    role: "Terminator tank, ranged suppressor, and self-reviving survival piece.",
+    role: "A protected first move and a follow-up shot",
     ...targetsFor("Toth"),
-    paragraphs: [
-      "Toth is the trio's natural front line. Terminator Armour blunts an opening hit, Suppressive Fire helps control Wraithguard Overwatch, and Time Flux can heal or revive him from his time ghost.",
-      "Use Hellfyre Missile Rack after Psychic damage has marked useful targets. For low-investment medal clears, however, Time Flux and defensive equipment matter more because Toth's job is to survive while Abraxas and the summons clear the map.",
-      "Raise Toth when restricted stages outgrow his durability. On unrestricted stages, Rotbone, summons, and stronger Chaos frontliners can reduce the need for campaign-only investment.",
-    ],
-    callout: "Build Toth as the immovable survival piece that keeps pressure away from Yazaghor and Abraxas.",
+    paragraphs: ["Move off a safe hex to leave a time ghost. If the hex stays free, Toth can revive there once. Psychic and Direct Damage bypass his first-attack protection."],
+    callout: "Save his shot for after the swap on a three-hero map.",
   },
 ];
 
 export const bestSupportingHero: HeroGuide = {
   characterId: "deathRotbone",
   heading: "Rotbone",
-  role: "Best — Chaos healer, adjacent reviver, and three-medal protector.",
-  paragraphs: [
-    "Rotbone is the best overall support when the objective is three medals. His healing and adjacent revive directly protect an underbuilt required hero after summons and positioning are no longer enough.",
-    "Keep him beside Yazaghor or Abraxas when lethal damage is likely, while avoiding a formation that gives Guardians, Harlequins, or Wraithguard efficient multi-target attacks.",
-    "He cannot enter trio-only stages, including Elite 38. Build him for unrestricted-stage reliability and his wider value in Fall of Cadia, events, Onslaught, and Guild War.",
-  ],
-  callout: "Best: bring Rotbone when survival and the third medal are the problem.",
+  role: "First support for a missing medal",
+  paragraphs: ["On Elite 39, stand him beside the hero most likely to fall. He has a 75% chance to revive an adjacent non-mechanical Chaos ally, even after Overkill, once per turn."],
+  callout: "If both heroes keep taking the same chain attack, move the pair away from the rest of the team.",
   featured: true,
 };
 
 export const alsoGoodSupportingHero: HeroGuide = {
   characterId: "blackPossession",
   heading: "Archimatos",
-  role: "Also Good —accessible Psyker, summon support, and Fall of Cadia crossover.",
-  paragraphs: [
-    "Archimatos is the most efficient offensive support for many accounts. His Psychic attacks can feed Malefic Maelstrom, while Bloodletters add damage, block routes, and draw attacks away from the required trio.",
-    "Sequence his Psychic attack while Abraxas's active is live, and place Bloodletters where they preserve useful summon hexes rather than crowding the second Abraxas position.",
-    "Because Archimatos is required for Fall of Cadia, every useful campaign rank advances two Chaos campaigns. That makes him a better dedicated project than a luxury Legendary support.",
-  ],
-  callout: "Psychic Friend: the strongest accessible offensive crossover and Abraxas summon partner.",
+  role: "Another way to trigger a Screamer",
+  paragraphs: ["Use a normal Psychic attack after the swap. Keep free space beside Abraxas if you also plan to call Bloodletters."],
+  callout: "Bring him fourth when the trio can survive and the problem is finishing enemies.",
   featured: true,
 };
 
 export const otherSupportingHeroes: HeroGuide[] = [
   {
-    characterId: "blackTerminator", heading: "Angrax", role: "Durable Fall of Cadia crossover and route-blocking tank.",
-    paragraphs: ["Angrax supplies the raw durability that the required trio lacks. Deep Strike, Terminator Armour, and his reaction attacks let him occupy a dangerous approach while Abraxas prepares the summon turn.", "He is mandatory for Fall of Cadia, so use an existing build whenever a map needs another frontliner. He protects less directly than Rotbone and contributes less to the psychic engine than Archimatos."],
-    callout: "A high-efficiency crossover tank when the map needs a durable body.",
+    characterId: "blackTerminator", heading: "Angrax", role: "A durable alternative beside a narrow approach",
+    paragraphs: ["Use a normal move to engage an enemy. Deep Strike can get him close, but he must land away from enemies. His passive hits a foe that leaves an adjacent hex."],
+    callout: "Bring him when the Harlequins keep getting past Toth.",
   },
   {
-    characterId: "blackObliterator", heading: "Volk", role: "Ranged control, Suppressive Fire, and Wraithguard counter.",
-    paragraphs: ["Volk's reworked durability, range-three attack, Heavy Weapon, and Suppressive Fire make older glass-cannon advice obsolete. Suppression removes Overwatch, giving him a specific job against Elite Wraithguard.", "Use him when ranged control is the failure point and he already fits the wider roster. Rotbone and Archimatos remain the more general campaign choices."],
-    callout: "The specialist ranged-control option for Wraithguard-heavy Elite maps.",
+    characterId: "blackObliterator", heading: "Volk", role: "Long-range suppression",
+    paragraphs: ["A shot from three hexes away can reach a Wraithguard beyond its normal range. Stand beside Abraxas to add a Psychic hit to an ordinary ranged attack."],
+    callout: "Keep him out of melee so he can shoot.",
   },
   {
-    characterId: "thousAhriman", heading: "Ahriman", role: "Luxury psychic damage and Psychic/Flame amplification.",
-    paragraphs: ["Ahriman has excellent direct synergy with Abraxas: he supplies Psychic attacks, mobile damage, and amplification for Psychic and Flame-heavy turns.", "His Legendary acquisition and investment cost make him a luxury solution. Use an already-developed Ahriman, but do not build him solely to replace the accessible Archimatos option."],
-    callout: "Powerful psychic synergy for an established roster, not an efficiency-first unlock.",
+    characterId: "thousAhriman", heading: "Ahriman", role: "Psychic attacks against several enemies",
+    paragraphs: ["Use Doombolt after the swap when several enemies are within two hexes. Each enemy taking Psychic Damage gives Abraxas another opportunity to summon."],
+    callout: "A normal ranged kill lets Ahriman use Doombolt again.",
   },
   {
-    characterId: "worldKharn", heading: "Khârn", role: "Premium melee damage and priority-target deletion.",
-    paragraphs: ["Khârn can remove dangerous Aeldari quickly on unrestricted stages, but he does not heal, shield, summon, or add Psychic triggers to the Abraxas engine.", "Bring an existing high-rank Khârn when raw damage solves the map. Campaign progress alone does not justify his cost, and he cannot help at Elite 38."],
-    callout: "Exceptional damage when already built; unnecessary as a campaign-specific investment.",
+    characterId: "worldKharn", heading: "Khârn", role: "Melee attacks for an exposed flank",
+    paragraphs: ["His active can finish several nearby enemies. After his first kill, he can strike an ally on a later turn if no enemy is in reach."],
+    callout: "Leave him out if that risk keeps costing a medal.",
   },
 ];
 
 export const difficultStageGroups = [
   {
-    id: "difficult-normal-stages", modeId: "normal", title: "Normal", stages: [
-      { number: 67, title: "Final Required-Trio Gate", why: "The last Normal trio-only restriction removes Rotbone and Archimatos, exposing any required hero that has been carried through open stages.", strategy: ["Open enough hexes for Abraxas before using Malefic Maelstrom.", "Preserve an enemy in Yazaghor's range for Sorcerous Facade.", "Use Toth to cover the most dangerous approach.", "Hide the weakest required hero once summons control the board."], closing: "Use this stage—not a support-carried boss fight—to judge whether the Normal trio is durable enough." },
-      { number: 75, title: "Maugan Ra", why: "The Normal finale restores support slots, but the boss and surrounding Aeldari can still remove an exposed required hero and cost the final medal.", strategy: ["Bring Rotbone for survival or Archimatos for offensive summon pressure.", "Remove Warlock support before committing to Maugan Ra.", "Use summons to absorb attacks and restrict Battle Focus movement.", "Protect the lowest-rank required hero during cleanup."], closing: "Complete Normal for Maugan Ra shard access and the efficient Mirror farming map; do not overbuild the trio for this open-deployment fight." },
+    id: "difficult-normal-stages",
+    modeId: "normal",
+    title: "Normal",
+    stages: [
+      {
+        number: 67,
+        title: "Practise with just the trio",
+        why: "Four Guardians can scatter after an attack. A Warlock keeps nearby Guardians from fleeing.",
+        strategy: [
+          "Pick a first summon spot beside a Guardian. Leave a second spot open near the Warlock.",
+          "Swap Abraxas with Yazaghor and save Toth’s normal ranged attack for after the move. Keep Toth adjacent to Abraxas.",
+        ],
+        closing: "Check whether a Screamer appears at the second spot before you spend more badges.",
+      },
+      {
+        number: 75,
+        title: "Getting past Maugan Ra",
+        why: "Maugan Ra covers three hexes with Overwatch. Four Harlequins can reach your first summon spot while you handle him.",
+        strategy: [
+          "Check his range before moving Yazaghor. Let the nearest Harlequin come to a position where the Pink Horror can attack.",
+          "Keep a second attack for a Harlequin that blocks. Close on Maugan Ra once you can get past his shot safely.",
+        ],
+        closing: "Take Rotbone if you keep losing one hero. If everyone survives, Archimatos can help finish the Warlocks.",
+      },
     ],
   },
   {
-    id: "difficult-elite-stages", modeId: "elite", title: "Elite", stages: [
-      { number: 11, title: "Required Trio Returns", why: "Support slots disappear after early Elite stages have encouraged reliance on the wider Chaos roster.", strategy: ["Recheck equipment on Yazaghor and Toth before adding a full rank.", "Build the turn around Abraxas's open summon hexes.", "Let Toth absorb the first qualifying attack.", "Preserve Sorcerous Facade until it creates a safer second summon position."], closing: "This is the first reminder that optional Chaos heroes cannot set the final investment floor." },
-      { number: 17, title: "Mid-Elite Trio Check", why: "A second restricted wall tests whether Abraxas's summon quality and the other two heroes' survival have kept pace with Elite damage.", strategy: ["Use one Doom-style focus target rather than spreading Psychic damage without purpose.", "Keep Yazaghor out of the easiest direct attack route after the swap.", "Use Toth's suppression on an Overwatch threat when available.", "Treat every enemy attack redirected into a summon as successful medal protection."], closing: "Raise Abraxas first; add Toth or Yazaghor investment only when survival is the actual failure." },
-      { number: 28, title: "Late Required-Trio Wall", why: "Elite 28 is the last restricted checkpoint before the final chapter and exposes support-heavy rosters that have postponed the required trio.", strategy: ["Enter with strong defensive equipment on the hero the AI targets first.", "Do not crowd Abraxas before Malefic Maelstrom.", "Save Yazaghor's swap until the second position has useful adjacent spaces.", "Avoid lining heroes up for Wraithcannon splash."], closing: "Clearing 28 is a better readiness signal for Elite 38 than success on an unrestricted stage." },
-      { number: 38, title: "The Required-Core Benchmark", why: "Elite 38 allows only Yazaghor, Abraxas, and Toth. Rotbone, Archimatos, Volk, and every other modern support shortcut disappear against a seven-enemy fight.", strategy: ["Maximize usable adjacent hexes before activating Malefic Maelstrom.", "Keep an enemy in Yazaghor's range so Sorcerous Facade remains available.", "Use the swap to move Abraxas into a second open summon cluster.", "Let Toth cover the line most dangerous to Yazaghor and suppress Overwatch where possible.", "Avoid exposing the trio in lines that amplify Wraithcannon damage."], closing: "No exact universal active-level breakpoint is proven. Higher Malefic Maelstrom levels steadily improve summon survival and damage; execution and equipment still matter." },
-      { number: 40, title: "Maugan Ra", why: "Support slots return for the final boss, turning the finale back into a broader Chaos roster test after Elite 38 established the required-trio floor.", strategy: ["Bring Rotbone for medal reliability and Archimatos when additional psychic summons solve the opening.", "Use Volk if Wraithguard Overwatch is the central problem.", "Focus the Warlock-supported threat system before collapsing on Maugan Ra.", "Move damaged required heroes out of danger during cleanup."], closing: "Elite 40 justifies broader account investments; it should not be used to overstate what Toth or Yazaghor needed at Elite 38." },
+    id: "difficult-elite-stages",
+    modeId: "elite",
+    title: "Elite",
+    stages: [
+      {
+        number: 1,
+        title: "A safe place to test the swap",
+        why: "Two Warlocks protect four Guardians and you can field only the trio.",
+        strategy: [
+          "Choose the Guardian nearest a Warlock. Watch where it steps after the first attack before you move Yazaghor.",
+          "Move Toth off a safe hex and keep that hex empty. Take his shot beside Abraxas after the swap.",
+        ],
+        closing: "If Guardians keep escaping your summons, aim the second group at a Warlock.",
+      },
+      {
+        number: 11,
+        title: "The Wraithguard’s second target",
+        why: "A Wraithguard’s ranged attack can hit the hero directly behind its target too.",
+        strategy: [
+          "Check its two-hex Overwatch range. Move the vulnerable heroes to the side of Toth, outside the line of fire.",
+          "If War Construct is active, avoid shooting it or an adjacent ally from within reach until a friendly unit engages it in melee.",
+        ],
+        closing: "Once it is tied up, clear the Warlock so the Guardians can flee.",
+      },
+      {
+        number: 17,
+        title: "Two Harlequins on the approach",
+        why: "Both Harlequins can move four hexes. A block can pull one closer than you planned.",
+        strategy: [
+          "Select each one to check how far it can move. Choose an initial position for Abraxas that will be safe for Yazaghor after the swap.",
+          "Keep an attack in reserve if the first Harlequin blocks. Put the new summons between the second and your trio.",
+        ],
+        closing: "A surviving Yazaghor is worth more than one extra attack on a Guardian.",
+      },
+      {
+        number: 28,
+        title: "A Warlock behind two Harlequins",
+        why: "The Warlock can Reveal an enemy that has killed an Aeldari, making further attacks more dangerous.",
+        strategy: [
+          "Give the closest Harlequin to your first summons. Leave Toth a safe hex to move from.",
+          "Try to put the second group beside the Warlock. If a hero is Revealed, move them out of the Guardians’ reach.",
+        ],
+        closing: "A safer second landing can save the third medal without a rank upgrade.",
+      },
+      {
+        number: 38,
+        title: "Three heroes and a second wave",
+        why: "One Wraithguard can stop Yazaghor before he swaps. Two Harlequins threaten the hex he will swap into.",
+        strategy: [
+          "Check both landing spots. Stay out of the Wraithguard’s two-hex Overwatch and avoid lining up two heroes in its shot.",
+          "Cast Malefic Maelstrom, then swap with Yazaghor. His attack happens before the move. At the new spot, leave a free adjacent hex and have Toth fire a normal ranged shot beside Abraxas.",
+          "The bonus Psychic hit from Infernal Pacts can bring in the next Screamer. The missile active cannot do this.",
+        ],
+        closing: "Gold I Abraxas has cleared this battle. Before chasing Gold II, check whether his summons actually land and survive.",
+      },
+      {
+        number: 39,
+        title: "Four heroes against four Harlequins",
+        why: "You gain one support slot. The Wraithguard is gone, but there are twice as many Harlequins and two Warlocks.",
+        strategy: [
+          "Take Rotbone first for the third medal. Keep him beside the hero in danger and away from the other pair to limit chained hits.",
+          "Without Rotbone, try Angrax to guard the approach. If survival is already fine, take Archimatos and save his Psychic attack for after the swap.",
+        ],
+        closing: "You only need one support here. Choose the next upgrade based on who still falls.",
+      },
+      {
+        number: 40,
+        title: "Five heroes against Maugan Ra",
+        why: "The Wraithguard returns. Maugan Ra covers three hexes and can hit neighbours of his target. Three Warlocks back them up.",
+        strategy: [
+          "Take both Rotbone and Archimatos if available. Keep Rotbone beside the vulnerable hero and put the rest outside the same firing line.",
+          "Use a safer flank for the first summon. Check both Overwatch ranges before moving Yazaghor. Save Archimatos’s Psychic attack for the second spot.",
+          "If you need another shooter, Volk can reach the Wraithguard from three hexes when Maugan Ra cannot cover that tile.",
+        ],
+        closing: "Keep all five alive to raid for Maugan Ra shards.",
+      },
     ],
   },
 ];
 
 export const bossContent = [
-  { characterId: "eldarRanger", heading: "Calandis", appearances: ["Normal 15", "Elite 8"], paragraphs: ["Control Calandis's long firing lane with summons and terrain before exposing Yazaghor.", "Use Toth to absorb the dangerous opening and collapse once her escape space is restricted."] },
-  { characterId: "eldarAutarch", heading: "Aethana", appearances: ["Normal 30", "Elite 16"], paragraphs: ["Aethana's mobility can reach fragile required heroes and strengthen nearby Aeldari.", "Screen her approach with summons and avoid swapping Yazaghor into an unsupported kill route."] },
-  { characterId: "eldarFarseer", heading: "Eldryon", appearances: ["Normal 45", "Elite 24"], paragraphs: ["Eldryon's Psychic damage and amplification reward removing nearby attackers before they can focus a required hero.", "Use summon bodies to disrupt the formation, then commit to Eldryon once the most dangerous attack lanes are controlled."] },
-  { characterId: "eldarJainZar", heading: "Jain Zar", appearances: ["Normal 60", "Elite 32"], paragraphs: ["Jain Zar crosses Overwatch safely and punishes exposed clusters at close range.", "Spread the required heroes, screen her with summons, and use Rotbone adjacency when support slots are available."] },
-  { characterId: "eldarMauganRa", heading: "Maugan Ra", appearances: ["Normal 75", "Elite 40"], paragraphs: ["Maugan Ra is an open-deployment boss, so use the strongest justified Chaos support roster rather than adding unnecessary required-hero ranks.", "Control Wraithguard and Warlock support first, then focus the boss while damaged required heroes withdraw from the easiest firing lanes."] },
+  {
+    characterId: "eldarRanger",
+    heading: "Calandis",
+    appearances: ["Normal 15", "Elite 8"],
+    paragraphs: [
+      "She can shoot from three hexes and strike back before the first normal melee attack. Try Psychic damage or a summon before sending in Yazaghor.",
+      "Elite adds a Wraithguard. Check where its shorter Overwatch range overlaps hers.",
+    ],
+  },
+  {
+    characterId: "eldarAutarch",
+    heading: "Aethana",
+    appearances: ["Normal 30", "Elite 16"],
+    paragraphs: [
+      "She can fly five hexes and hit a line of enemies. Avoid leaving the trio in a row.",
+      "Her allies deal more damage within two hexes of her. Pull a Harlequin away in Normal or separate a Wraithguard in Elite.",
+    ],
+  },
+  {
+    characterId: "eldarFarseer",
+    heading: "Eldryon",
+    appearances: ["Normal 45", "Elite 24"],
+    paragraphs: [
+      "Count two hexes from Eldryon. Heroes on that ring take extra damage from his allies. Step off it before ending the turn.",
+      "Both versions have three Harlequins. In Elite, check the two Wraithguards before stepping forward.",
+    ],
+  },
+  {
+    characterId: "eldarJainZar",
+    heading: "Jain Zar",
+    appearances: ["Normal 60", "Elite 32"],
+    paragraphs: [
+      "She weakens melee attacks from adjacent enemies and can chain her active through a connected group. Attack from range and keep your heroes separated.",
+      "Let the summons occupy her while you clear the four Harlequins. In Elite, leave Yazaghor a path outside the two Wraithguards’ fire.",
+    ],
+  },
+  {
+    characterId: "eldarMauganRa",
+    heading: "Maugan Ra",
+    appearances: ["Normal 75", "Elite 40"],
+    paragraphs: [
+      "His ranged attacks are stronger when he stays put. Approach outside his three-hex Overwatch and close once he has fired.",
+      "On Elite, check the Wraithguard separately. Keep your heroes staggered so one shot cannot hit two of them.",
+    ],
+  },
 ];

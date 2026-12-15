@@ -57,7 +57,7 @@ export const campaignHeroProfileGroups: Record<string, HeroProfileGroup[]> = {
   'indomitus-mirror': campaignGroups(indomitusMirror.requiredHeroContent, [supports(indomitusMirror.supportingHeroes)]),
   'fall-of-cadia': campaignGroups(fallOfCadia.requiredHeroContent, [supports(fallOfCadia.primarySupportingHeroes), supports(fallOfCadia.otherSupportingHeroes, 'Other options')]),
   'fall-of-cadia-mirror': campaignGroups(fallOfCadiaMirror.requiredHeroContent, [supports([fallOfCadiaMirror.bestSupportingHero]), ...fallOfCadiaMirror.supportingHeroGroups]),
-  octarius: campaignGroups(octarius.requiredHeroContent, [supports([octarius.bestSupportingHero]), supports([octarius.optionalSupportingHero], 'Optional')]),
+  octarius: campaignGroups(octarius.requiredHeroContent, [supports([octarius.bestSupportingHero]), supports([octarius.optionalSupportingHero, octarius.zapspitta], 'Optional')]),
   'octarius-mirror': campaignGroups(octariusMirror.requiredHeroContent, [supports([octariusMirror.bestSupportingHero]), ...octariusMirror.supportingHeroGroups]),
   // These overviews also give an explicit investment order for the two non-carry heroes.
   'saim-hann': campaignGroups(saimHann.requiredHeroContent, [supports(saimHann.supportingHeroes)], ['eldarFarseer', 'eldarAutarch', 'eldarRanger']),

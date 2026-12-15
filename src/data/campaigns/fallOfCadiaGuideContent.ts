@@ -28,128 +28,261 @@ const targetsFor = (terminusName: string) => {
 
 export const overviewContent = {
   timing: {
+    callout: "Start with Angrax, Archimatos and Haarken. Aim for Thaddeus Noble on Normal 45.",
     paragraphs: [
-      "Fall of Cadia becomes a strong early priority once Angrax, Archimatos, and Haarken are unlocked. It opens Chaos upgrade nodes, the three heroes required for Fall of Cadia Mirror, and one of the game’s best mission-farming stages.",
-      "Advance through Normal even when a battle awards only one or two medals. Boss nodes for Kut, Sibyll, Thaddeus, Celestine, and Creed are more valuable than forcing every third medal as soon as it becomes available.",
-      "Return for all 225 Normal medals when Elite farming becomes the next useful account goal. Test Elite immediately after it unlocks, then stop at an efficient material or shard breakpoint if full completion would demand excessive campaign-only investment.",
+      "Open the first three boss farms if you want Fall of Cadia Mirror. Normal 15 drops Kut Skoden, 30 drops Sibyll Devine and 45 drops Thaddeus Noble.",
+      "Already past 45? Try Normal 60 before you spend more. Celestine rewards keeping the team together for a counterattack.",
     ],
-    callout: "Clear first. Medal later. Invest when the next farming node or campaign unlock justifies the cost.",
   },
   progression: {
-    introduction: "Use Fall of Cadia as an account-building loop rather than a single uninterrupted project.",
+    callout: "Read the rank badge before you spend an XP book.",
+    introduction: "Suppose Haarken dies on the way to a Lascannon Team.",
     steps: [
-      "Unlock Angrax, Archimatos, and Haarken through normal progression.",
-      "Push Normal and open useful Chaos material and boss-shard nodes.",
-      "Build the Required Carry first: Angrax, then Archimatos, then Haarken.",
-      "Add Abraxas for offensive summon pressure and Rotbone for medal protection.",
-      "Return for all 225 medals when Elite becomes a useful objective.",
-      "Attempt Elite immediately and farm the efficient nodes you can reach.",
-      "Strengthen the required trio for restricted three-character stages.",
-      "Pursue all 120 Elite medals only when the late nodes justify the investment. Recommended Investment targets are practical, repeatable goals—not minimum clears that may require perfect crits, blocks, enemy movement, or repeated restarts.",
+      "Check his gear rank. Iron I and Gold I are different ranks. His XP level and stars are separate.",
+      "Try another route. Let Angrax take a single Overwatch shot before Haarken flies in.",
+      "If Haarken still dies to one hit, move a defensive item onto him and work on his next health upgrade. The Normal plan aims for Bronze III on Haarken.",
     ],
     paragraphs: [
-      "Fall of Cadia 40 is unusually valuable for kill, damage, ability, and Angrax-passive missions because its Vox-Casters can continually call Guardsmen.",
-      "Restricted Elite stages prevent optional carries from replacing investment in the Black Legion trio. Abraxas and Rotbone are the best general open-stage pair, but Angrax, Archimatos, and Haarken still need enough durability to survive on their own.",
+      "Stop when he can finish an exposed target and survive the reply. Keep the next Chaos badges for Archimatos’s Bloodletters if they are failing to finish a gun crew.",
     ],
-    callout: "Required Carry: Angrax & Archimatos. True MVP: Abraxas, if available.",
   },
   normalInvestment: investmentRows.map((row) => ({ characterId: row.characterId, rankId: row.normal.rankId, abilityIconName: row.abilityIconName, active: row.normal.active, passive: row.normal.passive })),
   eliteInvestment: investmentRows.map((row) => ({ characterId: row.characterId, rankId: row.elite.rankId, abilityIconName: row.abilityIconName, active: row.elite.active, passive: row.elite.passive })),
   strategyTips: [
-    ["Let Angrax Take First Contact", "Inspect ranges and elevation before starting. Keep Archimatos outside clean mortar and lascannon attacks, put Angrax on the dangerous approach, and save Haarken’s mobility for a priority backliner."],
-    ["Force Heavy Weapons to Move", "Stationary lascannons are most dangerous. Engage them, block their preferred firing hex with a summon, or deny elevation before trading damage with ordinary Guardsmen."],
-    ["Use Summons as Geometry", "Bloodletters and Screamers should engage a priority target, absorb attacks, block routes, or occupy high ground. Their deaths do not reduce the campaign medal rating."],
-    ["Protect the Weak Link", "The AI often prefers an available kill. A tank or summon must block the route, occupy the firing hex, or offer an attractive alternative—not merely stand closer."],
-    ["Keep Rotbone Adjacent", "Rotbone’s resurrection requires adjacency when lethal damage is received. Place him beside the hero most likely to die while avoiding clustered area damage and Valkyrie markers."],
-    ["Use Haarken After Contact", "Let tanks and summons absorb the opening, then send Haarken to finish a weakened mortar, lascannon, Vox-Caster, or boss. Do not use him as the primary tank."],
-    ["Diagnose Before Upgrading", "A one-shot suggests rank or defensive gear; weak summons suggest ability levels; attrition suggests Rotbone or positioning; an unreachable mortar suggests mobility or target-order problems."],
+    ["Cross one firing line at a time", "A Lascannon Team can cover four hexes. Check every gun before you move. A single Angrax can soak one shot much more safely than three."],
+    ["Watch the red smoke", "A Vox-caster marks a hex for an air strike one round later. Move off it and clear its neighbours too. Two nearby hexes get hit."],
+    ["Pick the right summon", "A ranged kill by Archimatos leaves a Blue Horror. A melee kill leaves a Bloodletter. Both give the next Guardsman another target."],
   ] as Array<[string, string]>,
 };
 
 export const requiredHeroContent: HeroGuide[] = [
   {
     heading: "Angrax",
-    role: "Terminator tank, deep-strike controller, and reaction attacker.",
+    role: "First contact with a gun crew",
     ...targetsFor("Angrax"),
-    paragraphs: [
-      "Angrax is the Required Carry and the best long-term investment among the required trio. Terminator Armour blunts the first qualifying attack each turn, while Hateful Assault punishes adjacent enemies that move away and excels beside reinforcement or wave-entry hexes.",
-      "Use him to force lascannons to move, occupy dangerous elevation, and draw attacks away from Archimatos. His post-2025 damage improvements make him a real contributor rather than only a shield.",
-      "Prioritize rank and defensive equipment. His passive has the strongest long-term badge value, especially for Onslaught, Survival, Legendary Events, and other wave modes.",
-    ],
-    callout: "Required Carry: make Angrax the target the enemy wants to attack.",
+    paragraphs: ["Terminator Armour softens the first ordinary attack each turn. Walk into melee if you can. Deep Strike can land on a free hex away from enemies, never directly beside the crew."],
+    callout: "Place him by a busy route. His passive hits enemies moving away from an adjacent hex.",
     featured: true,
   },
   {
     heading: "Archimatos",
-    role: "Ranged psyker, summoner, and board-control specialist.",
+    role: "Summons and Psychic damage",
     ...targetsFor("Archi"),
-    paragraphs: [
-      "Archimatos’s Bloodletters create damage, absorb attacks, restrict movement, occupy elevation, and engage heavy weapons. His Psychic damage also extends Abraxas summon chains.",
-      "Place summons where they change targeting or movement. Low-level Bloodletters can disappear before contributing, so the active is the main campaign badge priority even though Archimatos’s own defensive gear remains essential.",
-      "Silver I is a practical Normal target and Gold I is the initial Elite target. Protect him from concentrated mortar and lascannon fire; he remains an attractive AI target despite his rework.",
-    ],
-    callout: "Archimatos summons: level the active and leave room for useful Bloodletter placements.",
+    paragraphs: ["Use Daemonic Incursion on a tough target with several free neighbouring hexes. The Bloodletters stop arriving when the enemy dies, space runs out or the ability reaches its limit."],
+    callout: "Give him the last hit on a wounded Guardsman to leave a summon behind.",
   },
   {
     heading: "Haarken Worldclaimer",
-    role: "Mobile melee finisher and kill-based damage snowball.",
+    role: "Flying finisher",
     ...targetsFor("Haarken"),
-    paragraphs: [
-      "Haarken’s mobility lets him reach lascannons, mortars, Vox-Casters, and weakened backliners that the other required heroes cannot. Feed him safe finishing attacks so Head-Claimer can build momentum.",
-      "Do not overextend him on turn one. He remains less durable than Angrax and performs poorly when sent alone into full-health Elite enemies.",
-      "He is third in required-character investment priority. Build enough rank and defensive equipment to survive restricted stages, then raise him further only when those stages or a broader roster role demand it.",
-    ],
-    callout: "Haarken finishes: keep him safe through the opening exchange, then send him after the real threat.",
+    paragraphs: ["A kill increases his damage for the rest of the battle. Start with a weakened Guardsman once the guns covering it have fired."],
+    callout: "Line up two enemies for his active when you can. Nearby Guardsmen may flee.",
   },
 ];
 
 export const primarySupportingHeroes: HeroGuide[] = [
   {
-    characterId: "thousInfernalMaster", heading: "Abrax", role: "Best Support, offensive summon engine, and board control.", featured: true,
-    paragraphs: ["Abraxas is the Best Support for unrestricted stages. Psychic damage from Archimatos and Abraxas can rapidly fill the field with Screamers that absorb attacks, block routes, and overwhelm priority targets.", "Give his active open adjacent hexes; narrow corridors sharply reduce its ceiling. Silver I–II is useful for Normal, while Gold I–II with an active around 35 or higher is the practical Elite target.", "The investment compounds because Abraxas is required for Saim-Hann Mirror and remains valuable in psychic teams, Tournament Arena, Guild War, and events."],
-    callout: "Best Support: build Abraxas first for unrestricted-stage offense and board control.",
+    characterId: "thousInfernalMaster", heading: "Abraxas", role: "Summons over a wide area", featured: true,
+    paragraphs: ["Place him where the Pink Horror has a target. Follow Malefic Maelstrom with a Psychic attack from Archimatos while Abraxas still has free adjacent hexes."],
+    callout: "Bring him if the guns are safe to cross but the reinforcements keep piling up.",
   },
   {
-    characterId: "deathRotbone", heading: "Rotbone", role: "Chaos healer, resurrection support, and medal protector.", featured: true,
-    paragraphs: ["Rotbone has the greatest effect on three-medal reliability. Keep him adjacent to Archimatos or Haarken when a lethal hit is likely so his passive can revive them.", "Silver I is already useful in Normal. For Elite, Gold I–II with the passive near 35 is an excellent target; health and armor help him remain present to heal and resurrect the team.", "He is also one of the best Chaos investments for Legendary Events, Survival, Onslaught, and Guild War."],
-    callout: "Best survival support: use Rotbone when the problem is keeping three medals, not dealing damage.",
+    characterId: "deathRotbone", heading: "Rotbone", role: "A chance to rescue the third medal", featured: true,
+    paragraphs: ["Keep him beside a vulnerable Chaos ally. He can revive one adjacent non-mechanical Chaos ally per turn with a 75% chance, even after Overkill."],
+    callout: "A flying Haarken can easily leave that protection behind.",
   },
 ];
 
 export const otherSupportingHeroes: HeroGuide[] = [
-  { characterId: "thousTzaangor", heading: "Yazaghor", role: "Abraxas-combo enabler and psyker repositioner.", paragraphs: ["Yazaghor can switch positions with a friendly psyker and add Psychic damage, expanding Abraxas summon sequences on maps with safe spacing.", "Bronze to Silver investment can enable the combo. Abraxas already works alone, so do not force Yazaghor onto a map where repositioning exposes the required trio."], callout: "A high-ceiling Abraxas partner, not a campaign requirement." },
-  { characterId: "thousTerminator", heading: "Toth", role: "Self-sustaining Terminator tank and ranged controller.", paragraphs: ["Toth can absorb the first lascannon attack and add a durable body without relying on summons. Silver I is useful for Normal and Gold I is a sensible Elite target.", "He is required for Saim-Hann Mirror, so campaign investment can serve two progression paths."], callout: "A durable cross-campaign investment when another tank is needed." },
-  { characterId: "deathBlightlord", heading: "Maladus", role: "Durable attrition tank with multi-target damage.", paragraphs: ["Maladus is slow but extremely durable, applies Battle Fatigue pressure, and pairs exceptionally well with Rotbone. Silver I is enough for Normal support; Gold I is appropriate for Elite.", "Choose him when raw durability and a stable front line matter more than mobility."], callout: "The accessible attrition choice, especially beside Rotbone." },
-  { characterId: "blackObliterator", heading: "Volk", role: "Ranged damage, Suppression, and clustered-enemy clearing.", paragraphs: ["Volk’s 2025 rework substantially improved his health and armor and added Heavy Weapon, making older glass-cannon advice obsolete.", "Use him around Silver I–II in Normal or Gold I in Elite when ranged control is needed, but he remains more situational than Abraxas or Rotbone."], callout: "A legitimate post-rework ranged option when you already value his wider roster role." },
-  { characterId: "blackAbaddon", heading: "Abaddon", role: "Terminator tank and Chaos buffer.", paragraphs: ["Abaddon’s rework made him a credible frontliner whose buffs can improve Chaos allies and summon-heavy turns. Silver I–II can help Normal; Gold I is the Elite target when already owned.", "Do not unlock or build him solely for Fall of Cadia, but older advice dismissing him is now outdated."], callout: "Useful after his rework, though still a broader-roster choice rather than a campaign necessity." },
-  { characterId: "worldKharn", heading: "Khârn", role: "Premium melee damage carry and priority-target remover.", paragraphs: ["Khârn can delete lascannons, bosses, and clustered threats, but his mechanics demand careful ally positioning and his investment cost is excessive for a beginner campaign project.", "Use an existing Gold-or-higher build when Khârn is already a competitive-roster priority."], callout: "Exceptional damage for an established roster; unnecessary as a campaign-specific build." },
+  { characterId: "thousTzaangor", heading: "Yazaghor", role: "Reposition a Psyker", paragraphs: ["Give Yazaghor a target, then swap with a Psyker who needs a better angle. Check the hex the Psyker will leave for him."], callout: "Save the move for a position outside fresh Overwatch." },
+  { characterId: "thousTerminator", heading: "Toth", role: "Suppress a distant gun crew", paragraphs: ["Use a normal ranged attack to suppress a gun within two hexes. Stand beside Abraxas for the extra Psychic hit if you are running both."], callout: "Leave Toth’s previous hex free for his time ghost." },
+  { characterId: "deathBlightlord", heading: "Maladus", role: "Clear a knot of Guardsmen", paragraphs: ["When he finishes an enemy, spare damage can carry to another enemy touching both him and the first target."], callout: "Start with the weakest enemy in a tight group." },
+  { characterId: "blackObliterator", heading: "Volk", role: "Suppression from three hexes", paragraphs: ["A Lascannon Team outranges him by one hex. Avoid crossing its firing line until it has spent its shot."], callout: "Once in position, let him stand still for stronger ranged attacks." },
+  { characterId: "blackAbaddon", heading: "Abaddon", role: "Support for a close formation", paragraphs: ["Keep allies within two hexes for extra damage. His attacks build that bonus, so have him act early when the shot is safe."], callout: "Break formation if a Vox-caster marks the ground under you." },
+  { characterId: "worldKharn", heading: "Khârn", role: "Clear several enemies in reach", paragraphs: ["His active can move on to other nearby enemies after a kill. On later turns he may attack an ally if no enemy is close enough."], callout: "Use a different support if the fight ends with your heroes gathered around him." },
 ];
 
 export const difficultStageGroups = [
   {
-    id: "difficult-normal-stages", modeId: "normal", title: "Normal", stages: [
-      { number: 26, title: "Required-Trio Check", why: "Limited supporting slots expose weak required heroes and unstable Battle Fatigue outcomes.", strategy: ["Protect Archimatos from the opening attack.", "Let Angrax absorb the first high-value hit.", "Use Haarken only after a safe finishing target appears.", "Restart when flee behavior produces an unrecoverable opening."], closing: "Bronze clears are challenge minima; consistent progress depends on summon levels, defensive gear, and careful deployment." },
-      { number: 45, title: "Thaddeus Noble", why: "Mortar pressure reaches protected backliners while lascannons punish an exposed opening.", strategy: ["Advance or deep strike Angrax toward the central threat.", "Use Bloodletters to absorb fire and engage heavy weapons.", "Send Haarken toward reachable artillery rather than directly at Thaddeus.", "Do not leave a stationary lascannon on elevation."], closing: "Remove the firing lanes before committing to the boss." },
-      { number: 60, title: "Celestine", why: "Celestine’s durability and Geminae create misleading burst opportunities.", strategy: ["Control the escorts before committing every active.", "Preserve summons or burst for the decisive Celestine turn.", "Avoid clustering where supporting fire can reach several heroes.", "Keep the weakest required hero outside the easiest kill route."], closing: "Treat Celestine as a sequence, not a single burst target." },
-      { number: 61, title: "Mandatory Survival", why: "Premium supports cannot compensate when an underbuilt Haarken or Archimatos is exposed.", strategy: ["Move the best defensive gear to the vulnerable hero.", "Use Angrax to draw the first attack.", "Accept a slower clear rather than exposing Haarken.", "Use summons to block attacks instead of maximizing damage."], closing: "This stage checks the required roster, not the strength of optional supports." },
-      { number: 69, title: "Mandatory Survival", why: "Another restricted deployment makes weak required heroes the AI’s easiest targets.", strategy: ["Deploy for safe attack routes rather than opening damage.", "Force heavy weapons to move before exposing Archimatos.", "Preserve Haarken for cleanup.", "Hide damaged heroes during the final turns."], closing: "Survival and target control matter more than finishing quickly." },
-      { number: 75, title: "Creed", why: "Vox reinforcements, heavy weapons, and the boss create competing priorities while every hero must survive.", strategy: ["Establish a safe side of the map.", "Remove lascannons and Vox-Casters that threaten the backline.", "Use summons to isolate firing lanes.", "Collapse on Creed only after the crossfire is controlled."], closing: "Do not chase Creed through an active firing lane." },
+    id: "difficult-normal-stages",
+    modeId: "normal",
+    title: "Normal",
+    stages: [
+      {
+        number: 26,
+        title: "Five guns and three Vox-casters",
+        why: "Only the required trio can enter. A straight flight at a Vox-caster can trigger several Lascannon Teams.",
+        strategy: [
+          "Pick the side covered by the fewest guns. Let Angrax take one shot, then check which crews still have Overwatch.",
+          "Use a ranged kill from Archimatos to put a Blue Horror up front. Send Haarken after an exposed Vox-caster when the path is safe.",
+        ],
+        closing: "With three medals you can raid for Metal Joints.",
+      },
+      {
+        number: 45,
+        title: "Reach Thaddeus Noble",
+        why: "Two Lascannon Teams cover the ground while Thaddeus can hit anywhere with his barrage.",
+        strategy: [
+          "Spread out before he fires. Close on one gun crew, then check the second line before moving Haarken.",
+          "Use Bloodletters on Thaddeus if they have room. Keep an eye on the Vox-caster’s red smoke.",
+        ],
+        closing: "Three medals open the Thaddeus shard farm for Fall of Cadia Mirror.",
+      },
+      {
+        number: 60,
+        title: "Get past Celestine’s guards",
+        why: "After the opening round she can jump to a hero with a free neighbouring hex. Her Geminae can intercept attacks twice.",
+        strategy: [
+          "Use the first turn to deal with a gun crew. Leave your vulnerable hero somewhere the rest of the team can reach.",
+          "Once she lands, check for a Gemina before spending your strongest attack. Occupy open spaces beside Celestine with summons if possible.",
+        ],
+        closing: "If she keeps picking off Haarken, change his landing hex before spending more on his rank.",
+      },
+      {
+        number: 61,
+        title: "No support after Celestine",
+        why: "The trio faces a single Lascannon Team and two enemies calling in Guardsmen.",
+        strategy: [
+          "Reach or draw fire from the gun with Angrax. Leave Archimatos in range of a wounded Guardsman for a summon.",
+          "Use Haarken to finish a Vox-caster. Check the marked hexes before ending beside the next one.",
+        ],
+        closing: "If a fourth hero carried 60, this is the place to test the trio’s defence.",
+      },
+      {
+        number: 69,
+        title: "Three air strikes to watch",
+        why: "Three Vox-casters can keep adding Guardsmen and marking the ground while two guns cover your advance.",
+        strategy: [
+          "Pick a gun that only one hero has to approach. Finish it with Bloodletters if there is room.",
+          "Clear the first Vox-caster as soon as Haarken can reach it. Give marked positions a full hex of space.",
+        ],
+        closing: "Keep the trio alive to raid for Bionic Eyes.",
+      },
+      {
+        number: 75,
+        title: "Break Creed’s escort",
+        why: "Creed can activate Guardsmen around him and Kell can take his place when attacked.",
+        strategy: [
+          "Stop the two Vox-casters from adding to the seven starting Guardsmen. Watch both Lascannon Teams before moving Haarken.",
+          "Use a smaller attack to bring out Kell. Finish him or separate the pair before committing your strongest attacks to Creed.",
+        ],
+        closing: "Complete any missing Normal medals to open Elite.",
+      },
     ],
   },
   {
-    id: "difficult-elite-stages", modeId: "elite", title: "Elite", stages: [
-      { number: 26, title: "Required Trio Only", why: "The restriction removes both Rotbone’s healing and Abraxas’s summon carry.", strategy: ["Enter with Gold I Archimatos and Angrax and Haarken near Gold I.", "Use Bloodletters to create the missing fourth and fifth bodies.", "Protect Haarken until a safe finisher opens.", "Restart an opening that exposes Archimatos to lethal fire."], closing: "Optional heroes cannot solve this stage; invest in the required trio and Archimatos’s active." },
-      { number: 33, title: "Final-Chapter Stat Check", why: "A final-chapter stat spike combines with another three-character restriction.", strategy: ["Treat Gold I as a challenge baseline, not a guaranteed clear.", "Move the best defensive equipment onto the likely target.", "Use Angrax to deny elevation and firing lanes.", "Restart if the opening mortar or lascannon attack creates an unrecoverable death."], closing: "Gold II Archimatos and Angrax make the stage much less dependent on a favorable opening." },
-      { number: 35, title: "Competing Firing Lanes", why: "Dense late-Elite threats often make this one of the final missing-medal stages.", strategy: ["Use Abraxas and Rotbone as the safest general pairing.", "Place Abraxas where several summon hexes remain free.", "Keep Rotbone adjacent to the hero at one-shot risk.", "Without Abraxas, use Maladus or Toth to block approaches while Bloodletters absorb attacks."], closing: "Control both damage and survival; an extra weak support only gives the AI an easier kill." },
-      { number: 40, title: "Creed", why: "The final boss combines mortars, lascannons, reinforcements, and intense survival pressure.", strategy: ["Lure or engage the lascannon before committing to Creed.", "Use Haarken to reach mortars after the opening exchange.", "Isolate Creed with summons and a durable frontliner.", "Preserve Rotbone adjacency and keep Archimatos from becoming the easiest target."], closing: "Remove the crossfire, isolate Creed, and finish with the required trio protected." },
+    id: "difficult-elite-stages",
+    modeId: "elite",
+    title: "Elite",
+    stages: [
+      {
+        number: 23,
+        title: "One support for three guns",
+        why: "Three Lascannon Teams overlap and two Vox-casters add reinforcements. Only one more hero fits.",
+        strategy: [
+          "Take Rotbone if the third medal keeps slipping away. Try Abraxas if the team lives but struggles with Guardsmen.",
+          "Approach from one side with Angrax. Use a normal move to reach a gun or land short with Deep Strike. Recheck every gun before Haarken flies.",
+        ],
+        closing: "If a single shot still kills Haarken after a gear swap, upgrade his defence. Elite 24 is the next Thaddeus farm.",
+      },
+      {
+        number: 26,
+        title: "The trio against reinforcements",
+        why: "No Lascannon Teams here. Two Vox-casters can turn five starting Guardsmen into a crowd.",
+        strategy: [
+          "Use Haarken’s active on a line near the Guardsmen to test their Battle Fatigue.",
+          "Put Angrax beside the route from the edge. Give Archimatos a finishing shot on a Guardsman while Haarken reaches a Vox-caster.",
+        ],
+        closing: "Three medals here open a Nano Swarm farm.",
+      },
+      {
+        number: 32,
+        title: "Celestine with four guns",
+        why: "Attacking into several Lascannon Teams gives Celestine an isolated target after her first round.",
+        strategy: [
+          "Cross one firing line with Angrax. Keep the other heroes close enough to respond to Sky Strike, away from any red smoke.",
+          "When she arrives, let summons occupy the hexes beside her. Save a second attack for a surviving Gemina.",
+        ],
+        closing: "If the guns kill your team before she moves, change flanks and leave Haarken behind for the opening turn.",
+      },
+      {
+        number: 33,
+        title: "Four Vox-casters with no spare slot",
+        why: "The trio can fall behind quickly if every attack goes into the five starting Guardsmen.",
+        strategy: [
+          "Send Haarken after an exposed Vox-caster. There are no Lascannon Teams guarding this approach.",
+          "Use Archimatos to turn a Guardsman into a Blue Horror. Keep the trio off marked hexes and their neighbours.",
+        ],
+        closing: "The last medal gives one Creed shard. Repeatable shards come from Normal 75 or Elite 40.",
+      },
+      {
+        number: 35,
+        title: "Four Lascannon Teams",
+        why: "The main danger is crossing several guns to get at the lone Vox-caster.",
+        strategy: [
+          "Check the outside edge of each firing line. Use Angrax to approach the first gun while the rest hold back.",
+          "If you have Volk, suppress another gun after its Overwatch is spent. Otherwise send Bloodletters once Archimatos reaches two hexes.",
+        ],
+        closing: "Only fly Haarken to the Vox-caster once the route is clear.",
+      },
+      {
+        number: 40,
+        title: "Creed behind two mortars",
+        why: "Mortars can reach five hexes and hit nearby units. Three Vox-casters can keep Creed supplied with Guardsmen.",
+        strategy: [
+          "Spread out and locate the lone Lascannon Team. Get Haarken to a mortar after that gun fires.",
+          "Use the summons to occupy spaces around Creed. When Kell appears, separate or finish him before using your best attack.",
+        ],
+        closing: "Check every red marker before ending the turn. Keep everyone alive to raid for Creed shards.",
+      },
     ],
   },
 ];
 
 export const bossContent = [
-  { characterId: "astraBullgryn", heading: "Kut Skoden", appearances: ["Normal 15", "Elite 8"], paragraphs: ["Use summons to block Kut’s approach while the required trio removes his support.", "Do not let a vulnerable hero become the easiest melee target.", "Collapse on Kut only after the dangerous firing lane is controlled."] },
-  { characterId: "astraPrimarisPsy", heading: "Sibyll Devine", appearances: ["Normal 30", "Elite 16"], paragraphs: ["Spread enough to limit clustered Psychic damage while keeping Rotbone adjacency when needed.", "Use summons to occupy approach hexes and redirect attacks.", "Remove heavy weapons before committing the required trio to Sibyll."] },
-  { characterId: "astraOrdnance", heading: "Thaddeus Noble", appearances: ["Normal 45", "Elite 24"], paragraphs: ["Thaddeus and mortar pressure can reach protected backliners, so deployment matters immediately.", "Engage lascannons with Angrax or summons and send Haarken toward reachable artillery.", "Attack the boss after the long-range threats can no longer remove Archimatos."] },
-  { characterId: "adeptCelestine", heading: "Celestine", appearances: ["Normal 60", "Elite 32"], paragraphs: ["Account for the Geminae and Celestine’s survival mechanics before spending every active.", "Preserve summon pressure or burst damage for the decisive boss turn.", "Avoid creating an exposed cluster while controlling her escorts."] },
-  { characterId: "astraCreed", heading: "Castellan Creed", appearances: ["Normal 75", "Elite 40"], paragraphs: ["Control lascannons, mortars, and Vox reinforcements before chasing Creed.", "Use summons and a durable frontliner to isolate the boss from the firing line.", "Keep Rotbone beside the likely casualty and protect Archimatos through the final cleanup."] },
+  {
+    characterId: "astraBullgryn",
+    heading: "Kut Skoden",
+    appearances: ["Normal 15", "Elite 8"],
+    paragraphs: [
+      "A charge makes Kut hit harder. Let him come to a sturdy hero and keep other allies away from that hero to limit Frag Bomb.",
+      "Normal has six Lascannon Teams. Elite replaces them with two mortars, so space out before their first shots.",
+    ],
+  },
+  {
+    characterId: "astraPrimarisPsy",
+    heading: "Sibyll Devine",
+    appearances: ["Normal 30", "Elite 16"],
+    paragraphs: [
+      "Her Psychic attack bypasses Angrax’s first-hit protection. Keep him outside her two-hex reach while you approach.",
+      "Both battles have four Vox-casters. Focus on Sibyll when she is exposed, then stop the reinforcements.",
+    ],
+  },
+  {
+    characterId: "astraOrdnance",
+    heading: "Thaddeus Noble",
+    appearances: ["Normal 45", "Elite 24"],
+    paragraphs: [
+      "His normal attack reaches three hexes. If he stays still, he can barrage any tile, and the barrage becomes more accurate each round.",
+      "Two gun crews guard him in both versions. In Elite, leave room to escape the three Vox-casters’ strikes.",
+    ],
+  },
+  {
+    characterId: "adeptCelestine",
+    heading: "Celestine",
+    appearances: ["Normal 60", "Elite 32"],
+    paragraphs: [
+      "Sky Strike becomes available after one round. An ally with a free neighbouring hex can be targeted even at the far end of the map.",
+      "Twice per battle a Gemina can appear beside Celestine and intercept a hit. Clear the guard or occupy the space before using your biggest attack.",
+    ],
+  },
+  {
+    characterId: "astraCreed",
+    heading: "Castellan Creed",
+    appearances: ["Normal 75", "Elite 40"],
+    paragraphs: [
+      "When you first target Creed, Kell can appear beside him. As long as they are adjacent, Kell can swap places and take the damage.",
+      "Keep the Guardsmen around Creed under control. His active lets nearby Guardsmen take another turn, with a wider reach while Kell is present.",
+    ],
+  },
 ];

@@ -3,12 +3,13 @@ import type { Lesson } from './position';
 import Symbols from './Symbols.astro';
 import './battle-tips.css';
 
-interface Props { lessons: Lesson[]; beginner?: boolean }
-const { lessons, beginner = false } = Astro.props;
+interface Props { lessons: Lesson[]; beginner?: boolean; replayKey?: string }
+const { lessons, beginner = false, replayKey } = Astro.props;
 const first = lessons[0];
 const prefix = beginner ? 'summon' : 'battle';
 const titleId = beginner ? 'btitle' : 'bt-question';
-const replay = first.key === 'first-screamer';
+const sequence = first.key === 'first-screamer';
+const [mode, stage] = (replayKey ?? '').split(':');
 ---
 <div class:list={['bt',{'summon-challenge':beginner}]}
   id={lessons.some(lesson=>lesson.key==='shock')?'bellator-next-turn':undefined}
@@ -70,7 +71,10 @@ const replay = first.key === 'first-screamer';
           <p data-caption></p>
         </div>
       </div>
-      {replay && <a class="bt-link" data-elite hidden href="?mode=elite&amp;stage=elite%3A38#campaign-replays">Watch Elite 38 replays →</a>}
+      {replayKey && <a class="bt-link" data-tip-stage={replayKey} data-pick={sequence ? replayKey : undefined} data-elite={sequence ? "" : undefined} hidden
+        href={`?mode=${mode}&stage=${encodeURIComponent(replayKey)}#${sequence ? 'stage-help' : 'campaign-replays'}`}>
+        {sequence ? `See Caoryn’s Elite ${stage} swap` : `See ${mode === 'normal' ? 'Normal' : 'Elite'} ${stage} replays`} →
+      </a>}
       {beginner && <a class="bt-link" data-follow hidden aria-label="Bellator’s next turn in Indomitus" href="/campaigns/indomitus/#bellator-next-turn">Bellator’s next turn →</a>}
     </div>
   </div>

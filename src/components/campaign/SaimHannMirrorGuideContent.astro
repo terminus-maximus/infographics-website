@@ -25,8 +25,6 @@ interface Props {
 
 const { characters, modes, videos, ranks } = Astro.props;
 const findMode = (modeId: string) => modes.find((mode) => mode.id === modeId)!;
-const findStage = (modeId: string, stageNumber: number) =>
-  findMode(modeId).stages.find((stage) => stage.number === stageNumber);
 
 const tocGroups = [
   { title: "Guide", links: [["Overview", "#overview"], ["Battle tips", "#battle-tips"], ["Required Heroes", "#required-heroes"], ["Supporting Heroes", "#supporting-heroes"], ["Difficult Stages", "#difficult-stages"]] },
@@ -65,7 +63,7 @@ const tocGroups = [
                   const equipment = getSaimHannMirrorEquipmentRecommendation(row.abilityIconName)[mode];
                   return <tr>
                     <td data-label="Hero"><img class="table-hero" src={character.portrait} alt={character.name} title={character.name} width="42" height="42" loading="lazy" /></td>
-                    <td data-label="Rank"><img class="table-rank-icon" src={rank.badge} alt={`${rank.name} rank`} title={rank.name} width="42" height="42" loading="lazy" /></td>
+                    <td data-label="Rank"><img class="table-rank-icon" src={rank.badge} alt={`${rank.name} rank`} title={rank.name} width="42" height="42" loading="lazy" /><span class="rank-name">{rank.name}</span></td>
                     <td data-label="Active"><span class="table-ability"><img src={`/images/abilities/${row.abilityIconName}-Active.webp`} alt={`${character.shortName} active ability`} width="38" height="38" loading="lazy" /><strong>{row.active}</strong></span></td>
                     <td data-label="Passive"><span class="table-ability"><img src={`/images/abilities/${row.abilityIconName}-Passive.webp`} alt={`${character.shortName} passive ability`} width="38" height="38" loading="lazy" /><strong>{row.passive}</strong></span></td>
                     <td data-label="Weapon"><span class="table-equipment"><EquipmentBadge equipment={equipment.weapon} size={42} /><strong>{equipment.weapon.rank}</strong></span></td>
@@ -87,13 +85,13 @@ const tocGroups = [
 
 <section class="guide-panel" id="required-heroes" aria-labelledby="required-heroes-heading">
   <h2 id="required-heroes-heading">Required Heroes</h2>
-  <p class="section-intro">Yazaghor, Abraxas, and Toth are mandatory throughout Saim-Hann Mirror. Elite 1–2, 11, 17, 28, and 38 restrict deployment to this trio, so optional Chaos heroes cannot eliminate their survival requirements.</p>
+  <p class="section-intro">Yazaghor, Abraxas and Toth fight alone on Elite 1, 2, 11, 17, 28 and 38. Check the swap and the next Psychic hit before spending on a support.</p>
   <div class="hero-grid required-grid">{requiredHeroContent.map((guide) => <HeroGuideCard guide={guide} character={characters[guide.characterId]} ranks={ranks} equipment={getSaimHannMirrorEquipmentRecommendation(guide.abilityTargets!.iconName)} />)}</div>
 </section>
 
 <section class="guide-panel" id="supporting-heroes" aria-labelledby="supporting-heroes-heading">
   <h2 id="supporting-heroes-heading">Supporting Heroes</h2>
-  <p class="section-intro">Use Rotbone for three-medal survival and Archimatos for accessible psychic summon pressure. Both are fully displayed because they form the strongest general-purpose pair for unrestricted stages.</p>
+  <p class="section-intro">On Elite 39, try Rotbone fourth if a hero keeps dying. Protect the hero beside him. Add Archimatos for extra Psychic damage on 40.</p>
   <section class="support-bucket" id="best-supporting-hero" aria-labelledby="best-supporting-hero-heading"><h3 id="best-supporting-hero-heading" class="bucket-heading">Best</h3><HeroGuideCard guide={bestSupportingHero} character={characters[bestSupportingHero.characterId]} ranks={ranks} /></section>
   <section class="support-bucket" id="also-good-supporting-hero" aria-labelledby="also-good-supporting-hero-heading"><h3 id="also-good-supporting-hero-heading" class="bucket-heading">Also Good</h3><HeroGuideCard guide={alsoGoodSupportingHero} character={characters[alsoGoodSupportingHero.characterId]} ranks={ranks} /></section>
   <details class="guide-disclosure" id="other-supporting-heroes">
@@ -104,13 +102,12 @@ const tocGroups = [
 
 <section class="guide-panel" id="difficult-stages" aria-labelledby="difficult-stages-heading">
   <h2 id="difficult-stages-heading">Difficult Stages</h2>
-  <p class="section-intro">Deployment restrictions define the campaign's true investment floor. Replay ranks vary widely, so treat low-investment clears as proof of possibility rather than a repeatable baseline.</p>
+  <p class="section-intro">On Elite 38, check where Yazaghor finishes. A Gold I Abraxas clear may rely on higher abilities than yours.</p>
   <div class="disclosure-stack">
     {difficultStageGroups.map((group) => <details class="guide-disclosure" id={group.id}><summary>{group.title}</summary><div class="disclosure-content stage-grid">{group.stages.map((stage) => {
-      const replayStage = findStage(group.modeId, stage.number);
-      return <article class="stage-card"><span class="stage-number">{stage.number}</span><div><h3>{group.title} {stage.number} — {stage.title}</h3><h4>Why players struggle</h4><p>{stage.why}</p><h4>Strategy</h4><ul>{stage.strategy.map((item) => <li>{item}</li>)}</ul><h4>Closing note</h4><p>{stage.closing}</p>{replayStage ? <StageReplayPreview mode={findMode(group.modeId)} stage={replayStage} videos={videos} characters={characters} ranks={ranks} /> : <p class="replay-gap">No dedicated replay row is available for this stage yet. Use the campaign filters and formation principles above.</p>}</div></article>;
+      return <article class="stage-card" id={"strategy-"+group.modeId+"-"+stage.number}><span class="stage-number">{stage.number}</span><div><h3>{group.title} {stage.number} — {stage.title}</h3><h4>Watch for</h4><p>{stage.why}</p><h4>Strategy</h4><ul>{stage.strategy.map((item) => <li>{item}</li>)}</ul><p class="stage-takeaway">{stage.closing}</p><StageReplayPreview mode={findMode(group.modeId)} stageNumber={stage.number} videos={videos} characters={characters} ranks={ranks} /></div></article>;
     })}</div></details>)}
-    <details class="guide-disclosure" id="campaign-bosses"><summary>Bosses</summary><div class="disclosure-content boss-content"><p class="boss-intro">Saim-Hann Mirror bosses appear at Normal 15, 30, 45, 60, and 75, with their Elite encounters at 8, 16, 24, 32, and 40.</p><div class="boss-grid">{bossContent.map((boss) => { const character = characters[boss.characterId]; return <article class="boss-card"><img src={character.portrait} alt={`${character.name} portrait`} width="64" height="64" loading="lazy" /><div><h3>{boss.heading}</h3><div class="appearance-list">{boss.appearances.map((appearance) => <span>{appearance}</span>)}</div><div class="copy-stack">{boss.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div></div></article>; })}</div></div></details>
+    <details class="guide-disclosure" id="campaign-bosses"><summary>Bosses</summary><div class="disclosure-content boss-content"><p class="boss-intro">Saim-Hann Mirror bosses appear at Normal 15, 30, 45, 60, and 75, with their Elite encounters at 8, 16, 24, 32, and 40.</p><div class="boss-grid">{bossContent.map((boss) => { const character = characters[boss.characterId]; return <article class="boss-card"><img src={character.portrait} alt={`${character.name} portrait`} width="64" height="64" loading="lazy" /><div><h3>{boss.heading}</h3><div class="appearance-list">{boss.appearances.map((appearance) => <a href={"?mode="+appearance.split(" ")[0].toLowerCase()+"&stage="+appearance.toLowerCase().replace(" ","%3A")+"#stage-help"}>{appearance}</a>)}</div><div class="copy-stack">{boss.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div></div></article>; })}</div></div></details>
   </div>
 </section>
 
@@ -152,8 +149,7 @@ const tocGroups = [
   .boss-card > img { border: 1px solid #444; border-radius: 50%; object-fit: cover; }
   .boss-intro { margin-bottom: 1rem; }
   .appearance-list { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 .7rem; }
-  .appearance-list span { padding: .2rem .5rem; border: 1px solid #4b421f; border-radius: 999px; color: #d8c575; font-size: .72rem; font-weight: 800; }
-  .replay-gap { margin-top: 1rem; padding: .75rem .85rem; border-left: 3px solid #666; background: #121212; }
+  .appearance-list a { padding: .2rem .5rem; border: 1px solid #4b421f; border-radius: 999px; color: #d8c575; font-size: .72rem; font-weight: 800; }
   @media (max-width: 900px) { .toc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tip-list { grid-template-columns: 1fr; } }
   @media (max-width: 700px) {
     .guide-panel { margin-bottom: 2rem; padding: 1rem; }

@@ -3,6 +3,8 @@ import type { Hero, GuideRelationship } from '../../lib/hero-types';
 import thumbnailSource from '../../data/heroes/guide-thumbnails.json';
 import roundPortraitSource from '../../lib/hero-round-portraits.mjs';
 import { discoveryGraphics } from '../../data/graphics';
+import { campaignHeroProfileGroups } from '../../lib/campaign-hero-profiles';
+import { battles } from '../../lib/battle-help';
 import ModeText from './ModeText.astro';
 interface Props { hero: Hero; }
 const { hero } = Astro.props;
@@ -13,7 +15,20 @@ const categoryOrder: Record<string,number> = {raid:0,war:1,horde:2,lre:3,campaig
 const lreOrder = new Map(discoveryGraphics.filter(g => g.category === 'legendary')
   .map((g, index) => [g.href.replace(/\/+$/, ''), index]));
 const lrePosition = (guide: GuideRelationship) => lreOrder.get(guide.url.replace(/\/+$/, '')) ?? lreOrder.size;
-const links = [...new Map(hero.guides.map(g => [`${g.url}:${g.role}`, g])).values()]
+// Mirror only authored support cards absent from the frozen profile export.
+// Eligibility alone creates no recommendation. Never change scoring inputs.
+const supportLinks: GuideRelationship[] = [];
+for (const [slug, groups] of Object.entries(campaignHeroProfileGroups)) {
+  if (hero.guides.some(g => g.category === 'campaign' && g.slug === slug)) continue;
+  const group = groups.find(g => g.id === 'supporting');
+  if (!group?.rows.some(row => row.heroId === hero.unit_id)) continue;
+  supportLinks.push({
+    category: 'campaign', role: 'supporting', status: 'current',
+    slug, title: battles[slug].name, url: '/campaigns/' + slug + '/',
+    evidence: [{ kind: 'structured_role', path: 'campaignHeroProfileGroups.' + slug + '.supporting' }],
+  });
+}
+const links = [...new Map([...hero.guides, ...supportLinks].map(g => [`${g.url}:${g.role}`, g])).values()]
   .sort((a,b)=>(categoryOrder[a.category] ?? 6)-(categoryOrder[b.category] ?? 6)
     || (a.category === 'lre' && b.category === 'lre' ? lrePosition(a)-lrePosition(b) : 0));
 const orderedAppearances = (guide:GuideRelationship) => [...(guide.appearances || [])]

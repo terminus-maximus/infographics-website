@@ -1,17 +1,17 @@
-import { existsSync } from "node:fs";
+import index from "../data/campaigns/battles.json" with { type: "json" };
+import review from "../data/campaigns/review.json" with { type: "json" };
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-import characterSource from "../data/campaigns/characters.json";
-import characterRankEnergySource from "../data/campaigns/character_rank_energy.json";
-import rankSource from "../data/campaigns/ranks.json";
-import replaySource from "../data/campaigns/indomitus.json";
-import indomitusMirrorReplaySource from "../data/campaigns/indomitus-mirror.json";
-import fallOfCadiaReplaySource from "../data/campaigns/fall-of-cadia.json";
-import fallOfCadiaMirrorReplaySource from "../data/campaigns/fall-of-cadia-mirror.json";
-import octariusReplaySource from "../data/campaigns/octarius.json";
-import octariusMirrorReplaySource from "../data/campaigns/octarius-mirror.json";
-import saimHannReplaySource from "../data/campaigns/saim-hann.json";
-import saimHannMirrorReplaySource from "../data/campaigns/saim-hann-mirror.json";
+import characterRankEnergySource from "../data/campaigns/character_rank_energy.json" with { type: "json" };
+import replaySource from "../data/campaigns/indomitus.json" with { type: "json" };
+import indomitusMirrorReplaySource from "../data/campaigns/indomitus-mirror.json" with { type: "json" };
+import fallOfCadiaReplaySource from "../data/campaigns/fall-of-cadia.json" with { type: "json" };
+import fallOfCadiaMirrorReplaySource from "../data/campaigns/fall-of-cadia-mirror.json" with { type: "json" };
+import octariusReplaySource from "../data/campaigns/octarius.json" with { type: "json" };
+import octariusMirrorReplaySource from "../data/campaigns/octarius-mirror.json" with { type: "json" };
+import saimHannReplaySource from "../data/campaigns/saim-hann.json" with { type: "json" };
+import saimHannMirrorReplaySource from "../data/campaigns/saim-hann-mirror.json" with { type: "json" };
 
 export interface CharacterReference {
   id: string;
@@ -116,6 +116,7 @@ function validateYouTubeUrl(videoId: string, videoUrl: string) {
     throw new Error(`Invalid YouTube URL "${videoUrl}".`);
   }
   if (
+    parsedUrl.protocol !== "https:" || parsedUrl.pathname !== "/watch" ||
     !["youtube.com", "www.youtube.com", "m.youtube.com"].includes(parsedUrl.hostname) ||
     parsedUrl.searchParams.get("v") !== videoId
   ) {
@@ -186,8 +187,14 @@ function loadRankReferences(source: unknown) {
   return { references, aliasMap, sourceCount: Object.keys(ranks).length, aliasCount: aliasMap.size };
 }
 
-const characterData = loadCharacterReferences(characterSource);
-const rankData = loadRankReferences(rankSource);
+// These two files also serve unrelated Astro pages that use Vite's implicit
+// JSON imports. Read their bytes once on the server so the same validators
+// can run under Node without changing how those other pages import them.
+function readReference(file: "characters.json" | "ranks.json"): unknown {
+  return JSON.parse(readFileSync(resolve(process.cwd(), "src/data/campaigns", file), "utf8"));
+}
+const characterData = loadCharacterReferences(readReference("characters.json"));
+const rankData = loadRankReferences(readReference("ranks.json"));
 
 export const characterReferences = characterData.references;
 export const rankReferences = rankData.references;
@@ -264,6 +271,13 @@ export function getTeamScheduledEnergy(roster: CampaignEvidence["roster"]) {
     (total, { characterId, rankId }) => total + getCharacterScheduledEnergy(characterId, rankId),
     0,
   );
+}
+
+// A conservative 0:00 opens the source video without asserting where the successful attempt began.
+export function replayCue(clear: Pick<CampaignEvidence, "timestamp" | "timestampSeconds">) {
+  return clear.timestamp && clear.timestampSeconds != null && clear.timestampSeconds > 0
+    ? `Watch from ${clear.timestamp}`
+    : "From video start · Exact battle start unknown";
 }
 
 function parseTimestamp(timestamp: string) {
@@ -369,7 +383,34 @@ export function validateCampaignGuide(source: unknown): CampaignGuideData {
   const unreferencedVideos = Object.keys(videos).filter((videoId) => !referencedVideoIds.has(videoId));
   if (unreferencedVideos.length) throw new Error(`Campaign has unreferenced videos: ${unreferencedVideos.join(", ")}.`);
 
-  return { id, name, updatedAt, featuredImage: "/images/beginner-guide.png", modes, videos };
+  const slug = id.replaceAll("_", "-");
+  const guide = index.campaigns[slug as keyof typeof index.campaigns];
+  if (!guide) throw new Error("Unknown campaign " + slug);
+  // Keep historical records in their source. Only eligible observations enter player comparisons.
+  const eligible = new Set<string>();
+  const playable = modes.map(mode => {
+    const battles = mode.id === "normal" ? guide.normal : guide.elite;
+    const stages = mode.stages.map(stage => {
+      const battle = battles[stage.number - 1];
+      const required = ("required" in battle ? battle.required : undefined) ?? guide.trio;
+      const allowed = new Set([...required, ...guide.optional]);
+      return { ...stage, evidence: stage.evidence.filter(clear => {
+        const key = [slug,mode.id,stage.number,clear.videoId].join(":");
+        const members = new Set(clear.roster.map(m => m.characterId));
+        if (review.unavailable.includes(clear.videoId) || review.pending.includes(key) ||
+            members.size > battle.slots || required.some(member => !members.has(member)) ||
+            clear.roster.some(m => !allowed.has(m.characterId) ||
+              required.includes(m.characterId) !== (m.role === "required") ||
+              (m.rankId !== "Stone1" && !characterRankEnergyReferences[m.characterId]?.[m.rankId]?.complete))) return false;
+        eligible.add(clear.videoId);
+        return true;
+      }) };
+    }).filter(stage => stage.evidence.length);
+    return {...mode, stages};
+  });
+  return {id, name, updatedAt, featuredImage: "/images/"+slug+".png", modes:playable,
+    videos:Object.fromEntries(Object.entries(videos).filter(([id])=>eligible.has(id))) };
+
 }
 
 export const indomitusCampaign = validateCampaignGuide(replaySource);
@@ -381,7 +422,14 @@ export const octariusMirrorCampaign = validateCampaignGuide(octariusMirrorReplay
 export const saimHannCampaign = validateCampaignGuide(saimHannReplaySource);
 export const saimHannMirrorCampaign = validateCampaignGuide(saimHannMirrorReplaySource);
 
-const allEvidence = indomitusCampaign.modes.flatMap((mode) => mode.stages.flatMap((stage) => stage.evidence));
+export const campaignsBySlug: Record<string, CampaignGuideData> = Object.fromEntries([
+  indomitusCampaign, indomitusMirrorCampaign, fallOfCadiaCampaign, fallOfCadiaMirrorCampaign,
+  octariusCampaign, octariusMirrorCampaign, saimHannCampaign, saimHannMirrorCampaign,
+].map(guide => [guide.id.replaceAll("_","-"),guide]));
+const allEvidence = Object.values(campaignsBySlug).flatMap(guide => guide.modes.flatMap(mode => mode.stages.flatMap(stage => stage.evidence)));
+const sources = [replaySource, indomitusMirrorReplaySource, fallOfCadiaReplaySource, fallOfCadiaMirrorReplaySource,
+  octariusReplaySource, octariusMirrorReplaySource, saimHannReplaySource, saimHannMirrorReplaySource];
+
 export const campaignAudit = {
   characterReferenceCount: characterData.sourceCount,
   characterAliasCount: characterData.aliasCount,
@@ -390,9 +438,9 @@ export const campaignAudit = {
   characterRankEnergyVersion: characterRankEnergyData.version,
   characterRankEnergyGeneratedDate: characterRankEnergyData.generatedDate,
   characterRankEnergyCharacterCount: characterRankEnergyData.characterCount,
-  sourceObservationCount: allEvidence.length,
+  sourceObservationCount: sources.reduce((sum,guide)=>sum+guide.modes.reduce((n,m)=>n+m.stages.reduce((a,s)=>a+s.evidence.length,0),0),0),
   normalizedObservationCount: allEvidence.length,
-  videoCount: Object.keys(indomitusCampaign.videos).length,
+  videoCount: new Set(allEvidence.map(record => record.videoId)).size,
   timestampedObservationCount: allEvidence.filter((evidence) => evidence.timestampSeconds != null).length,
   rosterSizeDistribution: allEvidence.reduce<Record<number, number>>((distribution, evidence) => {
     distribution[evidence.roster.length] = (distribution[evidence.roster.length] || 0) + 1;

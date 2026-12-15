@@ -1026,3 +1026,23 @@
     border: 3px double Highlight;
   }
 }
+
+@media (max-width: 780px) {
+  .floating-widgets[data-near-practice] [data-referral-reminder] {
+    min-width: 44px;
+    min-height: 44px;
+    padding: .38rem;
+    justify-content: center;
+  }
+  .floating-widgets[data-near-practice] [data-referral-reminder] span {
+    position: absolute;
+    clip-path: inset(50%);
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+  }
+  .bt[data-beginner='true'] ~ [data-answer='battle'] {
+    max-width: calc(100% - 2.6rem);
+    text-align: left;
+  }
+}

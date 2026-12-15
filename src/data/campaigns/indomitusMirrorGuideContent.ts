@@ -15,30 +15,23 @@ const investmentRows = recommendationRows.map((recommendation) => ({
 
 export const overviewContent = {
   timing: {
+    callout: "Build around Aleph-Null. Try the first battles with your three required Necrons.",
     paragraphs: [
-      "Indomitus Mirror is one of the highest-value early campaigns because Mirror nodes generally offer better material drop rates than their Normal counterparts. It is also a more expensive campaign than Indomitus: expect the practical Normal and Elite investment targets to rise accordingly.",
-      "Progress as far as your current Necrons can comfortably take you, then return after account-wide upgrades. Opening a valuable farming node is usually more important than forcing three medals immediately.",
-      "All Normal medals eventually unlock Indomitus Mirror Elite, where the campaign adds excellent Elite material nodes and the long-term goal of farming Marneus Calgar shards.",
+      "Missing the trio? In Indomitus, farm Makhotep on Normal 15, Imospekh on 30 and Aleph-Null on 45. If you have 75 of 80 Aleph-Null shards, you need five more shards. A raid can miss.",
+      "Every Elite battle has room for five Necrons. A fourth hero who dies to the first shot can still cost you the last medal. Try leaving that slot empty.",
     ],
-    callout: "Clear first. Medal later. Push for farming nodes, then build toward Elite when its next unlock is worth the investment.",
   },
   progression: {
-    introduction: "Use Indomitus Mirror as an account-building loop, not a one-time completion project.",
+    callout: "Use the Mirror to strengthen your Imperial team.",
+    introduction: "Start with the character you actually want to upgrade.",
     steps: [
-      "Advance until the next battle becomes expensive.",
-      "Farm the newly opened Mirror upgrade nodes.",
-      "Build the Required Carry first: put the majority of early resources into Aleph-Null.",
-      "Raise Imospekh and Makhotep enough to survive and contribute.",
-      "Return for missing medals after the roster improves.",
-      "Unlock Elite and test the opening stages immediately.",
-      "Develop two optional Necrons for full-roster Elite battles.",
-      "Push toward Elite materials and Marneus Calgar shard farming.",
+      "Reach Normal 15 for Vindicta. Keep Necrons apart while her ranged attack can splash between them.",
+      "Push to 30 for Bellator. Get Aleph-Null past the Eliminators with enough health to call Scarabs.",
+      "At 45, farm Certus if you need his shards. Varro Tigurius follows at 60 and Calgar at 75.",
     ],
     paragraphs: [
-      "The campaign is Necron-restricted. Aleph-Null, Imospekh, and Makhotep are required, while Anuphet, Thothmek, and Thutmose can fill the remaining deployment slots when the map allows them.",
-      "Elite rewards concentrated investment. Aleph-Null can carry the battle, but three medals still require every deployed Necron to survive the burst turns. Recommended Investment targets are practical, repeatable goals—not minimum clears that may rely on exact crits, blocks, enemy movement, or many attempts.",
+      "Incisus helps the enemy on Normal 60 and 75. His repeatable shard battle is Indomitus Normal 27. For Elite, collect all 225 medals in Indomitus Mirror.",
     ],
-    callout: "Required Carry: build Aleph-Null first. Scarabs, repairs, Living Metal, and strong survivability drive the campaign.",
   },
   normalInvestment: investmentRows.map((row) => ({
     characterId: row.characterId,
@@ -55,13 +48,9 @@ export const overviewContent = {
     passive: row.elite.passive,
   })),
   strategyTips: [
-    ["Build the Required Carry First", "Aleph-Null should receive the majority of early gear and ability investment. Scarabs absorb attacks, block routes, and preserve medals while Fabricator Claw Array repairs keep the formation intact."],
-    ["Use Summons as Geometry", "Scarabs and Necron Warriors do not need to survive to create value. Place them where they consume enemy attacks, block an approach, or protect a fragile required hero."],
-    ["Stay Inside Repair Range", "Keep a compact formation without clustering into area damage. Aleph-Null should be able to reach the forward unit, and Makhotep should remain close enough to support damaged Mechanical allies."],
-    ["Claim High Ground, Then Set the Lane", "When the map allows it, move Imospekh onto a safe High Ground hex one turn before enemies advance. The elevation boosts his Overwatch on the following turn; then use terrain and summons to force enemies through that stronger firing lane."],
-    ["Invest in Survival", "Defensive equipment belongs on the Necron that repeatedly dies first. Another damage upgrade rarely fixes a one-turn casualty or a missing third medal."],
-    ["Focus One Threat", "Finish one enemy instead of leaving several nearly dead. Prioritize anything that can bypass the front line, attack multiple times, heal, summon, or reach a fragile hero."],
-    ["Return Later", "A two-medal clear that opens a useful node is progress. Come back for difficult medals after new ranks, equipment, or optional heroes make the attempt cheaper."],
+    ["Check every Eliminator", "Each can cover three hexes with Overwatch. Look for one tile that only a single shooter covers. Send a healthy Aleph-Null there before moving Imospekh."],
+    ["Choose the repair target", "After moving, Aleph-Null repairs a random adjacent mechanical ally. End beside the injured hero only if that repair needs to land on them."],
+    ["Get two attacks from Scarabs", "Leave two empty hexes beside the target before using Scarab Hive. Move Makhotep beside the swarms afterward and use Adaptive Strategy while they still have enemies to attack."],
   ] as Array<[string, string]>,
 };
 
@@ -81,36 +70,24 @@ const targetsFor = (terminusName: string) => {
 export const requiredHeroContent: HeroGuide[] = [
   {
     heading: "Makhotep",
-    role: "Repair support, movement utility, ranged chip damage, and summon tempo.",
+    role: "Extra movement and a second turn for summons",
     ...targetsFor("Makho"),
-    paragraphs: [
-      "Makhotep is the required trio’s utility character. His movement support helps correct deployment, his range lets him contribute without abandoning the formation, and his passive repair improves the team’s staying power.",
-      "His active can give Scarabs or Necron Warriors another action, but it is most valuable when the extra movement or attack changes the board immediately. Do not spend it merely because it is available.",
-      "Keep Makhotep developed enough to survive, but avoid heavy investment while Aleph-Null still needs upgrades. In difficult Elite maps, strong defensive equipment often matters more than additional chip damage.",
-    ],
-    callout: "Support the formation and summons; do not try to turn Makhotep into the primary carry.",
+    paragraphs: ["Start Aleph-Null beside Makhotep for one extra hex of movement. After the Scarabs land, move him next to them if he can do so without crossing fresh Overwatch."],
+    callout: "His active works on adjacent non-character units. Use it after the summons appear.",
   },
   {
     heading: "Imospekh",
-    role: "Ranged area denial, Overwatch control, and multi-target pressure.",
+    role: "Overwatch against approaching enemies",
     ...targetsFor("Imo"),
-    paragraphs: [
-      "Imospekh is substantially stronger than older campaign advice suggests. A well-positioned Imospekh can remove several enemies through Overwatch before they reach the Necron formation.",
-      "Look one turn ahead for a safe High Ground hex. Moving Imospekh onto elevation before the enemy advances gives his next-turn Overwatch a valuable damage boost, especially when terrain, Scarabs, or Warriors funnel several targets through the same lane.",
-      "Once he is set, avoid abandoning the position for a marginal basic attack. Prioritize the passive before spending heavily on the active, and keep enough defensive investment on Imospekh that he can hold the elevated lane without becoming the enemy’s easiest target.",
-    ],
-    callout: "Claim safe High Ground first, build the lane, then let the enemy enter it.",
+    paragraphs: ["Leave him without an attack when several Guardsmen are about to move within two hexes. Each Overwatch kill lets him fire again with one fewer hit."],
+    callout: "If he keeps getting suppressed, handle the Heavy Intercessor first.",
   },
   {
     heading: "Aleph-Null",
-    role: "Primary carry, Mechanical healer, durable anchor, and Scarab summoner.",
+    role: "First investment for the approach and the repair",
     ...targetsFor("Aleph"),
-    paragraphs: [
-      "Aleph-Null is the Required Carry and should receive the overwhelming majority of early campaign investment. Scarab Swarms absorb attacks, block movement, occupy firing lanes, and preserve medals for weaker required heroes.",
-      "Living Metal, strong defensive stats, and Fabricator Claw Array repairs make Aleph the team’s natural anchor. End turns where Aleph can repair another Necron or remain available to receive the first enemy attacks.",
-      "Invest in gear first, then the active, then the passive. The active should remain near the highest practical level allowed by rarity because stronger Scarabs improve both damage and board control.",
-    ],
-    callout: "Required Carry: prioritize Aleph-Null’s gear, rank, and Scarab active.",
+    paragraphs: ["Pick a landing spot beside an isolated shooter. The first two Scarab attacks deal Piercing Damage. Use them on an armoured target if you can reach one safely."],
+    callout: "If Aleph-Null cannot reach the target alive, improve rank or defence. If the Scarabs land and barely scratch it, raise Scarab Hive.",
     featured: true,
   },
 ];
@@ -119,36 +96,24 @@ export const supportingHeroes: HeroGuide[] = [
   {
     characterId: "necroOverlord",
     heading: "Anuphet",
-    role: "Durable summoner, revival safety net, and Elite board control.",
-    paragraphs: [
-      "Anuphet is the Best Support for serious Elite progression. His reworked active can revive a defeated Necron while still creating powerful Warrior summons, making mistakes and burst casualties much less punishing.",
-      "Delay the active until it creates a meaningful numerical swing. Warriors are most valuable when they replace lost board control, surround an isolated target, or absorb the next wave of attacks.",
-      "Combined with Living Metal, Scarabs, Makhotep’s support, and Aleph-Null’s repairs, Anuphet gives Necron teams exceptional staying power in long Elite battles.",
-    ],
-    callout: "Best Support: revival plus durable Warrior board presence.",
+    role: "Warriors and a second chance",
+    paragraphs: ["Resurrection Orb can bring back one random defeated mechanical character and add Warriors. Keep adjacent spaces open for both."],
+    callout: "Use the orb before the last enemy falls if it can recover a medal.",
     featured: true,
   },
   {
     characterId: "necroChronomancer",
     heading: "Thothmek",
-    role: "Defensive support, Suppression, and adjacent Mechanical protection.",
-    paragraphs: [
-      "Thothmek is the best defensive alternative when reliable three-medal clears matter more than another summon engine. Suppression reduces enemy pressure, first-hit damage reduction blunts burst turns, and adjacent Mechanical protection helps keep the required trio intact.",
-      "Place Thothmek where the defensive effect covers the hero most likely to be attacked without creating an area-damage cluster. The value comes from making enemy turns predictable, not from chasing damage.",
-      "Thothmek pairs especially well with Aleph-Null and Anuphet when the map permits a full roster, giving the team multiple layers of sustain and board control.",
-    ],
-    callout: "Best defensive support for consistent three-medal clears.",
+    role: "First-hit protection and suppression",
+    paragraphs: ["Start beside the Necron who must take the first shot. Timesplinter Mantle helps against that first attack. Chronometron can suppress enemies within two hexes."],
+    callout: "If you cannot approach safely, let Aleph-Null take the first shot.",
   },
   {
     characterId: "necroPlasmancer",
     heading: "Thutmose",
-    role: "Mobile burst damage and exposed-target removal.",
-    paragraphs: [
-      "Thutmose has become a legitimate damage dealer after recent balance improvements. His mobility and burst can remove an exposed priority target or finish clustered enemies before they retaliate.",
-      "He remains fragile. Keep him behind Aleph-Null, summons, or terrain until an attack secures a kill or materially changes the board. Incidental damage is rarely worth exposing him to concentrated fire.",
-      "Choose Thutmose when the roster needs offensive reach more than another layer of sustain. He is useful, but Anuphet and Thothmek are usually safer investments for difficult Elite medals.",
-    ],
-    callout: "A real offensive option—provided the formation can keep him protected.",
+    role: "Direct Damage against armoured targets",
+    paragraphs: ["Move him close enough to hit more than one enemy with his active. Check all three-hex shooting ranges before you fly forward."],
+    callout: "Leave him out if a fifth slot keeps costing a medal.",
   },
 ];
 
@@ -158,11 +123,76 @@ export const difficultStageGroups = [
     modeId: "normal",
     title: "Normal",
     stages: [
-      { number: 30, title: "Formation Check", why: "The first major checkpoint punishes teams that expose several Necrons to the opening attack while Aleph-Null is too far away to repair them.", strategy: ["Begin outside overlapping threat ranges unless advancing immediately removes a dangerous ranged attacker.", "Keep Imospekh one hex behind the anchor and preserve a useful Overwatch lane.", "Use Scarabs to block more than one approach or redirect multiple attacks.", "Overload one side of the map instead of fighting the full enemy formation centrally.", "Move defensive equipment to whichever required Necron dies first."], closing: "A compact, repairable group that controls one approach is safer than a fast but dispersed attack." },
-      { number: 45, title: "Controlled Attrition", why: "Enemy damage now exposes neglected health, armor, and defensive equipment. Early summons can also pull the team beyond repair range.", strategy: ["Create a repairable triangle around Aleph-Null.", "Let enemies enter Imospekh’s lane instead of exposing him centrally.", "Use Scarabs as a lateral screen and focus one enemy at a time.", "Delay Anuphet’s Warriors until they replace lost board control or surround an isolated threat.", "Use Makhotep’s mobility support only when it corrects deployment or secures a kill."], closing: "Reduce the number of enemy attacks each turn while keeping the formation inside repair range." },
-      { number: 60, title: "Threat-Range Puzzle", why: "Exposed heroes may now be removed before healing matters. Reach, elevation, and attacks around the tank are more dangerous than the closest enemy.", strategy: ["Identify every enemy that can reach a fragile Necron after one move.", "Kill or obstruct long-reach attackers before slow durable blockers.", "Occupy landing hexes and chokepoints with summons.", "Maintain repair access without clustering into area damage.", "Hold Thutmose until his attack secures a kill or seriously damages multiple targets."], closing: "Deny the enemy with the best access to the back line before attacking the most convenient target." },
-      { number: 74, title: "Ability Preservation", why: "The penultimate mission is often winnable but difficult to three-star after every active is spent in the opening exchange.", strategy: ["Protect the least-developed required Necron during deployment.", "Separate the fight into opening contact and final cleanup.", "Move toward an edge or obstacle that prevents the anchor from being surrounded.", "Repair before chasing unless the target can kill a hero next turn.", "Re-form before the last kill instead of taking an aggressive shortcut."], closing: "Winning one turn later with the full roster alive is better than a fast two-star clear." },
-      { number: 75, title: "Marneus Calgar", why: "The final battle combines boss pressure with supporting enemies. Tunneling onto Calgar or ignoring him for too long can both collapse the formation.", strategy: ["Decide whether Calgar can be isolated, blocked, or burst before choosing the first target.", "Remove supports first when they add healing, multi-target damage, or back-line access.", "Block Calgar’s approach with Scarabs or Warriors.", "Keep the boss tank inside Aleph-Null’s repair path.", "Hold a burst ability for the turn Calgar becomes exposed."], closing: "Separate the battle into support clearance and a controlled boss exchange with repairs, blockers, and burst damage ready." },
+      {
+        number: 15,
+        title: "Vindicta and the first shard farm",
+        why: "Her ranged attack hits units beside the target. Two Eliminators can punish an early charge.",
+        strategy: [
+          "Start Aleph-Null beside Makhotep for movement. Spread out before the enemy turn.",
+          "Clear a safe route past the Eliminators, then commit Scarabs to Vindicta before she can fire again.",
+        ],
+        closing: "Raid here for Vindicta shards. Bellator is the next boss.",
+      },
+      {
+        number: 30,
+        title: "Bellator behind four Eliminators",
+        why: "One shot can be repairable. Two or three on the way in can kill Imospekh.",
+        strategy: [
+          "Check each firing line. Let Aleph-Null draw one shot on the side and repair before moving deeper.",
+          "Use the Scarabs’ first Piercing attacks against Bellator when he comes close. Give Imospekh a safe shot at the Guardsmen.",
+        ],
+        closing: "Keep everyone alive and you can raid for Bellator shards.",
+      },
+      {
+        number: 45,
+        title: "Certus and five Inceptors",
+        why: "Certus can step through Imospekh’s Overwatch. Five flying Inceptors can follow him into melee.",
+        strategy: [
+          "Set up your own firing line behind Aleph-Null. Keep Makhotep close enough to repair the first Inceptor target next turn.",
+          "Wait out or absorb Certus’s shot with a healthy Necron, then close with Scarabs.",
+        ],
+        closing: "This is the repeatable Certus shard battle.",
+      },
+      {
+        number: 57,
+        title: "A safe path for Imospekh",
+        why: "Three Eliminators cover the approach while two Inceptors can fly past your front line.",
+        strategy: [
+          "Check the reach of both Inceptors before picking a flank. Let the Guardsmen come into Imospekh’s Overwatch.",
+          "Send Aleph-Null toward a single exposed shooter. Leave a hex open for a repair on the return trip.",
+        ],
+        closing: "If you need Metal Joints, switch to Fall of Cadia 26 or Octarius 6. This battle drops Minor Bionic Enhancement.",
+      },
+      {
+        number: 60,
+        title: "Varro Tigurius and a guest healer",
+        why: "Incisus can revive an adjacent ally once per turn, and Varro can hit a cluster with Psychic Damage.",
+        strategy: [
+          "Keep the injured Necron away from other targets. Clear an Eliminator if it covers your approach to Incisus.",
+          "Finish Incisus first if he is beside Varro. If they separate, focus on Varro before he uses Storm of Wrath.",
+        ],
+        closing: "The shards here belong to Varro. For Incisus use Indomitus Normal 27.",
+      },
+      {
+        number: 74,
+        title: "Six Eliminators",
+        why: "A full advance gives six shooters a choice of targets. Four Inceptors can catch the Necrons you leave behind.",
+        strategy: [
+          "Trace the outside edge of the firing ranges. Take a single shot with Aleph-Null, then engage that shooter.",
+          "Keep Makhotep within one move of the Scarabs. Use Imospekh to cover the return path against Inceptors.",
+        ],
+        closing: "If one weak support draws a second shot, try the battle without them.",
+      },
+      {
+        number: 75,
+        title: "Calgar and five visiting heroes",
+        why: "Calgar hits every enemy within two hexes. Vindicta and Varro can punish a group even before he arrives.",
+        strategy: [
+          "Pick off an exposed hero outside Incisus’s reach or remove Incisus first. Keep your Necrons separated until the area attacks are spent.",
+          "Let the summons take the crowded positions around Calgar. Hold a repair or Resurrection Orb for the final exchange.",
+        ],
+        closing: "Only Calgar shards repeat here. Collect all missing Normal medals to enter Elite.",
+      },
     ],
   },
   {
@@ -170,22 +200,154 @@ export const difficultStageGroups = [
     modeId: "elite",
     title: "Elite",
     stages: [
-      { number: 24, title: "Weak-Link Survival", why: "This progression wall exposes the weak link: total damage does not matter if the weakest required Necron dies early.", strategy: ["Make Aleph-Null or another durable unit the best opening target.", "Avoid entering overlapping attack ranges on turn one.", "Use Scarabs primarily to redirect attacks and restrict movement.", "Cover an approach with Imospekh without exposing him to every ranged enemy.", "Improve the armor or defensive item of the character that repeatedly dies first.", "Delay Anuphet’s Warriors until they create a meaningful numerical swing."], closing: "Deny the clean opening volley and use summons as protective geometry." },
-      { number: 25, title: "Cautious Reconnaissance", why: "The first battle after a major checkpoint punishes players who assume the next chapter begins gently.", strategy: ["Recheck movement and attack ranges instead of relying on the Normal map.", "Advance with one repairable anchor while the rest stay outside concentrated fire.", "Target enemies by projected next-turn damage.", "Keep a ranged finisher ready for low-health threats.", "Use terrain so only one or two enemies can reach the anchor."], closing: "Force the enemy to reveal its approach, then collapse on the first separated unit." },
-      { number: 30, title: "Fight One Flank", why: "Overlapping enemy ranges make a central advance produce more damage than Aleph-Null can repair.", strategy: ["Choose one flank during deployment and commit the roster to it.", "Reveal the first attack with the toughest Necron.", "Kill high-damage ranged enemies before durable blockers when access permits.", "Use summons to delay the opposite side.", "Rotate injured units backward and preserve Imospekh’s strongest Overwatch lane."], closing: "Create local superiority while summons and terrain postpone the rest of the enemy formation." },
-      { number: 31, title: "Ability Economy", why: "Spending actives like this is the chapter-ending battle can leave the roster exposed during the final wave.", strategy: ["Use basic attacks for guaranteed kills and save actives for consequential thresholds.", "Summon only when the units alter targeting, movement, or numbers.", "Keep retreat hexes open behind forward units.", "Repair before attacking when a damaged hero cannot survive another activation.", "Regroup instead of chasing the final targets into exposed terrain."], closing: "Let positioning do work that would otherwise require raw statistics or early abilities." },
-      { number: 32, title: "Chapter Boss Priority", why: "The decisive turns require choosing between support threats and the main target without splitting damage inefficiently.", strategy: ["Determine whether the boss can be removed in one concentrated turn.", "Redirect the first major activation into a summon.", "Remove healers, summoners, multi-attack units, and back-line threats first.", "Keep Aleph-Null within repair range of the intended tank.", "Time Anuphet’s Warriors for the transition from support clearance to boss focus."], closing: "Clear whatever amplifies the enemy’s next turn, then synchronize healing and burst damage on the boss." },
-      { number: 37, title: "Defensive Optimization", why: "Late Elite exposes the difference between a lucky clear and a roster durable enough to survive poor targeting.", strategy: ["Move the best defensive items to the two likely targets.", "Stay within a compact repair radius until ranged threats are gone.", "Use summons to deny access to fragile units.", "Move an injured damage dealer completely out of combat when necessary.", "Change deployment or the first target when the same enemy activation repeatedly ends the run."], closing: "Reduce the need for lucky targeting through defense, compact positioning, and better control of enemy routes." },
-      { number: 39, title: "Three-Star Discipline", why: "The final pre-boss mission is often lost after the battle is effectively won because a damaged required hero remains exposed during cleanup.", strategy: ["Keep an exit route toward Aleph-Null.", "Save summons, repositioning, or burst tools that can protect a unit.", "Remove enemies that can reach past the tank.", "Repair to a safe threshold before the final enemy group.", "Reposition the damaged roster before chasing the last kill."], closing: "Knowing when to stop advancing prevents avoidable two-star completions." },
-      { number: 40, title: "Final Boss Sequence", why: "Maximum campaign stats combine with a boss-priority problem, and the wrong order of summons, repairs, and burst abilities can cost the third medal.", strategy: ["Choose the boss tank before the first move and preserve Aleph-Null’s repair path.", "Separate support clearance from the boss commitment.", "Block access to the back line with Scarabs or Warriors.", "Remove healers, summoners, multi-attackers, and tank-bypass threats first.", "Preserve one burst active for the isolated boss.", "Confirm that no surviving enemy can retaliate before the final hit."], closing: "Absorb the opening, remove support threats, isolate the boss, and finish with repair and burst resources available." },
+      {
+        number: 8,
+        title: "Vindicta with suppressing fire",
+        why: "A Heavy Intercessor can suppress Imospekh before he covers the two Eliminators.",
+        strategy: [
+          "Use the edge of an Eliminator’s range to take one shot. Avoid stacking your other Necrons around that target.",
+          "Engage the Heavy Intercessor in melee if the approach is safe. Focus the next attacks on Vindicta.",
+        ],
+        closing: "Check that Imospekh is free to shoot before relying on Overwatch.",
+      },
+      {
+        number: 16,
+        title: "Bellator without a starting escort of Inceptors",
+        why: "The longer Bellator waits, the more Inceptors he can summon if there is room.",
+        strategy: [
+          "Handle one of the two Eliminators before committing the trio. Keep the weaker Necrons out of Bellator’s flight range.",
+          "Send the Scarabs when Bellator is close. Occupying open hexes beside his likely target can limit the drop.",
+        ],
+        closing: "Use the third medal to open another Bellator shard farm.",
+      },
+      {
+        number: 24,
+        title: "Three sources of Overwatch",
+        why: "Certus and two Eliminators all reach three hexes. A Heavy Intercessor can suppress the survivor.",
+        strategy: [
+          "Find the edge of one firing line. Move Aleph-Null first and keep Makhotep a step behind.",
+          "Use Scarabs on the shooter covering the widest approach. Leave Imospekh outside Certus’s reach until the shot is gone.",
+        ],
+        closing: "A support who cannot survive the crossing can sit out.",
+      },
+      {
+        number: 25,
+        title: "Keep Imospekh firing",
+        why: "Seven Guardsmen give Imospekh plenty of targets if the Heavy Intercessor leaves him unsuppressed.",
+        strategy: [
+          "Check the lone Eliminator’s range. Let Aleph-Null take that shot if needed.",
+          "Tie up the Heavy Intercessor and let the approaching Guardsmen walk into Overwatch. Watch the three flying Inceptors behind them.",
+        ],
+        closing: "The third medal awards one Varro shard. His repeatable Elite farm is 32.",
+      },
+      {
+        number: 30,
+        title: "A gap between two firing lines",
+        why: "Three Inceptors can fly past Aleph-Null while the two Eliminators pin Makhotep down.",
+        strategy: [
+          "Move toward the edge covered by one Eliminator. Leave the other side out of reach.",
+          "Let the Inceptors commit before moving your repairer. Send Scarabs after a shooter when the way is clear.",
+        ],
+        closing: "For repeatable Varro shards, continue to Elite 32.",
+      },
+      {
+        number: 31,
+        title: "Two Heavy Intercessors",
+        why: "Both can attack twice if they stand still, leaving little time to repair.",
+        strategy: [
+          "Approach from outside the reach of one of them. Check the two Eliminators separately.",
+          "Engage the nearer Heavy Intercessor. If you have Thothmek in range, suppress the other before Imospekh steps forward.",
+        ],
+        closing: "Try leaving a vulnerable fifth hero out before raising their rank.",
+      },
+      {
+        number: 32,
+        title: "Varro with three Eliminators",
+        why: "There is no Incisus here. Three Eliminators cover Varro’s approach instead.",
+        strategy: [
+          "Keep the Necrons spread out so Storm of Wrath reaches fewer of them. Draw one shot on the flank.",
+          "Use the Scarabs to occupy the nearest shooter, then take Varro when he comes within reach.",
+        ],
+        closing: "A three-medal clear adds the Elite farm for Varro shards.",
+      },
+      {
+        number: 37,
+        title: "Five shooters and a single Inceptor",
+        why: "Three Eliminators cover movement. Two Heavy Intercessors punish you for staying in the open.",
+        strategy: [
+          "Find a side where Aleph-Null can reach one shooter and avoid the others. Let the Inceptor approach your repairers.",
+          "Concentrate on a Heavy Intercessor once you can cross safely. Take one side at a time.",
+        ],
+        closing: "Keep the last repair for a hero who needs to cross a firing line.",
+      },
+      {
+        number: 39,
+        title: "Four Inceptors behind the guns",
+        why: "The Inceptors can close on Makhotep while you chase two Eliminators and two Heavy Intercessors.",
+        strategy: [
+          "Stay within repair range until the first pair of flyers commits. Save the Scarabs’ Piercing attacks for the closer armoured threat.",
+          "Use Makhotep’s active beside the swarms. Move forward after the Inceptors can no longer surround him.",
+        ],
+        closing: "Three medals open a repeatable chance at Master-crafted Ammo.",
+      },
+      {
+        number: 40,
+        title: "Calgar with four Inceptors",
+        why: "One Eliminator covers movement. Two Heavy Intercessors can fire twice from a standstill. Calgar punishes tight groups.",
+        strategy: [
+          "Take the Eliminator’s shot with a healthy Necron. Engage one Heavy Intercessor while staying outside Calgar’s two-hex attack if possible.",
+          "Keep the repairer to one side. Save an empty hex beside Anuphet if you need to bring a hero back before the fight ends.",
+        ],
+        closing: "Without Anuphet, keep Aleph-Null close enough to repair after each approach. Three medals let you raid for Calgar shards.",
+      },
     ],
   },
 ];
 
 export const bossContent = [
-  { characterId: "ultraInceptorSgt", heading: "Bellator", appearances: ["Normal 15", "Elite 8"], paragraphs: ["Use Scarabs to block Bellator and his Inceptors instead of racing them for damage.", "Keep the required backline outside charge routes while Aleph-Null anchors the first exchange.", "Finish Bellator only after his summons can no longer reach a fragile Necron."] },
-  { characterId: "ultraEliminatorSgt", heading: "Certus", appearances: ["Normal 30", "Elite 16"], paragraphs: ["Respect Certus’s range and use terrain to force movement before entering his firing lane.", "Offer a summon or durable anchor as the first legal target, then collapse with ranged pressure.", "Do not expose Imospekh merely to trade one shot with Certus."] },
-  { characterId: "ultraTigurius", heading: "Varro Tigurius", appearances: ["Normal 45", "Elite 24"], paragraphs: ["Avoid clustering several Necrons where Varro’s psychic area damage can compromise the entire formation.", "Use Scarabs to obstruct the approach while the main roster attacks from separate but repairable positions.", "Elite 24 is a survival check: protect the weakest required Necron before maximizing damage."] },
-  { characterId: "ultraApothecary", heading: "Incisus", appearances: ["Normal 60", "Elite 32"], paragraphs: ["Prioritize Incisus before committing fully to the other enemies; repeated healing can erase unfocused damage.", "Deny safe repair targets by finishing one enemy at a time.", "Hold Thutmose or another burst option for the turn Incisus becomes reachable."] },
-  { characterId: "ultraCalgar", heading: "Marneus Calgar", appearances: ["Normal 75", "Elite 40"], paragraphs: ["Clear the supporting enemies that amplify pressure, then surround and burst Calgar in a controlled exchange.", "Use Scarabs or Warriors to block his route to the weakest Necron and keep the chosen tank within Aleph-Null’s repair path.", "Elite 40 rewards a turn plan more than a damage race: preserve summons and burst damage for the decisive boss turn."] },
+  {
+    characterId: "adeptRetributor",
+    heading: "Vindicta",
+    appearances: ["Normal 15", "Elite 8"],
+    paragraphs: [
+      "A ranged hit splashes beside its target. Leave a hex between vulnerable Necrons and watch for her extra attack after Armorium Cherub.",
+      "Both battles have two Eliminators. In Elite, check the Heavy Intercessor’s three-hex reach too.",
+    ],
+  },
+  {
+    characterId: "ultraInceptorSgt",
+    heading: "Bellator",
+    appearances: ["Normal 30", "Elite 16"],
+    paragraphs: [
+      "He can fly four hexes and call more Inceptors each round. Try to give him one sturdy target with little landing room around it.",
+      "A Scarab Hive opening deals Piercing Damage. Normal has four Eliminators covering the approach and Elite has two.",
+    ],
+  },
+  {
+    characterId: "ultraEliminatorSgt",
+    heading: "Certus",
+    appearances: ["Normal 45", "Elite 24"],
+    paragraphs: [
+      "His Overwatch reaches three hexes. He also ignores your Overwatch when moving. Use a healthy Necron to take his shot before moving a weaker one.",
+      "In Normal, keep an eye on five Inceptors. In Elite, check two additional Eliminators before closing in.",
+    ],
+  },
+  {
+    characterId: "ultraTigurius",
+    heading: "Varro Tigurius",
+    appearances: ["Normal 60", "Elite 32"],
+    paragraphs: [
+      "Storm of Wrath can hit his target and nearby Necrons. Spread out and commit several attacks when you can finish him.",
+      "Incisus is a guest on Normal 60 and can revive a neighbour. He is absent from Elite 32. His own shards drop in Indomitus Normal 27.",
+    ],
+  },
+  {
+    characterId: "ultraCalgar",
+    heading: "Marneus Calgar",
+    appearances: ["Normal 75", "Elite 40"],
+    paragraphs: [
+      "His active hits every enemy within two hexes and hits adjacent enemies harder. Let summons occupy those positions when you can.",
+      "Normal includes Bellator, Certus, Incisus, Varro and Vindicta as guests. In Elite, the danger comes from two Heavy Intercessors, a lone Eliminator and four Inceptors.",
+    ],
+  },
 ];

@@ -1,46 +1,47 @@
 ---
-import InfographicUpdated from '../InfographicUpdated.astro';
 import GuideOpening from '../art/GuideOpening.astro';
 interface Props {
-  title:string;
-  subtitle:string;
-  infographicSrc?:string;
-  backHref?:string;
-  backLabel?:string;
+  title: string;
+  subtitle: string;
+  infographicSrc?: string;
+  backHref?: string;
+  backLabel?: string;
 }
-const {title,subtitle,infographicSrc,backHref,backLabel} = Astro.props;
-const covers: Record<string,[string,string]> = {
-  'indomitus':['ultraInceptorSgt','green'],
-  'indomitus-mirror':['necroSpyder','worlds/perimeter'],
-  'fall-of-cadia':['blackPossession','meridian'],
-  'fall-of-cadia-mirror':['astraOrdnance','worlds/plague'],
-  'octarius':['orksWarboss','worlds/badlands'],
-  'octarius-mirror':['templAggressor','ork'],
-  'saim-hann':['eldarFarseer','worlds/ice'],
-  'saim-hann-mirror':['thousInfernalMaster','worlds/webway'],
+const { title, subtitle, infographicSrc, backHref, backLabel } = Astro.props;
+const covers: Record<string, [string, string]> = {
+  indomitus: ['ultraInceptorSgt', 'green'],
+  'indomitus-mirror': ['necroSpyder', 'worlds/perimeter'],
+  'fall-of-cadia': ['blackPossession', 'meridian'],
+  'fall-of-cadia-mirror': ['astraOrdnance', 'worlds/plague'],
+  octarius: ['orksWarboss', 'worlds/badlands'],
+  'octarius-mirror': ['templAggressor', 'ork'],
+  'saim-hann': ['eldarFarseer', 'worlds/ice'],
+  'saim-hann-mirror': ['thousInfernalMaster', 'worlds/webway'],
 };
-const slug=Astro.url.pathname.split('/').filter(Boolean)[1];
-const [hero,scene]=covers[slug] ?? ['ultraCalgar','march'];
-const shortTitle=infographicSrc ? title.replace(/^Tacticus /,'').replace(/ Campaign Guide$/,'') : 'Campaigns';
+const slug = Astro.url.pathname.split('/').filter(Boolean)[1];
+const [hero, scene] = covers[slug] ?? ['ultraCalgar', 'march'];
+const shortTitle = infographicSrc
+  ? title.replace(/^Tacticus /, '').replace(/ Campaign Guide$/, '')
+  : 'Campaigns';
 ---
 <GuideOpening title={shortTitle} kicker={infographicSrc ? "Normal & Elite" : "Normal & Elite campaigns"}
   prefix={infographicSrc ? "Campaigns" : "Tacticus"} hero={hero} scene={scene}
-  variant={infographicSrc ? 'compact' : 'feature'}
+  variant="compact"
   summary={infographicSrc ? undefined : subtitle}
-  artwork={infographicSrc} artworkTitle={title} cta={infographicSrc ? "Team guides" : "Choose a campaign"}
-  target={infographicSrc ? "#required-heroes" : "#campaign-guides-heading"}>
-  {!infographicSrc && <a slot="buttons" class="tm-button" href="#recommended-investment-heading">Investment ↓</a>}
+  artwork={infographicSrc} artworkTitle={title} cta={infographicSrc ? "Battle help" : "Find a battle"}
+  target={infographicSrc ? "#stage-help" : "#find-battle"}>
+  {!infographicSrc && <a slot="buttons" class="tm-button" href="#campaign-guides-heading">Choose a guide ↓</a>}
 </GuideOpening>
 {infographicSrc && <div class="tm-wrap tm-companion">
   <nav class="tm-shortcuts" aria-label="Campaign sections">
     {backHref && <a href={backHref}>← <span class="tm-long-back">{backLabel}</span><span class="tm-short-back">Campaigns</span></a>}
-    <a href="#table-of-contents-heading">Contents</a>
-    <a href="#battle-tips">Battle tips</a>
     <a href="#campaign-replay-filters">Filters</a>
-    <a href="#campaign-replays">Replays</a>
+    <a href="#battle-tips">Battle tips</a>
+    <a href="#required-heroes">Team</a>
+
   </nav>
-  <p class="tm-context-copy">{subtitle}</p>
-  <InfographicUpdated imageSrc={infographicSrc} />
+
+
 </div>}
 <style>
   @media (max-width: 360px) {
@@ -50,3 +51,64 @@ const shortTitle=infographicSrc ? title.replace(/^Tacticus /,'').replace(/ Campa
     }
   }
 </style>
+
+<script>
+  // Protect the next tap without changing referral eligibility, dismissal or tracking.
+  const dock = document.querySelector<HTMLElement>('.floating-widgets');
+  const trigger = dock?.querySelector<HTMLElement>('[data-referral-reminder]');
+  const plan = document.querySelector<HTMLElement>('#stage-help, #find-battle');
+  const upgrade = document.querySelector<HTMLElement>('#investment-plan');
+  if (dock && trigger && plan) {
+    let queued = false;
+    function position() {
+      queued = false;
+      const el = dock!,
+        btn = trigger!,
+        region = plan!;
+      el.style.removeProperty('--battle-lift');
+      if (btn.hidden || !btn.offsetWidth) return;
+      const frame = region.getBoundingClientRect();
+      const inside =
+        upgrade &&
+        upgrade.getBoundingClientRect().top < innerHeight &&
+        upgrade.getBoundingClientRect().bottom > innerHeight - 160;
+      const near = Boolean(inside || (frame.top < innerHeight && frame.bottom > innerHeight - 160));
+      el.toggleAttribute('data-near-plan', near);
+      if (!near) return;
+      const rect = btn.getBoundingClientRect();
+      // Use only the active plan, never scan all 115 hidden plans while scrolling.
+      const areas = [
+        region.querySelector('form'),
+        region.querySelector('nav'),
+        region.querySelector('[data-help-stage]:not([hidden])'),
+        region.querySelector('p'),
+        inside ? upgrade : null,
+      ];
+      const controls = areas
+        .flatMap((area) => (area ? [...area.querySelectorAll('button,a,select,input,summary')] : []))
+        .map((x) => x.getBoundingClientRect())
+        .filter((r) => r.right > rect.left - 3 && r.left < rect.right + 3 && r.height > 0)
+        .sort((a, b) => b.bottom - a.bottom);
+      let bottom = rect.bottom;
+      for (const r of controls)
+        if (r.top < bottom + 3 && r.bottom > bottom - rect.height - 3) bottom = r.top - 4;
+      if (bottom > rect.height + 12 && bottom < rect.bottom)
+        el.style.setProperty('--battle-lift', rect.bottom - bottom + 'px');
+    }
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(position);
+      }
+    };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    addEventListener('load', queue);
+    addEventListener('focusin', queue);
+    const observer = new ResizeObserver(queue);
+    observer.observe(plan);
+    if (upgrade) observer.observe(upgrade);
+    new MutationObserver(queue).observe(trigger, { attributes: true, attributeFilter: ['hidden'] });
+    queue();
+  }
+</script>

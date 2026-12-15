@@ -3,6 +3,7 @@ import CharacterRank from "./CharacterRank.astro";
 import {
   getCharacterScheduledEnergy,
   getTeamScheduledEnergy,
+  replayCue,
   type CampaignMode,
   type CampaignVideo,
   type CharacterReference,
@@ -55,7 +56,8 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
 <section class="filter-section" id="campaign-replay-filters" aria-labelledby="campaign-filter-heading">
   <h2 id="campaign-filter-heading">Campaign Replay Filters</h2>
   <slot name="filter-introduction" />
-  <form class="filters" data-campaign-filters>
+  <noscript><p>Open a stage under <a href="#campaign-replays">Campaign Replays</a> to see its lineups. Enable JavaScript to narrow the list.</p></noscript>
+  <form class="filters" data-campaign-filters hidden>
     <div class="filter-field menu-field" data-menu-field>
       <span class="filter-label">Difficulty</span>
       <button class="filter-toggle" type="button" aria-expanded="false" data-menu-toggle data-multi-toggle="difficulty">
@@ -242,6 +244,15 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
 
 <section class="strategies-section" id="campaign-replays" aria-labelledby="campaign-strategies-heading" data-campaign-evidence>
   <h2 id="campaign-strategies-heading">Campaign Replays</h2>
+  <details class="energy-guide">
+    <summary>How to compare Team Energy</summary>
+    <p>Team Energy estimates the farming energy to raise every hero in one lineup from Stone I to their shown rank.
+    It assumes empty inventory, no upgrades applied and access to permanent farming nodes.
+    The August 3, 2026 Planner model allows 738 energy a day and costs each hero separately. Abilities, equipment, event nodes and the battle entry fee are excluded.</p>
+    <p>Compare the whole team with yours. A low total can hide one costly carry. The lowest badge compares only the matching clears for that battle.
+    Tied teams share the badge. One clear gives you an example, never a minimum.</p>
+  </details>
+  <a class="stage-plan" href="#stage-help" data-return-plan hidden>Read the battle plan</a>
 
   <div class="stage-table" role="region" aria-label={`${campaignName} stage replay evidence`} tabindex="0">
     <div class="table-header" aria-hidden="true">
@@ -267,7 +278,7 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
           ),
         ];
         return (
-          <details class="stage-row" data-stage-row data-mode={mode.id} data-stage={`${mode.id}:${stage.number}`}>
+          <details class="stage-row" id={`replay-${mode.id}-${stage.number}`} data-stage-row data-mode={mode.id} data-stage={`${mode.id}:${stage.number}`}>
             <summary>
               <span class="expand-indicator" aria-hidden="true">+</span>
               <span class={`mode-label mode-${mode.id}`}>{mode.name}</span>
@@ -355,12 +366,13 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
                       href={videoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Open ${video.creator} replay${evidence.timestamp ? ` at ${evidence.timestamp}` : ""} on YouTube`}
+                      aria-label={`Open ${video.creator} replay on YouTube. ${replayCue(evidence)}.`}
                     >
                       <span class="play-icon" aria-hidden="true">&#9654;</span>
                       <span>
                         <strong>{video.creator}</strong>
-                        <small>{video.title}{evidence.timestamp ? ` · Starts at ${evidence.timestamp}` : ""}</small>
+                        <small class="watch-time">{replayCue(evidence)}</small>
+                        <small>{video.title}</small>
                       </span>
                     </a>
                   </article>
@@ -373,10 +385,14 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
     )}
   </div>
 
-  <p class="empty-state" data-empty-state hidden>No replay observations match these filters.</p>
+  <p class="empty-state" data-empty-state role="status" hidden>
+    <span data-empty-copy>No matching replays.</span> <a href="#stage-help" data-empty-help>Find a battle plan</a>
+    <button type="button" data-clear-empty>Clear filters</button>
+  </p>
 </section>
 
 <script>
+  import { clearSelection, selectReplay, validStage } from "../../scripts/campaignMeasurement";
   const filterForm = document.querySelector("[data-campaign-filters]");
   const stageRows = Array.from(document.querySelectorAll("[data-stage-row]"));
   const emptyState = document.querySelector("[data-empty-state]");
@@ -574,6 +590,10 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
     }
   };
 
+  let missingStage = "";
+  const modeTitle = (key: string) => key.replace("normal:", "Normal ").replace("elite:", "Elite ");
+  const planHref = (key: string) => key
+    ? "?mode=" + key.split(":")[0] + "&stage=" + encodeURIComponent(key) + "#stage-help" : "#stage-help";
   const applyFilters = () => {
     if (!(filterForm instanceof HTMLFormElement)) return;
     const selectedDifficulties = getSelectedMultiValues("difficulty");
@@ -590,7 +610,7 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
     stageRows.forEach((stageRow) => {
       if (!(stageRow instanceof HTMLElement)) return;
       const difficultyMatches = selectedDifficulties.includes(stageRow.dataset.mode || "");
-      const stageMatches = !selectedStages.length || selectedStages.includes(stageRow.dataset.stage || "");
+      const stageMatches = !missingStage && (!selectedStages.length || selectedStages.includes(stageRow.dataset.stage || ""));
       const evidenceCards = Array.from(stageRow.querySelectorAll("[data-evidence-card]"));
       const visibleSupportingCharacterCounts = new Map<string, number>();
       let visibleEvidenceCount = 0;
@@ -630,14 +650,14 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
         (card): card is HTMLElement => card instanceof HTMLElement && Boolean(card.dataset.teamEnergy),
       );
       if (energyCards.length) {
-        energyCards
-          .sort((left, right) => Number(left.dataset.teamEnergy) - Number(right.dataset.teamEnergy))
-          .forEach((card) => card.parentElement?.append(card));
+        // Server order is already ascending. Keeping nodes in place preserves keyboard focus.
         const visibleEnergyCards = energyCards.filter((card) => !card.hidden);
         const lowestVisibleEnergy = Math.min(...visibleEnergyCards.map((card) => Number(card.dataset.teamEnergy)));
+        const tie = visibleEnergyCards.filter(card => Number(card.dataset.teamEnergy) === lowestVisibleEnergy).length > 1;
         energyCards.forEach((card) => {
           const badge = card.querySelector("[data-least-energy-badge]");
           if (badge instanceof HTMLElement) {
+            badge.textContent = tie ? "Tied lowest" : "Lowest";
             badge.hidden =
               visibleEnergyCards.length < 2 || card.hidden || Number(card.dataset.teamEnergy) !== lowestVisibleEnergy;
           }
@@ -673,7 +693,28 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
       if (visibleEvidenceCount > 0) visibleStageCount += 1;
     });
 
-    if (emptyState instanceof HTMLElement) emptyState.hidden = visibleStageCount > 0;
+    const selectedKey = missingStage || (selectedStages.length === 1 ? selectedStages[0] : "");
+    const plan = document.querySelector<HTMLAnchorElement>("[data-return-plan]");
+    if (plan) {
+      plan.hidden = !selectedKey || !visibleStageCount;
+      plan.textContent = "Read the " + modeTitle(selectedKey) + " plan";
+      plan.href = planHref(selectedKey);
+    }
+    if (emptyState instanceof HTMLElement) {
+      emptyState.hidden = visibleStageCount > 0;
+      if (!visibleStageCount) {
+        const copy = emptyState.querySelector<HTMLElement>("[data-empty-copy]")!;
+        const link = emptyState.querySelector<HTMLAnchorElement>("[data-empty-help]")!;
+        const emptyMode = selectedDifficulties.length === 1 &&
+          !stageRows.some(row => row.getAttribute("data-mode") === selectedDifficulties[0]);
+        copy.textContent = missingStage ? "No suitable replay yet for " + modeTitle(missingStage) + "."
+          : !selectedDifficulties.length ? "Select Normal or Elite to see replays."
+          : emptyMode ? "No suitable replays yet for this difficulty."
+          : "No lineup matches these filters. Remove a hero or raise a rank limit.";
+        link.href = planHref(selectedKey);
+        link.textContent = selectedKey ? "Try the " + modeTitle(selectedKey) + " plan" : "Find a battle plan";
+      }
+    }
     updateMoreFilterCount();
     updateStatistics();
   };
@@ -711,6 +752,7 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
       candidate.setAttribute("aria-selected", String(candidate === option));
     });
     closeMenu(toggle);
+    toggle.focus();
     updateMoreFilterCount();
     applyFilters();
   });
@@ -733,10 +775,36 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
     }
 
     if (changedCheckbox.matches("[data-multi-checkbox]")) {
+      if (["stage","difficulty"].includes(changedCheckbox.dataset.multiCheckbox || "")) missingStage = "";
+      if (changedCheckbox.name === "stage" && changedCheckbox.checked) {
+        const mode = changedCheckbox.value.split(":")[0];
+        const box = filterForm.querySelector<HTMLInputElement>('[name="difficulty"][value="' + mode + '"]');
+        if (box) box.checked = true;
+        updateMultiToggle("difficulty");
+      }
       updateMultiToggle(changedCheckbox.dataset.multiCheckbox || "");
     }
 
     applyFilters();
+    if (changedCheckbox.name === "stage") {
+      const keys = getSelectedMultiValues("stage");
+      const row = stageRows.find(row => row.getAttribute("data-stage") === keys[0]);
+      if (keys.length === 1 && row instanceof HTMLDetailsElement && !row.hidden) {
+        row.open = true;
+        selectReplay(row, "picker");
+      } else clearSelection("table");
+      const url = new URL(location.href);
+      if (url.hash === "#campaign-replays" || url.hash === "#campaign-replay-filters") {
+        if (keys.length === 1) {
+          url.searchParams.set("stage", keys[0]);
+          url.searchParams.set("mode", keys[0].split(":")[0]);
+        } else {
+          url.searchParams.delete("stage");
+          url.searchParams.delete("mode");
+        }
+        history.replaceState(history.state, "", url);
+      }
+    }
   });
 
   const enableSupportingHeroFromStatistic = (trigger: Element) => {
@@ -757,72 +825,79 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
     applyFilters();
   };
 
-  const applyStageReplaySelection = (
-    modeId: string,
-    stageKey: string,
-    options: { scroll?: boolean; updateUrl?: boolean } = {},
-  ) => {
+  // Keep the gameplay panel separate from multi-stage filters until a player requests comparison.
+  const restoreFilterDefaults = () => {
     if (!(filterForm instanceof HTMLFormElement)) return;
-    const targetStageRow = stageRows.find(
-      (stageRow) => stageRow instanceof HTMLElement && stageRow.dataset.stage === stageKey,
-    );
-    const requestedModeExists = Array.from(
-      filterForm.querySelectorAll('[data-multi-checkbox="difficulty"]'),
-    ).some(
-      (checkbox) => checkbox instanceof HTMLInputElement && checkbox.value === modeId,
-    );
-    if (!(targetStageRow instanceof HTMLDetailsElement) || !requestedModeExists) return;
-
-    filterForm.querySelectorAll('input[type="checkbox"]').forEach((input) => {
-      if (input instanceof HTMLInputElement) input.checked = false;
+    missingStage = "";
+    filterForm.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach(box => {
+      box.checked = box.defaultChecked;
     });
     rankToggles.forEach((toggle) => {
       if (!(toggle instanceof HTMLButtonElement)) return;
       toggle.dataset.maxSort = "";
       const text = toggle.querySelector("[data-toggle-text]");
-      const icon = toggle.querySelector("[data-toggle-icon]");
       if (text) text.textContent = "Any rank";
-      if (icon instanceof HTMLImageElement) {
+      const icon = toggle.querySelector<HTMLImageElement>("[data-toggle-icon]");
+      if (icon) {
         icon.removeAttribute("src");
         icon.hidden = true;
       }
     });
-    const targetStageCheckbox = Array.from(
-      filterForm.querySelectorAll('[data-multi-checkbox="stage"]'),
-    ).find((input) => input instanceof HTMLInputElement && input.value === stageKey);
-    if (targetStageCheckbox instanceof HTMLInputElement) targetStageCheckbox.checked = true;
-    filterForm.querySelectorAll('[data-multi-checkbox="difficulty"]').forEach((checkbox) => {
-      if (checkbox instanceof HTMLInputElement) checkbox.checked = checkbox.value === modeId;
-    });
-    stageRows.forEach((stageRow) => {
-      if (stageRow instanceof HTMLDetailsElement) stageRow.open = false;
-    });
+    filterForm.querySelectorAll("[data-rank-option]").forEach(o => o.removeAttribute("aria-selected"));
+    stageRows.forEach(row => { if (row instanceof HTMLDetailsElement) row.open = false; });
+    closeAllMenus();
+  };
+
+  const refreshFilters = () => {
     updateHeroToggle("supporting");
     updateHeroToggle("excluded");
     updateMultiToggle("difficulty");
     updateMultiToggle("stage");
     updateMultiToggle("creator");
-    closeAllMenus();
     applyFilters();
-    targetStageRow.open = true;
+  };
 
-    if (options.updateUrl !== false) {
-      const url = new URL(window.location.href);
+  const applyStageReplaySelection = (
+    modeId: string, stageKey: string, entry: "direct" | "history" | "link" | "tip", lessonId?: string,
+  ) => {
+    if (!(filterForm instanceof HTMLFormElement) || !validStage(modeId, stageKey)) return;
+    const row = stageRows.find(row => row.getAttribute("data-stage") === stageKey);
+    restoreFilterDefaults();
+    filterForm.querySelectorAll<HTMLInputElement>('[data-multi-checkbox="difficulty"]').forEach(box => {
+      box.checked = box.value === modeId;
+    });
+    const box = filterForm.querySelector<HTMLInputElement>('[data-multi-checkbox="stage"][value="' + stageKey + '"]');
+    if (box) box.checked = true;
+    if (!(row instanceof HTMLDetailsElement)) missingStage = stageKey;
+    refreshFilters();
+    if (row instanceof HTMLDetailsElement) {
+      row.open = true;
+      selectReplay(row, entry, lessonId);
+    } else clearSelection();
+    if (entry === "link" || entry === "tip") {
+      const url = new URL(location.href);
       url.searchParams.set("mode", modeId);
       url.searchParams.set("stage", stageKey);
       url.hash = "campaign-replays";
-      window.history.replaceState(null, "", url);
-    }
-    if (options.scroll !== false) {
-      document.querySelector("#campaign-replays")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (url.href !== location.href) history.pushState(null, "", url);
+      row?.querySelector<HTMLElement>("summary")?.focus({ preventScroll: true });
+      document.getElementById("campaign-replays")?.scrollIntoView({ behavior: "instant", block: "start" });
     }
   };
 
   document.addEventListener("campaign:filter-stage", (event) => {
     if (!(event instanceof CustomEvent)) return;
-    const modeId = typeof event.detail?.modeId === "string" ? event.detail.modeId : "";
-    const stageKey = typeof event.detail?.stageKey === "string" ? event.detail.stageKey : "";
-    applyStageReplaySelection(modeId, stageKey);
+    const { modeId, stageKey, lessonId } = event.detail ?? {};
+    if (typeof modeId !== "string" || typeof stageKey !== "string") return;
+    applyStageReplaySelection(modeId, stageKey, lessonId ? "tip" : "link", lessonId);
+  });
+
+  // Only an explicit expansion counts. A redraw or a programmatic open must remain quiet.
+  stageRows.forEach(row => {
+    if (!(row instanceof HTMLDetailsElement)) return;
+    row.querySelector("summary")?.addEventListener("click", () => {
+      if (!row.open) selectReplay(row, "picker");
+    });
   });
 
   statisticsGrid?.addEventListener("click", (event) => {
@@ -839,34 +914,22 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
     enableSupportingHeroFromStatistic(trigger);
   });
 
-  filterForm?.addEventListener("reset", () => {
-    window.setTimeout(() => {
-      rankToggles.forEach((toggle) => {
-        if (!(toggle instanceof HTMLButtonElement)) return;
-        toggle.dataset.maxSort = "";
-        const text = toggle.querySelector("[data-toggle-text]");
-        const icon = toggle.querySelector("[data-toggle-icon]");
-        if (text) text.textContent = "Any rank";
-        if (icon instanceof HTMLImageElement) {
-          icon.removeAttribute("src");
-          icon.hidden = true;
-        }
-      });
-      updateHeroToggle("supporting");
-      updateHeroToggle("excluded");
-      updateMultiToggle("difficulty");
-      updateMultiToggle("stage");
-      updateMultiToggle("creator");
-      stageRows.forEach((stageRow) => {
-        if (stageRow instanceof HTMLDetailsElement) stageRow.open = false;
-      });
-      closeAllMenus();
-      applyFilters();
-      const url = new URL(window.location.href);
+  filterForm?.addEventListener("reset", (event) => {
+    event.preventDefault();
+    clearSelection("table");
+    restoreFilterDefaults();
+    refreshFilters();
+    const url = new URL(location.href);
+    if (url.hash === "#campaign-replays" || url.hash === "#campaign-replay-filters") {
       url.searchParams.delete("mode");
       url.searchParams.delete("stage");
-      window.history.replaceState(null, "", url);
-    });
+      history.replaceState(history.state, "", url);
+    }
+  });
+
+  document.querySelector("[data-clear-empty]")?.addEventListener("click", () => {
+    if (filterForm instanceof HTMLFormElement) filterForm.reset();
+    document.querySelector<HTMLElement>("[data-campaign-evidence] summary")?.focus();
   });
 
   document.addEventListener("click", (event) => {
@@ -875,23 +938,35 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeAllMenus();
+    if (event.key !== "Escape") return;
+    const active = menuToggles.find(toggle => toggle.getAttribute("aria-expanded") === "true");
+    closeAllMenus();
+    if (active instanceof HTMLButtonElement) active.focus();
   });
 
-  const initialUrl = new URL(window.location.href);
-  const initialMode = initialUrl.searchParams.get("mode") || "";
-  const initialStage = initialUrl.searchParams.get("stage") || "";
-  if (initialMode && initialStage) {
-    applyStageReplaySelection(initialMode, initialStage, { scroll: false, updateUrl: false });
-  } else {
-    applyFilters();
-  }
+  const loadStage = (entry: "direct" | "history") => {
+    const url = new URL(location.href);
+    const keys = url.searchParams.getAll("stage");
+    const modes = url.searchParams.getAll("mode");
+    const mode = modes[0] ?? keys[0]?.split(":")[0] ?? "";
+    const valid = keys.length === 1 && modes.length <= 1 && validStage(mode, keys[0]);
+    if (valid && ["#campaign-replays", "#campaign-replay-filters"].includes(url.hash)) {
+      applyStageReplaySelection(mode, keys[0], entry);
+    } else {
+      if (!valid) clearSelection("table");
+      restoreFilterDefaults();
+      refreshFilters();
+    }
+  };
+  if (filterForm instanceof HTMLFormElement) filterForm.hidden = false;
+  loadStage("direct");
+  window.addEventListener("popstate", () => loadStage("history"));
 </script>
 
 <style>
   .filter-section,
   .strategies-section {
-    scroll-margin-top: 6rem;
+    scroll-margin-top: 1rem;
   }
 
   .filter-section,
@@ -1489,6 +1564,14 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
     -webkit-line-clamp: 2;
   }
 
+  .video-link small.watch-time {
+    display: block;
+    color: #e8d9b7;
+    font-size: .8rem;
+    line-height: 1.4;
+    overflow: visible;
+  }
+
   .empty-state {
     padding: 1rem;
     border: 1px solid #333;
@@ -1541,6 +1624,8 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
   }
 
   @media (max-width: 700px) {
+    .filters .filter-menu { position: static; width: 100%; margin-top: .35rem; }
+    .filters .filter-toggle { scroll-margin-block: 4rem; }
     .filters {
       grid-template-columns: 1fr;
     }
@@ -1598,9 +1683,22 @@ const getTimestampedVideoUrl = (url: string, timestampSeconds?: number) => {
     }
 
   }
+  [hidden] { display: none !important; }
+  .energy-guide, .stage-plan, .empty-state { color: #d8d5cf; font-size: .9rem; line-height: 1.5; overflow-wrap: anywhere; }
+  .energy-guide { margin-bottom: .7rem; }
+  .energy-guide summary, .stage-plan, .empty-state a { color: #f5d76e; cursor: pointer; }
+  .energy-guide summary, .stage-plan { display: block; padding: .55rem 0; }
+  .energy-guide summary { display: list-item; }
+  .empty-state button { display: block; margin: .6rem auto 0; padding: .75rem; color: white; font: inherit; border: 1px solid #d4af37; border-radius: .45rem; background: #191919; cursor: pointer; }
+  .filters :is(button, summary):focus-visible, .video-link:focus-visible, .energy-guide summary:focus-visible, .empty-state button:focus-visible {
+    outline: 2px solid #ffdc80;
+    outline-offset: 2px;
+  }
+  .video-link, .team-energy-value, .least-energy-badge { overflow-wrap: anywhere; }
   .stage-row > summary:focus-visible { outline: 2px solid var(--tm-gold); outline-offset: -3px; }
   @media (max-width: 850px) {
     .table-header { display: none; }
+    .stage-row { min-width: 0; }
     .stage-row > summary {
       min-width: 0;
       grid-template-columns: 30px auto 2.4em minmax(0, 1fr);

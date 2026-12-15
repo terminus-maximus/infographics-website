@@ -32,15 +32,13 @@ const {
   battleGuide = "indomitus-mirror",
   content = defaultGuideContent,
   equipmentRecommendation = getIndomitusMirrorEquipmentRecommendation,
-  requiredHeroesIntroduction = "Makhotep, Imospekh, and Aleph-Null are required throughout Indomitus Mirror. Every recommendation below is loaded from the campaign recommendation JSON, so rank, ability, and equipment targets stay synchronized as those files change.",
-  supportingHeroesIntroduction = "Elite can open a full five-Necron roster, making Anuphet, Thothmek, and Thutmose substantially more valuable. All three are shown together because they form one clear class of optional Necron support.",
-  bossesIntroduction = "The five Indomitus Mirror bosses appear at Normal Stages 15, 30, 45, 60, and 75. Their Elite chapter encounters occur at Stages 8, 16, 24, 32, and 40.",
+  requiredHeroesIntroduction = "Makhotep, Imospekh, and Aleph-Null are required throughout Indomitus Mirror. Keep Aleph-Null within repair range. Let the two shooters stay back if one more attack would cost a medal.",
+  supportingHeroesIntroduction = "Elite allows up to five Necrons. Try Anuphet for extra bodies, Thothmek to protect a hero from the first hit or Thutmose to finish armoured enemies.",
+  bossesIntroduction = "Vindicta is first, followed by Bellator, Certus, Varro and Calgar. Incisus appears as a guest in Normal 60 and 75. Farm his shards in Indomitus Normal 27.",
 } = Astro.props;
 const { bossContent, difficultStageGroups, overviewContent, requiredHeroContent, supportingHeroes } = content;
 
 const findMode = (modeId: string) => modes.find((mode) => mode.id === modeId)!;
-const findStage = (modeId: string, stageNumber: number) =>
-  findMode(modeId).stages.find((stage) => stage.number === stageNumber)!;
 
 const tocGroups = [
   {
@@ -114,11 +112,12 @@ const tocGroups = [
       <span class="section-icon" aria-hidden="true">◆</span>
       <div>
         <h3>Recommended Investment</h3>
+        {battleGuide === "saim-hann" && <p>Calandis equips two pistols. The second item is defensive for Aethana and Eldryon.</p>}
 
         <h4>Normal Investment</h4>
         <InvestmentTable label="Normal investment recommendations">
           <table>
-            <thead><tr><th scope="col">Hero</th><th scope="col">Rank</th><th scope="col">Active</th><th scope="col">Passive</th><th scope="col">Weapon</th><th scope="col">Defense</th></tr></thead>
+            <thead><tr><th scope="col">Hero</th><th scope="col">Rank</th><th scope="col">Active</th><th scope="col">Passive</th><th scope="col">Weapon</th><th scope="col">{battleGuide === "saim-hann" ? "Item 2" : "Defense"}</th></tr></thead>
             <tbody>{overviewContent.normalInvestment.map((row) => {
               const character = characters[row.characterId];
               const rank = ranks[row.rankId];
@@ -126,11 +125,11 @@ const tocGroups = [
               return (
                 <tr>
                   <td data-label="Hero"><span class="table-hero"><img src={character.portrait} alt={character.name} title={character.name} width="42" height="42" loading="lazy" /></span></td>
-                  <td data-label="Rank"><img class="table-rank-icon" src={rank.badge} alt={`${rank.name} rank`} title={rank.name} width="42" height="42" loading="lazy" /></td>
+                  <td data-label="Rank"><img class="table-rank-icon" src={rank.badge} alt={`${rank.name} rank`} title={rank.name} width="42" height="42" loading="lazy" /><span class="rank-name">{rank.name}</span></td>
                   <td data-label="Active"><span class="table-ability"><img src={`/images/abilities/${row.abilityIconName}-Active.webp`} alt={`${character.shortName} active ability`} width="38" height="38" loading="lazy" /><strong>{row.active}</strong></span></td>
                   <td data-label="Passive"><span class="table-ability"><img src={`/images/abilities/${row.abilityIconName}-Passive.webp`} alt={`${character.shortName} passive ability`} width="38" height="38" loading="lazy" /><strong>{row.passive}</strong></span></td>
                   <td data-label="Weapon"><span class="table-equipment"><EquipmentBadge equipment={equipment.weapon} size={42} /><strong>{equipment.weapon.rank}</strong></span></td>
-                  <td data-label="Defense"><span class="table-equipment"><EquipmentBadge equipment={equipment.defense} size={42} /><strong>{equipment.defense.rank}</strong></span></td>
+                  <td data-label={battleGuide === "saim-hann" ? "Item 2" : "Defense"}><span class="table-equipment"><EquipmentBadge equipment={equipment.defense} size={42} /><strong>{equipment.defense.rank}</strong></span></td>
                 </tr>
               );
             })}</tbody>
@@ -140,7 +139,7 @@ const tocGroups = [
         <h4>Elite Investment</h4>
         <InvestmentTable label="Elite investment recommendations">
           <table>
-            <thead><tr><th scope="col">Hero</th><th scope="col">Rank</th><th scope="col">Active</th><th scope="col">Passive</th><th scope="col">Weapon</th><th scope="col">Defense</th></tr></thead>
+            <thead><tr><th scope="col">Hero</th><th scope="col">Rank</th><th scope="col">Active</th><th scope="col">Passive</th><th scope="col">Weapon</th><th scope="col">{battleGuide === "saim-hann" ? "Item 2" : "Defense"}</th></tr></thead>
             <tbody>{overviewContent.eliteInvestment.map((row) => {
               const character = characters[row.characterId];
               const rank = ranks[row.rankId];
@@ -148,11 +147,11 @@ const tocGroups = [
               return (
                 <tr>
                   <td data-label="Hero"><span class="table-hero"><img src={character.portrait} alt={character.name} title={character.name} width="42" height="42" loading="lazy" /></span></td>
-                  <td data-label="Rank"><img class="table-rank-icon" src={rank.badge} alt={`${rank.name} rank`} title={rank.name} width="42" height="42" loading="lazy" /></td>
+                  <td data-label="Rank"><img class="table-rank-icon" src={rank.badge} alt={`${rank.name} rank`} title={rank.name} width="42" height="42" loading="lazy" /><span class="rank-name">{rank.name}</span></td>
                   <td data-label="Active"><span class="table-ability"><img src={`/images/abilities/${row.abilityIconName}-Active.webp`} alt={`${character.shortName} active ability`} width="38" height="38" loading="lazy" /><strong>{row.active}</strong></span></td>
                   <td data-label="Passive"><span class="table-ability"><img src={`/images/abilities/${row.abilityIconName}-Passive.webp`} alt={`${character.shortName} passive ability`} width="38" height="38" loading="lazy" /><strong>{row.passive}</strong></span></td>
                   <td data-label="Weapon"><span class="table-equipment"><EquipmentBadge equipment={equipment.weapon} size={42} /><strong>{equipment.weapon.rank}</strong></span></td>
-                  <td data-label="Defense"><span class="table-equipment"><EquipmentBadge equipment={equipment.defense} size={42} /><strong>{equipment.defense.rank}</strong></span></td>
+                  <td data-label={battleGuide === "saim-hann" ? "Item 2" : "Defense"}><span class="table-equipment"><EquipmentBadge equipment={equipment.defense} size={42} /><strong>{equipment.defense.rank}</strong></span></td>
                 </tr>
               );
             })}</tbody>
@@ -207,30 +206,23 @@ const tocGroups = [
 
 <section class="guide-panel" id="difficult-stages" aria-labelledby="difficult-stages-heading">
   <h2 id="difficult-stages-heading">Difficult Stages</h2>
-  <p class="section-intro">The stages below generated the strongest concentration of community help requests, difficult replay searches, and “final missing medal” complaints. Difficulty is not determined by rank alone—deployment, equipment, target priority, and enemy behavior can be just as important.</p>
+  <p class="section-intro">Open a difficulty and choose the battle costing you a medal. Try the first move before changing equipment.</p>
   <div class="disclosure-stack">
     {difficultStageGroups.map((group) => (
       <details class="guide-disclosure" id={group.id}>
         <summary>{group.title}</summary>
         <div class="disclosure-content stage-grid">
           {group.stages.map((stage) => (
-            <article class="stage-card">
+            <article class="stage-card" id={"strategy-"+group.modeId+"-"+stage.number}>
               <span class="stage-number">{stage.number}</span>
               <div>
                 <h3>{group.title} {stage.number} — {stage.title}</h3>
-                <h4>Why players struggle</h4>
+                <h4>Watch for</h4>
                 <p>{stage.why}</p>
                 <h4>Strategy</h4>
                 <ul>{stage.strategy.map((item) => <li>{item}</li>)}</ul>
-                <h4>Closing note</h4>
-                <p>{stage.closing}</p>
-                <StageReplayPreview
-                  mode={findMode(group.modeId)}
-                  stage={findStage(group.modeId, stage.number)}
-                  videos={videos}
-                  characters={characters}
-                  ranks={ranks}
-                />
+                <p class="stage-takeaway">{stage.closing}</p>
+                <StageReplayPreview mode={findMode(group.modeId)} stageNumber={stage.number} videos={videos} characters={characters} ranks={ranks} />
               </div>
             </article>
           ))}
@@ -251,7 +243,7 @@ const tocGroups = [
               <div>
                 <h3>{boss.heading}</h3>
                 <div class="appearance-list" aria-label={`${boss.heading} stage appearances`}>
-                  {boss.appearances.map((appearance) => <span>{appearance}</span>)}
+                  {boss.appearances.map((appearance) => <a href={"?mode="+appearance.split(" ")[0].toLowerCase()+"&stage="+appearance.toLowerCase().replace(" ","%3A")+"#stage-help"}>{appearance}</a>)}
                 </div>
                 <div class="copy-stack">{boss.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div>
               </div>
@@ -543,7 +535,7 @@ const tocGroups = [
     margin: 0.35rem 0 0.75rem;
   }
 
-  .appearance-list span {
+  .appearance-list a {
     padding: 0.25rem 0.55rem;
     border: 1px solid #49411f;
     border-radius: 999px;

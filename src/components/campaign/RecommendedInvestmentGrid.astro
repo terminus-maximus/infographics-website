@@ -43,6 +43,7 @@ const campaigns = getRequiredRecommendationCampaigns().map((campaign) => {
         <a href={`${campaign.url}/`}>{campaign.name}</a>
       </h3>
 
+      {campaign.url.endsWith("/saim-hann") && <p>Calandis equips two pistols.</p>}
       <InvestmentTable label={`${campaign.name} recommended investment table`}>
         <table>
           <thead>
@@ -53,7 +54,7 @@ const campaigns = getRequiredRecommendationCampaigns().map((campaign) => {
               <th scope="col"><span>Elite</span><span>Active</span></th>
               <th scope="col"><span>Elite</span><span>Passive</span></th>
               <th scope="col"><span>Elite</span><span>Weapon</span></th>
-              <th scope="col"><span>Elite</span><span>Defense</span></th>
+              <th scope="col"><span>Elite</span><span>{campaign.url.endsWith("/saim-hann") ? "Item 2" : "Defense"}</span></th>
             </tr>
           </thead>
           <tbody>
@@ -65,16 +66,16 @@ const campaigns = getRequiredRecommendationCampaigns().map((campaign) => {
               return (
                 <tr>
                   <td class="hero-icon-cell">
-                    <img src={character.portrait} alt={`${row.terminusName} portrait`} width="52" height="52" loading="lazy" />
+                    <img src={character.portrait} alt={`${row.terminusName} portrait`} width="52" height="52" loading="lazy" /><span class="rank-name">{character.name}</span>
                   </td>
                   <td>
                     <span class="rank-target" title={normalRank.name} aria-label={normalRank.name}>
-                      <img src={normalRank.badge} alt="" width="42" height="42" loading="lazy" />
+                      <img src={normalRank.badge} alt="" width="42" height="42" loading="lazy" /><span class="rank-name">{normalRank.name}</span>
                     </span>
                   </td>
                   <td>
                     <span class="rank-target" title={eliteRank.name} aria-label={eliteRank.name}>
-                      <img src={eliteRank.badge} alt="" width="42" height="42" loading="lazy" />
+                      <img src={eliteRank.badge} alt="" width="42" height="42" loading="lazy" /><span class="rank-name">{eliteRank.name}</span>
                     </span>
                   </td>
                   <td class="ability-target">{row.elite.active}</td>

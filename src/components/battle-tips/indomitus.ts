@@ -26,10 +26,10 @@ const wrath: Lesson = {
       hits.length === 4,
       hits.length + ' of 4 hit.',
       hits.length === 4
-        ? 'The target and all three Warriors beside it take damage. Those three are outside Varro’s direct casting range.'
+        ? 'Varro hits all three Warriors outside his casting range because they stand beside his target.'
         : others.length
-          ? 'Only one Warrior stands beside this one. Find a target with three neighbours.'
-          : 'This Warrior is alone. Look for a cluster.',
+          ? 'This Warrior has only one neighbour, so look for a target with three.'
+          : 'This Warrior stands alone, so the cast can’t spread.',
       [
         frame('Hit area', '', {
           layers: [mark('outline', area(at)), mark('hit', hits)],
@@ -72,8 +72,8 @@ const follow: Lesson = {
       win,
       follow.length + ' of 2 follow-up attacks.',
       win
-        ? 'Bellator attacks from beside both Inceptors. Each has an enemy in reach, so both attack again.'
-        : 'Both can reach the Warrior, but only one stands next to Bellator. He needs to touch both.',
+        ? 'Both Inceptors stand beside Bellator when he attacks and can reach the Warrior.'
+        : 'Both Inceptors can reach the Warrior, but only one stands beside Bellator when he attacks.',
       [
         frame('Bellator', 'Bellator attacks the Warrior.', {
           pieces,
@@ -113,9 +113,9 @@ const march: Lesson = {
     const n = eligible.length;
     const result = ['0 of 2 swarms qualify.', '1 of 2 swarms qualifies.', '2 of 2 swarms act again.'];
     const reason = [
-      'Both neighbours are characters. Move beside the summons.',
-      'Imospekh is a character. Only the nearby swarm gets another action.',
-      'Both swarms are next to Makhotep. Each gets another action. What they do depends on the board.',
+      'Both neighbours are characters, so move Makhotep beside the summoned swarms.',
+      'Only the adjacent swarm acts again because Imospekh is a character.',
+      'Each swarm beside Makhotep gets another action, and the board determines what it does.',
     ];
     return choice(
       at,
@@ -171,7 +171,7 @@ const watch: Lesson = {
       'Fire at the stationary Guardsman.',
       false,
       'No interceptions.',
-      'Shooting now spends Imospekh’s attack. He won’t enter Overwatch when you end the turn.',
+      'If Imospekh shoots now, he spends the attack he needs to enter Overwatch.',
       [
         frame('No Overwatch', '', {
           layers: [mark('miss', [stay])],
@@ -186,7 +186,7 @@ const watch: Lesson = {
       'End the turn without attacking.',
       true,
       'Both intercepted.',
-      'The first Overwatch kill keeps Imospekh in Overwatch with one fewer hit. The second Guardsman faces five hits instead of six.',
+      'The first kill keeps Imospekh in Overwatch, but his next attack drops from six hits to five.',
       [
         frame('First', 'Six hits available. The first Guardsman falls.', {
           pieces: troops([shoot, paths[0][1], paths[1][0]]),

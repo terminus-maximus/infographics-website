@@ -1,4 +1,6 @@
 ---
+import {battles,orders,nameOf} from "../../lib/battle-help";
+import {characterReferences} from "../../lib/campaigns";
 import RequiredHeroIcons from "./RequiredHeroIcons.astro";
 import type { RequiredHeroIcon } from "../../data/graphics";
 
@@ -11,27 +13,34 @@ interface Props {
 }
 
 const { title, description, href, thumbnail, requiredHeroes } = Astro.props;
+const slug=href.split('/')[2], info=orders[slug], ref=battles[slug];
 ---
 
 <a class="campaign-card" href={href}>
   <div class="image-wrap">
-    <img src={thumbnail} alt={`${title} preview`} loading="lazy" />
+    <img src={thumbnail} alt={`${title} preview`} width="600" height="337" loading="lazy" />
   </div>
 
   <div class="title-row">
-    <h3>{title}</h3>
+    <h3>{ref?.name??title} →</h3>
   </div>
   {requiredHeroes?.length ? (
-    <RequiredHeroIcons heroes={requiredHeroes} />
+    <RequiredHeroIcons heroes={ref?ref.trio.map(id=>({name:nameOf(id),portrait:characterReferences[id].portrait})):requiredHeroes} showNames />
   ) : (
     <p>{description}</p>
   )}
+  {info && <div class="advice"><p>{info[1]}</p><p>{info[2]}</p></div>}
 </a>
 
 <style>
+  .campaign-card .advice p{font-size:.9rem;color:#e2dfd5;line-height:1.5;margin:.85rem 0 0}
+  .campaign-card .advice p:last-child{color:#f2cf7c}
+  .campaign-card :global(.required-heroes){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem}
+  .campaign-card :global(.hero-name){font-size:.74rem;overflow-wrap:anywhere}
+  .campaign-card :global(.hero-icon){min-width:0}
   .campaign-card {
     display: block;
-    padding: 1.5rem;
+    padding: 1rem;
     border: 1px solid #333;
     border-radius: 12px;
     background: #1e1e1e;

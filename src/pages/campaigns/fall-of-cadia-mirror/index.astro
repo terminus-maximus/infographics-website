@@ -2,6 +2,8 @@
 import GuideHeroLinks from "../../../components/heroes/GuideHeroLinks.astro";
 import { campaignHeroProfileGroups } from "../../../lib/campaign-hero-profiles";
 import "../../../styles/campaign-layout.css";
+import StageHelp from "../../../components/campaign/StageHelp.astro";
+import InfographicUpdated from "../../../components/InfographicUpdated.astro";
 import CampaignHero from "../../../components/campaign/CampaignHero.astro";
 import RecommendationSections from "../../../components/RecommendationSections.astro";
 import FallOfCadiaMirrorGuideContent from "../../../components/campaign/FallOfCadiaMirrorGuideContent.astro";
@@ -53,27 +55,26 @@ const rankMap = Object.fromEntries(Object.values(rankReferences).map((rank) => [
   <main class="tm-guide">
     <CampaignHero title={fallOfCadiaMirrorPage.title} subtitle={fallOfCadiaMirrorPage.subtitle} infographicSrc={fallOfCadiaMirrorPage.featuredImage} backHref="/campaigns/" backLabel="All Campaign Guides" />
     <div class="tm-wrap tm-manual campaign-page">
+    <StageHelp />
     <section class="featured-section" aria-labelledby="featured-infographic-heading">
       <h2 id="featured-infographic-heading">Featured Infographic</h2>
+      <InfographicUpdated imageSrc={fallOfCadiaMirrorPage.featuredImage} />
       <a class="image-link" href={fallOfCadiaMirrorPage.featuredImage} target="_blank" rel="noopener noreferrer" data-ga4-infographic-open data-ga4-infographic-title="Fall of Cadia Mirror Campaign Guide" data-ga4-link-source="image">
-        <img class="infographic" src={fallOfCadiaMirrorPage.featuredWebImage} alt={fallOfCadiaMirrorPage.featuredImageAlt} loading="lazy" />
+        <img class="infographic" width="700" height="394" src={fallOfCadiaMirrorPage.featuredWebImage} alt={fallOfCadiaMirrorPage.featuredImageAlt} loading="lazy" />
       </a>
-      <p class="caption"><a href={fallOfCadiaMirrorPage.featuredImage} target="_blank" rel="noopener noreferrer">CLICK FULL-SIZE INFOGRAPHIC</a></p>
+      <p class="caption"><a href={fallOfCadiaMirrorPage.featuredImage} data-ga4-infographic-open data-ga4-infographic-title={fallOfCadiaMirrorPage.title} data-ga4-link-source="caption" target="_blank" rel="noopener noreferrer">Open full-size infographic ↗</a></p>
+      <p class="gear-key">The graphic shows the higher item level for each hero. Unc means Uncommon and Leg means Legendary. <a href="#required-heroes">See both equipment targets</a>.</p>
     </section>
 
     <FallOfCadiaMirrorGuideContent characters={characterReferences} modes={fallOfCadiaMirrorCampaign.modes} videos={fallOfCadiaMirrorCampaign.videos} ranks={rankReferences} />
 
     <StageEvidenceTable modes={fallOfCadiaMirrorCampaign.modes} videos={fallOfCadiaMirrorCampaign.videos} characters={characterReferences} ranks={rankReferences} requiredCharacterIds={requiredCharacterIds} campaignName="Fall of Cadia Mirror">
-      <div class="filter-introduction" slot="filter-introduction">
-        <p class="filter-callout"><strong>Stuck on a specific stage?</strong> Select the difficulty and stage number to compare team compositions, hero ranks, and successful strategies.</p>
-        <p>Every recommendation on this page is supported by campaign research, documented clears, or the Terminus Maximus Campaign Replay Library. Use the filters below to find successful Fall of Cadia Mirror runs for any available Normal or Elite stage.</p>
-        <p>Compare teams carefully. A low-rank clear may depend on stronger equipment, Isabella, a heavily developed carry, favorable enemy movement, or exact turn-by-turn positioning. The most useful replay is the one whose roster and investment most closely resemble your own.</p>
-      </div>
+      <div class="filter-introduction" slot="filter-introduction"><p>Filter by a hero you own or the highest rank you can field. Compare whole teams. A lower rank can depend on stronger abilities or equipment.</p></div>
     </StageEvidenceTable>
 
     <section class="statistics-section" id="campaign-replay-statistics" aria-labelledby="campaign-statistics-heading" data-campaign-statistics data-rank-map={JSON.stringify(rankMap)}>
       <h2 id="campaign-statistics-heading">Campaign Replay Statistics</h2>
-      <p class="statistics-note">These ranks change as you apply Filters</p>
+      <p class="statistics-note">Highest rank seen in each hero’s matching clears. These observations come from different teams.</p>
       <div class="statistics-grid" data-statistics-grid>
         {statisticCharacterIds.map((characterId) => {
           const character = characterReferences[characterId];

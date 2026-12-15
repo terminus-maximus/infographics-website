@@ -28,7 +28,7 @@ const shot: Lesson = {
       'Snappa shoots at 95% health.',
       false,
       'Armour unchanged.',
-      'At 95%, Snappa ignores some armour for his own shot. The next Ork still faces full armour. A later repair can’t change the shot.',
+      'At 95% health, Snappa ignores some armour for his own shot but leaves it intact for the next Ork.',
       [
         frame('Shot', 'Snappa fires at 95%. Enemy armour stays full.', {
           arrows: [[origin, armour, 'attack']],
@@ -55,7 +55,7 @@ const shot: Lesson = {
       'Gibba repairs Snappa to 100%.',
       true,
       'Armour reduced.',
-      'Gibba takes Snappa from 95% to 100%. Power Trip adds a hit and lowers the target’s armour. The shot costs 5% of maximum health, putting Snappa back at 95%.',
+      'Repairing Snappa to 100% lets Power Trip add a hit and lower the target’s armour for the next Ork.',
       [
         frame('Repair', 'Snappa is back at full health. Enemy armour is still full.', {
           arrows: [[gibba, origin, 'safe']],
@@ -65,7 +65,7 @@ const shot: Lesson = {
             [armour, 'Full'],
           ],
         }),
-        frame('Shot', 'Snappa ends at 95%. The next Ork faces lower armour.', {
+        frame('Shot', 'The shot costs 5% of Snappa’s maximum health, taking him back to 95%.', {
           arrows: [[origin, armour, 'attack']],
           layers: [mark('hit', [armour])],
           tags: [
@@ -105,7 +105,7 @@ function waaagh(): Lesson {
         'Walk out before using Waaagh!',
         false,
         'Waaagh! unavailable.',
-        'Once Boss moves, he can’t activate Waaagh! this turn. Start with the ability.',
+        'Moving first prevents Boss from using his active this turn.',
         [
           frame('Move', '', {
             pieces: [unit('Boss', openings[0]), ...staticPieces],
@@ -120,7 +120,7 @@ function waaagh(): Lesson {
         'Use Waaagh! from the starting hex.',
         true,
         'Two Boyz before the charge.',
-        'Boss uses Waaagh! while he’s still in place. The Boyz appear in the two open hexes. Then he charges.',
+        'Using his active before moving lets Boss summon a Boy in each open hex and then charge.',
         [
           frame('Summon', 'Both Boyz appear beside Boss.', {
             pieces: [unit('Boss', origin), ...boyz, ...staticPieces],
@@ -162,10 +162,10 @@ const bolts: Lesson = {
       win,
       affected.length + ' of 3 suppressed.',
       win
-        ? 'Both nearby Orks are in range. Boltstorm suppresses all three for one round.'
+        ? 'Both neighbours are within range two, so Boltstorm suppresses all three Orks for one round.'
         : misses.length
-          ? 'D stands next to the target but is three hexes from Burchard. Boltstorm only reaches two.'
-          : 'The middle Ork is beside this one. The effect stops there. It can’t spread from one neighbour to the next.',
+          ? 'D stands beside the target but is three hexes from Burchard, beyond Boltstorm’s range of two.'
+          : 'Only the middle Ork stands beside this target, and Boltstorm can’t spread from one neighbour to the next.',
       [
         frame('Neighbours', 'Check the six hexes beside the target.', {
           layers: [mark('outline', area(at))],
@@ -206,7 +206,7 @@ function push(): Lesson {
         ['Godswyl starts here.', 'The Ork starts here.', 'This hex is empty.'][i],
         i === 1,
         i === 1 ? 'He takes the Ork’s hex.' : i === 0 ? 'He steps forward.' : 'The Ork lands there.',
-        'Godswyl pushes the Ork back and stuns it for one round. He can move, so he takes the space it left.',
+        'With room to follow, Godswyl pushes the Ork back, stuns it for one round and steps into its old hex.',
         [
           frame('Push', 'The Ork is pushed back one hex and stunned.', {
             pieces: [unit('Godswyl', origin), unit('ork', behind)],

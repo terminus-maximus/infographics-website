@@ -28,77 +28,53 @@ const targetsFor = (terminusName: string) => {
 
 export const overviewContent = {
   timing: {
-    callout: "Clear first. Medal later. Complete Normal relatively early, farm its efficient nodes, and return to Elite when the guaranteed drops justify the investment.",
+    callout: "Start when you have Kut, Sibyll and Thaddeus. Give Thaddeus the first chance to solve a damage problem.",
     paragraphs: [
-      "Fall of Cadia Mirror becomes available after Kut Skoden, Sibyll Devine, and Thaddeus Noble are unlocked through the original Fall of Cadia campaign. It is a useful early-to-midgame project because Mirror nodes offer efficient, specialized farming.",
-      "Push Normal for new nodes even when a stage awards fewer than three medals. Earning all 225 Normal medals unlocks Elite, but forcing expensive promotions solely to reach Elite can be a poor trade for a developing account.",
-      "Elite becomes more attractive once the account has a strong shared Imperial support core. Its guaranteed first upgrade copy makes several Astra Militarum and general progression nodes especially valuable. Recommended Investment targets are practical, repeatable goals—not minimum clears that may depend on favorable crits, blocks, enemy movement, or many attempts.",
+      "Farm the trio in Fall of Cadia Normal at 15, 30 and 45 respectively. A strong Bellator or Isabella can help on larger maps. Normal 63 and Elite 29 leave them at home.",
     ],
   },
   progression: {
-    callout: "Required Carry: Thaddeus. Kut screens, Sibyll stays protected, and Isabella is the Best Support whenever supports are permitted.",
-    introduction: "Treat the campaign as a progression loop rather than one uninterrupted completion project.",
+    callout: "Test the trio on Normal 63 before upgrading five heroes.",
+    introduction: "If Sibyll is your only loss, first check which Bloodletter reached her.",
     steps: [
-      "Unlock Kut, Sibyll, and Thaddeus through Fall of Cadia.",
-      "Push Normal and open its efficient farming nodes.",
-      "Build the Required Carry first: Thaddeus instead of equalizing the required trio.",
-      "Use Kut as the forward screen and keep Sibyll protected.",
-      "Bring Isabella whenever the deployment rules allow her.",
-      "Return for all 225 Normal medals when Elite is the next useful goal.",
-      "Strengthen the required trio for Elite 2, 12, 29, and 36.",
-      "Add shared-account Imperial supports for the remaining Elite stages.",
+      "Start Kut and Thaddeus beside Sibyll to get Nightshroud. Move Kut into the safest available approach.",
+      "Shoot the Bloodletter with a clear charge on Sibyll. Leave her out of melee even if it costs her an attack.",
+      "If Kut lives and Sibyll still dies, try another starting hex for her. If Kut falls first, give him a better defensive item.",
     ],
     paragraphs: [
-      "The current documented support list is Adepta Sororitas, Adeptus Custodes, Adeptus Mechanicus, Astra Militarum, Black Templars, Blood Angels, Dark Angels, Space Wolves, and Ultramarines.",
-      "Normal mixes three-, four-, and five-character deployments. Elite 2, 12, 29, and 36 allow only Kut, Sibyll, and Thaddeus, so no support hero can replace investment in the required trio.",
+      "Once the trio survives, raid 63 for Artificial Vertebrae or continue to 75 for Abaddon. Save badges until you know whether the next problem is survival or damage.",
     ],
   },
   normalInvestment: investmentRows.map((row) => ({ characterId: row.characterId, rankId: row.normal.rankId, abilityIconName: row.abilityIconName, active: row.normal.active, passive: row.normal.passive })),
   eliteInvestment: investmentRows.map((row) => ({ characterId: row.characterId, rankId: row.elite.rankId, abilityIconName: row.abilityIconName, active: row.elite.active, passive: row.elite.passive })),
   strategyTips: [
-    ["Use a Screened Ranged Wedge", "Put Kut on the forward collision hex, keep Thaddeus one layer behind with clear range-three lines, and place Sibyll on a protected lateral or back hex."],
-    ["Build the Required Carry First", "Thaddeus carries. Use Basilisk Barrage for priority targets, protected clusters, and Havoc Suppression. Preserve clear firing lanes and avoid committing him before the Barrage decision is made."],
-    ["Keep Sibyll Protected", "Sibyll supplies Psychic damage and lets adjacent allies begin the turn with Infiltrate. She should enable safe movement through Overwatch, not walk into the lane herself."],
-    ["Start With the Best Support", "On unrestricted stages, start with Isabella. Position her behind the frontline and adjacent to the heroes most likely to take damage; her healing and resurrection create the safest three-medal margin."],
-    ["Solve Havoc Overwatch First", "Suppress Havocs with Thaddeus before moving, cross with an ally that began beside Sibyll, or reposition and bait. Do not force an exposed move through an active lane."],
-    ["Keep Bloodletters Off Sibyll", "Bloodletters gain extra pressure into Psykers. Let Kut or another durable frontliner receive the charge while Sibyll remains screened."],
-    ["Clear First, Medal Later", "If one hero dies, diagnose the exact failure before promoting everyone. Positioning, defensive gear, Isabella, or one focused Thaddeus upgrade may add the needed margin more efficiently."],
+    ["Count the hits", "A Bloodletter gets an extra hit for charging and another against a Psyker. A charge into Sibyll can mean three hits instead of one."],
+    ["Cross Overwatch with Nightshroud", "An ally who starts the turn beside Sibyll gains Infiltrate for the turn, even if they move apart. Sibyll herself still needs a safe route."],
+    ["Aim past the Terminator", "A Chaos Terminator takes half the hits meant for a neighbour, rounded down. A single Psychic hit stays on the target. Use Sibyll when the enemy you need to finish is protected."],
   ] as Array<[string, string]>,
 };
 
 export const requiredHeroContent: HeroGuide[] = [
   {
     heading: "Kut Skoden",
-    role: "Frontline screen, durable collision point, and backline protector.",
+    role: "Keep Bloodletters off Sibyll",
     ...targetsFor("Kut"),
-    paragraphs: [
-      "Kut's primary contribution is often the attack that Sibyll or Thaddeus never receives. Put him on the forward collision hex, block direct routes into the backline, and let enemies spend their opening pressure on him.",
-      "His physical bulk is especially important on restricted stages where Isabella and other supports cannot deploy. Move the best available defensive equipment onto him when the trio is failing to survive an enemy turn.",
-      "Do not judge Kut only by damage. Screening, body-blocking, and controlling who the enemy can reach are the foundation of the campaign's safest formation.",
-    ],
-    callout: "Kut screens: make him the safe answer to the enemy's first contact.",
+    paragraphs: ["Put Kut where the nearest Bloodletter has to go around him to reach her. Frag Bomb hits the target and neighbouring units on both sides, except Kut."],
+    callout: "Check for friendly heroes in the blast before throwing.",
   },
   {
     heading: "Sibyll Devine",
-    role: "Protected Psychic damage, Infiltrate utility, and armored-target pressure.",
+    role: "Protection at deployment and Psychic damage",
     ...targetsFor("Sibyll"),
-    paragraphs: [
-      "Sibyll's Psychic damage is valuable into Chaos Terminators and other armored enemies, while her adjacency utility can let a key ally begin the turn with Infiltrate and cross a Havoc Overwatch lane safely.",
-      "Keep her on a protected lateral or rear hex. Bloodletters gain additional pressure into Psykers, and an underbuilt Sibyll should never be the character used to test an Overwatch lane.",
-      "On trio-only stages, preserve her first and use Kut's position to control contact. Her utility matters most when she survives long enough to shape several turns.",
-    ],
-    callout: "Protect Sibyll instead of trying to make her a tank.",
+    paragraphs: ["Nightshroud protects allies who start adjacent and helps them cross Overwatch. Psychic Maelstrom can get through Terminator Armour even on the first attack."],
+    callout: "Keep a second attacker ready in case her active gets only one hit.",
   },
   {
     heading: "Thaddeus Noble",
-    role: "Primary carry, long-range damage, Suppression, and priority-target removal.",
+    role: "A three-hex shot or a map-wide barrage",
     ...targetsFor("Thad"),
-    paragraphs: [
-      "Thaddeus is the Required Carry. His range lets him work behind Kut, while Basilisk Barrage can soften or remove a priority target anywhere on the map when he has not moved.",
-      "Suppressive Fire makes him the campaign's best answer to Elite Havocs: Barrage the Overwatch threat or its protected cluster before exposing vulnerable allies to the lane.",
-      "If damage is the bottleneck, invest in Thaddeus first. On late trio-only stages, a stronger Thaddeus can compensate for more modest Kut and Sibyll investment more effectively than equal promotions across all three.",
-    ],
-    callout: "Required Carry: Chaddeus. Preserve his firing lanes and invest where the damage bottleneck actually is.",
+    paragraphs: ["A normal ranged attack can suppress a Havoc outside its two-hex reach. Use Basilisk Barrage before moving if the target is farther away. It grows more accurate with each round."],
+    callout: "If a Bloodletter is already within three hexes, take the reliable shot.",
     featured: true,
   },
 ];
@@ -106,58 +82,176 @@ export const requiredHeroContent: HeroGuide[] = [
 export const bestSupportingHero: HeroGuide = {
   characterId: "adeptHospitaller",
   heading: "Isabella",
-  role: "Best Support, healing, resurrection, and three-medal protection.",
-  paragraphs: [
-    "Isabella is the clear Best Support for Fall of Cadia Mirror.",
-    "Keep her behind the frontline and adjacent to the characters most likely to absorb the enemy turn. Kut's screening and the campaign's compact formation give her passive healing ideal conditions, while her active can rescue a medal by resurrecting a defeated Imperial hero.",
-    "She cannot deploy on Elite 2, 12, 29, or 36. Isabella makes the campaign dramatically easier without eliminating the need to build Kut, Sibyll, and Thaddeus.",
-  ],
-  callout: "Best Support: if Isabella is allowed on the map, start team-building with her.",
+  role: "Protect a hero who survives the hit",
+  paragraphs: ["Place her beside the hero taking repeated hits. The passive only heals a survivor. Keep an open adjacent hex if you want to resurrect a fallen Imperial."],
+  callout: "If Sibyll dies in one charge, change her position first.",
   featured: true,
 };
 
 export const supportingHeroGroups: Array<{ id: string; title: string; heroes: HeroGuide[] }> = [
   {
     id: "campaign-comrades",
-    title: "Campaign Comrades",
+    title: "Other campaign heroes",
     heroes: [
-      { characterId: "ultraInceptorSgt", heading: "Bellator", role: "Durable frontline support, multi-hit attacker, and summon engine.", paragraphs: ["Bellator reinforces Kut on the frontline and uses Inceptors to add bodies between Chaos enemies and the backline. Those summons can occupy attack hexes, redirect movement, and absorb a Bloodletter charge or Terminator attack.", "He is also a strong account-wide Imperial investment, so campaign resources spent on him continue paying off elsewhere."], callout: "Use Bellator and his Inceptors to make the battlefield crowded in your favor." },
-      { characterId: "templAggressor", heading: "Brother Burchard", role: "Durable frontliner, body-blocker, and close-range area damage.", paragraphs: ["Burchard can reinforce Kut, close lanes into the backline, and punish enemies packed around the frontline with Blast damage.", "Choose him when one anchor is not enough and the map allows a second durable body to form a genuine wall in front of Thaddeus and Sibyll."], callout: "Burchard turns one frontline anchor into two." },
-      { characterId: "adeptRetributor", heading: "Vindicta", role: "Accessible area damage and clustered-enemy clearing.", paragraphs: ["Vindicta punishes Traitor Guardsmen and Bloodletters that bunch around Kut. She is especially attractive early because many accounts already have her.", "Plan her Flame hexes carefully: burning terrain can interfere with the compact formation Isabella, Kut, and Sibyll want to maintain."], callout: "Let Kut gather the problem; let Vindicta burn the problem." },
+      { characterId: "ultraInceptorSgt", heading: "Bellator", role: "Fill a gap in front of Sibyll", paragraphs: ["Drop Inceptors between the Bloodletters and the back line. If the charge is coming now, an early summon may save a medal."], callout: "Start him beside Sibyll to cross a Havoc’s range safely." },
+      { characterId: "templAggressor", heading: "Brother Burchard", role: "Control a second approach", paragraphs: ["Fire from two hexes at a group of Bloodletters. Boltstorm can catch neighbours that are also within range."], callout: "Aim at the middle one before the group spreads." },
+      { characterId: "adeptRetributor", heading: "Vindicta", role: "Clear a crowd from range", paragraphs: ["Fire before Kut closes in. Her ranged splash can hit your heroes and leave Fire on the ground."], callout: "Keep Sibyll off affected tiles when Traitor Guardsmen are in range." },
     ],
   },
   {
     id: "elite-heroes",
-    title: "Elite Heroes",
+    title: "Options for Elite",
     heroes: [
-      { characterId: "custoBladeChampion", heading: "Kariyan", role: "High-investment carry and durable frontline support.", paragraphs: ["A heavily developed Kariyan can take dangerous forward positions and compensate for weaker required heroes wherever supports are permitted.", "His best use is bringing an existing high-end investment into Cadia, not starting a campaign-specific build."], callout: "Bring the monster you already built; do not build the monster just for Cadia." },
-      { characterId: "ultraCalgar", heading: "Marneus Calgar", role: "Premium frontline wall, area damage, and ally support.", paragraphs: ["Calgar fits beside Kut on the dangerous edge of the formation. Their two durable bodies keep Bloodletters and Terminators away from Sibyll and Thaddeus while Calgar contributes meaningful damage."], callout: "Calgar gives Thaddeus room to shoot by making the frontline exceptionally hard to break." },
-      { characterId: "bloodDeathCompany", heading: "Lucien", role: "Mobile damage carry and rapid threat removal.", paragraphs: ["Lucien protects the formation by removing dangerous enemies before they act. His mobility is an aggressive answer to an exposed Havoc or backline threat.", "He does not heal or resurrect the required trio, so his offense must become defense."], callout: "Solve incoming damage by deleting its source." },
-      { characterId: "bloodIntercessor", heading: "Mataneo", role: "Mobility, temporary bodies, and enemy-targeting disruption.", paragraphs: ["Mataneo reaches priority targets while his additional bodies block routes and change enemy targeting. A well-placed body can absorb a Bloodletter charge, disrupt a Terminator route, or preserve Isabella's healing formation."], callout: "Mataneo wins space, and space keeps the required trio alive." },
-      { characterId: "astraDreir", heading: "Lord Marshal Varnan Dreir", role: "Durable charging frontliner and self-sustaining pressure.", paragraphs: ["Dreir pushes the fight away from vulnerable characters. His charge pressure and self-sustain reduce the number of attacks that reach the Astra Militarum backline.", "He cannot replace Isabella's healing, but he can prevent damage through pressure, positioning, and durability."], callout: "Dreir protects the backline by moving the fight somewhere else." },
+      { characterId: "custoBladeChampion", heading: "Kariyan", role: "Hold a crowded flank", paragraphs: ["If you have him built, let several Bloodletters get beside him. His extra attack can hit every neighbour when no enemy Big Target is adjacent."], callout: "Keep your other heroes out of the route the Bloodletters take." },
+      { characterId: "ultraCalgar", heading: "Marneus Calgar", role: "A wide answer to Bloodletters", paragraphs: ["Keep the first line together until several enemies are within two hexes. Then spend his active before another wave reaches Sibyll."], callout: "Give Thaddeus a spot beside him for extra damage." },
+      { characterId: "bloodDeathCompany", heading: "Lucien", role: "A second attack for stragglers", paragraphs: ["Use a normal attack where another Bloodletter is within two hexes. Keep control of his next move by saving Black Rage."], callout: "Avoid an automatic charge through a Havoc’s Overwatch." },
+      { characterId: "bloodIntercessor", heading: "Mataneo", role: "Reach a Havoc before it fires", paragraphs: ["Use Hammer of Wrath before moving. It gives him Infiltrate for the charge and can strike enemies beside the target."], callout: "Eliminate or occupy the gun before moving Sibyll." },
+      { characterId: "astraDreir", heading: "Lord Marshal Varnan Dreir", role: "Ride past Overwatch", paragraphs: ["Leading the Charge gives him Infiltrate and can leave Death Riders next to another target. Check the free hexes before using it."], callout: "Use him if the back row stays out of Kut’s reach." },
     ],
   },
 ];
 
 export const difficultStageGroups = [
-  { id: "difficult-normal-stages", modeId: "normal", title: "Normal", stages: [
-    { number: 63, title: "Required-Trio Check", why: "A late required-trio-only deployment exposes weak required heroes and removes Isabella's safety net.", strategy: ["Build the formation around Kut's screen and Thaddeus's firing lane.", "Keep Sibyll out of direct Bloodletter routes.", "Preserve Basilisk Barrage for the enemy that opens the backline.", "Clear first and return for the third medal after focused upgrades."], closing: "This is the Normal reminder that supports make the campaign easier but cannot replace the required trio." },
-    { number: 75, title: "Abaddon", why: "The final Normal boss combines Terminator durability, surrounding Chaos pressure, and a full-team survival requirement.", strategy: ["Control the approach before collapsing on Abaddon.", "Keep Thaddeus behind Kut with a clear line to priority threats.", "Use Isabella when permitted to preserve the three-medal margin.", "Avoid leaving Sibyll exposed during the final cleanup."], closing: "Win the formation battle first; the boss is safer once the routes into the backline are closed." },
-  ]},
-  { id: "difficult-elite-stages", modeId: "elite", title: "Elite", stages: [
-    { number: 2, title: "First Trio-Only Test", why: "The first Elite restriction removes Isabella and every other optional support immediately.", strategy: ["Let Kut own the contact hex.", "Keep Thaddeus stationary until the Barrage decision is made.", "Use Sibyll's adjacency utility without exposing her.", "Treat the stage as a formation test, not proof that one low-rank clear defines the minimum investment."], closing: "This stage asks whether the trio functions without Isabella, not whether your support roster is strong." },
-    { number: 12, title: "Trio-Only Formation Check", why: "Another support-free map tests the same compact formation at a higher enemy threshold.", strategy: ["Inspect Overwatch lanes before moving.", "Preserve Kut's health by controlling who can contact him.", "Keep Sibyll protected and let Thaddeus solve the damage bottleneck.", "Do not chase a special minimum rank; strengthen the hero who is actually failing."], closing: "Use the trio principles consistently: Kut screens, Thaddeus carries, Sibyll stays protected." },
-    { number: 29, title: "Late Trio-Only Gate", why: "The late restriction exposes weak required heroes, and very low-rank clears are too dependent on execution and RNG to define one useful minimum.", strategy: ["Do not plan around Isabella; she cannot deploy.", "Move the best defensive gear to the hero who dies first.", "Use Kut to deny the cleanest route into Thaddeus or Sibyll.", "Treat extremely low-rank clears as proof of possibility, not a practical recommendation."], closing: "Positioning and concentrated investment matter more than equal ranks across the trio." },
-    { number: 36, title: "Final Trio-Only Gate", why: "This is the clearest required-trio investment check in the campaign.", strategy: ["Use Silver-range Kut and Sibyll as protected utility while Gold-range Thaddeus supplies the damage.", "Solve Havoc Overwatch before moving a vulnerable hero.", "Restart an opening that creates an unrecoverable backline breach.", "Add durability only where the actual death occurs."], closing: "Build around Thaddeus rather than promoting the trio equally." },
-    { number: 39, title: "Penultimate Support Stage", why: "Supports return, but late-Elite damage and positioning still punish a fragile formation.", strategy: ["Start with Isabella when available.", "Add a durable body or mobile threat remover that already serves the wider account.", "Keep the likely casualty adjacent to Isabella.", "Treat optimized low-rank clears as demonstrations, not Recommended Investment targets."], closing: "Isabella adds enormous leverage here, but she still needs a formation that prevents clean one-shots." },
-    { number: 40, title: "Abaddon", why: "The final battle combines a durable boss with Elite enemy pressure while every required hero must survive.", strategy: ["Use Kut and a durable support to hold the dangerous edge.", "Let Thaddeus Suppress or remove the highest-priority ranged threat.", "Keep Isabella adjacent to the likely casualty when she is available.", "Collapse on Abaddon only after the backline is safe."], closing: "Gold I across the trio is more than enough with good supports; focused Thaddeus investment can substitute for excess Sibyll investment." },
-  ]},
+  {
+    id: "difficult-normal-stages",
+    modeId: "normal",
+    title: "Normal",
+    stages: [
+      {
+        number: 63,
+        title: "Four Bloodletters hunting Sibyll",
+        why: "The trio faces four Bloodletters and four Traitor Guardsmen. One charging Bloodletter can hit Sibyll three times.",
+        strategy: [
+          "Start Kut and Thaddeus beside Sibyll. Put Kut between her and the nearest charge. Shoot the Bloodletter that can go around him.",
+          "Before throwing Frag Bomb, check all six hexes around the target for allies. Keep Sibyll away from the blast.",
+        ],
+        closing: "If Kut holds, keep your defensive upgrades for later. Three medals open the Artificial Vertebrae farm.",
+      },
+      {
+        number: 75,
+        title: "Isolate Abaddon",
+        why: "Five Bloodletters can get stronger around Abaddon. Two Chaos Terminators can take hits for them.",
+        strategy: [
+          "Deal with any Bloodletter that can reach Sibyll. Give Kut the approach with the most enemies.",
+          "Hit a protected target with Sibyll’s Psychic attack. Pull Abaddon away from the Terminators before spending a multi-hit attack.",
+        ],
+        closing: "Keep a finisher ready for Abaddon’s Resilient trait.",
+      },
+    ],
+  },
+  {
+    id: "difficult-elite-stages",
+    modeId: "elite",
+    title: "Elite",
+    stages: [
+      {
+        number: 2,
+        title: "First Havoc with the trio",
+        why: "A Havoc can fire again after an Overwatch kill. A Terminator can absorb some of the hits aimed at it.",
+        strategy: [
+          "Start Kut beside Sibyll, then use his Infiltrate to move into reach. Keep Sibyll outside the Havoc’s two-hex range.",
+          "Shoot from three hexes with Thaddeus to suppress the Havoc. Use Sibyll on the Terminator when the way is safe.",
+        ],
+        closing: "Check that the gun is suppressed before moving Sibyll.",
+      },
+      {
+        number: 12,
+        title: "Two Havocs and seven Guardsmen",
+        why: "A route past one Havoc can still leave the second covering Sibyll.",
+        strategy: [
+          "Start both allies beside her. Move Kut toward one Havoc and suppress the other with Thaddeus.",
+          "Keep Sibyll off tiles with ground effects. Traitor Guardsmen deal more damage there.",
+        ],
+        closing: "If she cannot move safely, leave her behind for a turn.",
+      },
+      {
+        number: 29,
+        title: "Two Terminators with five Bloodletters",
+        why: "Only the trio fits. Draw Fire can split a multi-hit attack and leave the Bloodletter threatening Sibyll alive.",
+        strategy: [
+          "Choose an isolated Bloodletter for Thaddeus. If the dangerous one is beside a Terminator, try Sibyll’s single Psychic hit from safety.",
+          "Let Kut take the charge. Use Frag Bomb only once the team is clear of the target’s neighbours.",
+        ],
+        closing: "If both heroes live but the Bloodletters keep slipping through, improve Thaddeus’s damage before Kut’s active.",
+      },
+      {
+        number: 36,
+        title: "Two Bloodletters among six shooters",
+        why: "The Bloodletters are the immediate risk to Sibyll. The Guardsmen punish a retreat onto hazardous ground.",
+        strategy: [
+          "Check both charges and shoot the one Kut cannot block. Start beside Sibyll for the damage reduction.",
+          "Move to clear ground before the Guardsmen fire. Save Frag Bomb for a group away from your team.",
+        ],
+        closing: "Keep the trio together for another Nightshroud turn if the first volley hurt.",
+      },
+      {
+        number: 39,
+        title: "Twelve Bloodletters",
+        why: "All twelve enemies are melee threats. You can use two extra Imperial heroes here.",
+        strategy: [
+          "Put a second sturdy hero on the flank Kut cannot cover. Burchard can hit a group at range or Bellator can occupy the approach with Inceptors.",
+          "Keep Sibyll behind them. If a direct route opens, spend the next attack there before chasing a weakened enemy.",
+        ],
+        closing: "Use Isabella if you need healing between hits. An early summon can prevent the charge entirely.",
+      },
+      {
+        number: 40,
+        title: "Seven Terminators and two Havocs",
+        why: "The Havocs can be suppressed. The Terminators and Abaddon cannot.",
+        strategy: [
+          "Use Thaddeus from three hexes against one Havoc. Send an ally who started beside Sibyll to engage the other.",
+          "Use Psychic damage on one Terminator at a time. Keep several hits in reserve for Abaddon once his neighbours are gone.",
+        ],
+        closing: "With both guns quiet, bring Isabella up for a rescue or have Bellator hold the approach to Sibyll.",
+      },
+    ],
+  },
 ];
 
 export const bossContent = [
-  { characterId: "blackTerminator", heading: "Angrax", appearances: ["Normal 15", "Elite 8"], paragraphs: ["Keep Sibyll out of his contact route and let Kut absorb the approach.", "Use ranged pressure from behind the screen and avoid surrounding him with vulnerable heroes."] },
-  { characterId: "blackPossession", heading: "Archimatos", appearances: ["Normal 30", "Elite 16"], paragraphs: ["Burst Archimatos before Bloodletter pressure compounds.", "Protect Sibyll from the summons and deny open adjacent hexes when possible."] },
-  { characterId: "blackObliterator", heading: "Volk", appearances: ["Normal 45", "Elite 24"], paragraphs: ["Modern Volk is much bulkier than older guides suggest and benefits from Heavy Weapon.", "Thaddeus's range and Suppression are especially useful while Kut controls the frontline."] },
-  { characterId: "blackHaarken", heading: "Haarken Worldclaimer", appearances: ["Normal 60", "Elite 32"], paragraphs: ["Screen his mobile approach and avoid offering Sibyll as an easy finishing target.", "Focus damage once he commits so his pressure cannot build through repeated kills."] },
-  { characterId: "blackAbaddon", heading: "Abaddon the Despoiler", appearances: ["Normal 75", "Elite 40"], paragraphs: ["Control the surrounding threats and approach lanes before committing to the boss.", "Use Isabella's compact healing formation where permitted and keep Thaddeus firing safely from behind Kut."] },
+  {
+    characterId: "blackTerminator",
+    heading: "Angrax",
+    appearances: ["Normal 15", "Elite 8"],
+    paragraphs: [
+      "Leaving a hex beside Angrax triggers his passive. Decide who can stay there before moving into melee.",
+      "In Elite, suppress the Havoc first. Use Sibyll’s Psychic damage to get through Angrax’s first-attack protection.",
+    ],
+  },
+  {
+    characterId: "blackPossession",
+    heading: "Archimatos",
+    appearances: ["Normal 30", "Elite 16"],
+    paragraphs: [
+      "His Bloodletters can keep appearing beside a target while it survives and has room around it. Leave Sibyll away from the intended victim.",
+      "Normal starts with seven Bloodletters. Elite adds an eighth and two Havocs. Use Nightshroud to get a defender forward.",
+    ],
+  },
+  {
+    characterId: "blackObliterator",
+    heading: "Volk",
+    appearances: ["Normal 45", "Elite 24"],
+    paragraphs: [
+      "His active can hit a target and nearby units. Keep your vulnerable heroes away from the first hero you send forward.",
+      "His range is three. Elite also has three Havocs, so check the overlapping two-hex zones before crossing.",
+    ],
+  },
+  {
+    characterId: "blackHaarken",
+    heading: "Haarken Worldclaimer",
+    appearances: ["Normal 60", "Elite 32"],
+    paragraphs: [
+      "He flies four hexes and can hit the unit directly behind his first target. Offset Sibyll from Kut by one hex.",
+      "Both versions have six Bloodletters. In Elite, check two Havocs before moving a hero who lacks Infiltrate.",
+    ],
+  },
+  {
+    characterId: "blackAbaddon",
+    heading: "Abaddon the Despoiler",
+    appearances: ["Normal 75", "Elite 40"],
+    paragraphs: [
+      "Nearby Chaos units gain damage as he attacks. Draw the nearest group away or remove the enemies within two hexes of him.",
+      "Save a Psychic attack for his armour and another hit in case he survives on one health. He can reset his health with his active.",
+    ],
+  },
 ];

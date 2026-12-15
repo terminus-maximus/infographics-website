@@ -28,30 +28,22 @@ const targetsFor = (terminusName: string) => {
 
 export const overviewContent = {
   timing: {
+    callout: "Bring Boss Gulgortz, Gibbascrapz and Snappawrecka. Improve Boss first if the Boyz cannot hold the line.",
     paragraphs: [
-      "Octarius is a medium-priority campaign overall, but it becomes high priority when its upgrade nodes solve a current account bottleneck. Push Normal while inexpensive Ork upgrades keep opening useful stages, then pause when the next milestone demands several ranks without an immediate payoff.",
-      "Do not let Octarius's old reputation dictate current investment. Boss Gulgortz, Snotflogga, Snappawrecka, and Gibbascrapz have all changed substantially since the oldest guides and completion videos were published.",
-      "All 225 Normal medals unlock Octarius Elite. Make that medal cleanup when Elite nodes are useful to your account, then progress only as far as the next farming unlock justifies the cost.",
+      "If another campaign needs Metal Joints, Normal 6 gives you an early farm. For Octarius Mirror, the three Black Templars you need are on Normal 15, 30 and 45.",
     ],
-    callout: "Push for useful farms. Pause when Ork upgrades become expensive. Return when Elite solves a real account bottleneck.",
   },
   progression: {
-    introduction: "Build Octarius around one Required Carry, two survival-focused Required Heroes, and Snotflogga whenever deployment allows him.",
+    callout: "Make the first Waaagh! count.",
+    introduction: "If no Boyz appear, check the space and the order of your moves before spending badges.",
     steps: [
-      "Build Boss Gulgortz first as the Required Carry.",
-      "Keep Gibbascrapz close enough to repair and protect the formation.",
-      "Raise Snappawrecka only as much as survival and specific damage checks require.",
-      "Unlock Snotflogga and use him as the default fourth or fifth Ork.",
-      "Open Black Templar shard farms for Octarius Mirror.",
-      "Return for all 225 medals when Octarius Elite is the next valuable goal.",
-      "Test Elite immediately, prioritizing efficient material and boss-shard nodes.",
-      "Escalate Boss and Snot before spreading resources evenly across all five Orks.",
+      "Leave two free hexes beside Boss at deployment. Keep Gibbascrapz off the line directly behind him when you see Pyreblasters.",
+      "Choose a turn when Boss can reach an enemy. Use Waaagh! before moving him. Other Orks get extra movement and stronger normal melee attacks for that turn.",
+      "If the Boyz appear but die too soon to help, raise the active. If Boss falls, try a repair or a defensive item first.",
     ],
     paragraphs: [
-      "Boss Gulgortz, Gibbascrapz, and Snappawrecka are mandatory. Snotflogga and Tanksmasha are the only supporting Ork characters, and several Normal and Elite stages restrict deployment to the required trio or four heroes.",
-      "Current evidence supports concentrated investment rather than a flat roster. Boss does the killing, Gibba creates the bunker, Snot creates expendable targets, and Snappa shoots from behind them.",
+      "Normal 62 allows only the required trio. Use it to decide whether Snappawrecka needs more protection. You can bring a fourth Ork again on 66 and 67.",
     ],
-    callout: "Required Carry: Boss Gulgortz. Best Support: Snotflogga. Keep Gibba and Snappa alive rather than leveling every Ork evenly.",
   },
   normalInvestment: investmentRows.map((row) => ({
     characterId: row.characterId,
@@ -68,75 +60,63 @@ export const overviewContent = {
     passive: row.elite.passive,
   })),
   strategyTips: [
-    ["Build Boss First", "Boss Gulgortz is the Required Carry. Give him the strongest defensive equipment, level WAAAGH! first, and use his durability, summons, mobility, and follow-up damage to protect the weaker compulsory Orks."],
-    ["Plan WAAAGH! Before Moving", "Boss cannot use WAAAGH! after he has moved. Set up the charge one turn ahead, keep two summon hexes free, activate first, and only then reposition the rest of the formation."],
-    ["Use Summons Defensively", "Ork Boyz, the Grot Tank, and Snot's Grots absorb attacks, close lanes, and keep enemies away from Snappa and Gibba. A summon that saves a medal has already done its job."],
-    ["Build the Gibba Bunker", "Keep vulnerable required heroes adjacent to Gibbascrapz when the enemy is about to connect. His repairs and Kustom Force Field are most valuable when the formation stays together."],
-    ["Repair Snappa Before Attacking", "At full health, Snappa's normal attack gains its stronger effect, and every repair also increases the eventual hit count of DAKKA! DAKKA! DAKKA!."],
-    ["Protect the Third Medal", "When the battle is won, hide an injured required hero and let Boss, Snot, and summons clean up. Do not spend Snappa's self-damaging active for inconsequential damage."],
+    ["Repair before firing", "At full health Snappawrecka gets an extra hit and lowers the enemy’s armour with a normal attack. That costs him 5% of his maximum health. Repair him first if you need the effect again."],
+    ["Give the tank a target", "Gibbascrapz’s Grot Tank can fire as soon as it arrives but cannot move that turn. Check the range from the empty hex where it will appear."],
+    ["Step out of line", "A Pyreblaster also burns the hex directly behind its target. Put Gibbascrapz to one side of the Ork he needs to repair."],
   ] as Array<[string, string]>,
 };
 
 export const requiredHeroContent: HeroGuide[] = [
   {
     heading: "Boss Gulgortz",
-    role: "Primary Required Carry, frontline tank, mobile damage dealer, and Ork Boy summoner.",
+    role: "First upgrade and leader of the charge",
     ...targetsFor("Boss"),
-    paragraphs: [
-      "Boss is the required hero most capable of converting concentrated rank and badge investment into campaign progress. His current kit combines durability, melee pressure, ranged follow-up damage, mobility, and two summon bodies.",
-      "WAAAGH! is the first ability priority. Position Boss on the previous turn, preserve the charge target and summon hexes, then activate before moving him. Light 'Im Up deserves meaningful investment once Boss is carrying because it adds damage after every normal attack.",
-      "Move the best available block equipment onto Boss for difficult medals. His job is to take the dangerous approach, keep enemies away from Gibba and Snappa, and create the decisive turn for the rest of the formation.",
-    ],
-    callout: "Required Carry: build Boss first and activate WAAAGH! before moving.",
+    paragraphs: ["Use Waaagh! while Boss is still standing where he began the turn. He calls in two Boyz if there is room, then charges. Your Boyz take a turn too."],
+    callout: "Use a normal ranged attack from three hexes if charging would leave him cut off.",
     featured: true,
   },
   {
     heading: "Gibbascrapz",
-    role: "Required repair support, formation armor, and Grot Tank summoner.",
+    role: "Repair Boss or Snappawrecka",
     ...targetsFor("Gibba"),
-    paragraphs: [
-      "Gibba is the center of the Ork bunker rather than the primary damage carry. His Kustom Force Field rewards adjacency, while repairs preserve required heroes and strengthen Snappa's next attack.",
-      "Summon the Grot Tank where it can immediately attack a priority target. Even when it does not secure a kill, the extra body can absorb pressure and reshape the enemy's approach.",
-      "Keep Gibba near the minimum rank that survives, then add investment when his own durability becomes the reason a restricted-trio stage fails.",
-    ],
-    callout: "Build for survival, repairs, the armor field, and a distracting Grot Tank placement.",
+    paragraphs: ["Stand beside the Ork who needs the extra armour. If both are healthy, look for an open hex where your Grot Tank can fire immediately."],
+    callout: "A delayed tank gets more health. Take the early shot if it saves a hero.",
   },
   {
     heading: "Snappawrecka",
-    role: "Required ranged damage, armor reduction, and priority-target burst.",
+    role: "Armour reduction and ranged support",
     ...targetsFor("Snappa"),
-    paragraphs: [
-      "Snappa should normally receive the lowest rank investment of the mandatory trio. Keep him behind Boss, Snot, summons, and the Grot Tank so his range and armor reduction can contribute without exposing him.",
-      "Repair Snappa before a normal attack when practical to restore his stronger full-health effect and build extra hits for his active. Treat the self-damaging active as a finisher, not a button that must be pressed every battle.",
-      "Add rank only when Snappa repeatedly dies on a compulsory stage or when a specific damage threshold is blocking progress.",
-    ],
-    callout: "Keep Snappa near the survival minimum and avoid using his Active.",
+    paragraphs: ["A normal attack at full health lowers the target’s armour. Let Boss attack that enemy afterward. Each repair also adds hits to Snappawrecka’s active up to its limit."],
+    callout: "His active costs 15% of his maximum health. Check who can hit him next.",
   },
 ];
 
 export const bestSupportingHero: HeroGuide = {
   characterId: "orksRuntherd",
   heading: "Snotflogga",
-  role: "Best Support; durable summoner, Taunt control, and expendable board presence.",
-  paragraphs: [
-    "Snotflogga is the strongest optional campaign support. His Grots attack immediately, Taunt enemies they hit, occupy approach hexes, absorb attacks, and can continue spawning at the end of later turns.",
-    "Set up his active where several adjacent free hexes also touch enemies. A position that creates three useful Grots is usually worth more than an isolated attack that creates only one.",
-    "Build Snot after Boss and use him as the default fourth or fifth hero whenever the stage allows support. Current late-Elite evidence consistently treats Boss and Snot as the two Orks worth escalating above the required baseline.",
-  ],
-  callout: "Best Support: build Snot after Boss and turn enemy approach lanes into Grot-filled traffic jams.",
+  role: "First extra Ork for crowded battles",
+  paragraphs: ["Choose a position with empty hexes touching both Snotflogga and the enemy. Grots summoned by his active can attack and Taunt those enemies."],
+  callout: "If you lack him, keep Gibbascrapz safe and use the tank to cover a flank.",
   featured: true,
 };
 
 export const optionalSupportingHero: HeroGuide = {
   characterId: "orksNob",
   heading: "Tanksmasha",
-  role: "Optional mobile damage and control.",
-  paragraphs: [
-    "Tanksmasha offers four movement, a straight-line charge, displacement, Suppression, and damage reduction after moving. He can be useful when already developed for other modes.",
-    "Octarius evidence does not justify building him ahead of Snotflogga, and restricted-trio stages remove him entirely. Treat Tanksmasha as a roster luxury rather than the solution to campaign progression.",
-  ],
-  callout: "Optional: use Tank if you love Orks, but do not build him primarily for Octarius.",
+  role: "A charge through a line of enemies",
+  paragraphs: ["After the first round, look for a straight line through several enemies. The charge stops at an obstacle or Big Target and can push allies out of formation."],
+  callout: "Use a normal attack after moving two hexes when a long charge would leave him isolated.",
 };
+
+export const zapspitta: HeroGuide = {
+  characterId: "orksWeirdboy",
+  heading: "Zapspitta",
+  role: "Clear a line without catching a friendly Ork",
+  paragraphs: ["Attack after nearby units to build Waaagh! energy. Power Vomit hits along a straight line of three hexes, including your own heroes. Check the whole line first."],
+  callout: "A normal attack halves his stored energy. Too much at the end of your turn costs him 25% of his maximum health.",
+};
+
+const helbrechtPsyker = "Bringing Zapspitta? Helbrecht gains one movement against a Psyker. He and adjacent allies hit Psykers harder in melee.";
 
 export const difficultStageGroups = [
   {
@@ -144,9 +124,47 @@ export const difficultStageGroups = [
     modeId: "normal",
     title: "Normal",
     stages: [
-      { number: 62, title: "Required-Trio Check", why: "This very late three-character battle removes both optional supports, exposing any weakness in Boss, Gibba, or Snappa.", strategy: ["Let Boss take the forward lane and preserve WAAAGH! for the decisive engagement.", "Keep Snappa protected inside Gibba's field.", "Use the Grot Tank to create a fourth target and pressure the most dangerous ranged enemy.", "Move defensive equipment to whichever required hero is being eliminated first."], closing: "Optional investment cannot solve Normal 62; the required trio must survive on its own." },
-      { number: 66, title: "Four-Ork Restriction", why: "Late-campaign scaling combines with a four-character cap, so the fifth roster slot cannot cover weak positioning.", strategy: ["Bring Snot as the fourth hero unless a developed Tanksmasha solves a specific control problem.", "Build the formation around Gibba before enemies connect.", "Use Grots and Ork Boyz to keep pressure away from Snappa.", "Finish one threat completely instead of spreading damage."], closing: "Snot is the default fourth Ork, but Boss still carries the damage and durability check." },
-      { number: 67, title: "Restricted Tyranid Wave", why: "A four-character limit and fast Tyranid pressure can expose the required backline before the formation is established.", strategy: ["Use expendable summons to close approach lanes.", "Do not advance Snappa beyond Gibba's protection for a marginal shot.", "Remove full-health spawning or multiplying targets before they snowball.", "Preserve Boss's active until its movement and summons change the whole turn."], closing: "Control the approach first; chase damage only after the required heroes are safe." },
+      {
+        number: 62,
+        title: "The trio against two Lascannon Teams",
+        why: "Eight Guardsmen stand between your three Orks and two guns with four-hex Overwatch.",
+        strategy: [
+          "Trace the overlap. Approach on a side where only one crew can fire. Keep Gibbascrapz in reach for a repair.",
+          "If Boss can charge safely, use Waaagh! before moving him. Otherwise shoot the closest target and wait for a better opening.",
+        ],
+        closing: "Spend on the Ork who cannot survive a single shot only after trying a safer side.",
+      },
+      {
+        number: 66,
+        title: "Two enemy Grot Tanks",
+        why: "The tanks can fire from three hexes while six Boyz keep you busy. You have one extra slot.",
+        strategy: [
+          "Use Snotflogga if available. Have his Grots draw attacks from the Boyz while Boss moves toward a tank.",
+          "Keep Snappawrecka healthy for his armour reduction. Follow with Boss in melee when you can.",
+        ],
+        closing: "Keep a repair ready for the return shot from the second tank.",
+      },
+      {
+        number: 67,
+        title: "Templars and Termagants",
+        why: "Six Termagants and three Neophytes can all shoot. Chasing the three Initiates can put your whole team in range.",
+        strategy: [
+          "Pick one side for the four Orks. Keep your Grot Tank close enough to fire on the first turn it appears.",
+          "Send Boss and the Boyz at the shooters on that side. Leave Snappawrecka a target within three hexes.",
+        ],
+        closing: "Once one flank is safe, repair before advancing into the other.",
+      },
+      {
+        number: 75,
+        title: "Reach Helbrecht past two guns",
+        why: "Two Lascannon Teams cover the approach and two Pyreblasters punish a straight line behind Boss.",
+        strategy: [
+          "Pick a flank with less Overwatch. Stagger Gibbascrapz beside Boss and leave empty hexes for the Boyz.",
+          "Hit the nearest gun crew before charging Helbrecht. Pull the Initiates away from him if they are benefiting from his melee bonus.",
+          helbrechtPsyker,
+        ],
+        closing: "Keep the supports alive too. When all 225 medals are yours, try Elite 1.",
+      },
     ],
   },
   {
@@ -154,20 +172,126 @@ export const difficultStageGroups = [
     modeId: "elite",
     title: "Elite",
     stages: [
-      { number: 5, title: "First Required-Trio Gate", why: "Elite 5 is the first pure Boss, Gibba, and Snappa investment check, with no Snot support available.", strategy: ["Center the plan on Boss's survival and WAAAGH! turn.", "Keep Gibba adjacent to the expected targets.", "Use the Grot Tank where its immediate shot matters.", "Hide Snappa after he contributes ranged damage."], closing: "If Elite 5 fails consistently, improve the required trio rather than optional heroes." },
-      { number: 10, title: "Second Required-Trio Gate", why: "The same three-character restriction returns after Elite scaling has increased, punishing a roster carried only by Snot.", strategy: ["Transfer the best defensive gear onto the required trio.", "Repair Snappa before his attack when possible.", "Keep summon hexes open before using WAAAGH!.", "Accept a pause if both weak required heroes need several upgrades."], closing: "Elite 10 confirms whether the required core—not the open-stage roster—is ready to progress." },
-      { number: 34, title: "Late Four-Ork Restriction", why: "Four slots near the end of Elite remove the comfort of deploying every available Ork.", strategy: ["Default to Snot as the fourth hero.", "Use Grots to deny routes into the required backline.", "Keep Boss and Snot outward-facing with Gibba and Snappa protected.", "Save burst for enemies that bypass the bunker."], closing: "Do not write or play this stage as if a fifth hero will cover the formation." },
-      { number: 35, title: "Final Restricted Roster", why: "Another late four-character battle tests the same compact roster against higher damage and less room for mistakes.", strategy: ["Start from the safest compact formation.", "Create multiple targets before the enemy's strongest turn.", "Retreat an injured required hero instead of trading damage.", "Change deployment when the same opening repeatedly kills one character."], closing: "Three medals come from protecting the weakest required hero, not from racing the clear." },
-      { number: 36, title: "The Final-Five Wall", why: "Current player evidence identifies Elite 36–40 as the point where a Gold I Boss and Snot with Silver I required supports can stall.", strategy: ["Treat Gold II Boss and Snot as the first evidence-backed late-clear escalation.", "Keep Gibba and Snappa near their survival floor until a failure identifies the next upgrade.", "Move the strongest block and armor equipment before each attempt.", "Use replays as team-composition evidence, not proof of a universal minimum."], closing: "Escalate the two carries first; spread investment only when survival evidence demands it." },
-      { number: 40, title: "High Marshal Helbrecht", why: "The final boss combines Helbrecht with dangerous supporting fire, including lascannons that can remove an underbuilt required hero.", strategy: ["Deploy the Grot Tank where its immediate shot pressures a lascannon.", "Use Snot on the opposite side to create several Grots and divide targeting.", "Group around Gibba's field after the opening engagement.", "Remove dangerous supporting fire before committing to Helbrecht.", "Preserve Boss or Snot burst for the controlled finish."], closing: "Absorb the opening with summons, neutralize the lascannons, then collapse on Helbrecht without exposing the required backline." },
+      {
+        number: 5,
+        title: "Two Aggressors and no fourth Ork",
+        why: "Aggressors can suppress at two hexes and hit nearby tiles with Fragstorm.",
+        strategy: [
+          "Aim at one from three hexes with Snappawrecka. Keep Gibbascrapz away from the likely blast.",
+          "Commit Boss to the wounded Aggressor and give his Boyz room before activating Waaagh!",
+        ],
+        closing: "If a shot hits two Orks, change the formation before upgrading both.",
+      },
+      {
+        number: 10,
+        title: "A Pyreblaster behind the front line",
+        why: "The trio risks both a burning tile and an Aggressor’s blast.",
+        strategy: [
+          "Keep Snappawrecka to one side. Check the hex behind whoever will take the first attack.",
+          "Use his full-health shot to soften the Aggressor, then finish it before spreading damage across the Neophytes.",
+        ],
+        closing: "Keep an open route back to Gibbascrapz for the survivor.",
+      },
+      {
+        number: 24,
+        title: "Thoread behind a Lascannon Team",
+        why: "One gun covers the push and two Pyreblasters can burn the tile behind Boss.",
+        strategy: [
+          "Check the gun’s four-hex reach. Leave two spaces beside Boss before calling the Boyz. Put Gibbascrapz to one side.",
+          "If you brought Snotflogga, use his Grots to occupy the Initiates. If Thoread has just used his protection, spend your next attacks on an enemy outside it.",
+        ],
+        closing: "Raid for Thoread shards after three medals. Normal 45 is another route to Octarius Mirror.",
+      },
+      {
+        number: 34,
+        title: "Ripper Swarms behind you",
+        why: "Two swarms can burrow and surface beside a vulnerable Ork. Four Hormagaunts also want to reach melee.",
+        strategy: [
+          "Keep Gibbascrapz near the group if a swarm disappears. Hold a multi-hit attack for its return.",
+          "Use Boss and the Boyz on the closest Hormagaunts while the fourth Ork keeps a path open to the Termagants.",
+        ],
+        closing: "Before chasing a lone shooter, check for a buried swarm.",
+      },
+      {
+        number: 35,
+        title: "One Aggressor with four Initiates",
+        why: "Only a fourth Ork can join the trio. Fragstorm can hit a tightly packed deployment.",
+        strategy: [
+          "Start Snappawrecka where he can shoot the Aggressor from three hexes. Follow with Boss on the same target.",
+          "Keep Gibbascrapz out of reach when an Initiate can attack and then move another hex.",
+        ],
+        closing: "If the Neophytes keep reaching your repairer, try Snotflogga’s Taunts.",
+      },
+      {
+        number: 36,
+        title: "Two groups closing in",
+        why: "Four Hormagaunts can pin the Orks while two Aggressors get into range.",
+        strategy: [
+          "Deal with the nearest melee threat from a flank. Keep Snappawrecka a step away from the main group.",
+          "Use your strongest attacks on one Aggressor when it closes. Hold the Grot Tank until it can fire at a useful target.",
+        ],
+        closing: "Try four Orks if your fifth keeps falling to splash damage.",
+      },
+      {
+        number: 40,
+        title: "Helbrecht with five Initiates",
+        why: "Two Lascannon Teams can stop the charge before it begins. One Pyreblaster threatens the repairer.",
+        strategy: [
+          "Approach a single gun first. Compare the firing lines again before moving Snappawrecka or committing the Boyz.",
+          "If you brought Snotflogga, use his Grots to occupy Initiates near Helbrecht. Repair Snappawrecka to full, then use his normal attack to soften Helbrecht for Boss.",
+          helbrechtPsyker,
+        ],
+        closing: "Keep Gibbascrapz off the tile behind Boss until the Pyreblaster is gone. Three medals open the Helbrecht farm.",
+      },
     ],
   },
 ];
 
 export const bossContent = [
-  { characterId: "templAggressor", heading: "Brother Burchard", appearances: ["Normal 15", "Elite 8"], paragraphs: ["Do not feed several Orks into his close-range pressure at once.", "Use summons to occupy the approach while Boss creates the decisive melee turn.", "Keep Gibba and Snappa behind the outward-facing units."] },
-  { characterId: "templSwordBrother", heading: "Sword Brother Godswyl", appearances: ["Normal 30", "Elite 16"], paragraphs: ["Respect his single-target burst against underbuilt required heroes.", "Offer Boss, Snot, or an expendable summon as the reachable target.", "Finish the engagement quickly once his support units are controlled."] },
-  { characterId: "templAncient", heading: "Ancient Thoread", appearances: ["Normal 45", "Elite 24"], paragraphs: ["Do not split damage across a formation that benefits from Thoread's support.", "Use ranged pressure and summons to isolate priority enemies.", "Keep Snappa protected while Boss closes the distance."] },
-  { characterId: "templChampion", heading: "Brother Jaeger", appearances: ["Normal 60", "Elite 32"], paragraphs: ["Avoid feeding summons into a position where they create no defensive value.", "Use Boss to anchor the engagement and attack from outside Jaeger's preferred lane.", "Preserve weak required heroes once the battle is under control."] },
-  { characterId: "templHelbrecht", heading: "High Marshal Helbrecht", appearances: ["Normal 75", "Elite 40"], paragraphs: ["Do not automatically boss-rush while lascannons or other supporting threats can reach Gibba and Snappa.", "Divide enemy attention with the Grot Tank, Grots, and Ork Boyz, then regroup around Gibba.", "Commit Boss and Snot only after the dangerous supporting fire is controlled."] },
+  {
+    characterId: "templAggressor",
+    heading: "Brother Burchard",
+    appearances: ["Normal 15", "Elite 8"],
+    paragraphs: [
+      "His normal shot can also hit neighbours within two hexes. Shoot him from three hexes or spread out before closing.",
+      "Normal allows a fourth Ork. Elite allows five and adds two Aggressors, so keep the repairer away from the first blast.",
+    ],
+  },
+  {
+    characterId: "templSwordBrother",
+    heading: "Sword Brother Godswyl",
+    appearances: ["Normal 30", "Elite 16"],
+    paragraphs: [
+      "His active can push a target, stun it and let him step into the vacated tile. Keep the repairer away from that landing spot.",
+      "Both battles have three Pyreblasters. A staggered approach protects the Ork behind the first target.",
+    ],
+  },
+  {
+    characterId: "templAncient",
+    heading: "Ancient Thoread",
+    appearances: ["Normal 45", "Elite 24"],
+    paragraphs: [
+      "He adds a melee hit to allies within two hexes and can protect them for a turn. Pull an Initiate away from the group before attacking it.",
+      "In Normal, keep a multi-hit answer for two Ripper Swarms. In Elite, check the Lascannon Team before charging.",
+    ],
+  },
+  {
+    characterId: "templChampion",
+    heading: "Brother Jaeger",
+    appearances: ["Normal 60", "Elite 32"],
+    paragraphs: [
+      "Jaeger strikes before an incoming melee attack. Use Boss and Snappawrecka at range when a counterattack would finish them.",
+      "Keep Gibbascrapz away from his duel. Elite adds two Aggressors, so avoid standing everyone together.",
+    ],
+  },
+  {
+    characterId: "templHelbrecht",
+    heading: "High Marshal Helbrecht",
+    appearances: ["Normal 75", "Elite 40"],
+    paragraphs: [
+      "His active gives nearby allies stronger melee attacks for two rounds. Separate the Initiates from him or let summons take the first contact.",
+      helbrechtPsyker,
+      "Both versions have two Lascannon Teams. Normal has two Pyreblasters and Elite has one. Check the tile behind the Ork taking the shot.",
+    ],
+  },
 ];

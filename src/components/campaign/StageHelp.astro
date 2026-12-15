@@ -1,0 +1,834 @@
+---
+import { heroById, heroHref } from '../../lib/heroes.mjs';
+import { battles, advice, nameOf } from '../../lib/battle-help';
+import {
+  campaignsBySlug,
+  characterReferences as characters,
+  rankReferences,
+  getTeamScheduledEnergy,
+  replayCue,
+} from '../../lib/campaigns';
+import failures from '../../data/campaigns/difficult-failures.json';
+import worked from '../../data/campaigns/worked.json';
+import {
+  difficultStageGroups as fallOfCadiaGuideContent,
+  bossContent as fallOfCadiaGuideContentBosses,
+} from '../../data/campaigns/fallOfCadiaGuideContent';
+import {
+  difficultStageGroups as fallOfCadiaMirrorGuideContent,
+  bossContent as fallOfCadiaMirrorGuideContentBosses,
+} from '../../data/campaigns/fallOfCadiaMirrorGuideContent';
+import {
+  difficultStageGroups as indomitusGuideContent,
+  bossContent as indomitusGuideContentBosses,
+} from '../../data/campaigns/indomitusGuideContent';
+import {
+  difficultStageGroups as indomitusMirrorGuideContent,
+  bossContent as indomitusMirrorGuideContentBosses,
+} from '../../data/campaigns/indomitusMirrorGuideContent';
+import {
+  difficultStageGroups as octariusGuideContent,
+  bossContent as octariusGuideContentBosses,
+} from '../../data/campaigns/octariusGuideContent';
+import {
+  difficultStageGroups as octariusMirrorGuideContent,
+  bossContent as octariusMirrorGuideContentBosses,
+} from '../../data/campaigns/octariusMirrorGuideContent';
+import {
+  difficultStageGroups as saimHannGuideContent,
+  bossContent as saimHannGuideContentBosses,
+} from '../../data/campaigns/saimHannGuideContent';
+import {
+  difficultStageGroups as saimHannMirrorGuideContent,
+  bossContent as saimHannMirrorGuideContentBosses,
+} from '../../data/campaigns/saimHannMirrorGuideContent';
+const plans: Record<
+  string,
+  { modeId: string; stages: { number: number; why: string; strategy: string[]; closing: string }[] }[]
+> = {
+  'fall-of-cadia': fallOfCadiaGuideContent,
+  'fall-of-cadia-mirror': fallOfCadiaMirrorGuideContent,
+  indomitus: indomitusGuideContent,
+  'indomitus-mirror': indomitusMirrorGuideContent,
+  octarius: octariusGuideContent,
+  'octarius-mirror': octariusMirrorGuideContent,
+  'saim-hann': saimHannGuideContent,
+  'saim-hann-mirror': saimHannMirrorGuideContent,
+};
+const bosses: Record<string, { characterId: string; paragraphs: string[] }[]> = {
+  'fall-of-cadia': fallOfCadiaGuideContentBosses,
+  'fall-of-cadia-mirror': fallOfCadiaMirrorGuideContentBosses,
+  indomitus: indomitusGuideContentBosses,
+  'indomitus-mirror': indomitusMirrorGuideContentBosses,
+  octarius: octariusGuideContentBosses,
+  'octarius-mirror': octariusMirrorGuideContentBosses,
+  'saim-hann': saimHannGuideContentBosses,
+  'saim-hann-mirror': saimHannMirrorGuideContentBosses,
+};
+const slug = Astro.url.pathname.split('/')[2] as keyof typeof worked;
+const guide = campaignsBySlug[slug],
+  rules = battles[slug],
+  lesson = worked[slug];
+const start = lesson.mode + ':' + lesson.stage;
+const mistakes: Record<string, string> = failures[slug];
+const authored = plans[slug].flatMap((group) => group.stages.map((s) => group.modeId + ':' + s.number));
+if (
+  new Set(authored).size !== authored.length ||
+  authored.length !== Object.keys(mistakes).length ||
+  authored.some((key) => !mistakes[key]?.trim())
+)
+  throw new Error('Review difficult stage guidance for ' + slug);
+const link = (key: string, hash = 'stage-help') =>
+  '?mode=' + key.split(':')[0] + '&stage=' + encodeURIComponent(key) + '#' + hash;
+const modes = ['normal', 'elite'] as const;
+const pair = slug.replace('-mirror', '') + (slug.endsWith('-mirror') ? '' : '-mirror');
+const farmSource = slug === 'indomitus' ? slug : pair;
+const farmNote =
+  slug === 'indomitus'
+    ? 'Find starter shards in Indomitus Normal.'
+    : slug.endsWith('-mirror')
+      ? 'For ' + rules.name + ' shards, visit ' + battles[farmSource].name + ' on Normal.'
+      : 'If you already have ' +
+        battles[farmSource].name +
+        ' open, you can farm these shards there on Normal.';
+const farmIds = slug === 'indomitus' ? [...rules.trio, 'ultraApothecary', 'adeptRetributor'] : rules.trio;
+const farms = battles[farmSource].normal
+  .map((m, i) => ({ id: m.shards, no: i + 1 }))
+  .filter((row) => row.id && farmIds.includes(row.id));
+const groups = new Map<string, { id: string; name: string; url: string }[]>();
+for (const id of rules.optional) {
+  const hero = heroById.get(id);
+  if (!hero) throw new Error('Missing eligible hero profile ' + id);
+  const group = groups.get(hero.faction) ?? [];
+  group.push({ id, name: hero.name, url: heroHref(hero) });
+  groups.set(hero.faction, group);
+}
+const sortedGroups = [...groups].sort(([a], [b]) => a.localeCompare(b));
+const replay39 = slug === 'saim-hann-mirror' ? guide.videos['G8dyqpkmJJ0'] : null;
+const demoUrl = (seconds: number) => replay39!.url + '&t=' + seconds + 's';
+const unlock = rules.trio.map(nameOf);
+const supports: Record<string, [string, string]> = {
+  indomitus: [
+    'Bring Incisus if a wounded hero survives long enough to heal. Vindicta can clear a cluster.',
+    'Put Bellator between the threat and Certus. If Certus survives by skipping a shot, leave his rank alone.',
+  ],
+  'indomitus-mirror': [
+    'Try Anuphet for more bodies or Thothmek for protection. Leave an extra Necron out if it keeps dying.',
+    'Keep a route open for Aleph-Null to repair the first Necron hit.',
+  ],
+  'fall-of-cadia': [
+    'Use Abraxas to block a route with summons. Try Rotbone if adjacency and healing would save a medal.',
+    'Let Angrax take the first contact and save Haarken for a safe finish.',
+  ],
+  'fall-of-cadia-mirror': [
+    'Use Bellator to draw attacks or Isabella to heal adjacent allies. Incisus can heal a survivor too.',
+    'Keep Sibyll out of melee. Start a crossing hero next to her when there is Overwatch.',
+  ],
+  octarius: [
+    'Try Snotflogga for more bodies. Only bring Tanksmasha if his charge leaves him safe.',
+    'Keep Gibba close enough to repair Snappawrecka. Use Gulgortz to keep the pressure off them.',
+  ],
+  'octarius-mirror': [
+    'Bellator can give enemies another target. Incisus can cover a surviving hero if Isabella is locked.',
+    'Cover Thoread with Burchard. Check the landing hex before committing Godswyl to a push.',
+  ],
+  'saim-hann': [
+    'Maugan Ra can cover a firing lane. Jain Zar can reach a shooter. The extra slots are optional.',
+    'Move Eldryon for Doom before committing Calandis or Aethana to the attack.',
+  ],
+  'saim-hann-mirror': [
+    'Add Rotbone first if you keep losing a hero. When survival is secure, Archimatos can add a Psychic hit.',
+    'Save Toth’s ranged attack until after the swap. Check where Yazaghor will finish.',
+  ],
+};
+const rows = modes.flatMap((mode) =>
+  rules[mode].map((battle, i) => {
+    const n = i + 1,
+      key = mode + ':' + n;
+    const stage = guide.modes.find((m) => m.id === mode)?.stages.find((s) => s.number === n);
+    const runs = (stage?.evidence ?? [])
+      .map((run) => {
+        const vid = guide.videos[run.videoId],
+          url = new URL(vid.url);
+        if (run.timestampSeconds != null) url.searchParams.set('t', run.timestampSeconds + 's');
+        return { ...run, creator: vid.creator, url: url.href, energy: getTeamScheduledEnergy(run.roster) };
+      })
+      .sort((a, b) => a.energy - b.energy);
+    const needed = battle.required ?? rules.trio;
+    const extra = battle.slots - needed.length;
+    const plan = plans[slug].find((group) => group.modeId === mode)?.stages.find((s) => s.number === n);
+    const boss = battle.boss ? bosses[slug].find((item) => item.characterId === battle.boss) : undefined;
+    const [threat, opening, retry] =
+      key === start
+        ? [lesson.threat, lesson.opening, lesson.failure]
+        : plan
+          ? [plan.why, plan.strategy[0], mistakes[key]]
+          : advice(slug, mode, n, battle, boss?.paragraphs[0]);
+    const extraSteps =
+      key === start
+        ? [lesson.free, ...(plan ? [mistakes[key]] : []), lesson.invest]
+        : plan
+          ? [...plan.strategy.slice(2), plan.closing]
+          : [];
+    const followUp = plan && key !== start ? plan.strategy[1] : undefined;
+    const label = (mode === 'normal' ? 'Normal' : 'Elite') + ' ' + n;
+    const team = (idx: number) =>
+      runs[idx].roster
+        .map((m) => m.characterId)
+        .sort()
+        .join();
+    const other = runs.find((_, i) => i > 0 && team(i) !== team(0));
+    return {
+      key,
+      battle,
+      label,
+      mode,
+      n,
+      needed,
+      extra,
+      threat,
+      opening,
+      retry,
+      runs,
+      other,
+      extraSteps,
+      followUp,
+    };
+  }),
+);
+const quick =
+  slug === 'saim-hann-mirror'
+    ? ['elite:38', 'elite:39', 'elite:40']
+    : [
+        start,
+        slug === 'indomitus'
+          ? 'normal:45'
+          : slug === 'fall-of-cadia-mirror'
+            ? 'elite:29'
+            : slug === 'indomitus-mirror'
+              ? 'normal:15'
+              : 'normal:75',
+        'elite:40',
+      ];
+const comparison = (id: string) =>
+  rows
+    .find((r) => r.key === 'elite:38')
+    ?.runs.find(
+      (r) =>
+        r.videoId === id &&
+        r.roster.some((hero) => hero.characterId === 'thousInfernalMaster' && hero.rankId === 'Gold1'),
+    );
+const cpu = slug === 'saim-hann-mirror' ? comparison('loE6-C-qMIU') : undefined;
+const hring = slug === 'saim-hann-mirror' ? comparison('larlKsmcQ8Y') : undefined;
+---
+<section id="stage-help" class="field" aria-labelledby="field-title" data-initial={start}>
+ <div class="field-bar">
+   <h2 id="field-title">Find your battle</h2>
+   <a href="#investment-plan">Upgrades ↓</a>
+ </div>
+ <form class="picker" hidden>
+  <label>Difficulty<select name="difficulty" aria-label="Battle difficulty">
+    <option value="normal">Normal</option><option value="elite">Elite</option>
+  </select></label>
+  <label>Battle<input name="number" type="number" inputmode="numeric" min="1" max="75" required value={lesson.stage} aria-label="Battle number" /></label>
+  <button type="submit">Show plan</button>
+ </form>
+ <noscript><style>.field .quick,.field .plan-nav [data-copy],.field .plan-nav [data-pick]{display:none}</style>
+   <nav class="fallback" aria-label="Jump to a battle">
+   <p>Find the number, then open the battle for its team and first move.</p>
+   {modes.map(mode=><details><summary>{mode==='normal'?'Normal 1–75':'Elite 1–40'}</summary>
+    <div>{rules[mode].map((_,i)=><a href={'#plan-'+mode+'-'+(i+1)}>{i+1}</a>)}</div>
+   </details>)}</nav>
+ </noscript>
+ <nav class="quick" aria-label="Featured battles">
+  {quick.map(k=><a data-pick={k} href={link(k)}>{rows.find(r=>r.key===k)?.label}</a>)}
+ </nav>
+ <p class="field-status" aria-live="polite" role="status"></p>
+
+ {rows.map(({key,label,mode,n,needed,extra,battle,opening,threat,retry,runs,other,extraSteps,followUp})=>(
+  <details data-help-stage={key} data-count={runs.length} open={key===start} id={'plan-'+mode+'-'+n}>
+   <summary><span>{label}{battle.boss?' · '+nameOf(battle.boss):''}</span><small>{battle.slots} {battle.slots===1?'slot':'slots'}</small></summary>
+   <div class="brief">
+    <div class="play">
+      <div class="portraits">
+       {needed.map(id=><div><img src={characters[id].portrait} width="46" height="46" alt="" loading="lazy"/><span>{nameOf(id)}</span></div>)}
+       {needed.length>0 && extra>0 && <div class="more"><b>+{extra}</b><span>{rules.alliance}</span></div>}
+      </div>
+      <p class="legal">{needed.length?(extra?'Required heroes shown. Add up to '+extra+' '+({Necrons:'Necron',Orks:'Ork'}[rules.alliance as 'Necrons'|'Orks']??rules.alliance)+' '+(extra===1?'hero.':'heroes.'):'Required heroes only. No support slot.'):'Tutorial formation. Use the heroes the game provides.'}</p>
+      <p><strong>Main threat</strong> {threat}</p>
+      <p><strong>First move</strong> {opening}</p>
+      <p><strong>What goes wrong</strong> {retry}</p>
+      {followUp&&<p><strong>Then try</strong> {followUp}</p>}
+      {extraSteps.length>0&&<details class="lineup"><summary>Finish the battle</summary>{extraSteps.map(t=><p>{t}</p>)}</details>}
+      {battle.shards && <p class="farm">◆ {nameOf(battle.shards)} shards · {mode==='elite'?'guaranteed drop':'chance to drop'}</p>}
+      <details class="lineup"><summary>Who you face</summary>
+        <p>{Object.entries(battle.enemies).map(([enemy,count])=>count+' × '+enemy).join(' · ')}</p>
+        {slug==='indomitus-mirror' && battle.enemies.Incisus && <p>Incisus is a guest. Farm his shards in <a href="/campaigns/indomitus/?mode=normal&stage=normal%3A27#stage-help">Indomitus 27</a>.</p>}
+      </details>
+    </div>
+    <div class="evidence">
+      {key==='elite:39'&&replay39&&<div class="swap-film">
+        <p class="label">Watch {replay39.creator} · Elite 39</p>
+        <a href={demoUrl(752)} data-video-id="G8dyqpkmJJ0" data-help-replay rel="noopener noreferrer" target="_blank">▶ Pink Horror and first Screamer · 12:32</a>
+        <a href={demoUrl(774)} data-video-id="G8dyqpkmJJ0" data-help-replay rel="noopener noreferrer" target="_blank">▶ Swap and Toth’s shot · 12:54</a>
+        <p>Yazaghor hits before he swaps. At 13:07 Toth moves beside Abraxas. Watch the open hex after his normal ranged shot at 13:09. The target falls and a Screamer lands.</p>
+      </div>}
+      {runs.length>0 ? <>
+        <p class="label">{runs.length===1?'One listed clear':(runs[0].energy===runs[1].energy?'Tied lowest Team Energy':'Lowest Team Energy')+' · '+runs.length+' clears'}</p>
+        {[runs[0],...(other?[other]:[])].map((run,i)=>
+          <div class="example">
+           {i===1&&<p class="label">Different lineup</p>}
+           <p>{run.roster.map(m=>nameOf(m.characterId)+' '+rankReferences[m.rankId].name).join(' · ')}</p>
+           <a href={run.url} target="_blank" rel="noopener noreferrer" data-help-replay data-video-id={run.videoId}>▶ {run.creator} · {replayCue(run)}</a>
+           <small>{run.energy.toLocaleString('en-US')} Team Energy</small>
+          </div>
+        )}
+        <p class="fine">These ranks belong to one run at a time. Abilities, gear, positioning and luck can change what works.</p>
+        <a data-compare={key} href={link(key,"campaign-replays")}>See {runs.length===1?'the full team':'all '+runs.length+' teams'} →</a>
+      </> : <>
+        <p class="label">No suitable replay yet</p>
+        <p>{needed.length===0?'Follow the tutorial prompts. Save your upgrades until the full team joins.':supports[slug][extra>0?0:1]}</p>
+        <a href="#battle-tips">Practise the technique →</a>
+      </>}
+      {key==='elite:38'&&cpu&&hring&&<p class="fine trade-off">Two Gold I Abraxas clears use high ability levels. <a href={cpu.url} rel="noopener noreferrer" target="_blank" data-video-id={cpu.videoId} data-help-replay>{cpu.creator}</a> reports 38/38 and <a href={hring.url} rel="noopener noreferrer" target="_blank" data-video-id={hring.videoId} data-help-replay>{hring.creator}</a> reports 41/41. The guide targets Gold II with both at 35+. Test the swap before ranking up.</p>}
+      {slug==='saim-hann-mirror'&&key==='elite:40'&&runs.some(r=>r.videoId==='BK-t21IXfOk')&&<p class="fine trade-off">Bigbob’s clip opens during the fight. Watch how Ahriman and Rotbone support the trio. You can leave a slot empty if the extra hero is at risk.</p>}
+    </div>
+   </div>
+   <div class="plan-nav">
+     {n>1 && <a data-pick={mode+':'+(n-1)} href={link(mode+':'+(n-1))}>← {n-1}</a>}
+     <a data-copy href={link(key)}>Copy battle link</a>
+     {n < rules[mode].length && <a data-pick={mode+':'+(n+1)} href={link(mode+':'+(n+1))}>{n+1} →</a>}
+   </div>
+  </details>
+ ))}
+ <details class="energy"><summary>What does Team Energy mean?</summary><p>The estimated farming energy to build every hero in that lineup from Stone I to the ranks shown, starting with empty inventory and permanent nodes open. It excludes abilities, equipment and event nodes. Your remaining cost depends on what you already own. Battle entry costs are separate. We use the August 3, 2026 Planner estimates with a daily budget of 738 energy.</p></details>
+</section>
+<section id="investment-plan" class="field strategy">
+ <p class="label">Worked example · {rules.name} {lesson.mode==='normal'?'Normal':'Elite'} {lesson.stage}</p>
+ <h2>Before you spend</h2>
+ <div class="choices">
+   <div><h3>Try for free</h3><p>{lesson.free}</p></div>
+   <div><h3>When to invest</h3><p>{lesson.invest}</p></div>
+   <div><h3>When to stop</h3><p>{lesson.success}</p></div>
+ </div>
+ <p><strong>Support</strong> {lesson.substitute}</p>
+ <p><strong>Next</strong> {lesson.next}</p>
+ <details class="unlock">
+   <summary>Unlocks and rank targets</summary>
+   {slug==='indomitus'?<p>Start with the tutorial. Varro, Certus and Bellator fight together from Normal 5. Vindicta joins them as a required hero on 9.</p>:<p>Unlock {unlock[0]}, {unlock[1]} and {unlock[2]} to start {rules.name}.</p>}
+   {farms.length>0&&<p>{farmNote} {farms.map(f=><a class="farm-link" href={'/campaigns/'+farmSource+'/?mode=normal&stage=normal%3A'+f.no+'#stage-help'}>{nameOf(f.id!)} · {f.no}</a>)}</p>}
+   <p>Earn all 225 medals in {rules.name} Normal to unlock Elite. Keep every deployed hero alive for the third medal. Losing a summon is fine.</p>
+   {slug==='indomitus' && <p>Bronze I is a gear rank. If Varro or Certus is still Uncommon, use your best compatible gear until they reach Rare. The pictured Rare items can wait.</p>}
+   <p>Rank targets help you plan. B1 means Bronze I, S1 means Silver I and G2 means Gold II. A plus sign means that level or higher. Stop earlier if you can earn three medals reliably.</p>
+ </details>
+ <details class="unlock choices-list" id="support-options">
+   <summary>Who can fill an extra slot?</summary>
+   <p>{supports[slug][0]} The battle above sets the limit. Leave a slot empty if the extra hero would cost you a medal.</p>
+   {slug==='indomitus'&&<p>On Normal 9, Vindicta is required. She is already one of the four heroes shown.</p>}
+   {rules.alliance==='Imperial'&&<p>Have Nubari? Try a tough target within two hexes. Total Obliteration can hit it again if it survives. Against a group, Obael can carry spare bolter hits into a neighbour within range.</p>}
+   {rules.alliance==='Chaos'&&<p>Fabius Bile can heal an adjacent Chaos ally for another attack. Use an ordinary heal if the health drain from his active would risk a medal. Daras can hit adjacent enemies with his active, then move out of the next firing lane.</p>}
+   {slug==='octarius'&&<p>Zapspitta can hit three hexes in a line. Avoid friendly fire. Bring another Ork against Helbrecht if the extra movement he gains against Psykers puts you in danger.</p>}
+   <p class="fine">Eligible if unlocked. Open a name for the hero’s abilities and uses.</p>
+   {sortedGroups.map(([faction,options])=><div class="option-group">
+     <h3>{faction}</h3>
+     {options.sort((a,b)=>a.name.localeCompare(b.name)).map(o=><a class="farm-link" data-hero-option={o.id} href={o.url}>{o.name}</a>)}
+   </div>)}
+ </details>
+ <div class="plan-nav"><a href={link(start)} data-pick={start}>Open this battle</a><a href="#battle-tips">Battle tips</a><a href="#required-heroes">Rank targets</a></div>
+</section>
+<script>
+  import { selectHelp, clearSelection } from '../../scripts/campaignMeasurement';
+  const root = document.querySelector<HTMLElement>('#stage-help')!;
+  const initial = root.dataset.initial!;
+  const cards = Array.from(root.querySelectorAll<HTMLDetailsElement>('details[data-help-stage]'));
+  const form = root.querySelector<HTMLFormElement>('form')!;
+  const difficulty = form.querySelector('select')!;
+  const number = form.querySelector('input')!;
+  const status = root.querySelector<HTMLElement>('[role=status]')!;
+  const limit = () => {
+    number.max = difficulty.value === 'elite' ? '40' : '75';
+  };
+  const show = (
+    key: string,
+    entry: 'direct' | 'picker' | 'example' | 'history' | 'tip' | null,
+    move = false,
+    lessonId?: string,
+  ) => {
+    const selected = cards.find((card) => card.dataset.helpStage === key);
+    if (!selected) return;
+    const [modeId, no] = key.split(':');
+    for (const card of cards) {
+      card.hidden = card !== selected;
+      card.open = card === selected;
+    }
+    difficulty.value = modeId;
+    limit();
+    number.value = no;
+    root.querySelectorAll('a[data-pick]').forEach((a) => {
+      if (a.getAttribute('data-pick') === key) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    status.textContent = '';
+    if (move) {
+      const u = new URL(location.href);
+      u.searchParams.set('mode', modeId);
+      u.searchParams.set('stage', key);
+      u.hash = 'stage-help';
+      if (location.href !== u.href) history.pushState(null, '', u);
+      // On the narrowest screens give the answer the space the picker was using.
+      const target = matchMedia('(max-width: 370px)').matches ? selected : root;
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
+      const title = selected.querySelector('summary')!;
+      title.focus({ preventScroll: true });
+    }
+    if (entry)
+      selectHelp({
+        modeId,
+        stageKey: key,
+        resultCount: Number(selected.dataset.count),
+        entryType: entry,
+        lessonId,
+      });
+  };
+  const load = (entry: 'direct' | 'history') => {
+    const url = new URL(location.href);
+    const keys = url.searchParams.getAll('stage');
+    const mode = url.searchParams.get('mode');
+    const valid =
+      url.searchParams.getAll('mode').length <= 1 &&
+      keys.length === 1 &&
+      cards.some((c) => c.dataset.helpStage === keys[0]) &&
+      (mode === null || keys[0].startsWith(mode + ':'));
+    if (!valid) clearSelection('help');
+    show(
+      valid ? keys[0] : initial,
+      valid && !['#campaign-replays', '#campaign-replay-filters'].includes(location.hash) ? entry : null,
+    );
+    if (keys.length && !valid)
+      status.textContent = 'That link does not identify one battle. Choose a battle above or try this example.';
+  };
+  form.hidden = false;
+  difficulty.addEventListener('change', limit);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (form.reportValidity()) show(difficulty.value + ':' + number.valueAsNumber, 'picker', true);
+  });
+  document.addEventListener('click', async (e) => {
+    if (
+      e.defaultPrevented ||
+      e.button !== 0 ||
+      !(e.target instanceof Element) ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.shiftKey ||
+      e.altKey
+    )
+      return;
+    const a = e.target.closest<HTMLAnchorElement>('a[data-pick],a[data-copy],a[data-compare]');
+    if (!a) return;
+    e.preventDefault();
+    if (a.dataset.pick)
+      show(a.dataset.pick, a.dataset.tipLesson ? 'tip' : 'example', true, a.dataset.tipLesson);
+    else if (a.dataset.compare)
+      document.dispatchEvent(
+        new CustomEvent('campaign:filter-stage', {
+          detail: { modeId: a.dataset.compare.split(':')[0], stageKey: a.dataset.compare },
+        }),
+      );
+    else {
+      try {
+        await navigator.clipboard.writeText(a.href);
+        a.textContent = 'Link copied';
+        status.textContent = 'Battle link copied.';
+      } catch {
+        const input = document.createElement('input');
+        input.readOnly = true;
+        input.value = a.href;
+        input.setAttribute('aria-label', 'Select and copy battle link');
+        a.replaceWith(input);
+        input.select();
+      }
+    }
+  });
+  window.addEventListener('popstate', () => load('history'));
+  load('direct');
+</script>
+<style>
+  .field {
+    container: plan / inline-size;
+    margin: 0 0 1.5rem;
+    border: 1px solid #51442b;
+    border-radius: 1rem;
+    background: linear-gradient(130deg, #201e18, #171818 35%);
+    padding: clamp(0.85rem, 2vw, 1.55rem);
+    scroll-margin-top: 5rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .field :is(p, h2, h3) {
+    margin: 0 0 0.75rem;
+    line-height: 1.5;
+  }
+  .field p {
+    color: #e1dfd9;
+  }
+  .field h2 {
+    font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+    color: #fffbef;
+    letter-spacing: -0.035em;
+    padding: 0;
+    border: 0;
+  }
+  .field h3,
+  .field strong,
+  .field .farm,
+  .field a {
+    color: #f6d27a;
+  }
+  .field a {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    font-weight: 600;
+  }
+  .field :is(a, button, input, select, summary):focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+  }
+  .field :is(.fine, small, .legal, .field-status, .lineup, .energy) {
+    font-size: 0.85rem;
+    color: #c9c6bf;
+  }
+  .play p > strong,
+  .strategy p > strong {
+    display: block;
+    font-size: 0.81rem;
+    text-transform: uppercase;
+    letter-spacing: 0.055em;
+    margin-bottom: 0.2rem;
+  }
+  .field .label {
+    color: #efc661;
+    text-transform: uppercase;
+    font-size: 0.76rem;
+    letter-spacing: 0.085em;
+    font-weight: 700;
+  }
+  .farm-link {
+    display: inline-flex;
+    margin-right: 1rem;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  .field-status:empty,
+  [hidden] {
+    display: none !important;
+  }
+  .field-bar,
+  .quick,
+  .plan-nav,
+  .portraits,
+  .picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .field-bar,
+  .plan-nav {
+    justify-content: space-between;
+    font-size: 0.9em;
+  }
+  .field-bar {
+    margin-bottom: 0.75rem;
+  }
+  .field-bar h2 {
+    margin: 0;
+  }
+  @media (scripting: enabled) {
+    .field:has(.picker[hidden]) details[data-help-stage]:not([open]) {
+      display: none;
+    }
+    .field .picker[hidden] {
+      display: flex !important;
+      visibility: hidden;
+    }
+  }
+  .picker {
+    align-items: flex-end;
+  }
+  .picker label {
+    font-size: 0.8rem;
+    flex: 1 1 5rem;
+    min-width: 0;
+    color: #cecac1;
+  }
+  .picker label:first-child {
+    flex: 1.6 1 6.7rem;
+  }
+  .picker :is(input, select, button),
+  .plan-nav input {
+    box-sizing: border-box;
+    display: block;
+    min-width: 0;
+    border-radius: 0.5rem;
+    min-height: 2.85rem;
+    background: #0d0e0e;
+    border: 1px solid #696453;
+    color: white;
+    font:
+      500 1rem Lexend,
+      sans-serif;
+    padding: 0.5rem;
+    width: 100%;
+    margin-top: 0.22rem;
+  }
+  .picker button {
+    background: linear-gradient(#ffdb7f, #dfac3b);
+    color: #171410;
+    cursor: pointer;
+    width: auto;
+    flex: 1 1 6.4rem;
+    font-weight: 700;
+    font-size: 0.91rem;
+  }
+  .quick {
+    gap: 0.4rem;
+    padding: 0.5rem 0;
+  }
+  .quick a,
+  .plan-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.65rem;
+    font-size: 0.86rem;
+  }
+  .quick a {
+    text-decoration: none;
+    padding: 0 0.4rem;
+    border-bottom: 2px solid transparent;
+  }
+  .quick a[aria-current] {
+    color: white;
+    border-color: #edc864;
+  }
+  .field details {
+    border-top: 1px solid #484337;
+  }
+  .field summary {
+    cursor: pointer;
+    padding: 0.75rem 0;
+    color: #faf5e7;
+    font-weight: 600;
+  }
+  .field details[data-help-stage] > summary {
+    font-size: 1.12rem;
+  }
+  .field summary small {
+    display: inline-block;
+    margin-left: 0.5rem;
+    font-weight: 500;
+    color: #eecb74;
+  }
+  .field .portraits {
+    align-items: start;
+    margin-bottom: 0.4rem;
+    gap: 0.65rem;
+  }
+  .portraits div {
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
+    font-size: 0.8rem;
+    text-align: center;
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+  .portraits img,
+  .more b {
+    border-radius: 50%;
+    width: 46px;
+    height: 46px;
+    object-fit: cover;
+    border: 1px solid #726340;
+    box-sizing: border-box;
+  }
+  .more b {
+    display: grid;
+    place-content: center;
+    border-style: dashed;
+    color: #f2cf70;
+    font-size: 1.05rem;
+  }
+  .brief,
+  .choices {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 1rem 0;
+  }
+  .choices h3 {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+  }
+  .trade-off {
+    border-top: 1px solid #454035;
+    margin-top: 0.9rem !important;
+    padding-top: 0.85rem;
+  }
+  .evidence {
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background: #101110;
+    border: 1px solid #36352f;
+  }
+  .example {
+    margin-bottom: 0.8rem;
+  }
+  .example p {
+    font-size: 0.9rem;
+  }
+  .example a {
+    display: block;
+    min-height: 2rem;
+  }
+  .energy {
+    margin-top: 0.4rem;
+  }
+  .fallback div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  }
+  .fallback a {
+    display: grid;
+    place-content: center;
+    min-height: 44px;
+  }
+  .option-group {
+    margin: 0.6rem 0;
+  }
+  .option-group h3 {
+    font-size: 1rem;
+    margin: 0;
+  }
+  .swap-film {
+    border-bottom: 1px solid #484337;
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+  }
+  .swap-film a {
+    display: block;
+    padding: 0.4rem 0;
+  }
+  .swap-film p:not(.label) {
+    font-size: 0.9rem;
+  }
+  .field details[data-help-stage] {
+    scroll-margin-top: 6rem;
+  }
+  .field details[data-help-stage]:target {
+    outline: 2px solid #efc661;
+    outline-offset: 2px;
+  }
+  .energy summary {
+    padding-bottom: 0.15rem;
+  }
+  .plan-nav {
+    margin-top: 0.5rem;
+  }
+  @media (max-width: 780px) {
+    .brief,
+    .choices {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.55rem;
+    }
+    .field {
+      font-size: 0.94rem;
+    }
+    .picker {
+      gap: 0.4rem;
+    }
+    .portraits div {
+      flex: 1;
+    }
+    .portraits {
+      gap: 0.35rem;
+    }
+    .portraits span {
+      font-size: 0.76rem;
+    }
+    .field-bar a {
+      font-size: 0.8rem;
+    }
+  }
+  @media (max-width: 1100px) {
+    .play > p,
+    .play .lineup p,
+    .energy > p {
+      padding-right: clamp(0px, calc(64px - 6vw), 34px);
+    }
+    .evidence p {
+      padding-right: clamp(0px, calc(65px - 6vw), 33px);
+    }
+  }
+  @media (max-width: 370px) {
+    .field-bar {
+      gap: 0.1rem;
+    }
+    .field-bar h2 {
+      font-size: 1.09rem;
+    }
+    .picker {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr) minmax(0, 1.2fr);
+      gap: 0.35rem;
+    }
+    .picker :is(input, select, button) {
+      padding-inline: 0.25rem;
+    }
+    .picker button {
+      font-size: 0.81rem;
+      width: 100%;
+    }
+    .quick {
+      gap: 0.5rem;
+    }
+    .quick a {
+      padding: 0 0.1rem;
+      font-size: 0.8rem;
+    }
+    .portraits span {
+      font-size: 0.72rem;
+    }
+    .field details[data-help-stage] {
+      scroll-margin-top: 1rem;
+    }
+  }
+  /* Text zoom can leave less room than viewport queries suggest. */
+  @container plan (max-width: 15.75rem) {
+    .picker {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .picker label,
+    .picker label:first-child,
+    .picker button {
+      flex: none;
+      width: 100%;
+    }
+    .picker :is(input, select, button) {
+      padding-inline: 0.35rem;
+    }
+    .portraits div {
+      flex: 1 0 4.5rem;
+    }
+    .field-bar h2 {
+      margin-bottom: 0.25rem;
+    }
+  }
+</style>

@@ -14,9 +14,9 @@ const campaignGuides = discoveryGraphics.filter(
 <style>
   .campaign-guide-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 320px));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 232px), 1fr));
     justify-content: start;
-    gap: 1.5rem;
+    gap: 1rem;
   }
 
   @media (max-width: 700px) {

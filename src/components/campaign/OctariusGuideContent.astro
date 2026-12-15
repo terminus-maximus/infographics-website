@@ -6,10 +6,12 @@ import {
   bossContent,
   difficultStageGroups,
   optionalSupportingHero,
+  zapspitta,
   overviewContent,
   requiredHeroContent,
 } from "../../data/campaigns/octariusGuideContent";
 import { getOctariusEquipmentRecommendation } from "../../data/campaigns/equipmentRecommendations";
+import { heroById } from "../../lib/heroes.mjs";
 import EquipmentBadge from "./EquipmentBadge.astro";
 import InvestmentTable from "./InvestmentTable.astro";
 import HeroGuideCard from "./HeroGuideCard.astro";
@@ -23,13 +25,14 @@ interface Props {
 }
 
 const { characters, modes, videos, ranks } = Astro.props;
+const zap = heroById.get(zapspitta.characterId)!;
+if (!zap?.portrait.src) throw new Error("Missing Zapspitta portrait");
+const zapReference = { id: zap.unit_id, name: zap.full_name, shortName: zap.name, portrait: zap.portrait.src };
 const findMode = (modeId: string) => modes.find((mode) => mode.id === modeId)!;
-const findStage = (modeId: string, stageNumber: number) =>
-  findMode(modeId).stages.find((stage) => stage.number === stageNumber);
 
 const tocGroups = [
   { title: "Guide", links: [["Overview", "#overview"], ["Battle tips", "#battle-tips"], ["Required Heroes", "#required-heroes"], ["Supporting Heroes", "#supporting-heroes"], ["Difficult Stages", "#difficult-stages"]] },
-  { title: "Supporting Heroes", links: [["Best — Snot", "#best-supporting-hero"], ["Optional — Tank", "#optional-supporting-hero"]] },
+  { title: "Supporting Heroes", links: [["Best — Snot", "#best-supporting-hero"], ["Tank & Zapspitta", "#optional-supporting-hero"]] },
   { title: "Difficult Stages", links: [["Normal", "#difficult-normal-stages"], ["Elite", "#difficult-elite-stages"], ["Bosses", "#campaign-bosses"]] },
   { title: "Replay Data", links: [["Replay Filters", "#campaign-replay-filters"], ["Campaign Replays", "#campaign-replays"], ["Replay Statistics", "#campaign-replay-statistics"], ["Related Guides", "#related-guides"]] },
 ];
@@ -87,7 +90,7 @@ const tocGroups = [
                   return (
                     <tr>
                       <td><span class="table-hero"><img src={character.portrait} alt={character.name} title={character.name} width="42" height="42" loading="lazy" /></span></td>
-                      <td><img class="table-rank-icon" src={rank.badge} alt={`${rank.name} rank`} title={rank.name} width="42" height="42" loading="lazy" /></td>
+                      <td><img class="table-rank-icon" src={rank.badge} alt={`${rank.name} rank`} title={rank.name} width="42" height="42" loading="lazy" /><span class="rank-name">{rank.name}</span></td>
                       <td><span class="table-ability"><img src={`/images/abilities/${row.abilityIconName}-Active.webp`} alt={`${character.shortName} active ability`} width="38" height="38" loading="lazy" /><strong>{row.active}</strong></span></td>
                       <td><span class="table-ability"><img src={`/images/abilities/${row.abilityIconName}-Passive.webp`} alt={`${character.shortName} passive ability`} width="38" height="38" loading="lazy" /><strong>{row.passive}</strong></span></td>
                       <td><span class="table-equipment"><EquipmentBadge equipment={equipment.weapon} size={42} /><strong>{equipment.weapon.rank}</strong></span></td>
@@ -118,7 +121,7 @@ const tocGroups = [
 
 <section class="guide-panel" id="required-heroes" aria-labelledby="required-heroes-heading">
   <h2 id="required-heroes-heading">Required Heroes</h2>
-  <p class="section-intro">Boss Gulgortz, Gibbascrapz, and Snappawrecka are mandatory throughout Octarius. Normal 62 and Elite 5 and 10 remove both optional supports, so required-hero investment cannot be skipped.</p>
+  <p class="section-intro">Bring Gulgortz, Gibbascrapz and Snappawrecka. On Normal 62 and Elite 5 and 10 they fight alone. Keep Snappa within reach of a repair.</p>
   <div class="hero-grid required-grid">
     {requiredHeroContent.map((guide) => (
       <HeroGuideCard guide={guide} character={characters[guide.characterId]} ranks={ranks} equipment={getOctariusEquipmentRecommendation(guide.abilityTargets!.iconName)} />
@@ -128,7 +131,7 @@ const tocGroups = [
 
 <section class="guide-panel" id="supporting-heroes" aria-labelledby="supporting-heroes-heading">
   <h2 id="supporting-heroes-heading">Supporting Heroes</h2>
-  <p class="section-intro">Octarius has only two supporting heroes. Both are displayed in full below; Snotflogga is the clear first choice, while Tanksmasha is optional.</p>
+  <p class="section-intro">Try Snotflogga first for extra bodies. Check where Tanksmasha’s charge will end before bringing him. Bring Zapspitta when you can keep a clear line between him and his targets.</p>
 
   <section class="support-bucket" id="best-supporting-hero" aria-labelledby="best-supporting-hero-heading">
     <h3 id="best-supporting-hero-heading" class="bucket-heading">Best</h3>
@@ -138,31 +141,27 @@ const tocGroups = [
   <section class="support-bucket" id="optional-supporting-hero" aria-labelledby="optional-supporting-hero-heading">
     <h3 id="optional-supporting-hero-heading" class="bucket-heading">Optional</h3>
     <HeroGuideCard guide={optionalSupportingHero} character={characters[optionalSupportingHero.characterId]} ranks={ranks} />
+    <HeroGuideCard guide={zapspitta} character={zapReference} ranks={ranks} />
   </section>
 </section>
 
 <section class="guide-panel" id="difficult-stages" aria-labelledby="difficult-stages-heading">
   <h2 id="difficult-stages-heading">Difficult Stages</h2>
-  <p class="section-intro">Octarius difficulty comes from restricted rosters, protecting underbuilt required heroes, and the final Elite investment wall. Replay ranks show what worked for a specific clear, not a universal minimum.</p>
+  <p class="section-intro">If Gibba dies first, check the firing lanes. If Snappa survives but barely hurts the target, check his health before the shot.</p>
   <div class="disclosure-stack">
     {difficultStageGroups.map((group) => (
       <details class="guide-disclosure" id={group.id}>
         <summary>{group.title}</summary>
         <div class="disclosure-content stage-grid">
           {group.stages.map((stage) => {
-            const replayStage = findStage(group.modeId, stage.number);
-            return <article class="stage-card">
+            return <article class="stage-card" id={"strategy-"+group.modeId+"-"+stage.number}>
               <span class="stage-number">{stage.number}</span>
               <div>
                 <h3>{group.title} {stage.number} — {stage.title}</h3>
-                <h4>Why players struggle</h4><p>{stage.why}</p>
+                <h4>Watch for</h4><p>{stage.why}</p>
                 <h4>Strategy</h4><ul>{stage.strategy.map((item) => <li>{item}</li>)}</ul>
-                <h4>Closing note</h4><p>{stage.closing}</p>
-                {replayStage ? (
-                  <StageReplayPreview mode={findMode(group.modeId)} stage={replayStage} videos={videos} characters={characters} ranks={ranks} />
-                ) : (
-                  <p class="replay-gap">No dedicated replay row is available for this stage yet. Use the campaign filters and the formation principles above.</p>
-                )}
+                <p class="stage-takeaway">{stage.closing}</p>
+                <StageReplayPreview mode={findMode(group.modeId)} stageNumber={stage.number} videos={videos} characters={characters} ranks={ranks} />
               </div>
             </article>;
           })}
@@ -177,7 +176,7 @@ const tocGroups = [
         <div class="boss-grid">
           {bossContent.map((boss) => {
             const character = characters[boss.characterId];
-            return <article class="boss-card"><img src={character.portrait} alt={`${character.name} portrait`} width="64" height="64" loading="lazy" /><div><h3>{boss.heading}</h3><div class="appearance-list" aria-label={`${boss.heading} stage appearances`}>{boss.appearances.map((appearance) => <span>{appearance}</span>)}</div><div class="copy-stack">{boss.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div></div></article>;
+            return <article class="boss-card"><img src={character.portrait} alt={`${character.name} portrait`} width="64" height="64" loading="lazy" /><div><h3>{boss.heading}</h3><div class="appearance-list" aria-label={`${boss.heading} stage appearances`}>{boss.appearances.map((appearance) => <a href={"?mode="+appearance.split(" ")[0].toLowerCase()+"&stage="+appearance.toLowerCase().replace(" ","%3A")+"#stage-help"}>{appearance}</a>)}</div><div class="copy-stack">{boss.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div></div></article>;
           })}
         </div>
       </div>
@@ -229,8 +228,7 @@ const tocGroups = [
   .boss-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; padding: 1rem; border: 1px solid #333; border-radius: 8px; background: #181818; }
   .boss-card > img { border: 1px solid #444; border-radius: 50%; object-fit: cover; }
   .appearance-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0 0.7rem; }
-  .appearance-list span { padding: 0.2rem 0.5rem; border: 1px solid #4b421f; border-radius: 999px; color: #d8c575; font-size: 0.72rem; font-weight: 800; }
-  .replay-gap { margin-top: 1rem; padding: 0.75rem 0.85rem; border-left: 3px solid #666; background: #121212; }
+  .appearance-list a { padding: 0.2rem 0.5rem; border: 1px solid #4b421f; border-radius: 999px; color: #d8c575; font-size: 0.72rem; font-weight: 800; }
   @media (max-width: 900px) { .toc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tip-list { grid-template-columns: 1fr; } }
   @media (max-width: 700px) {
     .guide-panel { margin-bottom: 2rem; padding: 1rem; }

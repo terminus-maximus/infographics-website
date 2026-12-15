@@ -1,5 +1,6 @@
 ---
 import "../../styles/campaign-layout.css";
+import BattleFinder from "../../components/campaign/BattleFinder.astro";
 import CampaignGuideGrid from "../../components/campaign/CampaignGuideGrid.astro";
 import CampaignHero from "../../components/campaign/CampaignHero.astro";
 import RecommendedInvestmentGrid from "../../components/campaign/RecommendedInvestmentGrid.astro";
@@ -24,72 +25,25 @@ import { campaignLanding } from "../../data/campaigns/campaignCatalog";
       subtitle={campaignLanding.subtitle}
     />
     <div class="tm-wrap tm-manual campaign-page">
+    <BattleFinder />
     <section class="content-section" aria-labelledby="campaign-guides-heading">
-      <h2 id="campaign-guides-heading">Campaign Guides</h2>
+      <h2 id="campaign-guides-heading">Which campaign next?</h2>
+      <p>Start with <a href="/campaigns/indomitus/">Indomitus</a>. If you have the three heroes pictured on a card, open that guide. Missing a mirror hero? Farm the first three bosses of the original campaign.</p>
+      <p>For Elite, earn all 225 medals in the matching Normal campaign. <a href="#recommended-investment-heading">Compare rank targets ↓</a></p>
       <CampaignGuideGrid />
     </section>
 
     <section class="content-section" aria-labelledby="campaign-basics-heading">
-      <h2 id="campaign-basics-heading">Basics</h2>
-
+      <h2 id="campaign-basics-heading">When another campaign helps</h2>
       <div class="markdown-content">
-        <p>
-          Campaigns are the backbone of Tacticus progression. They unlock new characters,
-          open additional game modes, and provide a steady source of upgrade materials you'll
-          need throughout the game. Whether you're tackling your first Normal campaign or
-          pushing into Elite, every stage cleared moves your account forward.
-        </p>
-
-        <p class="content-callout">
-          <strong>Campaign progress is top priority.</strong>
-        </p>
-        <p class="callout-support">
-          New players should focus on stage progression, unit investment, and unlocking
-          characters for Campaign more than any other Game Mode.
-        </p>
-
-        <p class="content-callout">
-          <strong>There is no single "correct" team.</strong>
-        </p>
-        <p class="callout-support">
-          These guides are based on successful
-          community clears and are designed to minimize your investment, but many different
-          teams can complete the same stages.
-        </p>
-
-        <h3>Keep in mind</h3>
-        <ul>
-          <li>
-            <strong>Required characters</strong> are mandatory, but your supporting heroes often
-            have the biggest impact on difficult stages.
-          </li>
-          <li>
-            <strong>Equipment and abilities matter.</strong> A well-equipped character can
-            outperform a higher-ranked one with neglected gear.
-          </li>
-          <li>
-            <strong>Every campaign guide</strong> includes recommended teams, equipment priorities,
-            enemy overviews, and advice for the most challenging stages.
-          </li>
-          <li>
-            <strong>Don't panic if you're stuck.</strong> Sometimes a single promotion, equipment
-            upgrade, or ability level is all that's needed to clear a difficult stage.
-          </li>
-          <li>
-            <strong>Farm as you progress.</strong> Campaigns are one of the best long-term sources
-            of upgrade materials, so don't hesitate to replay stages when your roster needs a boost.
-          </li>
-        </ul>
-
-        <p>
-          These guides are intended to help you invest wisely, avoid common progression traps,
-          and reach Elite Campaigns with the smallest roster investment possible.
-        </p>
+        <p>Need Metal Joints for a Powerful Micro-Generator? You can farm them in <a href="/campaigns/octarius/?mode=normal&stage=normal%3A6#stage-help">Octarius 6</a> or <a href="/campaigns/fall-of-cadia/?mode=normal&stage=normal%3A26#stage-help">Fall of Cadia 26</a>.</p>
+        <p>If both are locked, check your unclaimed medal rewards on Indomitus 34 and 47. The third medal on 34 and the second on 47 each give one. Those are one-time rewards, so work towards unlocking a repeatable source.</p>
       </div>
     </section>
 
     <section class="content-section" aria-labelledby="recommended-investment-heading">
       <h2 id="recommended-investment-heading">Recommended Investment</h2>
+      <p>These are planning targets. Stop earlier if you can earn three medals reliably. B1 means Bronze I, S1 means Silver I and G2 means Gold II. A plus sign means that level or higher.</p>
       <RecommendedInvestmentGrid />
     </section>
 
@@ -101,6 +55,8 @@ import { campaignLanding } from "../../data/campaigns/campaignCatalog";
 </Layout>
 
 <style>
+  .content-section > p {color:#e4e1da;line-height:1.55}
+  .content-section a {color:#f6cf70}
   :global(body) {
     margin: 0;
     overflow-x: hidden;

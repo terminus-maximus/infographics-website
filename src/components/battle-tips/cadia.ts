@@ -27,9 +27,9 @@ const angrax: Lesson = {
   choices: [hex(0, 0), hex(-1, 1), hex(-3, 1)].map((at) => {
     const reactions = soldiers.filter((h) => near(at, h)).length;
     const reasons = [
-      'The first Guardsman steps into reach. Hateful Assault checks the hex he leaves.',
-      'Only the first Guardsman starts beside Angrax. Check the second starting hex too.',
-      'Both Guardsmen leave hexes next to Angrax. Each move triggers Hateful Assault.',
+      'The first Guardsman steps into reach, but Hateful Assault checks the hex he leaves.',
+      'Only the first Guardsman starts beside Angrax, so check both starting hexes.',
+      'Each Guardsman leaves a hex beside Angrax and triggers Hateful Assault.',
     ];
     const describe = paths
       .map(
@@ -98,7 +98,7 @@ function possession(ranged: boolean): Lesson {
         melee ? 'Adjacent to the Guardsman.' : 'Two hexes from the Guardsman.',
         win,
         'A ' + name + ' appears.',
-        'A melee kill summons a Bloodletter. A ranged kill summons a Blue Horror. Either takes the defeated enemy’s hex.',
+        'On the defeated Guardsman’s hex, a melee kill summons a Bloodletter and a ranged kill summons a Blue Horror.',
         [
           frame('Possession', '', {
             pieces: [unit('Archi', at), unit(melee ? 'bloodletter' : 'blue', guard)],

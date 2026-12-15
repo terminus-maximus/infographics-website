@@ -1,6 +1,6 @@
 ---
 import BattleTips from './BattleTips.astro';
-import { guides, type Guide } from './guides';
+import { guides, replayTargets, type Guide } from './guides';
 interface Props { guide: Guide }
 const { guide } = Astro.props;
 ---
@@ -9,7 +9,7 @@ const { guide } = Astro.props;
     <h2 id="battle-tips-title">Battle tips</h2>
     <span>Practice positions · Normal &amp; Elite</span>
   </div>
-  <BattleTips lessons={guides[guide]} />
+  <BattleTips lessons={guides[guide]} replayKey={replayTargets[guide]} />
 </section>
 <style>
   .campaign-practice { scroll-margin-top: 16px; margin: 0 0 clamp(2rem, 4vw, 3rem); }

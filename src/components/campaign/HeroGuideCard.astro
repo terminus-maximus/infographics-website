@@ -42,7 +42,7 @@ const abilityIcon = (ability: "Active" | "Passive") =>
             return (
               <span class="target-row">
                 <span>{mode === "normal" ? "Normal" : "Elite"}</span>
-                <img class="rank-icon" src={rank.badge} alt={`${rank.name} rank`} title={rank.name} width="44" height="44" loading="lazy" />
+                <img class="rank-icon" src={rank.badge} alt="" width="44" height="44" loading="lazy" /><strong>{rank.name}</strong>
               </span>
             );
           })}
@@ -68,7 +68,7 @@ const abilityIcon = (ability: "Active" | "Passive") =>
 
       {equipment && (["weapon", "defense"] as const).map((slot) => (
         <div class="recommendation-card">
-          <dt>{slot === "weapon" ? "Weapon" : "Defense"}</dt>
+          <dt>{slot === "weapon" ? "Weapon" : guide.characterId === "eldarRanger" ? "Weapon 2" : "Defense"}</dt>
           <dd class="target-list">
             {(["normal", "elite"] as const).map((mode) => {
               const target = equipment[mode][slot];
@@ -203,6 +203,7 @@ const abilityIcon = (ability: "Active" | "Passive") =>
   }
 
   .target-row {
+    flex-wrap:wrap;
     display: flex;
     min-height: 2rem;
     align-items: center;

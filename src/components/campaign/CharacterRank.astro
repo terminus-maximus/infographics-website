@@ -23,7 +23,7 @@ const { character, rank, energy, highlighted = false } = Astro.props;
       height="64"
       loading="lazy"
     />
-    <RankBadge rank={rank} showLabel={false} />
+    <RankBadge rank={rank} showLabel={true} />
   </div>
   <div class="character-energy" aria-label={`${energy.toLocaleString("en-US")} Energy`}>
     <img src="/images/ranks/energy.webp" alt="" width="20" height="20" loading="lazy" />

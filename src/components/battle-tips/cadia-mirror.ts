@@ -55,8 +55,8 @@ const shroud: Lesson = {
       safe,
       safe ? 'Kut crosses safely.' : 'Thaddeus triggers Overwatch.',
       safe
-        ? 'Kut started beside Sibyll and keeps Infiltrate for the turn. The Havoc still has Overwatch. Thaddeus would trigger it.'
-        : 'Thaddeus was too far away when the turn began. Moving Sibyll next to him now won’t give him Infiltrate.',
+        ? 'Kut started beside Sibyll and keeps Infiltrate all turn, leaving the Havoc’s Overwatch ready for Thaddeus.'
+        : 'Thaddeus started too far from Sibyll to gain Infiltrate, even though she’s beside him now.',
       [
         formation,
         frame(
@@ -92,7 +92,7 @@ function fragBomb(): Lesson {
     when: 'New position',
     question: 'Which blast leaves Sibyll safe?',
     setup:
-      'Each target catches two enemies. Kut is beside both. Pick a target that keeps Sibyll out of the blast.',
+      'Each blast catches two enemies and spares Kut, who stands beside both targets. Pick a target that keeps Sibyll safe.',
     start: { pieces: [unit('Kut', kut), unit('Sibyll', ally), ...group('enemy', all)] },
     legend: ['Kut', 'Sibyll', 'enemy'],
     reading:
@@ -106,8 +106,9 @@ function fragBomb(): Lesson {
         distance(at, ally) + ' hexes from Sibyll.',
         safe,
         safe ? 'Sibyll is safe.' : 'Sibyll gets hit.',
-        'Frag Bomb hits its target and units beside it. Kut is exempt. ' +
-          (safe ? 'Sibyll is two hexes away.' : 'Sibyll is right beside this target.'),
+        safe
+          ? 'Frag Bomb hits the target and its neighbours, so Sibyll is safe two hexes away.'
+          : 'Sibyll stands beside the target, so the blast catches her along with both enemies.',
         [
           frame('Blast', '', {
             layers: [mark('lane', blast), mark(safe ? 'hit' : 'miss', [ally])],
