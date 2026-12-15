@@ -6,216 +6,6 @@
     "note": "This records the approved existing source/derivative set. It does not claim the historical transforms are reproducible or that timestamps prove image content."
   },
   "families": {
-    "CampaignGuideBanner": {
-      "source": {
-        "src": "/images/CampaignGuideBanner.png",
-        "sha256": "2e6a96e09c461dd874be99e1a2f0bd29836ac1c4142c02f9b7349ef195654271",
-        "width": 2640,
-        "height": 1476,
-        "format": "png",
-        "bytes": 6889294
-      },
-      "derivatives": [
-        {
-          "src": "/images/web/CampaignGuideBanner.webp",
-          "sha256": "968481642f018ecd79bc7bf73a06e5dcae7cd6fdc47ae256f84d6383d4f93c5c",
-          "width": 700,
-          "height": 391,
-          "format": "webp",
-          "bytes": 47272,
-          "role": "display",
-          "policy": "linked"
-        },
-        {
-          "src": "/images/thumbnails/CampaignGuideBanner-thumb.png",
-          "sha256": "47865c49d8fcfdc7953b056dcc8b6b5081b9d6e8000619f42b50ac3fac73052f",
-          "width": 600,
-          "height": 335,
-          "format": "png",
-          "bytes": 441764,
-          "role": "thumbnail",
-          "policy": "linked"
-        },
-        {
-          "src": "/images/thumbnails/CampaignGuideBanner-thumb.preview.webp",
-          "sha256": "6fb8772f2dd11be04b5cd81dfd1f6cbb123c6e0e072a1dc97154ef24bda2b587",
-          "width": 600,
-          "height": 335,
-          "format": "webp",
-          "bytes": 55666,
-          "role": "optimized-thumbnail",
-          "policy": "linked"
-        }
-      ]
-    },
-    "Game-Update-144": {
-      "source": {
-        "src": "/images/Game-Update-144.png",
-        "sha256": "d00d5758595972123897043ee5b33994c0d90417558d6ff3f34d68ed90a407b5",
-        "width": 3300,
-        "height": 1852,
-        "format": "png",
-        "bytes": 10235650
-      },
-      "derivatives": [
-        {
-          "src": "/images/web/Game-Update-144.webp",
-          "sha256": "368f185659783f9681ee10f7b6f4d4b6aee352b6b12710a590f1da8cebcea43d",
-          "width": 700,
-          "height": 393,
-          "format": "webp",
-          "bytes": 55544,
-          "role": "display",
-          "policy": "linked"
-        },
-        {
-          "src": "/images/thumbnails/Game-Update-144-thumb.png",
-          "sha256": "936c991e8b15a46451d4fd4729327fac6f5be3df6356efd87fee2a0778ed2687",
-          "width": 600,
-          "height": 336,
-          "format": "png",
-          "bytes": 434193,
-          "role": "thumbnail",
-          "policy": "linked"
-        },
-        {
-          "src": "/images/thumbnails/Game-Update-144-thumb.preview.webp",
-          "sha256": "9c918a0bc6c14049c88467e4b288f316c7971f7705859aff5b4175b1eb1ef8d5",
-          "width": 600,
-          "height": 336,
-          "format": "webp",
-          "bytes": 59990,
-          "role": "optimized-thumbnail",
-          "policy": "linked"
-        }
-      ]
-    },
-    "HeroGuideLogo": {
-      "source": {
-        "src": "/images/HeroGuideLogo.png",
-        "sha256": "8f9df69897db89abff39c098bec9bb00f7877d0df923b491da7084858cb0e391",
-        "width": 2702,
-        "height": 1516,
-        "format": "png",
-        "bytes": 7136527
-      },
-      "derivatives": [
-        {
-          "src": "/images/web/HeroGuideLogo.webp",
-          "sha256": "b6aede54c949e61e43b4d68af34ff970e4a994cc5401bae2c8e5e3859139862e",
-          "width": 700,
-          "height": 393,
-          "format": "webp",
-          "bytes": 47198,
-          "role": "display",
-          "policy": "linked"
-        },
-        {
-          "src": "/images/thumbnails/HeroGuideLogo-thumb.png",
-          "sha256": "9e6661a612f7ef4a9945e15501d611d71c904c060dc8c200122fadfd1f09b22c",
-          "width": 600,
-          "height": 336,
-          "format": "png",
-          "bytes": 440940,
-          "role": "thumbnail",
-          "policy": "linked"
-        },
-        {
-          "src": "/images/thumbnails/HeroGuideLogo-thumb.preview.webp",
-          "sha256": "c72e4d316aaac56c0f9e309d6655eda8455d3427b3604e34ea292e360609f1ca",
-          "width": 600,
-          "height": 336,
-          "format": "webp",
-          "bytes": 54424,
-          "role": "optimized-thumbnail",
-          "policy": "linked"
-        }
-      ]
-    },
-    "ReplayLibraryBanner": {
-      "source": {
-        "src": "/images/ReplayLibraryBanner.png",
-        "sha256": "1b5a32d7fa421dd5ff17c1ddb456906a28804a2743c5e14baac31b9096504b9b",
-        "width": 2688,
-        "height": 1508,
-        "format": "png",
-        "bytes": 7312030
-      },
-      "derivatives": [
-        {
-          "src": "/images/web/ReplayLibraryBanner.webp",
-          "sha256": "ef74b0ce98ba09ee2530aa228ef6b76e19d0de412c40c33ec51865fef99b7ab1",
-          "width": 700,
-          "height": 393,
-          "format": "webp",
-          "bytes": 46478,
-          "role": "display",
-          "policy": "linked"
-        },
-        {
-          "src": "/images/thumbnails/ReplayLibraryBanner-thumb.png",
-          "sha256": "1eadc95b5a7a88c148544209dc44e0735e18bc206b7e29977322eac3e2d9ecec",
-          "width": 600,
-          "height": 336,
-          "format": "png",
-          "bytes": 449436,
-          "role": "thumbnail",
-          "policy": "linked"
-        },
-        {
-          "src": "/images/thumbnails/ReplayLibraryBanner-thumb.preview.webp",
-          "sha256": "406fdc877c7661834aaa7c334aef799cf99c0840ef23cee09c2b088548273d65",
-          "width": 600,
-          "height": 336,
-          "format": "webp",
-          "bytes": 53096,
-          "role": "optimized-thumbnail",
-          "policy": "linked"
-        }
-      ]
-    },
-    "TerminusMaximusInfographics": {
-      "source": {
-        "src": "/images/TerminusMaximusInfographics.png",
-        "sha256": "7b142b1a3bcabeec280d3c8eddaf6e91714e5de148db609a32041183c1482a4d",
-        "width": 1200,
-        "height": 592,
-        "format": "png",
-        "bytes": 1090189
-      },
-      "derivatives": [
-        {
-          "src": "/images/web/TerminusMaximusInfographics.webp",
-          "sha256": "91a65daf15aafdf6a014656343d4296d01b46a4f3a2fb8c337e36bbca6fa9275",
-          "width": 700,
-          "height": 345,
-          "format": "webp",
-          "bytes": 20886,
-          "role": "display",
-          "policy": "linked"
-        },
-        {
-          "src": "/images/thumbnails/TerminusMaximusInfographics-thumb.png",
-          "sha256": "82e06e54c6734c812f5a83b24f367dc62c364b9fda8d2895d58a1768f5d2abf7",
-          "width": 600,
-          "height": 296,
-          "format": "png",
-          "bytes": 312055,
-          "role": "thumbnail",
-          "policy": "linked"
-        },
-        {
-          "src": "/images/thumbnails/TerminusMaximusInfographics-thumb.preview.webp",
-          "sha256": "fc424f9b7c6b65cc8fdae2ba11bc31aa7dd819b4134ce2fa7a27d71b7fac2b1b",
-          "width": 600,
-          "height": 296,
-          "format": "webp",
-          "bytes": 27486,
-          "role": "optimized-thumbnail",
-          "policy": "linked"
-        }
-      ]
-    },
     "beginner-guide": {
       "source": {
         "src": "/images/beginner-guide.png",
@@ -337,6 +127,48 @@
           "height": 336,
           "format": "webp",
           "bytes": 62468,
+          "role": "optimized-thumbnail",
+          "policy": "linked"
+        }
+      ]
+    },
+    "CampaignGuideBanner": {
+      "source": {
+        "src": "/images/CampaignGuideBanner.png",
+        "sha256": "2e6a96e09c461dd874be99e1a2f0bd29836ac1c4142c02f9b7349ef195654271",
+        "width": 2640,
+        "height": 1476,
+        "format": "png",
+        "bytes": 6889294
+      },
+      "derivatives": [
+        {
+          "src": "/images/web/CampaignGuideBanner.webp",
+          "sha256": "968481642f018ecd79bc7bf73a06e5dcae7cd6fdc47ae256f84d6383d4f93c5c",
+          "width": 700,
+          "height": 391,
+          "format": "webp",
+          "bytes": 47272,
+          "role": "display",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/CampaignGuideBanner-thumb.png",
+          "sha256": "47865c49d8fcfdc7953b056dcc8b6b5081b9d6e8000619f42b50ac3fac73052f",
+          "width": 600,
+          "height": 335,
+          "format": "png",
+          "bytes": 441764,
+          "role": "thumbnail",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/CampaignGuideBanner-thumb.preview.webp",
+          "sha256": "6fb8772f2dd11be04b5cd81dfd1f6cbb123c6e0e072a1dc97154ef24bda2b587",
+          "width": 600,
+          "height": 335,
+          "format": "webp",
+          "bytes": 55666,
           "role": "optimized-thumbnail",
           "policy": "linked"
         }
@@ -723,86 +555,88 @@
     "fall-of-cadia": {
       "source": {
         "src": "/images/fall-of-cadia.png",
-        "sha256": "346e6f0a32078ee0676a613d926fd8754200e4603681188e026dad0a7c372fdd",
-        "width": 2882,
-        "height": 1616,
+        "sha256": "fc06eb01b027ed4e7186075ced1e4ac86e02df6c8247384ecb475c6ff1515493",
+        "width": 3200,
+        "height": 1800,
         "format": "png",
-        "bytes": 6705625
+        "bytes": 6658390
       },
       "derivatives": [
         {
           "src": "/images/web/fall-of-cadia.webp",
-          "sha256": "19605360607534036d98f0fba0b3b1196c311edd9aa4d02cbad72f59f6b1f076",
+          "sha256": "60d0209fe201d55f2cece8bf23de3efbca99a94fcf9ad7b8fc22c26770f56942",
           "width": 700,
-          "height": 393,
+          "height": 394,
           "format": "webp",
-          "bytes": 46860,
+          "bytes": 51578,
           "role": "display",
           "policy": "linked"
         },
         {
           "src": "/images/thumbnails/fall-of-cadia-thumb.png",
-          "sha256": "f7fc174b1ff139959856bdc794b83c6e249c38b31a5c103e2f75cfcee8d7ee85",
+          "sha256": "4062a4fa8c509a979e09b47a4f598b16834f173df9354bee777f7e60992c882f",
           "width": 600,
-          "height": 336,
+          "height": 337,
           "format": "png",
-          "bytes": 391567,
+          "bytes": 340627,
           "role": "thumbnail",
           "policy": "linked"
         },
         {
           "src": "/images/thumbnails/fall-of-cadia-thumb.preview.webp",
-          "sha256": "10fdd14138ef9235e1fa9ab3f32a77e65176cdea28fc7d37767cc81e7caa0a30",
+          "sha256": "a9e42c33bbb662ad19e5814e7aea39998f9b963c2013ac7788835b9ca2cf65a9",
           "width": 600,
-          "height": 336,
+          "height": 337,
           "format": "webp",
-          "bytes": 50548,
+          "bytes": 49470,
           "role": "optimized-thumbnail",
           "policy": "linked"
         }
-      ]
+      ],
+      "review": "December 2026 campaign review. Native Keynote artwork, table values and badges checked against the guide. Display and full-frame thumbnails use the same 3200-pixel export."
     },
     "fall-of-cadia-mirror": {
       "source": {
         "src": "/images/fall-of-cadia-mirror.png",
-        "sha256": "d19c2a7e7bfca72243606d7249e007ae72edf7df75d622476ae300b109092bdf",
-        "width": 3300,
-        "height": 1853,
+        "sha256": "208ea76593fe2b43ff4db4c95b3c1d67fc874e4ea1425544ee478a8d693217d5",
+        "width": 3200,
+        "height": 1800,
         "format": "png",
-        "bytes": 9005758
+        "bytes": 7036376
       },
       "derivatives": [
         {
           "src": "/images/web/fall-of-cadia-mirror.webp",
-          "sha256": "68b15558fa1dd1eeec2ea6130f89a3bf6e44fde7668c2b177aa9c7aa0be7aa42",
+          "sha256": "61c93e33390057399f7a128b78b6ed6bcb5ab2d565074b85a727ee327adf806c",
           "width": 700,
-          "height": 393,
+          "height": 394,
           "format": "webp",
-          "bytes": 51444,
+          "bytes": 57468,
           "role": "display",
           "policy": "linked"
         },
         {
           "src": "/images/thumbnails/fall-of-cadia-mirror-thumb.png",
-          "sha256": "1af2be82c15171d89c1d532103df5264737ab005dfcbda2e21cb5d8aea51040d",
+          "sha256": "b066a1871fcd0b546c64bd332d83b417be925917c2a2353de310b459f513fe5e",
           "width": 600,
           "height": 337,
           "format": "png",
-          "bytes": 417059,
+          "bytes": 363498,
           "role": "thumbnail",
           "policy": "linked"
         },
         {
           "src": "/images/thumbnails/fall-of-cadia-mirror-thumb.preview.webp",
-          "sha256": "3cb0a9113c02b5d845df4833e4a5ca6a728571f1d98caad347ded3077a9763e6",
+          "sha256": "b2499698a7c0fa3a10612544de865b9210e9901e7fd7f1a8cdc2c52ce857248f",
           "width": 600,
           "height": 337,
           "format": "webp",
-          "bytes": 59642,
+          "bytes": 54366,
           "role": "optimized-thumbnail",
           "policy": "linked"
         }
-      ]
+      ],
+      "review": "December 2026 campaign review. Native Keynote artwork, table values and badges checked against the guide. Display and full-frame thumbnails use the same 3200-pixel export."
     },
     "farsight-lre": {
       "source": {
@@ -841,6 +675,48 @@
           "height": 337,
           "format": "webp",
           "bytes": 57534,
+          "role": "optimized-thumbnail",
+          "policy": "linked"
+        }
+      ]
+    },
+    "Game-Update-144": {
+      "source": {
+        "src": "/images/Game-Update-144.png",
+        "sha256": "d00d5758595972123897043ee5b33994c0d90417558d6ff3f34d68ed90a407b5",
+        "width": 3300,
+        "height": 1852,
+        "format": "png",
+        "bytes": 10235650
+      },
+      "derivatives": [
+        {
+          "src": "/images/web/Game-Update-144.webp",
+          "sha256": "368f185659783f9681ee10f7b6f4d4b6aee352b6b12710a590f1da8cebcea43d",
+          "width": 700,
+          "height": 393,
+          "format": "webp",
+          "bytes": 55544,
+          "role": "display",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/Game-Update-144-thumb.png",
+          "sha256": "936c991e8b15a46451d4fd4729327fac6f5be3df6356efd87fee2a0778ed2687",
+          "width": 600,
+          "height": 336,
+          "format": "png",
+          "bytes": 434193,
+          "role": "thumbnail",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/Game-Update-144-thumb.preview.webp",
+          "sha256": "9c918a0bc6c14049c88467e4b288f316c7971f7705859aff5b4175b1eb1ef8d5",
+          "width": 600,
+          "height": 336,
+          "format": "webp",
+          "bytes": 59990,
           "role": "optimized-thumbnail",
           "policy": "linked"
         }
@@ -3996,6 +3872,48 @@
         }
       ]
     },
+    "HeroGuideLogo": {
+      "source": {
+        "src": "/images/HeroGuideLogo.png",
+        "sha256": "8f9df69897db89abff39c098bec9bb00f7877d0df923b491da7084858cb0e391",
+        "width": 2702,
+        "height": 1516,
+        "format": "png",
+        "bytes": 7136527
+      },
+      "derivatives": [
+        {
+          "src": "/images/web/HeroGuideLogo.webp",
+          "sha256": "b6aede54c949e61e43b4d68af34ff970e4a994cc5401bae2c8e5e3859139862e",
+          "width": 700,
+          "height": 393,
+          "format": "webp",
+          "bytes": 47198,
+          "role": "display",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/HeroGuideLogo-thumb.png",
+          "sha256": "9e6661a612f7ef4a9945e15501d611d71c904c060dc8c200122fadfd1f09b22c",
+          "width": 600,
+          "height": 336,
+          "format": "png",
+          "bytes": 440940,
+          "role": "thumbnail",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/HeroGuideLogo-thumb.preview.webp",
+          "sha256": "c72e4d316aaac56c0f9e309d6655eda8455d3427b3604e34ea292e360609f1ca",
+          "width": 600,
+          "height": 336,
+          "format": "webp",
+          "bytes": 54424,
+          "role": "optimized-thumbnail",
+          "policy": "linked"
+        }
+      ]
+    },
     "hre": {
       "source": {
         "src": "/images/hre.png",
@@ -4083,86 +4001,88 @@
     "indomitus": {
       "source": {
         "src": "/images/indomitus.png",
-        "sha256": "025184bb8cc558d5969460f3cb386ae9fb59b99e7db5dbbeae2d7c52b6b98af7",
+        "sha256": "56ad1253d724579a447a50380d7dc599b526cacf986ec309baecd0afc4a2aae7",
         "width": 3200,
-        "height": 1796,
+        "height": 1800,
         "format": "png",
-        "bytes": 8674211
+        "bytes": 7131683
       },
       "derivatives": [
         {
           "src": "/images/web/indomitus.webp",
-          "sha256": "3a33f8f46ad9fa7f50e857f3a07cb660d7732c05c2b65ea5e4aa03205ec3bbb0",
+          "sha256": "a4572924a816148fbce26c3adb5283471e1f1fecbf86b693fe2e021fb85f8ca4",
           "width": 700,
-          "height": 393,
+          "height": 394,
           "format": "webp",
-          "bytes": 51750,
+          "bytes": 58352,
           "role": "display",
           "policy": "linked"
         },
         {
           "src": "/images/thumbnails/indomitus-thumb.png",
-          "sha256": "8144fd8b2cf67b088e6bf8a5383f8bca006a66ffe829c0827682b43e87d5f920",
+          "sha256": "1286fd14b6203fb4fadc7deec29a9c73bb68ffa8eb4c9677fba4d14d77808e4d",
           "width": 600,
-          "height": 336,
+          "height": 337,
           "format": "png",
-          "bytes": 417471,
+          "bytes": 364985,
           "role": "thumbnail",
           "policy": "linked"
         },
         {
           "src": "/images/thumbnails/indomitus-thumb.preview.webp",
-          "sha256": "f285e51cf2b481a7646ec486e42e0b1b99330c338b001cbabe9aadd3a9f7f053",
+          "sha256": "3e27a67d2334eb3d3ff135fc51c2e1ef60fd0f82a1ce86a487b1ef7add2e8b2a",
           "width": 600,
-          "height": 336,
+          "height": 337,
           "format": "webp",
-          "bytes": 56154,
+          "bytes": 55074,
           "role": "optimized-thumbnail",
           "policy": "linked"
         }
-      ]
+      ],
+      "review": "December 2026 campaign review. Native Keynote artwork, table values and badges checked against the guide. Display and full-frame thumbnails use the same 3200-pixel export."
     },
     "indomitus-mirror": {
       "source": {
         "src": "/images/indomitus-mirror.png",
-        "sha256": "87d05c42c854c715fd418995fa1d3c16e64174333c263b95e69080593259da7d",
-        "width": 2882,
-        "height": 1618,
+        "sha256": "a7ae2fe4f949265aa6ad8a4c6e74c6fc6e6d9b0bcb708bb83cde201c7fc1582d",
+        "width": 3200,
+        "height": 1800,
         "format": "png",
-        "bytes": 7037498
+        "bytes": 7038385
       },
       "derivatives": [
         {
           "src": "/images/web/indomitus-mirror.webp",
-          "sha256": "33089ce5484b234986445f1875a473b26a42c6cb0d8e4f0a65ff53b46ed1e117",
+          "sha256": "d807914c704962f154279f082f82b1cd5a043f9948ffa89a8afd1faea8683faa",
           "width": 700,
-          "height": 393,
+          "height": 394,
           "format": "webp",
-          "bytes": 50058,
+          "bytes": 56136,
           "role": "display",
           "policy": "linked"
         },
         {
           "src": "/images/thumbnails/indomitus-mirror-thumb.png",
-          "sha256": "de567ba7180ac784152bbc74eabb3374c5a21cc03d4aff1a6b06f08e398449a2",
+          "sha256": "f2b0ce10f9a337412e01614401bded63fd7d64f14591efc75f664ff11fc486f6",
           "width": 600,
           "height": 337,
           "format": "png",
-          "bytes": 408208,
+          "bytes": 360222,
           "role": "thumbnail",
           "policy": "linked"
         },
         {
           "src": "/images/thumbnails/indomitus-mirror-thumb.preview.webp",
-          "sha256": "86f9f9f641e032aaa49b1c7edc98b62ad24fcf5dd1c295f91a34d014f5039670",
+          "sha256": "c0f82245ef0d0567f43b0f7cbde231452780b6ed05be0ebccfa4944622877810",
           "width": 600,
           "height": 337,
           "format": "webp",
-          "bytes": 58766,
+          "bytes": 53178,
           "role": "optimized-thumbnail",
           "policy": "linked"
         }
-      ]
+      ],
+      "review": "December 2026 campaign review. Native Keynote artwork, table values and badges checked against the guide. Display and full-frame thumbnails use the same 3200-pixel export."
     },
     "lre": {
       "source": {
@@ -4587,82 +4507,126 @@
     "octarius": {
       "source": {
         "src": "/images/octarius.png",
-        "sha256": "96ebe23f2cebdefe5338a46b8f6df72e60d4942e419ba4da26fbd01a6825fbe5",
-        "width": 2880,
-        "height": 1614,
+        "sha256": "a1c86df78851a9f30e945763c717d7027f4119c2aa5e72a8fe9fd226581f3c9b",
+        "width": 3200,
+        "height": 1800,
         "format": "png",
-        "bytes": 7044160
+        "bytes": 6441420
       },
       "derivatives": [
         {
           "src": "/images/web/octarius.webp",
-          "sha256": "0b76cefe0ce8e955e873322f79b3e8fbf5e385849ffdd45bc78e41ab239406b6",
+          "sha256": "97136f4be5818808bc3c7fb071e66ab9adfc3fc77fe4e9fc5873432343028e97",
           "width": 700,
-          "height": 392,
+          "height": 394,
           "format": "webp",
-          "bytes": 49824,
+          "bytes": 55100,
           "role": "display",
           "policy": "linked"
         },
         {
           "src": "/images/thumbnails/octarius-thumb.png",
-          "sha256": "283301ead2aac708df590d97e38cffa1b3368546ac14381c264333374a470efc",
+          "sha256": "2ea949f1a766a80dcf1fbc9186b46867dfee6d101ccc14ca4dad9a6119c26710",
           "width": 600,
-          "height": 336,
+          "height": 337,
           "format": "png",
-          "bytes": 410993,
+          "bytes": 356860,
           "role": "thumbnail",
           "policy": "linked"
         },
         {
           "src": "/images/thumbnails/octarius-thumb.preview.webp",
-          "sha256": "c331eb9b7ac4ff8607489d4b0c68d6b91fbac9f2d46ada5bad50fa5ac2c28784",
+          "sha256": "1c02449b92abbd76e306336e0c9e4861a6422c867bac85d60ba79c0f29776c2b",
           "width": 600,
-          "height": 336,
+          "height": 337,
           "format": "webp",
-          "bytes": 56336,
+          "bytes": 52936,
           "role": "optimized-thumbnail",
           "policy": "linked"
         }
-      ]
+      ],
+      "review": "December 2026 campaign review. Native Keynote artwork, table values and badges checked against the guide. Display and full-frame thumbnails use the same 3200-pixel export."
     },
     "octarius-mirror": {
       "source": {
         "src": "/images/octarius-mirror.png",
-        "sha256": "5cad8014d88182487895fb8d33b4c68b695e6a6cc3e11fb2920e9a09fa08d94e",
-        "width": 2852,
-        "height": 1606,
+        "sha256": "66fde5b18eadfbc70424a6019096236e4376b2989380d82a4b2f075e940d4ec8",
+        "width": 3200,
+        "height": 1800,
         "format": "png",
-        "bytes": 6986960
+        "bytes": 7198173
       },
       "derivatives": [
         {
           "src": "/images/web/octarius-mirror.webp",
-          "sha256": "4c5257a810276959eee13ec9b6a71f525180d05610d20db48ec060fe3d3da1e4",
+          "sha256": "a2ed250fa059a203c4e9440102b3ffd5ed4aff3de5880210b59f9ea9060ea5e6",
           "width": 700,
           "height": 394,
           "format": "webp",
-          "bytes": 52394,
+          "bytes": 58920,
           "role": "display",
           "policy": "linked"
         },
         {
           "src": "/images/thumbnails/octarius-mirror-thumb.png",
-          "sha256": "fa3a997c861aae22c849f49461ef89f2913c691a3e1c34fffa113ae1fac5202e",
+          "sha256": "328bf8c90e5713714e2b431c673f9077485efb69a59f904c30b596495fce1f3c",
           "width": 600,
-          "height": 338,
+          "height": 337,
           "format": "png",
-          "bytes": 417508,
+          "bytes": 365521,
           "role": "thumbnail",
           "policy": "linked"
         },
         {
           "src": "/images/thumbnails/octarius-mirror-thumb.preview.webp",
-          "sha256": "e073bdc595f60a7b8bd041311c3183c78ea5d458c597bbf6b86fe2ef52d5afd6",
+          "sha256": "f3f1d4b4aacefd183b1c66304ff39f28cd7aa184e47fab5d6d0eb4060dedfadd",
           "width": 600,
-          "height": 338,
+          "height": 337,
           "format": "webp",
-          "bytes": 61550,
+          "bytes": 55718,
+          "role": "optimized-thumbnail",
+          "policy": "linked"
+        }
+      ],
+      "review": "December 2026 campaign review. Native Keynote artwork, table values and badges checked against the guide. Display and full-frame thumbnails use the same 3200-pixel export."
+    },
+    "ReplayLibraryBanner": {
+      "source": {
+        "src": "/images/ReplayLibraryBanner.png",
+        "sha256": "1b5a32d7fa421dd5ff17c1ddb456906a28804a2743c5e14baac31b9096504b9b",
+        "width": 2688,
+        "height": 1508,
+        "format": "png",
+        "bytes": 7312030
+      },
+      "derivatives": [
+        {
+          "src": "/images/web/ReplayLibraryBanner.webp",
+          "sha256": "ef74b0ce98ba09ee2530aa228ef6b76e19d0de412c40c33ec51865fef99b7ab1",
+          "width": 700,
+          "height": 393,
+          "format": "webp",
+          "bytes": 46478,
+          "role": "display",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/ReplayLibraryBanner-thumb.png",
+          "sha256": "1eadc95b5a7a88c148544209dc44e0735e18bc206b7e29977322eac3e2d9ecec",
+          "width": 600,
+          "height": 336,
+          "format": "png",
+          "bytes": 449436,
+          "role": "thumbnail",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/ReplayLibraryBanner-thumb.preview.webp",
+          "sha256": "406fdc877c7661834aaa7c334aef799cf99c0840ef23cee09c2b088548273d65",
+          "width": 600,
+          "height": 336,
+          "format": "webp",
+          "bytes": 53096,
           "role": "optimized-thumbnail",
           "policy": "linked"
         }
@@ -4671,86 +4635,88 @@
     "saim-hann": {
       "source": {
         "src": "/images/saim-hann.png",
-        "sha256": "cf1464bd5a7eef6ee8585ccb6e3f6f494945d0522f88f933b820e9846852ee4b",
-        "width": 3295,
-        "height": 1850,
+        "sha256": "072dc83eef326337c020e453df438b6fcb2395508fcdac0b57a54af96c815b6b",
+        "width": 3200,
+        "height": 1800,
         "format": "png",
-        "bytes": 9460236
+        "bytes": 7203393
       },
       "derivatives": [
         {
           "src": "/images/web/saim-hann.webp",
-          "sha256": "116b886b8650f5cdc599df3461ef7bdf2a685f0870950405fec5e1c488d03635",
+          "sha256": "a6c933c1defef23cfbab420c8d77ee33d45b1a7da04953ca7401fa671bf1a05c",
           "width": 700,
-          "height": 393,
+          "height": 394,
           "format": "webp",
-          "bytes": 54262,
+          "bytes": 59614,
           "role": "display",
           "policy": "linked"
         },
         {
           "src": "/images/thumbnails/saim-hann-thumb.png",
-          "sha256": "7d9109627b6e15c30bc3e9e229b9029406c30328613c4d018b87f9d296eba1fb",
+          "sha256": "24d8de369307954c5be9932c31a3d52ba22730620458779328a2360477f08a8a",
           "width": 600,
           "height": 337,
           "format": "png",
-          "bytes": 427989,
+          "bytes": 368717,
           "role": "thumbnail",
           "policy": "linked"
         },
         {
           "src": "/images/thumbnails/saim-hann-thumb.preview.webp",
-          "sha256": "e321ca009cc89dd07d1d1da70ce62167fe97b5583b51ba4b8e7179a72b4f2d91",
+          "sha256": "ec337002100e3246fed154a8a56a49a02f85217a012506a7fba7a7f3f1169a45",
           "width": 600,
           "height": 337,
           "format": "webp",
-          "bytes": 62642,
+          "bytes": 56904,
           "role": "optimized-thumbnail",
           "policy": "linked"
         }
-      ]
+      ],
+      "review": "December 2026 campaign review. Native Keynote artwork, table values and badges checked against the guide. Display and full-frame thumbnails use the same 3200-pixel export."
     },
     "saim-hann-mirror": {
       "source": {
         "src": "/images/saim-hann-mirror.png",
-        "sha256": "05071a2eb9a7b8460c81cf17fcb8c65b36fe420216e1cdc1e29707e1d773af05",
-        "width": 2826,
-        "height": 1578,
+        "sha256": "88927f385e9177f9892c66c70c811f08e49fd704b303eebc482fe03e92d9ffdb",
+        "width": 3200,
+        "height": 1800,
         "format": "png",
-        "bytes": 6662981
+        "bytes": 6265836
       },
       "derivatives": [
         {
           "src": "/images/web/saim-hann-mirror.webp",
-          "sha256": "6b3e1ac6b19e2ccdde0d90b25ef564a897deb1cb43e92aae5c27333606048a48",
+          "sha256": "15d8d41a89d9e6a020eba4a2fc1e5e6af7275910ffdd80f1628bcc611cd88e84",
           "width": 700,
-          "height": 391,
+          "height": 394,
           "format": "webp",
-          "bytes": 50164,
+          "bytes": 55992,
           "role": "display",
           "policy": "linked"
         },
         {
           "src": "/images/thumbnails/saim-hann-mirror-thumb.png",
-          "sha256": "5eb024117b334639cf3d17078a1c9bc7d8c314fdd94ef970d2294e1b71e75ad9",
+          "sha256": "bc28a081642f6a38820b214ede3d3352e91fc4282d66687986a5f160b6b6edf6",
           "width": 600,
-          "height": 335,
+          "height": 337,
           "format": "png",
-          "bytes": 408024,
+          "bytes": 354877,
           "role": "thumbnail",
           "policy": "linked"
         },
         {
           "src": "/images/thumbnails/saim-hann-mirror-thumb.preview.webp",
-          "sha256": "f70a2cbc111dc3b413d6e5a8ed41b4df436c82c7d5e16027dff29bb7d4047f3f",
+          "sha256": "fc2152c1d7fef6388e3d9e3c7384f80cbfdbb0a56d19a30c49ec4f4d2f83a0ec",
           "width": 600,
-          "height": 335,
+          "height": 337,
           "format": "webp",
-          "bytes": 55360,
+          "bytes": 53486,
           "role": "optimized-thumbnail",
           "policy": "linked"
         }
-      ]
+      ],
+      "review": "December 2026 campaign review. Native Keynote artwork, table values and badges checked against the guide. Display and full-frame thumbnails use the same 3200-pixel export."
     },
     "skull-harvest-infographic": {
       "source": {
@@ -4842,6 +4808,48 @@
           "height": 600,
           "format": "webp",
           "bytes": 33312,
+          "role": "optimized-thumbnail",
+          "policy": "linked"
+        }
+      ]
+    },
+    "TerminusMaximusInfographics": {
+      "source": {
+        "src": "/images/TerminusMaximusInfographics.png",
+        "sha256": "7b142b1a3bcabeec280d3c8eddaf6e91714e5de148db609a32041183c1482a4d",
+        "width": 1200,
+        "height": 592,
+        "format": "png",
+        "bytes": 1090189
+      },
+      "derivatives": [
+        {
+          "src": "/images/web/TerminusMaximusInfographics.webp",
+          "sha256": "91a65daf15aafdf6a014656343d4296d01b46a4f3a2fb8c337e36bbca6fa9275",
+          "width": 700,
+          "height": 345,
+          "format": "webp",
+          "bytes": 20886,
+          "role": "display",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/TerminusMaximusInfographics-thumb.png",
+          "sha256": "82e06e54c6734c812f5a83b24f367dc62c364b9fda8d2895d58a1768f5d2abf7",
+          "width": 600,
+          "height": 296,
+          "format": "png",
+          "bytes": 312055,
+          "role": "thumbnail",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/TerminusMaximusInfographics-thumb.preview.webp",
+          "sha256": "fc424f9b7c6b65cc8fdae2ba11bc31aa7dd819b4134ce2fa7a27d71b7fac2b1b",
+          "width": 600,
+          "height": 296,
+          "format": "webp",
+          "bytes": 27486,
           "role": "optimized-thumbnail",
           "policy": "linked"
         }
