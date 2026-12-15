@@ -1,0 +1,45 @@
+---
+import data from '../../data/hre/reszan.json';
+import Rewards from './ReszanRewards.astro';
+interface Mission {
+  id: string;
+  number: number;
+  objectives: {text: string; icon: string}[];
+  rewards: {id: string; quantity: number; label: string; icon: string | null}[];
+}
+interface Props { mission: Mission; label?: string; note?: string; }
+const { mission, label = `Mission ${mission.number}`, note } = Astro.props;
+const assets: Record<string, {src: string}> = data.assets;
+const numberParts = (text: string) => text.split(/(\d[\d,]*)/g);
+---
+<article class="mission-card" id={mission.id} data-mission-id={mission.id} aria-labelledby={`${mission.id}-title`}>
+  <h3 id={`${mission.id}-title`}>
+    <span class="mission-number" aria-hidden="true">{mission.number ? String(mission.number).padStart(2, '0') : '◆'}</span>
+    {label}
+  </h3>
+  <ul class="objectives" aria-label={`${label} objectives`}>
+    {mission.objectives.map(objective => <li>
+      <img src={assets[objective.icon].src} alt="" width="44" height="44" loading="lazy" />
+      <span>{numberParts(objective.text).map((part, i) => i % 2 ? <strong>{part}</strong> : part)}</span>
+    </li>)}
+  </ul>
+  {note && <p class="mission-note">{note}</p>}
+  <footer><Rewards rewards={mission.rewards} /></footer>
+</article>
+<style>
+  .mission-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid #3d414c; border-radius: 12px; background: #1b1e25; overflow: hidden; scroll-margin-top: 110px; }
+  .mission-card:target { border-color: #d4af37; }
+  h3 { display: flex; gap: .7rem; align-items: center; margin: 0; padding: 1rem 1.2rem 0; color: #e4d7ae; font-size: .85rem; font-weight: 600; }
+  .mission-number { display: grid; place-items: center; flex: 0 0 35px; height: 35px; border: 1px solid #5a5140; border-radius: 7px; background: #2e2b24; color: #f1d47a; font-size: 1rem; font-variant-numeric: tabular-nums; }
+  .objectives { display: grid; gap: .85rem; margin: 0; padding: 1rem 1.2rem; list-style: none; }
+  .objectives li { display: flex; gap: .85rem; align-items: center; min-height: 48px; font-size: .94rem; line-height: 1.55; color: #dedee3; }
+  .objectives img { flex: 0 0 44px; object-fit: contain; }
+  .objectives strong { color: #fff; }
+  .mission-note { border-left: 2px solid #c5a44d; padding-left: .7rem; margin: 0 1.2rem 1rem; color: #d3c49a; font-size: .8rem; line-height: 1.6; }
+  footer { margin-top: auto; padding: .7rem 1.2rem; border-top: 1px solid #343843; background: rgb(0 0 0 / 10%); }
+  @media (max-width: 600px) {
+    h3 { padding: .9rem 1rem 0; }
+    .objectives { padding: .9rem 1rem; }
+    footer { padding: .7rem 1rem; }
+  }
+</style>

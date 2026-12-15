@@ -7,42 +7,71 @@ import ReferenceStats from '../../components/heroes/ReferenceStats.astro';
 import GuideLinks from '../../components/heroes/GuideLinks.astro';
 import { heroes, heroHref, currentRelease, readableDate } from '../../lib/heroes.mjs';
 import { heroArt } from '../../lib/heroArt';
-import { formatOverall } from '../../lib/hero-scoring.mjs';
+import { formatMode, formatOverall, modeNames } from '../../lib/hero-scoring.mjs';
 import { overallSummary } from '../../lib/hero-summaries.mjs';
 import type { Hero } from '../../lib/hero-types';
 interface Props { hero: Hero; }
 export function getStaticPaths() { return heroes.map(hero => ({ params:{slug:hero.slug}, props:{hero} })); }
 const { hero } = Astro.props;
-const description = `${hero.name}, ${hero.faction} (${hero.alliance}). Reference stats, abilities and assessed Guild Raid, Guild War and Horde ratings for Tacticus.`;
+const unlock = hero.unlock;
+const description = unlock
+  ? `${hero.full_name} in Tacticus. ${unlock.route} from ${unlock.date}. Check the unlock cost, kit estimates, stats and ability levels.`
+  : `${hero.name}, ${hero.faction} (${hero.alliance}). Reference stats, abilities and assessed Guild Raid, Guild War and Horde ratings for Tacticus.`;
 const art = heroArt(hero.unit_id);
 const { final_score: score, rank, guide_bonus: bonus } = hero.overall;
+const combatModes = ['raid', 'war', 'horde'] as const;
+const showEstimates = unlock && score === null && combatModes.every(mode =>
+  hero.assessments[mode].recommended_score === null && hero.assessments[mode].kit_estimate != null
+);
 const summary = overallSummary(hero.unit_id,score);
-const longSummary = summary.length>150;
+const longSummary = !!unlock || summary.length>150;
 const preview = !hero.updated_on && (hero.availability_status?.includes('preview') || hero.availability_status?.includes('upcoming'));
 const longName = hero.name.split(/\s+/u).some(part=>part.length>11);
 ---
 <HeroLayout title={`${hero.name} Tacticus Guide — Stats & Hero Rating | Terminus Maximus`} description={description} image={hero.portrait?.src || undefined} path={heroHref(hero)} crumbs={[{name:hero.name,url:heroHref(hero)}]}>
-  <Cover slot="cover" variant="profile" title={hero.name} prefix="Hero Guides" kicker={`${hero.alliance}  /  ${hero.faction}`} {...art}>
+  <Cover slot="cover" variant="profile" title={hero.name} prefix="Hero Guides" kicker={unlock ? `${unlock.route} · ${unlock.date}` : `${hero.alliance}  /  ${hero.faction}`} {...art}>
     {!art.figure && <div slot="cast" class="portrait-setting"><Portrait hero={hero} large /></div>}
     <div class="hero-verdict" data-long-name={longName || undefined}>
-      {longSummary ? <p>{hero.title}</p> : <p class="overall-summary-copy" data-overall-summary>{summary}</p>}
+      {unlock ? <p>{hero.initial_rarity} · {hero.faction}</p> : longSummary ? <p>{hero.title}</p> : <p class="overall-summary-copy" data-overall-summary>{summary}</p>}
     </div>
-    <div class="tm-scoreline">
-      <div>
-        <a href="#analysis" aria-label={`Overall hero rating ${formatOverall(score)}. See mode ratings`}>
-          {score === null
-            ? <strong>Pending</strong>
-            : <strong role="meter" aria-label="Overall Hero Rating" aria-valuemin="1" aria-valuemax="10" aria-valuenow={score} aria-valuetext={`${formatOverall(score)} out of 10`}>{formatOverall(score)}<small> / 10</small></strong>}
-          Overall
-        </a>
+    {showEstimates ? (
+      <a href="#analysis" class="kit-overview">
+        <span class="kit-label">Preliminary ratings <span aria-hidden="true">↓</span></span>
+        <span class="kit-scores">
+          {combatModes.map(mode => <span data-kit-mode={mode}>
+            <strong>{formatMode(hero.assessments[mode].kit_estimate)}<small> / 10</small></strong>
+            {modeNames[mode]}
+          </span>)}
+        </span>
+      </a>
+    ) : (
+      <div class="tm-scoreline">
+        <div>
+          <a href="#analysis" aria-label={`Overall hero rating ${formatOverall(score)}. See mode ratings`}>
+            {score === null
+              ? <strong>Pending</strong>
+              : <strong role="meter" aria-label="Overall Hero Rating" aria-valuemin="1" aria-valuemax="10" aria-valuenow={score} aria-valuetext={`${formatOverall(score)} out of 10`}>{formatOverall(score)}<small> / 10</small></strong>}
+            Overall
+          </a>
+        </div>
+        {rank && <div><strong>#{rank}</strong>Hero rank</div>}
+        {bonus > 0 && <div><a href="#bonus"><strong>+{bonus}</strong>Campaign</a></div>}
+        {score === null && <div><a class="pending-link" href="#analysis">Mode ratings ↓</a></div>}
       </div>
-      {rank && <div><strong>#{rank}</strong>Hero rank</div>}
-      {bonus > 0 && <div><a href="#bonus"><strong>+{bonus}</strong>Campaign</a></div>}
-      {score === null && <div><a class="pending-link" href="#analysis">Mode ratings ↓</a></div>}
-    </div>
+    )}
+    {unlock && <a slot="buttons" class="tm-button tm-primary" href={unlock.href}>{unlock.label} →</a>}
   </Cover>
-  <span slot="edition" class="profile-edition">{!longSummary && <span>{hero.title} · </span>}{preview ? 'Preview record · ' : ''}{hero.updated_on ? 'Guide updated' : 'Score updated'} {readableDate(hero.updated_on ?? currentRelease.date)}</span>
+  <span slot="edition" class="profile-edition">{(!longSummary || unlock) && <span>{hero.title} · </span>}{preview ? 'Preview record · ' : ''}{hero.updated_on ? 'Guide updated' : 'Score updated'} {readableDate(hero.updated_on ?? currentRelease.date)}</span>
   <ScorePanel hero={hero} summary={longSummary ? summary : undefined} />
   <ReferenceStats hero={hero} />
-  <GuideLinks hero={hero} />
+  {unlock && !hero.guides.length ? (
+    <section class="hero-section" id="guides">
+      <h2>How to unlock {hero.name}</h2>
+      <p>{unlock.details}</p>
+      <nav class="rating-links" aria-label="Release guides">
+        <a href={unlock.href}>{unlock.label} →</a>
+        <a href={`/news/game-update-1-45/#arrival-${hero.slug}`}>Game Update 1.45 →</a>
+      </nav>
+    </section>
+  ) : <GuideLinks hero={hero} />}
 </HeroLayout>

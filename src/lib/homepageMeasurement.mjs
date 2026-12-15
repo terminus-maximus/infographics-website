@@ -83,7 +83,8 @@ export function installHomepageMeasurement(root, win = window, doc = document) {
       nav_location: feature ? 'home_features' : 'home_directory',
       nav_section: feature ? 'featured' : directory.dataset.homeDirectory,
       destination: url.pathname,
-      link_text: link.textContent.trim().replace(/\s+/g, ' ') || feature?.querySelector('h2')?.textContent.trim() || '',
+      link_text: link.textContent.trim().replace(/\s+/g, ' ') || link.getAttribute?.('aria-label')?.trim() ||
+        feature?.querySelector('h2')?.textContent.trim() || '',
       ...(directory && directory === firstWeek ? {
         directory_id: 'first_week',
         directory_viewed: viewed.has(directory) ? 1 : 0,

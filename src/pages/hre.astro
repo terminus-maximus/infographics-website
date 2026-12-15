@@ -1,147 +1,71 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import GuideOpening from '../components/art/GuideOpening.astro';
-import FeaturedInfographicPage from "../components/FeaturedInfographicPage.astro";
-import portraits from "../data/heroes/round-portraits.json";
-import HreMissions from "../components/HreMissions.astro";
+import Sheet from '../components/art/Sheet.astro';
+import Viewer from '../components/art/Viewer.astro';
+import InfographicUpdated from '../components/InfographicUpdated.astro';
+import HreMissions from '../components/HreMissions.astro';
+import RecommendationSections from '../components/RecommendationSections.astro';
+import Arrow from '../components/art/Arrow.astro';
+import '../styles/field-guides.css';
 ---
-
-<FeaturedInfographicPage
-  title="Hero Release Events"
-  description="Mission guides designed to maximize unlock chances."
-  imageSrc="/images/hre.png"
-  imageAlt="Hero Release Event Infographic"
-  basicsTitle="Hero Release Event Basics"
-  basicsCollapsed
-  basicsCaption="Event Timing, Goal, Progress, and Expectations"
-  basicsContent={`
-## Event Timing
-
-Hero Release Events run for **14 days** and focus on unlocking a newly released Hero.
-
-## Event Goal
-
-The primary objective is to earn **Event Shards** to unlock the featured Hero.
-
-* Additional shards can be used to further promote the Hero after unlocking them.
-* Progress carries significant value even if you do not fully complete the event.
-
-## How Progress Works
-
-Event Shards are earned by completing event Missions and continuing your normal daily gameplay.
-
-Activities that contribute to progress include:
-
-* Campaign battles
-* Arena battles
-* Guild Raid attacks
-* Event-specific Missions
-
-Most players will earn the majority of their shards simply by playing the game consistently throughout the event.
-
-## What to Expect
-
-Unlocking the featured Hero is very achievable with daily participation, even for newer players.
-
-Reaching higher promotion levels requires a stronger roster, careful preparation, and efficient completion of event Missions.
-
-Players pursuing Legendary promotions should expect to plan ahead, optimize mission completion, and potentially invest additional resources.
-
-`}
->
-  <section slot="guides" class="daras-guide" aria-labelledby="daras-guide-heading">
-    <a href="/heroes/daras/" class="daras-guide-link" data-hero-guide-link>
-      <img
-        src={portraits.lostaFearmonger.src}
-        alt=""
-        width="80"
-        height="80"
-        loading="lazy"
-      />
-      <div>
-        <h2 id="daras-guide-heading">Daras Hero Guide</h2>
-        <p>Explore Daras’s stats, abilities and hero assessment.</p>
+<Layout title="Hero Release Events | Terminus Maximus"
+  description="Follow Reszan’s three free mission chains and Battle Pass dailies. Check how many Oaths you need, or revisit the Daras Carrow missions."
+  image="/images/web/hre-reszan.webp" url="/hre/">
+  <Header />
+  <main class="tm-guide">
+    <GuideOpening title="Hero Release Events" kicker="Know No Fear · Dec 27" prefix="Tacticus"
+      figure="reszan-hre" scene="hall" framing="--art-x:64%;--art-y:13%;--art-h:164%;--art-phone:128%;--art-mobile-left:80%"
+      summary="Unlock Reszan Moradus. All three free mission chains start on Day 1."
+      cta="Reszan missions" target="/hre/reszan/">
+      <a slot="buttons" class="tm-button" href="/hre/reszan/#dailies">Battle Pass dailies <Arrow /></a>
+    </GuideOpening>
+    <div class="tm-wrap tm-manual hre-hub">
+      <nav class="tm-shortcuts" aria-label="Hero release guides">
+        <a href="/heroes/reszan/">Reszan Hero Guide</a>
+        <a href="/hre/reszan/#blue-star">Blue Star costs</a>
+        <a href="#event-basics">Event basics</a>
+        <a href="#daras">Daras archive</a>
+      </nav>
+      <div class="current-sheets">
+        <div>
+          <Sheet name="Reszan HRE Missions" href="/images/hre-reszan.png" preview="/images/web/hre-reszan.webp" />
+          <InfographicUpdated imageSrc="/images/hre-reszan.png" />
+        </div>
+        <div>
+          <Sheet name="Reszan HRE Dailies" href="/images/hre-reszan-dailies.png" preview="/images/web/hre-reszan-dailies.webp" />
+          <InfographicUpdated imageSrc="/images/hre-reszan-dailies.png" />
+        </div>
       </div>
-      <span class="guide-arrow" aria-hidden="true">→</span>
-    </a>
-  </section>
-  <HreMissions slot="after-basics" />
-  <GuideOpening slot="cover" title="Hero Release Events" hero="lostaFearmonger" scene="chaos" kicker="Mission guides" prefix="Tacticus"
-    cta="Missions" target="#missions" artwork="/images/hre.png" />
-  <nav slot="shortcuts" class="tm-shortcuts" aria-label="Event sections"><a href="#event-basics">Event basics</a><a href="#mission-bonus">Mission bonus</a><a href="#daras-guide-heading">Daras guide</a></nav>
-</FeaturedInfographicPage>
-
+      <section id="event-basics">
+        <h2>Hero Release Event Basics</h2>
+        <p>At Power Level 6, you can play Know No Fear for 14 days. Use Oaths to open crates. You need 280 Know No Fear shards for Reszan’s Rare unlock.</p>
+        <p>Work on damage, kills and loot together. The third chain starts with unlocking Reszan. Finish all 18 missions for 1,685 Oaths and collect another 36 per day from the three free Battle Pass dailies.</p>
+        <p>Battle milestones and daily leaderboard payouts add more Oaths. Claim both weekly chests for Oaths and extra shards. <a href="/hre/reszan/#blue-star">Check your Legendary Blue Star target →</a></p>
+      </section>
+      <section id="daras">
+        <p class="archive-label">Past event · November 2026</p>
+        <h2>Daras Carrow</h2>
+        <p>Daras used the earlier 20-mission format with a bonus mission. <a href="/heroes/daras/">Daras Hero Guide →</a></p>
+        <div class="archive-sheet">
+          <Sheet name="Daras HRE Missions" href="/images/hre.png" preview="/images/web/hre.webp" />
+          <InfographicUpdated imageSrc="/images/hre.png" />
+        </div>
+      </section>
+    </div>
+    <HreMissions />
+    <RecommendationSections />
+  </main>
+  <Viewer />
+  <Footer />
+</Layout>
 <style>
-  .daras-guide {
-    margin-bottom: 4rem;
-  }
-
-  .daras-guide-link {
-    display: grid;
-    grid-template-columns: 80px minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 1.25rem;
-    padding: 1.25rem 1.5rem;
-    border: 1px solid #685930;
-    border-radius: 12px;
-    background: #1e1e1e;
-    color: #ffffff;
-    text-decoration: none;
-    transition: border-color 0.2s ease;
-  }
-
-  .daras-guide-link:hover,
-  .daras-guide-link:focus-visible {
-    border-color: #d4af37;
-  }
-
-  .daras-guide-link:focus-visible {
-    outline: 2px solid #d4af37;
-    outline-offset: 4px;
-  }
-
-  .daras-guide-link img {
-    display: block;
-    width: 80px;
-    height: 80px;
-    object-fit: contain;
-    border-radius: 50%;
-  }
-
-  .daras-guide-link h2 {
-    margin: 0;
-    color: #d4af37;
-    font-size: 1.25rem;
-    line-height: 1.3;
-  }
-
-  .daras-guide-link p {
-    margin: 0.4rem 0 0;
-    line-height: 1.5;
-  }
-
-  .guide-arrow {
-    color: #d4af37;
-    font-size: 1.5rem;
-  }
-
-  @media (max-width: 700px) {
-    .daras-guide {
-      margin-bottom: 3rem;
-    }
-
-    .daras-guide-link {
-      grid-template-columns: 64px minmax(0, 1fr);
-      gap: 1rem;
-      padding: 1rem;
-    }
-
-    .daras-guide-link img {
-      width: 64px;
-      height: 64px;
-    }
-
-    .guide-arrow {
-      display: none;
-    }
-  }
+  .current-sheets { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.25rem; }
+  .hre-hub section { padding-top: 2rem; margin: 2rem 0; border-top: 1px solid var(--tm-edge); scroll-margin-top: 5rem; }
+  .hre-hub p { color:var(--tm-copy); max-width: 76ch; line-height: 1.75; }
+  .hre-hub p a, .hre-hub .archive-label { color:var(--tm-gold); }
+  .archive-sheet { max-width: 30rem; }
+  @media(max-width:680px){ .current-sheets {grid-template-columns:1fr;} }
 </style>

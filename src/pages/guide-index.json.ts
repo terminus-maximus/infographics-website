@@ -21,6 +21,9 @@ export function GET() {
     names.set('/incursion-mow/' + machine.slug + '/', [machine.name, 'Incursion MoW']);
   names.set('/', ['Home', 'Tacticus Terminus Maximus']);
   names.set('/beginner-guide/', ['Your first 7 days', 'New player beginner guide']);
+  names.set('/hre/', ['Hero Release Events', 'HRE Daras Carrow missions archive']);
+  names.set('/hre/reszan/', ['Reszan HRE Missions', 'Know No Fear Oaths Battle Pass dailies Blue Star Moradus']);
+  names.set('/news/game-update-1-45/', ['Game Update 1.45', 'Grotmas Stikkbombs Crusade Baldr calendar support buffs']);
   names.set('/heroes/', ['Hero Guides', 'ratings rankings directory']);
   names.set('/guild-raid/', ['Guild Raid', 'bosses teams']);
   names.set('/lre/', ['LRE · Legendary Release Events', 'legendary events']);

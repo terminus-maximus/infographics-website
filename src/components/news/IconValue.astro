@@ -1,0 +1,10 @@
+---
+import type { NewsIcon } from '../../data/news/icons';
+interface Props { icon: NewsIcon; }
+const { icon } = Astro.props;
+---
+<span class="icon-value" title={icon.label}><img src={icon.src} alt={icon.label} width="28" height="28" loading="lazy" /><span><slot /></span></span>
+<style>
+  .icon-value { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; vertical-align: middle; }
+  .icon-value img { width: 28px; height: 28px; object-fit: contain; }
+</style>

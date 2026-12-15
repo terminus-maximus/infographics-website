@@ -1,11 +1,14 @@
 import type referenceData from '../data/heroes/reference.json';
 import type relicData from '../data/heroes/relics.json';
-export type Relic = (typeof relicData.relics)[number];
+import type crusadeRelics from '../data/news/update145-relics.json';
+type CrusadeRelic = (typeof crusadeRelics.relics)[number] & { description: string };
+export type Relic = (typeof relicData.relics)[number] | CrusadeRelic;
 export type Mode = 'raid' | 'war' | 'horde' | 'popularity';
 export type HeroReference = Omit<(typeof referenceData.heroes)[number], 'portrait'|'abilities'> & {
   portrait:{src:string|null;width:number;height:number;source_sha256:string|null};
   abilities:((typeof referenceData.heroes)[number]['abilities'][number] & {icon?:{src:string;width:number;height:number}})[];
   game_version?:string;
+  unlock?:{route:string;date:string;href:string;label:string;details:string};
   updated_on?:string;
 };
 export interface Assessment {

@@ -1,0 +1,91 @@
+---
+import ShopIcon from "./SkullShopIcon.astro";
+import relicData from '../../data/news/update145-relics.json' with { type: 'json' };
+import { relicDescription } from '../../lib/hero-reference.mjs';
+import { heroIcon, type NewsIcon } from '../../data/news/icons';
+
+const owners: Record<string, { icon: NewsIcon; slot: string; summary: string }> = {
+  templGrimaldus: { icon: { label: 'Grimaldus', src: '/images/news/update-1-45/templGrimaldus.png', href: '/heroes/grimaldus/' }, slot: 'Critical booster', summary: 'Give a nearby ally movement, a normal attack or damage reduction.' },
+  emperLucius: { icon: heroIcon('lucius'), slot: 'Critical-hit item', summary: 'Add a six-hit Power attack after qualifying normal attacks. Resurrecting refreshes Lucius’s active.' },
+  genesMagus: { icon: heroIcon('xybia'), slot: 'Block booster', summary: 'Gain damage from adjacent friendly Summons and Decoys. Take control of an enemy Summon.' },
+};
+---
+<div class="crusade-relic-list">
+  {relicData.relics.map(relic => {
+    const owner = owners[relic.hero_id];
+    return <article class="relic-row" aria-labelledby={`preview-relic-${relic.id}-heading`}>
+      <div class="relic-intro">
+        <div class="relic-owner"><img src={owner.icon.src} alt="" width="64" height="64" loading="lazy" /><div><a href={owner.icon.href}>{relic.hero_name}</a><p>{owner.slot}</p></div></div>
+        <p class="relic-summary">{owner.summary}</p>
+      </div>
+      <details class="relic-preview" data-preview-relic={relic.id}>
+        <summary><span class="relic-icon"><ShopIcon icon={relic.icon.src} category="Relics" rarity="Mythic" size={72} /></span><div><span class="eyebrow">Mythic relic</span><h3 id={`preview-relic-${relic.id}-heading`}>{relic.name}</h3></div><span class="relic-chevron" aria-hidden="true"></span></summary>
+        <div class="relic-rank-control" data-relic-control hidden>
+          <label for={`preview-relic-rank-${relic.id}`}>Relic rank <output data-relic-rank for={`preview-relic-rank-${relic.id}`}>10</output></label>
+          <div class="relic-range"><span aria-hidden="true">1</span><input type="range" id={`preview-relic-rank-${relic.id}`} aria-label={`${relic.name} relic rank`} min="1" max="10" step="1" value="10" /><span aria-hidden="true">10</span></div>
+        </div>
+        <noscript><p class="relic-note">Descriptions show rank 10.</p></noscript>
+        <p class="relic-description" data-relic-description>{relicDescription(relic, 10)}</p>
+        {relic.granted_abilities.length > 0 && <dl class="granted-abilities">{relic.granted_abilities.map(ability => <div><dt>{ability.name}</dt><dd data-granted-description={ability.id}>{relicDescription(ability, 10)}</dd></div>)}</dl>}
+        <script is:inline type="application/json" data-preview-relic-json set:html={JSON.stringify({ id: relic.id, template: relic.template, ranks: relic.ranks, granted_abilities: relic.granted_abilities }).replace(/</g, '\\u003c')} />
+      </details>
+    </article>;
+  })}
+</div>
+<script>
+  import { relicDescription } from '../../lib/hero-reference.mjs';
+  import type relicData from '../../data/news/update145-relics.json';
+  type Relic = (typeof relicData.relics)[number];
+  document.querySelectorAll<HTMLElement>('[data-preview-relic]').forEach(panel => {
+    const relic = JSON.parse(panel.querySelector('[data-preview-relic-json]')!.textContent!) as Relic;
+    const slider = panel.querySelector<HTMLInputElement>('input[type=range]')!;
+    slider.addEventListener('input', () => {
+      const rank = Number(slider.value);
+      panel.querySelector('[data-relic-rank]')!.textContent = String(rank);
+      panel.querySelector('[data-relic-description]')!.textContent = relicDescription(relic, rank);
+      for (const description of panel.querySelectorAll<HTMLElement>('[data-granted-description]')) {
+        const ability = relic.granted_abilities.find(ability => ability.id === description.dataset.grantedDescription)!;
+        description.textContent = relicDescription(ability, rank);
+      }
+    });
+    panel.querySelector<HTMLElement>('[data-relic-control]')!.hidden = false;
+  });
+</script>
+<style>
+  .crusade-relic-list { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
+  .relic-row { display: grid; grid-template-columns: minmax(230px, .9fr) minmax(0, 2fr); align-items: start; gap: 1.75rem; padding: 1.5rem; border: 1px solid #444038; border-radius: 12px; background: #1e1e1e; }
+  .relic-row [hidden] { display: none !important; }
+  .relic-intro { min-width: 0; }
+  .relic-owner { display: flex; align-items: center; gap: .85rem; margin-bottom: .85rem; }
+  .relic-owner img { object-fit: contain; flex-shrink: 0; }
+  .relic-owner a { font-size: 1.1rem; font-weight: 600; }
+  .relic-owner p { font-size: .78rem; color: #aaa; margin: .2rem 0 0; }
+  .relic-intro .relic-summary { margin: 0; font-size: .88rem; line-height: 1.65; }
+  .relic-row .relic-preview { min-width: 0; padding: 0; margin: 0; border: 1px solid #555c62; border-radius: 9px; background: linear-gradient(145deg,#282e34,#1e2227); }
+  .relic-row .relic-preview > summary { display: flex; align-items: center; gap: 1rem; padding: 1.1rem; margin: 0; min-height: 112px; list-style: none; border-radius: 9px; }
+  .relic-preview > summary::-webkit-details-marker { display: none; }
+  .relic-preview > summary::marker { content: ''; }
+  .relic-preview > summary:hover { background: #ffffff08; }
+  .relic-icon { display: flex; flex-shrink: 0; }
+  .relic-preview summary > div { min-width: 0; }
+  .relic-preview .eyebrow { display: block; text-transform: uppercase; color: #c6ad68; font-size: .68rem; letter-spacing: .07em; margin-bottom: .3rem; }
+  .relic-preview summary h3 { font-size: 1.1rem; margin: 0; overflow-wrap: anywhere; }
+  .relic-chevron { width: 22px; height: 22px; flex-shrink: 0; margin-left: auto; position: relative; }
+  .relic-chevron::after { content: ''; position: absolute; top: 4px; left: 5px; width: 9px; height: 9px; border-right: 2px solid #efce72; border-bottom: 2px solid #efce72; transform: rotate(45deg); }
+  .relic-preview[open] > summary { border-bottom: 1px solid #555c62; border-radius: 9px 9px 0 0; }
+  .relic-preview[open] .relic-chevron::after { top: 8px; transform: rotate(225deg); }
+  .relic-rank-control { margin: 1rem 1.1rem; padding: .7rem .8rem; background: #14191dbb; border-radius: 7px; }
+  .relic-rank-control label { display: flex; justify-content: space-between; font-size: .8rem; }
+  .relic-rank-control output { color: #efda8d; font-weight: 600; }
+  .relic-range { display: flex; align-items: center; gap: .7rem; color: #b6bfc4; font-size: .7rem; }
+  .relic-range input { flex: 1; min-width: 0; width: 100%; height: 32px; accent-color: #d6b45f; cursor: pointer; }
+  .relic-row .relic-description { white-space: pre-line; font-size: .85rem; line-height: 1.75; margin: 1rem 1.1rem; }
+  .relic-row .relic-note { font-size: .75rem; color: #aaa; margin: 1rem 1.1rem; }
+  .granted-abilities { margin: 1.1rem; padding-top: 1rem; border-top: 1px solid #555c62; font-size: .8rem; }
+  .granted-abilities > div + div { margin-top: 1rem; }
+  .granted-abilities dt { color: #e5c66d; font-weight: 500; margin-bottom: .3rem; }
+  .granted-abilities dd { color: #ccc; margin: 0; line-height: 1.7; }
+  .relic-row :is(input,summary):focus-visible { outline: 2px solid #efce72; outline-offset: 3px; }
+  @media(max-width:1000px) { .relic-row { grid-template-columns: minmax(200px, .8fr) minmax(0, 1.4fr); gap: 1.25rem; } }
+  @media(max-width:700px) { .relic-row { grid-template-columns: minmax(0, 1fr); padding: 1rem; gap: 1rem; } .relic-row .relic-preview > summary { gap: .75rem; padding: .85rem; min-height: 96px; } .relic-icon :global(.skull-shop-icon) { width: 56px; height: 56px; } .relic-preview summary h3 { font-size: .95rem; } .relic-rank-control, .relic-row .relic-description, .granted-abilities { margin: .85rem; } }
+</style>

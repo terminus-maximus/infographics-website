@@ -6,216 +6,6 @@
     "note": "This records the approved existing source/derivative set. It does not claim the historical transforms are reproducible or that timestamps prove image content."
   },
   "families": {
-    "CampaignGuideBanner": {
-      "source": {
-        "src": "/images/CampaignGuideBanner.png",
-        "sha256": "2e6a96e09c461dd874be99e1a2f0bd29836ac1c4142c02f9b7349ef195654271",
-        "width": 2640,
-        "height": 1476,
-        "format": "png",
-        "bytes": 6889294
-      },
-      "derivatives": [
-        {
-          "src": "/images/web/CampaignGuideBanner.webp",
-          "sha256": "968481642f018ecd79bc7bf73a06e5dcae7cd6fdc47ae256f84d6383d4f93c5c",
-          "width": 700,
-          "height": 391,
-          "format": "webp",
-          "bytes": 47272,
-          "role": "display",
-          "policy": "linked"
-        },
-        {
-          "src": "/images/thumbnails/CampaignGuideBanner-thumb.png",
-          "sha256": "47865c49d8fcfdc7953b056dcc8b6b5081b9d6e8000619f42b50ac3fac73052f",
-          "width": 600,
-          "height": 335,
-          "format": "png",
-          "bytes": 441764,
-          "role": "thumbnail",
-          "policy": "linked"
-        },
-        {
-          "src": "/images/thumbnails/CampaignGuideBanner-thumb.preview.webp",
-          "sha256": "6fb8772f2dd11be04b5cd81dfd1f6cbb123c6e0e072a1dc97154ef24bda2b587",
-          "width": 600,
-          "height": 335,
-          "format": "webp",
-          "bytes": 55666,
-          "role": "optimized-thumbnail",
-          "policy": "linked"
-        }
-      ]
-    },
-    "Game-Update-144": {
-      "source": {
-        "src": "/images/Game-Update-144.png",
-        "sha256": "d00d5758595972123897043ee5b33994c0d90417558d6ff3f34d68ed90a407b5",
-        "width": 3300,
-        "height": 1852,
-        "format": "png",
-        "bytes": 10235650
-      },
-      "derivatives": [
-        {
-          "src": "/images/web/Game-Update-144.webp",
-          "sha256": "368f185659783f9681ee10f7b6f4d4b6aee352b6b12710a590f1da8cebcea43d",
-          "width": 700,
-          "height": 393,
-          "format": "webp",
-          "bytes": 55544,
-          "role": "display",
-          "policy": "linked"
-        },
-        {
-          "src": "/images/thumbnails/Game-Update-144-thumb.png",
-          "sha256": "936c991e8b15a46451d4fd4729327fac6f5be3df6356efd87fee2a0778ed2687",
-          "width": 600,
-          "height": 336,
-          "format": "png",
-          "bytes": 434193,
-          "role": "thumbnail",
-          "policy": "linked"
-        },
-        {
-          "src": "/images/thumbnails/Game-Update-144-thumb.preview.webp",
-          "sha256": "9c918a0bc6c14049c88467e4b288f316c7971f7705859aff5b4175b1eb1ef8d5",
-          "width": 600,
-          "height": 336,
-          "format": "webp",
-          "bytes": 59990,
-          "role": "optimized-thumbnail",
-          "policy": "linked"
-        }
-      ]
-    },
-    "HeroGuideLogo": {
-      "source": {
-        "src": "/images/HeroGuideLogo.png",
-        "sha256": "8f9df69897db89abff39c098bec9bb00f7877d0df923b491da7084858cb0e391",
-        "width": 2702,
-        "height": 1516,
-        "format": "png",
-        "bytes": 7136527
-      },
-      "derivatives": [
-        {
-          "src": "/images/web/HeroGuideLogo.webp",
-          "sha256": "b6aede54c949e61e43b4d68af34ff970e4a994cc5401bae2c8e5e3859139862e",
-          "width": 700,
-          "height": 393,
-          "format": "webp",
-          "bytes": 47198,
-          "role": "display",
-          "policy": "linked"
-        },
-        {
-          "src": "/images/thumbnails/HeroGuideLogo-thumb.png",
-          "sha256": "9e6661a612f7ef4a9945e15501d611d71c904c060dc8c200122fadfd1f09b22c",
-          "width": 600,
-          "height": 336,
-          "format": "png",
-          "bytes": 440940,
-          "role": "thumbnail",
-          "policy": "linked"
-        },
-        {
-          "src": "/images/thumbnails/HeroGuideLogo-thumb.preview.webp",
-          "sha256": "c72e4d316aaac56c0f9e309d6655eda8455d3427b3604e34ea292e360609f1ca",
-          "width": 600,
-          "height": 336,
-          "format": "webp",
-          "bytes": 54424,
-          "role": "optimized-thumbnail",
-          "policy": "linked"
-        }
-      ]
-    },
-    "ReplayLibraryBanner": {
-      "source": {
-        "src": "/images/ReplayLibraryBanner.png",
-        "sha256": "1b5a32d7fa421dd5ff17c1ddb456906a28804a2743c5e14baac31b9096504b9b",
-        "width": 2688,
-        "height": 1508,
-        "format": "png",
-        "bytes": 7312030
-      },
-      "derivatives": [
-        {
-          "src": "/images/web/ReplayLibraryBanner.webp",
-          "sha256": "ef74b0ce98ba09ee2530aa228ef6b76e19d0de412c40c33ec51865fef99b7ab1",
-          "width": 700,
-          "height": 393,
-          "format": "webp",
-          "bytes": 46478,
-          "role": "display",
-          "policy": "linked"
-        },
-        {
-          "src": "/images/thumbnails/ReplayLibraryBanner-thumb.png",
-          "sha256": "1eadc95b5a7a88c148544209dc44e0735e18bc206b7e29977322eac3e2d9ecec",
-          "width": 600,
-          "height": 336,
-          "format": "png",
-          "bytes": 449436,
-          "role": "thumbnail",
-          "policy": "linked"
-        },
-        {
-          "src": "/images/thumbnails/ReplayLibraryBanner-thumb.preview.webp",
-          "sha256": "406fdc877c7661834aaa7c334aef799cf99c0840ef23cee09c2b088548273d65",
-          "width": 600,
-          "height": 336,
-          "format": "webp",
-          "bytes": 53096,
-          "role": "optimized-thumbnail",
-          "policy": "linked"
-        }
-      ]
-    },
-    "TerminusMaximusInfographics": {
-      "source": {
-        "src": "/images/TerminusMaximusInfographics.png",
-        "sha256": "7b142b1a3bcabeec280d3c8eddaf6e91714e5de148db609a32041183c1482a4d",
-        "width": 1200,
-        "height": 592,
-        "format": "png",
-        "bytes": 1090189
-      },
-      "derivatives": [
-        {
-          "src": "/images/web/TerminusMaximusInfographics.webp",
-          "sha256": "91a65daf15aafdf6a014656343d4296d01b46a4f3a2fb8c337e36bbca6fa9275",
-          "width": 700,
-          "height": 345,
-          "format": "webp",
-          "bytes": 20886,
-          "role": "display",
-          "policy": "linked"
-        },
-        {
-          "src": "/images/thumbnails/TerminusMaximusInfographics-thumb.png",
-          "sha256": "82e06e54c6734c812f5a83b24f367dc62c364b9fda8d2895d58a1768f5d2abf7",
-          "width": 600,
-          "height": 296,
-          "format": "png",
-          "bytes": 312055,
-          "role": "thumbnail",
-          "policy": "linked"
-        },
-        {
-          "src": "/images/thumbnails/TerminusMaximusInfographics-thumb.preview.webp",
-          "sha256": "fc424f9b7c6b65cc8fdae2ba11bc31aa7dd819b4134ce2fa7a27d71b7fac2b1b",
-          "width": 600,
-          "height": 296,
-          "format": "webp",
-          "bytes": 27486,
-          "role": "optimized-thumbnail",
-          "policy": "linked"
-        }
-      ]
-    },
     "beginner-guide": {
       "source": {
         "src": "/images/beginner-guide.png",
@@ -337,6 +127,48 @@
           "height": 336,
           "format": "webp",
           "bytes": 62468,
+          "role": "optimized-thumbnail",
+          "policy": "linked"
+        }
+      ]
+    },
+    "CampaignGuideBanner": {
+      "source": {
+        "src": "/images/CampaignGuideBanner.png",
+        "sha256": "2e6a96e09c461dd874be99e1a2f0bd29836ac1c4142c02f9b7349ef195654271",
+        "width": 2640,
+        "height": 1476,
+        "format": "png",
+        "bytes": 6889294
+      },
+      "derivatives": [
+        {
+          "src": "/images/web/CampaignGuideBanner.webp",
+          "sha256": "968481642f018ecd79bc7bf73a06e5dcae7cd6fdc47ae256f84d6383d4f93c5c",
+          "width": 700,
+          "height": 391,
+          "format": "webp",
+          "bytes": 47272,
+          "role": "display",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/CampaignGuideBanner-thumb.png",
+          "sha256": "47865c49d8fcfdc7953b056dcc8b6b5081b9d6e8000619f42b50ac3fac73052f",
+          "width": 600,
+          "height": 335,
+          "format": "png",
+          "bytes": 441764,
+          "role": "thumbnail",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/CampaignGuideBanner-thumb.preview.webp",
+          "sha256": "6fb8772f2dd11be04b5cd81dfd1f6cbb123c6e0e072a1dc97154ef24bda2b587",
+          "width": 600,
+          "height": 335,
+          "format": "webp",
+          "bytes": 55666,
           "role": "optimized-thumbnail",
           "policy": "linked"
         }
@@ -845,6 +677,91 @@
           "policy": "linked"
         }
       ]
+    },
+    "Game-Update-144": {
+      "source": {
+        "src": "/images/Game-Update-144.png",
+        "sha256": "d00d5758595972123897043ee5b33994c0d90417558d6ff3f34d68ed90a407b5",
+        "width": 3300,
+        "height": 1852,
+        "format": "png",
+        "bytes": 10235650
+      },
+      "derivatives": [
+        {
+          "src": "/images/web/Game-Update-144.webp",
+          "sha256": "368f185659783f9681ee10f7b6f4d4b6aee352b6b12710a590f1da8cebcea43d",
+          "width": 700,
+          "height": 393,
+          "format": "webp",
+          "bytes": 55544,
+          "role": "display",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/Game-Update-144-thumb.png",
+          "sha256": "936c991e8b15a46451d4fd4729327fac6f5be3df6356efd87fee2a0778ed2687",
+          "width": 600,
+          "height": 336,
+          "format": "png",
+          "bytes": 434193,
+          "role": "thumbnail",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/Game-Update-144-thumb.preview.webp",
+          "sha256": "9c918a0bc6c14049c88467e4b288f316c7971f7705859aff5b4175b1eb1ef8d5",
+          "width": 600,
+          "height": 336,
+          "format": "webp",
+          "bytes": 59990,
+          "role": "optimized-thumbnail",
+          "policy": "linked"
+        }
+      ]
+    },
+    "Game-Update-145": {
+      "source": {
+        "src": "/images/Game-Update-145.png",
+        "sha256": "652ce2b8725f9bc6eca8abf4282fb483a9a5efc48e7ed8e9b92e0f27f0bd0f64",
+        "width": 3200,
+        "height": 1800,
+        "format": "png",
+        "bytes": 7428143
+      },
+      "derivatives": [
+        {
+          "src": "/images/web/Game-Update-145.webp",
+          "sha256": "806ea460242e8ea0373384b6c0f34a6f6aeb7e48fb7fec409ee8a745bb93bd35",
+          "width": 1600,
+          "height": 900,
+          "format": "webp",
+          "bytes": 445378,
+          "role": "display",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/Game-Update-145-thumb.png",
+          "sha256": "66ece48fab81eeaf9b9225ebed5380687811f29e9687216a2286c3a71623b6ca",
+          "width": 600,
+          "height": 338,
+          "format": "png",
+          "bytes": 505820,
+          "role": "thumbnail",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/Game-Update-145-thumb.preview.webp",
+          "sha256": "ed683b19a66971759b52740526c04dfac6e027ddffddc8c35b99fa5b12d72218",
+          "width": 600,
+          "height": 338,
+          "format": "webp",
+          "bytes": 73188,
+          "role": "optimized-thumbnail",
+          "policy": "linked"
+        }
+      ],
+      "review": "Approved full-size artwork with a 1600 px WebP display and 600 px thumbnail."
     },
     "guild-raid-s100-coming-soon": {
       "source": {
@@ -3996,6 +3913,48 @@
         }
       ]
     },
+    "HeroGuideLogo": {
+      "source": {
+        "src": "/images/HeroGuideLogo.png",
+        "sha256": "8f9df69897db89abff39c098bec9bb00f7877d0df923b491da7084858cb0e391",
+        "width": 2702,
+        "height": 1516,
+        "format": "png",
+        "bytes": 7136527
+      },
+      "derivatives": [
+        {
+          "src": "/images/web/HeroGuideLogo.webp",
+          "sha256": "b6aede54c949e61e43b4d68af34ff970e4a994cc5401bae2c8e5e3859139862e",
+          "width": 700,
+          "height": 393,
+          "format": "webp",
+          "bytes": 47198,
+          "role": "display",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/HeroGuideLogo-thumb.png",
+          "sha256": "9e6661a612f7ef4a9945e15501d611d71c904c060dc8c200122fadfd1f09b22c",
+          "width": 600,
+          "height": 336,
+          "format": "png",
+          "bytes": 440940,
+          "role": "thumbnail",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/HeroGuideLogo-thumb.preview.webp",
+          "sha256": "c72e4d316aaac56c0f9e309d6655eda8455d3427b3604e34ea292e360609f1ca",
+          "width": 600,
+          "height": 336,
+          "format": "webp",
+          "bytes": 54424,
+          "role": "optimized-thumbnail",
+          "policy": "linked"
+        }
+      ]
+    },
     "hre": {
       "source": {
         "src": "/images/hre.png",
@@ -4037,6 +3996,92 @@
           "policy": "linked"
         }
       ]
+    },
+    "hre-reszan": {
+      "source": {
+        "src": "/images/hre-reszan.png",
+        "sha256": "31f5f4e904295361f8e6fa8e4644506d1b4f07401517a819d48e66ccf76d94fa",
+        "width": 3200,
+        "height": 1800,
+        "format": "png",
+        "bytes": 5899997
+      },
+      "derivatives": [
+        {
+          "src": "/images/web/hre-reszan.webp",
+          "sha256": "0d63477257d9c90c5c5dc85b78286bc53f0f248163f4674af45d06ca691c2bd9",
+          "width": 1600,
+          "height": 900,
+          "format": "webp",
+          "bytes": 328860,
+          "role": "display",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/hre-reszan-thumb.png",
+          "sha256": "ecd6eb7afd89a202224baf49621d81180aa6625421abe6773fd4ac3a41a71251",
+          "width": 600,
+          "height": 338,
+          "format": "png",
+          "bytes": 447314,
+          "role": "thumbnail",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/hre-reszan-thumb.preview.webp",
+          "sha256": "7a4b4afccea5d26da86ff8776f908700f57b6808e94cecba25b1b542e753f967",
+          "width": 600,
+          "height": 338,
+          "format": "webp",
+          "bytes": 59992,
+          "role": "optimized-thumbnail",
+          "policy": "linked"
+        }
+      ],
+      "review": "Approved full-size artwork with a 1600 px WebP display and 600 px thumbnail."
+    },
+    "hre-reszan-dailies": {
+      "source": {
+        "src": "/images/hre-reszan-dailies.png",
+        "sha256": "32d53aeaf8a67fa01d67087160a4df18f176a87aa7fbcafe46c5e53259522584",
+        "width": 3200,
+        "height": 1800,
+        "format": "png",
+        "bytes": 6038261
+      },
+      "derivatives": [
+        {
+          "src": "/images/web/hre-reszan-dailies.webp",
+          "sha256": "590d7fd21c4831a01c09e95b740058811988f4a01c370e7386f863c675eda57e",
+          "width": 1600,
+          "height": 900,
+          "format": "webp",
+          "bytes": 362960,
+          "role": "display",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/hre-reszan-dailies-thumb.png",
+          "sha256": "a2ac548070bc1fbfd15986a68172f73fe50df29337c92e6b66dfc35bf7c019a3",
+          "width": 600,
+          "height": 338,
+          "format": "png",
+          "bytes": 441679,
+          "role": "thumbnail",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/hre-reszan-dailies-thumb.preview.webp",
+          "sha256": "339bb1a76d7e14f6c859ed004543604caf971d5911750c043c7d42f9c3568f13",
+          "width": 600,
+          "height": 338,
+          "format": "webp",
+          "bytes": 62110,
+          "role": "optimized-thumbnail",
+          "policy": "linked"
+        }
+      ],
+      "review": "Approved full-size artwork with a 1600 px WebP display and 600 px thumbnail."
     },
     "incursion-mow": {
       "source": {
@@ -4668,6 +4713,48 @@
         }
       ]
     },
+    "ReplayLibraryBanner": {
+      "source": {
+        "src": "/images/ReplayLibraryBanner.png",
+        "sha256": "1b5a32d7fa421dd5ff17c1ddb456906a28804a2743c5e14baac31b9096504b9b",
+        "width": 2688,
+        "height": 1508,
+        "format": "png",
+        "bytes": 7312030
+      },
+      "derivatives": [
+        {
+          "src": "/images/web/ReplayLibraryBanner.webp",
+          "sha256": "ef74b0ce98ba09ee2530aa228ef6b76e19d0de412c40c33ec51865fef99b7ab1",
+          "width": 700,
+          "height": 393,
+          "format": "webp",
+          "bytes": 46478,
+          "role": "display",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/ReplayLibraryBanner-thumb.png",
+          "sha256": "1eadc95b5a7a88c148544209dc44e0735e18bc206b7e29977322eac3e2d9ecec",
+          "width": 600,
+          "height": 336,
+          "format": "png",
+          "bytes": 449436,
+          "role": "thumbnail",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/ReplayLibraryBanner-thumb.preview.webp",
+          "sha256": "406fdc877c7661834aaa7c334aef799cf99c0840ef23cee09c2b088548273d65",
+          "width": 600,
+          "height": 336,
+          "format": "webp",
+          "bytes": 53096,
+          "role": "optimized-thumbnail",
+          "policy": "linked"
+        }
+      ]
+    },
     "saim-hann": {
       "source": {
         "src": "/images/saim-hann.png",
@@ -4842,6 +4929,48 @@
           "height": 600,
           "format": "webp",
           "bytes": 33312,
+          "role": "optimized-thumbnail",
+          "policy": "linked"
+        }
+      ]
+    },
+    "TerminusMaximusInfographics": {
+      "source": {
+        "src": "/images/TerminusMaximusInfographics.png",
+        "sha256": "7b142b1a3bcabeec280d3c8eddaf6e91714e5de148db609a32041183c1482a4d",
+        "width": 1200,
+        "height": 592,
+        "format": "png",
+        "bytes": 1090189
+      },
+      "derivatives": [
+        {
+          "src": "/images/web/TerminusMaximusInfographics.webp",
+          "sha256": "91a65daf15aafdf6a014656343d4296d01b46a4f3a2fb8c337e36bbca6fa9275",
+          "width": 700,
+          "height": 345,
+          "format": "webp",
+          "bytes": 20886,
+          "role": "display",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/TerminusMaximusInfographics-thumb.png",
+          "sha256": "82e06e54c6734c812f5a83b24f367dc62c364b9fda8d2895d58a1768f5d2abf7",
+          "width": 600,
+          "height": 296,
+          "format": "png",
+          "bytes": 312055,
+          "role": "thumbnail",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/TerminusMaximusInfographics-thumb.preview.webp",
+          "sha256": "fc424f9b7c6b65cc8fdae2ba11bc31aa7dd819b4134ce2fa7a27d71b7fac2b1b",
+          "width": 600,
+          "height": 296,
+          "format": "webp",
+          "bytes": 27486,
           "role": "optimized-thumbnail",
           "policy": "linked"
         }

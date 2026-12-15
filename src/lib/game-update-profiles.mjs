@@ -4,11 +4,23 @@ import portraits from '../data/heroes/round-portraits.json' with { type: 'json' 
 import relics from '../data/heroes/relics.json' with { type: 'json' };
 import profiles from '../data/updates/profile-additions.json' with { type: 'json' };
 import obael from '../data/updates/obael-reference.json' with { type: 'json' };
+import grimaldus from '../data/updates/grimaldus-reference.json' with { type: 'json' };
+import reszan from '../data/updates/reszan-reference.json' with { type: 'json' };
+import crusade from '../data/news/update145-relics.json' with { type: 'json' };
+import { relicDescription } from './hero-reference.mjs';
 import research from '../data/heroes/research.json' with { type: 'json' };
 import { assert, MODES } from './hero-scoring.mjs';
 
 assert(reference.snapshot.app_version === machineReference.snapshot.app_version, 'Game update profile version mismatch');
-export const supplementalHeroReferences = [obael];
+export const supplementalHeroReferences = [obael, grimaldus, reszan];
+
+// The three Season 3 items supplement the existing catalog until its next refresh.
+const crusadeRelics = crusade.relics.map(item => ({
+  ...item, hero_ids: [item.hero_id], description: relicDescription(item, item.rank),
+}));
+const allRelics = [...relics.relics, ...crusadeRelics];
+assert(new Set(allRelics.map(item => item.id)).size === allRelics.length, 'Duplicate Crusade relic');
+export const relicsForHero = id => allRelics.filter(item => item.hero_ids.includes(id));
 const pending = Object.fromEntries(MODES.map(mode => [mode, null]));
 /** Additions are separate from the frozen scoring release until they are assessed. */
 export const updateHeroes = profiles.heroes.map(profile => {
@@ -18,8 +30,8 @@ export const updateHeroes = profiles.heroes.map(profile => {
   const reviewedOn = profile.reviewed_on ?? profiles.reviewed_on;
   return {...ref, game_version:supplement?.game_version ?? reference.snapshot.app_version,
     round_portrait:supplement?.round_portrait ?? portraits[ref.unit_id],
-    relics:relics.relics.filter(relic => relic.hero_ids.includes(ref.unit_id)),
-    slug:profile.slug, availability_status:'game_version_1_44', updated_on:reviewedOn,
+    relics:relicsForHero(ref.unit_id), unlock:profile.unlock,
+    slug:profile.slug, availability_status:profile.unlock ? 'game_version_1_45' : 'game_version_1_44', updated_on:reviewedOn,
     overall:{unit_id:ref.unit_id,name:ref.name,...pending,equal_weight_average:null,final_score:null,
       guide_bonus:0,rank:null,status:'pending',missing_modes:MODES,guide_categories:[],guides:[]},
     assessments:Object.fromEntries(MODES.map(mode => [mode,{recommended_score:null,display_score:null,

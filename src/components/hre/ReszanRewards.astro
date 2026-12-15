@@ -1,0 +1,18 @@
+---
+import data from '../../data/hre/reszan.json';
+interface Reward { id: string; quantity: number; label: string; icon: string | null; }
+interface Props { rewards: Reward[]; }
+const assets: Record<string, {src: string}> = data.assets;
+---
+<ul class="rewards" aria-label="Rewards">
+  {Astro.props.rewards.map(reward => <li data-reward={reward.id} data-quantity={reward.quantity}>
+    {reward.icon && <img src={assets[reward.icon].src} alt="" width="28" height="28" loading="lazy" />}
+    <span><strong>{reward.quantity.toLocaleString('en-US')}</strong> {reward.label}</span>
+  </li>)}
+</ul>
+<style>
+  .rewards { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1rem; margin: 0; padding: 0; list-style: none; }
+  li { display: inline-flex; align-items: center; gap: .35rem; color: #c6bea8; font-size: .76rem; line-height: 1.4; min-height: 28px; }
+  img { flex: 0 0 28px; object-fit: contain; }
+  strong { color: #ead28a; font-variant-numeric: tabular-nums; }
+</style>

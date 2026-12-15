@@ -1,0 +1,472 @@
+---
+import ShopIcon from "../../components/news/SkullShopIcon.astro";
+import Layout from '../../layouts/Layout.astro';
+import GuideOpening from '../../components/art/GuideOpening.astro';
+import GuideByline from '../../components/GuideByline.astro';
+import InfographicUpdated from '../../components/InfographicUpdated.astro';
+import { gameUpdate145 as article } from '../../data/news';
+import { readyGuildRaidSeasons } from '../../data/guildRaid';
+import { formatGuildRaidStartDate } from '../../lib/guildRaidDates';
+import '../../styles/field-guides.css';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import NewsIcons from '../../components/news/NewsIcons.astro';
+import UpdateDate from '../../components/news/UpdateDate.astro';
+import IconValue from '../../components/news/IconValue.astro';
+import Update145Heroes from '../../components/news/Update145Heroes.astro';
+import Update145Relics from '../../components/news/Update145Relics.astro';
+import relicData from '../../data/news/update145-relics.json' with { type: 'json' };
+import { heroIcon, factionIcon, bossIcon, rewardIcon, darasIcon, tsonjiIcon, ancientInscription, mutantForm, type NewsIcon } from '../../data/news/icons';
+import '../../styles/news.css';
+
+const art = '/images/news/update-1-45/';
+const reszan: NewsIcon = { label: 'Reszan Moradus', src: `${art}astarLibrarian.png`, href: '/heroes/reszan/' };
+const obael: NewsIcon = { label: 'Obael', src: `${art}astarTerminator.png`, href: '/heroes/obael/' };
+const grimaldus: NewsIcon = { label: 'Grimaldus', src: `${art}templGrimaldus.png`, href: '/heroes/grimaldus/' };
+const localIcon = (label: string, file: string): NewsIcon => ({ label, src: `${art}${file}.png` });
+const stikkbombs = localIcon('Stikkbombs', 'stikkbombs');
+const credits = localIcon('Crusade Credits', 'crusade-credits');
+const xpBooks = localIcon('XP books', 'xp-books');
+const relicIcon = (label: string, file: string): NewsIcon => ({ label, src: `/images/hero-profile/relics/${file}.webp` });
+const newsFaction = (name: string): NewsIcon => name === 'The Lost and the Damned'
+  ? { label: name, src: '/images/faction-game/TheLostAndTheDamned.webp' }
+  : name === 'Emperor’s Children' ? { label: name, src: '/images/faction-game/EmperorsChildren.webp' } : factionIcon(name);
+const tauRelics = [relicIcon('Dawn Blade · Farsight','R_Crit_DawnBlade'), relicIcon('DW-02 · Re’vas','R_Crit_Dw02AdvancedBurstCannon'), relicIcon('Fidelity · Aun’Shi','R_Crit_Fidelity')];
+const aeldariRelics = [relicIcon('Phoenix Gem · Aethana','R_Booster_Block_PhoenixGem'), relicIcon('Maugetar · Maugan Ra','R_Crit_Maugetar')];
+const sections = [
+  ['new-arrivals','New Arrivals'], ['battle-pass','Battle Pass'], ['hre','HRE Changes'],
+  ['crusade','Crusade & Relics'], ['grotmas','Grotmas'], ['balance','Balance Changes'],
+  ['guilds','Guild Raids'], ['home-events','Home Screen Events'], ['requisitions','Blessed Requisitions'],
+  ['farsight','Farsight'], ['quests','Quests'], ['guild-war','Guild War'], ['more-events','More Events'], ['shops','Shops & Improvements'],
+];
+const relics = relicData.relics;
+const raidSeasons = [
+  { season: 116, bosses: ['Avatar of Khaine','Mortarion','Ghazghkull','Belisarius Cawl','Magnus'] },
+  { season: 117, bosses: ['Ghazghkull','Lion El’Jonson','Riptide','Mortarion','Szarekh'] },
+  { season: 118, bosses: ['Belisarius Cawl','Ghazghkull','Rogal Dorn','Screamer-Killer','Avatar of Khaine'] },
+].map(raid => {
+  const guide = readyGuildRaidSeasons.find(item => item.seasonNumber === raid.season);
+  if (!guide) throw new Error(`Missing season guide S${raid.season}`);
+  return { ...raid, guide };
+});
+const raidIcon = (name: string): NewsIcon => name === 'Screamer-Killer' ? { label: name, src: '/images/replay-library/bosses/Screamer.webp' } : bossIcon(name);
+const homeEvents = [
+  { name: 'Deathwatch Vigil', date: 'deathwatch' as const, icon: 'hse-deathwatch', progress: 'Arena: defeat enemy characters.', rewards: [{ icon: { ...obael, label: 'Obael shards' }, amount: '130' }], note: 'Plus 2 Astartes tokens. Repeat rewards add shards.' },
+  { name: 'Xenos Hunt', date: 'deathwatch' as const, icon: 'hse-xenos', progress: 'Imperial kills. Astartes, Obael and Xenos targets add bonuses.', rewards: [{ icon: rewardIcon('blessed-requisition'), amount: '2' }], note: 'The high track adds 13 Legendary and 3 Mythic upgrades. Both the middle and high tracks give 2 Blessed Requisition Orders.' },
+  { name: 'Da Red Gobbo', date: 'gobbo' as const, icon: 'hse-gobbo', progress: 'Non-summoned kill: 1 point. Grot: +1. Red Gobbo kill: +1.', rewards: [{ icon: stikkbombs, amount: '290' }, { icon: rewardIcon('requisition'), amount: '1' }], note: 'Fixed milestones.' },
+  { name: 'Squig Smash', date: 'squig' as const, icon: 'hse-squig', progress: '1 Squig Toof per Squig killed. Any mode except casual TA.', rewards: [{ icon: stikkbombs, amount: '290' }, { icon: rewardIcon('requisition'), amount: '1' }], note: 'Fixed milestones.' },
+  { name: 'For the Emperor!', date: 'emperor' as const, icon: 'hse-emperor', progress: 'Imperial units defeat Chaos and Xenos enemies.', rewards: [{ icon: relicIcon('Relic Bolt Pistol', 'R_Crit_RelicBoltPistol'), amount: '495 pts' }], note: 'Relic Bolt Pistol on the high track.' },
+  { name: 'For the Dark Gods!', date: 'darkGods' as const, icon: 'hse-dark-gods', progress: 'Chaos units defeat Imperial and Xenos enemies.', rewards: [{ icon: relicIcon('Intoxicating Elixir', 'R_Booster_Crit_IntoxicatingElixir'), amount: '495 pts' }], note: 'Intoxicating Elixir on the high track.' },
+  { name: 'Training Rush', date: 'training' as const, icon: 'hse-training', progress: 'Defeat enemies, excluding Summons, for Training Points.', rewards: [], note: 'More battle XP by rarity, plus milestones.' },
+];
+const requisitions = [
+  { name: 'Terminus', date: 'reqTerminus' as const, note: 'Carryover · Cezare’s Survival', units: ['bellator','lucien','baldr','forcas','jaeger','dante'] },
+  { name: 'Tournament Arena', date: 'reqArena' as const, note: 'PL8', units: ['calandis','sarquael','mataneo','thutmose','judh','shadowsun'] },
+  { name: 'Infiltrate', date: 'reqInfiltrate' as const, note: 'New pool · PL12', units: ['exitor-rho','tjark','sekhetar-robot','deathleaper','cyrus','the-patermine'] },
+  { name: 'Black Templar', date: 'reqTemplars' as const, note: 'Five heroes · PL8', units: ['godswyl','burchard','thoread','jaeger','helbrecht'] },
+  { name: 'Heretic Guild War', date: 'reqHereticWar' as const, note: 'Changed roster · PL15', units: ['yazaghor','shiron','volk','nauseous','typhus','zkar'] },
+  { name: 'Adepta Sororitas', date: 'reqSororitas' as const, note: 'Includes Exorcist', units: ['vindicta','roswitha','isabella','celestine','morvenn-vahl','exorcist'] },
+  { name: 'Farsight Squad', date: 'reqFarsight' as const, note: 'Changed roster · PL8', units: ['mataneo','tyrant-guard','burchard','tyrith','parasite-of-mortrex','abaddon'] },
+];
+const requisitionIcon = (slug: string): NewsIcon => slug === 'zkar'
+  ? { label: 'Z’Kar', src: '/images/machines/round_portraits/thousDaemonPrince.webp', href: '/incursion-mow/zkar/' }
+  : slug === 'exorcist' ? { label: 'Exorcist', src: '/images/machines/round_portraits/adeptExorcist.webp', href: '/incursion-mow/exorcist/' }
+  : heroIcon(slug, slug === 'nauseous' ? 'Rotbone' : undefined);
+const buffRows = [
+  ['helbrecht','Crusade of Wrath','Active','60','Damage bonus'],
+  ['shadowsun','Defender of the Greater Good','Passive','60','Damage bonus. Extra-hit chance per elapsed round rises from 25% to 35%.'],
+  ['thaddeus','Spotter','Passive','60','Damage bonus. The Heavy Weapon bonus also increases by ≈20%.'],
+  ['yarrick','Summary Execution','Passive','50','Base damage bonus. After Battle Fatigue triggers, the additional bonus doubles, bringing the combined increase to ≈66%.'],
+  ['aunshi','Serene Unifier','Passive','12.5','Storm of Fire damage bonus'],
+  ['eldryon','Doom','Passive','11','Damage bonus for non-Aeldari units'],
+  ['calgar','Rites of Battle','Passive','11','Damage bonus for non-Imperial units'],
+  ['azrael','Masterful Tactician','Passive','11','Damage bonus'],
+  ['ammuk','Predictive Guidance','Passive','11','Damage bonus'],
+  ['adamatar','Obsessive Annunciation','Passive','9','Damage and critical damage bonuses'],
+];
+const quests = [
+  { hero: darasIcon, date: 'darasQuest' as const, roster: ['The Lost and the Damned','Thousand Sons','Death Guard','Black Legion','World Eaters'], enemy: 'Astra Militarum', material: mutantForm },
+  { hero: heroIcon('anuphet'), date: 'anuphetQuest' as const, roster: ['Necrons'], enemy: 'Adeptus Mechanicus', material: ancientInscription },
+];
+---
+
+<Layout article={article} title={`${article.title} | Terminus Maximus`} description={article.description} image={article.webImage} url={article.href}>
+  <Header />
+  <main class="tm-guide tm-press">
+    <GuideOpening title={article.title} prefix="Tacticus news" kicker="Game update"
+      figure="grimaldus-update" scene="ruins" framing="--art-x:60%;--art-y:34%;--art-h:199%;--art-phone:138%;--art-mobile-left:81%"
+      cta="New heroes" target="#new-arrivals" artwork={article.image} artworkTitle={article.title}>
+      <time datetime={article.published}>{article.publishedLabel}</time>
+    </GuideOpening>
+    <div class="tm-wrap tm-manual news-page update-145">
+      <nav class="tm-shortcuts" aria-label="Update highlights">
+        <a href="/news/">← All news</a>
+        <a href="#balance">10 support buffs</a>
+        <a href="/hre/reszan/">Reszan missions</a>
+        <a href="#grotmas">Grotmas shop</a>
+        <a href="#guilds">Raid bosses</a>
+      </nav>
+      <article>
+        <header class="news-hero">
+          <p class="news-period">{article.period} · UTC</p>
+          <p>Earn Obael in Deathwatch Vigil, collect Oaths for Reszan and spend Crusade Credits on Grimaldus. Helbrecht, Shadowsun and Thaddeus each get a damage bonus increase of about 60%.</p>
+          <InfographicUpdated imageSrc={article.image} />
+          <GuideByline published={article.published} />
+        </header>
+
+        <section id="at-a-glance" aria-labelledby="glance-heading">
+          <h2 id="glance-heading">The Update at a Glance</h2>
+          <div class="update-overview">
+            <figure class="infographic-figure">
+              <a href={article.image} target="_blank" rel="noopener noreferrer" data-tm-view data-ga4-infographic-open data-ga4-infographic-title={article.title} data-ga4-link-source="image">
+                <img src={article.webImage} width="1600" height="900" alt="Game Update 1.45 with the new heroes, Baldr’s Battle Pass, Grotmas and the December–January event calendar. Details follow below." />
+              </a>
+              <figcaption>
+                <a href={article.image} target="_blank" rel="noopener noreferrer" data-tm-view data-ga4-infographic-open data-ga4-infographic-title={article.title} data-ga4-link-source="caption">Open full-size infographic ↗</a>
+              </figcaption>
+            </figure>
+            <div class="glance-grid">
+              <a class="glance-card" href="#new-arrivals"><span>Three arrivals</span><div class="glance-art">{[obael,reszan,grimaldus].map(icon => <img src={icon.src} alt={icon.label} width="48" height="48" />)}</div><strong>HSE · HRE · Crusade</strong></a>
+              <a class="glance-card" href="#hre"><span>HRE rework</span><div class="glance-art"><img src={reszan.src} alt="" width="64" height="64" /></div><strong>Legendary Blue Star</strong></a>
+              <a class="glance-card" href="#crusade"><span>Crusade shop</span><div class="glance-art">{relics.map(relic => <span role="img" aria-label={relic.name}><ShopIcon icon={relic.icon.src} category="Relics" rarity="Mythic" size={48} /></span>)}</div><strong>Three new relics</strong></a>
+              <a class="glance-card" href="#grotmas"><span>Spoils of Grotmas</span><div class="glance-art"><img src={`${art}grotmas.png`} alt="" width="64" height="64" /></div><strong>T’au → Aeldari</strong></a>
+            </div>
+          </div>
+        </section>
+
+        <nav class="jump-links" aria-label="On this page">{sections.map(([id,label]) => <a href={`#${id}`}>{label}</a>)}</nav>
+
+        <section id="new-arrivals" aria-labelledby="arrivals-heading">
+          <h2 id="arrivals-heading">Three Characters, Three Routes</h2>
+          <Update145Heroes />
+        </section>
+
+        <section id="battle-pass" class="news-panel" aria-labelledby="pass-heading">
+          <h2 id="pass-heading">Baldr’s Battle Pass</h2>
+          <div class="portrait-heading"><img src={heroIcon('baldr').src} alt="" width="72" height="72" /><div><p class="event-label">Season 44 · <UpdateDate event="battlePass" /></p><h3>50 tiers · Baldr shard totals</h3></div></div>
+          <dl class="shard-totals"><div><dt>Free</dt><dd>20</dd></div><div><dt>Premium</dt><dd>90</dd></div><div><dt>Ultimate</dt><dd>160</dd></div></dl>
+          <p class="note">Totals include lower tracks. Ends Jan 24, 00:00 UTC.</p>
+        </section>
+
+
+        <section id="hre" aria-labelledby="hre-heading">
+          <h2 id="hre-heading">Reszan’s HRE and Legendary Blue Star</h2>
+          <p class="event-label"><UpdateDate event="reszan" /></p>
+          <p>On December 27, Know No Fear replaces the old 20-mission chain with three free chains that run together from Day 1. You can earn <strong>2,189 Oaths</strong> from those missions and all 42 Battle Pass dailies.</p>
+          <p>Reach <strong>Legendary Blue Star</strong> during the event to open Reszan’s <strong>Mythic Journey</strong> when it ends. Free rewards alone fall short of the 1,010 shards you need. <a href="/hre/reszan/#blue-star">Check the crate costs for your weekly rewards →</a></p>
+          <div class="three-column compact-stats">
+            <div class="news-panel"><strong>3 free chains</strong><span>10 + 5 + 3 missions</span></div>
+            <div class="news-panel"><strong>10 extra crates</strong><span>Five for Blue Star, five for Mythic rewards</span></div>
+            <div class="news-panel"><strong>Battle Pass missions</strong><span>Oaths from dailies and Premium weeklies</span></div>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="New HRE mission chains"><table><thead><tr><th scope="col">Chain</th><th scope="col">Objective</th><th scope="col">Oaths</th></tr></thead><tbody>
+            <tr><th scope="row">Path of Conquest <small>10 missions</small></th><td>Deal damage and defeat enemies.</td><td>925</td></tr>
+            <tr><th scope="row">Spoils of War <small>5 missions</small></th><td>Collect loot.</td><td>445</td></tr>
+            <tr><th scope="row">Rite of Ascension <small>3 missions</small></th><td>Unlock Reszan, upgrade your roster and fight with him.</td><td>315</td></tr>
+          </tbody></table></div>
+          <p class="reward-strip">Ascension extras: <IconValue icon={rewardIcon('energy')}>60</IconValue> · 10 Raid Tickets · <IconValue icon={rewardIcon('requisition')}>1</IconValue></p>
+          <p class="guide-links"><a href="/hre/reszan/">Reszan’s HRE mission guide →</a><a href="/hre/reszan/#dailies">All 42 dailies →</a></p>
+          <details><summary>Oaths and crate changes</summary>
+            <p>The free chains pay <strong>1,685 Oaths</strong> and Mission XP. Complete all three dailies for 36 Oaths a day, or 504 across 14 sets. The old main chain paid 2,000.</p>
+            <p>Battle-score milestones pay <strong>7,560 through 500,000 points</strong>, versus 6,090 through 1,000,000. Buying through crate 28 costs <strong>12,750 instead of 16,750</strong>.</p>
+            <p>Crates grow from 28 to 38. Shard drops become fixed. Guaranteed <IconValue icon={xpBooks}>XP books</IconValue> and raid tickets replace random low-tier upgrades and consumables. The final five crates contain Mythic XP and Orbs.</p>
+            <p class="note">Loot targets rise from 300 to 500. You can use any characters for the 30 upgrades and include Machines of War in the 30 ability upgrades. Wait for the mission to open before you spend.</p>
+          </details>
+          <details><summary>HRE offer changes</summary><ul>
+            <li><strong>Bonus Delivery:</strong> Each payout drops from 10 Oaths to 5, but you can claim more often. Expect a similar total in week one and more in week two.</li>
+            <li><strong>Event Bundle:</strong> distributed like the Legendary Event bundle.</li>
+            <li><strong>New Event Premium Pass:</strong> Get Oaths and Blackstone up front, daily Oaths and five weekly missions for spending Energy and defeating waves. Each weekly chain pays 300 Oaths, separate from Premium Battle Pass rewards.</li>
+            <li><strong>New daily Energy Bundles:</strong> Oaths, Energy, Raid Tickets and Blackstone.</li>
+          </ul></details>
+        </section>
+
+        <section id="crusade" aria-labelledby="crusade-heading">
+          <h2 id="crusade-heading">Crusade Season 3 & Three New Relics</h2>
+          <p class="event-label"><UpdateDate event="grimaldus" /></p>
+          <p>New subsectors: <strong>Anthos Sepulchre</strong> and <strong>Antonian Stars</strong>. The sector’s second Giant Hive World is in Caldrane, worth <strong>double regular Hive World points</strong>. More planet connections give guilds extra routes.</p>
+          <p>Grimaldus needs 500 shards to unlock. At 50 Crusade Credits each, that’s 25,000 Credits from scratch. Check the purchase limit before spending.</p>
+          <p class="reward-strip">Each new relic costs <IconValue icon={credits}><strong>5,355</strong></IconValue></p>
+          <Update145Relics />
+          <details><summary>Beyond this update: Terminus on February 27</summary>
+            <p>Your Crusade <strong>Side</strong> determines the featured character, factions, reinforcements and enemies. Each Side has a leaderboard. Entering Terminus locks that choice. Your Crusade faction does not affect it.</p>
+            <p><strong>Imperium</strong></p><NewsIcons items={['Ultramarines','Astra Militarum','Adepta Sororitas','Adeptus Custodes','Adeptus Mechanicus'].map(newsFaction)} labels={false} />
+            <p><strong>Devastation</strong></p><NewsIcons items={['Black Legion','Death Guard','Thousand Sons','World Eaters','Emperor’s Children','The Lost and the Damned'].map(newsFaction)} labels={false} />
+            <p class="note">February 27 falls outside this page’s December 20–January 23 calendar.</p>
+          </details>
+        </section>
+
+        <section id="grotmas" aria-labelledby="grotmas-heading">
+          <h2 id="grotmas-heading">Spoils of Grotmas</h2>
+          <p class="event-label"><UpdateDate event="grotmas" /></p>
+          <p>Spend <IconValue icon={stikkbombs}>Stikkbombs</IconValue> on shards and relics in Gobbo’s Sack. <strong>Unused week-one currency carries over</strong>, so you can save for Aeldari deals.</p>
+          <div class="two-column">
+            <div class="news-panel"><div class="portrait-heading"><img src={factionIcon('T’au Empire').src} alt="" width="56" height="56" /><div><p class="event-label"><UpdateDate event="grotmasWeek1" /></p><h3>T’au Empire</h3></div></div><NewsIcons items={[...['revas','aunshi'].map(slug => heroIcon(slug)),tsonjiIcon,...['shosyl','darkstrider','shadowsun'].map(slug => heroIcon(slug))]} labels={false} size={48} /><ul class="relic-options">{tauRelics.map(relic => <li><ShopIcon icon={relic.src} category="Relics" rarity="Mythic" size={64} /><span class="relic-caption">{relic.label.split(" · ")[0]}<small>{relic.label.split(" · ")[1]}</small></span></li>)}</ul></div>
+            <div class="news-panel"><div class="portrait-heading"><img src={factionIcon('Aeldari').src} alt="" width="56" height="56" /><div><p class="event-label"><UpdateDate event="grotmasWeek2" /></p><h3>Aeldari</h3></div></div><NewsIcons items={['aethana','jain-zar','eldryon','calandis','maugan-ra','lhykhis'].map(slug => heroIcon(slug))} labels={false} size={48} /><ul class="relic-options">{aeldariRelics.map(relic => <li><ShopIcon icon={relic.src} category="Relics" rarity="Mythic" size={64} /><span class="relic-caption">{relic.label.split(" · ")[0]}<small>{relic.label.split(" · ")[1]}</small></span></li>)}</ul></div>
+          </div>
+          <p class="reward-strip"><strong>Shop prices</strong> 25 shards = <IconValue icon={stikkbombs}>45</IconValue> · Featured relic = <IconValue icon={stikkbombs}>190</IconValue></p>
+          <p><strong>Four free Stikkbomb claims</strong> in the Dec 25–Jan 7 offer calendar. XP-book stock is lower than previous events. Exact shop reset: <strong>awaiting schedule</strong>.</p>
+          <details><summary>Earning currency & shop rewards</summary>
+            <p>Event and Battle Pass missions earn Event Points for milestones. Missions, milestones, Da Red Gobbo, Squig Smash and the offer calendar supply Stikkbombs. Daily deals depend on Power Level and collection.</p>
+            <p>Spending fills a reward bar: random T’au shards in week one, Aeldari shards in week two. The last crate in week one gives you more Stikkbombs. The last crate in week two unlocks the event theme.</p>
+            <p>Other deals include Xenos Orbs and Ability Badges, equipment, upgrades, XP books, Salvage and Coins. Grotmas has no Survival component.</p>
+          </details>
+        </section>
+
+        <section id="balance" aria-labelledby="balance-heading">
+          <h2 id="balance-heading">Ten Support Abilities Buffed</h2>
+          <p class="buff-lead">Helbrecht, Shadowsun and Thaddeus each get a <strong>≈60% bigger damage bonus</strong>. Yarrick’s combined bonus rises ≈66% once Battle Fatigue triggers.</p>
+          <p class="note">Percentages show how much each ability’s bonus increases. Your team’s total damage depends on who benefits.</p>
+          <div class="buff-scroll" role="region" aria-label="Support buffs" tabindex="0">
+          <table class="buff-table" aria-label="Support ability changes">
+            <thead><tr><th scope="col">Character</th><th scope="col"></th><th scope="col">Ability Name</th><th scope="col">Type</th><th scope="col">Increase</th><th scope="col">What changes</th></tr></thead>
+            <tbody>{buffRows.map(([slug,ability,kind,gain,change]) => {
+              const hero = heroIcon(slug);
+              return <tr>
+                <th scope="row"><a href={hero.href}><img src={hero.src} alt="" width="46" height="46" loading="lazy" />{hero.label}</a></th>
+                <td class="buff-icon"><img src={art + "support/" + slug + ".webp"} alt="" width="40" height="40" loading="lazy" /></td>
+                <td class="ability-name">{ability}</td>
+                <td class="buff-type">{kind}</td>
+                <td class="gain">≈{gain}%</td>
+                <td class="condition">{change}</td>
+              </tr>;
+            })}</tbody>
+          </table>
+          </div>
+          <details><summary>Xybia equipment & wording changes</summary><p>Xybia’s relic moves to the block-booster slot. The new wording for Whispering Web says that healing or repairing the target removes the effect. Whether that changes how it works in battle is still unconfirmed.</p></details>
+        </section>
+
+        <section id="guilds" aria-labelledby="guilds-heading">
+          <h2 id="guilds-heading">Guild Raid Rotation</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Guild Raid season lineups"><table class="raid-table"><thead><tr><th scope="col">Season / start</th>{['L4','L5','M1','M2','M3'].map(x => <th scope="col">{x}</th>)}</tr></thead><tbody>{raidSeasons.map(raid => <tr><th scope="row"><a href={`${raid.guide.href}/`}>Season {raid.season}</a><small><time datetime={raid.guide.startDate}>{formatGuildRaidStartDate(raid.guide.startDate)}</time></small></th>{raid.bosses.map(boss => <td><NewsIcons items={[raidIcon(boss)]} labels={false} size={58} center /></td>)}</tr>)}</tbody></table></div>
+          <p><a href="/guild-raid/">Guild Raid teams and replays →</a></p>
+        </section>
+
+        <section id="home-events" aria-labelledby="home-heading">
+          <h2 id="home-heading">Home Screen Events</h2>
+          <p class="note">Arena, Onslaught and Salvage Run unless stated otherwise. Training Rush boosts battle XP across modes.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Home Screen Event dates and rewards"><table class="home-events-table"><thead><tr><th scope="col">Event / dates</th><th scope="col">How to progress</th><th scope="col">Rewards</th></tr></thead><tbody>{homeEvents.map(event => <tr><th scope="row"><div class="event-title"><img src={`${art}${event.icon}.png`} alt="" width="42" height="42" loading="lazy" /><span>{event.name}</span></div><small><UpdateDate event={event.date} /></small></th><td>{event.progress}</td><td><div class="reward-strip">{event.rewards.map(reward => <IconValue icon={reward.icon}><strong>{reward.amount}</strong></IconValue>)}</div><small>{event.note}</small></td></tr>)}</tbody></table></div>
+          <details><summary>Spawns, reward tracks & event conditions</summary><ul>
+            <li><strong>Red Gobbo:</strong> an extra playable ally scaled to your characters. Battles start with four Grots. Each new wave adds two. Grot Tanks, Ammo Grots and Loot Grot Teams count for the bonus.</li>
+            <li><strong>Squig Smash:</strong> battles start with three Squigs. New Onslaught and Salvage Run waves add two more.</li>
+            <li><strong>Deathwatch Vigil and Xenos Hunt</strong> open at Power Level 7. Xenos Hunt includes an Astartes theme on all three tracks. The high track gives 10 Mythic XP books alongside the upgrades. The middle track gives 11 Legendary and 5 Epic upgrades plus 25 Legendary XP books. The low track gives 3 regular Requisitions, 10 Epic XP books and Common and Uncommon upgrades.</li>
+            <li><strong>For the Emperor!</strong> and <strong>For the Dark Gods!</strong> run together. Each high track gives its relic at 495 points. The middle track gives a Blessed Requisition at 440 and the low track a regular Requisition at 350.</li>
+          </ul></details>
+        </section>
+
+        <section id="requisitions" aria-labelledby="req-heading">
+          <h2 id="req-heading">Blessed Requisitions</h2>
+          <p>Seven pools. Black Templar has five heroes and <strong>excludes Grimaldus</strong>.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Blessed Requisition calendar"><table class="requisition-table"><thead><tr><th scope="col">Pool</th><th scope="col">Dates</th><th scope="col">Featured units</th></tr></thead><tbody>{requisitions.map(pool => <tr><th scope="row">{pool.name}<small>{pool.note}</small></th><td><UpdateDate event={pool.date} /></td><td class="featured-units"><NewsIcons items={pool.units.map(requisitionIcon)} labels={false} size={48} /></td></tr>)}</tbody></table></div>
+          <p class="note">Both Heretic Guild War and Adepta Sororitas list <strong>January 11</strong>. Check the active pool before spending your orders. <strong>January 22–23</strong> are still awaiting schedule confirmation.</p>
+          <details><summary>Astartes event-token banner & requisition notes</summary><NewsIcons items={[obael,heroIcon('cyrus'),heroIcon('nubari')]} size={48} /><p>Spend Deathwatch Vigil’s Astartes tokens here. The banner is expected to run Dec 11–25, overlapping this pass Dec 20–25. This is separate from the Blessed rotation.</p><p>Power Level 15’s reward changes to a Blessed Requisition.</p></details>
+        </section>
+
+        <section id="farsight" class="news-panel" aria-labelledby="farsight-heading">
+          <h2 id="farsight-heading">Farsight’s Final LRE</h2>
+          <div class="portrait-heading"><img src={heroIcon('farsight').src} alt="" width="72" height="72" loading="lazy" /><div><p class="event-label"><UpdateDate event="farsight" /></p><h3>Philosophies of War · Event 3 of 3</h3></div></div>
+          <p>His last event in this series. <a href="/lre/farsight/">Check your tracks and remaining requirements →</a></p>
+        </section>
+
+        <section id="quests" aria-labelledby="quests-heading">
+          <h2 id="quests-heading">Character Quests</h2>
+          <p>Bring these factions to farm the final material in battle 17.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Character Quests"><table class="quest-table"><thead><tr><th scope="col">Quest / start</th><th scope="col">Allowed roster</th><th scope="col">Enemies</th><th scope="col">Final material</th></tr></thead><tbody>{quests.map(quest => <tr><th scope="row"><NewsIcons items={[quest.hero]} size={64} center /><small><UpdateDate event={quest.date} /></small></th><td><NewsIcons items={quest.roster.map(newsFaction)} labels={false} size={42} center /></td><td><NewsIcons items={[factionIcon(quest.enemy)]} labels={false} center /></td><td><NewsIcons items={[quest.material]} size={60} center /></td></tr>)}</tbody></table></div>
+          <p class="note">Final-material drop: 1 in 6. Mythic star rewards available. End times: <strong>awaiting schedule</strong>.</p>
+        </section>
+
+        <section id="guild-war" class="news-panel" aria-labelledby="war-heading">
+          <h2 id="war-heading">Guild War Season 30</h2>
+          <p class="event-label"><UpdateDate event="guildWar" /></p>
+          <p><strong>Enlistment:</strong> December 30, 09:30 UTC.<br /><strong>First battle:</strong> January 2, 09:30 UTC.<br /><strong>Season ends:</strong> January 16, 09:00 UTC.</p>
+          <a href="/guild-wars/">Guild War team guides →</a>
+        </section>
+
+        <section id="more-events" aria-labelledby="more-heading">
+          <h2 id="more-heading">More Events & Changes</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Additional event dates"><table><thead><tr><th scope="col">Event</th><th scope="col">Dates</th><th scope="col">What to expect</th></tr></thead><tbody>
+            <tr><th scope="row">Cezare · Terminus Survival</th><td><UpdateDate event="cezare" /></td><td>The event runs Dec 19–25 and carries over from 1.44.</td></tr>
+            <tr><th scope="row">Incursion</th><td><UpdateDate event="incursion" /></td><td>12-machine roster. No new Machines of War.</td></tr>
+            <tr><th scope="row">Tournament Arena · Faction War Conquest</th><td><UpdateDate event="taFactionWar" /></td><td>Legendary cap · No Machines of War.</td></tr>
+            <tr><th scope="row">Tournament Arena · Power-Ups</th><td><UpdateDate event="taPowerUps" /></td><td>Legendary cap · Machines of War allowed.</td></tr>
+          </tbody></table></div>
+          <p class="note">TA start/end hours: <strong>awaiting schedule</strong>.</p>
+        </section>
+
+        <section id="shops" aria-labelledby="shops-heading">
+          <h2 id="shops-heading">Shops & Other Improvements</h2>
+          <div class="two-column">
+            <div class="news-panel"><h3>Shop tabs</h3><p>A tabbed layout rolls out to a small share of players first, expanding over the following weeks.</p><h3>Mythic crate · PL50+</h3><p>Now purchasable in the Shop, with badge choices, Mythic Orbs and Machine-of-War token choices.</p></div>
+            <div class="news-panel">
+              <h3>Rogue Trader</h3>
+              <div class="trader-relics">
+                <p class="event-label">Featured</p>
+                <p class="event-label">Random pool</p>
+                <ul class="relic-options">
+                  {[
+                    relicIcon('Helspear','R_Crit_Helspear'),
+                    relicIcon('Talons of Horus','R_Crit_TalonOfHorus'),
+                    relicIcon('Phasal Subjugator','R_Booster_Crit_PhasalSubjugator'),
+                  ].map(relic => (
+                    <li>
+                      <ShopIcon icon={relic.src} category="Relics" rarity="Mythic" size={64} />
+                      <span class="relic-caption">{relic.label}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+          <p class="note">Salvage Run: <strong>47 → 50 tiers</strong> expected for all three alliances.</p>
+          <details><summary>Salvage Run, translations and the Mythic crate</summary>
+            <p>Expect lower damage targets for advancement at tier 47 and changes to Imperial enemy and loot placement.</p>
+            <p>In German, Deep Strike changes from “Tiefschlag” to “Schocktruppe.” The Traditional Chinese update removes the translation of “Waaagh” and revises “Adamantine.”</p>
+            <p>The PL50 Mythic crate lets you choose your badges. Look for it in the regular Shop.</p>
+          </details>
+        </section>
+
+        <nav class="guide-links" aria-label="More guides"><a href="/news/game-update-1-44/">← Game Update 1.44</a><a href="/events/">Event guides →</a><a href="#at-a-glance">Back to overview ↑</a></nav>
+      </article>
+      </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .update-145 :global(.skull-shop-icon[data-icon-category="Relics"]) {
+    background: url('/images/news/update-1-45/relic-underlay.png') center / 80% 94% no-repeat;
+  }
+  #balance .buff-lead strong { color: #f2d379; }
+  .buff-scroll { overflow-x: auto; margin: 1rem 0; }
+  #balance .buff-table { display: table; width: 100%; min-width: 790px; margin: 0; border-collapse: collapse; }
+  #balance .buff-table :is(th,td) { min-width: 0; vertical-align: middle; padding: .35rem .65rem; line-height: 1.35; font-size: .875rem; text-align: left; border: 1px solid #414141; }
+  #balance .buff-table thead th { background: #343434; color: #efd597; font-weight: 600; }
+  #balance .buff-table tbody tr { background: #191919; }
+  #balance .buff-table tbody tr:nth-child(even) { background: #232323; }
+  #balance .buff-table tbody tr:hover { background: #303030; }
+  #balance .buff-table tbody :is(th,td) { background: inherit; color: #eee; }
+  .buff-table a { display: flex; align-items: center; gap: .5rem; text-decoration: none; white-space: nowrap; }
+  .buff-table a:hover { text-decoration: underline; }
+  #balance .buff-table img { display: block; flex: none; object-fit: contain; width: 32px; height: 32px; margin: auto 0; }
+  #balance .buff-table :is(.buff-icon,thead th:nth-child(2)) { width: 44px; padding: .3rem .375rem; border-right: 0; }
+  #balance .buff-table :is(.ability-name,thead th:nth-child(3)) { width: 20%; padding-left: .15rem; border-left: 0; }
+  #balance .buff-table :is(.gain,thead th:nth-child(5)) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #balance .buff-table tbody .gain { font-weight: 600; color: #a8dfb6; }
+  #balance .buff-table .condition { width: 39%; }
+  .update-145 .tm-shortcuts { margin-bottom: 1rem; }
+  .update-overview { display: grid; align-items: center; gap: 1.4rem; grid-template-columns: minmax(0, 1.3fr) minmax(445px, 1fr); }
+  .update-overview .infographic-figure { min-width: 0; }
+  .glance-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; }
+  .glance-grid .glance-card { padding: 1rem .75rem; text-align: center; overflow-wrap: anywhere; }
+  .glance-grid .glance-card strong { margin: 0; font-size: .92rem; }
+  .glance-grid .glance-art { margin: .35rem 0; }
+  .glance-grid .glance-art > span { display: grid; place-items: center; min-width: 0; }
+  .glance-card { display: block; padding: 1.25rem; background: #1e1e1e; border: 1px solid #444; border-radius: 10px; text-decoration: none; }
+  .glance-card > span { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; margin-bottom: .5rem; }
+  .glance-card > strong { display: block; font-size: 1rem; line-height: 1.4; margin-bottom: .65rem; }
+  .glance-art { display: flex; align-items: center; justify-content: center; gap: .35rem; min-height: 72px; margin: .65rem 0; }
+  .glance-art img { object-fit: contain; }
+  .glance-card:hover { border-color: #d4af37; }
+  .three-column { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.25rem; }
+  .three-column .portrait-heading { align-items: center; gap: .7rem; }
+  .three-column .portrait-heading h3 { font-size: 1.05rem; }
+  .three-column .portrait-heading img { width: 64px; height: 64px; }
+  .compact-stats { gap: .75rem; }
+  .compact-stats .news-panel { padding: 1rem; }
+  .compact-stats strong, .compact-stats span { display: block; }
+  .compact-stats strong { color: #d4af37; font-size: 1.1rem; }
+  .compact-stats span { color: #bbb; font-size: .8rem; }
+  .reward-strip { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; margin: .5rem 0; }
+  .event-title { display: flex; align-items: center; gap: .65rem; margin-bottom: .4rem; }
+  .event-title img { object-fit: contain; flex-shrink: 0; }
+  .home-events-table th:first-child { min-width: 230px; }
+  .home-events-table td { min-width: 230px; }
+  .relic-options { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .35rem; border-top: 1px solid #3a3a3a; padding: 1rem 0 0; margin: 1rem 0 0; list-style: none; }
+  .trader-relics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; text-align: center; }
+  .trader-relics p { margin: 0; }
+  .trader-relics p + p { grid-column: span 2; }
+  .trader-relics .relic-options { grid-column: 1 / -1; margin-top: .25rem; }
+  .trader-relics .relic-options li:first-child { border-right: 1px solid #444; }
+  .relic-options li { display: flex; flex-direction: column; align-items: center; gap: .35rem; margin: 0; padding: 0; text-align: center; }
+  .relic-caption { color: #eee; font-size: .8rem; line-height: 1.35; }
+  .relic-caption small { display: block; margin-top: .15rem; color: #bbb; font-size: .73rem; }
+  #grotmas .news-panel :global(.news-icons) { justify-content: space-between; gap: .25rem; }
+  #grotmas .news-panel { container-type: inline-size; }
+  @container (max-width: 310px) {
+    #grotmas .news-panel :global(.news-icons) { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; }
+  }
+  .update-145 :global(.requisition-table .news-icons) { flex-wrap: nowrap; }
+  .update-145 :global(.quest-table .news-icons) { margin: 0; }
+
+  .update-145 :global(.raid-table th:first-child) { min-width: 200px; }
+  .update-145 :global(.raid-table .news-icons) { margin: 0; }
+
+  @media(max-width:1000px) { .update-overview { grid-template-columns: minmax(0,1fr); } .three-column { grid-template-columns: minmax(0,1fr); } .three-column .portrait-heading img { width: 72px; height: 72px; } }
+  @media(max-width: 520px) {
+    .glance-grid { gap: .55rem; }
+    .glance-grid .glance-card { padding: .65rem .35rem; }
+    .glance-grid .glance-card strong { font-size: .78rem; }
+    .glance-card > span { font-size: .68rem; }
+    .glance-grid .glance-art { gap: .1rem; min-height: 48px; }
+    .glance-art img { max-width: 44px; height: auto; }
+    .glance-art img:not(:only-child) { max-width: 30%; }
+    .glance-grid .glance-art > span { max-width: 31%; }
+    .glance-grid .glance-art :global(.skull-shop-icon) { width: clamp(31px, 10vw, 44px); height: clamp(31px, 10vw, 44px); }
+  }
+  @media(max-width: 920px) {
+    #balance .buff-table { display: block; min-width: 0; }
+    #balance .buff-table thead { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; }
+    #balance .buff-table tbody { display: grid; gap: .6rem; }
+    #balance .buff-table tbody tr {
+      display: grid;
+      grid-template-columns: 32px minmax(0,1fr) auto;
+      grid-template-areas: "hero hero gain" "icon ability kind" "condition condition condition";
+      align-items: center;
+      padding: .65rem .85rem;
+      gap: .55rem;
+      border: 1px solid var(--tm-edge);
+      border-radius: 9px;
+    }
+    #balance .buff-table tbody tr > :is(th,td) {
+      display: block; width: auto; border: 0; padding: 0; min-width: 0; overflow-wrap: anywhere;
+    }
+    #balance .buff-table tbody th { grid-area: hero; }
+    #balance .buff-table a { white-space: normal; }
+    #balance .buff-table .buff-icon { grid-area: icon; }
+    #balance .buff-table .ability-name { grid-area: ability; }
+    #balance .buff-table tbody tr > .buff-type { grid-area: kind; text-align: right; font-size: .76rem; color: #c5c5c2; }
+    #balance .buff-table .gain { grid-area: gain; }
+    #balance .buff-table tbody tr > .condition { grid-area: condition; line-height: 1.5; color: #d0d0cc; padding-top: .5rem; border-top: 1px solid var(--tm-edge); }
+  }
+</style>
+
+<style is:global>
+  /* Keep every boss in view. Group each event, time window and reward on phones. */
+  @media (max-width: 760px) {
+    .update-145 #guilds .raid-table { table-layout: fixed; }
+    .update-145 #guilds .raid-table :is(td,th) { min-width: 0; padding: .65rem .1rem; font-size: .825rem; line-height: 1.4; }
+    .update-145 #guilds .raid-table th:first-child { width: clamp(86px, 27vw, 160px); padding-left: .35rem; }
+    .update-145 #guilds .raid-table .news-icons { --news-icon-size: clamp(32px,10.4vw,58px) !important; }
+    .update-145 :is(#home-events,#requisitions) table,
+    .update-145 :is(#home-events,#requisitions) tbody { display: block; }
+    .update-145 :is(#home-events,#requisitions) thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    .update-145 :is(#home-events,#requisitions) tbody tr { display: grid; gap: .45rem; padding: .85rem; border-top: 1px solid #333; }
+    .update-145 :is(#home-events,#requisitions) tbody tr:first-child { border-top: 0; }
+    .update-145 :is(#home-events,#requisitions) tr :is(td,th) { display: block; min-width: 0; padding: 0; border: 0; line-height: 1.5; }
+    .update-145 #home-events .event-title { font-size: 1rem; margin: 0 0 .15rem; }
+    .update-145 #home-events .reward-strip { margin: 0; }
+    .update-145 #requisitions tbody tr { grid-template-columns: 1fr 1fr; }
+    .update-145 #requisitions td:first-of-type { text-align: right; color: #efc76c; }
+    .update-145 #requisitions .featured-units { grid-column: 1 / -1; }
+    .update-145 #requisitions .news-icons { flex-wrap: wrap; gap: .25rem; --news-icon-size: clamp(38px,12vw,48px) !important; }
+  }
+  @media (max-width: 540px) {
+    .update-145 :is(#hre,#quests,#more-events) .table-scroll :is(td,th) { min-width: 0; padding: .6rem .35rem; font-size: .82rem; line-height: 1.5; }
+    .update-145 :is(#hre,#more-events) .table-scroll :is(td,th,span) { overflow-wrap: normal; }
+    .update-145 #hre .table-scroll tr > :last-child { white-space: nowrap; text-align: right; }
+    .update-145 #quests .quest-table { table-layout: fixed; }
+    .update-145 #quests .quest-table :is(th,td) { padding-inline: .1rem; font-size: .75rem; }
+    .update-145 #quests .news-icons li { max-width: 100%; }
+    .update-145 #quests .news-icons .icon-label { overflow-wrap: normal; }
+    .update-145 #quests td:first-of-type .news-icons { gap: .2rem; --news-icon-size: clamp(30px,9.3vw,42px) !important; }
+  }
+</style>

@@ -296,11 +296,19 @@ const graphicDefinitions: GraphicDefinition[] = [
       category: "event"
     },
     {
+      title: "Reszan HRE Missions",
+      href: "/hre/reszan/",
+      description: "All 18 free missions, 14 days of Battle Pass tasks and Blue Star costs",
+      image: "/images/hre-reszan.png",
+      thumbnail: "/images/thumbnails/hre-reszan-thumb.png",
+      category: "event"
+    },
+    {
       title: "Hero Release Events",
       href: "/hre",
-      description: "Missions, points and hero unlock requirements",
-      image: "/images/hre.png",
-      thumbnail: "/images/thumbnails/hre-thumb.png",
+      description: "Daily Oaths, crate rewards and the Daras mission archive",
+      image: "/images/hre-reszan-dailies.png",
+      thumbnail: "/images/thumbnails/hre-reszan-dailies-thumb.png",
       category: "event"
     },
     {

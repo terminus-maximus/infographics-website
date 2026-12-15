@@ -1,10 +1,8 @@
 ---
-import { gameUpdate144, type NewsArticle } from '../../data/news';
+import { type NewsArticle } from '../../data/news';
 interface Props { article: NewsArticle; showDate?: boolean }
 const { article, showDate = false } = Astro.props;
-const description = article.href === gameUpdate144.href
-  ? 'Details about the newest heroes & game events'
-  : article.description;
+
 ---
 
 <a class="news-card" href={article.href} data-ga4-nav-section="news">
@@ -14,7 +12,7 @@ const description = article.href === gameUpdate144.href
   {article.lifecycle === 'retired' && <p class="news-card-date">{article.period}</p>}
   {showDate && <p class="news-card-date">Published <time datetime={article.published}>{article.publishedLabel}</time></p>}
   <div class="news-card-title-row"><h3 class="news-card-title">{article.title}</h3></div>
-  <p class="news-card-description">{article.lifecycle === 'retired' ? article.archiveSummary : description}</p>
+  <p class="news-card-description">{article.lifecycle === 'retired' ? article.archiveSummary : article.description}</p>
 </a>
 
 <style>

@@ -48,8 +48,15 @@ test('shared Relics follow allowed hero IDs and unsupported heroes have none',()
   assert.match(relicDescription(titus[0],1),/\+590 Crit Damage/);
   assert.match(relicDescription(titus[0],10),/\+877 Crit Damage/);
   assert.deepEqual(heroes.find(hero=>hero.unit_id==='lostaBile').relics,[]);
-  assert.equal(heroes.filter(hero=>hero.relics.length).length,68);
-  assert.equal(new Set(heroes.flatMap(hero=>hero.relics.map(relic=>relic.id))).size,35);
+  const additions = { templGrimaldus: 'Temple Relics', emperLucius: 'Blade of the Laer', genesMagus: 'The Unwilling Orb' };
+  for (const [id,name] of Object.entries(additions)) {
+    const item = heroes.find(h=>h.unit_id===id).relics;
+    assert.deepEqual(item.map(relic=>relic.name), [name]);
+    for (const effect of [item[0], ...item[0].granted_abilities])
+      for (let rank=1;rank<=10;rank++) assert.doesNotMatch(relicDescription(effect,rank), /\{\[|undefined/);
+  }
+  assert.equal(heroes.filter(hero=>hero.relics.length).length,68 + Object.keys(additions).length);
+  assert.equal(new Set(heroes.flatMap(hero=>hero.relics.map(relic=>relic.id))).size,35 + Object.keys(additions).length);
 });
 
 test('LRE guide links require a displayed combination, not a single requirement or a two-hero pool',()=>{
