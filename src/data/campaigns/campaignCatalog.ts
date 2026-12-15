@@ -10,7 +10,7 @@ export const campaignLanding = {
 export const indomitusPage = {
   title: "Tacticus Indomitus Campaign Guide",
   subtitle:
-    "Beat every Indomitus Normal and Indomitus Elite stage with recommended teams, suggested ranks, and replay-backed strategies.",
+    "Lead with Bellator and keep Certus safe for the third medal.",
   description:
     "Find the required Indomitus team, danger and first move for Normal and Elite. Compare Bellator upgrades with full replay teams.",
   featuredImage: "/images/indomitus.png",
@@ -21,7 +21,7 @@ export const indomitusPage = {
 export const indomitusMirrorPage = {
   title: "Tacticus Indomitus Mirror Campaign Guide",
   subtitle:
-    "Beat every Indomitus Mirror Normal and Elite stage with recommended Necron teams, investment targets, and replay-backed strategies.",
+    "Give Aleph-Null room to summon Scarabs and repair your Necrons.",
   description:
     "Tacticus Indomitus Mirror campaign guide with Normal and Elite teams, dynamic hero recommendations, difficult-stage strategies, and replay evidence.",
   featuredImage: "/images/indomitus-mirror.png",
@@ -32,7 +32,7 @@ export const indomitusMirrorPage = {
 export const fallOfCadiaPage = {
   title: "Tacticus Fall of Cadia Campaign Guide",
   subtitle:
-    "Beat every Fall of Cadia Normal and Elite stage with recommended Chaos teams, investment targets, and replay-backed strategies.",
+    "Let Angrax take the first hit. Save Haarken for the finish.",
   description:
     "Tacticus Fall of Cadia campaign guide with Normal and Elite teams, required and supporting hero recommendations, difficult-stage strategies, and replay evidence.",
   featuredImage: "/images/fall-of-cadia.png",
@@ -43,7 +43,7 @@ export const fallOfCadiaPage = {
 export const fallOfCadiaMirrorPage = {
   title: "Tacticus Fall of Cadia Mirror Campaign Guide",
   subtitle:
-    "Beat every Fall of Cadia Mirror Normal and Elite stage with recommended Imperial teams, investment targets, and replay-backed strategies.",
+    "Keep Kut in front of Sibyll so she can protect your team.",
   description:
     "Tacticus Fall of Cadia Mirror campaign guide with Normal and Elite teams, required and supporting hero recommendations, difficult-stage strategies, and replay evidence.",
   featuredImage: "/images/fall-of-cadia-mirror.png",
@@ -54,7 +54,7 @@ export const fallOfCadiaMirrorPage = {
 export const octariusPage = {
   title: "Tacticus Octarius Campaign Guide",
   subtitle:
-    "Beat every Octarius Normal and Elite stage with recommended Ork teams, investment targets, and replay-backed strategies.",
+    "Leave room for the Boyz before you use Waaagh!",
   description:
     "Tacticus Octarius campaign guide with Normal and Elite Ork teams, required and supporting hero recommendations, difficult-stage strategies, and replay evidence.",
   featuredImage: "/images/octarius.png",
@@ -65,7 +65,7 @@ export const octariusPage = {
 export const octariusMirrorPage = {
   title: "Tacticus Octarius Mirror Campaign Guide",
   subtitle:
-    "Beat every Octarius Mirror Normal and Elite stage with recommended Imperial teams, investment targets, and replay-backed strategies.",
+    "Hold a flank with Burchard and keep Thoread out of reach.",
   description:
     "Tacticus Octarius Mirror campaign guide with Normal and Elite teams, required and supporting hero recommendations, difficult-stage strategies, and replay evidence.",
   featuredImage: "/images/octarius-mirror.png",
@@ -76,7 +76,7 @@ export const octariusMirrorPage = {
 export const saimHannPage = {
   title: "Tacticus Saim-Hann Campaign Guide",
   subtitle:
-    "Beat every Saim-Hann Normal and Elite stage with recommended Aeldari teams, investment targets, and replay-backed strategies.",
+    "Line up Doom with Eldryon before your other Aeldari attack.",
   description:
     "Tacticus Saim-Hann campaign guide with Normal and Elite Aeldari teams, required and supporting hero recommendations, difficult-stage strategies, and replay evidence.",
   featuredImage: "/images/saim-hann.png",
@@ -87,7 +87,7 @@ export const saimHannPage = {
 export const saimHannMirrorPage = {
   title: "Tacticus Saim-Hann Mirror Campaign Guide",
   subtitle:
-    "Beat every Saim-Hann Mirror Normal and Elite stage with recommended Chaos teams, investment targets, and replay-backed strategies.",
+    "Swap Abraxas with Yazaghor to make room for more summons.",
   description:
     "Tacticus Saim-Hann Mirror campaign guide with Normal and Elite teams, required and supporting hero recommendations, difficult-stage strategies, and replay evidence.",
   featuredImage: "/images/saim-hann-mirror.png",

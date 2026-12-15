@@ -39,7 +39,7 @@ body:has(.campaign-page :where(#stage-help)) .tm-viewer .tm-frame:has(img.tm-big
   overflow-wrap: anywhere;
 }
 
-/* Let the fixed reminder keep its usual position unless it covers a battle action. */
+/* Leave the reminder in place unless it covers reading or a control. */
 body:has(.campaign-page) .floating-widgets {
   bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + var(--battle-lift, 0px));
 }
@@ -88,4 +88,89 @@ body:has(.campaign-page) .floating-widgets {
 }
 .campaign-page .featured-section .infographic {
   height: auto;
+}
+
+/* Put the illustrated guide first. Keep the number lookup in the section links. */
+.tm-guide .tm-cover .tm-button[data-tm-view] {
+  background: linear-gradient(#f5d476, #e6b641);
+  border-color: #efc562;
+  color: #171106;
+}
+.tm-guide .tm-cover .tm-button[data-tm-view]:hover {
+  background: #ffe092;
+  color: #100d06;
+}
+.campaign-page #table-of-contents-heading {
+  scroll-margin-top: 2.5rem;
+}
+
+/* The full infographic is the first content panel. Put its key beside it on wide screens. */
+main.tm-guide .campaign-page .featured-section {
+  margin-bottom: 1.25rem;
+}
+main.tm-guide .featured-section p.last-updated {
+  margin: 0 0 0.65rem !important;
+  font-size: 0.825rem !important;
+  line-height: 1.5;
+  color: var(--tm-copy) !important;
+}
+main.tm-guide .featured-section .caption {
+  margin-top: 0.25rem;
+}
+main.tm-guide .featured-section .gear-key {
+  margin: 0.35rem auto 0;
+}
+@media (min-width: 1000px) {
+  main.tm-guide .campaign-page .featured-section {
+    display: grid;
+    grid-template-columns: minmax(0, 2.5fr) minmax(min(17rem, 38%), 1fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: clamp(24px, 2.4vw, 40px);
+    align-items: center;
+  }
+  main.tm-guide .featured-section .image-link {
+    grid-column: 1;
+    grid-row: 1 / 5;
+  }
+  main.tm-guide .featured-section h2 {
+    align-self: end;
+    margin-bottom: 0.55rem;
+  }
+  main.tm-guide .featured-section .caption {
+    text-align: left;
+  }
+  main.tm-guide .featured-section .gear-key {
+    align-self: start;
+  }
+}
+@media (max-width: 999px) {
+  main.tm-guide .campaign-page .featured-section {
+    padding: 0.75rem;
+  }
+  main.tm-guide .featured-section h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  main.tm-guide .featured-section p.last-updated {
+    text-align: left;
+    padding-right: 2rem;
+    font-size: clamp(12px, 3.45vw, 13px) !important;
+  }
+  main.tm-guide .featured-section .gear-key {
+    padding-right: 2.1rem;
+  }
+}
+@media (max-width: 760px) {
+  main.tm-guide .tm-cover.tm-compact .tm-stage {
+    padding-block: 22px 27px;
+  }
+  main.tm-guide .tm-compact .tm-copy .tm-buttons {
+    margin-top: 16px;
+  }
 }

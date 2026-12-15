@@ -3,7 +3,6 @@ import GuideHeroLinks from "../../../components/heroes/GuideHeroLinks.astro";
 import { campaignHeroProfileGroups } from "../../../lib/campaign-hero-profiles";
 import "../../../styles/campaign-layout.css";
 import "../../../styles/campaign-guides.css";
-import StageHelp from "../../../components/campaign/StageHelp.astro";
 import InfographicUpdated from "../../../components/InfographicUpdated.astro";
 import CampaignHero from "../../../components/campaign/CampaignHero.astro";
 import RecommendationSections from "../../../components/RecommendationSections.astro";
@@ -82,9 +81,8 @@ const rankMap = Object.fromEntries(
       backLabel="All Campaign Guides"
     />
     <div class="tm-wrap tm-manual campaign-page">
-    <StageHelp />
     <section class="featured-section" aria-labelledby="featured-infographic-heading">
-      <h2 id="featured-infographic-heading">Featured Infographic</h2>
+      <h2 id="featured-infographic-heading">Campaign infographic</h2>
       <InfographicUpdated imageSrc={indomitusMirrorPage.featuredImage} />
       <a
         class="image-link"
@@ -99,7 +97,7 @@ const rankMap = Object.fromEntries(
           class="infographic" width="700" height="394"
           src={indomitusMirrorPage.featuredWebImage}
           alt={indomitusMirrorPage.featuredImageAlt}
-          loading="lazy"
+          loading="eager" fetchpriority="high"
         />
       </a>
       <p class="caption"><a href={indomitusMirrorPage.featuredImage} data-ga4-infographic-open data-ga4-infographic-title={indomitusMirrorPage.title} data-ga4-link-source="caption" target="_blank" rel="noopener noreferrer">Open full-size infographic ↗</a></p>

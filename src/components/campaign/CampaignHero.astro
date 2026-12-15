@@ -27,26 +27,27 @@ const shortTitle = infographicSrc
 <GuideOpening title={shortTitle} kicker={infographicSrc ? "Normal & Elite" : "Normal & Elite campaigns"}
   prefix={infographicSrc ? "Campaigns" : "Tacticus"} hero={hero} scene={scene}
   variant="compact"
-  summary={infographicSrc ? undefined : subtitle}
-  artwork={infographicSrc} artworkTitle={title} cta={infographicSrc ? "Battle help" : "Find a battle"}
-  target={infographicSrc ? "#stage-help" : "#find-battle"}>
-  {!infographicSrc && <a slot="buttons" class="tm-button" href="#campaign-guides-heading">Choose a guide ↓</a>}
+  summary={subtitle}
+  artwork={infographicSrc} artworkTitle={title}
+  cta={infographicSrc ? undefined : "Choose a guide"}
+  target={infographicSrc ? undefined : "#campaign-guides-heading"}>
+  {infographicSrc
+    ? <a slot="buttons" class="tm-button" href="#table-of-contents-heading">Contents ↓</a>
+    : <a slot="buttons" class="tm-button" href="#find-battle">Find a battle ↓</a>}
 </GuideOpening>
 {infographicSrc && <div class="tm-wrap tm-companion">
   <nav class="tm-shortcuts" aria-label="Campaign sections">
-    {backHref && <a href={backHref}>← <span class="tm-long-back">{backLabel}</span><span class="tm-short-back">Campaigns</span></a>}
-    <a href="#campaign-replay-filters">Filters</a>
+    {backHref && <a href={backHref} aria-label={backLabel}>← <span class="tm-long-back">{backLabel}</span><span class="tm-short-back">Guides</span></a>}
     <a href="#battle-tips">Battle tips</a>
     <a href="#required-heroes">Team</a>
-
+    <a href="#stage-help">Find a battle</a>
+    <a href="#campaign-replay-filters" aria-label="Replays and filters">Replays</a>
   </nav>
-
-
 </div>}
 <style>
   @media (max-width: 360px) {
     :global(.tm-guide) .tm-companion .tm-shortcuts {
-      gap: 0 7px;
+      gap: 0 6px;
       justify-content: space-between;
     }
   }
@@ -58,7 +59,14 @@ const shortTitle = infographicSrc
   const trigger = dock?.querySelector<HTMLElement>('[data-referral-reminder]');
   const plan = document.querySelector<HTMLElement>('#stage-help, #find-battle');
   const upgrade = document.querySelector<HTMLElement>('#investment-plan');
+  const art = document.querySelector<HTMLElement>('.featured-section');
+  const contents = document.querySelector<HTMLElement>('.table-of-contents');
   if (dock && trigger && plan) {
+    const openingItems = Array.from(
+      document.querySelectorAll(
+        '.tm-cover a, .tm-shortcuts a, .featured-section img, .featured-section p, .table-of-contents a',
+      ),
+    );
     let queued = false;
     function position() {
       queued = false;
@@ -72,10 +80,24 @@ const shortTitle = infographicSrc
         upgrade &&
         upgrade.getBoundingClientRect().top < innerHeight &&
         upgrade.getBoundingClientRect().bottom > innerHeight - 160;
-      const near = Boolean(inside || (frame.top < innerHeight && frame.bottom > innerHeight - 160));
+      const opening = Boolean(art && contents && contents.getBoundingClientRect().bottom > 0);
+      const near = opening || Boolean(inside || (frame.top < innerHeight && frame.bottom > innerHeight - 160));
       el.toggleAttribute('data-near-plan', near);
       if (!near) return;
       const rect = btn.getBoundingClientRect();
+      // Keep the art, its caption and the contents links clear of the collapsed reminder.
+      if (opening && art && contents && art.getBoundingClientRect().right > rect.left - 3) {
+        const boxes = openingItems
+          .flatMap((el) => {
+            if (!el.matches('p')) return [el.getBoundingClientRect()];
+            const text = new Range();
+            text.selectNodeContents(el);
+            return [...text.getClientRects()];
+          });
+        lift(boxes, rect);
+        return;
+      }
+      if (opening) return;
       // Use only the active plan, never scan all 115 hidden plans while scrolling.
       const areas = [
         region.querySelector('form'),
@@ -86,14 +108,18 @@ const shortTitle = infographicSrc
       ];
       const controls = areas
         .flatMap((area) => (area ? [...area.querySelectorAll('button,a,select,input,summary')] : []))
-        .map((x) => x.getBoundingClientRect())
+        .map((x) => x.getBoundingClientRect());
+      lift(controls, rect);
+    }
+    function lift(boxes: DOMRect[], rect: DOMRect) {
+      const controls = boxes
         .filter((r) => r.right > rect.left - 3 && r.left < rect.right + 3 && r.height > 0)
         .sort((a, b) => b.bottom - a.bottom);
       let bottom = rect.bottom;
       for (const r of controls)
         if (r.top < bottom + 3 && r.bottom > bottom - rect.height - 3) bottom = r.top - 4;
       if (bottom > rect.height + 12 && bottom < rect.bottom)
-        el.style.setProperty('--battle-lift', rect.bottom - bottom + 'px');
+        dock!.style.setProperty('--battle-lift', rect.bottom - bottom + 'px');
     }
     const queue = () => {
       if (!queued) {
@@ -107,6 +133,8 @@ const shortTitle = infographicSrc
     addEventListener('focusin', queue);
     const observer = new ResizeObserver(queue);
     observer.observe(plan);
+    if (art) observer.observe(art);
+    if (contents) observer.observe(contents);
     if (upgrade) observer.observe(upgrade);
     new MutationObserver(queue).observe(trigger, { attributes: true, attributeFilter: ['hidden'] });
     queue();

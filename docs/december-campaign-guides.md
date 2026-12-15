@@ -1,6 +1,6 @@
 # Maintaining the eight campaign guides
 
-The hub and guide pages share a battle picker. A link such as `/campaigns/saim-hann-mirror/?mode=elite&stage=elite%3A39#stage-help` opens one plan. The same query at `#campaign-replays` or `#campaign-replay-filters` opens the comparison. A plan can exist without a recording. On all three replay surfaces, `replayCue` treats zero as a link to the beginning of a video. It does not establish the start of that battle. Preserve the separate authoring record of start confidence. With scripts disabled, the Normal and Elite indexes lead to native disclosures.
+The hub opens with campaign choices. A guide opens with its title, short tip, infographic, contents, overview and Battle Tips. Keep the “Find a battle” shortcut and the contents link to the form just before Difficult Stages. A link such as `/campaigns/saim-hann-mirror/?mode=elite&stage=elite%3A39#stage-help` opens one plan. The same query at `#campaign-replays` or `#campaign-replay-filters` opens the comparison. A plan can exist without a recording. On all three replay surfaces, `replayCue` treats zero as a link to the beginning of a video. It does not establish the start of that battle. Preserve the separate authoring record of start confidence. With scripts disabled, the Normal and Elite indexes lead to native disclosures.
 
 ## Where a claim comes from
 
@@ -31,3 +31,7 @@ Check Normal 15 and 30 in Indomitus Mirror, then Elite 38 through 40 in Saim-Han
 For art changes use the editable master and regenerate its family together. Preserve prior social versions. Follow [the date policy](infographic-dates.md) for the separate PNG revision record. Replay research and guide review have their own dates.
 
 `src/scripts/campaignMeasurement.ts` carries one selection through the plan, comparison and filter views. A new stage starts another selection. Preserve the current infographic event. Count a click to a video as an outbound action. It cannot establish playback or a win.
+
+For `campaign_stage_view`, `entry_type=finder` identifies the first visible result of an in-guide form selection. `picker` covers a single stage selected in the replay filters or a replay row opened manually. The initial example and a jump to the form alone emit neither. The hub form opens a shared URL and counts as `direct`, alongside other valid shared links. Quick examples and Battle Tips keep their own labels. A repeated submission for the same active selection is deduplicated.
+
+To measure uptake, divide distinct eligible guide sessions with a finder result by all eligible guide sessions. Keep campaign and device splits. A result on screen cannot tell us whether it helped. Compare correct task completion with and without the control while holding the advice and page order constant.

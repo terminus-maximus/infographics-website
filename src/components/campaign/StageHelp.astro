@@ -350,7 +350,7 @@ const hring = slug === 'saim-hann-mirror' ? comparison('larlKsmcQ8Y') : undefine
   };
   const show = (
     key: string,
-    entry: 'direct' | 'picker' | 'example' | 'history' | 'tip' | null,
+    entry: 'direct' | 'finder' | 'example' | 'history' | 'tip' | null,
     move = false,
     lessonId?: string,
   ) => {
@@ -404,6 +404,9 @@ const hring = slug === 'saim-hann-mirror' ? comparison('larlKsmcQ8Y') : undefine
       valid ? keys[0] : initial,
       valid && !['#campaign-replays', '#campaign-replay-filters'].includes(location.hash) ? entry : null,
     );
+    // A bare stage URL is also a shared plan. Explicit fragments keep their own destination.
+    if (entry === 'direct' && valid && !url.hash)
+      root.scrollIntoView({ block: 'start', behavior: 'instant' });
     if (keys.length && !valid)
       status.textContent = 'That link does not identify one battle. Choose a battle above or try this example.';
   };
@@ -411,7 +414,7 @@ const hring = slug === 'saim-hann-mirror' ? comparison('larlKsmcQ8Y') : undefine
   difficulty.addEventListener('change', limit);
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (form.reportValidity()) show(difficulty.value + ':' + number.valueAsNumber, 'picker', true);
+    if (form.reportValidity()) show(difficulty.value + ':' + number.valueAsNumber, 'finder', true);
   });
   document.addEventListener('click', async (e) => {
     if (

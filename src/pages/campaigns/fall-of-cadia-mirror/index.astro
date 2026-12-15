@@ -3,7 +3,6 @@ import GuideHeroLinks from "../../../components/heroes/GuideHeroLinks.astro";
 import { campaignHeroProfileGroups } from "../../../lib/campaign-hero-profiles";
 import "../../../styles/campaign-layout.css";
 import "../../../styles/campaign-guides.css";
-import StageHelp from "../../../components/campaign/StageHelp.astro";
 import InfographicUpdated from "../../../components/InfographicUpdated.astro";
 import CampaignHero from "../../../components/campaign/CampaignHero.astro";
 import RecommendationSections from "../../../components/RecommendationSections.astro";
@@ -56,12 +55,11 @@ const rankMap = Object.fromEntries(Object.values(rankReferences).map((rank) => [
   <main class="tm-guide">
     <CampaignHero title={fallOfCadiaMirrorPage.title} subtitle={fallOfCadiaMirrorPage.subtitle} infographicSrc={fallOfCadiaMirrorPage.featuredImage} backHref="/campaigns/" backLabel="All Campaign Guides" />
     <div class="tm-wrap tm-manual campaign-page">
-    <StageHelp />
     <section class="featured-section" aria-labelledby="featured-infographic-heading">
-      <h2 id="featured-infographic-heading">Featured Infographic</h2>
+      <h2 id="featured-infographic-heading">Campaign infographic</h2>
       <InfographicUpdated imageSrc={fallOfCadiaMirrorPage.featuredImage} />
       <a class="image-link" href={fallOfCadiaMirrorPage.featuredImage} target="_blank" rel="noopener noreferrer" data-ga4-infographic-open data-ga4-infographic-title="Fall of Cadia Mirror Campaign Guide" data-ga4-link-source="image">
-        <img class="infographic" width="700" height="394" src={fallOfCadiaMirrorPage.featuredWebImage} alt={fallOfCadiaMirrorPage.featuredImageAlt} loading="lazy" />
+        <img class="infographic" width="700" height="394" src={fallOfCadiaMirrorPage.featuredWebImage} alt={fallOfCadiaMirrorPage.featuredImageAlt} loading="eager" fetchpriority="high" />
       </a>
       <p class="caption"><a href={fallOfCadiaMirrorPage.featuredImage} data-ga4-infographic-open data-ga4-infographic-title={fallOfCadiaMirrorPage.title} data-ga4-link-source="caption" target="_blank" rel="noopener noreferrer">Open full-size infographic ↗</a></p>
       <p class="gear-key">The graphic shows the higher item level for each hero. Unc means Uncommon and Leg means Legendary. <a href="#required-heroes">See both equipment targets</a>.</p>

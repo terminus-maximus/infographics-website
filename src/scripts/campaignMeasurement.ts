@@ -98,7 +98,7 @@ function select(input: SelectionInput, root: HTMLElement | null) {
     !validStage(input.modeId, input.stageKey) ||
     !Number.isInteger(input.resultCount) ||
     input.resultCount < 0 ||
-    !['picker', 'direct', 'example', 'history', 'tip', 'link'].includes(input.entryType)
+    !['finder', 'picker', 'direct', 'example', 'history', 'tip', 'link'].includes(input.entryType)
   )
     return;
   const heading = root.querySelector<HTMLElement>('summary, [data-stage-visible], h3') ?? root;
@@ -143,7 +143,11 @@ export function selectHelp(input: SelectionInput) {
   select(input, document.querySelector<HTMLElement>('[data-help-stage="' + input.stageKey + '"]'));
 }
 
-export function selectReplay(row: HTMLDetailsElement, entryType: string, lessonId?: string) {
+export function selectReplay(
+  row: HTMLDetailsElement,
+  entryType: 'picker' | 'direct' | 'history' | 'link' | 'tip',
+  lessonId?: string,
+) {
   select(
     {
       stageKey: row.dataset.stage ?? '',

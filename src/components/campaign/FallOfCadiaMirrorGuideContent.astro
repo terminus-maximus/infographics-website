@@ -1,4 +1,5 @@
 ---
+import StageHelp from "./StageHelp.astro";
 import CampaignBattleTips from "../battle-tips/CampaignBattleTips.astro";
 import type { CampaignMode, CampaignVideo, CharacterReference, RankReference } from "../../lib/campaigns";
 import {
@@ -28,7 +29,7 @@ const findMode = (modeId: string) => modes.find((mode) => mode.id === modeId)!;
 const tocGroups = [
   { title: "Guide", links: [["Overview", "#overview"], ["Battle tips", "#battle-tips"], ["Required Heroes", "#required-heroes"], ["Supporting Heroes", "#supporting-heroes"], ["Difficult Stages", "#difficult-stages"]] },
   { title: "Supporting Heroes", links: [["Best — Isabella", "#best-supporting-hero"], ["Campaign Comrades", "#campaign-comrades"], ["Elite Heroes", "#elite-heroes"]] },
-  { title: "Difficult Stages", links: [["Normal", "#difficult-normal-stages"], ["Elite", "#difficult-elite-stages"], ["Bosses", "#campaign-bosses"]] },
+  { title: "Difficult Stages", links: [["Find your battle", "#stage-help"], ["Before you spend", "#investment-plan"], ["Normal", "#difficult-normal-stages"], ["Elite", "#difficult-elite-stages"], ["Bosses", "#campaign-bosses"]] },
   { title: "Replay Data", links: [["Replay Filters", "#campaign-replay-filters"], ["Campaign Replays", "#campaign-replays"], ["Replay Statistics", "#campaign-replay-statistics"], ["Related Guides", "#related-guides"]] },
 ];
 ---
@@ -145,6 +146,8 @@ const tocGroups = [
     ))}
   </div>
 </section>
+
+<StageHelp />
 
 <section class="guide-panel" id="difficult-stages" aria-labelledby="difficult-stages-heading">
   <h2 id="difficult-stages-heading">Difficult Stages</h2>

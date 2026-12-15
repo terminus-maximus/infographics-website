@@ -249,6 +249,22 @@ test('one solved lesson stays attached across its advice, comparison, filter has
     h('elite:39', 'history');
     observe();
     assert.notEqual(captured.at(-1).selection_id, measured[0].selection_id);
+
+    // A typed battle, a comparison, and a manually opened replay row are distinct paths.
+    clearSelection();
+    const start = captured.length;
+    h('elite:39', 'finder');
+    observe();
+    h('elite:39', 'finder');
+    observe();
+    selectReplay(table, 'link');
+    observe();
+    clearSelection();
+    selectReplay(table, 'picker');
+    observe();
+    const paths = captured.slice(start);
+    assert.deepEqual(paths.map((e) => e.entry_type), ['finder', 'picker']);
+    assert.notEqual(paths[0].selection_id, paths[1].selection_id);
   } finally {
     for (const key of keys) {
       if (previous[key]) Object.defineProperty(globalThis, key, previous[key]);
