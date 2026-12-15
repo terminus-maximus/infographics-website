@@ -28,6 +28,14 @@
   aspect-ratio: 16/9;
   object-fit: contain;
 }
+/* Keep Close and Full size in place as the 3200 × 1800 campaign art arrives. */
+body:has(.campaign-page) .tm-viewer .tm-frame img:not(.tm-big) {
+  aspect-ratio: auto 16 / 9;
+  object-fit: contain;
+}
+body:has(.campaign-page) .tm-viewer .tm-frame:has(img.tm-big) {
+  height: min(76dvh, 1800px);
+}
 .campaign-page .appearance-list a {
   display: inline-flex;
   align-items: center;
