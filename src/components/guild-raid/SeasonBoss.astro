@@ -1,5 +1,7 @@
 ---
 import BossMetaTeamSummary from '../replay-library/BossMetaTeamSummary.astro';
+import SeasonReplayCard from './SeasonReplayCard.astro';
+import { seasonReplayQuery } from '../../lib/seasonReplayLinks';
 import CuratedReplayTable from '../replay-library/CuratedReplayTable.astro';
 import ReplayIcon from '../replay-library/ReplayIcon.astro';
 import archetypes from '../../data/replay-library/team_archetype.json';
@@ -9,8 +11,8 @@ import { formatReplayDamage, formatReplayPublishedAt, parseReplayPublishedAt, ge
 import type { ReplayLibraryReplay } from '../../lib/replayLibrary';
 
 type Recommendation = SeasonRecommendation;
-interface Props { encounter: SeasonEncounter }
-const { encounter: slot } = Astro.props;
+interface Props { encounter: SeasonEncounter; featured: boolean }
+const { encounter: slot, featured } = Astro.props;
 const names: Record<string, string> = Object.fromEntries(bosses.map(b => [b.Boss, b['Long Name']]));
 const teamIconMap = Object.fromEntries(archetypes.map(a => [a.team_archetype, a.team_icon]));
 const fullName = names[slot.boss] || slot.boss;
@@ -26,7 +28,7 @@ const summaryFor = (rec: Recommendation) => ({
 const sourceLabel = (rec: Recommendation) => [
   rec.kind === 'exact' ? '' : rec.kind === 'cross-map' ? 'Other maps' : rec.kind === 'pooled' ? 'Nearby tiers' : slot.rarity === 'Epic' ? '' : 'Reference',
   rec.tiers.join(' / '),
-  ['other-map', 'cross-map'].includes(rec.kind) ? rec.maps.join(', ') : '',
+  featured || ['other-map', 'cross-map'].includes(rec.kind) ? rec.maps.join(', ') : '',
   rec.sample < 5 ? 'Small sample' : '',
 ].filter(Boolean).join(' · ');
 const replayRows = (rec: Recommendation): ReplayLibraryReplay[] => rec.examples.map(r => ({
@@ -35,12 +37,7 @@ const replayRows = (rec: Recommendation): ReplayLibraryReplay[] => rec.examples.
   heroes: r.heroes, mow: r.mow, creator: r.creator, publishedAt: r.publishedAt,
   publishedAtLabel: formatReplayPublishedAt(r.publishedAt), publishedAtTimestamp: parseReplayPublishedAt(r.publishedAt),
 }));
-const libraryUrl = (rec: Recommendation) => {
-  const q = new URLSearchParams({ boss: slot.boss, team: rec.archetype });
-  if (rec.maps.length === 1) q.set('map', rec.maps[0]);
-  rec.tiers.forEach(t => q.append('tier', t));
-  return `/replay-library/?${q}`;
-};
+const libraryUrl = (rec: Recommendation) => `/replay-library/?${seasonReplayQuery(slot.boss, rec)}`;
 ---
 
 <details class="boss-row" name="season-boss" id={`boss-${slot.tier.toLowerCase()}`} data-boss-row data-rarity={slot.rarity.toLowerCase()} data-loop={String(slot.loop)} data-search={`${slot.tier} ${slot.rarity} ${shortName} ${fullName} ${slot.recommendations.map(r => r.archetype).join(' ')}`.toLowerCase()}>
@@ -57,7 +54,7 @@ const libraryUrl = (rec: Recommendation) => {
     </span>}
     <span class="expand-icon" aria-hidden="true">+</span>
   </summary>
-  <div class="boss-content">
+  <div class:list={["boss-content", { "featured-teams": featured }]}>
     <div class="boss-tools">
       <figure class="boss-map">
         <img src={mapImage} alt={`${shortName} map ${slot.map}`} width="240" height="320" loading="lazy" />
@@ -67,6 +64,7 @@ const libraryUrl = (rec: Recommendation) => {
     </div>
     {slot.recommendations.map(rec => {
       const headingId = `${slot.tier.toLowerCase()}-${rec.archetype.toLowerCase()}-team`;
+      if (featured) return <SeasonReplayCard boss={slot.boss} shortName={shortName} headingId={headingId} rec={rec} sourceLabel={sourceLabel(rec)} />;
       return <section class="season-team" aria-labelledby={headingId}>
         <h3 class="visually-hidden" id={headingId}>{slot.tier} {shortName} — {rec.archetype}</h3>
         <BossMetaTeamSummary summary={summaryFor(rec)} headingId={headingId} label={`${rec.archetype} vs ${shortName}`} archetypeIcon={teamIconMap[rec.archetype]} sourceLabel={sourceLabel(rec)} compactNames />
@@ -97,6 +95,11 @@ const libraryUrl = (rec: Recommendation) => {
   .expand-icon { margin-left:auto; color:#d4af37; font-size:1.5rem; }
   .boss-row[open] > summary .expand-icon { transform:rotate(45deg); }
   .boss-content { border-top:1px solid #333; padding:1rem; min-width:0; }
+  .featured-teams { display:grid; gap:1rem; grid-template-columns:minmax(0,1fr); }
+  .featured-teams .boss-tools { grid-column:1/-1; margin-bottom:0; }
+  @container reading (min-width: 69rem) {
+    .featured-teams { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  }
   .boss-tools { position:relative; display:flex; justify-content:center; margin-bottom:1.5rem; font-size:.85rem; }
   .boss-map { margin:0; text-align:center; }
   .boss-map img { display:block; width:240px; max-width:100%; height:320px; object-fit:contain; border-radius:6px; }
@@ -132,5 +135,9 @@ const libraryUrl = (rec: Recommendation) => {
     .summary-team small { font-size:.6rem; }
     .boss-content { padding:.75rem; }
     .boss-map img { width:200px; height:267px; }
+    /* The scheduled map name is already in the summary immediately above. */
+    .boss-row:has(.featured-teams) { scroll-margin-top:.375rem; }
+    .featured-teams { padding-top:.5rem; row-gap:.75rem; }
+    .featured-teams .boss-map figcaption { display:none; }
   }
 </style>

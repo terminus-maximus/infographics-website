@@ -1,0 +1,153 @@
+---
+import ReplayIcon from '../replay-library/ReplayIcon.astro';
+import type { SeasonRecommendation } from '../../lib/raidSeasonGuideTypes';
+import { formatReplayDamage, formatReplayPublishedAt } from '../../lib/replayLibrary';
+import { replayLibraryData } from '../../lib/replayLibraryData';
+import { replayHeroGuide, replayMachineGuide } from '../../lib/replayUnitLabels';
+import { seasonReplayLinks } from '../../lib/seasonReplayLinks';
+
+interface Props {
+  boss: string;
+  shortName: string;
+  headingId: string;
+  rec: SeasonRecommendation;
+  sourceLabel: string;
+}
+
+const { boss, shortName, headingId, rec, sourceLabel } = Astro.props;
+const heroes = rec.team.heroes.map(token => replayHeroGuide(token, true));
+const machine = replayMachineGuide(rec.team.mow);
+const links = seasonReplayLinks(boss, rec, replayLibraryData);
+---
+
+<section class="season-team featured" aria-labelledby={headingId}>
+  <div class="replay-card">
+    <div class="team-details">
+      <div class="title">
+        <ReplayIcon type="bosses" value={boss} />
+        <div>
+          <h3 id={headingId}>{rec.archetype} vs {shortName}</h3>
+          <p>{sourceLabel}</p>
+        </div>
+      </div>
+      <div class="damage">
+        <div>
+          <span><strong>{formatReplayDamage(rec.average)}</strong> average</span>
+          <span><strong>{formatReplayDamage(rec.maximum)}</strong> best</span>
+        </div>
+        <p>{rec.sample === 1 ? "Based on" : "Across"} {rec.sample} {rec.archetype} {rec.sample === 1 ? 'run' : 'runs'} in the guide</p>
+      </div>
+      <h4>Featured lineup</h4>
+      <div class="lineup">
+        {heroes.map(hero => (
+          <a class="summary-hero-link" href={hero.href} title={`${hero.name} Hero Guide`} aria-label={`${hero.name} Hero Guide`} data-unit-id={hero.id} data-hero-guide-link>
+            <ReplayIcon type="heroes" value={hero.token} title={hero.name} />
+            <span>{hero.label}</span>
+          </a>
+        ))}
+        <a class="summary-hero-link summary-mow-link" href={machine.href} title={`${machine.name} Incursion Guide`} aria-label={`${machine.name} Incursion Guide`}>
+          <ReplayIcon type="mow" value={rec.team.mow} title={machine.name} />
+          <span>{machine.label}</span>
+        </a>
+      </div>
+    </div>
+    <div class="actions">
+      {rec.examples.map(replay => (
+        <a class="watch" href={replay.url} target="_blank" rel="noopener noreferrer">
+          <img src="/images/replay-library/YTLogo.webp" alt="YouTube" width="24" height="18" loading="lazy" />
+          <span>Watch {replay.creator}</span>
+          <strong>{formatReplayDamage(replay.damage)} <span aria-hidden="true">↗</span></strong>
+          <small>
+            {formatReplayPublishedAt(replay.publishedAt)} · {replay.tier} · {replay.map} · <span class:list={{ change: replay.mow !== rec.team.mow }}>{replay.mow}</span>
+          </small>
+        </a>
+      ))}
+      {links.length > 0 && <div class="library">
+        {links.map(({ count, href, sameHeroes }) => (
+          <a href={href} class="library-link">
+            <span>
+              {sameHeroes
+                ? `${count} ${count === 1 ? 'replay' : 'replays'} with these five heroes`
+                : `Browse ${count === 1 ? '1' : 'all ' + count} ${rec.archetype} ${count === 1 ? 'run' : 'runs'} vs ${shortName}`}
+              {rec.maps.length > 1 && ' · All maps'}
+            </span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .featured { container: team / inline-size; min-width:0; border-radius:10px; }
+  .replay-card {
+    box-sizing:border-box; min-height:100%; padding:1rem;
+    background:linear-gradient(135deg,#222220,#171717);
+    border:1px solid #40403a; border-left:3px solid #d4af37; border-radius:10px;
+    color:var(--tm-fg); line-height:1.45; overflow-wrap:anywhere;
+    display:grid; grid-template-columns:minmax(0,1fr); align-content:start; gap:1rem;
+  }
+  .team-details { container: roster / inline-size; }
+  .title { display:flex; gap:.7rem; align-items:center; }
+  .title :global(.replay-icon) { display:block; width:3rem; height:3rem; object-fit:contain; }
+  h3, h4, p { margin:0; }
+  h3 { font-size:1.125rem; font-weight:750; line-height:1.25; letter-spacing:-.025em; }
+  p { font-size:.75rem; color:#c4c1b8; margin-top:.25rem; }
+  .damage { margin:.95rem 0 1.1rem; padding:.75rem .8rem; background:#121211; border-radius:8px; }
+  .damage div { display:flex; align-items:baseline; justify-content:space-between; gap:.4rem; flex-wrap:wrap; }
+  .damage span { font-size:.8125rem; color:#e7e4d9; }
+  .damage strong { font-size:1.2rem; letter-spacing:-.03em; color:var(--tm-gold); }
+  h4 { font-size:.7rem; font-weight:650; text-transform:uppercase; letter-spacing:.105em; color:#bbb8af; }
+  .lineup { display:grid; grid-template-columns:repeat(6,minmax(min-content,1fr)); gap:.25rem; margin-top:.55rem; }
+  .lineup a { display:flex; flex-direction:column; align-items:center; gap:.25rem; font-size:.7rem; text-align:center; white-space:nowrap; text-underline-offset:3px; }
+  .lineup :global(.replay-icon-wrap) { display:block; contain:inline-size; width:100%; min-width:2rem; max-width:clamp(2.45rem,13.5cqi,3.125rem); }
+  .lineup :global(.replay-icon) { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:contain; border-radius:8px; border:1px solid #494740; box-sizing:border-box; }
+  a { color:var(--tm-gold); }
+  a:focus-visible { outline:3px solid var(--tm-fg); outline-offset:2px; }
+  .lineup a:hover, .library-link:hover { color:var(--tm-fg); text-decoration:underline; }
+  .watch {
+    display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:.125rem .65rem;
+    text-decoration:none; background:#342c1d; border:1px solid #806632; border-radius:9px;
+    padding:.7rem; font-size:.8125rem; font-weight:620;
+  }
+  .watch + .watch { margin-top:.5rem; }
+  .watch:hover { background:#4b3c25; }
+  .watch img { grid-row:1 / 3; object-fit:contain; }
+  .watch strong { white-space:nowrap; font-size:.9375rem; }
+  .watch small { grid-column:2 / -1; color:#d4cec2; font-size:.7rem; font-weight:400; }
+  .change { color:var(--tm-gold); font-weight:700; }
+  .library { margin-top:.625rem; }
+  .library-link { display:flex; align-items:center; justify-content:space-between; min-height:44px; gap:.5rem; font-size:.8125rem; font-weight:510; text-decoration:none; }
+  .library-link + .library-link { border-top:1px solid #444139; }
+  .library-link [aria-hidden] { font-size:1.1rem; }
+  @container team (min-width:38rem) {
+    .replay-card { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:1.5rem; }
+    .lineup { max-width:22rem; }
+  }
+  @container team (max-width:19rem) {
+    .replay-card { padding:.75rem .625rem; }
+    .damage { padding:.625rem; }
+    .damage strong { font-size:1rem; }
+    .lineup a { font-size:.65rem; }
+    .watch { padding:.55rem; column-gap:.45rem; font-size:.75rem; }
+    .watch strong { font-size:.8125rem; }
+  }
+  @media (max-width:700px) {
+    .replay-card { padding-block:.625rem; gap:.6rem; }
+    .damage { margin:.5rem 0 .625rem; padding-block:.5rem; }
+    .lineup { margin-top:.3rem; }
+    .library { margin-top:.125rem; }
+    .watch { padding-block:.5rem; }
+  }
+  @container roster (width < 17.5rem) {
+    .lineup { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6rem .25rem; }
+    .lineup a { white-space:normal; }
+    .lineup :global(.replay-icon-wrap) { max-width:3.125rem; min-width:0; }
+  }
+  @container team (max-width:16rem) {
+    .watch { grid-template-columns:auto minmax(0,1fr); }
+    .watch strong { grid-column:2; }
+    .title { flex-wrap:wrap; }
+  }
+</style>

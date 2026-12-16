@@ -1,9 +1,7 @@
 ---
 import ReplayIcon from "./ReplayIcon.astro";
 import { formatReplayDamage } from "../../lib/replayLibrary";
-import { heroes as guideHeroes, heroById, heroHrefById } from "../../lib/heroes.mjs";
-import { heroResolver } from "../../../scripts/hero-team-links.mjs";
-import { terminusHeroName, replayMachineGuide } from "../../lib/replayUnitLabels";
+import { replayHeroGuide, replayMachineGuide } from "../../lib/replayUnitLabels";
 
 interface TeamSummary {
   meta_choice: "META" | "ALTERNATE";
@@ -38,12 +36,8 @@ interface Props {
 
 const { summary, headingId, label, archetypeIcon, sourceLabel, compactNames = false, showHistoricalNotice = true } = Astro.props;
 const teamLabel = label || (summary.meta_choice === "META" ? "Meta Team" : "Alternate Team");
-const resolveHero = heroResolver(guideHeroes);
-const heroes = [summary.hero_1, summary.hero_2, summary.hero_3, summary.hero_4, summary.hero_5].map(token => {
-  const id = resolveHero(token);
-  const name = heroById.get(id)!.name;
-  return { token, id, name, label: compactNames ? terminusHeroName(id, name) : name, href: heroHrefById(id) };
-});
+const heroes = [summary.hero_1, summary.hero_2, summary.hero_3, summary.hero_4, summary.hero_5]
+  .map(token => replayHeroGuide(token, compactNames));
 const mow = compactNames ? replayMachineGuide(summary.mow) : null;
 const formatWholeNumber = (value: number) => Math.round(Number(value) || 0).toLocaleString("en-US");
 ---

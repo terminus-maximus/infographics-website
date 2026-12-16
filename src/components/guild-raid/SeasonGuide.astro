@@ -19,6 +19,7 @@ import { imageMetadata } from 'astro/assets/utils';
 
 interface Props { guide: RaidSeasonGuide; promo?: RaidSeasonPromo }
 const { guide, promo } = Astro.props;
+const featuredReplays = guide.season >= 116;
 const title = `Guild Raid Season ${guide.season}`;
 const imageSrc = `/images/guild-raid-s${guide.season}.png`;
 const webImageSrc = `/images/web/guild-raid-s${guide.season}.webp`;
@@ -88,11 +89,12 @@ const sections = [
       <p class="empty-state" data-empty hidden>No matching bosses.</p>
       {sections.map(section => <section class="boss-section" id={section.id} data-boss-section>
         <h2>{section.title}</h2>
-        {section.slots.map(slot => <SeasonBoss encounter={slot} />)}
+        {section.slots.map(slot => <SeasonBoss encounter={slot} featured={featuredReplays} />)}
       </section>)}
       <details class="method" id="method">
         <summary>Damage data</summary>
         <p>Averages cover each archetype, across lineups and MoW. With fewer than {guide.policy.minimumSample} replays, up to {guide.policy.maximumTierDistance} nearby tiers are pooled on the same map. Source tiers are shown; reference replays use a more distant tier or another map. These are observed results, not damage predictions.</p>
+        {featuredReplays && <p>The featured lineup comes from the run with the most damage in the guide sample. Up to two videos show those five heroes. The Replay Library counts matching YouTube and Raidman runs, including additions since the guide was prepared.</p>}
         {guide.evidenceOverrides && <p>Entries marked “Other maps” use all eligible replays at the displayed source tier across maps. Their source maps are listed with each team; these averages do not predict damage on the scheduled map.</p>}
       </details>
       <RecommendationSections pathname={`/guild-raid/s${guide.season}/`} />

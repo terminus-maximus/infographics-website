@@ -1,9 +1,18 @@
+import { heroes, heroById, heroHrefById } from './heroes.mjs';
+import { heroResolver } from '../../scripts/hero-team-links.mjs';
 import characterData from '../data/campaigns/characters.json';
 import { machines, machineHref } from './machines.mjs';
 
 // The campaign character catalog already carries Char_XREF's Terminus_name.
 const characters: Record<string, { shortName: string }> = characterData.characters;
 export const terminusHeroName = (unitId: string, fallback: string) => characters[unitId]?.shortName || fallback;
+
+const resolveHero = heroResolver(heroes);
+export function replayHeroGuide(token: string, compactNames: boolean) {
+  const id = resolveHero(token);
+  const name = heroById.get(id)!.name;
+  return { token, id, name, label: compactNames ? terminusHeroName(id, name) : name, href: heroHrefById(id) };
+}
 
 const machineLabels: Record<string, string> = {
   tyranBiovore: 'Bio', adeptExorcist: 'Exo', blackForgefiend: 'FF',
