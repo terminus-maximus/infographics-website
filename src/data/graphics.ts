@@ -87,9 +87,9 @@ const graphicDefinitions: GraphicDefinition[] = [
       category: "start"
     },
     {
-      title: "Elite Campaigns",
+      title: "Campaign Investments",
       href: "/elite-campaigns",
-      description: "Elite Campaign minimum investment guide.",
+      description: "Normal and Elite rank targets and support heroes for all eight campaigns.",
       image: "/images/elite-campaigns.png",
       thumbnail: "/images/thumbnails/elite-campaigns-thumb.png",
       category: "start"

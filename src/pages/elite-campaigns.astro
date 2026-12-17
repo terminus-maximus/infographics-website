@@ -1,34 +1,42 @@
 ---
 import GuideOpening from '../components/art/GuideOpening.astro';
 import FeaturedInfographicPage from "../components/FeaturedInfographicPage.astro";
+
+const title = "Campaign Investments";
+const artwork = "/images/elite-campaigns.png";
 ---
 
 <FeaturedInfographicPage
-  title="Elite Campaigns"
-  description="Elite Campaign unlocks and investment priorities for your next three-medal clear."
-  imageSrc="/images/elite-campaigns.png"
-  imageAlt="Elite Campaigns Infographic"
-  basicsTitle="Elite Campaign Basics"
+  title={title}
+  description="Compare Normal and Elite rank targets for all eight Tacticus campaigns. See which three heroes to build and who can help in the extra slots."
+  imageSrc={artwork}
+  imageAlt="Normal and Elite rank targets for each campaign’s three required heroes, with two support picks per campaign."
+  basicsTitle="How to use the rank targets"
   basicsContent={`
-## What Are Elite Campaigns?
+## Who gets the next upgrade?
 
-Earn all 225 medals on the matching Normal campaign to unlock Elite. A battle can have room for three, four or five heroes. [Check the exact team and opening move](/campaigns/#find-battle) before upgrading a support.
+Find your campaign and read down each hero’s column. In [Indomitus](/campaigns/indomitus/), for example, Bellator goes from Silver I (S1) on Normal to Gold I (G1) on Elite. Varro and Certus go from Bronze I (B1) to Silver I. If you’re already earning three medals, save those upgrades for the next battle that gives you trouble.
 
-## Where to put your next upgrade
+Earn all 225 medals in the matching Normal campaign to unlock Elite. You can [compare ranks, abilities and gear across all eight campaigns](/campaigns/#recommended-investment-heading).
 
-Check the exact battle that cost you the third medal. If an optional hero falls first, try leaving them out. If a required hero falls, see whether a different starting hex keeps them out of the second enemy’s range.
+## When should you bring support?
 
-The July overview gives you a quick comparison. Use the [current rank and ability targets](/campaigns/#recommended-investment-heading) when you plan an upgrade. For Indomitus Mirror, aim for Silver II on Makhotep and Imospekh and Gold II on Aleph-Null. The Fall of Cadia Mirror trio has Gold I targets. For Octarius Mirror, aim for Silver I on Godswyl, Gold I on Burchard and Bronze II on Thoread. Stop earlier if you can earn three medals reliably.
+[Check the battle](/campaigns/#find-battle) before building a fourth or fifth hero. Some maps only allow the required trio. If a support keeps costing you the third medal, try leaving that slot empty. If a required hero goes down first, try a safer starting hex.
 
-## When a support helps
+On [Octarius Mirror](/campaigns/octarius-mirror/), Isabella can heal allies between hits and Thaddeus Noble can suppress tanks. Try whichever one you’ve already built.
 
-On [Saim-Hann Mirror Elite 38](/campaigns/saim-hann-mirror/?mode=elite&stage=elite%3A38#stage-help), the trio must fight alone. On [39](/campaigns/saim-hann-mirror/?mode=elite&stage=elite%3A39#stage-help), try Rotbone beside the hero you keep losing. On [40](/campaigns/saim-hann-mirror/?mode=elite&stage=elite%3A40#stage-help), you have room for Archimatos too.
+## What if you unlock an Elite Support hero early?
 
-## Which battle to farm
+Use an open slot on either difficulty when the alliance matches.
 
-Start with the upgrade you need. Compare its drop chance and energy cost on the nodes you have unlocked. A three-medal clear lets you raid that battle. Each Elite boss battle gives a shard of that boss, so a campaign can be worth opening even before you can finish it.
+* **Imperial** — Try Kariyan or Lucien in Indomitus, Fall of Cadia Mirror or Octarius Mirror.
+* **Chaos** — Try Abaddon or Khârn in Fall of Cadia or Saim-Hann Mirror.
+
+## Which battle should you farm?
+
+Start with the upgrade you need. Compare the drop chance and energy cost on the nodes you’ve unlocked. A three-medal clear lets you raid that battle. Each Elite boss battle gives a shard of that boss, so a campaign can be worth opening even before you can finish it.
 `}
 >
-  <GuideOpening slot="cover" title="Elite Campaigns" hero="ultraTitus" scene="worlds/perimeter" kicker="Investment targets" prefix="Campaigns"
-    cta="Elite basics" target="#event-basics" artwork="/images/elite-campaigns.png" />
+  <GuideOpening slot="cover" title={title} hero="thousInfernalMaster" kicker="Normal & Elite" prefix="Campaigns"
+    cta="How to use the ranks" target="#event-basics" artwork={artwork} />
 </FeaturedInfographicPage>

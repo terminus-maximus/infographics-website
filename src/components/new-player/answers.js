@@ -251,7 +251,7 @@ add(
       'Collect all the medals in that campaign. If the only thing between you and Elite is one tricky map, check the opening moves in a replay.',
     ),
   ext(path + '#campaign-replays', 'Watch Indomitus replays', 'btn primary') +
-    ext('/elite-campaigns/', 'Elite campaigns'),
+    ext('/elite-campaigns/', 'Campaign Investments'),
   ['battle', 'energy', 'after'],
 );
 add(
@@ -351,7 +351,7 @@ add(
       'If you have every medal',
       'Try the first Elite battles. Grab the drops you can reach, then switch campaigns when the next win would mean rebuilding the whole team.',
     ),
-  ext('/campaigns/', 'Choose a campaign', 'btn primary') + ext('/elite-campaigns/', 'Elite guide'),
+  ext('/campaigns/', 'Choose a campaign', 'btn primary') + ext('/elite-campaigns/', 'Campaign Investments'),
   ['locked', 'energy', 'medals'],
 );
 add(
