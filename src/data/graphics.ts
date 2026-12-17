@@ -9,6 +9,7 @@ import guildWars from "./guild-wars/editorial.json";
 import guildWarsDefend from "./guild-wars/defend-editorial.json";
 import { incursionGuides } from "./incursion";
 import { allNewsArticles } from "./news";
+import { skillAcademy } from "./skillAcademy";
 
 export interface RequiredHeroIcon {
   name: string;
@@ -84,6 +85,12 @@ const graphicDefinitions: GraphicDefinition[] = [
       description: "New player priorities and Normal Campaign progression.",
       image: "/images/beginner-guide.png",
       thumbnail: "/images/thumbnails/beginner-guide-thumb.png",
+      category: "start"
+    },
+    {
+      ...skillAcademy,
+      thumbnail: skillAcademy.image,
+      recommendationImage: skillAcademy.image,
       category: "start"
     },
     {

@@ -1,8 +1,7 @@
 import data from './upgrades.json';
-import art from './guide-art.json';
+import { art, img } from './guide-art.js';
 
 const icon = (id = 'arrow') => '<svg aria-hidden="true"><use href="#' + id + '"/></svg>';
-const img = (key, alt = '') => '<img src="' + art[key] + '" alt="' + alt + '">';
 const originSite = '';
 const ext = (url, label, cls = 'link') =>
   '<a href="' +

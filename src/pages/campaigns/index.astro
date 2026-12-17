@@ -10,6 +10,7 @@ import Header from "../../components/Header.astro";
 import Layout from "../../layouts/Layout.astro";
 import RecommendationSections from "../../components/RecommendationSections.astro";
 import { campaignLanding } from "../../data/campaigns/campaignCatalog";
+import { skillAcademy } from "../../data/skillAcademy";
 ---
 
 <Layout
@@ -31,6 +32,7 @@ import { campaignLanding } from "../../data/campaigns/campaignCatalog";
       <p>Start with <a href="/campaigns/indomitus/">Indomitus</a>. If you have the three heroes pictured on a card, open that guide. Missing a mirror hero? Farm the first three bosses of the original campaign.</p>
       <p>For Elite, earn all 225 medals in the matching Normal campaign. <a href="#recommended-investment-heading">Compare rank targets ↓</a></p>
       <CampaignGuideGrid />
+      <p>Want to practise a move? <a href={skillAcademy.href}>Play the campaign maps in Skill Academy →</a></p>
     </section>
 
     <BattleFinder />

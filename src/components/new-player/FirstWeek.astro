@@ -1,6 +1,7 @@
 ---
 import './first-week.css';
 import SummonChallenge from './SummonChallenge.astro';
+import SummonTiming from './SummonTiming.astro';
 import { answers } from './answers.js';
 ---
 <div class="tm-first" id="first-week">
@@ -57,24 +58,7 @@ import { answers } from './answers.js';
 <section class="block" id="practice" aria-labelledby="btitle">
  <div class="eyebrow">Battle tips · Bellator</div><h2 id="btitle" tabindex="-1">Which target lets all three Inceptors land this round?</h2>
  <SummonChallenge />
- <details class="summon-timing">
- <summary>What if I summon earlier or wait another round?</summary>
- <div class="panel two practice">
-  <div class="pad content">
-   <h3>Try rounds 1–5</h3>
-   <p>Wait if your team is safe. Summon now if a Scarab Swarm is about to get through to Certus.</p>
-   <p>Bellator calls in one Inceptor for each round that’s started. They land next to the target and attack it immediately. Here Bellator already takes one hex, leaving five possible landing spaces.</p>
-   <div class="mini">Choose a round</div><div class="tabs" id="rounds" role="group" aria-label="Round"></div>
-   <p id="why"></p>
-  </div>
-  <div id="board">
-   <div id="outcome" role="status" aria-atomic="true"></div>
-   <div class="hive" id="hive" role="group" aria-label="Landing spaces around a Scarab Swarm"></div>
-   <div class="small">Bellator is in red. Tap a blue or striped hex to change the landing spaces.</div>
-   <button class="link" id="clear">Reset the example</button>
-  </div>
- </div>
- </details>
+ <SummonTiming />
  <button class="link" data-answer="battle">Three ways to keep your team alive <svg aria-hidden="true"><use href="#arrow"/></svg></button>
 </section>
 <section class="block" id="daily" aria-labelledby="dtitle">

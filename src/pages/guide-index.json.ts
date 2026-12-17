@@ -7,6 +7,7 @@ import { machines } from '../lib/machines.mjs';
 import { graphics } from '../data/graphics';
 import { allNewsArticles } from '../data/news';
 import { canonicalPath } from '../lib/siteMetadata.mjs';
+import { skillAcademy } from '../data/skillAcademy';
 
 export function GET() {
   const names = new Map<string, [string, string]>();
@@ -21,6 +22,10 @@ export function GET() {
     names.set('/incursion-mow/' + machine.slug + '/', [machine.name, 'Incursion MoW']);
   names.set('/', ['Home', 'Tacticus Terminus Maximus']);
   names.set('/beginner-guide/', ['Your first 7 days', 'New player beginner guide']);
+  names.set(skillAcademy.href, [
+    skillAcademy.title,
+    'New players practice maps battle tips Bellator Inceptors summons campaign games targeting positioning Overwatch turn order',
+  ]);
   names.set('/hre/', ['Hero Release Events', 'HRE Daras Carrow missions archive']);
   names.set('/hre/reszan/', ['Reszan HRE Missions', 'Know No Fear Oaths Battle Pass dailies Blue Star Moradus']);
   names.set('/news/game-update-1-45/', ['Game Update 1.45', 'Grotmas Stikkbombs Crusade Baldr calendar support buffs']);
@@ -32,6 +37,7 @@ export function GET() {
   const paths = sitePaths();
   const common = [
     '/beginner-guide/',
+    skillAcademy.href,
     '/heroes/',
     '/heroes/top-10/',
     '/guild-raid/',

@@ -22,23 +22,19 @@ export function connect(root: HTMLElement) {
   let runNumber = 1;
   let runs = maps.map((map) => exerciseRun(map.key, runNumber, false));
   const stageLink = get<HTMLAnchorElement>('tip-stage');
+  const academyLink = get<HTMLAnchorElement>('academy-link');
+  const mapIndex = get('index');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let index = 0,
     mirrored = false,
     timer: number | undefined;
   let lesson: Lesson, board: ReturnType<typeof buildBoard>, answer: Choice | undefined;
 
-  // The fixed prompt can cover the link below Bellator on a phone.
-  // Keep its labelled control available and leave its timing to the widget.
-  const dock = document.querySelector<HTMLElement>('.floating-widgets');
-  if (dock && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      dock.toggleAttribute('data-near-practice', entry.isIntersecting);
-    }).observe(root);
-  }
-
   // Measure the real bottom obstruction, including when the player enlarges text.
   // Only move a clipped view, and never move focus away from a tapped answer.
+  function topInset() {
+    return parseFloat(getComputedStyle(root).getPropertyValue('--practice-inset')) || 0;
+  }
   function availableHeight() {
     const reminder = document.querySelector('[data-referral-reminder]')?.getBoundingClientRect();
     return Math.min(innerHeight, reminder?.height ? reminder.top : innerHeight) - 10;
@@ -46,7 +42,7 @@ export function connect(root: HTMLElement) {
   function keepVisible(el: HTMLElement, ...extras: HTMLElement[]) {
     const r = el.getBoundingClientRect();
     const bottom = availableHeight();
-    const top = 8;
+    const top = 8 + topInset();
     let start = r.top,
       end = r.bottom;
     for (const extra of extras) {
@@ -68,7 +64,7 @@ export function connect(root: HTMLElement) {
       b.setAttribute('aria-label', `Map ${i + 1}. ${maps[i].ability}.${solved ? ' Solved.' : ''}`);
     });
     root.dataset.solved = String(progress[index].solved);
-    get('index').textContent = String(index + 1);
+    if (mapIndex) mapIndex.textContent = String(index + 1);
     next.hidden = !progress[index].solved;
     next.textContent =
       index < maps.length - 1
@@ -170,7 +166,8 @@ export function connect(root: HTMLElement) {
         if (link) candidates.push(link);
         if (!steps.hidden) candidates.push(get('caption'), frames);
         candidates.sort((a, b) => b.getBoundingClientRect().bottom - a.getBoundingClientRect().bottom);
-        const fit = candidates.find((el) => el.getBoundingClientRect().bottom - box.top <= floor - 8);
+        const span = floor - 8 - topInset();
+        const fit = candidates.find((el) => el.getBoundingClientRect().bottom - box.top <= span);
         if (fit) keepVisible(fit, grid);
         else keepVisible(line, selected);
       } else {
@@ -210,6 +207,7 @@ export function connect(root: HTMLElement) {
     // A replay reflects every coordinate together and changes which letter wins.
     lesson = mirrored ? { ...original, choices: [...choices.slice(1), choices[0]] } : original;
     root.dataset.map = lesson.key;
+    if (academyLink) academyLink.hash = lesson.key;
     root.dataset.sequence = String(lesson.choices.some((c) => c.frames.length > 1));
     get('ability').textContent = lesson.ability;
     get('when').textContent = lesson.when;
@@ -226,9 +224,9 @@ export function connect(root: HTMLElement) {
         'restore',
       );
     if (moveFocus) {
-      const heading = beginner ? document.getElementById('btitle')! : get('question');
+      const heading = get('question') ?? document.getElementById('btitle')!;
       heading.focus({ preventScroll: true });
-      const y = (beginner ? heading : root).getBoundingClientRect().top;
+      const y = (beginner && academyLink ? heading : root).getBoundingClientRect().top - topInset();
       if (y < 0 || y > 90) window.scrollBy({ top: y - 12, behavior: 'instant' });
     }
   }
@@ -310,10 +308,12 @@ export function connect(root: HTMLElement) {
     }
   });
   root.querySelectorAll<HTMLElement>('[data-interactive]').forEach((el) => (el.hidden = false));
-  const jump = maps.findIndex((l) => l.key === 'shock');
-  const deepLink = jump >= 0 && location.hash === '#bellator-next-turn';
-  start(deepLink ? jump : 0, false);
-  if (deepLink) root.scrollIntoView({ block: 'start', behavior: 'instant' });
+  // Academy links return to the matching map within the original guide.
+  const follow = location.hash === '#bellator-next-turn';
+  const key = follow ? 'shock' : new URLSearchParams(location.search).get('practice');
+  const jump = academyLink && key ? maps.findIndex((map) => map.key === key) : -1;
+  start(Math.max(0, jump), false);
+  if (follow && jump >= 0) root.scrollIntoView({ block: 'start', behavior: 'instant' });
   new ResizeObserver(() => board.positionFlag()).observe(get('grid'));
   reduced.addEventListener('change', () => {
     if (reduced.matches && answer) showFrame(answer.frames.length - 1);

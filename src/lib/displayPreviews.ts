@@ -4,11 +4,14 @@ import { join } from 'node:path';
 import sharp from 'sharp';
 import retainedPreviews from './displayPreviews.retained.json';
 import { discoveryGraphics } from '../data/graphics';
+import { academyBanner, skillArt } from '../data/skillAcademy';
 import { heroes } from './heroes.mjs';
 
 // Additional display sizes only. Keep each selected source and the original guide intact.
 const profiles = {
   portrait: { widths: [72, 108], quality: 87, sizes: '(max-width: 760px) 31px, 35px' },
+  skill: { widths: [112, 168, 224, 336], quality: 87, sizes: '(max-width: 600px) 108px, 164px' },
+  banner: { widths: [240, 352, 480], quality: 87, sizes: '(max-width: 800px) 176px, 240px' },
   thumbnail: {
     widths: [288],
     quality: 86,
@@ -27,6 +30,8 @@ type Preview = { originalWidth: number; sizes: DisplaySize[] };
 const catalog = new Map<Profile, Set<string>>([
   ['portrait', new Set<string>(heroes.flatMap((h) => (h.portrait?.src ? [h.portrait.src] : [])))],
   ['thumbnail', new Set(discoveryGraphics.map((g) => g.thumbnail))],
+  ['skill', new Set(Object.values(skillArt))],
+  ['banner', new Set(Object.values(academyBanner))],
   [
     'figure',
     new Set(
@@ -82,7 +87,12 @@ function preview(profile: Profile, source: string): Promise<Preview> {
   }
   return cache.get(id)!;
 }
-const url = (size: DisplaySize) => `/design/scaled/${size.key}.webp`;
+function url(size: DisplaySize) {
+  // Astro dev routes generated previews through [key].webp.ts with trailingSlash: 'always'.
+  // Retained public files and the static build serve the .webp file directly.
+  const endpoint = import.meta.env?.DEV && !Object.hasOwn(retainedPreviews, size.key);
+  return `/design/scaled/${size.key}.webp${endpoint ? '/' : ''}`;
+}
 export async function displaySources(profile: Exclude<Profile, 'scene'>, source: string) {
   if (!catalog.get(profile)?.has(source) || !/\.webp$/i.test(source)) return {};
   const { originalWidth, sizes } = await preview(profile, source);

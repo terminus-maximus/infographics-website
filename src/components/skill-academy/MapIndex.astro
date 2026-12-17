@@ -1,0 +1,57 @@
+---
+import { skills } from './catalog';
+---
+<div class="desktop-list">
+  <aside class="library" id="library" aria-label="Map index">
+    <div class="find-head">
+      <div class="find-title">
+        <h2 id="map-heading">Jump to a map</h2>
+        <button id="close-list" type="button" aria-label="Close map index">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg>
+        </button>
+      </div>
+      <div class="map-search" hidden>
+        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+        <input type="search" placeholder="Hero, ability or campaign" aria-label="Find a map by hero, skill, ability or campaign" id="map-search" autocomplete="off" spellcheck="false" />
+        <button type="button" id="clear-find" aria-label="Clear map search" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg>
+        </button>
+      </div>
+      <span class="visually-hidden" role="status" id="found"></span>
+    </div>
+    <nav aria-label="Map shortcuts" id="collection">
+      {skills.map(skill => (
+        <div class="source-group">
+          <a class="source-heading" href={'#skill-' + skill.slug}>
+            {skill.title}
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20"><path d="M10 3v14M4 11l6 6 6-6"/></svg>
+          </a>
+          {skill.maps.map(({lesson, hero, portrait, goal, terms}) => (
+            <a class="map-row" href={'#' + lesson.key} data-search={terms}>
+              <img class="map-portrait" src={portrait} alt="" width="40" height="40" loading="lazy" />
+              <span class="map-copy"><strong>{hero}</strong><span>{goal}</span></span>
+              <span class="map-marker" aria-hidden="true">›</span>
+            </a>
+          ))}
+        </div>
+      ))}
+      <div class="no-rows" hidden>
+        <strong>No maps found</strong>
+        <p>Try Bellator, Overwatch or Cadia.</p>
+        <button type="button">Show all maps</button>
+      </div>
+    </nav>
+    <a href="#skills" class="back-skills"><span aria-hidden="true">↑</span> All skills</a>
+  </aside>
+</div>
+<div class="phone-bar" hidden>
+  <button type="button" id="open-list" aria-controls="map-dialog" aria-haspopup="dialog">
+    <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+    Find a map
+  </button>
+  <a href="#skills" class="back-skills">All skills <span aria-hidden="true">↑</span></a>
+</div>
+<dialog id="map-dialog" aria-labelledby="map-heading"></dialog>
+<script>
+  import './navigation';
+</script>

@@ -2,7 +2,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { guides } from '../src/components/battle-tips/guides.ts';
+import { guides, replayTargets } from '../src/components/battle-tips/guides.ts';
+import { skills } from '../src/components/skill-academy/catalog.ts';
+import { academyBanner, skillAcademy } from '../src/data/skillAcademy.ts';
 import { boardCells, distance, near, area, id } from '../src/components/battle-tips/position.ts';
 import { token } from '../src/components/battle-tips/pieces.ts';
 import { summonLessons } from '../src/components/new-player/summon-challenge.js';
@@ -21,6 +23,51 @@ const reference = JSON.parse(
 ).heroes;
 const info = (key) => reference.find((h) => h.name === key);
 const publicFile = (path) => assert.ok(existsSync(new URL('../public' + path, import.meta.url)), path);
+
+test('Skill Academy lists each original position once, with its own link and source guide', () => {
+  const maps = skills.flatMap(s => s.maps);
+  assert.deepEqual(maps.map(m => m.lesson.key).sort(), all.map(l => l.key).sort());
+  assert.equal(new Set(skills.map(s => s.slug)).size, skills.length);
+  publicFile(skillAcademy.image);
+  Object.values(academyBanner).forEach(publicFile);
+  for (const skill of skills) {
+    publicFile(skill.art);
+    assert.ok(skill.maps.length, skill.title);
+    for (const map of skill.maps) {
+      const key = map.lesson.key;
+      assert.match(key, /^[a-z0-9-]+$/);
+      assert.equal(map.lesson, lesson(key), key + ' must use the original lesson object');
+      assert.ok(map.goal && map.hero && map.portrait, key);
+      publicFile(map.portrait);
+      for (const term of [map.hero, map.origin.name, map.lesson.ability, skill.title]) {
+        assert.ok(map.terms.includes(term), key + ' missing ' + term);
+      }
+      const guide = Object.keys(guides).find(name => guides[name].includes(map.lesson));
+      assert.equal(map.beginner, summonLessons.includes(map.lesson));
+      assert.equal(map.origin.path, guide ? '/campaigns/' + guide + '/' : '/beginner-guide/');
+      const showReplay = guide && (guide !== 'saim-hann-mirror' || ['swap', 'toth-shot'].includes(key));
+      assert.equal(map.replayKey, showReplay ? replayTargets[guide] : undefined, key);
+    }
+  }
+});
+
+test('each Academy face identifies the hero named beside the ability', () => {
+  const names = reference.map(h => [h.name, h.full_name, ...h.aliases]);
+  for (const { lesson, beginner, portrait } of skills.flatMap(s => s.maps)) {
+    const owner = beginner ? 'Bellator' : lesson.ability.split(' · ')[0];
+    const face = portrait.split('/').at(-1).replace(/\.webp$/, '');
+    assert.ok(names.some(n => n.includes(owner) && n.includes(face)), lesson.key + ': ' + face + ' / ' + owner);
+  }
+});
+
+test('related puzzles stay together and each landing board has a distinct name', () => {
+  const group = slug => skills.find(s => s.slug === slug).maps;
+  assert.deepEqual(group('overwatch').map(m => m.lesson.key), ['overwatch', 'nightshroud']);
+  const bellator = group('summons').filter(m => m.hero === 'Bellator');
+  assert.deepEqual(bellator.map(m => m.lesson.key), [...summonLessons.map(l => l.key), 'shock']);
+  assert.equal(new Set(bellator.map(m => m.goal)).size, bellator.length);
+  assert.equal(new Set(bellator.filter(m => m.beginner).map(m => m.origin.context)).size, summonLessons.length);
+});
 
 test('every scored choice gives one immediate sentence of explanation', () => {
   const sentences = new Intl.Segmenter('en', { granularity: 'sentence' });

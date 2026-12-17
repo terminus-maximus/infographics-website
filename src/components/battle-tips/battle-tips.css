@@ -76,6 +76,22 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+.bt a.bt-academy {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px var(--pad);
+  font-size: .9rem;
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 550;
+  background: #1d1c18;
+  border-top: 1px solid var(--edge);
+}
+.bt a.bt-academy:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .bt .bt-heading,
 .bt .bt-ability,
 .bt .bt-progress,

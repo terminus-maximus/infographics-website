@@ -2,13 +2,14 @@
 import { currentGuildRaidSeason } from "../data/guildRaid";
 import { nextGuildRaidSeason } from "../data/nextGuildRaidSeason";
 import { newsArticles } from "../data/news";
+import { skillAcademy } from "../data/skillAcademy";
 const primary = [
   ['Home','/','brand'], ['New players','/beginner-guide/','graphics'],
   ['Heroes','/heroes/','heroes'], ['Guild Raid','/guild-raid/','guild_raid'],
   ['Campaigns','/campaigns/','campaigns'], ['Replay Library','/replay-library/','replay_library'],
 ];
 const groups: [string,string,string,string[][]][] = [
-  ['New players','/beginner-guide/','graphics',[['Your first 7 days','/beginner-guide/'],['Beginner infographic','/beginner-guide/#beginner-infographic'],['Campaign Investments','/elite-campaigns/']]],
+  ['New players','/beginner-guide/','graphics',[['Your first 7 days','/beginner-guide/'],[skillAcademy.title,skillAcademy.href],['Beginner infographic','/beginner-guide/#beginner-infographic'],['Campaign Investments','/elite-campaigns/']]],
   ['Hero Guides','/heroes/','heroes',[['All heroes','/heroes/'],['Monthly Top 10','/heroes/top-10/'],['How scoring works','/heroes/#scoring']]],
   ['Guild Raid','/guild-raid/','guild_raid',[[currentGuildRaidSeason.title,currentGuildRaidSeason.href],[nextGuildRaidSeason.title,nextGuildRaidSeason.href],['Boss Meta Guide','/guild-raid/boss-meta/'],['Replay Library','/replay-library/'],['Season archive','/guild-raid/archive/']]],
   ['Campaign Guides','/campaigns/','campaigns',[['Indomitus','/campaigns/indomitus/'],['Indomitus Mirror','/campaigns/indomitus-mirror/'],['All campaigns','/campaigns/']]],
@@ -56,7 +57,7 @@ const selected = (href:string) => path===href ? 'page' : href!=='/' && path.star
               <summary aria-label={'More in '+name}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg>
               </summary>
-              {items.map(([label,link]) => <a href={link} data-ga4-nav-section={section}>{label}</a>)}
+              {items.map(([label,link]) => <a href={link} data-ga4-nav-section={section} aria-current={link === path ? 'page' : undefined}>{label}</a>)}
             </details>
           </div>)}
         </nav>

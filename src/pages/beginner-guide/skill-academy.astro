@@ -1,0 +1,86 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import BattleTips from '../../components/battle-tips/BattleTips.astro';
+import Symbols from '../../components/battle-tips/Symbols.astro';
+import SummonTiming from '../../components/new-player/SummonTiming.astro';
+import MapIndex from '../../components/skill-academy/MapIndex.astro';
+import { skills } from '../../components/skill-academy/catalog';
+import { academyBanner, skillAcademy } from '../../data/skillAcademy';
+import { displaySources } from '../../lib/displayPreviews';
+import '../../components/new-player/first-week.css';
+import '../../components/skill-academy/academy.css';
+
+const figures = await Promise.all(Object.entries(academyBanner).map(async ([role, src]) => ({
+  role, src, sizes: await displaySources('banner', src),
+})));
+const shortcuts = await Promise.all(skills.map(async skill => ({
+  ...skill, sizes: await displaySources('skill', skill.art),
+})));
+---
+
+<Layout
+  title="Tacticus Skill Academy | Terminus Maximus"
+  description="Practise targeting, Overwatch, positioning, summons and turn order on interactive Tacticus maps. Pick a hero and try a move from any of the eight campaigns."
+  image={skillAcademy.image}
+>
+  <Header />
+  <main class="academy">
+    <Symbols />
+    <section class="academy-cover" aria-labelledby="academy-title">
+      <div class="tm-wrap cover-content">
+        <div class="academy-art" aria-hidden="true">
+          {figures.map(({role, src, sizes}) => (
+            <img class={role} src={src} {...sizes} alt="" loading={role === 'captain' ? 'eager' : 'lazy'} />
+          ))}
+        </div>
+        <div class="intro-copy">
+          <div class="kicker"><a href="/beginner-guide/">New players</a><i aria-hidden="true">/</i> Battle tips</div>
+          <h1 id="academy-title">Skill <span>Academy</span></h1>
+          <p>Pick a skill or scroll through the maps. Play in any order.</p>
+        </div>
+      </div>
+    </section>
+    <noscript><p class="tm-wrap">Turn on JavaScript to play the maps. You can still browse the questions and read the answers.</p></noscript>
+    <nav class="skills tm-wrap" aria-label="Jump to a skill" id="skills" tabindex="-1">
+      {shortcuts.map(skill => (
+        <a href={'#skill-' + skill.slug} class={'shortcut ' + skill.slug}>
+          <img src={skill.art} {...skill.sizes} alt="" />
+          <strong>{skill.title}</strong>
+          <span class="size">{skill.maps.length} maps
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20"><path d="M10 3v14M4 11l6 6 6-6"/></svg>
+          </span>
+        </a>
+      ))}
+    </nav>
+    <div class="shelf-layout tm-wrap">
+      <MapIndex />
+      <div id="play-area" class="play-area" data-practice-area>
+        {skills.map(skill => (
+          <section id={'skill-' + skill.slug} class="skill-section" aria-labelledby={'skill-' + skill.slug + '-heading'}>
+            <h2 class="skill-title" id={'skill-' + skill.slug + '-heading'} tabindex="-1">
+              {skill.title}<span class="divider" aria-hidden="true"></span>
+            </h2>
+            {skill.maps.map(({ lesson, hero, portrait, beginner, origin, replayKey }) => (
+              <article class="map-sheet" id={lesson.key} aria-labelledby={'bt-' + lesson.key + '-question'}>
+                <BattleTips lessons={[lesson]} {beginner} {origin} {replayKey}>
+                  <img slot="portrait" class="hero-portrait" src={portrait} alt="" title={hero}
+                    width="44" height="44" loading="lazy" />
+                </BattleTips>
+                {lesson.key === 'bellator-3' && (
+                  <div class="tm-first timing" id="timing"><SummonTiming /></div>
+                )}
+              </article>
+            ))}
+          </section>
+        ))}
+      </div>
+    </div>
+    <div class="academy-note tm-wrap">
+      <a href="/campaigns/">Explore the Campaign Guides →</a>
+      <a href="#skills">Back to all skills ↑</a>
+    </div>
+  </main>
+  <Footer />
+</Layout>

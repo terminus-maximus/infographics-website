@@ -1,38 +1,53 @@
 ---
 import type { Lesson } from './position';
+import { skillAcademy } from '../../data/skillAcademy';
 import Symbols from './Symbols.astro';
 import './battle-tips.css';
 
-interface Props { lessons: Lesson[]; beginner?: boolean; replayKey?: string }
-const { lessons, beginner = false, replayKey } = Astro.props;
+interface Props {
+  lessons: Lesson[];
+  beginner?: boolean;
+  replayKey?: string;
+  // Academy instances have one independent map and share one Symbols sprite per page.
+  origin?: { name: string; path: string; context?: string };
+}
+const { lessons, beginner = false, replayKey, origin } = Astro.props;
 const first = lessons[0];
-const prefix = beginner ? 'summon' : 'battle';
-const titleId = beginner ? 'btitle' : 'bt-question';
-const sequence = first.key === 'first-screamer';
+const prefix = origin ? 'bt-' + first.key : beginner ? 'summon' : 'battle';
+const titleId = origin ? prefix + '-question' : beginner ? 'btitle' : 'bt-question';
+const sequence = first.key === 'first-screamer' || first.key === 'swap' || first.key === 'toth-shot';
+const guideSection = beginner ? 'practice' : 'battle-tips';
 const [mode, stage] = (replayKey ?? '').split(':');
 ---
 <div class:list={['bt',{'summon-challenge':beginner}]}
-  id={lessons.some(lesson=>lesson.key==='shock')?'bellator-next-turn':undefined}
+  id={!origin && lessons.some(lesson=>lesson.key==='shock')?'bellator-next-turn':undefined}
   data-battle-tips data-beginner={beginner?'true':'false'}>
-  <Symbols />
+  {!origin && <Symbols />}
   <script type="application/json" is:inline data-positions set:html={JSON.stringify(lessons).replaceAll('<','\\u003c')} />
   <div class="bt-heading">
-    <div class="bt-ability">
+    <div class="bt-ability"><slot name="portrait" />
       <img data-ability-icon src={`/images/abilities/${first.icon}.webp`} alt="" width="42" height="42" loading="lazy" />
       <div>
-        <span data-when>{first.when}</span>
+        <span data-when data-context={origin?.context}>{first.when}</span>
         <strong data-ability>{first.ability}</strong>
       </div>
     </div>
-    <div class="bt-progress" role="group" aria-label="Practice maps" data-interactive hidden>
+    {origin ? (
+      <a class="origin" href={`${origin.path}?practice=${first.key}#${guideSection}`}
+        target="_blank" rel="noopener" aria-label={`Open ${origin.name} in a new tab`}>
+        {origin.name}
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"/></svg>
+      </a>
+    ) : <div class="bt-progress" role="group" aria-label="Practice maps" data-interactive hidden>
       <span class="bt-index">Map <span id={prefix+'-index'} data-index>1</span> / {lessons.length}</span>
       {lessons.map((lesson,i)=><button type="button" data-go={i} aria-current={i===0?'step':undefined}
         aria-label={`Map ${i+1}. ${lesson.ability}`} title={lesson.ability}>{i+1}</button>)}
-    </div>
+    </div>}
   </div>
   <div class="bt-body">
     <div class="bt-intro">
-      {!beginner && <h3 id={titleId} tabindex="-1" data-question>{first.question}</h3>}
+      {(!beginner || origin) && <h3 id={titleId} tabindex="-1" data-question
+        aria-label={origin?.context ? `Bellator, ${origin.context}. ${first.question}` : undefined}>{first.question}</h3>}
       <p id={prefix+'-rule'} data-setup>{first.setup}</p>
       <div class="bt-switch" data-switch role="group" aria-label="Formation" hidden>
         <button type="button" data-time="start">Start of turn</button>
@@ -71,19 +86,33 @@ const [mode, stage] = (replayKey ?? '').split(':');
           <p data-caption></p>
         </div>
       </div>
-      {replayKey && <a class="bt-link" data-tip-stage={replayKey} data-pick={sequence ? replayKey : undefined} data-elite={sequence ? "" : undefined} hidden
-        href={`?mode=${mode}&stage=${encodeURIComponent(replayKey)}#${sequence ? 'stage-help' : 'campaign-replays'}`}>
+      {replayKey && <a class="bt-link" data-tip-stage={replayKey} data-pick={sequence && !origin ? replayKey : undefined}
+        data-elite={sequence && !origin ? "" : undefined} hidden
+        target={origin ? '_blank' : undefined} rel={origin ? 'noopener' : undefined}
+        href={`${origin?.path ?? ''}?mode=${mode}&stage=${encodeURIComponent(replayKey)}#${sequence ? 'stage-help' : 'campaign-replays'}`}>
         {sequence ? `See Caoryn’s Elite ${stage} swap` : `See ${mode === 'normal' ? 'Normal' : 'Elite'} ${stage} replays`} →
       </a>}
-      {beginner && <a class="bt-link" data-follow hidden aria-label="Bellator’s next turn in Indomitus" href="/campaigns/indomitus/#bellator-next-turn">Bellator’s next turn →</a>}
+      {beginner && !origin && <a class="bt-link" data-follow hidden aria-label="Bellator’s next turn in Indomitus" href="/campaigns/indomitus/#bellator-next-turn">Bellator’s next turn →</a>}
     </div>
   </div>
   <div class="bt-sr" role="status" aria-live="polite" aria-atomic="true" data-status></div>
+  {!origin && <a class="bt-academy" data-academy-link href={skillAcademy.href + '#' + first.key}>
+    More practice in Skill Academy →
+  </a>}
   <noscript>
     <p>{first.choices.find(c=>c.correct)?.reason} Enable JavaScript to try the practice maps.</p>
   </noscript>
 </div>
 <script>
   import { connect } from './play';
-  document.querySelectorAll<HTMLElement>('[data-battle-tips]').forEach(connect);
+  const boards = document.querySelectorAll<HTMLElement>('[data-battle-tips]');
+  boards.forEach(connect);
+  // Use a single observer for the collection so one board exiting cannot undo another's entry.
+  const practice = document.querySelector('[data-practice-area]') ?? boards[0];
+  const dock = document.querySelector('.floating-widgets');
+  if (practice && dock && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      dock.toggleAttribute('data-near-practice', entry.isIntersecting);
+    }).observe(practice);
+  }
 </script>
