@@ -1,4 +1,6 @@
 ---
+import type { Graphic } from "../data/graphics";
+import { imageDimensions } from "../lib/imageMetadata";
 import GuideByline from './GuideByline.astro';
 import RequiredHeroIcons from "./campaign/RequiredHeroIcons.astro";
 import RelatedDiscussions from "./RelatedDiscussions.astro";
@@ -14,8 +16,14 @@ interface Props {
 
 const pathname = Astro.props.pathname || Astro.url.pathname;
 const { showMoreToExplore = true } = Astro.props;
-const relatedGuides = getRelatedGuides(pathname);
-const moreToExplore = showMoreToExplore ? getMoreToExploreCandidates(pathname, relatedGuides) : [];
+const withPreviewSize = async (graphic: Graphic) => ({
+  ...graphic,
+  previewSize: await imageDimensions(graphic.recommendationImage),
+});
+const relatedGuides = await Promise.all(getRelatedGuides(pathname).map(withPreviewSize));
+const moreToExplore = showMoreToExplore
+  ? await Promise.all(getMoreToExploreCandidates(pathname, relatedGuides).map(withPreviewSize))
+  : [];
 const moreToExploreCount = relatedGuides.length ? 3 : 6;
 ---
 
@@ -29,7 +37,13 @@ const moreToExploreCount = relatedGuides.length ? 3 : 6;
       {relatedGuides.map((graphic) => (
         <a class="recommendation-card" href={graphic.href} data-recommendation-route={graphic.href}>
           <div class="recommendation-image-wrap">
-            <img src={graphic.recommendationImage} alt={`${graphic.title} preview`} loading="lazy" />
+            <img
+              src={graphic.recommendationImage}
+              width={graphic.previewSize.width}
+              height={graphic.previewSize.height}
+              alt={`${graphic.title} preview`}
+              loading="lazy"
+            />
           </div>
           <h3>{graphic.title}</h3>
           {graphic.requiredHeroes?.length ? (
@@ -60,7 +74,13 @@ const moreToExploreCount = relatedGuides.length ? 3 : 6;
           hidden
         >
           <div class="recommendation-image-wrap">
-            <img src={graphic.recommendationImage} alt={`${graphic.title} preview`} loading="lazy" />
+            <img
+              src={graphic.recommendationImage}
+              width={graphic.previewSize.width}
+              height={graphic.previewSize.height}
+              alt={`${graphic.title} preview`}
+              loading="lazy"
+            />
           </div>
           <h3>{graphic.title}</h3>
           {graphic.requiredHeroes?.length ? (
@@ -149,18 +169,22 @@ const moreToExploreCount = relatedGuides.length ? 3 : 6;
     background: #121212;
     border: 1px solid #333;
     border-radius: 8px;
-    height: 120px;
     margin-bottom: 1rem;
     overflow: hidden;
-    width: 100%;
   }
 
   .recommendation-image-wrap img {
     display: block;
-    height: 100%;
-    object-fit: contain;
-    object-position: top;
     width: 100%;
+    height: auto;
+  }
+
+  /* Align titles across a row, including when a preview is square. */
+  @media (width > 700px) {
+    .recommendation-image-wrap img {
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+    }
   }
 
   .recommendation-card h3 {
@@ -178,8 +202,7 @@ const moreToExploreCount = relatedGuides.length ? 3 : 6;
 
   @media (max-width: 700px) {
     .recommendation-section { padding: 1rem; }
-    .recommendation-grid { gap: 1rem; grid-template-columns: 1fr; }
+    .recommendation-grid { gap: 1rem; grid-template-columns: minmax(0, 1fr); }
     .recommendation-card { padding: 1rem; }
-    .recommendation-image-wrap { height: 110px; }
   }
 </style>

@@ -8,10 +8,59 @@ import {
 
 declare const gtag: (action: string, name: string, data: object) => void;
 
-const menu = document.querySelector<HTMLDetailsElement>('.tm-menu');
+// Let native links handle history and navigation. Keep focus on same-page destinations.
+function followLink(dialog: HTMLDialogElement, link: HTMLAnchorElement, event: MouseEvent) {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+  dialog.close();
+  if (link.hash && link.pathname === location.pathname && link.search === location.search) {
+    const target = document.getElementById(link.hash.slice(1));
+    if (target)
+      requestAnimationFrame(() => {
+        if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: 'start' });
+      });
+  }
+}
+
+function setupDrawer() {
+  const fallback = document.querySelector<HTMLDetailsElement>('.tm-menu');
+  const icon = fallback?.querySelector('summary svg');
+  const nav = fallback?.querySelector<HTMLElement>('#explore-menu');
+  const trigger = document.querySelector<HTMLButtonElement>('.tm-menu-toggle');
+  const drawer = document.querySelector<HTMLDialogElement>('.tm-drawer');
+  if (!fallback || !icon || !nav || !trigger || !drawer?.showModal) return;
+
+  // Reuse the server-rendered links, including their section IDs and analytics attributes.
+  trigger.append(icon);
+  drawer.append(nav);
+  fallback.remove();
+  trigger.hidden = false;
+  trigger.onclick = () => {
+    trigger.focus({ preventScroll: true });
+    drawer.showModal();
+  };
+  drawer.querySelector('button')!.onclick = () => drawer.close();
+  drawer.onclick = (event) => {
+    if (event.target === drawer && event.clientX < drawer.getBoundingClientRect().left) {
+      drawer.close();
+      return;
+    }
+    const link = event.target instanceof Element && event.target.closest('a');
+    if (link && !event.defaultPrevented) followLink(drawer, link, event);
+  };
+  nav.addEventListener('toggle', (event) => {
+    if (event.target instanceof HTMLDetailsElement && event.target.open) {
+      event.target.closest('.tm-menu-row')?.scrollIntoView({ block: 'nearest' });
+    }
+  }, true);
+}
+
+setupDrawer();
+
 const finder = document.querySelector<HTMLDialogElement>('.tm-finder');
 const openSearch = document.querySelector<HTMLButtonElement>('[data-open-search]');
-if (menu && finder && openSearch) {
+if (finder && openSearch) {
   const field = finder.querySelector('input')!;
   const results = finder.querySelector<HTMLElement>('.tm-results')!;
   const status = finder.querySelector<HTMLElement>('.tm-search-status')!;
@@ -54,11 +103,10 @@ if (menu && finder && openSearch) {
     results.scrollTop = 0;
   }
   async function show() {
-    if (!menu || !finder || finder.open) return;
+    if (!finder || finder.open) return;
     const current = ++request;
     measurement.reset();
     composing = false;
-    menu.open = false;
     field.value = '';
     finder.showModal();
     field.focus();
@@ -114,18 +162,7 @@ if (menu && finder && openSearch) {
     // Flush an immediate selection before Layout's document-level nav_click listener runs.
     const id = measurement.flush();
     if (id) link.dataset.searchStateId = id;
-    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
-    finder.close();
-    if (link.hash && link.pathname === location.pathname && link.search === location.search) {
-      // Native hash navigation keeps history. Move keyboard focus past the closed modal as well.
-      const target = document.getElementById(link.hash.slice(1));
-      if (target)
-        requestAnimationFrame(() => {
-          if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
-          target.focus({ preventScroll: true });
-          target.scrollIntoView({ block: 'start' });
-        });
-    }
+    followLink(finder, link, e);
   });
   finder.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !e.isComposing && !composing) {
@@ -151,10 +188,6 @@ if (menu && finder && openSearch) {
       finder.close();
   };
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && menu.open) {
-      menu.open = false;
-      menu.querySelector('summary')?.focus();
-    }
     if (
       e.key === '/' &&
       !e.metaKey &&
@@ -168,14 +201,6 @@ if (menu && finder && openSearch) {
       e.preventDefault();
       show();
     }
-  });
-  document.addEventListener('click', (e) => {
-    if (e.target instanceof Element && (!menu.contains(e.target) || e.target.closest('a'))) menu.open = false;
-  });
-  menu.addEventListener('focusout', () => {
-    requestAnimationFrame(() => {
-      if (!menu.contains(document.activeElement)) menu.open = false;
-    });
   });
 }
 export {};

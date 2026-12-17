@@ -40,16 +40,22 @@ const selected = (href:string) => path===href ? 'page' : href!=='/' && path.star
       <button class="tm-search" type="button" data-open-search aria-label="Search guides, heroes and bosses" aria-haspopup="dialog" hidden>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 5 5" /></svg><span>Search</span>
       </button>
+      <button type="button" class="tm-menu-toggle" aria-label="Menu" aria-haspopup="dialog" aria-controls="tm-drawer" hidden></button>
       <details class="tm-menu">
         <summary aria-label="Menu" aria-controls="explore-menu">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
         </summary>
         <nav id="explore-menu" aria-label="All sections">
-          <a class="tm-replays" href="/replay-library/" data-ga4-nav-section="replay_library">Replay Library</a>
+          <a class="tm-replays" href="/replay-library/" data-ga4-nav-section="replay_library" aria-current={selected('/replay-library/')}>
+            Replay Library
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+          </a>
           {groups.map(([name,href,section,items]) => <div class="tm-menu-row">
-            <a href={href} data-ga4-nav-section={section}>{name}</a>
+            <a href={href} data-ga4-nav-section={section} aria-current={selected(href)}>{name}</a>
             <details name="sections" id={menuId[section]}>
-              <summary aria-label={'More in '+name}><span aria-hidden="true">⌄</span></summary>
+              <summary aria-label={'More in '+name}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg>
+              </summary>
               {items.map(([label,link]) => <a href={link} data-ga4-nav-section={section}>{label}</a>)}
             </details>
           </div>)}
@@ -57,6 +63,14 @@ const selected = (href:string) => path===href ? 'page' : href!=='/' && path.star
       </details>
     </div>
   </div>
+  <dialog id="tm-drawer" class="tm-drawer" aria-labelledby="tm-menu-heading">
+    <div class="tm-drawer-head">
+      <h2 id="tm-menu-heading"><img src="/design/brand.webp" alt="" width="34" height="34" />Menu</h2>
+      <button type="button" aria-label="Close menu" autofocus>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" /></svg>
+      </button>
+    </div>
+  </dialog>
   <dialog class="tm-finder" aria-labelledby="tm-search-heading">
     <div class="tm-tools"><h2 id="tm-search-heading">Find a guide</h2><button type="button" aria-label="Close search" data-close>Close ×</button></div>
     <input type="search" aria-label="Search heroes, guides, bosses and events" placeholder="Hero, boss, guide or event" autocomplete="off" autofocus />
