@@ -94,8 +94,8 @@ def main():
     images = read(local / "data/processed/image-assets.json")
     manifest = read(local / "data/raw/manifest.json")
     aliases = read(local / "data/processed/legacy-aliases.json")["aliases"]
-    if catalog["snapshot"] != images["snapshot"] or catalog["snapshot"]["app_version"] != "1.44.88":
-        raise ValueError("Reviewed 1.44.88 reference snapshot required")
+    if catalog["snapshot"] != images["snapshot"] or catalog["snapshot"]["app_version"] != "1.45.68":
+        raise ValueError("Reviewed 1.45.68 reference snapshot required")
     if any(manifest[key] != catalog["snapshot"][key] for key in ("app_version", "config_full_hash")):
         raise ValueError("Raw asset snapshot differs from catalog")
     warnings.filterwarnings("ignore", message="No valid Unity version found.*")

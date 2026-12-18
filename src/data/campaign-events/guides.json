@@ -3,8 +3,8 @@
   "snapshot": {
     "id": "ce-2026-10-12-e30-safe-bet-placeholders",
     "status": "editorial_pending",
-    "updatedAt": "2026-11-13",
-    "characterBuild": "1.44.88",
+    "updatedAt": "2026-12-18",
+    "characterBuild": "1.45.68",
     "contentHash": null
   },
   "characters": {
@@ -361,6 +361,12 @@
       "name": "Zapspitta",
       "faction": "Orks",
       "portrait": "/images/hero-round/orksWeirdboy.webp"
+    },
+    "templGrimaldus": {
+      "id": "templGrimaldus",
+      "name": "Grimaldus",
+      "faction": "Black Templars",
+      "portrait": "/images/hero-round/templGrimaldus.webp"
     }
   },
   "events": [
@@ -384,8 +390,8 @@
         "necroChronomancer"
       ],
       "objective": "E30 completion with three medals. Earlier-stage medals do not affect this target.",
-      "ruleNote": "Eligibility, deployment limits, rarity caps and rewards are verified against production game data 1.44.88.",
-      "rosterNote": "All eligible supports for the playable factions in character build 1.44.88 are listed. Machines of War are excluded.",
+      "ruleNote": "Eligibility, deployment limits, rarity caps and rewards are verified against production game data 1.45.68.",
+      "rosterNote": "All eligible supports for the playable factions in character build 1.45.68 are listed. Machines of War are excluded.",
       "versionNote": "The featured E30 clear was published 28 May 2026 and explicitly uses the test server. Its A1 team is a recorded reference, not a verified current-live minimum; numerical ability levels are unknown.",
       "requiredHeroes": [
         {
@@ -2118,9 +2124,9 @@
       },
       "rewards": {
         "source": {
-          "gameVersion": "1.44.88",
-          "verifiedAt": "2026-11-13",
-          "configSha256": "64367f2feeafea9c610cad71d2ccc3d9c34e9d0aafa4cc00e3b1efcd76678400",
+          "gameVersion": "1.45.68",
+          "verifiedAt": "2026-12-18",
+          "configSha256": "b1d330134337c13080be767b68c4bbdfe4137cc90c65db958930fb04a601f719",
           "campaignId": "eventCampaign6",
           "preview": false
         },
@@ -2210,8 +2216,8 @@
         "blackObliterator"
       ],
       "objective": "E30 completion with three medals. Earlier-stage medals do not affect this target.",
-      "ruleNote": "Eligibility, deployment limits, rarity caps and rewards are verified against production game data 1.44.88.",
-      "rosterNote": "All eligible supports for the playable factions in character build 1.44.88 are listed. Machines of War are excluded.",
+      "ruleNote": "Eligibility, deployment limits, rarity caps and rewards are verified against production game data 1.45.68.",
+      "rosterNote": "All eligible supports for the playable factions in character build 1.45.68 are listed. Machines of War are excluded.",
       "versionNote": "The featured E30 clear was published 25 March 2026 with a visible Loki QA header. Its D3 core and A1 supporting pair are a recorded reference, not a verified current-live minimum.",
       "requiredHeroes": [
         {
@@ -4709,9 +4715,9 @@
       },
       "rewards": {
         "source": {
-          "gameVersion": "1.44.88",
-          "verifiedAt": "2026-11-13",
-          "configSha256": "64367f2feeafea9c610cad71d2ccc3d9c34e9d0aafa4cc00e3b1efcd76678400",
+          "gameVersion": "1.45.68",
+          "verifiedAt": "2026-12-18",
+          "configSha256": "b1d330134337c13080be767b68c4bbdfe4137cc90c65db958930fb04a601f719",
           "campaignId": "eventCampaign5",
           "preview": false
         },
@@ -4790,15 +4796,16 @@
         "templAggressor",
         "adeptCelestine",
         "templSwordBrother",
+        "templGrimaldus",
         "templHelbrecht",
         "templChampion",
         "adeptMorvenn",
         "templAncient"
       ],
       "objective": "E30 completion with three medals. Earlier-stage medals do not affect this target.",
-      "ruleNote": "Eligibility, deployment limits, rarity caps and rewards are verified against production game data 1.44.88.",
-      "rosterNote": "All eligible supports for the playable factions in character build 1.44.88 are listed. Machines of War are excluded.",
-      "versionNote": "Treat pre-August 2025 footage at E23+ as historical. AdMech E14+ and Tyranids/Tau E13+ were rebalanced with Mythic introduction; the stage rules below use production 1.44.88.",
+      "ruleNote": "Eligibility, deployment limits, rarity caps and rewards are verified against production game data 1.45.68.",
+      "rosterNote": "All eligible supports for the playable factions in character build 1.45.68 are listed. Machines of War are excluded.",
+      "versionNote": "Treat pre-August 2025 footage at E23+ as historical. AdMech E14+ and Tyranids/Tau E13+ were rebalanced with Mythic introduction; the stage rules below use production 1.45.68.",
       "requiredHeroes": [
         {
           "heroId": "adeptRetributor",
@@ -4998,6 +5005,48 @@
         },
         {
           "heroId": "templAggressor",
+          "lowestSeen": {
+            "rank": {
+              "value": null,
+              "status": "unknown",
+              "scope": null,
+              "scopeKind": null,
+              "stageIds": [],
+              "sourceIds": [],
+              "clearIds": [],
+              "note": null
+            },
+            "active": {
+              "value": null,
+              "status": "unknown",
+              "scope": null,
+              "scopeKind": null,
+              "stageIds": [],
+              "sourceIds": [],
+              "clearIds": [],
+              "note": null
+            },
+            "passive": {
+              "value": null,
+              "status": "unknown",
+              "scope": null,
+              "scopeKind": null,
+              "stageIds": [],
+              "sourceIds": [],
+              "clearIds": [],
+              "note": null
+            }
+          },
+          "safeBetScenarios": [],
+          "tier": "C",
+          "basis": "editorial",
+          "provisional": false,
+          "rationale": "No qualifying clear in the current evidence.",
+          "sourceIds": [],
+          "tierRecordIds": []
+        },
+        {
+          "heroId": "templGrimaldus",
           "lowestSeen": {
             "rank": {
               "value": null,
@@ -7580,9 +7629,9 @@
       },
       "rewards": {
         "source": {
-          "gameVersion": "1.44.88",
-          "verifiedAt": "2026-11-13",
-          "configSha256": "64367f2feeafea9c610cad71d2ccc3d9c34e9d0aafa4cc00e3b1efcd76678400",
+          "gameVersion": "1.45.68",
+          "verifiedAt": "2026-12-18",
+          "configSha256": "b1d330134337c13080be767b68c4bbdfe4137cc90c65db958930fb04a601f719",
           "campaignId": "eventCampaign4",
           "preview": false
         },
@@ -7668,9 +7717,9 @@
         "worldTerminator"
       ],
       "objective": "E30 completion with three medals. Earlier-stage medals do not affect this target.",
-      "ruleNote": "Eligibility, deployment limits, rarity caps and rewards are verified against production game data 1.44.88.",
-      "rosterNote": "All eligible supports for the playable factions in character build 1.44.88 are listed. Machines of War are excluded.",
-      "versionNote": "Treat pre-August 2025 footage at E23+ as historical. AdMech E14+ and Tyranids/Tau E13+ were rebalanced with Mythic introduction; the stage rules below use production 1.44.88.",
+      "ruleNote": "Eligibility, deployment limits, rarity caps and rewards are verified against production game data 1.45.68.",
+      "rosterNote": "All eligible supports for the playable factions in character build 1.45.68 are listed. Machines of War are excluded.",
+      "versionNote": "Treat pre-August 2025 footage at E23+ as historical. AdMech E14+ and Tyranids/Tau E13+ were rebalanced with Mythic introduction; the stage rules below use production 1.45.68.",
       "requiredHeroes": [
         {
           "heroId": "deathBlightlord",
@@ -10395,9 +10444,9 @@
       },
       "rewards": {
         "source": {
-          "gameVersion": "1.44.88",
-          "verifiedAt": "2026-11-13",
-          "configSha256": "64367f2feeafea9c610cad71d2ccc3d9c34e9d0aafa4cc00e3b1efcd76678400",
+          "gameVersion": "1.45.68",
+          "verifiedAt": "2026-12-18",
+          "configSha256": "b1d330134337c13080be767b68c4bbdfe4137cc90c65db958930fb04a601f719",
           "campaignId": "eventCampaign1",
           "preview": false
         },
@@ -10484,9 +10533,9 @@
         "ultraTigurius"
       ],
       "objective": "E30 completion with three medals. Earlier-stage medals do not affect this target.",
-      "ruleNote": "Eligibility, deployment limits, rarity caps and rewards are verified against production game data 1.44.88.",
-      "rosterNote": "All eligible supports for the playable factions in character build 1.44.88 are listed. Machines of War are excluded.",
-      "versionNote": "Treat pre-August 2025 footage at E23+ as historical. AdMech E14+ and Tyranids/Tau E13+ were rebalanced with Mythic introduction; the stage rules below use production 1.44.88.",
+      "ruleNote": "Eligibility, deployment limits, rarity caps and rewards are verified against production game data 1.45.68.",
+      "rosterNote": "All eligible supports for the playable factions in character build 1.45.68 are listed. Machines of War are excluded.",
+      "versionNote": "Treat pre-August 2025 footage at E23+ as historical. AdMech E14+ and Tyranids/Tau E13+ were rebalanced with Mythic introduction; the stage rules below use production 1.45.68.",
       "requiredHeroes": [
         {
           "heroId": "ultraInceptorSgt",
@@ -12964,9 +13013,9 @@
       },
       "rewards": {
         "source": {
-          "gameVersion": "1.44.88",
-          "verifiedAt": "2026-11-13",
-          "configSha256": "64367f2feeafea9c610cad71d2ccc3d9c34e9d0aafa4cc00e3b1efcd76678400",
+          "gameVersion": "1.45.68",
+          "verifiedAt": "2026-12-18",
+          "configSha256": "b1d330134337c13080be767b68c4bbdfe4137cc90c65db958930fb04a601f719",
           "campaignId": "eventCampaign2",
           "preview": false
         },
@@ -13057,9 +13106,9 @@
         "tyranWingedPrime"
       ],
       "objective": "E30 completion with three medals. Earlier-stage medals do not affect this target.",
-      "ruleNote": "Eligibility, deployment limits, rarity caps and rewards are verified against production game data 1.44.88.",
-      "rosterNote": "All eligible supports for the playable factions in character build 1.44.88 are listed. Machines of War are excluded.",
-      "versionNote": "Treat pre-August 2025 footage at E23+ as historical. AdMech E14+ and Tyranids/Tau E13+ were rebalanced with Mythic introduction; the stage rules below use production 1.44.88.",
+      "ruleNote": "Eligibility, deployment limits, rarity caps and rewards are verified against production game data 1.45.68.",
+      "rosterNote": "All eligible supports for the playable factions in character build 1.45.68 are listed. Machines of War are excluded.",
+      "versionNote": "Treat pre-August 2025 footage at E23+ as historical. AdMech E14+ and Tyranids/Tau E13+ were rebalanced with Mythic introduction; the stage rules below use production 1.45.68.",
       "requiredHeroes": [
         {
           "heroId": "genesBiophagus",
@@ -15190,9 +15239,9 @@
       },
       "rewards": {
         "source": {
-          "gameVersion": "1.44.88",
-          "verifiedAt": "2026-11-13",
-          "configSha256": "64367f2feeafea9c610cad71d2ccc3d9c34e9d0aafa4cc00e3b1efcd76678400",
+          "gameVersion": "1.45.68",
+          "verifiedAt": "2026-12-18",
+          "configSha256": "b1d330134337c13080be767b68c4bbdfe4137cc90c65db958930fb04a601f719",
           "campaignId": "eventCampaign3",
           "preview": false
         },
@@ -15277,8 +15326,8 @@
         "orksBigMek"
       ],
       "objective": "Plan for three medals on Extremis 30; no qualifying clear is recorded yet.",
-      "ruleNote": "Eligibility, deployment limits, rarity caps and rewards are verified against production game data 1.44.88. Lowest Seen remains unknown until clear evidence is available.",
-      "rosterNote": "All eligible supports for the playable factions in character build 1.44.88 are listed. Machines of War are excluded.",
+      "ruleNote": "Eligibility, deployment limits, rarity caps and rewards are verified against production game data 1.45.68. Lowest Seen remains unknown until clear evidence is available.",
+      "rosterNote": "All eligible supports for the playable factions in character build 1.45.68 are listed. Machines of War are excluded.",
       "versionNote": "Armageddon is the in-game campaign name. Blood Angels identifies the reward faction; the campaign includes mixed Imperial enemies.",
       "requiredHeroes": [
         {
@@ -15823,9 +15872,9 @@
       "infographic": null,
       "rewards": {
         "source": {
-          "gameVersion": "1.44.88",
-          "verifiedAt": "2026-11-13",
-          "configSha256": "64367f2feeafea9c610cad71d2ccc3d9c34e9d0aafa4cc00e3b1efcd76678400",
+          "gameVersion": "1.45.68",
+          "verifiedAt": "2026-12-18",
+          "configSha256": "b1d330134337c13080be767b68c4bbdfe4137cc90c65db958930fb04a601f719",
           "campaignId": "eventCampaign7",
           "preview": false
         },

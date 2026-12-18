@@ -1,5 +1,5 @@
 {
-  "characterBuild": "1.44.88",
+  "characterBuild": "1.45.68",
   "tracks": [
     {
       "id": "alpha",
@@ -762,6 +762,19 @@
       }
     },
     {
+      "id": "templGrimaldus",
+      "name": "Grimaldus",
+      "faction": "Black Templars",
+      "portrait": "/images/lre/portraits/templGrimaldus.png",
+      "eligibility": {
+        "alpha": [
+          "alpha_3"
+        ],
+        "beta": null,
+        "gamma": []
+      }
+    },
+    {
       "id": "orksWarboss",
       "name": "Gulgortz",
       "faction": "Orks",
@@ -1306,6 +1319,19 @@
       }
     },
     {
+      "id": "astarTerminator",
+      "name": "Obael",
+      "faction": "Adeptus Astartes",
+      "portrait": "/images/lre/portraits/astarTerminator.png",
+      "eligibility": {
+        "alpha": [],
+        "beta": null,
+        "gamma": [
+          "gamma_1"
+        ]
+      }
+    },
+    {
       "id": "tyranParasite",
       "name": "Parasite of Mortrex",
       "faction": "Tyranids",
@@ -1386,6 +1412,21 @@
           "gamma_0",
           "gamma_2",
           "gamma_4"
+        ]
+      }
+    },
+    {
+      "id": "astarLibrarian",
+      "name": "Reszan",
+      "faction": "Adeptus Astartes",
+      "portrait": "/images/lre/portraits/astarLibrarian.png",
+      "eligibility": {
+        "alpha": [
+          "alpha_2"
+        ],
+        "beta": null,
+        "gamma": [
+          "gamma_0"
         ]
       }
     },

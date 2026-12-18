@@ -175,6 +175,6 @@ export const zkarGuide: IncursionGuide = {
       },
     ],
     references: [...xenosMechanics, { label: "Z’Kar", url: "https://tacticus.wiki.gg/wiki/Z%27Kar" }, { label: "Fire & other hex effects", url: "https://tacticus.wiki.gg/wiki/Hex_Effect" }],
-    limitations: "Research checked October 26, 2026. Footage spans December 2025–October 2026; updates may change damage thresholds and enemy behaviour. Stage notes combine reviewed footage, transcripts, and current mechanics. No source establishes a cheapest team, universal rank threshold, or guaranteed opening. Shard rewards use production 1.44.88; rank limits use the live rarity rules and the guide’s Adamantine II display ceiling.",
+    limitations: "Research checked October 26, 2026. Footage spans December 2025–October 2026; updates may change damage thresholds and enemy behaviour. Stage notes combine reviewed footage, transcripts, and current mechanics. No source establishes a cheapest team, universal rank threshold, or guaranteed opening. Shard rewards use production 1.45.68; rank limits use the live rarity rules and the guide’s Adamantine II display ceiling.",
   },
 };

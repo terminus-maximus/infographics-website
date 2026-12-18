@@ -1,7 +1,8 @@
 ---
 import heroData from '../../data/news/update145-heroes.json';
-import reszan from '../../data/updates/reszan-reference.json' with { type: 'json' };
-import grimaldus from '../../data/updates/grimaldus-reference.json' with { type: 'json' };
+import reference from '../../data/heroes/reference.json';
+const reszan = reference.heroes.find(hero => hero.unit_id === 'astarLibrarian')!;
+const grimaldus = reference.heroes.find(hero => hero.unit_id === 'templGrimaldus')!;
 import { abilityDescription, traitDescription } from '../../lib/hero-reference.mjs';
 import UpdateDate from './UpdateDate.astro';
 import IconValue from './IconValue.astro';

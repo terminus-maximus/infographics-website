@@ -103,7 +103,7 @@ export const boudicariGuide: IncursionGuide = {
   tierRewards: incursionTierRewards("custoDreadnought"),
   relatedGuides: chaosRelated.filter(link => !link.url.includes("/boudicari/")),
   research: {
-    summary: "This is a preparation guide for an unreleased Incursion. The team ideas come from Biovore and Reanimator, matched against Boudicari’s Chaos eligibility, enemies, slot limits and power-ups in production 1.44.88.",
+    summary: "This is a preparation guide for an unreleased Incursion. The team ideas come from Biovore and Reanimator, matched against Boudicari’s Chaos eligibility, enemies, slot limits and power-ups in production 1.45.68.",
     findings: [
       "The available game data establishes Chaos eligibility, deployment limits and the reward table.",
       "Sentinel retaliation is a reason to try ranged attacks and protect your characters. Atlacoya is a reason to keep non-psychic damage ready.",
@@ -115,6 +115,6 @@ export const boudicariGuide: IncursionGuide = {
       { label: "Reanimator’s reviewed summon teams", url: "/incursion-mow/reanimator/#research" },
       { label: "1.44 release announcement · December 7 Incursion", url: "https://www.reddit.com/r/WH40KTacticus/comments/1xs4kz7/patch_144_notes/" },
     ],
-    limitations: "Prepared November 29, 2026 for the announced December 7 event. Rules and rewards use production 1.44.88 data verified November 13; they still need checking at launch. Teams, openings and minimum builds remain untested. Revisit these predictions once public gameplay is available.",
+    limitations: "Prepared November 29, 2026 for the announced December 7 event. Rules and rewards use production 1.45.68 data verified December 18; they still need checking at launch. Teams, openings and minimum builds remain untested. Revisit these predictions once public gameplay is available.",
   },
 };

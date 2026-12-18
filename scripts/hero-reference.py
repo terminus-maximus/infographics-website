@@ -132,8 +132,8 @@ def main():
     xref = read(processed / "character-xref.json")
     images = read(processed / "image-assets.json")
     aliases = read(processed / "legacy-aliases.json")["aliases"]
-    if catalog["snapshot"]["app_version"] != "1.44.88":
-        raise ValueError("This importer is reviewed for production build 1.44.88; review a new build explicitly.")
+    if catalog["snapshot"]["app_version"] != "1.45.68":
+        raise ValueError("This importer is reviewed for production build 1.45.68; review a new build explicitly.")
     for name, value in (("identities", xref), ("images", images)):
         if value["snapshot"] != catalog["snapshot"]:
             raise ValueError(f"Reference snapshot disagreement: {name}")

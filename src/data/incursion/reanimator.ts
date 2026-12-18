@@ -155,6 +155,6 @@ export const reanimatorGuide: IncursionGuide = {
       { title: "Melee with Rotbone behind it", text: "A player reports using Abaddon and Maladus with Rotbone behind them, Khârn for cleanup and Lucius as a distraction across Epic through Mythic I. They describe rotating heroes, rather than keeping the same five through every battle.", link: { label: "Read the melee report", url: discussion } },
     ],
     references: chaosReferences,
-    limitations: "Checked November 29, 2026. Rules, deployment limits and rewards use production 1.44.88, verified November 13; the gameplay evidence is older. This revision reviews cpunerd’s two battle-12 replay logs, starting builds, wins, finale screenshot and Discord context. His full collection remains inaccessible. No new full-video review, minimum-cost test or complete Mythic-route review was performed.",
+    limitations: "Checked November 29, 2026. Rules, deployment limits and rewards use production 1.45.68, verified December 18; the gameplay evidence is older. This revision reviews cpunerd’s two battle-12 replay logs, starting builds, wins, finale screenshot and Discord context. His full collection remains inaccessible. No new full-video review, minimum-cost test or complete Mythic-route review was performed.",
   },
 };

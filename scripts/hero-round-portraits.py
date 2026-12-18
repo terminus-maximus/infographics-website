@@ -55,11 +55,11 @@ def main():
 
     catalog = read(local / "data/processed/catalog.json")
     assets = read(local / "data/processed/image-assets.json")
-    if catalog["snapshot"] != assets["snapshot"] or catalog["snapshot"]["app_version"] != "1.44.88":
-        raise ValueError("Reviewed 1.44.88 snapshot required")
+    if catalog["snapshot"] != assets["snapshot"] or catalog["snapshot"]["app_version"] != "1.45.68":
+        raise ValueError("Reviewed 1.45.68 snapshot required")
     roster = {hero["id"]: hero for hero in catalog["characters"] if hero["kind"] == "character"}
-    if len(roster) != 120:
-        raise ValueError("Canonical production roster differs from reviewed 120 heroes")
+    if len(roster) != 123:
+        raise ValueError("Canonical production roster differs from reviewed 123 heroes")
     existing = defaultdict(lambda: defaultdict(list))
     for file in sorted((SITE / "src/data/lre").glob("*.json")):
         for hero in read(file).get("characters", []):

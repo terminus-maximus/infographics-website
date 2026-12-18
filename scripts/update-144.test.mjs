@@ -13,7 +13,7 @@ const daras = heroes.find(hero => hero.slug === 'daras');
 const boudicari = machines.find(machine => machine.slug === 'boudicari');
 
 test('Daras has five Pending ratings and does not change the frozen scoring release', () => {
-  assert.equal(daras.game_version,'1.44.88');
+  assert.equal(daras.game_version,'1.45.68');
   for (const key of ['final_score','raid','war','horde','popularity','rank']) assert.equal(daras.overall[key],null);
   for (const assessment of Object.values(daras.assessments)) assert.equal(assessment.recommended_score,null);
   assert.equal(daras.overall.guide_bonus,0);
@@ -32,7 +32,7 @@ test('Daras has valid progression, normal attack profiles and independently scal
 });
 
 test('Boudicari keeps the approved two-star rating and scales all three abilities correctly', () => {
-  assert.equal(boudicari.game_version,'1.44.88');
+  assert.equal(boudicari.game_version,'1.45.68');
   assert.equal(boudicari.rating,2);
   assert.equal(boudicari.unlock_with,'Chaos');
   assert.equal(boudicari.invest_in,'Passive');
@@ -57,7 +57,7 @@ test('new portraits and ability icons are hashed WebP assets and public data con
 
 test('Obael uses the later production kit while his projections stay outside the rankings', () => {
   const hero = heroes.find(row => row.unit_id === 'astarTerminator');
-  assert.equal(hero.game_version, '1.44.648');
+  assert.equal(hero.game_version, '1.45.68');
   assert.equal(hero.initial_rarity, 'Rare');
   assert.equal(hero.movement, 2);
   assert.deepEqual(hero.weapons.map(w => [w.damage_type, w.hits, w.range, w.pierce]),
@@ -66,7 +66,7 @@ test('Obael uses the later production kit while his projections stay outside the
   const [active, passive] = hero.abilities;
   assert.match(abilityDescription(active, 'Mythic', 60), /\+392 Damage/);
   assert.match(abilityDescription(passive, 'Rare', 1), /ignore 6 Armour.*range 2.*ignore 11 Armour/s);
-  assert.ok(active.icon.src && passive.icon.src && hero.round_portrait.src && hero.portrait.src);
+  assert.ok(icons.abilities[active.id].src && icons.abilities[passive.id].src && hero.round_portrait.src && hero.portrait.src);
   for (const mode of ['raid', 'war', 'horde']) {
     assert.ok(Number.isFinite(hero.assessments[mode].kit_estimate));
     assert.equal(hero.assessments[mode].recommended_score, null);

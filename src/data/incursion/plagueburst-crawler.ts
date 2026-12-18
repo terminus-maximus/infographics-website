@@ -143,6 +143,6 @@ export const plagueburstCrawlerGuide: IncursionGuide = {
       },
     ],
     references: [...xenosMechanics, { label: "Contagions of Nurgle", url: "https://tacticus.wiki.gg/wiki/Contagions_of_Nurgle" }, { label: "Contamination & other hex effects", url: "https://tacticus.wiki.gg/wiki/Hex_Effect" }, { label: "Plague Marines", url: "https://tacticus.wiki.gg/wiki/Plague_Marine_%28NPC%29" }],
-    limitations: "Research checked October 26, 2026. The reviewed videos are from March 2025; later Mythic claims are written community reports. Positioning and roster-preservation lessons are better supported than current damage breakpoints. No minimum ranks, guaranteed openings, or universal five are established. Shard rewards use production 1.44.88; rank limits use the live rarity rules and the guide’s Adamantine II display ceiling.",
+    limitations: "Research checked October 26, 2026. The reviewed videos are from March 2025; later Mythic claims are written community reports. Positioning and roster-preservation lessons are better supported than current damage breakpoints. No minimum ranks, guaranteed openings, or universal five are established. Shard rewards use production 1.45.68; rank limits use the live rarity rules and the guide’s Adamantine II display ceiling.",
   },
 };

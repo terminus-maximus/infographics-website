@@ -49,7 +49,7 @@ def main():
         raise ValueError("Ratings must be reviewed 1–5 stars or explicitly unrated")
     if sha(SITE / "public" / profiles["rating_source"].lstrip("/")) != profiles["rating_source_sha256"]:
         raise ValueError("Rating infographic changed; visually review profiles and update their approved source hash first.")
-    if catalog["snapshot"]["app_version"] != "1.44.88" or images["snapshot"] != catalog["snapshot"]:
+    if catalog["snapshot"]["app_version"] != "1.45.68" or images["snapshot"] != catalog["snapshot"]:
         raise ValueError("Review changes to the production snapshot before importing.")
     units = {c["id"]: c for c in catalog["characters"] if c["kind"] == "machine_of_war"}
     abilities = {a["id"]: a for a in catalog["abilities"]}

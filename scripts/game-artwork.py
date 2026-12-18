@@ -17,7 +17,7 @@ sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 
 def main():
     manifest = read(LOCAL / 'data/raw/manifest.json')
-    assert manifest['app_version'] == '1.44.88' and manifest['bundle_id'] == 'com.snowprintstudios.tacticus'
+    assert manifest['app_version'] == '1.45.68' and manifest['bundle_id'] == 'com.snowprintstudios.tacticus'
     UnityPy.config.FALLBACK_UNITY_VERSION = manifest['unity_version']
     source = next(s for s in manifest['sources'] if s['role'] == 'asset_references')
     registry_file = Path(source['path'])

@@ -8361,7 +8361,7 @@
         "evidence": [
           {
             "kind": "structured_role",
-            "path": "supportingHeroIds.5"
+            "path": "supportingHeroIds.6"
           }
         ]
       },
@@ -8735,32 +8735,7 @@
         "title": "Guild Raid Boss Meta",
         "url": "/guild-raid/boss-meta/",
         "role": "team",
-        "appearances": [
-          {
-            "label": "Meta on Dorn",
-            "url": "/guild-raid/boss-meta/#dorn-meta-team"
-          },
-          {
-            "label": "Alternate on Dorn",
-            "url": "/guild-raid/boss-meta/#dorn-alternate-team"
-          },
-          {
-            "label": "Meta on Ghaz",
-            "url": "/guild-raid/boss-meta/#ghaz-meta-team"
-          },
-          {
-            "label": "Alternate on Hive Tyrant",
-            "url": "/guild-raid/boss-meta/#hive-tyrant-alternate-team"
-          },
-          {
-            "label": "Alternate on Screamer",
-            "url": "/guild-raid/boss-meta/#screamer-alternate-team"
-          },
-          {
-            "label": "Alternate on Tervigon",
-            "url": "/guild-raid/boss-meta/#tervigon-alternate-team"
-          }
-        ],
+        "status": "current",
         "evidence": [
           {
             "kind": "published_team",
@@ -8787,7 +8762,32 @@
             "path": "src/data/BossMeta_TeamSummary.json[23].hero_4"
           }
         ],
-        "status": "current"
+        "appearances": [
+          {
+            "label": "Meta on Dorn",
+            "url": "/guild-raid/boss-meta/#dorn-meta-team"
+          },
+          {
+            "label": "Alternate on Dorn",
+            "url": "/guild-raid/boss-meta/#dorn-alternate-team"
+          },
+          {
+            "label": "Meta on Ghaz",
+            "url": "/guild-raid/boss-meta/#ghaz-meta-team"
+          },
+          {
+            "label": "Alternate on Hive Tyrant",
+            "url": "/guild-raid/boss-meta/#hive-tyrant-alternate-team"
+          },
+          {
+            "label": "Alternate on Screamer",
+            "url": "/guild-raid/boss-meta/#screamer-alternate-team"
+          },
+          {
+            "label": "Alternate on Tervigon",
+            "url": "/guild-raid/boss-meta/#tervigon-alternate-team"
+          }
+        ]
       }
     ],
     "admecManipulus": [
@@ -8926,24 +8926,7 @@
         "title": "Guild Raid Boss Meta",
         "url": "/guild-raid/boss-meta/",
         "role": "team",
-        "appearances": [
-          {
-            "label": "Alternate on Ghaz",
-            "url": "/guild-raid/boss-meta/#ghaz-alternate-team"
-          },
-          {
-            "label": "Alternate on Magnus",
-            "url": "/guild-raid/boss-meta/#magnus-alternate-team"
-          },
-          {
-            "label": "Alternate on Mortarion",
-            "url": "/guild-raid/boss-meta/#mortarion-alternate-team"
-          },
-          {
-            "label": "Alternate on Szarekh",
-            "url": "/guild-raid/boss-meta/#szarekh-alternate-team"
-          }
-        ],
+        "status": "current",
         "evidence": [
           {
             "kind": "published_team",
@@ -8962,7 +8945,24 @@
             "path": "src/data/BossMeta_TeamSummary.json[21].hero_3"
           }
         ],
-        "status": "current"
+        "appearances": [
+          {
+            "label": "Alternate on Ghaz",
+            "url": "/guild-raid/boss-meta/#ghaz-alternate-team"
+          },
+          {
+            "label": "Alternate on Magnus",
+            "url": "/guild-raid/boss-meta/#magnus-alternate-team"
+          },
+          {
+            "label": "Alternate on Mortarion",
+            "url": "/guild-raid/boss-meta/#mortarion-alternate-team"
+          },
+          {
+            "label": "Alternate on Szarekh",
+            "url": "/guild-raid/boss-meta/#szarekh-alternate-team"
+          }
+        ]
       },
       {
         "category": "war",
@@ -9479,6 +9479,64 @@
         ]
       }
     ],
+    "astarLibrarian": [
+      {
+        "category": "lre",
+        "slug": "fabius",
+        "title": "Fabius LRE Guide",
+        "url": "/lre/fabius/",
+        "role": "high points combination",
+        "status": "current",
+        "evidence": [
+          {
+            "kind": "high_points_combination",
+            "path": "highPointsCombinations",
+            "combinations": [
+              {
+                "track": "alpha",
+                "requirements": [
+                  "alpha_3",
+                  "alpha_4"
+                ],
+                "points": 90
+              },
+              {
+                "track": "beta",
+                "requirements": [
+                  "beta_1",
+                  "beta_4"
+                ],
+                "points": 90
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "category": "lre",
+        "slug": "farsight",
+        "title": "Farsight LRE Guide",
+        "url": "/lre/farsight/",
+        "role": "high points combination",
+        "status": "current",
+        "evidence": [
+          {
+            "kind": "high_points_combination",
+            "path": "highPointsCombinations",
+            "combinations": [
+              {
+                "track": "gamma",
+                "requirements": [
+                  "gamma_0",
+                  "gamma_2"
+                ],
+                "points": 90
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "astarLysander": [
       {
         "category": "lre",
@@ -9588,6 +9646,32 @@
                   "alpha_3"
                 ],
                 "points": 115
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "astarTerminator": [
+      {
+        "category": "lre",
+        "slug": "farsight",
+        "title": "Farsight LRE Guide",
+        "url": "/lre/farsight/",
+        "role": "high points combination",
+        "status": "current",
+        "evidence": [
+          {
+            "kind": "high_points_combination",
+            "path": "highPointsCombinations",
+            "combinations": [
+              {
+                "track": "gamma",
+                "requirements": [
+                  "gamma_0",
+                  "gamma_2"
+                ],
+                "points": 90
               }
             ]
           }
@@ -12676,52 +12760,7 @@
         "title": "Guild Raid Boss Meta",
         "url": "/guild-raid/boss-meta/",
         "role": "team",
-        "appearances": [
-          {
-            "label": "Meta on Avatar",
-            "url": "/guild-raid/boss-meta/#avatar-meta-team"
-          },
-          {
-            "label": "Meta on Cawl",
-            "url": "/guild-raid/boss-meta/#cawl-meta-team"
-          },
-          {
-            "label": "Meta on Dorn",
-            "url": "/guild-raid/boss-meta/#dorn-meta-team"
-          },
-          {
-            "label": "Meta on Ghaz",
-            "url": "/guild-raid/boss-meta/#ghaz-meta-team"
-          },
-          {
-            "label": "Meta on Hive Tyrant",
-            "url": "/guild-raid/boss-meta/#hive-tyrant-meta-team"
-          },
-          {
-            "label": "Meta on Lion",
-            "url": "/guild-raid/boss-meta/#lion-meta-team"
-          },
-          {
-            "label": "Meta on Magnus",
-            "url": "/guild-raid/boss-meta/#magnus-meta-team"
-          },
-          {
-            "label": "Meta on Mortarion",
-            "url": "/guild-raid/boss-meta/#mortarion-meta-team"
-          },
-          {
-            "label": "Meta on Screamer",
-            "url": "/guild-raid/boss-meta/#screamer-meta-team"
-          },
-          {
-            "label": "Meta on Szarekh",
-            "url": "/guild-raid/boss-meta/#szarekh-meta-team"
-          },
-          {
-            "label": "Meta on Tervigon",
-            "url": "/guild-raid/boss-meta/#tervigon-meta-team"
-          }
-        ],
+        "status": "current",
         "evidence": [
           {
             "kind": "published_team",
@@ -12768,7 +12807,52 @@
             "path": "src/data/BossMeta_TeamSummary.json[22].hero_2"
           }
         ],
-        "status": "current"
+        "appearances": [
+          {
+            "label": "Meta on Avatar",
+            "url": "/guild-raid/boss-meta/#avatar-meta-team"
+          },
+          {
+            "label": "Meta on Cawl",
+            "url": "/guild-raid/boss-meta/#cawl-meta-team"
+          },
+          {
+            "label": "Meta on Dorn",
+            "url": "/guild-raid/boss-meta/#dorn-meta-team"
+          },
+          {
+            "label": "Meta on Ghaz",
+            "url": "/guild-raid/boss-meta/#ghaz-meta-team"
+          },
+          {
+            "label": "Meta on Hive Tyrant",
+            "url": "/guild-raid/boss-meta/#hive-tyrant-meta-team"
+          },
+          {
+            "label": "Meta on Lion",
+            "url": "/guild-raid/boss-meta/#lion-meta-team"
+          },
+          {
+            "label": "Meta on Magnus",
+            "url": "/guild-raid/boss-meta/#magnus-meta-team"
+          },
+          {
+            "label": "Meta on Mortarion",
+            "url": "/guild-raid/boss-meta/#mortarion-meta-team"
+          },
+          {
+            "label": "Meta on Screamer",
+            "url": "/guild-raid/boss-meta/#screamer-meta-team"
+          },
+          {
+            "label": "Meta on Szarekh",
+            "url": "/guild-raid/boss-meta/#szarekh-meta-team"
+          },
+          {
+            "label": "Meta on Tervigon",
+            "url": "/guild-raid/boss-meta/#tervigon-meta-team"
+          }
+        ]
       },
       {
         "category": "war",
@@ -13001,60 +13085,7 @@
         "title": "Guild Raid Boss Meta",
         "url": "/guild-raid/boss-meta/",
         "role": "team",
-        "appearances": [
-          {
-            "label": "Meta on Avatar",
-            "url": "/guild-raid/boss-meta/#avatar-meta-team"
-          },
-          {
-            "label": "Meta on Cawl",
-            "url": "/guild-raid/boss-meta/#cawl-meta-team"
-          },
-          {
-            "label": "Meta on Dorn",
-            "url": "/guild-raid/boss-meta/#dorn-meta-team"
-          },
-          {
-            "label": "Alternate on Dorn",
-            "url": "/guild-raid/boss-meta/#dorn-alternate-team"
-          },
-          {
-            "label": "Meta on Ghaz",
-            "url": "/guild-raid/boss-meta/#ghaz-meta-team"
-          },
-          {
-            "label": "Meta on Hive Tyrant",
-            "url": "/guild-raid/boss-meta/#hive-tyrant-meta-team"
-          },
-          {
-            "label": "Meta on Lion",
-            "url": "/guild-raid/boss-meta/#lion-meta-team"
-          },
-          {
-            "label": "Meta on Magnus",
-            "url": "/guild-raid/boss-meta/#magnus-meta-team"
-          },
-          {
-            "label": "Meta on Mortarion",
-            "url": "/guild-raid/boss-meta/#mortarion-meta-team"
-          },
-          {
-            "label": "Alternate on Riptide",
-            "url": "/guild-raid/boss-meta/#riptide-alternate-team"
-          },
-          {
-            "label": "Meta on Screamer",
-            "url": "/guild-raid/boss-meta/#screamer-meta-team"
-          },
-          {
-            "label": "Meta on Szarekh",
-            "url": "/guild-raid/boss-meta/#szarekh-meta-team"
-          },
-          {
-            "label": "Meta on Tervigon",
-            "url": "/guild-raid/boss-meta/#tervigon-meta-team"
-          }
-        ],
+        "status": "current",
         "evidence": [
           {
             "kind": "published_team",
@@ -13109,7 +13140,60 @@
             "path": "src/data/BossMeta_TeamSummary.json[22].hero_3"
           }
         ],
-        "status": "current"
+        "appearances": [
+          {
+            "label": "Meta on Avatar",
+            "url": "/guild-raid/boss-meta/#avatar-meta-team"
+          },
+          {
+            "label": "Meta on Cawl",
+            "url": "/guild-raid/boss-meta/#cawl-meta-team"
+          },
+          {
+            "label": "Meta on Dorn",
+            "url": "/guild-raid/boss-meta/#dorn-meta-team"
+          },
+          {
+            "label": "Alternate on Dorn",
+            "url": "/guild-raid/boss-meta/#dorn-alternate-team"
+          },
+          {
+            "label": "Meta on Ghaz",
+            "url": "/guild-raid/boss-meta/#ghaz-meta-team"
+          },
+          {
+            "label": "Meta on Hive Tyrant",
+            "url": "/guild-raid/boss-meta/#hive-tyrant-meta-team"
+          },
+          {
+            "label": "Meta on Lion",
+            "url": "/guild-raid/boss-meta/#lion-meta-team"
+          },
+          {
+            "label": "Meta on Magnus",
+            "url": "/guild-raid/boss-meta/#magnus-meta-team"
+          },
+          {
+            "label": "Meta on Mortarion",
+            "url": "/guild-raid/boss-meta/#mortarion-meta-team"
+          },
+          {
+            "label": "Alternate on Riptide",
+            "url": "/guild-raid/boss-meta/#riptide-alternate-team"
+          },
+          {
+            "label": "Meta on Screamer",
+            "url": "/guild-raid/boss-meta/#screamer-meta-team"
+          },
+          {
+            "label": "Meta on Szarekh",
+            "url": "/guild-raid/boss-meta/#szarekh-meta-team"
+          },
+          {
+            "label": "Meta on Tervigon",
+            "url": "/guild-raid/boss-meta/#tervigon-meta-team"
+          }
+        ]
       },
       {
         "category": "war",
@@ -13260,28 +13344,7 @@
         "title": "Guild Raid Boss Meta",
         "url": "/guild-raid/boss-meta/",
         "role": "team",
-        "appearances": [
-          {
-            "label": "Meta on Avatar",
-            "url": "/guild-raid/boss-meta/#avatar-meta-team"
-          },
-          {
-            "label": "Meta on Ghaz",
-            "url": "/guild-raid/boss-meta/#ghaz-meta-team"
-          },
-          {
-            "label": "Meta on Lion",
-            "url": "/guild-raid/boss-meta/#lion-meta-team"
-          },
-          {
-            "label": "Meta on Screamer",
-            "url": "/guild-raid/boss-meta/#screamer-meta-team"
-          },
-          {
-            "label": "Meta on Szarekh",
-            "url": "/guild-raid/boss-meta/#szarekh-meta-team"
-          }
-        ],
+        "status": "current",
         "evidence": [
           {
             "kind": "published_team",
@@ -13304,7 +13367,28 @@
             "path": "src/data/BossMeta_TeamSummary.json[20].hero_5"
           }
         ],
-        "status": "current"
+        "appearances": [
+          {
+            "label": "Meta on Avatar",
+            "url": "/guild-raid/boss-meta/#avatar-meta-team"
+          },
+          {
+            "label": "Meta on Ghaz",
+            "url": "/guild-raid/boss-meta/#ghaz-meta-team"
+          },
+          {
+            "label": "Meta on Lion",
+            "url": "/guild-raid/boss-meta/#lion-meta-team"
+          },
+          {
+            "label": "Meta on Screamer",
+            "url": "/guild-raid/boss-meta/#screamer-meta-team"
+          },
+          {
+            "label": "Meta on Szarekh",
+            "url": "/guild-raid/boss-meta/#szarekh-meta-team"
+          }
+        ]
       }
     ],
     "darkaAsmodai": [
@@ -15403,20 +15487,7 @@
         "title": "Guild Raid Boss Meta",
         "url": "/guild-raid/boss-meta/",
         "role": "team",
-        "appearances": [
-          {
-            "label": "Alternate on Ghaz",
-            "url": "/guild-raid/boss-meta/#ghaz-alternate-team"
-          },
-          {
-            "label": "Alternate on Magnus",
-            "url": "/guild-raid/boss-meta/#magnus-alternate-team"
-          },
-          {
-            "label": "Alternate on Szarekh",
-            "url": "/guild-raid/boss-meta/#szarekh-alternate-team"
-          }
-        ],
+        "status": "current",
         "evidence": [
           {
             "kind": "published_team",
@@ -15431,7 +15502,20 @@
             "path": "src/data/BossMeta_TeamSummary.json[21].hero_5"
           }
         ],
-        "status": "current"
+        "appearances": [
+          {
+            "label": "Alternate on Ghaz",
+            "url": "/guild-raid/boss-meta/#ghaz-alternate-team"
+          },
+          {
+            "label": "Alternate on Magnus",
+            "url": "/guild-raid/boss-meta/#magnus-alternate-team"
+          },
+          {
+            "label": "Alternate on Szarekh",
+            "url": "/guild-raid/boss-meta/#szarekh-alternate-team"
+          }
+        ]
       }
     ],
     "eldarMauganRa": [
@@ -15879,48 +15963,7 @@
         "title": "Guild Raid Boss Meta",
         "url": "/guild-raid/boss-meta/",
         "role": "team",
-        "appearances": [
-          {
-            "label": "Meta on Avatar",
-            "url": "/guild-raid/boss-meta/#avatar-meta-team"
-          },
-          {
-            "label": "Meta on Cawl",
-            "url": "/guild-raid/boss-meta/#cawl-meta-team"
-          },
-          {
-            "label": "Meta on Dorn",
-            "url": "/guild-raid/boss-meta/#dorn-meta-team"
-          },
-          {
-            "label": "Meta on Ghaz",
-            "url": "/guild-raid/boss-meta/#ghaz-meta-team"
-          },
-          {
-            "label": "Meta on Hive Tyrant",
-            "url": "/guild-raid/boss-meta/#hive-tyrant-meta-team"
-          },
-          {
-            "label": "Meta on Lion",
-            "url": "/guild-raid/boss-meta/#lion-meta-team"
-          },
-          {
-            "label": "Meta on Mortarion",
-            "url": "/guild-raid/boss-meta/#mortarion-meta-team"
-          },
-          {
-            "label": "Meta on Screamer",
-            "url": "/guild-raid/boss-meta/#screamer-meta-team"
-          },
-          {
-            "label": "Meta on Szarekh",
-            "url": "/guild-raid/boss-meta/#szarekh-meta-team"
-          },
-          {
-            "label": "Meta on Tervigon",
-            "url": "/guild-raid/boss-meta/#tervigon-meta-team"
-          }
-        ],
+        "status": "current",
         "evidence": [
           {
             "kind": "published_team",
@@ -15963,7 +16006,48 @@
             "path": "src/data/BossMeta_TeamSummary.json[22].hero_1"
           }
         ],
-        "status": "current"
+        "appearances": [
+          {
+            "label": "Meta on Avatar",
+            "url": "/guild-raid/boss-meta/#avatar-meta-team"
+          },
+          {
+            "label": "Meta on Cawl",
+            "url": "/guild-raid/boss-meta/#cawl-meta-team"
+          },
+          {
+            "label": "Meta on Dorn",
+            "url": "/guild-raid/boss-meta/#dorn-meta-team"
+          },
+          {
+            "label": "Meta on Ghaz",
+            "url": "/guild-raid/boss-meta/#ghaz-meta-team"
+          },
+          {
+            "label": "Meta on Hive Tyrant",
+            "url": "/guild-raid/boss-meta/#hive-tyrant-meta-team"
+          },
+          {
+            "label": "Meta on Lion",
+            "url": "/guild-raid/boss-meta/#lion-meta-team"
+          },
+          {
+            "label": "Meta on Mortarion",
+            "url": "/guild-raid/boss-meta/#mortarion-meta-team"
+          },
+          {
+            "label": "Meta on Screamer",
+            "url": "/guild-raid/boss-meta/#screamer-meta-team"
+          },
+          {
+            "label": "Meta on Szarekh",
+            "url": "/guild-raid/boss-meta/#szarekh-meta-team"
+          },
+          {
+            "label": "Meta on Tervigon",
+            "url": "/guild-raid/boss-meta/#tervigon-meta-team"
+          }
+        ]
       }
     ],
     "emperFlawlessBlade": [
@@ -20798,20 +20882,7 @@
         "title": "Guild Raid Boss Meta",
         "url": "/guild-raid/boss-meta/",
         "role": "team",
-        "appearances": [
-          {
-            "label": "Alternate on Ghaz",
-            "url": "/guild-raid/boss-meta/#ghaz-alternate-team"
-          },
-          {
-            "label": "Alternate on Magnus",
-            "url": "/guild-raid/boss-meta/#magnus-alternate-team"
-          },
-          {
-            "label": "Alternate on Szarekh",
-            "url": "/guild-raid/boss-meta/#szarekh-alternate-team"
-          }
-        ],
+        "status": "current",
         "evidence": [
           {
             "kind": "published_team",
@@ -20826,7 +20897,20 @@
             "path": "src/data/BossMeta_TeamSummary.json[21].hero_2"
           }
         ],
-        "status": "current"
+        "appearances": [
+          {
+            "label": "Alternate on Ghaz",
+            "url": "/guild-raid/boss-meta/#ghaz-alternate-team"
+          },
+          {
+            "label": "Alternate on Magnus",
+            "url": "/guild-raid/boss-meta/#magnus-alternate-team"
+          },
+          {
+            "label": "Alternate on Szarekh",
+            "url": "/guild-raid/boss-meta/#szarekh-alternate-team"
+          }
+        ]
       },
       {
         "category": "war",
@@ -20972,20 +21056,7 @@
         "title": "Guild Raid Boss Meta",
         "url": "/guild-raid/boss-meta/",
         "role": "team",
-        "appearances": [
-          {
-            "label": "Alternate on Ghaz",
-            "url": "/guild-raid/boss-meta/#ghaz-alternate-team"
-          },
-          {
-            "label": "Alternate on Magnus",
-            "url": "/guild-raid/boss-meta/#magnus-alternate-team"
-          },
-          {
-            "label": "Alternate on Szarekh",
-            "url": "/guild-raid/boss-meta/#szarekh-alternate-team"
-          }
-        ],
+        "status": "current",
         "evidence": [
           {
             "kind": "published_team",
@@ -21000,7 +21071,20 @@
             "path": "src/data/BossMeta_TeamSummary.json[21].hero_4"
           }
         ],
-        "status": "current"
+        "appearances": [
+          {
+            "label": "Alternate on Ghaz",
+            "url": "/guild-raid/boss-meta/#ghaz-alternate-team"
+          },
+          {
+            "label": "Alternate on Magnus",
+            "url": "/guild-raid/boss-meta/#magnus-alternate-team"
+          },
+          {
+            "label": "Alternate on Szarekh",
+            "url": "/guild-raid/boss-meta/#szarekh-alternate-team"
+          }
+        ]
       }
     ],
     "tauFarsight": [
@@ -21147,20 +21231,7 @@
         "title": "Guild Raid Boss Meta",
         "url": "/guild-raid/boss-meta/",
         "role": "team",
-        "appearances": [
-          {
-            "label": "Alternate on Ghaz",
-            "url": "/guild-raid/boss-meta/#ghaz-alternate-team"
-          },
-          {
-            "label": "Alternate on Magnus",
-            "url": "/guild-raid/boss-meta/#magnus-alternate-team"
-          },
-          {
-            "label": "Alternate on Szarekh",
-            "url": "/guild-raid/boss-meta/#szarekh-alternate-team"
-          }
-        ],
+        "status": "current",
         "evidence": [
           {
             "kind": "published_team",
@@ -21175,7 +21246,20 @@
             "path": "src/data/BossMeta_TeamSummary.json[21].hero_1"
           }
         ],
-        "status": "current"
+        "appearances": [
+          {
+            "label": "Alternate on Ghaz",
+            "url": "/guild-raid/boss-meta/#ghaz-alternate-team"
+          },
+          {
+            "label": "Alternate on Magnus",
+            "url": "/guild-raid/boss-meta/#magnus-alternate-team"
+          },
+          {
+            "label": "Alternate on Szarekh",
+            "url": "/guild-raid/boss-meta/#szarekh-alternate-team"
+          }
+        ]
       },
       {
         "category": "war",
@@ -21703,7 +21787,7 @@
         "evidence": [
           {
             "kind": "structured_role",
-            "path": "supportingHeroIds.6"
+            "path": "supportingHeroIds.7"
           }
         ]
       },
@@ -21719,6 +21803,15 @@
             "kind": "high_points_combination",
             "path": "highPointsCombinations",
             "combinations": [
+              {
+                "track": "alpha",
+                "requirements": [
+                  "alpha_0",
+                  "alpha_2",
+                  "alpha_4"
+                ],
+                "points": 220
+              },
               {
                 "track": "alpha",
                 "requirements": [
@@ -21816,7 +21909,7 @@
         "evidence": [
           {
             "kind": "structured_role",
-            "path": "supportingHeroIds.4"
+            "path": "supportingHeroIds.5"
           }
         ]
       },
@@ -21832,6 +21925,15 @@
             "kind": "high_points_combination",
             "path": "highPointsCombinations",
             "combinations": [
+              {
+                "track": "alpha",
+                "requirements": [
+                  "alpha_0",
+                  "alpha_2",
+                  "alpha_4"
+                ],
+                "points": 220
+              },
               {
                 "track": "alpha",
                 "requirements": [
@@ -21918,7 +22020,7 @@
         ]
       }
     ],
-    "templHelbrecht": [
+    "templGrimaldus": [
       {
         "category": "event_campaign",
         "slug": "death-guard",
@@ -21930,6 +22032,95 @@
           {
             "kind": "structured_role",
             "path": "supportingHeroIds.3"
+          }
+        ]
+      },
+      {
+        "category": "lre",
+        "slug": "fabius",
+        "title": "Fabius LRE Guide",
+        "url": "/lre/fabius/",
+        "role": "high points combination",
+        "status": "current",
+        "evidence": [
+          {
+            "kind": "high_points_combination",
+            "path": "highPointsCombinations",
+            "combinations": [
+              {
+                "track": "alpha",
+                "requirements": [
+                  "alpha_0",
+                  "alpha_2",
+                  "alpha_4"
+                ],
+                "points": 220
+              },
+              {
+                "track": "alpha",
+                "requirements": [
+                  "alpha_0",
+                  "alpha_2"
+                ],
+                "points": 190
+              },
+              {
+                "track": "alpha",
+                "requirements": [
+                  "alpha_0",
+                  "alpha_4"
+                ],
+                "points": 130
+              },
+              {
+                "track": "alpha",
+                "requirements": [
+                  "alpha_2",
+                  "alpha_4"
+                ],
+                "points": 120
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "category": "lre",
+        "slug": "lysander",
+        "title": "Lysander LRE Guide",
+        "url": "/lre/lysander/",
+        "role": "high points combination",
+        "status": "current",
+        "evidence": [
+          {
+            "kind": "high_points_combination",
+            "path": "highPointsCombinations",
+            "combinations": [
+              {
+                "track": "gamma",
+                "requirements": [
+                  "gamma_0",
+                  "gamma_2"
+                ],
+                "points": 100
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "templHelbrecht": [
+      {
+        "category": "event_campaign",
+        "slug": "death-guard",
+        "title": "Death Guard Event Campaign",
+        "url": "/campaign-event/death-guard/",
+        "role": "supporting",
+        "status": "current",
+        "evidence": [
+          {
+            "kind": "structured_role",
+            "path": "supportingHeroIds.4"
           }
         ]
       },

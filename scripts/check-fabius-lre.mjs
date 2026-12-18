@@ -14,6 +14,11 @@ const page = read('dist/lre/fabius/index.html');
 
 // Keep the original preview-era fixture as well as the reviewed production refresh.
 const fixtures = {
+  '1.45.68': { characters: 123, pools: [
+    { allowed: 95, counts: [6, 8, 15, 43, 77] },
+    { allowed: 84, counts: [10, 62, 9, 10, 48] },
+    { allowed: 67, counts: [12, 7, 12, 8, 52] },
+  ] },
   '1.44.88': { characters: 120, pools: [
     { allowed: 92, counts: [5, 8, 13, 42, 75] },
     { allowed: 81, counts: [10, 61, 8, 9, 47] },
@@ -37,7 +42,7 @@ assert.equal(new Set(data.characters.map(character => character.id)).size, fixtu
 assert(!/marketing|\/Users\/|file:\/\//i.test(dataText));
 const sources = JSON.parse(read('src/data/lre/sources.json'));
 assert.equal(sources.events.fabius.characterBuild, data.characterBuild);
-if (['1.43.130', '1.44.88'].includes(data.characterBuild)) {
+if (['1.43.130', '1.44.88', '1.45.68'].includes(data.characterBuild)) {
   assert.equal(sources.events.fabius.eventBuild, data.characterBuild);
   assert.equal(sources.events.fabius.eventSource, 'production');
   for (const id of ['lostaBile', 'orksWeirdboy']) assert(data.characters.some(unit => unit.id === id));
@@ -65,7 +70,7 @@ for (const [index, track] of data.tracks.entries()) {
     assert(i === 0 || combinations[i - 1].points >= combo.points);
   }
 }
-assert.deepEqual(eligibleCharacters(data.characters, 'alpha', ['alpha_0', 'alpha_2']).map(character => character.name), ['Helbrecht', 'Jaeger', 'Thoread']);
+assert.deepEqual(eligibleCharacters(data.characters, 'alpha', ['alpha_0', 'alpha_2']).map(character => character.name), ['Grimaldus', 'Helbrecht', 'Jaeger', 'Thoread']);
 assert.deepEqual(eligibleCharacters(data.characters, 'beta', ['beta_0', 'beta_1', 'beta_4']).map(character => character.name), ['Hascule', 'Incisus', 'Tarvakh', 'Trajann']);
 assert(!eligibleCharacters(data.characters, 'alpha').some(character => character.id === 'blackAbaddon'), 'Excluded factions must never appear, even without requirement filters');
 
@@ -76,9 +81,9 @@ let navigationPages = 0;
 for (const path of htmlFiles) {
   const html = read(`dist/${path}`);
   if (/<meta[^>]*http-equiv="refresh"/i.test(html)) continue; // Redirect documents have no navigation.
-  const menu = html.match(/id="lre-menu"[^>]*>([\s\S]*?)<\/div>/)?.[1];
-  assert(menu?.includes('href="/lre/fabius"'), `Missing global navigation in ${path}`);
-  assert.deepEqual([...menu.matchAll(/href="([^"]+)"/g)].map(match => match[1]), lreOrder, `Wrong LRE navigation order in ${path}`);
+  const menu = html.match(/id="lre-menu"[^>]*>([\s\S]*?)<\/details>/)?.[1];
+  assert(menu?.includes('href="/lre/fabius/"'), `Missing global navigation in ${path}`);
+  assert.deepEqual([...menu.matchAll(/href="([^"]+)"/g)].map(match => match[1]), [...lreOrder, '/lre/lucius'].map(route => route + '/'), `Wrong LRE navigation order in ${path}`);
   navigationPages++;
 }
 const home = read('dist/index.html').replace(/<!--[\s\S]*?-->/g, '');

@@ -71,7 +71,7 @@ assert.ok(bloodAngels.requiredHeroes.every(hero => hero.safeBetScenarios[0].prov
 assert.deepEqual(bloodAngels.requiredHeroes.map(hero => [hero.heroId, ...['rank', 'active', 'passive'].map(key => hero.safeBetScenarios[0].investment[key].value)]), [
   ['orksRuntherd', 'D3', 50, 50], ['orksNob', 'D3', 1, 36], ['orksWeirdboy', 'D3', 50, 50],
 ]);
-assert.equal(bloodAngels.rewards.source.gameVersion, '1.44.88');
+assert.equal(bloodAngels.rewards.source.gameVersion, '1.45.68');
 assert.equal(bloodAngels.rewards.source.preview, false);
 assert.deepEqual(bloodAngels.rewards.chestShards, [{ hero: 'Mephiston', initialTotal: 290, repeatQuantity: 10 }]);
 assert.deepEqual(bloodAngels.rewards.equipment.map(item => [item.name, item.stage]), [['Relic Power Fist', '25B'], ['Vitarus', '30']]);

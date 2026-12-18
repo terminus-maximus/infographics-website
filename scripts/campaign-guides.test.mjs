@@ -17,9 +17,9 @@ import {
 const read = (path) =>
   JSON.parse(readFileSync(new URL('../src/data/' + path + '.json', import.meta.url), 'utf8'));
 const data = (name) => read('campaigns/' + name);
-const { campaigns, build, supplement } = data('battles');
+const { campaigns, build, sourceHash } = data('battles');
 const { unavailable, pending } = data('review');
-const heroes = [...read('heroes/reference').heroes, read('updates/obael-reference')];
+const heroes = read('heroes/reference').heroes;
 const names = (ids) => ids.map((id) => characterReferences[id].shortName);
 const recs = data('required-recs'),
   equipment = data('equip_recs');
@@ -40,7 +40,7 @@ const find = (slug, mode, stage) =>
 test('all 920 battles have the right roster and all 80 bosses drop their own shards', () => {
   assert.deepEqual(Object.keys(campaigns).sort(), Object.keys(bossOrder).sort());
   assert.equal(build, read('heroes/reference').snapshot.app_version);
-  assert.equal(supplement.config_full_hash, heroes.at(-1).config_full_hash);
+  assert.equal(sourceHash, read('heroes/relics').game_config_sha256);
   let count = 0;
   for (const [slug, c] of Object.entries(campaigns)) {
     const legal = heroes.filter((h) => c.factions.includes(h.faction_id)).map((h) => h.unit_id);

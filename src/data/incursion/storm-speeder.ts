@@ -89,7 +89,7 @@ export const stormSpeederGuide: IncursionGuide = {
     { title: "Protect the back line from Deathwing Knights", text: "Deathwing Knights have Teleport Strike and Terminator Armour. Keep your back line protected. When you can, use a disposable attack to work through the armour before spending your strongest attack." },
   ],
   stageTips: {
-    introduction: "These tips use the Tier 12 and Tier 14 enemy lists from production 1.44.88. They’re suggested responses to those enemies, rather than openings checked in a replay.",
+    introduction: "These tips use the Tier 12 and Tier 14 enemy lists from production 1.45.68. They’re suggested responses to those enemies, rather than openings checked in a replay.",
     caveat: "These high-tier maps allow five characters. Lower tiers have different enemy mixes, so check the map, traits and starting positions before moving.",
     stages: [
       { stage: 3, title: "Azrael and Storm Speeder support", highlighted: true, advice: "Check Azrael’s support effects before crossing the firing lanes. Infiltrators and Hellblasters join him with Storm Speeder support. Get summons in front without leaving Rotbone open to ranged attacks." },
@@ -103,7 +103,7 @@ export const stormSpeederGuide: IncursionGuide = {
   tierRewards: incursionTierRewards("darkaStormSpeeder"),
   relatedGuides: chaosRelated.filter(link => !link.url.includes("/storm-speeder/")),
   research: {
-    summary: "Terminus Team comes from my own Legendary and Mythic clears. The other teams draw on written Storm Speeder reports. Enemy traits, deployment limits and power-ups were checked against production 1.44.88. No Storm Speeder clear video was newly reviewed for this draft.",
+    summary: "Terminus Team comes from my own Legendary and Mythic clears. The other teams draw on written Storm Speeder reports. Enemy traits, deployment limits and power-ups were checked against production 1.45.68. No Storm Speeder clear video was newly reviewed for this draft.",
     findings: [
       "I cleared all Legendary and Mythic stages with Abaddon / Abraxas / Ahriman / Rotbone / Wrask. Archimatos is the only suggested flex option; the full-clear claim applies to the fixed five.",
       "Several players recommend summons and Infiltrate on the hero who sets them up. Their teams overlap, but they don’t all use the same five.",
@@ -118,6 +118,6 @@ export const stormSpeederGuide: IncursionGuide = {
       { title: "Lower-tier alternative", text: "Synicull reports clearing Uncommon II with Archimatos / Abraxas / Toth / Yazaghor / Ahriman after switching away from melee. It’s a lower-tier option without Rotbone; the report doesn’t show how far it can go.", link: { label: "Read the Uncommon II report", url: discussion } },
     ],
     references: [...chaosReferences, { label: "Tactifuchs: NPC overview · additional viewing, not a reviewed clear", url: "https://www.youtube.com/watch?v=_JRHrfcwy78&t=132s" }],
-    limitations: "Terminus Team added November 30, 2026 from my own clears. The other player reports were checked November 29 and come from a launch-era discussion; exact post dates weren’t recovered. Rules and rewards use the stored production 1.44.88 data. The suggested swaps and battle tips haven’t been separately tested here, and no minimum builds or guaranteed clears are established.",
+    limitations: "Terminus Team added November 30, 2026 from my own clears. The other player reports were checked November 29 and come from a launch-era discussion; exact post dates weren’t recovered. Rules and rewards use the stored production 1.45.68 data. The suggested swaps and battle tips haven’t been separately tested here, and no minimum builds or guaranteed clears are established.",
   },
 };

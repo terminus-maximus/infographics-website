@@ -16,17 +16,9 @@ chars = json.loads((folder/'characters.json').read_text())['characters']
 recs = json.loads((folder/'required-recs.json').read_text())
 ids = {c['shortName']:k for k,c in chars.items()}
 # Rank-energy estimates are pinned to a separate Planner snapshot. They do
-# not determine who's playable. The newer profile supplies an additional
-# faction member only, never a replacement for the validated stage tables.
+# not determine who is playable.
 eligible = {key:h['FactionId'] for key,h in heroes.items() if 'Hero' in h.get('traits',[])}
-supplement = json.loads((folder.parent/'updates/obael-reference.json').read_text())
-assert supplement['unit_id']=='astarTerminator' and supplement['game_version']=='1.44.648'
-assert supplement['config_full_hash']=='6c8376503a800b1ad0ffe4f0c9a76f24'
-assert supplement['unit_id'] not in eligible and 'Hero' in [t['name'] for t in supplement['traits']]
-assert supplement['faction_id']=='AdeptusAstartes'
-eligible[supplement['unit_id']] = supplement['faction_id']
-result = {'build':manifest['app_version'],'sourceHash':source['sha256'],
-          'supplement':{k:supplement[k] for k in ['unit_id','faction_id','game_version','config_full_hash']},'campaigns':{}}
+result = {'build':manifest['app_version'],'sourceHash':source['sha256'],'campaigns':{}}
 for mirror in [False, True]:
     for i,base in enumerate(['indomitus','fall-of-cadia','octarius','saim-hann']):
         slug=base+('-mirror' if mirror else '')

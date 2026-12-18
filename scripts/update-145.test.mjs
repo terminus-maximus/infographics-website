@@ -1,3 +1,4 @@
+import icons from '../src/data/heroes/profile-icons.json' with { type: 'json' };
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { heroes } from '../src/lib/heroes.mjs';
@@ -8,14 +9,14 @@ import calendar from '../src/data/news/update145-schedule.json' with { type: 'js
 import event from '../src/data/hre/reszan.json' with { type: 'json' };
 import { weeklyChests, weeklyShardsForCrate32, minBlueStarBonus, reszanTargets } from '../src/lib/reszan-oaths.mjs';
 
-test('Game Version 1.45 uses the same public version on each new reference', () => {
+test('Game Version 1.45 uses production profiles for each new hero', () => {
   for (const section of [update, items, event]) assert.equal(section.app_version, '1.45');
   for (const slug of ['grimaldus', 'reszan']) {
     const hero = heroes.find(h => h.slug === slug);
-    assert.equal(hero.game_version, '1.45');
+    assert.equal(hero.game_version, '1.45.68');
     assert.ok(hero.round_portrait.src && hero.portrait.src);
     assert.equal(hero.abilities.length, 2);
-    assert.equal(hero.abilities.every(ability => Boolean(ability.icon.src)), true);
+    assert.equal(hero.abilities.every(ability => Boolean(icons.abilities[ability.id]?.src)), true);
   }
 });
 

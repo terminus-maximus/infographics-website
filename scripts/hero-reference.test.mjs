@@ -81,3 +81,13 @@ test('LRE matching preserves the planner’s twelve displayed combinations per t
   assert.equal(matches.first.length,12);
   assert.deepEqual(matches.first[0],{track:'alpha',requirements:ids,points:400});
 });
+
+test('Shadowsun uses the production 1.45 passive at the guide level cap', () => {
+  const passive = heroes.find(hero => hero.slug === 'shadowsun').abilities.find(a => a.kind === 'passive');
+  assert.equal(passive.id, 'DefenderOfTheGreaterGood');
+  for (const [rarity, level, damage] of [['Legendary', 1, 14], ['Legendary', 50, 797], ['Mythic', 60, 1044]]) {
+    const text = abilityDescription(passive, rarity, level);
+    assert.ok(text.includes('+' + damage + ' Damage'));
+    assert.match(text, /35% for each round/);
+  }
+});

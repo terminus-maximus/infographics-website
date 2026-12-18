@@ -1,8 +1,6 @@
 import type referenceData from '../data/heroes/reference.json';
 import type relicData from '../data/heroes/relics.json';
-import type crusadeRelics from '../data/news/update145-relics.json';
-type CrusadeRelic = (typeof crusadeRelics.relics)[number] & { description: string };
-export type Relic = (typeof relicData.relics)[number] | CrusadeRelic;
+export type Relic = (typeof relicData.relics)[number];
 export type Mode = 'raid' | 'war' | 'horde' | 'popularity';
 export type HeroReference = Omit<(typeof referenceData.heroes)[number], 'portrait'|'abilities'> & {
   portrait:{src:string|null;width:number;height:number;source_sha256:string|null};

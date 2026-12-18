@@ -16,7 +16,7 @@ def main():
     analysis = read(pack / 'analysis.json')
     source = analysis['source']
     manifest = read(LOCAL / 'data/raw/manifest.json')
-    assert source['app_version'] == manifest['app_version'] == '1.44.88'
+    assert source['app_version'] == manifest['app_version'] == '1.45.68'
     assert source['config_full_hash'] == manifest['config_full_hash']
     config_path = Path(source['config_path'])
     assert sha(config_path) == source['config_sha256']
@@ -28,7 +28,7 @@ def main():
     path = SITE / 'src/data/campaign-events/guides.json'
     data = read(path)
     before = json.loads(json.dumps(data))
-    data['snapshot'].update(characterBuild=source['app_version'], updatedAt='2026-11-13', contentHash=None)
+    data['snapshot'].update(characterBuild=source['app_version'], updatedAt='2026-12-18', contentHash=None)
     for uid, hero in data['characters'].items():
         assert uid in units
         hero['portrait'] = portraits[uid]['src']
@@ -86,7 +86,7 @@ def main():
         upgrade = game['final_upgrade_farm']['upgrade']
         icon(upgrade)
         event['rewards'] = {
-            'source': {'gameVersion': source['app_version'], 'verifiedAt': '2026-11-13',
+            'source': {'gameVersion': source['app_version'], 'verifiedAt': '2026-12-18',
                        'configSha256': source['config_sha256'], 'campaignId': campaign_id, 'preview': False},
             'shardFarms': list(farms.values()),
             'chestShards': [{'hero': data['characters'].get(t['hero']['unit_id'], {}).get('name', t['hero']['name']),
@@ -95,9 +95,9 @@ def main():
             'chestTrack': {'initialChestCount': len(finite), 'finalChestPoints': finite[-1]['requiredProgress'], 'repeatPoints': repeat[0]['requiredProgress']},
             'equipment': equipment, 'finalUpgrade': upgrade['name'],
         }
-        event['ruleNote'] = 'Eligibility, deployment limits, rarity caps and rewards are verified against production game data 1.44.88.'
-        event['rosterNote'] = 'All eligible supports for the playable factions in character build 1.44.88 are listed. Machines of War are excluded.'
-        event['versionNote'] = event['versionNote'].replace('exact current game build is not established.', 'the stage rules below use production 1.44.88.')
+        event['ruleNote'] = 'Eligibility, deployment limits, rarity caps and rewards are verified against production game data 1.45.68.'
+        event['rosterNote'] = 'All eligible supports for the playable factions in character build 1.45.68 are listed. Machines of War are excluded.'
+        event['versionNote'] = event['versionNote'].replace('production 1.44.88', 'production 1.45.68')
         if event['id'] == 'blood-angels':
             event['ruleNote'] += ' Lowest Seen remains unknown until clear evidence is available.'
     for old, new in zip(before['events'], data['events']):

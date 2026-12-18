@@ -41,7 +41,7 @@ def main():
     source = next(s for s in manifest['sources'] if s['role'] == 'balance')
     config_path = Path(source['path'])
     assert hashlib.sha256(config_path.read_bytes()).hexdigest() == source['sha256']
-    assert manifest['app_version'] == '1.44.88' and manifest['bundle_id'] == 'com.snowprintstudios.tacticus'
+    assert manifest['app_version'] == '1.45.68' and manifest['bundle_id'] == 'com.snowprintstudios.tacticus'
     config = read(config_path)['clientGameConfig']
     event = next(e for e in config['liveEvents']['idunLiveEventConfigs'] if e['eventName'] == 'mow_event')
     # Native Mythic progression permits index 20. Preserve the site's reviewed
@@ -69,7 +69,7 @@ def main():
             rows.append(row)
         machines[uid] = {'allowedFactions': machine['allowedFactions'], 'tierRewards': list(reversed(rows))}
     result = {'schemaVersion': 1, 'gameVersion': manifest['app_version'], 'configSha256': source['sha256'],
-              'verifiedAt': '2026-11-13', 'capSource': 'Production tier rarity and heroProgressionSteps.maxRank, limited to the established website Adamantine II display ceiling (index 19).',
+              'verifiedAt': '2026-12-18', 'capSource': 'Production tier rarity and heroProgressionSteps.maxRank, limited to the established website Adamantine II display ceiling (index 19).',
               'nativeRankCaps': caps, 'displayRankCeiling': 19,
               'rewardBasis': 'Maximum shards along one legal route, including all star rewards and route chests. Exclusive branches are alternatives. Raid-only counts come from raidAllChestId.',
               'machines': machines, 'enhancements': event['enhancements']}
