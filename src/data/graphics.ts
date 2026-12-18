@@ -82,7 +82,7 @@ const graphicDefinitions: GraphicDefinition[] = [
     {
       title: "Beginner Guide",
       href: "/beginner-guide",
-      description: "New player priorities and Normal Campaign progression.",
+      description: "Learn the game modes, build your Indomitus team and earn three medals.",
       image: "/images/beginner-guide.png",
       thumbnail: "/images/thumbnails/beginner-guide-thumb.png",
       category: "start"
