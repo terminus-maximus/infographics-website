@@ -12,8 +12,7 @@ export function connect(root: HTMLElement) {
   const beginner = root.dataset.beginner === 'true';
   const mapButtons = Array.from(root.querySelectorAll<HTMLElement>('[data-go]'));
   const steps = get('steps'),
-    frames = get('frames'),
-    formation = get('switch');
+    frames = get('frames');
   const retry = get('retry'),
     next = get('next'),
     reveal = get('reveal'),
@@ -79,17 +78,12 @@ export function connect(root: HTMLElement) {
     if (get('follow')) get('follow').hidden = !progress.every((p) => p.solved);
   }
 
-  function formationLabels(earlier: boolean | null) {
-    for (const b of formation.querySelectorAll('button'))
-      b.setAttribute('aria-pressed', String(earlier !== null && (b.dataset.time === 'start') === earlier));
-  }
   function showFrame(n: number, auto = false) {
     clearTimeout(timer);
     if (!answer) return;
     const f = answer.frames[n];
     board.draw(f);
     board.positionFlag();
-    if (lesson.earlier) formationLabels(n === 0 ? true : null);
     get('caption').textContent = f.text;
     for (const b of frames.querySelectorAll('button'))
       b.setAttribute('aria-pressed', String(Number(b.dataset.frame) === n));
@@ -190,7 +184,6 @@ export function connect(root: HTMLElement) {
     status.replaceChildren();
     board.select(-1, '', p.scores);
     board.draw(lesson.start);
-    formationLabels(false);
     steps.hidden = true;
     retry.hidden = true;
     reveal.hidden = p.solved || p.misses < 2;
@@ -215,7 +208,6 @@ export function connect(root: HTMLElement) {
     get('setup').textContent = lesson.setup;
     get('reading').textContent = lesson.reading;
     if (!beginner) get('question').textContent = lesson.question;
-    formation.hidden = !lesson.earlier;
     board = buildBoard(root, lesson, mirrored);
     reset();
     if (progress[index].solved)
@@ -261,7 +253,7 @@ export function connect(root: HTMLElement) {
   root.addEventListener('click', (event) => {
     const b = (event.target as Element).closest('button');
     if (!b) return;
-    const { choice, go, frame, time } = b.dataset;
+    const { choice, go, frame } = b.dataset;
     if (choice !== undefined) return choose(Number(choice));
     if (go !== undefined) return start(Number(go));
     if (frame !== undefined) {
@@ -269,21 +261,6 @@ export function connect(root: HTMLElement) {
       const link = root.querySelector<HTMLElement>('.bt-link:not([hidden])');
       keepVisible(get('grid'), get('result'), frames, get('caption'), ...(link ? [link] : []));
       return;
-    }
-    if (time && lesson.earlier) {
-      clearTimeout(timer);
-      const early = time === 'start';
-      if (answer && !early) {
-        board.draw(lesson.start);
-        board.positionFlag();
-        formationLabels(false);
-        get('caption').textContent = 'Sibyll is beside Thaddeus now. The turn has already started.';
-        for (const step of frames.querySelectorAll('button')) step.setAttribute('aria-pressed', 'false');
-      } else if (answer) showFrame(0);
-      else {
-        board.draw(early ? lesson.earlier : lesson.start);
-        formationLabels(early);
-      }
     }
     if (b === retry) {
       runs[index].retry();

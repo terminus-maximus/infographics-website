@@ -1,67 +1,61 @@
 import { area, choice, distance, frame, group, hex, mark, near, unit } from './position.ts';
-import type { Hex, Layer, Lesson, Piece, Tag } from './position.ts';
+import type { Layer, Lesson, Piece, Tag } from './position.ts';
 
 const kut = hex(0, 0),
   thaddeus = hex(0, 2),
-  earlier = hex(-1, 1),
-  now = hex(-1, 3);
+  sibyll = hex(-1, 3);
 const havoc = hex(3, 0);
 const lane: Layer = mark(
   'lane',
   area(havoc, 2).filter(([q, r]) => q >= 1 && r >= -1 && r <= 3 && q + r / 2 <= 4),
 );
-const heroes = [kut, thaddeus];
-const to = [hex(1, 0), hex(1, 2)];
-const line = (sibyll: Hex, k = kut, t = thaddeus): Piece[] => [
+const heroes = [
+  { at: kut, end: hex(1, 0), icon: 'Kut', name: 'Kut' },
+  { at: thaddeus, end: hex(1, 2), icon: 'Thad', name: 'Thaddeus' },
+];
+const opening: Piece[] = [
   unit('Sibyll', sibyll),
-  unit('Kut', k),
-  unit('Thad', t),
+  ...heroes.map(({ icon, at }) => unit(icon, at)),
   unit('havoc', havoc),
 ];
-const infiltrate: Tag = [kut, 'infiltrate'];
-const formation = frame('Start of turn', 'Kut started next to Sibyll and gained Infiltrate.', {
-  pieces: line(earlier),
-  layers: [lane, mark('aura', area(earlier))],
-  tags: [infiltrate],
+const infiltrate: Tag[] = heroes.filter(({ at }) => near(sibyll, at)).map(({ at }) => [at, 'infiltrate']);
+const nightshroud = frame('Nightshroud', 'Thaddeus starts next to Sibyll and gains Infiltrate.', {
+  layers: [lane, mark('aura', area(sibyll))],
+  tags: infiltrate,
 });
 const shroud: Lesson = {
   key: 'nightshroud',
   ability: 'Sibyll Devine · Nightshroud',
   icon: 'Sibyll-Passive',
-  when: 'Movement only',
-  question: 'Who can enter the lane without triggering Overwatch?',
+  when: 'Start of turn',
+  question: 'Who can enter the striped lane safely?',
   setup:
-    'Sibyll has moved. Check both formations, then move one ally into the striped lane. The Havoc is still watching.',
-  earlier: frame('Start of turn', 'Kut is beside Sibyll.', { pieces: line(earlier), layers: [lane] }),
+    'Allies who start the turn next to Sibyll gain Infiltrate. They can move without triggering Overwatch.',
   start: {
-    pieces: line(now),
+    pieces: opening,
     layers: [lane],
-    arrows: [
-      [kut, to[0], 'path'],
-      [thaddeus, to[1], 'path'],
-    ],
+    arrows: heroes.map(({ at, end }) => [at, end, 'path']),
   },
   legend: ['Sibyll', 'Kut', 'Thad', 'havoc'],
   reading:
-    'Kut began beside Sibyll. After moving, Sibyll stands beside Thaddeus instead. Both allies can step into the same Overwatch lane.',
-  choices: heroes.map((hero, i) => {
-    const safe = near(earlier, hero);
-    const end = to[i];
-    const crossed = line(now, i === 0 ? end : kut, i === 1 ? end : thaddeus);
+    'Thaddeus is next to Sibyll. Kut is three hexes away. Both can step into the Havoc’s Overwatch lane.',
+  choices: heroes.map(({ at, end, icon, name }) => {
+    const safe = near(sibyll, at);
+    const crossed = opening.map((piece) => (piece[1] === icon ? unit(icon, end) : piece));
     return choice(
-      hero,
-      i ? 'Thaddeus' : 'Kut',
-      i ? 'Beside Sibyll now.' : 'Beside Sibyll at the start.',
+      at,
+      name,
+      safe ? 'Next to Sibyll.' : distance(sibyll, at) + ' hexes from Sibyll.',
       safe,
-      safe ? 'Kut crosses safely.' : 'Thaddeus triggers Overwatch.',
+      safe ? 'Thaddeus crosses safely.' : 'Kut triggers Overwatch.',
       safe
-        ? 'Kut started beside Sibyll and keeps Infiltrate all turn, leaving the Havoc’s Overwatch ready for Thaddeus.'
-        : 'Thaddeus started too far from Sibyll to gain Infiltrate, even though she’s beside him now.',
+        ? 'Thaddeus started next to Sibyll, so Nightshroud gave him Infiltrate.'
+        : 'Kut started too far from Sibyll to gain Infiltrate.',
       [
-        formation,
+        nightshroud,
         frame(
           'Crossing',
-          safe ? 'Kut keeps Infiltrate. The striped lane stays active.' : 'The Havoc fires at Thaddeus.',
+          safe ? 'Thaddeus moves through. The Havoc stays on Overwatch.' : 'The Havoc fires at Kut.',
           {
             pieces: crossed,
             layers: [...(safe ? [lane] : []), mark(safe ? 'hit' : 'miss', [end])],
@@ -70,12 +64,12 @@ const shroud: Lesson = {
                   [end, 'infiltrate'],
                   [havoc, 'overwatch'],
                 ]
-              : [infiltrate],
-            arrows: safe ? [[hero, end, 'safe']] : [[havoc, end, 'attack']],
+              : infiltrate,
+            arrows: safe ? [[at, end, 'safe']] : [[havoc, end, 'attack']],
           },
         ),
       ],
-      i ? 'Thad' : 'Kut',
+      icon,
     );
   }),
 };

@@ -99,7 +99,6 @@
 .bt .bt-actions,
 .bt .bt-option,
 .bt .bt-frames,
-.bt .bt-switch,
 .bt .bt-legend,
 .bt .bt-key {
   display: flex;
@@ -574,17 +573,15 @@
   box-shadow: 0 0 0 1px var(--blue);
 }
 .bt .bt-actions,
-.bt .bt-frames,
-.bt .bt-switch {
+.bt .bt-frames {
   gap: 7px;
   flex-wrap: wrap;
 }
 .bt .bt-actions:has(button:not([hidden])),
-.bt .bt-frames,
-.bt .bt-switch {
+.bt .bt-frames {
   margin-top: 10px;
 }
-.bt :is(.bt-actions, .bt-frames, .bt-switch) button,
+.bt :is(.bt-actions, .bt-frames) button,
 .bt a.bt-link {
   padding: 9px 14px;
   min-height: 44px;
@@ -602,13 +599,12 @@
   background: linear-gradient(#f8d982, #efbf50);
 }
 
-.bt .bt-frames button,
-.bt .bt-switch button {
+.bt .bt-frames button {
   padding: 7px 10px;
   flex-grow: 1;
   font-size: 0.81rem;
 }
-.bt :is(.bt-frames, .bt-switch) button[aria-pressed='true'] {
+.bt .bt-frames button[aria-pressed='true'] {
   color: var(--gold);
   border-color: var(--gold);
   background: #30291b;
@@ -863,7 +859,7 @@
       0 0 0 2px #111,
       0 0 0 3px var(--verdict);
   }
-  .bt :is(.bt-actions, .bt-frames, .bt-switch) button {
+  .bt :is(.bt-actions, .bt-frames) button {
     padding: 8px 10px;
     font-size: 0.82rem;
   }

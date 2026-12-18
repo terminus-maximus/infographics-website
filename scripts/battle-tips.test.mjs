@@ -96,11 +96,7 @@ test('all nine destinations have unique, bounded and non-overlapping practice po
       assert.ok(c.result && c.describe && c.reason && c.frames.length);
       assert.ok(!c.result.includes('Incorrect') && !c.result.includes('Correct'));
     }
-    for (const s of [
-      map.start,
-      ...(map.earlier ? [map.earlier] : []),
-      ...map.choices.flatMap((c) => c.frames),
-    ]) {
+    for (const s of [map.start, ...map.choices.flatMap((c) => c.frames)]) {
       const occupied = new Set();
       for (const [h, key] of s.pieces ?? map.start.pieces) {
         inBounds(h);
@@ -234,24 +230,35 @@ test('Doom checks the enemy ring, Path of Command checks the ally and the same t
   }
 });
 
-test('Sibyll checks adjacency at turn start, both allies can step into a range-two lane', () => {
-  const { earlier, start } = lesson('nightshroud');
+test('Nightshroud protects the ally beside Sibyll on the visible opening board', () => {
+  const map = lesson('nightshroud');
+  const { start } = map;
+  const sibyll = hero(start, 'Sibyll');
   const havoc = hero(start, 'havoc');
-  const a = hero(earlier, 'Sibyll'),
-    b = hero(start, 'Sibyll');
-  assert.ok(distance(a, b) <= info('Sibyll').movement);
-  assert.ok([a, b].every((h) => distance(h, havoc) > 2));
-  for (const c of choices('nightshroud')) {
-    assert.equal(near(c.at, a), c.correct);
-    assert.equal(near(c.at, b), !c.correct);
+  assert.ok(!('earlier' in map));
+  assert.ok(distance(sibyll, havoc) > 2);
+  assert.equal(solution('nightshroud').label, 'Thaddeus');
+  for (const c of map.choices) {
+    assert.deepEqual(c.at, hero(start, c.icon));
+    assert.equal(c.correct, near(c.at, sibyll));
+    assert.deepEqual(c.frames[0].pieces ?? start.pieces, start.pieces);
+    for (const frame of c.frames) {
+      const board = frame.pieces ? frame : start;
+      assert.deepEqual(hero(board, 'Sibyll'), sibyll);
+      assert.deepEqual(frame.tags.filter(([, tag]) => tag === 'infiltrate'), [[hero(board, 'Thad'), 'infiltrate']]);
+    }
     const end = hero(final(c), c.icon);
     assert.ok(distance(c.at, havoc) > 2 && near(c.at, end) && distance(end, havoc) === 2);
     assert.ok(start.layers[0][1].map(id).includes(id(end)));
+    assert.deepEqual(final(c).arrows, c.correct ? [[c.at, end, 'safe']] : [[havoc, end, 'attack']]);
     assert.equal(
       final(c).layers.some(([n]) => n === 'lane'),
       c.correct,
     );
   }
+});
+
+test('Kut can hit two enemies with Frag Bomb while keeping Sibyll safe', () => {
   const blast = lesson('frag-bomb').start;
   for (const c of choices('frag-bomb')) {
     assert.ok(near(c.at, hero(blast, 'Kut')));

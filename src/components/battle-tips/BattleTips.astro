@@ -49,10 +49,6 @@ const [mode, stage] = (replayKey ?? '').split(':');
       {(!beginner || origin) && <h3 id={titleId} tabindex="-1" data-question
         aria-label={origin?.context ? `Bellator, ${origin.context}. ${first.question}` : undefined}>{first.question}</h3>}
       <p id={prefix+'-rule'} data-setup>{first.setup}</p>
-      <div class="bt-switch" data-switch role="group" aria-label="Formation" hidden>
-        <button type="button" data-time="start">Start of turn</button>
-        <button type="button" data-time="now">Now</button>
-      </div>
     </div>
     <div class="bt-field" data-interactive hidden>
       <div class="bt-stage">

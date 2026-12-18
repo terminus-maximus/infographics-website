@@ -34,7 +34,6 @@ export interface Lesson {
   question: string;
   setup: string;
   start: Position & { pieces: Piece[] };
-  earlier?: Frame;
   choices: Choice[];
   // Only Bellator's hand-authored maps have impassable boundaries.
   crop?: Hex[];
@@ -82,11 +81,7 @@ export function choice(
 // Give every step of a lesson the same camera. Include overlays outside the opening formation.
 export function boardCells(lesson: Lesson): Hex[] {
   if (lesson.crop) return lesson.crop;
-  const scenes = [
-    lesson.start,
-    ...(lesson.earlier ? [lesson.earlier] : []),
-    ...lesson.choices.flatMap((c) => c.frames),
-  ];
+  const scenes = [lesson.start, ...lesson.choices.flatMap((c) => c.frames)];
   const points = [
     ...lesson.choices.map((c) => c.at),
     ...scenes.flatMap((s) => [
