@@ -18,14 +18,7 @@ export async function onRequest({ request, env }) {
   }
 
   if (!env.RESEND_API_KEY || !env.FEEDBACK_TO_EMAIL || !env.FEEDBACK_FROM_EMAIL || !env.TURNSTILE_SECRET_KEY) {
-    console.log("Feedback env check", {
-      hasEnv: Boolean(env),
-      envKeys: Object.keys(env || {}),
-      has_RESEND_API_KEY: Boolean(env?.RESEND_API_KEY),
-      has_FEEDBACK_TO_EMAIL: Boolean(env?.FEEDBACK_TO_EMAIL),
-      has_FEEDBACK_FROM_EMAIL: Boolean(env?.FEEDBACK_FROM_EMAIL),
-      has_TURNSTILE_SECRET_KEY: Boolean(env?.TURNSTILE_SECRET_KEY),
-    });
+    console.error("Feedback configuration incomplete");
     return jsonResponse({ success: false, error: "Feedback is not configured yet." }, 500);
   }
 
@@ -37,6 +30,10 @@ export async function onRequest({ request, env }) {
     return jsonResponse({ success: false, error: "Please submit valid feedback data." }, 400);
   }
 
+  if (!payload || typeof payload !== "object") {
+    return jsonResponse({ success: false, error: "Invalid feedback data." }, 400);
+  }
+
   const subject = cleanString(payload.subject);
   const feedback = cleanString(payload.feedback);
   const discordName = cleanString(payload.discordName);
@@ -46,6 +43,10 @@ export async function onRequest({ request, env }) {
 
   if (!subject || !feedback) {
     return jsonResponse({ success: false, error: "Subject and feedback are required." }, 400);
+  }
+
+  if (subject.length > 160 || feedback.length > 5000 || discordName.length > 120 || replyEmail.length > 254) {
+    return jsonResponse({ success: false, error: "Please shorten your entry." }, 400);
   }
 
   if (replyEmail && !isValidEmail(replyEmail)) {
@@ -78,7 +79,7 @@ export async function onRequest({ request, env }) {
     return jsonResponse({ success: false, error: "Verification failed. Please try again." }, 502);
   }
 
-  if (!turnstileResult.success) {
+  if (turnstileResult?.success !== true) {
     return jsonResponse({ success: false, error: "Verification failed. Please try again." }, 400);
   }
 
@@ -119,11 +120,18 @@ export async function onRequest({ request, env }) {
       body: JSON.stringify(emailPayload),
     });
 
-    if (!resendResponse.ok) {
-      return jsonResponse({ success: false, error: "Feedback could not be sent. Please try again later." }, 502);
+    const receipt = await resendResponse.json().catch(() => null);
+    if (!resendResponse.ok || !receipt?.id) {
+      // Never log the message, addresses, credentials or raw provider response.
+      console.error("Feedback email rejected", {
+        status: resendResponse.status,
+        code: /^[a-z_]{1,60}$/.test(receipt?.name ?? "") ? receipt.name : "unknown",
+      });
+      return jsonResponse({ success: false, error: "We couldn’t confirm delivery. Your message is still here. Try again later or use the contact options below." }, 502);
     }
   } catch {
-    return jsonResponse({ success: false, error: "Feedback could not be sent. Please try again later." }, 502);
+    console.error("Feedback email service unreachable");
+    return jsonResponse({ success: false, error: "We couldn’t confirm delivery. Your message is still here. Try again later or use the contact options below." }, 502);
   }
 
   return jsonResponse({ success: true, message: "Feedback sent. Thank you!" });

@@ -15,10 +15,6 @@ const turnstileSiteKey =
   description="Send feedback, suggestions, or corrections for Terminus Maximus Infographics."
   image="/images/web/TerminusMaximusInfographics.webp"
 >
-  <Fragment slot="head">
-    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  </Fragment>
-
   <Header />
 
   <main class="tm-utility tm-feedback">
@@ -31,8 +27,8 @@ const turnstileSiteKey =
     </section>
 
     <section class="content-section">
-      <form id="feedback-form" class="feedback-form">
-        <input type="hidden" name="pageUrl" value="" />
+      <form method="post" action="/api/feedback" id="feedback-form" class="feedback-form">
+
 
         <div class="field">
           <label for="subject">Subject</label>
@@ -57,13 +53,19 @@ const turnstileSiteKey =
         </div>
 
         <div class="turnstile-wrap">
-          <div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>
+          <div id="verification" data-sitekey={turnstileSiteKey}></div>
         </div>
 
+        <p id="verification-status" role="status">Waiting for verification…</p>
+        <noscript>Enable JavaScript to send feedback through this form.</noscript>
         <div class="form-actions">
-          <button type="submit" class="submit-button">Send Feedback</button>
+          <button disabled type="submit" class="submit-button">Send Feedback</button>
           <p id="feedback-status" class="form-status" role="status" aria-live="polite"></p>
         </div>
+        <p class="contact-help">
+          Having trouble sending? Message <strong>terminus_maximus</strong> on Discord
+          or <a href="/about/#contact-me" target="_blank" rel="noopener">see other contact options (opens in a new tab)</a>.
+        </p>
       </form>
     </section>
   </main>
@@ -75,11 +77,8 @@ const turnstileSiteKey =
   const form = document.querySelector("#feedback-form");
   const statusMessage = document.querySelector("#feedback-status");
   const submitButton = form?.querySelector("button[type='submit']");
-  const pageUrlInput = form?.querySelector("input[name='pageUrl']");
-
-  if (pageUrlInput instanceof HTMLInputElement) {
-    pageUrlInput.value = window.location.href;
-  }
+  const widget = document.querySelector<HTMLElement>("#verification");
+  const verification = document.querySelector("#verification-status");
 
   const setStatus = (message: string, type: "loading" | "success" | "error") => {
     if (!(statusMessage instanceof HTMLElement)) return;
@@ -88,19 +87,40 @@ const turnstileSiteKey =
     statusMessage.dataset.type = type;
   };
 
-  const resetTurnstile = () => {
-    if (typeof window.turnstile?.reset === "function") {
-      window.turnstile.reset();
-    }
-  };
+  if (form instanceof HTMLFormElement && submitButton instanceof HTMLButtonElement &&
+      widget?.dataset.sitekey && verification instanceof HTMLElement) {
+    let token = "";
+    let sending = false;
+    const sitekey = widget.dataset.sitekey;
+    const updateVerification = (value: string, message: string) => {
+      token = value;
+      verification.textContent = message;
+      verification.hidden = !message;
+      submitButton.disabled = sending || !token;
+    };
+    const unavailable = () => updateVerification("", "Verification failed. Allow challenges.cloudflare.com or use the contact options below.");
+    const waiting = () => updateVerification("", "Waiting for verification…");
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.onerror = unavailable;
+    script.onload = () => {
+      if (!window.turnstile) return unavailable();
+      window.turnstile.render(widget, {
+        sitekey,
+        callback: (value) => updateVerification(value, ""),
+        "error-callback": unavailable,
+        "expired-callback": waiting,
+        "timeout-callback": waiting,
+      });
+    };
+    document.head.append(script);
 
-  if (form instanceof HTMLFormElement && submitButton instanceof HTMLButtonElement) {
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
-
+      if (sending || !token) return;
+      sending = true;
       const formData = new FormData(form);
-      const turnstileToken = String(formData.get("cf-turnstile-response") || "");
-
+      const turnstileToken = token;
       submitButton.disabled = true;
       submitButton.textContent = "Sending...";
       setStatus("Sending feedback...", "loading");
@@ -116,7 +136,7 @@ const turnstileSiteKey =
             feedback: formData.get("feedback"),
             discordName: formData.get("discordName"),
             replyEmail: formData.get("replyEmail"),
-            pageUrl: formData.get("pageUrl") || window.location.href,
+            pageUrl: window.location.origin + window.location.pathname,
             turnstileToken,
           }),
         });
@@ -130,18 +150,14 @@ const turnstileSiteKey =
         }
 
         form.reset();
-
-        if (pageUrlInput instanceof HTMLInputElement) {
-          pageUrlInput.value = window.location.href;
-        }
-
-        resetTurnstile();
-        setStatus(result.message || "Feedback sent. Thank you!", "success");
+        setStatus("Feedback sent. Thank you!", "success");
       } catch (error) {
-        resetTurnstile();
-        setStatus(error instanceof Error ? error.message : "Feedback could not be sent.", "error");
+        setStatus(error instanceof TypeError ? "Couldn’t confirm delivery. Check your connection. Your message is still here."
+          : error instanceof Error ? error.message : "Feedback could not be sent.", "error");
       } finally {
-        submitButton.disabled = false;
+        sending = false;
+        waiting();
+        window.turnstile?.reset();
         submitButton.textContent = "Send Feedback";
       }
     });
@@ -248,6 +264,12 @@ const turnstileSiteKey =
 
   .turnstile-wrap {
     min-height: 65px;
+  }
+
+  #verification-status, .contact-help {
+    color: #ccc;
+    margin: 0;
+    line-height: 1.5;
   }
 
   .form-actions {

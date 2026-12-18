@@ -1,6 +1,14 @@
 /// <reference types="astro/client" />
 
 interface Window {
-  /** The feedback page loads Turnstile asynchronously; only reset is used here. */
-  turnstile?: { reset: () => void };
+  turnstile?: {
+    reset: () => void;
+    render: (container: HTMLElement, options: {
+      sitekey: string;
+      callback: (token: string) => void;
+      "error-callback": () => void;
+      "expired-callback": () => void;
+      "timeout-callback": () => void;
+    }) => string | undefined;
+  };
 }
