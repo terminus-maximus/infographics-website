@@ -1,5 +1,6 @@
 ---
 import GuideOpening from '../components/art/GuideOpening.astro';
+import RankProgression from '../components/campaign/RankProgression.astro';
 import FeaturedInfographicPage from "../components/FeaturedInfographicPage.astro";
 
 const title = "Campaign Investments";
@@ -15,7 +16,7 @@ const artwork = "/images/elite-campaigns.png";
   basicsContent={`
 ## Who gets the next upgrade?
 
-Find your campaign and read down each hero’s column. In [Indomitus](/campaigns/indomitus/), for example, Bellator goes from Silver I (S1) on Normal to Gold I (G1) on Elite. Varro and Certus go from Bronze I (B1) to Silver I. If you’re already earning three medals, save those upgrades for the next battle that gives you trouble.
+Read down each hero’s column. In [Indomitus](/campaigns/indomitus/), Varro and Certus both go from Bronze I (B1) on Normal to Silver I (S1) on Elite. If you’re already earning three medals, save those upgrades for the next battle that gives you trouble.
 
 Earn all 225 medals in the matching Normal campaign to unlock Elite. You can [compare ranks, abilities and gear across all eight campaigns](/campaigns/#recommended-investment-heading).
 
@@ -38,5 +39,6 @@ Start with the upgrade you need. Compare the drop chance and energy cost on the 
 `}
 >
   <GuideOpening slot="cover" title={title} hero="thousInfernalMaster" kicker="Normal & Elite" prefix="Campaigns"
-    cta="How to use the ranks" target="#event-basics" artwork={artwork} />
+    cta="Rank progression" target="#rank-progression" artwork={artwork} />
+  <RankProgression slot="guides" />
 </FeaturedInfographicPage>

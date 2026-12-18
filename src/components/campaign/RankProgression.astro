@@ -1,0 +1,265 @@
+---
+import { rankReferences, type RankReference } from '../../lib/campaigns';
+import { getRequiredRecommendationCampaigns } from '../../data/campaigns/requiredRecommendations';
+import upgrades from '../new-player/upgrades.json';
+import art from '../new-player/guide-art.json';
+import Arrow from '../art/Arrow.astro';
+
+const ranks = Object.values(rankReferences)
+  .filter(rank => rank.sort <= rankReferences.Adamantine2.sort)
+  .sort((a, b) => a.sort - b.sort);
+const tiers = Map.groupBy(ranks, rank => rank.name.split(' ')[0]);
+
+// The infographic reserves S for Silver. Use just the step for Stone and Iron.
+const label = (rank: RankReference) =>
+  (rank.sort < rankReferences.Bronze1.sort ? '' : rank.id[0]) + rank.id.slice(-1);
+
+const targets = getRequiredRecommendationCampaigns().flatMap(campaign => campaign.recommendations);
+const highest = targets.flatMap(hero => [rankReferences[hero.normal.rankId], rankReferences[hero.elite.rankId]])
+  .reduce((a, b) => a.sort > b.sort ? a : b);
+const bellator = targets.find(hero => hero.characterId === 'ultraInceptorSgt')!;
+const path = ranks.filter(rank =>
+  rank.sort >= rankReferences[bellator.normal.rankId].sort && rank.sort <= rankReferences[bellator.elite.rankId].sort
+);
+const firstUpgrades = upgrades.heroes.find(hero => hero.slug === 'bellator')!.slots[0].map(id => ({
+  src: art[id as keyof typeof art],
+  name: upgrades.materials[id as keyof typeof upgrades.materials].name,
+}));
+const rankUps = path.length - 1;
+---
+
+<section id="rank-progression" class="content-section progression" aria-labelledby="progression-heading">
+  <div class="ladder">
+    <h2 id="progression-heading">Rank progression</h2>
+    <p>Read across, then down. <strong>Bronze III (B3)</strong> leads to <strong>Silver I (S1)</strong>.</p>
+    <ol class="tiers" role="list">
+      {Array.from(tiers, ([tier, steps]) => (
+        <li>
+          <strong>{tier}</strong>
+          {steps.map(rank => (
+            <span class="step" title={rank.name}>
+              <img src={rank.badge} width="48" height="48" loading="lazy" alt={rank.name} />
+              <span aria-hidden={rank.sort < rankReferences.Bronze1.sort}>{label(rank)}</span>
+            </span>
+          ))}
+        </li>
+      ))}
+    </ol>
+    <p>Our highest campaign target is <strong>{highest.name} ({label(highest)})</strong>.</p>
+  </div>
+
+  <div class="example">
+    <header style={{ '--scene': 'url(' + art.back + ')' }}>
+      <img src={art.bellator} alt="" width="512" height="512" loading="lazy" />
+      <span>Indomitus</span>
+      <h3>Bellator</h3>
+    </header>
+    <div class="first">
+      <h4>First rank-up</h4>
+      <p>Fill all six upgrade slots to move up one rank. If a slot is locked, check Bellator’s XP level and rarity.</p>
+      <div class="diagram">
+        <span><img src={rankReferences.Stone1.badge} alt="" width="48" height="48" loading="lazy" />Stone I</span>
+        <Arrow />
+        <div class="slots">
+          {firstUpgrades.map(({src, name}) => (
+            <img src={src} alt={name} title={name} width="40" height="40" loading="lazy" />
+          ))}
+        </div>
+        <Arrow />
+        <span><img src={rankReferences.Stone2.badge} alt="" width="48" height="48" loading="lazy" />Stone II</span>
+      </div>
+      <a href="/beginner-guide/#upgrades">Find these upgrades <Arrow /></a>
+    </div>
+    <div class="targets">
+      <h4>Campaign targets</h4>
+      <p>{label(path[0])} to {label(path[rankUps])} takes <strong>{rankUps} rank-ups</strong> ({rankUps * firstUpgrades.length} upgrades).</p>
+      <div class="diagram">
+        {path.map((rank, index) => (
+          <span>
+            {index > 0 && <Arrow />}
+            <img src={rank.badge} alt="" width="48" height="48" loading="lazy" />
+            {rank.name}
+            {index === 0 && <strong>Normal</strong>}
+            {index === rankUps && <strong>Elite</strong>}
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .progression {
+    display: grid;
+    grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    padding: clamp(15px, 2.2vw, 28px);
+    margin-bottom: 32px;
+    border: 1px solid var(--tm-edge);
+    border-radius: 12px;
+    color: var(--tm-fg);
+  }
+  h2, h3, h4, p, ol { margin: 0; }
+  p { color: var(--tm-copy); font-size: .95rem; line-height: 1.55; text-wrap: pretty; }
+  strong { font-weight: 600; color: var(--tm-fg); }
+  img { display: block; object-fit: contain; }
+  .ladder { display: flex; flex-direction: column; gap: .75rem; container-type: inline-size; }
+  .ladder p strong { white-space: nowrap; }
+  .tiers {
+    display: grid;
+    grid-auto-rows: 1fr;
+    flex: 1;
+    list-style: none;
+    padding: 0;
+    background: #10100f;
+    border: 1px solid var(--tm-edge);
+    border-radius: 9px;
+  }
+  .tiers li {
+    display: grid;
+    grid-template-columns: 1.2fr repeat(3, 1fr);
+    align-items: center;
+    padding: .55rem 1rem;
+  }
+  .tiers li + li { border-top: 1px solid #302f2a; }
+  .tiers strong { font-size: .96rem; }
+  .step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    gap: .5rem;
+    font-size: .9rem;
+    font-weight: 550;
+  }
+  .step + .step::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    border: solid #908365;
+    border-width: 2px 2px 0 0;
+    transform: translateX(-70%) rotate(45deg);
+  }
+  .step span { min-width: 2ch; }
+  .ladder p:last-child strong { color: var(--tm-gold); }
+  .example {
+    container-type: inline-size;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    background: #101722;
+    border: 1px solid #354252;
+    border-radius: 9px;
+    overflow: hidden;
+  }
+  header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 2rem 5%;
+    background: linear-gradient(90deg, #0a101a 3%, #0a101aaa 57%, #0a101a22), var(--scene) center / cover;
+  }
+  header img {
+    position: absolute;
+    z-index: -1;
+    top: -4%;
+    right: 0;
+    height: 160%;
+    width: auto;
+    max-width: 58%;
+    object-fit: cover;
+    object-position: top left;
+    mask-image: linear-gradient(to right, transparent, black 17%);
+  }
+  header span {
+    color: var(--tm-gold);
+    font-size: .76rem;
+    text-transform: uppercase;
+    letter-spacing: .13em;
+    font-weight: 650;
+  }
+  h3 { font-size: clamp(1.65rem, 3vw, 2.15rem); letter-spacing: -.035em; }
+  .first, .targets { padding: 1.15rem 5%; border-top: 1px solid #324151; }
+  .first { padding-bottom: .4rem; display: grid; align-content: space-evenly; }
+  h4 { font-size: 1.12rem; margin-bottom: .3rem; }
+  .diagram {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    text-align: center;
+    font-size: .86rem;
+  }
+  .diagram span { display: grid; justify-items: center; gap: .35rem; flex: 1; }
+  .diagram :global(svg) { color: var(--tm-gold); }
+  .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-inline: 4%; }
+  .slots img {
+    padding: 2px;
+    background: #1f2e40;
+    border: 1px solid #42546a;
+    border-radius: 5px;
+  }
+  a {
+    display: inline-flex;
+    justify-self: start;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+    margin-top: .35rem;
+    color: var(--tm-gold);
+    font-size: .88rem;
+    font-weight: 550;
+    text-decoration: none;
+  }
+  a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
+  .targets .diagram { align-items: start; }
+  .targets span { position: relative; }
+  .targets :global(svg) { position: absolute; top: 14px; left: 0; transform: translateX(-50%); }
+  .targets .diagram strong { color: var(--tm-gold); font-size: .8rem; }
+
+  @media (max-width: 54rem) {
+    .progression { grid-template-columns: minmax(0, 1fr); }
+    header { padding-block: 1.5rem; }
+    .diagram { width: min(100%, 27rem); margin-inline: auto; }
+  }
+  @container (width < 28rem) {
+    .tiers li { grid-template-columns: 6rem repeat(3, minmax(0, 1fr)); padding: .4rem .5rem; }
+    .tiers strong { font-size: .84rem; }
+    .step { gap: .3rem; font-size: .84rem; }
+    .step img { width: 40px; height: 40px; }
+  }
+  @container (width < 23rem) {
+    .step { flex-direction: column; gap: .15rem; font-size: .8rem; }
+    .step span { text-align: center; }
+    .step img { width: min(36px, 70%); height: 36px; }
+    .slots { margin-inline: 2%; }
+    .slots img { width: 32px; height: 32px; }
+  }
+  @container (width < 21rem) {
+    .diagram { font-size: .76rem; }
+    .diagram :global(svg) { width: 14px; }
+    .slots { gap: 3px; }
+    .slots img { width: 8cqw; height: 8cqw; }
+    .targets .diagram strong { font-size: .72rem; }
+    .first, .targets { padding-inline: .7rem; }
+  }
+  @container (width < 17rem) {
+    .first, .targets { padding-inline: .45rem; }
+    .slots { margin-inline: 1%; }
+    .diagram span img { width: 16cqw; }
+    .tiers li { grid-template-columns: minmax(5.5rem, 1.6fr) repeat(3, minmax(0, 1fr)); }
+  }
+  @container (width < 15rem) {
+    .tiers li { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: .35rem; }
+    .tiers strong { grid-column: 1 / -1; }
+    .ladder p strong { white-space: normal; }
+    header img { opacity: .45; }
+    .diagram { flex-direction: column; gap: .25rem; }
+    .diagram span { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+    .first .diagram :global(svg) { transform: rotate(90deg); }
+    .slots img { width: 14cqw; height: 14cqw; }
+    .targets .diagram { gap: 1rem; }
+    .targets :global(svg) { top: -.9rem; left: 8cqw; transform: translateX(-50%) rotate(90deg); }
+  }
+</style>
