@@ -35,7 +35,7 @@ const catalog = new Map<Profile, Set<string>>([
   [
     'figure',
     new Set(
-      ['bellator', 'snot', 'magnus', 'titus', 'cawl', 'anuphet', 'tank', 'lysander', 'reszan-hre', 'heroes/grimaldus', 'heroes/reszan'].map(
+      ['bellator', 'snot', 'magnus', 'titus', 'cawl', 'anuphet', 'tank', 'lysander', 'reszan-hre', 'heroes/archimatos', 'heroes/grimaldus', 'heroes/reszan'].map(
         (name) => `/design/${name}.webp`,
       ),
     ),

@@ -139,7 +139,7 @@ function previewProps(src: string, count: number, news = false) {
       <div class="tm-tiles">
         <Tile label="Rankings & stats" title="Hero Guides" href="/heroes/" figure="titus" scene="stars" />
         <Tile label={`Season ${currentGuildRaidSeason.seasonNumber}`} title="Guild Raid" href="/guild-raid/" figure="cawl" scene="meridian" />
-        <Tile label="Normal & Elite" title="Campaigns" href="/campaigns/" figure="anuphet" scene="green" />
+        <Tile label="Normal & Elite" title="Campaigns" href="/campaigns/" figure="heroes/archimatos" scene="green" />
       </div>
       <div class="tm-linkrow">
         <a href="/guild-wars/">Guild Wars <Arrow /></a><a href="/events/">Events <Arrow /></a>
@@ -222,6 +222,22 @@ function previewProps(src: string, count: number, news = false) {
     }
     .tm-home :global(.tm-mainstory[data-home-feature="game-update-1-45"] h1) {
       font-size: clamp(50px, 6.5vw, 86px);
+    }
+  }
+  /* Anchor Archimatos by his face as the Campaigns card changes shape. */
+  [data-home-directory="guides"] :global(.tm-tile[class~="tm-t-heroes/archimatos"] .tm-figure) {
+    width: auto;
+    max-width: none;
+    height: 157%;
+    left: 80%;
+    top: 54%;
+    transform: translate(-68%, -37%);
+  }
+  @media (max-width: 760px) {
+    [data-home-directory="guides"] :global(.tm-tile[class~="tm-t-heroes/archimatos"] .tm-figure) {
+      height: 131%;
+      left: 71%;
+      top: 64%;
     }
   }
   .featured-guides .tm-row { flex-wrap: wrap; gap: .5rem 1rem; }
