@@ -15,6 +15,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import RequiredHeroIcons from "../components/campaign/RequiredHeroIcons.astro";
 import { newsArticles, gameUpdate145 } from "../data/news";
+import { skillAcademy } from "../data/skillAcademy";
 import { discoveryGraphics } from "../data/graphics";
 
 // Keep featuredContent as the ordered promotion inventory. The beginner link is always directory navigation.
@@ -36,9 +37,9 @@ const featuredContent = [
     image: "/design/heroes/grimaldus.webp",
   },
   {
-    id: "reszan", href: "/heroes/reszan/", title: "Reszan Moradus",
-    description: "Get your Guild War attackers past Overwatch with Shrouding.",
-    image: "/design/heroes/reszan.webp",
+    id: "skill-academy", href: skillAcademy.href, title: skillAcademy.title,
+    description: skillAcademy.description,
+    image: "/design/first-week/bellator-ee58336e9e.webp",
   },
 ];
 const [lead, ...more] = featuredContent;
@@ -46,7 +47,7 @@ const art: Record<string, {figure: string; scene: string; label: string; png?: s
   "game-update-1-45": { figure:"grimaldus-update", scene:"ruins", label:gameUpdate145.period, png:gameUpdate145.image },
   "reszan-hre": { figure:"reszan-hre", scene:"hall", label:"Know No Fear", png:"/images/hre-reszan.png" },
   grimaldus: { figure:"heroes/grimaldus", scene:"worlds/chapel", label:"Hero Guide · Raid" },
-  reszan: { figure:"heroes/reszan", scene:"worlds/perimeter", label:"Hero Guide · War" },
+  "skill-academy": { figure:"first-week/bellator-ee58336e9e", scene:"worlds/perimeter", label:"Battle tips" },
 };
 const leadArt = lead && art[lead.id];
 // Changes in content, order or artwork produce a new measurable feature set.
@@ -231,13 +232,17 @@ function previewProps(src: string, count: number, news = false) {
     height: 132%;
     transform: translate(-64%, -13%);
   }
-  .featured-guides :global([data-home-feature="reszan"] .tm-figure) {
+  .featured-guides :global([data-home-feature="skill-academy"] .tm-figure) {
     height: 127%;
-    transform: translate(-48%, -14%);
+    transform: translate(-43%, -14%);
   }
   .featured-guides :global(.tm-tiletext h3) { overflow-wrap: anywhere; }
   @media (max-width: 760px) {
     .featured-guides :global(.tm-tile:not(:first-child) .tm-figure) { top: 62%; left: 70%; }
+    .featured-guides :global([data-home-feature="skill-academy"] .tm-figure) {
+      height: 110%;
+      transform: translate(-32%, -23%);
+    }
     .featured-guides :global(.tm-tile:not(:first-child) .tm-tiletext h3) {
       max-width: 100%;
       margin: 6px 0 0;
