@@ -1,0 +1,65 @@
+---
+import CreatorCheckoutDemo from './CreatorCheckoutDemo.astro';
+import { currency, shipment } from '../../data/news/grotmas';
+const benefits = [
+  ['/images/blackstone.webp', '1,000', 'Blackstone'],
+  [currency, '200', 'Stikkbombs up front'],
+  [currency, '+8', 'Stikkbombs per qualifying payout'],
+  ['/images/news/machine-spirit-resurgent/event-points.webp', '10', 'Premium missions'],
+];
+---
+<section id="bonus-shipment" class="grotmas-shipment" aria-labelledby="shipment-heading">
+  <header>
+    <img src={shipment} width="116" height="92" loading="lazy" alt="" />
+    <div>
+      <h2 id="shipment-heading">Bonus Shipment</h2>
+      <p>Each optional US$9.99 shipment covers one week. For the Aeldari shipment, wait until Jan&nbsp;1.</p>
+    </div>
+  </header>
+  <div class="shipment-benefits">
+    {benefits.map(([image, amount, benefit]) => (
+      <div><img src={image} alt="" width="42" height="42" loading="lazy" /><div><strong>{amount}</strong><span>{benefit}</span></div></div>
+    ))}
+  </div>
+  <p>Finish all ten missions for another <strong>500 Stikkbombs and 900 event points</strong>. Check your <a href="#shipment-math">Krate 20 math</a> before buying.</p>
+  <div id="webstore-code" class="grotmas-support">
+    <div>
+      <h3>Support Terminus Maximus</h3>
+      <p>If you’re picking up a shipment or anything else in the Web Store, you can support my guides with creator code <strong>TERMINUS</strong>.</p>
+      <div class="grotmas-code">
+        <label for="creator-code">Web Store creator code</label>
+        <input id="creator-code" value="TERMINUS" type="text" readonly spellcheck="false" />
+        <div>
+          <button type="button" id="copy-creator-code" hidden>Copy TERMINUS</button>
+          <a href="https://hub.tacticusgame.com/store" target="_blank" rel="noopener noreferrer">Open Web Store ↗</a>
+        </div>
+        <p id="copy-code-status" role="status" aria-live="polite"></p>
+      </div>
+      <ol>
+        <li>At checkout, find <strong>Add creator code</strong> below the promo-code field.</li>
+        <li>Enter <strong>TERMINUS</strong> and press <strong>APPLY</strong>.</li>
+        <li>Look for <strong class="applied-code">TERMINUS in green</strong> before you pay.</li>
+      </ol>
+      <p class="note">I receive Blackstone from qualifying purchases. Your price and rewards stay the same.</p>
+    </div>
+    <CreatorCheckoutDemo productIcon={shipment} currency="Stikkbombs" />
+  </div>
+</section>
+<script>
+  const copyButton = document.querySelector<HTMLButtonElement>('#copy-creator-code');
+  const code = document.querySelector<HTMLInputElement>('#creator-code');
+  const status = document.querySelector<HTMLElement>('#copy-code-status');
+  if (copyButton && code && status) {
+    copyButton.hidden = false;
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.value);
+        status.textContent = 'TERMINUS copied to clipboard.';
+      } catch {
+        code.focus();
+        code.select();
+        status.textContent = 'Copy the selected code from the box above.';
+      }
+    });
+  }
+</script>

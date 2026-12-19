@@ -29,12 +29,17 @@ export function GET() {
   names.set('/hre/', ['Hero Release Events', 'HRE Daras Carrow missions archive']);
   names.set('/hre/reszan/', ['Reszan HRE Missions', 'Know No Fear Oaths Battle Pass dailies Blue Star Moradus']);
   names.set('/news/game-update-1-45/', ['Game Update 1.45', 'Grotmas Stikkbombs Crusade Baldr calendar support buffs']);
+  names.set('/news/spoils-of-grotmas/', ['Spoils of Grotmas', 'Stikkbombs Gobbo’s Sack T’au Aeldari shop Krates relics Squig Smash Da Red Gobbo']);
   names.set('/heroes/', ['Hero Guides', 'ratings rankings directory']);
   names.set('/guild-raid/', ['Guild Raid', 'bosses teams']);
   names.set('/lre/', ['LRE · Legendary Release Events', 'legendary events']);
   names.set('/heroes/top-10/', ['Top 10 Heroes', 'rankings']);
   names.set('/replay-library/', ['Replay Library', 'Guild Raid videos Raidman']);
-  const paths = sitePaths();
+  const hidden = new Set(
+    allNewsArticles.filter(article => 'hideFromSearch' in article && article.hideFromSearch)
+      .map(article => canonicalPath(article.href)),
+  );
+  const paths = sitePaths().filter(path => !hidden.has(path));
   const common = [
     '/beginner-guide/',
     skillAcademy.href,

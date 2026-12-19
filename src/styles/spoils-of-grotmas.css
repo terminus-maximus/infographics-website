@@ -1,0 +1,281 @@
+.grotmas-page {
+  --winter-gold: #ffda83;
+  --tau: #80e3ef;
+  --aeldari: #ffafc8;
+}
+
+.grotmas-page .tau { --faction: var(--tau); --wash: #102c34; }
+.grotmas-page .aeldari { --faction: var(--aeldari); --wash: #331d2c; }
+.grotmas-page { line-height: 1.6; }
+.grotmas-page :is(h2,h3,h4) { text-wrap: balance; }
+.grotmas-page h2 { font-size: clamp(1.45rem, 3vw, 2rem); color: var(--winter-gold); }
+.grotmas-page h4 { font-size: 1.12rem; line-height: 1.35; margin: 0; }
+.grotmas-page :is(a, input, button, summary):focus-visible { outline: 2px solid var(--winter-gold); outline-offset: 4px; }
+.grotmas-page :is(button,input) { font: inherit; }
+.grotmas-page img { object-fit: contain; flex-shrink: 0; }
+.grotmas-page [id] { scroll-margin-top: 1.5rem; }
+.grotmas-cover .tm-cover .creator-shortcut {
+  grid-column: 1 / -1;
+  color: #ffda83;
+  border-color: #ae8c41;
+  background: #101a24e6;
+}
+.grotmas-page :is(.grotmas-byline, .jump-links) { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
+.grotmas-page .grotmas-byline, .grotmas-page .grotmas-byline p { font-size: .86rem; margin: 0; }
+.grotmas-page .grotmas-byline .event-context { margin-left: auto; }
+.grotmas-page .jump-links { gap: .5rem; margin: 1.1rem 0 1.6rem; }
+.grotmas-page .jump-links a { display: flex; align-items: center; justify-content: center; min-height: 44px; flex: auto; color: #f7f2e8; }
+.grotmas-page .jump-links a:last-child { color: var(--winter-gold); border-color: #826738; }
+.grotmas-page .grotmas-lead { display: grid; grid-template-columns: minmax(0, 2fr) minmax(295px, 1fr); gap: clamp(22px, 3vw, 46px); align-items: start; margin-bottom: 2rem; }
+.grotmas-page .infographic-figure { max-width: none; }
+.grotmas-page .infographic-figure figcaption { margin-top: .55rem; }
+.grotmas-page .grotmas-shortlist h2 { margin: 0; font-size: clamp(1.3rem, 2.25vw, 1.8rem); }
+.grotmas-shortlist a { display: grid; grid-template-columns: 56px 1fr; gap: 1rem; align-items: center; padding-block: 1.15rem; font-size: .94rem; line-height: 1.5; text-decoration: none; }
+.grotmas-page .grotmas-shortlist a { color: #dbd9d4; }
+.grotmas-shortlist a + a { border-top: 1px solid #363435; }
+.grotmas-shortlist img { justify-self: center; }
+.grotmas-shortlist b { display: block; font-size: 1.06rem; margin-bottom: .24rem; color: var(--faction, var(--winter-gold)); }
+.grotmas-shortlist a:hover b { text-decoration: underline; }
+
+/* The Web Store walkthrough stays visible alongside the referral instructions. */
+.grotmas-page .grotmas-shipment {
+  border: 1px solid #614a28;
+  border-top: 3px solid #e3b85a;
+  border-radius: 14px;
+  background: linear-gradient(150deg, #262118, #171614 42%);
+  padding: clamp(16px, 3vw, 32px);
+}
+.grotmas-shipment header, .shipment-benefits > div { display: flex; align-items: center; gap: 1.2rem; }
+.grotmas-page .grotmas-shipment header h2 { border: 0; margin: 0; padding: 0; }
+.grotmas-page .grotmas-shipment header p { margin: .35rem 0 0; }
+.shipment-benefits { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin: 1.3rem 0 1rem; }
+.shipment-benefits > div { gap: .8rem; padding: .9rem; border-radius: 8px; border: 1px solid #53442d; background: #251f16; }
+.grotmas-page .shipment-benefits strong { display: block; font-size: 1.45rem; color: var(--winter-gold); line-height: 1.3; }
+.shipment-benefits span { display: block; font-size: .84rem; line-height: 1.4; }
+.grotmas-support { display: grid; grid-template-columns: minmax(0, 1fr) minmax(490px, 1.15fr); gap: clamp(26px, 4vw, 56px); border-top: 1px solid #53442d; padding-top: 1.6rem; margin-top: 1.6rem; }
+.grotmas-support > div { align-self: center; }
+.grotmas-page .grotmas-support h3 { font-size: clamp(1.4rem, 2.2vw, 1.75rem); margin: 0 0 .6rem; }
+.grotmas-support .creator-checkout-guide { padding: 0; border: 0; margin: 0; }
+.grotmas-page .grotmas-support figcaption h3 { font-size: 1.18rem; }
+.grotmas-page .grotmas-support .checkout-example { padding: 1rem; }
+.grotmas-page .grotmas-support ol { padding-left: 1.35rem; margin-block: 1.25rem; }
+.grotmas-support li { margin-bottom: .6rem; }
+.grotmas-support li::marker { font-weight: 700; color: var(--winter-gold); }
+.grotmas-page .grotmas-support strong.applied-code { color: #9aed91; }
+.grotmas-page .grotmas-support .note { color: #bdb9ae; }
+.grotmas-code { padding: 1.3rem; border-radius: 10px; background: #101a24; border: 1px solid #a68037; }
+.grotmas-code label { display: block; text-transform: uppercase; letter-spacing: .09em; color: #d3d9e2; font-size: .8rem; }
+.grotmas-page .grotmas-code input { display: block; padding: 0; color: var(--winter-gold); background: transparent; border: 0; font-size: clamp(2rem, 3vw, 2.7rem); font-weight: 750; letter-spacing: .035em; width: 100%; margin: .1rem 0 .75rem; }
+.grotmas-code > div { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.grotmas-page .grotmas-code button, .grotmas-page .grotmas-code a {
+  flex: auto; min-height: 46px; padding: .65rem .8rem; line-height: 1.35; font-size: .9rem;
+  cursor: pointer; font-weight: 600; border: 1px solid var(--winter-gold); border-radius: 5px;
+}
+.grotmas-page .grotmas-code button { background: var(--winter-gold); color: #17130c; }
+.grotmas-page .grotmas-code a { display: flex; justify-content: center; align-items: center; color: var(--winter-gold); text-decoration: none; }
+.grotmas-code :is(button,a):hover { filter: brightness(1.16); }
+.grotmas-page #copy-code-status { margin: .6rem 0 0; min-height: 1.4em; font-size: .84rem; }
+
+/* The same picker controls all 14 days and the shared stock table. */
+.grotmas-page .shop-rates, .pick-grid, .krate-inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.shop-rates > div, .krate-cards > div {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .65rem 1rem;
+  padding: 1.15rem; border-radius: 10px; border: 1px solid #393937; background: #1c1b1a;
+}
+.grotmas-page :is(.shop-rates, .krate-cards) h3 { margin: 0; font-size: 1.07rem; }
+.grotmas-page :is(.shop-rates, .krate-cards) p { grid-column: 1 / -1; margin: 0; font-size: .91rem; }
+.grotmas-page .shop-rates strong { display: flex; align-items: center; color: var(--winter-gold); gap: .35rem; }
+.grotmas-page fieldset { margin: 0; min-width: 0; border: 0; padding: 0; }
+.grotmas-page .shop-tier { padding-top: .3rem; margin-top: 1.75rem; }
+.grotmas-page legend { padding: 0; font-size: 1.14rem; font-weight: 600; }
+.grotmas-page fieldset p { font-size: .9rem; margin: 0 0 .9rem; }
+.shop-tier > div { display: flex; gap: .5rem; }
+.shop-jumps { display: flex; flex-wrap: wrap; gap: 1.35rem; margin-top: .8rem; font-size: .91rem; }
+.shop-hint a { white-space: nowrap; }
+.day-price { display: none; }
+.shop-tier label { display: inline-flex; align-items: center; border-radius: 6px; gap: .5rem; min-height: 45px; cursor: pointer; padding: .55rem 1.1rem; background: #202020; font-size: .92rem; border: 1px solid #444; }
+.shop-tier label:has(:checked) { color: var(--winter-gold); background: #322a19; border-color: #c29c45; }
+.shop-tier input { margin: 0; accent-color: var(--winter-gold); width: 16px; height: 16px; }
+.grotmas-shop:not(:has([value="medium"]:checked)) [data-tier="medium"],
+.grotmas-shop:not(:has([value="low"]:checked)) [data-tier="low"],
+.grotmas-shop:has(:is([value="low"], [value="medium"]):checked) :is([data-tier="high"], .top-only),
+.grotmas-shop:not(:has(:is([value="low"], [value="medium"]):checked)) .other-only { display: none; }
+.shop-week, .week-picks { margin: 2rem 0 2.5rem; }
+.faction-heading { display: flex; align-items: center; gap: 1rem; padding: .9rem 1.1rem; background: linear-gradient(105deg, var(--wash), #191919); border-left: 3px solid var(--faction); }
+.grotmas-page .faction-heading h3 { margin: 0; font-size: 1.5rem; }
+.grotmas-page .faction-heading p { margin: 0; font-size: .9rem; color: var(--faction); font-weight: 600; }
+.grotmas-page .faction-heading a { margin-left: auto; color: var(--faction); font-size: .93rem; }
+.grotmas-page .faction-heading + p { margin: .9rem 0 1.25rem; }
+.grotmas-page .shop-days { border: 1px solid #353536; border-radius: 9px; overflow: clip; }
+.grotmas-page .shop-days details { margin: 0; padding: 0; }
+.grotmas-page .shop-days summary, .grotmas-page .day-labels {
+  display: grid; grid-template-columns: 82px minmax(0, 1.3fr) minmax(0, 1.12fr) minmax(0, 1fr) 20px;
+  gap: 1rem; align-items: center; padding: .85rem 1.1rem;
+  color: #f2f1ed; line-height: 1.4; font-size: .91rem; list-style: none; margin: 0;
+}
+.grotmas-page .day-labels { background: var(--wash); color: var(--faction); font-size: .83rem; font-weight: 550; }
+.grotmas-page .shop-days summary::-webkit-details-marker { display: none; }
+.grotmas-page .shop-days summary:focus-visible { outline-offset: -3px; }
+.grotmas-page .shop-days details:nth-child(even) summary { background: #191919; }
+.grotmas-page .shop-days details:is([open],:hover) summary { background: var(--wash); }
+.shop-days time b { color: var(--faction); font-size: 1rem; }
+.shop-days small { display: block; color: #bcbab7; margin-top: .18rem; font-size: .8rem; }
+.day-roster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+.day-roster > span, .day-item, .stock-name { display: flex; align-items: center; gap: .55rem; }
+.open-mark { color: var(--faction); justify-self: end; font-size: 1.45rem; }
+.open-mark::before { content: '+'; }
+details[open] > summary .open-mark::before { content: '−'; }
+.day-stock { padding: 1.15rem; background: #141414; }
+.grotmas-page .day-stock :is(p,a) { font-size: .91rem; }
+.offer-grid { list-style: none; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: 1.5rem; margin: .5rem 0 1rem; padding: 0; }
+.offer-grid li { display: flex; justify-content: space-between; gap: .8rem; align-items: center; line-height: 1.45; font-size: .87rem; padding: .7rem 0; border-top: 1px solid #333; }
+.offer-grid li > span:last-child { color: var(--winter-gold); font-weight: 600; text-align: right; white-space: nowrap; }
+.offer-grid small { font-weight: 400; }
+.offer-grid img { vertical-align: middle; }
+
+/* Keep the same faction colors in the calendar, advice and calculator. */
+.grotmas-pick { display: flex; flex-direction: column; background: linear-gradient(155deg, var(--wash), #1b1b1c 58%); border-radius: 10px; padding: 1.25rem; border: 1px solid #38383b; }
+.grotmas-page .pick-identity { display: flex; align-items: center; gap: 1rem; text-decoration: none; margin-bottom: 1rem; color: var(--winter-gold); }
+.pick-identity img { object-fit: cover; border-radius: 8px; }
+.pick-identity small { display: block; color: var(--faction); font-size: .86rem; }
+.pick-identity b { display: block; color: #fff; line-height: 1.35; font-size: 1.35rem; margin-block: .18rem; }
+.pick-identity:hover b { text-decoration: underline; }
+.grotmas-page .grotmas-pick p { font-size: .92rem; }
+.grotmas-pick dl, .machine-link { margin: auto 0 0; padding: .8rem 0 0; border-top: 1px solid #414141; font-size: .88rem; }
+.grotmas-pick dl { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; }
+.grotmas-pick dt { color: #bdbdbd; font-size: .79rem; }
+.grotmas-pick dd { font-weight: 650; font-variant-numeric: tabular-nums; margin: .25rem 0 0; }
+.grotmas-pick dl > div:first-child :is(dt,dd) { color: var(--winter-gold); }
+.week-relics { margin-top: 1.8rem; }
+.week-relics h4, .week-relics h4 span { display: flex; gap: .45rem; align-items: center; }
+.week-relics h4 { justify-content: space-between; margin-bottom: .6rem; color: var(--faction); font-size: 1.3rem; }
+.week-relics h4 span { color: var(--winter-gold); font-size: .95rem; }
+.grotmas-relic { display: grid; grid-template-columns: auto minmax(200px, 1fr) minmax(0, 2fr); padding-block: 1rem; border-top: 1px solid #353538; align-items: center; gap: 1.2rem; }
+.grotmas-relic > div { font-size: .9rem; color: #ccc; }
+.grotmas-relic strong { display: block; font-size: 1.04rem; color: var(--faction); }
+.grotmas-page .grotmas-relic p { margin: 0; font-size: .94rem; }
+.grotmas-page .compact-table { font-variant-numeric: tabular-nums; margin-block: 1.15rem; }
+.grotmas-page .compact-table :is(td,th) { min-width: 0; text-align: right; padding: .62rem .88rem; vertical-align: middle; }
+.grotmas-page .compact-table tr > :first-child { text-align: left; }
+.grotmas-page .budget-table thead th { color: var(--faction,var(--winter-gold)); background: var(--wash,#242424); }
+.grotmas-page .budget-table tbody td { font-size: 1.2rem; }
+.grotmas-page .budget-table tbody small { font-size: .82rem; }
+.grotmas-page .budget-table tbody tr:last-child > * { border-block: 1px solid #54504b; }
+.grotmas-page .budget-table tbody strong { color: var(--winter-gold); }
+.grotmas-alert { margin: 1.4rem 0 1.9rem; padding: 1.35rem 1.6rem; background: linear-gradient(115deg, #2e251a, #1b1a18); border-left: 3px solid var(--winter-gold); }
+.grotmas-page .grotmas-alert h3 { color: var(--winter-gold); margin-top: 0; font-size: 1.25rem; }
+.grotmas-page .grotmas-alert p:last-child, .grotmas-page .home-events ul { margin-bottom: 0; }
+.grotmas-page #budget h3:not(.grotmas-alert h3) { margin-top: 1.75rem; }
+.grotmas-page .home-events h4 { font-size: 1.35rem; }
+.grotmas-page .home-events .event-label { color: var(--faction); }
+.grotmas-page .home-events ul { padding-left: 1.1rem; }
+.grotmas-page .home-events li::marker { color: var(--faction); }
+.grotmas-page .krate-planner { padding: 1.5rem; border: 1px solid #534531; border-radius: 10px; background: #1b1916; }
+.grotmas-page .krate-planner label { font-size: .9rem; display: block; }
+.grotmas-page .krate-planner input {
+  display: block; width: 100%; margin-top: .5rem; background: #0f0f10; color: var(--winter-gold);
+  border: 1px solid #82745a; border-radius: 5px; padding: .5rem .9rem; font-size: 1.2rem; font-weight: 600;
+}
+.grotmas-page .krate-planner [data-carry] { margin-block: 1.2rem; font-weight: 550; color: #fff; }
+.grotmas-page .krate-planner [data-error] { margin-top: 1rem; color: #ffb6af; }
+.krate-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.krate-cards > div { background: var(--wash); }
+.grotmas-page .krate-cards strong { color: var(--faction); font-size: 1.4rem; line-height: 1.3; }
+.grotmas-page .krate-cards [data-next] { font-size: .86rem; color: var(--faction); }
+.grotmas-page .krate-planner button { margin: 1rem 0 0; padding: .55rem 1rem; color: var(--winter-gold); border-radius: 5px; border: 1px solid #726045; background: #201e19; cursor: pointer; }
+.grotmas-page .krate-planner button:hover { border-color: var(--winter-gold); }
+.krate-note { display: flex; align-items: center; margin: 1.5rem 0; gap: 1rem; }
+.krate-note img { border-radius: 9px; }
+.grotmas-page .krate-note p { margin: 0; }
+
+@media (max-width: 1150px) {
+  .grotmas-page .shop-days summary, .grotmas-page .day-labels { grid-template-columns: 65px 1.3fr 1fr 1fr 18px; padding: .75rem; gap: .7rem; font-size: .85rem; }
+  .day-roster { grid-template-columns: 1fr; gap: .35rem; }
+  .day-roster img { width: 32px; height: 32px; }
+  .shipment-benefits { grid-template-columns: repeat(2, 1fr); }
+  .grotmas-page .grotmas-pick { padding: 1rem; }
+  .grotmas-shortlist a { padding-block: .7rem; font-size: .9rem; }
+}
+@media (max-width: 997px) {
+  .grotmas-support { grid-template-columns: 1fr; gap: 1.25rem; }
+  .grotmas-support .creator-checkout-guide { border-top: 1px solid #514335; padding-top: 1rem; }
+  .grotmas-page .grotmas-lead { grid-template-columns: 1fr; gap: 1.1rem; }
+  .grotmas-shortlist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .grotmas-shortlist h2 { grid-column: 1 / -1; }
+  .grotmas-shortlist a { display: flex; flex-direction: column; align-items: start; border: 0; padding-block: 0; gap: .45rem; }
+  .grotmas-shortlist a img { height: 48px; width: 48px; }
+  .grotmas-shortlist a + a { border: 0; }
+  .pick-grid, .offer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grotmas-page .shop-rates { gap: .7rem; }
+  .shop-rates > div { padding: .8rem; align-content: start; }
+  .grotmas-page .shop-rates h3 { font-size: .95rem; }
+  .grotmas-page .grotmas-byline .event-context { margin-left: 0; }
+}
+
+@media (max-width: 800px) {
+  .grotmas-page .shop-rates, .krate-cards { grid-template-columns: 1fr; }
+  .grotmas-page .shop-rates > div { padding: 1rem; }
+  .grotmas-page .day-labels { display: none; }
+  .day-price { display: inline; color: var(--winter-gold); }
+  .grotmas-page .shop-days summary {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "date plus" "units units" "offer upgrade";
+    gap: .6rem .9rem; padding: 1rem; font-size: .91rem;
+  }
+  .shop-days time { grid-area: date; display: flex; align-items: baseline; gap: .5rem; }
+  .shop-days .open-mark { grid-area: plus; line-height: 1; }
+  .shop-days .day-roster { grid-area: units; grid-template-columns: 1fr 1fr; gap: .9rem; }
+  .day-item { align-self: start; }
+  .shop-days .day-item .skull-shop-icon { width: 36px; height: 36px; }
+  .shop-days .day-roster img { width: 36px; height: 36px; }
+  .grotmas-page .grotmas-relic { grid-template-columns: auto minmax(0, 1fr); gap: .7rem 1rem; }
+  .grotmas-relic p { grid-column: 1 / -1; }
+}
+@media (max-width: 680px) {
+  .grotmas-page .grotmas-byline { gap: .4rem .85rem; }
+  .grotmas-page .grotmas-byline p, .grotmas-page .grotmas-byline a { font-size: .79rem; }
+  .grotmas-page .jump-links { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; margin: .9rem 0 1rem; }
+  .grotmas-page .jump-links a { font-size: .82rem; padding-inline: .35rem; }
+  .grotmas-page .grotmas-shortlist { display: block; }
+  .grotmas-shortlist a { display: grid; grid-template-columns: 48px 1fr; align-items: center; gap: .75rem; padding: .9rem 0; }
+  .grotmas-shortlist a + a { border-top: 1px solid #383838; }
+  .grotmas-page .grotmas-lead { margin-bottom: 1rem; }
+  .grotmas-shipment header { gap: .7rem; }
+  .grotmas-shipment header img { width: 70px; height: 62px; }
+  .grotmas-page .grotmas-shipment header p { font-size: .85rem; }
+  .grotmas-page .grotmas-shipment header h2 { font-size: 1.27rem; }
+  .shipment-benefits { gap: .55rem; }
+  .shipment-benefits > div { flex-direction: column; align-items: start; padding: .75rem; gap: .3rem; }
+  .shipment-benefits img { width: 34px; height: 34px; }
+  .grotmas-page .shipment-benefits strong { font-size: 1.3rem; }
+  .grotmas-code { padding: .85rem; }
+  .grotmas-page .grotmas-support .checkout-example { padding: .65rem; }
+  .grotmas-page .grotmas-support .checkout-order { padding: 1rem .7rem; }
+  .shop-tier > div { gap: .35rem; }
+  .shop-tier label { padding: .5rem .35rem; gap: .25rem; flex: auto; justify-content: center; font-size: .82rem; }
+  .shop-tier input { width: 14px; height: 14px; }
+  .faction-heading { gap: .6rem; padding: .8rem .6rem; }
+  .faction-heading img { width: 40px; height: 40px; }
+  .grotmas-page .faction-heading :is(p,a) { font-size: .78rem; }
+  .grotmas-page .faction-heading h3 { font-size: 1.14rem; }
+  .grotmas-page .shop-days summary { padding: .8rem .65rem; gap: .7rem .5rem; font-size: .82rem; }
+  .day-roster > span, .day-item { gap: .4rem; }
+  .shop-days small { font-size: .73rem; }
+  .shop-days .day-roster { gap: .5rem; }
+  .offer-grid, .pick-grid, .krate-inputs { grid-template-columns: 1fr; }
+  .grotmas-page .compact-table :is(td,th) { font-size: .82rem; padding: .55rem .4rem; }
+  .grotmas-page .compact-table small { font-size: .74rem; }
+  .grotmas-page .stock-name .skull-shop-icon { display: none; }
+  .grotmas-alert, .grotmas-page .krate-planner { padding: 1rem; }
+  .krate-note { align-items: start; }
+  .krate-note img { width: 55px; height: 55px; }
+  .grotmas-page .krate-inputs label { display: grid; align-items: center; grid-template-columns: 1fr 36%; gap: .3rem; }
+  .grotmas-page .krate-inputs input { margin: 0; font-size: 1.05rem; padding: .5rem; }
+}
+@media (max-width: 390px) {
+  .shop-days .day-item { flex-direction: column; align-items: start; }
+  .shop-days .day-roster img { width: 28px; height: 28px; }
+  .grotmas-page .compact-table :is(td,th) { font-size: .77rem; padding-inline: .23rem; }
+  .grotmas-page .grotmas-support .checkout-example { padding: .32rem; }
+  .grotmas-page .grotmas-support .checkout-order { padding: 1rem .45rem; }
+}

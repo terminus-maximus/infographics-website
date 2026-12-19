@@ -1,0 +1,84 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import GuideOpening from '../../components/art/GuideOpening.astro';
+import GuideByline from '../../components/GuideByline.astro';
+import InfographicUpdated from '../../components/InfographicUpdated.astro';
+import EventContext from '../../components/news/EventContext.astro';
+import GrotmasShipment from '../../components/news/GrotmasShipment.astro';
+import GrotmasShop from '../../components/news/GrotmasShop.astro';
+import GrotmasPicks from '../../components/news/GrotmasPicks.astro';
+import GrotmasBudget from '../../components/news/GrotmasBudget.astro';
+import GrotmasKrates from '../../components/news/GrotmasKrates.astro';
+import { spoilsOfGrotmas as article } from '../../data/news';
+import { weeks, currency } from '../../data/news/grotmas';
+import '../../styles/field-guides.css';
+import '../../styles/news.css';
+import '../../styles/grotmas-cover.css';
+import '../../styles/spoils-of-grotmas.css';
+
+const links = [
+  ['tau-shop','T’au shop'], ['aeldari-shop','Aeldari shop'], ['priorities','Heroes & relics'],
+  ['budget','Free rewards'], ['krates','Krate calculator'], ['bonus-shipment','Bonus Shipment'],
+];
+---
+<Layout article={article} title="Spoils of Grotmas Shop Guide | Terminus Maximus" description={article.description}
+  url={article.href} image={article.webImage} showReferralWidget={false}>
+  <Header />
+  <main class="tm-guide tm-press grotmas-cover">
+    <GuideOpening title={article.title} kicker={'Tacticus · ' + article.period} scene="grotmas" figure=""
+      summary="Shop T’au from Dec 25, then Aeldari from Jan 1. Unspent Stikkbombs carry over. Each week has its own Krates."
+      cta="Daily shop" target="#shop" artwork={article.image} artworkTitle={article.title}>
+      <a slot="buttons" class="tm-button creator-shortcut" href="#webstore-code">Code TERMINUS</a>
+    </GuideOpening>
+    <div class="tm-wrap tm-manual news-page grotmas-page">
+      <article>
+        <header class="grotmas-byline">
+          <a href="/news/">← News</a>
+          <GuideByline published={article.published} />
+          <EventContext article={article} />
+        </header>
+        <nav class="jump-links" aria-label="Spoils of Grotmas">
+          {links.map(([id, label]) => <a href={'#' + id}>{label}</a>)}
+        </nav>
+        <section class="grotmas-lead" id="infographic" aria-label="Spoils of Grotmas infographic and key dates">
+          <figure class="infographic-figure">
+            <a href={article.image} target="_blank" rel="noopener noreferrer" data-tm-view data-ga4-infographic-open data-ga4-infographic-title={article.title} data-ga4-link-source="image">
+              <img src={article.webImage} width="1920" height="1080" alt="Spoils of Grotmas shop calendar for all 12 units and 5 relics, weekly targets and Web Store creator code TERMINUS. Full details below." />
+            </a>
+            <figcaption><a href={article.image} target="_blank" rel="noopener noreferrer" data-ga4-infographic-open data-ga4-infographic-title={article.title} data-ga4-link-source="caption">Open the full-size infographic ↗</a>
+              <InfographicUpdated imageSrc={article.image} />
+            </figcaption>
+          </figure>
+          <div class="grotmas-shortlist">
+            <h2>Dates I’d circle</h2>
+            {weeks.map((week, i) => (
+              <a class={week.factionKey} href={'#' + week.factionKey + '-shop'}>
+                <img src={week.roster[0].icon} width="58" height="58" alt="" />
+                <span><b>{i ? 'Jan 6 & 7' : 'Dec 25 & 26'}</b>
+                  {i ? 'Eldryon shards. Set aside 225 Stikkbombs for 125 regular shards or 450 for all 250.' : 'Your only chances at Re’vas shards. Her relic returns Dec 28 and 31.'}</span>
+              </a>
+            ))}
+            <a href="#week-two-points">
+              <img src={currency} width="46" height="46" alt="" />
+              <span><b>Check week two</b>Free missions may fall 30 points short of the last 75 Stikkbombs. See the math ↓</span>
+            </a>
+          </div>
+        </section>
+        <GrotmasShipment />
+        <GrotmasShop />
+        <GrotmasPicks />
+        <GrotmasBudget />
+        <GrotmasKrates />
+        <nav class="guide-links" aria-label="Related guides">
+          <a href="#shop">Back to the shop ↑</a>
+          <a href="/news/game-update-1-45/#grotmas">Game Update 1.45</a>
+          <a href="/heroes/">Hero Guides</a>
+          <a href="/incursion-mow/tsonji/">Tson’ji</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+  <Footer />
+</Layout>

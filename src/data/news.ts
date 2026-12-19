@@ -1,4 +1,23 @@
 import { thumbnailUrl } from '../lib/imageMetadata';
+import schedule from './news/update145-schedule.json';
+
+export const spoilsOfGrotmas = {
+  title: 'Spoils of Grotmas',
+  lifecycle: 'active' as const,
+  archiveSummary: 'T’au and Aeldari shop rotations, Stikkbomb budgets and Grotmas Krates.',
+  href: '/news/spoils-of-grotmas/',
+  description: 'When to buy Re’vas and Eldryon shards, which relics to look for and how many Stikkbombs to save for the second week of Grotmas.',
+  image: '/images/spoils-of-grotmas.png',
+  webImage: '/images/web/spoils-of-grotmas.webp',
+  thumbnail: '/images/thumbnails/spoils-of-grotmas-thumb.webp',
+  thumbnailAlt: 'Da Red Gobbo carrying a Stikkbomb through the snow',
+  published: '2026-12-18',
+  publishedLabel: 'Dec 18, 2026',
+  period: 'Dec 25, 2026 – Jan 7, 2027',
+  startsOn: schedule.events.grotmas.start,
+  endsOn: schedule.events.grotmas.lastDay,
+};
+
 export const gameUpdate145 = {
   title: 'Game Update 1.45',
   lifecycle: 'active' as const,
@@ -15,7 +34,9 @@ export const gameUpdate145 = {
 
 export const gameUpdate144 = {
   title: 'Game Update 1.44',
-  lifecycle: 'active' as const,
+  lifecycle: 'retired' as const,
+  archiveSummary: 'Ahriman’s Legendary Battle Pass, Daras Carrow, Boudicari and the November–December calendar.',
+  hideFromSearch: true,
   href: '/news/game-update-1-44/',
   description: 'Ahriman’s Legendary Battle Pass, Daras Carrow, a new Custodes Machine of War, and the November–December event calendar.',
   image: '/images/Game-Update-144.png',
@@ -25,6 +46,8 @@ export const gameUpdate144 = {
   published: '2026-11-09',
   publishedLabel: 'Nov 9, 2026',
   period: 'Nov 15 – Dec 19, 2026',
+  startsOn: '2026-11-15',
+  endsOn: '2026-12-19',
 };
 
 export const skullHarvest = {
@@ -61,7 +84,7 @@ export const machineSpiritResurgent = {
   endsOn: '2026-12-09',
 };
 
-export const allNewsArticles = [gameUpdate145, machineSpiritResurgent, skullHarvest, gameUpdate144];
+export const allNewsArticles = [spoilsOfGrotmas, gameUpdate145, gameUpdate144, machineSpiritResurgent, skullHarvest];
 export const newsArticles = allNewsArticles.filter(article => article.lifecycle === 'active');
 export const pastEvents = allNewsArticles.filter(article => article.lifecycle === 'retired' && 'endsOn' in article);
 export type NewsArticle = typeof allNewsArticles[number];

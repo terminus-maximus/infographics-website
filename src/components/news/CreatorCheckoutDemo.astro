@@ -1,6 +1,6 @@
 ---
-interface Props { productIcon: string; }
-const { productIcon } = Astro.props;
+interface Props { productIcon: string; currency?: string }
+const { productIcon, currency = 'Cogs' } = Astro.props;
 ---
 <figure class="creator-checkout-guide" id="checkout-code-guide">
   <figcaption>
@@ -16,7 +16,7 @@ const { productIcon } = Astro.props;
       <div class="checkout-order-heading"><span>ORDER SUMMARY</span><small>EDIT</small></div>
       <div class="checkout-product">
         <div class="checkout-product-icon"><img src={productIcon} alt="" width="64" height="64" loading="lazy" /></div>
-        <div class="checkout-product-name"><b>Bonus Shipment</b><span>Extra Cogs + premium missions</span></div>
+        <div class="checkout-product-name"><b>Bonus Shipment</b><span>Extra {currency} + premium missions</span></div>
         <div class="checkout-product-price"><b>$9.99</b><span>Quantity: 1</span></div>
       </div>
       <div class="checkout-promo-row">

@@ -1,0 +1,97 @@
+---
+import { format } from '../../data/news/grotmas';
+import { krates } from '../../data/news/grotmas-shop.json';
+import { factionIcon } from '../../data/news/icons';
+const fields = [
+  ['earn', 'Week 1 earned', 750],
+  ['spend', 'Week 1 spending', 690],
+  ['second', 'Week 2 earned', 725],
+] as const;
+---
+<section id="krates" aria-labelledby="krate-heading">
+  <h2 id="krate-heading">How much should you carry over?</h2>
+  <p>Say you earn <strong>750 Stikkbombs</strong> in week one. Spending 690 gets you Krate 12. The remaining 60 won’t get you to Krate 13, which takes 780. Save that 60 and a week two budget of 725 becomes <strong>785</strong>. That gets you an extra Aeldari Krate.</p>
+  <form class="krate-planner" data-krates={JSON.stringify(krates)} hidden>
+    <fieldset>
+      <legend>Try your own Stikkbomb totals</legend>
+      <p id="budget-help">Include any paid offers in the week you earn them. Leave out carryover and the 100 from Krate 20. The calculator adds both and assumes you spend everything left in week two.</p>
+      <div class="krate-inputs">
+        {fields.map(([name, label, value]) => (
+          <label>{label}<input name={name} type="number" inputmode="numeric" min="0" step="1" value={value} aria-describedby="budget-help" required /></label>
+        ))}
+      </div>
+    </fieldset>
+    <div aria-live="polite" aria-atomic="true">
+      <p data-error hidden></p>
+      <div data-results>
+        <p data-carry></p>
+        <div class="krate-cards">
+          {['T’au Empire', 'Aeldari'].map((faction, i) => (
+            <div class={i ? 'aeldari' : 'tau'}>
+              <img src={factionIcon(faction).src} alt="" width="54" height="54" loading="lazy" />
+              <div><h3>{faction}</h3><strong data-progress></strong></div>
+              <p data-rewards></p><p data-next></p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+    <button type="button" data-reset>Reset example</button>
+  </form>
+  <div class="krate-note">
+    <img src="/images/news/spoils-of-grotmas/profile-theme.webp" alt="The Grotmas profile theme" width="84" height="84" loading="lazy" />
+    <p>Each week starts at zero spent. <strong>Krate 20 takes 1,845 Stikkbombs.</strong> The T’au Krate gives you 100 more Stikkbombs after you open it. The Aeldari Krate unlocks the Grotmas profile theme. Spend your balance by Jan 7. The game converts leftovers to 500 Coins each.</p>
+  </div>
+  <details>
+    <summary>All 20 Krates and cumulative rewards</summary>
+    <p>These totals include every Krate up to that row. You get random shards from that week’s faction in addition to anything you buy in Gobbo’s Sack.</p>
+    <table class="compact-table">
+      <thead><tr><th scope="col">Krate</th><th scope="col">Spent</th><th scope="col">Shards</th><th scope="col">Coins</th></tr></thead>
+      <tbody>{krates.map(({ spend, shards, coins }, i) => (
+        <tr><th scope="row">{i + 1}</th><td>{format(spend)}</td><td>{shards.join('–')}</td><td>{coins.map(format).join('–')}</td></tr>
+      ))}</tbody>
+    </table>
+  </details>
+</section>
+<script>
+  import { planGrotmas, type Krate } from '../../lib/grotmas';
+  const planner = document.querySelector<HTMLFormElement>('[data-krates]');
+  if (planner) {
+    const krates: Krate[] = JSON.parse(planner.dataset.krates!);
+    const fields = Array.from(planner.querySelectorAll('input'));
+    const results = planner.querySelector<HTMLElement>('[data-results]')!;
+    const error = planner.querySelector<HTMLElement>('[data-error]')!;
+    const fmt = (n: number) => n.toLocaleString('en-US');
+    const refresh = () => {
+      const [earned, spent, second] = fields.map(field => field.valueAsNumber);
+      const plan = planGrotmas(krates, earned, spent, second);
+      error.hidden = Boolean(plan);
+      results.hidden = !plan;
+      if (!plan) {
+        error.textContent = spent > earned ? 'Week 1 spending can’t exceed what you earn that week.' : 'Enter a whole number of Stikkbombs in each box, starting at zero.';
+        return;
+      }
+      const { tau, aeldari, saved, bonus, available } = plan;
+      results.querySelector('[data-carry]')!.textContent =
+        fmt(saved) + ' saved' + (bonus ? ' + 100 from Krate 20' : '') + ' + ' + fmt(second) + ' earned in week 2 = ' + fmt(available) + ' Stikkbombs for Aeldari.';
+      [tau, aeldari].forEach(({ number, shards, coins, toNext }, index) => {
+        const card = results.querySelectorAll('.krate-cards > div')[index];
+        card.querySelector('[data-progress]')!.textContent = number ? 'Krate ' + number : 'No Krates yet';
+        card.querySelector('[data-rewards]')!.textContent = number
+          ? shards.join('–') + ' random shards and ' + coins.map(fmt).join('–') + ' Coins.'
+          : 'Spend 30 to open the first one.';
+        card.querySelector('[data-next]')!.textContent = toNext
+          ? fmt(toNext) + ' more to reach Krate ' + (number + 1) + '.'
+          : index ? 'Grotmas profile theme unlocked.' : '100 bonus Stikkbombs added to week 2.';
+      });
+    };
+    planner.addEventListener('input', refresh);
+    planner.querySelector('[data-reset]')!.addEventListener('click', () => {
+      planner.reset();
+      refresh();
+    });
+    planner.addEventListener('submit', event => event.preventDefault());
+    refresh();
+    planner.hidden = false;
+  }
+</script>

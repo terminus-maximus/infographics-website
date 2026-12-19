@@ -1,0 +1,53 @@
+---
+import { weeks, currency } from '../../data/news/grotmas';
+import { factionIcon } from '../../data/news/icons';
+import ShopIcon from './SkullShopIcon.astro';
+import UpdateDate from './UpdateDate.astro';
+---
+<section id="priorities" aria-labelledby="picks-heading">
+  <h2 id="picks-heading">Who I’d buy</h2>
+  <p>Check how many shards you need for the next unlock or promotion. If you’re 40 short, two packs cost 90. That leaves you 135 more Stikkbombs than buying all five packs that day.</p>
+  <p class="note">Scores come from the <a href="/heroes/">Hero Guides</a>. The dates under each name are the two days you can buy their shards. Relics cost 190 each in the highest shop tier.</p>
+  {weeks.map((week, i) => (
+    <div class:list={['week-picks', week.factionKey]} id={week.factionKey + '-picks'}>
+      <header class="faction-heading">
+        <img src={factionIcon(week.faction).src} alt="" width="58" height="58" loading="lazy" />
+        <div><p>Week {week.number} · <UpdateDate event={i === 0 ? 'grotmasWeek1' : 'grotmasWeek2'} /></p>
+          <h3>{week.faction}</h3></div>
+        <a href={'#' + week.factionKey + '-shop'}>Shop dates ↑</a>
+      </header>
+      {i === 0
+        ? <p>Start with Re’vas. If you’re building the <a href="/guild-raid/boss-meta/">Ghazghkull Battlesuit team</a>, check Darkstrider’s shard count too. Both are on sale Dec 26.</p>
+        : <p>Missing one of the three required <a href="/campaigns/saim-hann/">Saim-Hann</a> heroes? Start there. Aethana and Calandis are both available Jan 1. Save for Eldryon on Jan 6 and 7.</p>}
+      <div class="pick-grid">
+        {week.roster.map(unit => (
+          <div class="grotmas-pick" data-shop-unit={unit.id}>
+            <a class="pick-identity" href={unit.href}>
+              <img src={unit.portrait} alt="" width="76" height="100" loading="lazy" />
+              <span><small>{unit.role}</small><b>{unit.name}</b><span>{unit.dates}</span></span>
+            </a>
+            <p>{unit.copy}</p>
+            {unit.scores ?
+              <dl>{[
+                ['Overall', unit.scores.final_score?.toFixed(2)],
+                ['Raid', unit.scores.raid?.toFixed(1)],
+                ['War', unit.scores.war?.toFixed(1)],
+                ['Horde', unit.scores.horde?.toFixed(1)],
+              ].map(([label, score]) => <div><dt>{label}</dt><dd>{score}</dd></div>)}</dl>
+              : <a class="machine-link" href={unit.href}>Tson’ji’s Machine of War guide →</a>}
+          </div>
+        ))}
+      </div>
+      <div class="week-relics">
+        <h4>{i === 0 ? 'T’au' : 'Aeldari'} relics <span>190 <img src={currency} width="22" height="22" alt="Stikkbombs" loading="lazy" /> each</span></h4>
+        {week.relics.map(relic => (
+          <div class="grotmas-relic" data-shop-relic={relic.id}>
+            <ShopIcon category="Relics" icon={relic.icon} size={70} rarity="Mythic" />
+            <div><strong>{relic.name}</strong><a href={relic.owner.href}>{relic.owner.name}</a> · {relic.dates}</div>
+            <p>{relic.advice}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  ))}
+</section>

@@ -1,0 +1,158 @@
+---
+import ShopIcon from './SkullShopIcon.astro';
+import UpdateDate from './UpdateDate.astro';
+import shop from '../../data/news/grotmas-shop.json';
+import { currency, dayLabel, format, item, tiers, weeks } from '../../data/news/grotmas';
+import { factionIcon } from '../../data/news/icons';
+const requisitions = [
+  { label: 'Requisition', icon: 'requisition', price: 15, limit: 15 },
+  { label: 'Blessed', icon: 'blessed-requisition', price: 20, limit: 10 },
+];
+const book = { high: 'Mythic', medium: 'Legendary', low: 'Rare' };
+const shopArt = '/images/news/spoils-of-grotmas/';
+---
+<section id="shop" class="grotmas-shop" aria-labelledby="shop-heading">
+  <h2 id="shop-heading">Gobbo’s Sack</h2>
+  <p>The shop opens at Power Level 6. Each unit gets two dates. Buy on the first one if you need more than 125 regular shards or 25 Mythic shards. <strong>Finish missions by Dec 30 and Jan 6.</strong> You can still shop on Dec 31 and Jan 7.</p>
+  <div class="shop-rates">
+    {[
+      ['Regular shards', '45', 'Up to 5 packs per unit each day. Both dates give you 250 shards for 450 Stikkbombs.'],
+      ['Mythic shards', '220', 'At Blue Star or higher this replaces the regular pack. One per day gets you 50 shards for 440.'],
+    ].map(([title, cost, copy], i) => (
+      <div>
+        <ShopIcon category="Shards" rarity={i ? 'Mythic' : ''} icon={weeks[0].roster[0].icon} size={55} />
+        <div><h3>{title}</h3><strong>25 for {cost} <img src={currency} alt="Stikkbombs" width="21" height="21" /></strong></div>
+        <p>{copy}</p>
+      </div>
+    ))}
+    <div>
+      <img src="/images/news/rewards/blessed-requisition.webp" alt="" width="52" height="52" loading="lazy" />
+      <div><h3>Monday Requisitions</h3><strong>Dec 28 & Jan 4</strong></div>
+      <p>Requisition Orders replace shards. Buy up to 15 regular orders at 15 each and 10 Blessed orders at 20 each.</p>
+    </div>
+  </div>
+
+  <fieldset class="shop-tier" id="shop-tier">
+    <legend>Which XP Book is in your shop?</legend>
+    <p>Match the book to see your equipment, upgrades and daily prices. Open a date for the full rotation.</p>
+    <div>
+      {tiers.map(tier => <label><input name="shop-tier" type="radio" value={tier} checked={tier === 'high'} /><span>{book[tier]}</span></label>)}
+    </div>
+    <nav class="shop-jumps" aria-label="Jump to your shop">
+      <a href="#tau-shop">T’au</a><a href="#aeldari-shop">Aeldari</a><a href="#daily-stock">Daily prices</a>
+    </nav>
+  </fieldset>
+
+  {weeks.map((week, i) => (
+    <div id={week.factionKey + '-shop'} class:list={['shop-week', week.factionKey]}>
+      <header class="faction-heading">
+        <img src={factionIcon(week.faction).src} width="58" height="58" alt="" loading="lazy" />
+        <div><p>Week {week.number} · <UpdateDate event={i === 0 ? 'grotmasWeek1' : 'grotmasWeek2'} /></p>
+          <h3>{week.faction}</h3></div>
+        <a href={'#' + week.factionKey + '-picks'}>Who to buy ↓</a>
+      </header>
+      <p class="shop-hint">{i === 0
+        ? 'Buy Re’vas shards by Dec 26. Sho’syl returns on the last shopping day.'
+        : 'Buy Aethana shards by Jan 2. Eldryon arrives Jan 6 and stays through the final day.'}
+        {' '}<a href="#shop-tier">Change shop tier ↑</a>
+      </p>
+      <div class="shop-days">
+        <div class="day-labels" aria-hidden="true">
+          <span>Day</span><span>Shards or Requisitions</span>
+          <span class="top-only">Mythic relic · 190 each</span><span class="other-only">Equipment</span>
+          <span class="top-only">Mythic material · 15 each</span><span class="other-only">Upgrade</span>
+        </div>
+        {week.days.map((day, dayIndex) => (
+          <details data-shop-date={day.date}>
+            <summary>
+              <time datetime={day.date}><b>{dayLabel(day.date)}</b><small>{day.weekday}</small></time>
+              <span class="day-roster">
+                {day.units.map(unit => (
+                  <span><img src={unit.icon} width="40" height="40" alt="" loading="lazy" />{unit.name}</span>
+                ))}
+                {!day.units.length && requisitions.map(req => (
+                  <span><img src={'/images/news/rewards/' + req.icon + '.webp'} alt="" width="40" height="40" loading="lazy" />
+                    <span>{req.label}<small>{req.price} each · {req.limit} max</small></span>
+                  </span>
+                ))}
+              </span>
+              <span class="day-item" data-tier="high">
+                <ShopIcon icon={day.featured.icon} category="Relics" rarity="Mythic" size={46} />
+                <span>{day.featured.name}<small>{day.featured.owner.name}<span class="day-price"> · 190</span></small></span>
+              </span>
+              <span class="day-item" data-tier="high">
+                <ShopIcon icon={'/images/campaign-events/rewards/' + day.high[4] + '.png'} category="Upgrades" rarity="Mythic" size={42} />
+                <span>{item(day.high[4]).name}<small><span class="day-price">15 each · </span>5 max</small></span>
+              </span>
+              {(['medium','low'] as const).map(tier => [0, 4].map(slot => {
+                const offer = item(day[tier][slot]);
+                return <span class="day-item" data-tier={tier}>
+                  <span>{offer.name}<small>{offer.rarity} · {offer.cost} each</small></span>
+                </span>;
+              }))}
+              <span class="open-mark" aria-hidden="true"></span>
+            </summary>
+            <div class="day-stock">
+              <p><strong>{dayLabel(day.date)}</strong> · Claim 5 free Stikkbombs.
+                {week.calendarClaims.includes(day.date) && <strong> Collect 10 more in the offer calendar.</strong>}
+                {dayIndex === 5 && ' Finish this week’s missions today.'}
+                {dayIndex === 6 && ' Last shopping day for this faction.'}
+              </p>
+              {day.units.length > 0 && <p>25 regular shards for 45 Stikkbombs, up to five times per unit. At Blue Star or higher, 25 Mythic shards for 220 once per unit.</p>}
+              {tiers.map(tier => (
+                <div data-tier={tier}>
+                  {tier === 'high' && <p>Already own {day.featured.name}? The shop offers {item(day.high[0]).name} in that slot instead.</p>}
+                  <ul class="offer-grid">
+                    {day[tier].map((id, slot) => {
+                      const offer = item(id);
+                      return <li><span><small>{tier === 'high' && slot === 0 ? 'If owned · ' : ''}{offer.rarity} {slot < 3 ? 'equipment' : 'upgrade'}</small>{offer.name}</span>
+                        <span>{offer.cost} <img src={currency} alt="Stikkbombs" width="17" height="17" loading="lazy" /><small>{offer.limit} max</small></span>
+                      </li>;
+                    })}
+                  </ul>
+                </div>
+              ))}
+              <a href="#daily-stock">Orbs, Badges, XP Books, Salvage and Coins ↓</a>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  ))}
+  <details id="daily-stock">
+    <summary>Daily prices for Orbs, Badges, XP Books, Salvage and Coins</summary>
+    <p data-tier="high">If you’re after Mythic XP Books, start on Friday. Buying both every day costs 350 Stikkbombs for 14 books per week. For Coins, 40 buys 100,000 through Wednesday but only 80,000 on Thursday.</p>
+    <p>On the last day, 1 Stikkbomb buys 2,000 Coins. That’s handy if you’re only a few Stikkbombs away from the next Krate.</p>
+    {tiers.map(tier => (
+      <div data-tier={tier}>
+        <p>Both weeks use these prices for the <strong>{book[tier]} XP Book</strong> shop. Prices are in Stikkbombs per pack.</p>
+        <table class="compact-table">
+          <thead><tr><th scope="col">Item</th><th scope="col">Pack</th><th scope="col">Cost</th><th scope="col">Daily limit</th></tr></thead>
+          <tbody>
+            {[...shop.daily[tier], ...shop.coins[tier]].map((id, slot) => {
+              const offer = item(id);
+              return <tr>
+                <th scope="row"><span class="stock-name">
+                  {slot < 6 && tier === 'high' && <ShopIcon icon={shopArt + (slot < 3 ? 'xenos-orb.webp' : 'xenos-badge.webp')} rarity={offer.rarity} category={slot < 3 ? 'Orbs' : 'Badges'} size={34} />}
+                  <span>{offer.rarity} {offer.name}{slot >= 8 && <small>{slot === 8 ? 'Friday to Wednesday' : 'Thursday only'}</small>}</span>
+                </span></th>
+                <td>{format(offer.quantity)}</td><td>{offer.cost}</td><td>{offer.limit}</td>
+              </tr>;
+            })}
+          </tbody>
+        </table>
+      </div>
+    ))}
+  </details>
+</section>
+<script>
+  const stock = document.querySelector<HTMLDetailsElement>('#daily-stock');
+  const openStock = () => {
+    if (stock && location.hash === '#daily-stock') stock.open = true;
+  };
+  openStock();
+  window.addEventListener('hashchange', openStock);
+  document.querySelectorAll('a[href="#daily-stock"]').forEach(link => {
+    link.addEventListener('click', () => { if (stock) stock.open = true; });
+  });
+</script>

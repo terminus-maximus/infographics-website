@@ -1,0 +1,13 @@
+.grotmas-cover .tm-cover .tm-scene {
+  left: max(32%, calc(50% - 315px));
+  right: max(0px, calc(50% - 890px));
+  background-position: center 33%;
+  mask-image: linear-gradient(90deg, transparent, #000 45%, #000 83%, transparent);
+}
+@media (max-width: 760px) {
+  .grotmas-cover .tm-cover .tm-scene {
+    left: 39%;
+    background-position: 48% 33%;
+    mask-image: linear-gradient(90deg, transparent, #000 50%);
+  }
+}
