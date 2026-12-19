@@ -39,7 +39,7 @@ const featuredContent = [
   {
     id: "skill-academy", href: skillAcademy.href, title: skillAcademy.title,
     description: skillAcademy.description,
-    image: "/design/first-week/bellator-ee58336e9e.webp",
+    image: skillAcademy.image,
   },
 ];
 const [lead, ...more] = featuredContent;
@@ -47,7 +47,7 @@ const art: Record<string, {figure: string; scene: string; label: string; png?: s
   "game-update-1-45": { figure:"grimaldus-update", scene:"ruins", label:gameUpdate145.period, png:gameUpdate145.image },
   "reszan-hre": { figure:"reszan-hre", scene:"hall", label:"Know No Fear", png:"/images/hre-reszan.png" },
   grimaldus: { figure:"heroes/grimaldus", scene:"worlds/chapel", label:"Hero Guide · Raid" },
-  "skill-academy": { figure:"first-week/bellator-ee58336e9e", scene:"worlds/perimeter", label:"Battle tips" },
+  "skill-academy": { figure:"", scene:skillAcademy.image, label:"Battle tips" },
 };
 const leadArt = lead && art[lead.id];
 // Changes in content, order or artwork produce a new measurable feature set.
@@ -215,6 +215,11 @@ function previewProps(src: string, count: number, news = false) {
 
 <style>
   @media (min-width: 761px) {
+    .featured-guides :global([data-home-feature="skill-academy"]:after) {
+      background:
+        radial-gradient(ellipse 26% 36% at 8% 86%, #080909da, transparent),
+        linear-gradient(165deg, #060909fa 5%, #060909ce 32%, transparent 62%);
+    }
     .tm-home :global(.tm-mainstory[data-home-feature="game-update-1-45"] h1) {
       font-size: clamp(50px, 6.5vw, 86px);
     }
@@ -232,17 +237,13 @@ function previewProps(src: string, count: number, news = false) {
     height: 132%;
     transform: translate(-64%, -13%);
   }
-  .featured-guides :global([data-home-feature="skill-academy"] .tm-figure) {
-    height: 127%;
-    transform: translate(-43%, -14%);
+  .featured-guides :global([data-home-feature="skill-academy"] .tm-wash) {
+    opacity: 1;
+    background-position: left top;
   }
   .featured-guides :global(.tm-tiletext h3) { overflow-wrap: anywhere; }
   @media (max-width: 760px) {
     .featured-guides :global(.tm-tile:not(:first-child) .tm-figure) { top: 62%; left: 70%; }
-    .featured-guides :global([data-home-feature="skill-academy"] .tm-figure) {
-      height: 110%;
-      transform: translate(-32%, -23%);
-    }
     .featured-guides :global(.tm-tile:not(:first-child) .tm-tiletext h3) {
       max-width: 100%;
       margin: 6px 0 0;

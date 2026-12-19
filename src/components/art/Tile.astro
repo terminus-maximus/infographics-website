@@ -6,7 +6,7 @@ interface Props {
   feature?:string; section?:string; detail?:string; season?:boolean;
 }
 const { label, title, href, figure, scene, feature, section, detail, season } = Astro.props;
-const background = await tileScene(`/design/${scene}.webp`);
+const background = scene.startsWith("/") ? scene : await tileScene(`/design/${scene}.webp`);
 const image = figure ? `/design/${figure}.webp` : "";
 const sources = image ? await displaySources("figure", image) : {};
 ---
