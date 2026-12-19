@@ -4902,6 +4902,60 @@
         }
       ]
     },
+    "spoils-of-grotmas": {
+      "source": {
+        "src": "/images/spoils-of-grotmas.png",
+        "sha256": "a96f5ce2f417e8df2e0fae32d0826f3f1d8bd72314f459bb5903b91679929f6c",
+        "width": 3840,
+        "height": 2160,
+        "format": "png",
+        "bytes": 9172001
+      },
+      "derivatives": [
+        {
+          "src": "/images/web/spoils-of-grotmas.webp",
+          "sha256": "31116bebe9cccbd223b48eb64267de14e139014704ef44b60c342ff0d9a1230f",
+          "width": 1920,
+          "height": 1080,
+          "format": "webp",
+          "bytes": 498946,
+          "role": "display",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/spoils-of-grotmas-thumb.png",
+          "sha256": "7fa1c8c314e3798c3ade77abf5878d2eeabd9ca06cb0d344e2f19c27cd78861a",
+          "width": 600,
+          "height": 338,
+          "format": "png",
+          "bytes": 414604,
+          "role": "thumbnail",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/spoils-of-grotmas-thumb.preview.webp",
+          "sha256": "5dcdfc818f7829f28b521d2c7da9dec592eb0562d2fce7a4f12ba9a3fd6fd247",
+          "width": 600,
+          "height": 338,
+          "format": "webp",
+          "bytes": 66302,
+          "role": "optimized-thumbnail",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/spoils-of-grotmas-thumb.webp",
+          "sha256": "7f6a10db69fb0d367ddbdd320697a4dbfa64d056bd9f2996809ede77aa5839fe",
+          "width": 600,
+          "height": 300,
+          "format": "webp",
+          "bytes": 63102,
+          "role": "selected-thumbnail",
+          "policy": "independent-selected-crop",
+          "reason": "The News card uses the Holidays 2026 game banner. Keep this separate from the full infographic preview."
+        }
+      ],
+      "review": "Keynote export reviewed at full and sharing sizes. Both weekly calendars, shop limits, creator field and separate Gobbo card checked against the December 18 game data and artwork."
+    },
     "terminus-maximus": {
       "source": {
         "src": "/images/terminus-maximus.png",

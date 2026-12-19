@@ -37,6 +37,7 @@ export async function snapshotFamily(root, id) {
   }
   if(id === 'top-10') derivatives.push({...await imageRecord(root,'/images/thumbnails/top-10-thumb.webp'),role:'selected-thumbnail',policy:'linked'});
   if(id === 'skull-harvest-infographic') derivatives.push({...await imageRecord(root,'/images/thumbnails/skull-harvest-infographic-thumb.webp'),role:'selected-thumbnail',policy:'independent-selected-crop',reason:'Dan selected the artwork-only card crop on November 23, 2026. It is not a full-infographic derivative and must be preserved.'});
+  if(id === 'spoils-of-grotmas') derivatives.push({...await imageRecord(root,'/images/thumbnails/spoils-of-grotmas-thumb.webp'),role:'selected-thumbnail',policy:'independent-selected-crop',reason:'The News card uses the Holidays 2026 game banner. Keep this separate from the full infographic preview.'});
   return {source, derivatives};
 }
 function sameRecord(a,b) {
