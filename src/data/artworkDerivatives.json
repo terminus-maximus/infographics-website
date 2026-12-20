@@ -643,44 +643,65 @@
     "farsight-lre": {
       "source": {
         "src": "/images/farsight-lre.png",
-        "sha256": "72ce7cb88d103cb88f9ca7607e8241064381e569d11696d7f3ee2492d7f96336",
-        "width": 2854,
-        "height": 1606,
+        "sha256": "650e3bebb6ec11e421eaac192881212f5141abefb5efb30aea178b0c479601c0",
+        "width": 3200,
+        "height": 1800,
         "format": "png",
-        "bytes": 7194134
+        "bytes": 7596017
       },
       "derivatives": [
         {
           "src": "/images/web/farsight-lre.webp",
-          "sha256": "5322adbebfa5b5dfe12828c6f4be2d25d2e6d7d4a5a7ff2bee76c753db6eff84",
+          "sha256": "4f8f19dec574d10d59cebf1e03142a1ac2bdd98af56accb75887003fc5c05881",
           "width": 700,
           "height": 394,
           "format": "webp",
-          "bytes": 52438,
+          "bytes": 62170,
           "role": "display",
           "policy": "linked"
         },
         {
           "src": "/images/thumbnails/farsight-lre-thumb.png",
-          "sha256": "dbfbd03f7c77ddaff732e5697345e96ce34e4577a5745eb888965355076ddaba",
+          "sha256": "be1c19a29e01e2f8920d79b3b9621f374efb9d7744316828a617184cae0f4338",
           "width": 600,
           "height": 337,
           "format": "png",
-          "bytes": 428280,
+          "bytes": 379959,
           "role": "thumbnail",
           "policy": "linked"
         },
         {
           "src": "/images/thumbnails/farsight-lre-thumb.preview.webp",
-          "sha256": "b9e47e469cf0da7aa1a992236ff9028914c7ae1c2ea74215b82f3450437905d6",
+          "sha256": "393ee92f154aaf82c1109f2c978e19e31ae66371d1b3e831b7062b0722864b58",
           "width": 600,
           "height": 337,
           "format": "webp",
-          "bytes": 57534,
+          "bytes": 59976,
           "role": "optimized-thumbnail",
           "policy": "linked"
+        },
+        {
+          "src": "/images/web/farsight-lre-1600.webp",
+          "sha256": "f590de0cb016081ac153796a74f447cd1798f4508fa11bd74fd995fd1621715f",
+          "width": 1600,
+          "height": 900,
+          "format": "webp",
+          "bytes": 339426,
+          "role": "large-display",
+          "policy": "linked"
+        },
+        {
+          "src": "/images/thumbnails/farsight-lre-thumb.webp",
+          "sha256": "393ee92f154aaf82c1109f2c978e19e31ae66371d1b3e831b7062b0722864b58",
+          "width": 600,
+          "height": 337,
+          "format": "webp",
+          "bytes": 59976,
+          "role": "selected-thumbnail",
+          "policy": "linked"
         }
-      ]
+      ],
+      "review": "Checked Farsight Event 3 Keynote export, 700 and 1600 pixel WebPs, and full-frame thumbnails against the January 17 artwork."
     },
     "Game-Update-144": {
       "source": {
@@ -4218,44 +4239,45 @@
     "lre": {
       "source": {
         "src": "/images/lre.png",
-        "sha256": "72ce7cb88d103cb88f9ca7607e8241064381e569d11696d7f3ee2492d7f96336",
-        "width": 2854,
-        "height": 1606,
+        "sha256": "650e3bebb6ec11e421eaac192881212f5141abefb5efb30aea178b0c479601c0",
+        "width": 3200,
+        "height": 1800,
         "format": "png",
-        "bytes": 7194134
+        "bytes": 7596017
       },
       "derivatives": [
         {
           "src": "/images/web/lre.webp",
-          "sha256": "5322adbebfa5b5dfe12828c6f4be2d25d2e6d7d4a5a7ff2bee76c753db6eff84",
+          "sha256": "4f8f19dec574d10d59cebf1e03142a1ac2bdd98af56accb75887003fc5c05881",
           "width": 700,
           "height": 394,
           "format": "webp",
-          "bytes": 52438,
+          "bytes": 62170,
           "role": "display",
           "policy": "linked"
         },
         {
           "src": "/images/thumbnails/lre-thumb.png",
-          "sha256": "dbfbd03f7c77ddaff732e5697345e96ce34e4577a5745eb888965355076ddaba",
+          "sha256": "be1c19a29e01e2f8920d79b3b9621f374efb9d7744316828a617184cae0f4338",
           "width": 600,
           "height": 337,
           "format": "png",
-          "bytes": 428280,
+          "bytes": 379959,
           "role": "thumbnail",
           "policy": "linked"
         },
         {
           "src": "/images/thumbnails/lre-thumb.preview.webp",
-          "sha256": "b9e47e469cf0da7aa1a992236ff9028914c7ae1c2ea74215b82f3450437905d6",
+          "sha256": "393ee92f154aaf82c1109f2c978e19e31ae66371d1b3e831b7062b0722864b58",
           "width": 600,
           "height": 337,
           "format": "webp",
-          "bytes": 57534,
+          "bytes": 59976,
           "role": "optimized-thumbnail",
           "policy": "linked"
         }
-      ]
+      ],
+      "review": "Shared LRE artwork matches the Farsight Event 3 guide, including web and thumbnail previews."
     },
     "lucius-lre": {
       "source": {
