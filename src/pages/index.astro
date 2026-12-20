@@ -24,30 +24,30 @@ const featuredContent = [
   {
     id: "game-update-1-45", href: gameUpdate145.href, title: gameUpdate145.title,
     description: "Unlock Reszan and Grimaldus, plan two weeks of Grotmas and check all ten support buffs.",
-    cta: "Read the update", image: gameUpdate145.webImage,
+    cta: "Read the update", image: gameUpdate145.webImage, figure: "grimaldus-update",
   },
   {
     id: "reszan-hre", href: "/hre/reszan/", title: "Reszan HRE Missions",
     description: "Plan all three free chains and 14 days of Battle Pass missions from Dec 27.",
-    image: "/images/web/hre-reszan.webp",
+    image: "/images/web/hre-reszan.webp", figure: "heroes/reszan",
   },
   {
     id: "grimaldus", href: "/heroes/grimaldus/", title: "Grimaldus",
     description: "See why his melee buff looks so good for Laviscus teams.",
-    image: "/design/heroes/grimaldus.webp",
+    image: "/design/heroes/grimaldus.webp", figure: "heroes/grimaldus",
   },
   {
     id: "skill-academy", href: skillAcademy.href, title: skillAcademy.title,
     description: skillAcademy.description,
-    image: skillAcademy.image,
+    image: skillAcademy.image, figure: "",
   },
 ];
 const [lead, ...more] = featuredContent;
-const art: Record<string, {figure: string; scene: string; label: string; png?: string}> = {
-  "game-update-1-45": { figure:"grimaldus-update", scene:"ruins", label:gameUpdate145.period, png:gameUpdate145.image },
-  "reszan-hre": { figure:"reszan-hre", scene:"hall", label:"Know No Fear", png:"/images/hre-reszan.png" },
-  grimaldus: { figure:"heroes/grimaldus", scene:"worlds/chapel", label:"Hero Guide · Raid" },
-  "skill-academy": { figure:"", scene:skillAcademy.image, label:"Battle tips" },
+const art: Record<string, {scene: string; label: string; png?: string}> = {
+  "game-update-1-45": { scene:"ruins", label:gameUpdate145.period, png:gameUpdate145.image },
+  "reszan-hre": { scene:"hall", label:"Know No Fear", png:"/images/hre-reszan.png" },
+  grimaldus: { scene:"worlds/chapel", label:"Hero Guide · Raid" },
+  "skill-academy": { scene:skillAcademy.image, label:"Battle tips" },
 };
 const leadArt = lead && art[lead.id];
 // Changes in content, order or artwork produce a new measurable feature set.
@@ -121,7 +121,7 @@ function previewProps(src: string, count: number, news = false) {
   <main class="tm-home" data-home-layout="illustrated-v3" data-home-feature-set={featureSetId}>
     <Cover variant="mainstory" prefix="Tacticus" kicker={leadArt.label}
       title={lead.title} summary={lead.description}
-      figure={leadArt.figure} scene={leadArt.scene} feature={lead.id}
+      figure={lead.figure} scene={leadArt.scene} feature={lead.id}
       framing="--art-x:61%;--art-y:35%;--art-h:180%;--art-phone:137%;--art-mobile-left:81%"
       target={lead.href} cta={lead.cta} artwork={leadArt.png} artworkTitle={lead.title} />
     <section class="tm-block tm-wrap featured-guides">
@@ -131,7 +131,7 @@ function previewProps(src: string, count: number, news = false) {
       </div>
       <div class="tm-tiles">
         {more.map(f => <Tile feature={f.id} label={art[f.id].label} title={f.title} href={f.href}
-          detail={f.description} figure={art[f.id].figure} scene={art[f.id].scene} />)}
+          detail={f.description} figure={f.figure} scene={art[f.id].scene} />)}
       </div>
     </section>
     <section class="tm-block tm-wrap" data-home-directory="guides">
@@ -250,8 +250,8 @@ function previewProps(src: string, count: number, news = false) {
     transform: translate(-50%, -35%);
   }
   .featured-guides :global([data-home-feature="reszan-hre"] .tm-figure) {
-    height: 132%;
-    transform: translate(-64%, -13%);
+    left: 80%;
+    transform: translate(-50%, -18%);
   }
   .featured-guides :global([data-home-feature="skill-academy"] .tm-wash) {
     opacity: 1;
