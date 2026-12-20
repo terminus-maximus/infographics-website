@@ -51,7 +51,7 @@ npm run check:academy -- --strict --built "$OUT"
 node scripts/preview-academy.mjs "$OUT" 4370
 ```
 
-Try `/heroes/toth/#battle-tips`, `/heroes/toth/?practice=toth-finale#battle-tips` and `/beginner-guide/skill-academy/#arcade`. Check keyboard controls, readouts, narrow phones, motion reduction, retry and assist, the Stats shortcut, Back, reload, storage denial and the fallback text. Confirm the index requests no positions before play. Keep optional measurement disabled until approved.
+Try `/heroes/toth/#battle-tips`, `/heroes/toth/?practice=toth-finale#battle-tips` and `/beginner-guide/skill-academy/#arcade`. Check keyboard controls, readouts, narrow phones, motion reduction, retry and assist, the Stats shortcut, Back, reload, storage denial and the fallback text. Confirm the index requests no positions before play.
 
 ## Hero updates and patches
 
@@ -60,3 +60,9 @@ The ordinary hero checks and prebuild run the coverage check. Use `npm run --sil
 Compare the candidate produced by `npm run --silent check:academy -- --candidate` with [academy-reviewed.json](../src/data/academy-reviewed.json) in a separate file. Inspect every changed lead, supporting hero, rule and affected setup. Raw balance changes can also affect unnamed summons or NPCs. The check flags that uncertainty. Update the verified version only for lessons actually reviewed. Replace the snapshot after the evidence and decisions are recorded, then rerun strict validation. Never generate or approve a new baseline during a build.
 
 A private candidate has no publication authority. Reconcile intervening changes with the site owner, including link changes on the Beginner Guide. Keep the normal site lock, rollback and live verification procedure. Preserve unrelated releases and local answers.
+
+## Measurement
+
+The [v2 adapter](../src/scripts/academyMeasurement.ts) runs once per document on `https://terminusmaximus.com` when the rendered practice area matches the Hero Guide or Skill Academy path. Development and preview hosts stay silent. Campaign and Beginner Guide keep v1. Practice, Daily, Fun and Stats use the existing site tag with its consent and QA handling. Exclude `test / (none) / qa` sessions from reporting. No new storage, tag configuration, choice, typed text or clipboard contents are sent by the adapter.
+
+Run `node --experimental-strip-types --test scripts/academy-measurement.test.mjs scripts/campaign-measurement.test.mjs` with recording tags. To disable v2 separately, restore the `academyMeasurement` export to `disabled` and verify practice and Stats with the sender disconnected.

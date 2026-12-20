@@ -172,3 +172,98 @@ test('site tag failures never escape into answers, retries, copy, round completi
     arcade.copy(today, 1);
   });
 });
+
+// Simulate separate browser documents without installing a tracker or making requests.
+let docId = 0;
+async function browser(url, area, tag, check) {
+  const previous = [globalThis.window, globalThis.document];
+  const module = '../src/scripts/academyMeasurement.ts?document=' + ++docId;
+  try {
+    globalThis.window = { location: new URL(url), get gtag() { return tag(); } };
+    globalThis.document = { querySelector: selector => selector === '[data-practice-area]' ? area : null };
+    const { academyMeasurement: measure } = await import(module);
+    assert.equal((await import(module)).academyMeasurement, measure);
+    check(measure);
+  } finally {
+    for (const [i, key] of ['window', 'document'].entries()) {
+      if (previous[i] === undefined) delete globalThis[key];
+      else globalThis[key] = previous[i];
+    }
+  }
+}
+const site = 'https://terminusmaximus.com';
+const guideArea = { dataset: { practiceHero: 'toth' } };
+const academyArea = { dataset: {} };
+
+test('local, preview, lookalike and unsupported pages never access the site tag', async () => {
+  let reads = 0;
+  const off = () => { reads++; };
+  function use(m) {
+    m.record(action('missiles', 1, true), hero);
+    m.stats('toth');
+    m.complete(today, 4);
+    m.copy(today, 4);
+  }
+  for (const host of ['http://localhost:4321','http://127.0.0.1','http://[::1]',
+    'https://preview.pages.dev','https://www.terminusmaximus.com','https://terminusmaximus.com.example.org',
+    'https://terminusmaximus.com:8443','http://terminusmaximus.com']) {
+    await browser(host + '/heroes/toth/', guideArea, off, use);
+    await browser(host + path, academyArea, off, use);
+  }
+  for (const route of ['/heroes/','/heroes/top-10/','/heroes/scoring/','/heroes/index/','/heroes/factions/',
+    '/heroes/toth//','/heroes/toth/reference/','/heroes/%74oth/','/campaigns/indomitus/','/beginner-guide/']) {
+    const slug = route.split('/')[2];
+    await browser(site + route, { dataset: { practiceHero: slug } }, off, m => {
+      use(m);
+      m.stats(slug);
+    });
+  }
+  await browser(site + '/heroes/abraxas/', guideArea, off, use);
+  await browser(site + '/heroes/toth/', null, off, use);
+  await browser(site + path, guideArea, off, use);
+  await browser(site + path + 'extra/', academyArea, off, use);
+  assert.equal(reads, 0);
+});
+
+test('one production sender per document shares Stats, answers and daily results without leaking input', async () => {
+  const events = [];
+  const tag = () => (type, event, fields) => events.push({type, event, ...fields});
+  await browser(site + '/heroes/toth/?practice=missiles#battle-tips', guideArea, tag, m => {
+    m.record(action('missiles', 2, true, { wasSolved: true }), hero);
+    assert.equal(events.length, 0);
+    m.stats('toth');
+    m.record(action('missiles', 1, true), hero);
+    m.record(action('missiles', 1, true), hero);
+    m.stats('toth');
+    assert.equal(new Set(events.map(e => e.guide_view_id)).size, 1);
+  });
+  await browser(site + path + '?utm_source=test&utm_campaign=qa#arcade', academyArea, tag, m => {
+    m.record(action('missiles'), daily);
+    m.complete(today, 4);
+    m.copy(today, 4);
+    m.copy(today, 4);
+  });
+  assert.deepEqual(events.map(e => e.event), ['academy_stats_link','academy_start','academy_answer',
+    'academy_solve','academy_start','academy_answer','academy_round_complete','academy_result_copy']);
+  assert.equal(new Set(events.map(e => e.guide_view_id)).size, 2);
+  assert.ok(events.every(e => e.type === 'event' && e.measurement_version === 2));
+  assert.doesNotMatch(JSON.stringify(events), /utm_|choice|clipboard|practice=|battle-tips/);
+});
+
+test('missing, blocked or replaced site tags cannot block the player or replay skipped events', async () => {
+  let active, calls = 0;
+  await browser(site + path, academyArea, () => active, m => {
+    m.record(action('missiles'), daily);
+    active = () => { throw Error('blocked'); };
+    m.complete(today, 4);
+    active = () => { calls++; };
+    m.record(action('missiles'), daily);
+    m.complete(today, 4);
+    m.copy(today, 4);
+  });
+  assert.equal(calls, 1);
+  await browser(site + '/heroes/toth/', guideArea, () => { throw Error('blocked getter'); }, m => {
+    m.stats('toth');
+    m.record(action('missiles'), hero);
+  });
+});

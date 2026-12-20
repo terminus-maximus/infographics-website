@@ -1,5 +1,4 @@
 // New practice surfaces only. Campaign and Beginner Guide keep campaignMeasurement v1.
-// The app uses the disabled export below. Tests inject a recording function, never a live tag.
 import type { BattleAction } from '../components/battle-tips/play';
 
 export type AcademyContext = {
@@ -21,9 +20,6 @@ type Measure = {
 };
 
 const disabled: Measure = { record() {}, complete() {}, copy() {}, stats() {} };
-// Enabling a real sender requires a separate, reviewed tracking change. No flag, URL,
-// browser setting, account or third-party script can turn on the preview.
-export const academyMeasurement: Measure = disabled;
 
 const slug = (value: string) => typeof value === 'string' && /^[a-z0-9][a-z0-9-]{0,79}$/.test(value);
 const count = (n: number) => Number.isSafeInteger(n) && n > 0;
@@ -34,7 +30,7 @@ function isDay(day?: string): day is string {
 }
 
 // One instance per document, independent of the player's storage and navigation.
-// The destination is supplied explicitly so the approved change can reuse the site tag.
+// Tests inject a recorder. The browser uses only the existing site tag.
 export function createAcademyMeasurement(pathname: string, tag?: Tag): Measure {
   const academy = /^\/beginner-guide\/skill-academy\/?$/.test(pathname);
   const guide = /^\/heroes\/([a-z0-9-]+)\/?$/.exec(pathname)?.[1];
@@ -125,3 +121,26 @@ export function createAcademyMeasurement(pathname: string, tag?: Tag): Measure {
     },
   };
 }
+
+// All entry points import this same ES module after the practice area has rendered.
+function productionMeasurement(): Measure {
+  try {
+    if (import.meta.env?.DEV || typeof window === 'undefined' ||
+        window.location.origin !== 'https://terminusmaximus.com') return disabled;
+    const area = document.querySelector<HTMLElement>('[data-practice-area]');
+    if (!area) return disabled;
+    const hero = area.dataset.practiceHero;
+    const route = hero ? '/heroes/' + hero : '/beginner-guide/skill-academy';
+    const { pathname } = window.location;
+    if (pathname !== route && pathname !== route + '/') return disabled;
+    return createAcademyMeasurement(pathname, (...args) => {
+      // Respect the tag's current consent and configuration. Never queue or retry here.
+      const tag = (window as Window & { gtag?: Tag }).gtag;
+      if (typeof tag === 'function') tag(...args);
+    });
+  } catch {
+    return disabled;
+  }
+}
+
+export const academyMeasurement = productionMeasurement();
