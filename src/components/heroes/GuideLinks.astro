@@ -2,7 +2,7 @@
 import type { Hero, GuideRelationship } from '../../lib/hero-types';
 import thumbnailSource from '../../data/heroes/guide-thumbnails.json';
 import roundPortraitSource from '../../lib/hero-round-portraits.mjs';
-import { discoveryGraphics } from '../../data/graphics';
+import { lreEvents } from '../../data/lreSchedule';
 import { campaignHeroProfileGroups } from '../../lib/campaign-hero-profiles';
 import { battles } from '../../lib/battle-help';
 import ModeText from './ModeText.astro';
@@ -12,9 +12,9 @@ const roundPortraits: Record<string,{src:string;width:number;height:number}> = r
 const portrait=roundPortraits[hero.unit_id];
 const roleLabel = (role:string) => role.replace(/\b\w/g,letter=>letter.toUpperCase());
 const categoryOrder: Record<string,number> = {raid:0,war:1,horde:2,lre:3,campaign:4,event_campaign:4,incursion:5};
-const lreOrder = new Map(discoveryGraphics.filter(g => g.category === 'legendary')
-  .map((g, index) => [g.href.replace(/\/+$/, ''), index]));
-const lrePosition = (guide: GuideRelationship) => lreOrder.get(guide.url.replace(/\/+$/, '')) ?? lreOrder.size;
+const lreGuides = new Map(lreEvents.map(({ href, title }, position) => [href, { title, position }]));
+const lreGuide = (guide: GuideRelationship) => lreGuides.get(guide.url.replace(/\/+$/, ''));
+const lrePosition = (guide: GuideRelationship) => lreGuide(guide)?.position ?? lreGuides.size;
 // Mirror only authored support cards absent from the frozen profile export.
 // Eligibility alone creates no recommendation. Never change scoring inputs.
 const supportLinks: GuideRelationship[] = [];
@@ -29,6 +29,7 @@ for (const [slug, groups] of Object.entries(campaignHeroProfileGroups)) {
   });
 }
 const links = [...new Map([...hero.guides, ...supportLinks].map(g => [`${g.url}:${g.role}`, g])).values()]
+  .map(g => g.category === 'lre' ? { ...g, title: lreGuide(g)?.title ?? g.title } : g)
   .sort((a,b)=>(categoryOrder[a.category] ?? 6)-(categoryOrder[b.category] ?? 6)
     || (a.category === 'lre' && b.category === 'lre' ? lrePosition(a)-lrePosition(b) : 0));
 const orderedAppearances = (guide:GuideRelationship) => [...(guide.appearances || [])]

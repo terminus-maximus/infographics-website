@@ -20,11 +20,11 @@ or unverified dates. The 17 season/preview exclusions, ten other undated routes,
 and one redirect remain unchanged. All four LRE roster-version checks and 384
 filter states passed. Live deployment is verified separately after pushing.
 
-When replacing an infographic, inspect its PNG history after committing the asset, update its registry entry to the content commit's date in America/Los_Angeles, and rebuild. Follow byte-identical copies or renames back to the prior content revision. Do not use WebP/thumbnail conversion dates, event dates printed inside the image, filesystem timestamps, or the build date. Farsight's registry date follows the unchanged copy back to the May 30 original tracked content. The public site uses committed metadata and does not require Git history on the deployment host.
+When replacing an infographic, inspect its PNG history after committing the asset, update its registry entry to the content commit's date in America/Los_Angeles, and rebuild. Follow byte-identical copies or renames back to the prior content revision. Do not use WebP/thumbnail conversion dates, event dates printed inside the image, filesystem timestamps, or the build date. Farsight’s second-event image was an unchanged copy of the May 30 original. The third-event artwork has new content and needs its own PNG revision date. The public site uses committed metadata and does not require Git history on the deployment host.
 
 ## LRE roster versions
 
-The four active LRE planner datasets (`farsight`, `uthar`, `lysander`, `fabius`) currently contain `characterBuild: "1.44.88"`, matching their entries in `src/data/lre/sources.json`. Their hero's second line reads **Roster data as of Version 1.44.88**. The version comes directly from the same dataset that powers that page's planner, so subsequent imports update the label without separate page edits. It is the character roster build, not necessarily the event-configuration build.
+The active LRE planners for Farsight, Uthar, Fabius Bile and Lysander show **Roster data as of Version 1.45.68**. Each uses its own `characterBuild` from the same dataset that powers its filters. The event configuration may come from a different build. See [the source manifest](../src/data/lre/sources.json) for both versions.
 
 Lucius has no roster backend or planner, so no roster version is displayed on its legacy page. Its infographic update date is standardized with the others.
 

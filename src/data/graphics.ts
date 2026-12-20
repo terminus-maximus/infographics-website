@@ -10,6 +10,7 @@ import guildWarsDefend from "./guild-wars/defend-editorial.json";
 import { incursionGuides } from "./incursion";
 import { allNewsArticles } from "./news";
 import { skillAcademy } from "./skillAcademy";
+import { lreEvents } from "./lreSchedule";
 
 export interface RequiredHeroIcon {
   name: string;
@@ -253,38 +254,9 @@ const graphicDefinitions: GraphicDefinition[] = [
       thumbnail: "/images/thumbnails/guild-raid-s97-mythic-thumb.png",
       category: "raid"
     },
-    {
-      title: "Lysander LRE",
-      href: "/lre/lysander",
-      description: "Be ready for the First Captain on Dec 13",
-      image: "/images/lysander-lre.png",
-      thumbnail: "/images/thumbnails/lysander-lre-thumb.png",
-      category: "legendary"
-    },
-    {
-      title: "Farsight LRE",
-      href: "/lre/farsight",
-      description: "Be ready for the Tau Legendary on Jan 17",
-      image: "/images/farsight-lre.png",
-      thumbnail: "/images/thumbnails/lre-thumb.png",
-      category: "legendary"
-    },
-    {
-      title: "Uthar LRE",
-      href: "/lre/uthar",
-      description: "Be ready for the Votann Legendary on Feb 21",
-      image: "/images/uthar-lre.png",
-      thumbnail: "/images/thumbnails/uthar-lre-thumb.png",
-      category: "legendary"
-    },
-    {
-      title: "Fabius Bile LRE Guide",
-      href: "/lre/fabius",
-      description: "Be ready for his second event on March 28, 2027",
-      image: "/images/fabius-lre.png",
-      thumbnail: "/images/thumbnails/fabius-lre-thumb.png",
-      category: "legendary"
-    },
+    ...lreEvents.map(({ title, href, description, image, thumbnail }) => ({
+      title, href, description, image, thumbnail, category: "legendary",
+    })),
     {
       title: "Lucius LRE",
       href: "/lre/lucius",

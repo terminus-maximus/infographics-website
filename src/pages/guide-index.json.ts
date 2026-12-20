@@ -8,6 +8,7 @@ import { graphics } from '../data/graphics';
 import { allNewsArticles } from '../data/news';
 import { canonicalPath } from '../lib/siteMetadata.mjs';
 import { skillAcademy } from '../data/skillAcademy';
+import { lreEvents } from '../data/lreSchedule';
 
 export function GET() {
   const names = new Map<string, [string, string]>();
@@ -33,12 +34,17 @@ export function GET() {
   names.set('/heroes/', ['Hero Guides', 'ratings rankings directory']);
   names.set('/guild-raid/', ['Guild Raid', 'bosses teams']);
   names.set('/lre/', ['LRE · Legendary Release Events', 'legendary events']);
+  for (const event of lreEvents) {
+    const name = event.slug === 'farsight' ? 'Philosophies of War' : '';
+    names.set(event.href + '/', [event.title, `Legendary Release Events Legendary Events ${name}`]);
+  }
   names.set('/heroes/top-10/', ['Top 10 Heroes', 'rankings']);
   names.set('/replay-library/', ['Replay Library', 'Guild Raid videos Raidman']);
-  const hidden = new Set(
-    allNewsArticles.filter(article => 'hideFromSearch' in article && article.hideFromSearch)
+  const hidden = new Set([
+    ...graphics.filter(graphic => graphic.lifecycle === 'retired').map(graphic => canonicalPath(graphic.href)),
+    ...allNewsArticles.filter(article => 'hideFromSearch' in article && article.hideFromSearch)
       .map(article => canonicalPath(article.href)),
-  );
+  ]);
   const paths = sitePaths().filter(path => !hidden.has(path));
   const common = [
     '/beginner-guide/',
@@ -53,6 +59,7 @@ export function GET() {
     '/events/',
     '/news/',
     '/',
+    ...lreEvents.map(event => event.href + '/'),
   ];
   const entries: GuideEntry[] = [...new Set([...common.filter((p) => paths.includes(p)), ...paths])].map(
     (path) => {

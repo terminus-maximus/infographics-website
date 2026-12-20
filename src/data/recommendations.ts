@@ -8,6 +8,7 @@ export const normalizeRecommendationPath = (value: string): string => {
 };
 
 const ceRoutes = discoveryGraphics.filter(graphic => graphic.category === "ce-guides").map(graphic => graphic.href);
+const lreRoutes = discoveryGraphics.filter(graphic => graphic.category === "legendary").map(graphic => graphic.href);
 
 const campaignCompanions = ["/beginner-guide", "/elite-campaigns", "/campaigns"];
 const campaignRoutes = [
@@ -29,6 +30,7 @@ const guildRaidRoutes = {
 };
 
 export const relatedGuideRoutes: Record<string, string[]> = Object.fromEntries([
+  ...lreRoutes.map(route => [route, lreRoutes.filter(companion => companion !== route)]),
   ...ceRoutes.map(route => [route, ["/campaign-event", ...ceRoutes.filter(companion => companion !== route)]]),
   ["/beginner-guide", ["/campaigns", ...campaignRoutes]],
   ["/elite-campaigns", ["/campaigns", ...campaignRoutes]],

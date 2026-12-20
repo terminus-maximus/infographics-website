@@ -8,6 +8,7 @@ import { eventRoutes, readBackend, normalizeEvent, sourceRecord } from './import
 import { selectRelatedDiscussions } from '../src/lib/relatedDiscussions.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const buildRoot = process.env.TM_BUILD_DIR || resolve(root, 'dist');
 const read = path => readFileSync(resolve(root, path), 'utf8');
 const ids = units => units.map(unit => unit.id).sort();
 const key = requirements => [...requirements].sort().join(' ');
@@ -21,7 +22,7 @@ let filterStates = 0;
 for (const { route } of Object.values(eventRoutes)) {
   const text = read(`src/data/lre/${route}.json`);
   const data = JSON.parse(text);
-  const page = read(`dist/lre/${route}/index.html`);
+  const page = read(resolve(buildRoot, `lre/${route}/index.html`));
   const source = backend?.events.find(event => event.route === route).source;
   assert.equal(new Set(ids(data.characters)).size, data.characters.length);
   assert(!/\/Users\/|file:\/\//.test(text), 'Do not ship local source paths');
@@ -94,6 +95,35 @@ for (const { route } of Object.values(eventRoutes)) {
     }
   }
   if (route === 'farsight') {
+    assert(page.includes('Philosophies of War · Third and final event'));
+    assert(page.includes('data-start="2027-01-17T00:00:00Z" data-end="2027-01-24T00:00:00Z"'));
+    assert(!page.includes('when the event returns'));
+    assert(page.includes('/images/web/farsight-lre-1600.webp 1600w'));
+    const artFilters = [...page.matchAll(/data-artwork-track="(\w+)" data-use-combo="([^"]+)"/g)];
+    const artwork = artFilters.map(([, track, selection]) => [
+      track, selectedPoints(data.tracks.find(t => t.id === track), selection.split(' ')),
+    ]);
+    assert.deepEqual(artwork, [
+      ['alpha', 135], ['alpha', 170], ['alpha', 90], ['alpha', 45],
+      ['beta', 180], ['beta', 75], ['beta', 65], ['beta', 55],
+      ['gamma', 195], ['gamma', 90], ['gamma', 90],
+    ], 'Keep all 11 filter buttons aligned with the Farsight infographic');
+    // Keep the worked examples in sync with the live roster and scoring rules.
+    const examples = [
+      ['alpha', [0, 4], 170, ['Gulgortz', 'Khârn', 'Azkor', 'Lucius', 'The Patermine']],
+      ['alpha', [0, 2, 4], 215, ['Lhykhis', 'Lucius', 'Shiron', 'The Patermine']],
+      ['beta', [2, 3], 180, ['Abaddon', 'Kariyan', 'Trajann']],
+      ['beta', [1, 2], 140, ['Abaddon', 'Lucien', 'Trajann', 'Tyrith', 'Yarrick']],
+      ['gamma', [0, 2, 4], 195, ['Actus', 'Farsight', 'Lhykhis', "Re'vas", 'Shadowsun', 'Thutmose']],
+    ];
+    for (const [track, indices, points, names] of examples) {
+      const filters = indices.map(i => `${track}_${i}`);
+      const pool = eligibleCharacters(data.characters, track, filters).map(unit => unit.name);
+      assert(names.every(name => pool.includes(name)), `Ineligible ${points}-point example`);
+      if (points === 180 || points === 215) assert.equal(pool.length, names.length);
+      assert.equal(selectedPoints(data.tracks.find(t => t.id === track), filters), points);
+      assert(page.includes(`${points} points`), `Missing ${points}-point example`);
+    }
     const gamma = data.tracks.find(track => track.id === 'gamma');
     assert.deepEqual(gamma.excludedGroups, ['Chaos', 'Orks']);
     const pool = eligibleCharacters(data.characters, 'gamma');

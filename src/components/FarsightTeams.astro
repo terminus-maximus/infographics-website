@@ -1,0 +1,110 @@
+---
+import { eligibleCharacters, selectedPoints, type LrePlannerData } from '../lib/lrePlanner';
+
+interface Props { data: LrePlannerData }
+const { data } = Astro.props;
+
+// Event 3, in the same order as the portraits in the Keynote file.
+type Lineup = { filters: string[]; team: string[]; alternates: string[] };
+const lineups: Record<string, Lineup[]> = {
+  alpha: [
+    { filters: ["alpha_1", "alpha_0"],
+      team: ["Nauseous", "Volk", "Laviscus", "Lucius", "Maugan Ra"],
+      alternates: ["Farsight", "Aun'Shi", "Vynn", "Sekhetar Robot"] },
+    { filters: ["alpha_4", "alpha_0"],
+      team: ["Gulgortz", "Khârn", "Azkor", "Lucius", "The Patermine"],
+      alternates: ["Tanksmasha", "Shiron", "Adamatar", "Hascule", "Hâvyr", "Kîmm", "Lhykhis"] },
+    { filters: ["alpha_3"],
+      team: ["Re'vas", "Ahriman", "Abraxas", "Wrask", "Toth"],
+      alternates: ["Volk", "Thaumachus", "Sekhetar Robot"] },
+    { filters: ["alpha_2"],
+      team: ["Re'vas", "Aleph-Null", "Imospekh", "Lucius", "The Patermine"],
+      alternates: ["Maugan Ra", "Aun'Shi", "Toth", "Volk", "Winged Prime", "Shiron", "Lhykhis"] },
+  ],
+  beta: [
+    { filters: ["beta_3", "beta_2"],
+      team: ["Trajann", "Kariyan", "Abaddon"],
+      alternates: [] },
+    { filters: ["beta_0"],
+      team: ["Dreir", "Yarrick", "Creed", "Kut", "Thaddeus"],
+      alternates: ["Sibyll"] },
+    { filters: ["beta_1"],
+      team: ["Isabella", "Abaddon", "Trajann", "Lucien", "Burchard"],
+      alternates: ["Bellator", "Calgar", "Titus", "Tyrith", "Daras"] },
+    { filters: ["beta_4"],
+      team: ["Incisus", "Aesoth", "Tyrith", "Tan Gi'da", "Actus"],
+      alternates: ["Tigurius", "Vitruvius", "Abraxas", "Archimatos", "Reszan"] },
+  ],
+  gamma: [
+    { filters: ["gamma_4", "gamma_2", "gamma_0"],
+      team: ["Re'vas", "Actus", "Thutmose", "Lhykhis", "Shadowsun"],
+      alternates: [] },
+    { filters: ["gamma_1"],
+      team: ["Kut", "Thaddeus", "Burchard", "Lucien", "Isaak"],
+      alternates: ["Shadowsun", "Morvenn Vahl", "Cyrus"] },
+    { filters: ["gamma_3"],
+      team: ["Incisus", "Aesoth", "Sho'syl", "Tan Gi'da", "Vitruvius"],
+      alternates: ["Parasite of Mortrex", "Isaak", "Tigurius", "Sarquael", "Lysander"] },
+  ],
+};
+const names = (heroes: string[]) => heroes.map(name =>
+  name === 'Nauseous' ? 'Nauseous Rotbone' : name === 'Gulgortz' ? 'Boss Gulgortz' : name
+).join(', ');
+---
+<details class="team-key" id="infographic-teams">
+  <summary>All 11 teams and alternates</summary>
+  <p>Names follow the portraits from left to right. You can earn each bonus once per battle.</p>
+  <nav aria-label="Jump to a track in the infographic">
+    {data.tracks.map(track => <a href={`#teams-${track.id}`}>{track.name} ↓</a>)}
+  </nav>
+  <div class="team-tracks">
+    {data.tracks.map(track => (
+      <div class={track.id}>
+        <h3 id={`teams-${track.id}`} tabindex="-1">{track.name}</h3>
+        {lineups[track.id].map(({ filters, team, alternates }) => {
+          const requirements = filters.map(id => track.requirements.find(r => r.id === id)!.label).join(' + ');
+          const pool = eligibleCharacters(data.characters, track.id, filters).map(hero => hero.name);
+          for (const hero of [...team, ...alternates]) {
+            if (!pool.includes(hero)) throw new Error(`Check Farsight artwork: ${hero} no longer qualifies for ${requirements}`);
+          }
+          return (
+            <div class="team">
+              <h4>{requirements}<span>{selectedPoints(track, filters)} pts</span></h4>
+              <p>{names(team)}</p>
+              {alternates.length > 0 && <p class="subs"><strong>{alternates.length === 1 ? 'Alternate' : 'Alternates'}</strong> · {names(alternates)}</p>}
+              <button type="button" hidden data-artwork-track={track.id} data-use-combo={filters.join(' ')}
+                aria-controls="track-filters" aria-label={`Show ${track.name} heroes for ${requirements}`}>
+                See {pool.length} eligible heroes →
+              </button>
+            </div>
+          );
+        })}
+      </div>
+    ))}
+  </div>
+</details>
+
+<style>
+  .team-key { border-top: 1px solid var(--tm-edge); text-align: left; }
+  summary { cursor: pointer; padding: 1rem 0 .25rem; color: var(--tm-gold); font-weight: 650; min-height: 44px; }
+  .team-tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  .alpha { --track: #ff9d91; }
+  .beta { --track: #ffcd78; }
+  .gamma { --track: #94df9b; }
+  nav { display: none; }
+  nav a { color: var(--tm-gold); padding-block: .8rem; font-size: .9rem; }
+  h3 { color: var(--track); border-bottom: 2px solid var(--track); padding-bottom: .5rem; margin: .75rem 0 0; scroll-margin-top: 1rem; }
+  .team { padding: 1.1rem 0 .4rem; }
+  .team + .team { border-top: 1px solid var(--tm-edge); }
+  h4 { display: flex; justify-content: space-between; gap: 1rem; font-size: 1rem; line-height: 1.4; margin: 0; }
+  h4 span { color: var(--track); white-space: nowrap; }
+  p { margin: .5rem 0; color: var(--tm-copy); font-size: .95rem; line-height: 1.6; }
+  .subs { font-size: .87rem; }
+  button { background: none; border: 0; color: var(--tm-gold); font: inherit; font-size: .9rem; min-height: 44px; padding: 0; cursor: pointer; }
+  button:hover, summary:hover { text-decoration: underline; }
+  :is(button, summary):focus-visible { outline: 2px solid var(--tm-gold); outline-offset: 3px; }
+  @media (max-width: 960px) {
+    .team-tracks { grid-template-columns: 1fr; gap: .5rem; }
+    nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+  }
+</style>

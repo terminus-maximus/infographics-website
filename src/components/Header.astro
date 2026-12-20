@@ -3,6 +3,7 @@ import { currentGuildRaidSeason } from "../data/guildRaid";
 import { nextGuildRaidSeason } from "../data/nextGuildRaidSeason";
 import { newsArticles } from "../data/news";
 import { skillAcademy } from "../data/skillAcademy";
+import { lreEvents } from "../data/lreSchedule";
 const primary = [
   ['Home','/','brand'], ['New players','/beginner-guide/','graphics'],
   ['Heroes','/heroes/','heroes'], ['Guild Raid','/guild-raid/','guild_raid'],
@@ -17,7 +18,7 @@ const groups: [string,string,string,string[][]][] = [
   ['Guild Wars','/guild-wars/','guild_wars',[['Attack','/guild-wars/attack/'],['Defense','/guild-wars/defend/']]],
   ['Incursion','/incursion-mow/','incursion',[['Biovore','/incursion-mow/biovore/'],['Plagueburst Crawler','/incursion-mow/plagueburst-crawler/'],['Zkar','/incursion-mow/zkar/']]],
   ['Events','/events/','game_events',[['Campaign Event','/campaign-event/'],['Reszan HRE Missions','/hre/reszan/'],['Hero Release Events','/hre/'],['Incursion','/incursion-mow/']]],
-  ['Legendary Events','/lre/','legendary',[['Lysander','/lre/lysander/'],['Farsight','/lre/farsight/'],['Uthar','/lre/uthar/'],['Fabius Bile','/lre/fabius/'],['Lucius','/lre/lucius/']]],
+  ['Legendary Events','/lre/','legendary',lreEvents.map(event => [event.character, event.href + '/'])],
   ['News','/news/','news',newsArticles.map(a => [a.title,a.href])],
 ];
 // Preserve the section anchors used by existing guide links and checks.

@@ -12,6 +12,7 @@ interface Props {
   description: string;
   imageSrc: string;
   webImageSrc?: string;
+  wideImageSrc?: string;
   imageAlt: string;
   rosterVersion?: string;
   basicsTitle?: string;
@@ -29,6 +30,7 @@ const {
   description,
   imageSrc,
   webImageSrc,
+  wideImageSrc,
   imageAlt,
   rosterVersion,
   basicsTitle,
@@ -49,6 +51,9 @@ const displayImageSrc =
   webImageSrc ||
   imageSrc.replace(/^\/images\//, "/images/web/").replace(/\.[^.]+$/, ".webp");
 const dimensions = await imageDimensions(displayImageSrc);
+const displaySrcset = wideImageSrc
+  ? `${displayImageSrc} ${dimensions.width}w, ${wideImageSrc} ${(await imageDimensions(wideImageSrc)).width}w`
+  : undefined;
 ---
 
 <Layout
@@ -99,6 +104,8 @@ const dimensions = await imageDimensions(displayImageSrc);
     >
       <img
         src={displayImageSrc}
+        srcset={displaySrcset}
+        sizes={displaySrcset ? '(max-width: 760px) calc(91vw - 32px), min(86vw, 1122px)' : undefined}
         width={dimensions.width}
         height={dimensions.height}
         alt={imageAlt}
@@ -120,6 +127,7 @@ const dimensions = await imageDimensions(displayImageSrc);
         CLICK FULL-SIZE INFOGRAPHIC
       </a>
     </p>
+    <slot name="infographic-key" />
   </section>
 
   <slot name="guides" />

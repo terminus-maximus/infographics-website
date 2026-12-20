@@ -1,20 +1,38 @@
 # Shared LRE guides
 
-Current source: production **1.44.88**, 120 heroes in every planner. Daras is added; existing hero eligibility and track/point rules are unchanged. Farsight and Lysander enemy-stage data changed. All 384 filter states reconcile to the new backend. [Full audit](game-data-1.44-live-audit.md). Historical validation notes below remain dated.
+The four active planners use production **1.45.68** with 123 heroes each. The roster and event rules come from [the imported source manifest](../src/data/lre/sources.json). The schedule is maintained separately.
 
-Farsight, Uthar, Lysander and Fabius Bile use `src/components/LreGuidePage.astro` and the same `LrePlanner.astro`. The page order is infographic, event overview with collapsed More Event Details, High Points Combinations, Tracks & Filters, then any existing resource links and recommendations. Lucius remains the legacy guide; the supplied backend covers only the four events above.
+## Upcoming events
 
-The hero shows the PNG revision date as `Last updated on Oct 5, 2026`, followed by `Roster data as of Version 1.44.88` using the planner dataset's actual `characterBuild`. These are independent: importing a new roster changes the version line without bumping the artwork date. See [Infographic update dates](infographic-dates.md).
+[The shared schedule](../src/data/lreSchedule.ts) orders the menu, homepage cards, event directory, search results, recommendations and hero guide links by start date. The first event also supplies the directory’s featured character and guide link. The Lucius archive remains linked below the active guides.
+
+| Guide | Event | 2027 start in UTC | Basis |
+| --- | --- | --- | --- |
+| Farsight | Third and final | January 17 | [Game Update 1.45](https://terminusmaximus.com/news/game-update-1-45/#farsight) |
+| Uthar | Third and final | February 21 | Expected |
+| Fabius Bile | Second | March 28 | Expected |
+| Lysander | Third and final | May 2 | Estimated 35 days after the start of Fabius Bile’s second event |
+
+Farsight’s [event window](https://www.reddit.com/r/WH40KTacticus/comments/1y0insa/farsight_legendary_event_megathread/) runs from January 17 at 00:00 UTC until January 24 at 00:00 UTC. The separate Farsight Squad requisition window ends earlier. The [event guide on Tacticus Wiki](https://tacticus.wiki.gg/wiki/LE-Farsight) lists the 400-shard unlock.
+
+When a date is confirmed, update the schedule and its forecast flag. Set `artworkRun` when the matching infographic is available. The guide labels earlier editions independently of the forecast. The [infographic update date](infographic-dates.md) comes from the PNG’s Git revision. The roster version comes from the planner’s `characterBuild`.
+
+## Guide layout
+
+All four guides use `LreGuidePage.astro` and `LrePlanner.astro`. The infographic and overview come first, followed by More Event Details, High Points Combinations, Tracks & Filters, then related guides. The Farsight infographic has a 700-pixel preview, a 1600-pixel preview for wide or high-density displays and a 3200-pixel download. The shared LRE image uses the same artwork.
+
+`FarsightTeams.astro` lists the 11 lineups and their pictured alternates in the order shown on the third-event slide. The page checks their eligibility and derives the bonus totals from the planner. Update the list alongside the artwork. Each team opens the corresponding track with its requirements selected. The reader can return to that lineup, and the names remain readable without JavaScript.
 
 Both track selectors stay synchronized. Each track retains its own AND filters; Clear only resets the active track. Combinations use at least two requirements and three eligible characters, sort by bonus points then pool size, and show at most 12 results. Applying a combination selects its filters and moves focus to its track. Requirements sort by descending points. Pools show portraits in a two-row scrolling area; combinations with at most ten characters show portraits too. The initial HTML includes Alpha combinations and all track rosters, with unavailable controls hidden or disabled until JavaScript loads.
 
 ## Backend import
 
-Run from the site repository:
+Run from the site repository. For verification alone, skip the import and point both checks at the same build output.
 
 ```sh
 npm run import:lre -- /path/to/LocalDatabase/data/processed/lre/index.json
-npm run build
+export TM_BUILD_DIR="$(mktemp -d "$HOME/Library/Caches/TerminusMaximus/jorge/lre.XXXXXX")"
+TZ=UTC npm run build -- --outDir "$TM_BUILD_DIR"
 npm run check:lre -- /path/to/LocalDatabase/data/processed/lre/index.json
 node scripts/check-fabius-lre.mjs
 ```
@@ -40,7 +58,9 @@ The current interface shows requirement bonuses per battle, excluding kill/clear
 
 ## Verification
 
-`check:lre` checks all four built layouts, collapsed details, descending requirement order, portraits, restriction text, scores and combination ordering. With the index argument it also compares all 384 current filter states and every qualifying intersection against the backend, including Farsight's additional Ork ban. It checks that a variable score schedule cannot silently import. The independent Fabius check pins pool counts for the reviewed 1.42.166, 1.43.130 and 1.44.88 snapshots and retains its public navigation/discovery assertions. Its optional frozen HTML-report argument is only for a matching historical dataset; use `import:lre` for current imports.
+`check:lre` checks all four built layouts, collapsed details, descending requirement order, portraits, restriction text, scores and combination ordering. With the index argument it also compares all 384 current filter states and every qualifying intersection against the backend, including Farsight's additional Ork ban. It checks that a variable score schedule cannot silently import. The Fabius check covers pool sizes through 1.45.68, the four event dates, search and the order of links across the built site. Its optional frozen HTML-report argument is only for a matching historical dataset; use `import:lre` for current imports.
+
+## Historical validation
 
 October 11 refresh validation: all 49 pages build, all 384 filter states and qualifying intersections reconcile to the new backend, and the Fabius fixture and navigation checks pass. The Fabius, Zapspitta and Nubari portrait files in both `public/` and `dist/` match the new generation byte for byte. These changes are prepared locally; this refresh did not deploy the site.
 

@@ -2,49 +2,67 @@
 import GuideOpening from './art/GuideOpening.astro';
 import GuideSchedule from './art/GuideSchedule.astro';
 import FeaturedInfographicPage from './FeaturedInfographicPage.astro';
+import FarsightTeams from './FarsightTeams.astro';
 import LrePlanner from './LrePlanner.astro';
-import GuideHeroLinks from './heroes/GuideHeroLinks.astro';
-import { getLreBasicsContent, type LreCharacter } from '../data/lreBasics';
+import { getLreBasicsContent } from '../data/lreBasics';
+import { lreEvent, type LreSlug } from '../data/lreSchedule';
 import type { LrePlannerData } from '../lib/lrePlanner';
 import { heroHrefById } from '../lib/heroes.mjs';
 
 interface Props {
-  character: LreCharacter;
-  heroGuideId?: string;
-  imageSrc: string;
+  slug: LreSlug;
   data: LrePlannerData;
   resources?: { title: string; url: string }[];
 }
 
-const { character, heroGuideId, imageSrc, data, resources = [] } = Astro.props;
-const basics = getLreBasicsContent(character, heroGuideId ? heroHrefById(heroGuideId) : undefined);
+const { slug, data: source, resources = [] } = Astro.props;
+// Keep the imported game labels intact while using the singular on screen.
+const data = {
+  ...source,
+  tracks: source.tracks.map(track => ({
+    ...track,
+    requirements: track.requirements.map(r => r.label === 'Max 1 hits' ? { ...r, label: 'Max 1 hit' } : r),
+  })),
+};
+const event = lreEvent(slug);
+const { character, heroGuideId, image: imageSrc } = event;
+const title = slug === 'farsight' ? 'Farsight Legendary Release Event 3 of 3' : `${character} Legendary Release Event`;
+const heroHref = heroHrefById(heroGuideId);
+const basics = getLreBasicsContent(character, heroHref);
 const detailsStart = basics.indexOf('## Event Goal');
 ---
 
 <FeaturedInfographicPage
-  title={`${character} Legendary Release Event`}
-  description="Event requirements, planning, and best team guide."
+  title={title}
+  description={slug === 'farsight'
+    ? `Farsight’s third and final event starts ${event.startLabel}. See the 11 teams in the infographic and find the battles that can finish your unlock.`
+    : `${character} LRE guide. ${event.description} Compare requirements and plan a team for each track.`}
   imageSrc={imageSrc}
-  imageAlt={`${character} Legendary Release Event Infographic`}
+  wideImageSrc={slug === 'farsight' ? '/images/web/farsight-lre-1600.webp' : undefined}
+  imageAlt={slug === 'farsight'
+    ? `Farsight’s final event on ${event.startLabel}. Eleven teams, alternates and points for Alpha, Beta and Gamma.`
+    : `${character} Legendary Release Event infographic from event ${event.artworkRun}`}
   rosterVersion={data.characterBuild}
   basicsTitle={`${character} LRE Basics`}
   basicsContent={basics.slice(0, detailsStart)}
   basicsDetailsContent={basics.slice(detailsStart)}
   resources={resources}
 >
+  <Fragment slot="infographic-key">{slug === 'farsight' && <FarsightTeams data={data} />}</Fragment>
   <GuideOpening slot="cover" title={character} hero={heroGuideId}
     scene={character === 'Lysander' ? 'ruins' : undefined}
-    kicker="Legendary Release Event" prefix="Tacticus"
-    cta="Plan a team" target="#tracks-heading" artwork={imageSrc} artworkTitle={`${character} Legendary Release Event`}>
-    {character === 'Lysander'
-      ? <GuideSchedule start="2026-12-13T00:00:00Z" end="2026-12-20T00:00:00Z" />
-      : <p>Choose a track and find the heroes who meet its requirements.</p>}
+    kicker={`Legendary Release Event ${event.run} of 3`} prefix="Tacticus"
+    cta="Plan a team" target="#tracks-heading" artwork={imageSrc} artworkTitle={title}>
+    <p>{slug === 'farsight' ? 'Philosophies of War · Third and final event' : event.description}
+      {event.artworkRun !== event.run && ` The infographic shows event ${event.artworkRun}.`}
+    </p>
+    {event.end && <GuideSchedule start={event.start + 'T00:00:00Z'} end={event.end + 'T00:00:00Z'} />}
   </GuideOpening>
   <nav slot="shortcuts" class="tm-shortcuts" aria-label="Event sections">
     <a href="#combinations-heading">High points ↓</a>
     <a href="#event-basics">LRE basics</a>
-    {heroGuideId && <a href={heroHrefById(heroGuideId)}>Hero guide →</a>}
+    <a href={heroHref}>Hero guide →</a>
     <a href="/lre/">All LREs</a>
   </nav>
-  <Fragment slot="after-basics"><LrePlanner data={data} linkHeroes={Boolean(heroGuideId)} />{!heroGuideId && <GuideHeroLinks />}</Fragment>
+  <LrePlanner slot="after-basics" data={data} linkHeroes />
 </FeaturedInfographicPage>

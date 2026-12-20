@@ -5,12 +5,15 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { eligibleCharacters, highPointsCombinations, selectedPoints } from '../src/lib/lrePlanner.ts';
 import { readReport, normalizeReport } from './import-fabius-lre.mjs';
+import { matchGuides } from '../src/lib/guideSearch.ts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const buildRoot = process.env.TM_BUILD_DIR || resolve(root, 'dist');
 const read = path => readFileSync(resolve(root, path), 'utf8');
+const built = path => read(resolve(buildRoot, path));
 const dataText = read('src/data/lre/fabius.json');
 const data = JSON.parse(dataText);
-const page = read('dist/lre/fabius/index.html');
+const page = built('lre/fabius/index.html');
 
 // Keep the original preview-era fixture as well as the reviewed production refresh.
 const fixtures = {
@@ -75,18 +78,24 @@ assert.deepEqual(eligibleCharacters(data.characters, 'beta', ['beta_0', 'beta_1'
 assert(!eligibleCharacters(data.characters, 'alpha').some(character => character.id === 'blackAbaddon'), 'Excluded factions must never appear, even without requirement filters');
 
 // Public promotion: global navigation, ordered landing cards and recommendation eligibility.
-const htmlFiles = readdirSync(resolve(root, 'dist'), { recursive: true }).filter(path => path.endsWith('index.html'));
-const lreOrder = ['/lre/lysander', '/lre/farsight', '/lre/uthar', '/lre/fabius'];
+const htmlFiles = readdirSync(buildRoot, { recursive: true }).filter(path => path.endsWith('index.html'));
+const lreOrder = ['/lre/farsight', '/lre/uthar', '/lre/fabius', '/lre/lysander'];
+const menuOrder = lreOrder.map(route => route + '/');
 let navigationPages = 0;
 for (const path of htmlFiles) {
-  const html = read(`dist/${path}`);
+  const html = built(path);
   if (/<meta[^>]*http-equiv="refresh"/i.test(html)) continue; // Redirect documents have no navigation.
   const menu = html.match(/id="lre-menu"[^>]*>([\s\S]*?)<\/details>/)?.[1];
   assert(menu?.includes('href="/lre/fabius/"'), `Missing global navigation in ${path}`);
-  assert.deepEqual([...menu.matchAll(/href="([^"]+)"/g)].map(match => match[1]), [...lreOrder, '/lre/lucius'].map(route => route + '/'), `Wrong LRE navigation order in ${path}`);
+  assert.deepEqual([...menu.matchAll(/href="([^"]+)"/g)].map(match => match[1]), menuOrder, `Wrong LRE navigation order in ${path}`);
+  const evidence = [...html.matchAll(/class="guide-cover" href="(\/lre\/[^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(evidence, menuOrder.filter(url => evidence.includes(url)), `Wrong LRE evidence order in ${path}`);
+  if (evidence.includes('/lre/fabius/')) assert(!html.includes('>Fabius LRE Guide<'), `Use Fabius Bile's full name in ${path}`);
+  const suggestions = [...html.matchAll(/data-recommendation-route="(\/lre\/[^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(suggestions, lreOrder.filter(url => suggestions.includes(url)), `Wrong LRE recommendations in ${path}`);
   navigationPages++;
 }
-const home = read('dist/index.html').replace(/<!--[\s\S]*?-->/g, '');
+const home = built('index.html').replace(/<!--[\s\S]*?-->/g, '');
 const homeSections = [...home.matchAll(/<section\b[^>]*>([\s\S]*?)<\/section>/g)].map(match => match[1]);
 // Homepage features rotate independently of LRE data; verify Fabius discovery
 // in the persistent Legendary Guides section instead of freezing old promotions.
@@ -94,8 +103,27 @@ const legendarySection = homeSections.find(section => section.includes('Legendar
 assert(legendarySection);
 const cardRoutes = html => [...html.matchAll(/<a class="card" href="([^"]+)"/g)].map(match => match[1]);
 assert.deepEqual(cardRoutes(legendarySection), lreOrder);
-assert.deepEqual(cardRoutes(read('dist/lre/index.html')), lreOrder);
-assert(read('dist/lre/lysander/index.html').includes('data-recommendation-route="/lre/fabius"'));
+const hub = built('lre/index.html');
+assert.deepEqual(cardRoutes(hub), lreOrder);
+assert(hub.includes('href="/lre/lucius/"') && hub.includes('Lucius guide (archive)'));
+const entries = JSON.parse(built('guide-index.json'));
+for (const query of ['lre', 'legendary events', 'legendary release events']) {
+  const hits = matchGuides(entries, query).map(entry => entry[1]).filter(url => /^\/lre\/.+/.test(url));
+  assert.deepEqual(hits, menuOrder, `Wrong finder order for ${query}`);
+}
+for (const [index, route] of lreOrder.entries()) {
+  const guide = built(route.slice(1) + '/index.html');
+  const related = guide.match(/id="related-guides"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert(related, `Missing related guides on ${route}`);
+  assert.deepEqual([...related.matchAll(/data-recommendation-route="([^"]+)"/g)].map(m => m[1]), lreOrder.filter(r => r !== route));
+  const date = ['January 17', 'February 21', 'March 28', 'May 2'][index] + ', 2027';
+  const caption = (index === 2 ? 'Second event' : 'Third and final event') + (index ? ' expected ' : ' starts ') + date;
+  for (const section of [legendarySection, hub]) assert(section.includes(caption), `Missing ${caption}`);
+  assert(guide.includes(date), `Missing start date on ${route}`);
+}
+const lysander = built('lre/lysander/index.html');
+assert(lysander.includes('35 days after') && !lysander.includes('data-start="2026-12-13'));
+assert(lysander.includes('data-recommendation-route="/lre/fabius"'));
 assert(!page.includes('data-recommendation-route="/lre/fabius"'), 'Do not recommend the guide to itself');
 
 if (process.argv[2]) {

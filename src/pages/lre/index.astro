@@ -3,33 +3,13 @@ import GuideOpening from '../../components/art/GuideOpening.astro';
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
+import { lreEvents } from "../../data/lreSchedule";
+import { imageDimensions } from "../../lib/imageMetadata";
 
-const lreGuides = [
-  {
-    title: "Lysander LRE Guide",
-    description: "Be ready for the First Captain on Dec 13",
-    href: "/lre/lysander",
-    thumbnail: "/images/web/lysander-lre.webp",
-  },
-  {
-    title: "Farsight LRE Guide",
-    description: "Be ready for the Tau Legendary on Jan 17",
-    href: "/lre/farsight",
-    thumbnail: "/images/web/farsight-lre.webp",
-  },
-  {
-    title: "Uthar LRE Guide",
-    description: "Be ready for the Votann Legendary on Feb 21",
-    href: "/lre/uthar",
-    thumbnail: "/images/web/uthar-lre.webp",
-  },
-  {
-    title: "Fabius Bile LRE Guide",
-    description: "Be ready for his second event on March 28, 2027",
-    href: "/lre/fabius",
-    thumbnail: "/images/web/fabius-lre.webp",
-  },
-];
+const next = lreEvents[0];
+const guides = await Promise.all(lreEvents.map(async guide => ({
+  ...guide, dimensions: await imageDimensions(guide.preview),
+})));
 ---
 
 <Layout
@@ -40,22 +20,23 @@ const lreGuides = [
   <Header />
 
   <main class="tm-guide">
-    <GuideOpening title="Legendary Release Events" variant="feature" hero="astarLysander" scene="ruins"
-      prefix="Tacticus" kicker="Unlock planning" cta="LRE guides" target="#lre-guides">
-      <p>Compare requirements and build teams for each track.</p>
-      <a slot="buttons" class="tm-button" href="#lre-basics">LRE basics</a>
+    <GuideOpening title="Legendary Release Events" variant="feature" hero={next.heroGuideId}
+      prefix="Tacticus" kicker="Unlock planning" cta={next.title} target={next.href}>
+      <p>{next.character}’s {next.edition.toLowerCase()} {next.forecast ? 'is expected on' : 'starts'} <time datetime={next.start}>{next.startLabel}</time>.</p>
+      <a slot="buttons" class="tm-button" href="#lre-guides">All LRE guides</a>
     </GuideOpening>
-    <div class="tm-wrap tm-manual ">
+    <div class="tm-wrap tm-manual">
 
     <section>
       <h2 id="lre-guides">LRE Guides</h2>
 
       <div class="card-grid">
-        {lreGuides.map((guide) => (
+        {guides.map((guide) => (
           <a class="card" href={guide.href}>
             <div class="card-image-wrap">
               <img
-                src={guide.thumbnail}
+                src={guide.preview}
+                width={guide.dimensions.width} height={guide.dimensions.height}
                 alt={`${guide.title} preview`}
                 class="card-image"
                 loading="lazy"
@@ -67,6 +48,10 @@ const lreGuides = [
           </a>
         ))}
       </div>
+      <nav class="tm-shortcuts" aria-label="More about Legendary Events">
+        <a href="#lre-basics">LRE basics</a>
+        <a href="/lre/lucius/">Lucius guide (archive)</a>
+      </nav>
     </section>
 
     <section class="content-section">
@@ -86,8 +71,8 @@ const lreGuides = [
         </p>
 
         <p>
-          Progress carries over between appearances, so every clear matters even if you will not
-          unlock the character in a single event.
+          Your progress carries over from the first two events. On the third and final run,
+          look for battles where you still have points to earn before spending a token.
         </p>
 
         <h3>Requirements Drive the Strategy</h3>
@@ -240,9 +225,9 @@ const lreGuides = [
 
   .card-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 320px));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.5rem;
-    justify-content: start;
+    margin-bottom: 1rem;
   }
 
   .card {
@@ -264,7 +249,7 @@ const lreGuides = [
 
   .card-image-wrap {
     width: 100%;
-    height: 120px;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     border-radius: 8px;
     margin-bottom: 1rem;
@@ -276,7 +261,7 @@ const lreGuides = [
     width: 100%;
     height: 100%;
     object-fit: contain;
-    object-position: top;
+    object-position: center;
     display: block;
   }
 
@@ -291,6 +276,15 @@ const lreGuides = [
     color: #cccccc;
     line-height: 1.5;
     margin-bottom: 0;
+    text-wrap: balance;
+  }
+
+  time { white-space: nowrap; }
+
+  @media (max-width: 1050px) {
+    .card-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   @media (max-width: 700px) {
@@ -317,10 +311,6 @@ const lreGuides = [
 
     .card {
       padding: 1rem;
-    }
-
-    .card-image-wrap {
-      height: 110px;
     }
   }
 </style>
