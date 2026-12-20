@@ -367,7 +367,7 @@ function play(root: HTMLElement, map?: BattleMap, options: BoardOptions = {}) {
     // A replay reflects every coordinate together and changes which letter wins.
     lesson = mirrored ? { ...original, choices: [...choices.slice(1), choices[0]] } : original;
     root.dataset.map = lesson.key;
-    if (academyLink) academyLink.hash = lesson.key;
+    if (academyLink && !beginner) academyLink.hash = lesson.key;
     root.dataset.sequence = String(lesson.choices.some((c) => c.frames.length > 1));
     get('ability').textContent = lesson.ability;
     get('when').textContent = [lesson.when, map?.origin?.context].filter(Boolean).join(' · ');

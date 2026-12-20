@@ -100,8 +100,8 @@ const [mode, stage] = (replayKey ?? '').split(':');
   </div>
   <div class="bt-sr" role="status" aria-live="polite" aria-atomic="true" data-status></div>
   {dynamic && <div data-follow-up hidden />}
-  {!dynamic && !origin && <a class="bt-academy" data-academy-link href={skillAcademy.href + '#' + first.key}>
-    More practice in Skill Academy →
+  {!dynamic && !origin && <a class="bt-academy" data-academy-link href={skillAcademy.href + '#' + (beginner ? 'skills' : first.key)}>
+    {beginner ? 'Browse Skill Academy by skill' : 'More practice in Skill Academy'} →
   </a>}
   {!dynamic && <noscript>
     <p>{first.choices.find(c=>c.correct)?.reason} Enable JavaScript to try the practice maps.</p>
