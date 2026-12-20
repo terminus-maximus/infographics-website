@@ -55,6 +55,7 @@ const traits = hero.traits.filter(trait => trait.id !== 'Hero');
   <Relics relics={hero.relics} />
 </section>
 <script>
+import { academyMeasurement } from '../../scripts/academyMeasurement';
 import { abilityDescription } from '../../lib/hero-reference.mjs';
 type Icon = {src:string;width:number;height:number;count?:number};
 type Option = {value:string|number;label:string;icon?:Icon};
@@ -136,7 +137,15 @@ document.querySelectorAll<HTMLElement>('[data-hero-reference]').forEach(root => 
 
 // Keep the practice loader off guides without a reviewed exercise.
 const tips = document.querySelector<HTMLElement>('[data-practice-hero]');
-if (tips) void import('../skill-academy/guideEntry').then(({attachGuide})=>attachGuide(tips)).catch(() => {
-  // The server-rendered explanations are still readable.
-});
+if (tips) {
+  // The Stats shortcuts are usable before the optional practice loader arrives.
+  document.querySelectorAll<HTMLAnchorElement>('a[href="#reference"]').forEach(link =>
+    link.addEventListener('click', () => {
+      try { academyMeasurement.stats(tips.dataset.practiceHero!, tips.contains(link) ? 'tips' : 'ratings'); }
+      catch { /* The native shortcut always works. */ }
+    }));
+  void import('../skill-academy/guideEntry').then(({attachGuide})=>attachGuide(tips)).catch(() => {
+    // The server-rendered explanations are still readable.
+  });
+}
 </script>

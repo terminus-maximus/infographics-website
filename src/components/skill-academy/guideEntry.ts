@@ -1,12 +1,6 @@
-import { academyMeasurement } from '../../scripts/academyMeasurement';
 import { keepReminderCompact } from './practiceView';
 export function attachGuide(area: HTMLElement) {
     keepReminderCompact(area);
-    document.querySelectorAll<HTMLAnchorElement>('a[href="#reference"]').forEach(a =>
-      a.addEventListener('click', () => {
-        try { academyMeasurement.stats(area.dataset.practiceHero!, area.contains(a) ? 'tips' : 'ratings'); }
-        catch { /* The native shortcut always works. */ }
-      }));
     const start = () => import('./heroPlayer').then(({ startGuide }) => startGuide(area)).catch(() => {
       const error = area.querySelector<HTMLElement>('[data-load-error]')!;
       error.hidden = false;
