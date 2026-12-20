@@ -1,0 +1,227 @@
+/* The six arrows show a sequence of hits, not a targetable game position. */
+.bt .bt-flux {
+  display: grid;
+  grid-template-columns: minmax(14rem, 1fr) minmax(18rem, 1.22fr);
+  grid-template-areas: 'ring counter' 'ring text';
+  gap: .6rem 2rem;
+  padding: var(--pad);
+  background:
+    radial-gradient(ellipse at 20% 50%, #17455380, transparent 64%),
+    linear-gradient(110deg, #101e24ea, #131519ef),
+    url('/design/first-week/map-592e06659c.webp') center/cover;
+}
+.bt .bt-flux-top {
+  grid-area: counter;
+  align-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .9rem;
+  justify-content: space-between;
+  align-items: center;
+}
+.bt .bt-flux-turn {
+  color: var(--gold);
+  text-transform: uppercase;
+  font-size: .86rem;
+  letter-spacing: .06em;
+}
+.bt .bt-flux-text {
+  grid-area: text;
+}
+.bt .bt-flux-info {
+  font-size: .85rem;
+}
+.bt .bt-flux-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.bt .bt-flux-skip,
+.bt .bt-flux-buttons button {
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: .87rem;
+  border-radius: 7px;
+  border: 1px solid #6e6955;
+  font-weight: 600;
+  color: var(--gold);
+  background: #191a16;
+}
+.bt .bt-flux-skip:hover,
+.bt .bt-flux-buttons button:hover {
+  border-color: var(--gold);
+}
+.bt .bt-flux-stats {
+  margin-block: 1rem .6rem;
+  font-variant-numeric: tabular-nums;
+}
+.bt .bt-hp {
+  font-size: clamp(1.25rem, 3.5cqw, 2rem);
+  font-weight: 620;
+  letter-spacing: -.03em;
+}
+.bt .bt-health {
+  margin: .45rem 0;
+  border-radius: 4px;
+  height: 13px;
+  background: #603c3c;
+  overflow: hidden;
+}
+.bt .bt-health span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #309675, #90f6c8);
+}
+.bt .bt-impact {
+  color: var(--negative);
+  font-weight: 610;
+}
+.bt .bt-flux-log {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bt .bt-flux-log span {
+  flex: 1 1 max-content;
+  padding: 5px;
+  color: #b2c3cc;
+  background: #21323e;
+  text-align: center;
+  border-radius: 5px;
+  font-size: .79rem;
+}
+.bt .bt-flux-log [data-full] {
+  color: var(--positive);
+  background: #14392f;
+}
+.bt .bt-flux p.bt-commander {
+  margin-top: .9rem;
+  min-height: 3em;
+  font-size: .94rem;
+  color: #f1eee1;
+  font-style: italic;
+}
+.bt .bt-barrage {
+  grid-area: ring;
+  justify-self: center;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: min(96%, 340px);
+  aspect-ratio: 1;
+  container-type: inline-size;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at center, #86d9ff33 18%, transparent 18.5% 25%, #91ceee52 25.5%, transparent 26% 50%, #9adffb38 50.5%, transparent 51%);
+}
+.bt .bt-barrage > .bt-piece {
+  width: 30%;
+  box-shadow: 0 0 0 2px var(--blue), 0 0 25px #59b6ff80;
+  z-index: 1;
+}
+.bt .bt-attacker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inset: 0;
+  transform: rotate(var(--angle));
+}
+.bt .bt-attacker .bt-piece {
+  position: absolute;
+  width: 19%;
+  top: 4%;
+  transform: rotate(calc(-1 * var(--angle)));
+  border: 1px solid #e4ab7e;
+}
+.bt .bt-attacker b {
+  position: absolute;
+  top: 21%;
+  transform: rotate(calc(-1 * var(--angle)));
+  background: #2c1515;
+  padding: 1px 4px;
+  border-radius: 4px;
+  color: #ffbda4;
+  font-size: clamp(11px, 4.4cqw, 16px);
+  visibility: hidden;
+}
+.bt .bt-attacker.fired b {
+  visibility: visible;
+}
+.bt .bt-attacker.fired .bt-piece {
+  color: #ee987d;
+  filter: brightness(.76);
+}
+.bt .bt-flux[data-heal] .bt-barrage > .bt-piece {
+  box-shadow: 0 0 0 4px var(--positive), 0 0 45px #76ffb5ba;
+}
+.bt .bt-flux[data-heal] :is(.bt-impact, .bt-flux-turn) {
+  color: var(--positive);
+}
+.bt .bt-flux-details {
+  border-top: 1px solid var(--edge);
+  padding: 4px var(--pad);
+  background: #152025;
+  color: var(--blue);
+  font-size: .91rem;
+}
+.bt .bt-flux-details summary {
+  padding: 12px 0;
+  cursor: pointer;
+  min-height: 44px;
+  font-weight: 560;
+}
+.bt .bt-flux-details[open] {
+  padding-bottom: var(--pad);
+}
+.bt .bt-flux-details p + p {
+  margin-top: .6rem;
+}
+.bt .bt-flux-details .bt-flux-math {
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+@container battle (width < 40rem) {
+  .bt .bt-flux {
+    grid-template-areas: 'counter' 'ring' 'text';
+    grid-template-columns: 100%;
+    gap: .4rem;
+  }
+  .bt .bt-flux-turn,
+  .bt .bt-flux-skip {
+    font-size: .775rem;
+  }
+  .bt .bt-barrage {
+    width: min(90%, 29svh, 240px);
+  }
+  .bt .bt-flux-stats {
+    margin-top: .5rem;
+  }
+  .bt .bt-flux p.bt-commander {
+    font-size: .87rem;
+    margin-top: .48rem;
+  }
+  .bt .bt-flux-log span {
+    font-size: .71rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bt .bt-attacker.fired::before {
+    content: '';
+    position: absolute;
+    height: 15%;
+    width: 4px;
+    background: #ffd5ba;
+    box-shadow: 0 0 12px #ff574a;
+    border-radius: 80%;
+    animation: bt-shot .24s ease-in both;
+  }
+  .bt .bt-health span {
+    transition: width .15s linear;
+  }
+  @keyframes bt-shot {
+    from { top: 15%; opacity: 1; }
+    to { top: 37%; opacity: 0; }
+  }
+}

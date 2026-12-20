@@ -20,5 +20,10 @@ import './summon-challenge.css';
 </div>
 </details>
 <script>
-  import './summon-timing.js';
+  const timing = document.querySelector<HTMLDetailsElement>('.summon-timing');
+  if (timing) {
+    const start = () => { void import('./summon-timing.js'); };
+    if (timing.open || !timing.closest('.academy')) start();
+    else timing.addEventListener('toggle', start, {once:true});
+  }
 </script>

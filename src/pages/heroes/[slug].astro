@@ -3,6 +3,7 @@ import HeroLayout from '../../layouts/HeroLayout.astro';
 import Cover from '../../components/art/Cover.astro';
 import Portrait from '../../components/heroes/Portrait.astro';
 import ScorePanel from '../../components/heroes/ScorePanel.astro';
+import HeroPractice from '../../components/heroes/HeroPractice.astro';
 import ReferenceStats from '../../components/heroes/ReferenceStats.astro';
 import GuideLinks from '../../components/heroes/GuideLinks.astro';
 import { heroes, heroHref, currentRelease, readableDate } from '../../lib/heroes.mjs';
@@ -63,6 +64,7 @@ const longName = hero.name.split(/\s+/u).some(part=>part.length>11);
   </Cover>
   <span slot="edition" class="profile-edition">{(!longSummary || unlock) && <span>{hero.title} · </span>}{preview ? 'Preview record · ' : ''}{hero.updated_on ? 'Guide updated' : 'Score updated'} {readableDate(hero.updated_on ?? currentRelease.date)}</span>
   <ScorePanel hero={hero} summary={longSummary ? summary : undefined} />
+  <HeroPractice unit={hero.unit_id} />
   <ReferenceStats hero={hero} />
   {unlock && !hero.guides.length ? (
     <section class="hero-section" id="guides">

@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { guides, replayTargets } from '../src/components/battle-tips/guides.ts';
-import { skills } from '../src/components/skill-academy/catalog.ts';
+import { skills, identity, exercises, forGuide } from '../src/components/skill-academy/catalog.ts';
 import { academyBanner, skillAcademy } from '../src/data/skillAcademy.ts';
 import { boardCells, distance, near, area, id } from '../src/components/battle-tips/position.ts';
 import { token } from '../src/components/battle-tips/pieces.ts';
@@ -26,7 +26,9 @@ const publicFile = (path) => assert.ok(existsSync(new URL('../public' + path, im
 
 test('Skill Academy lists each original position once, with its own link and source guide', () => {
   const maps = skills.flatMap(s => s.maps);
-  assert.deepEqual(maps.map(m => m.lesson.key).sort(), all.map(l => l.key).sort());
+  const originals = maps.filter(m => m.origin.kind !== 'hero');
+  assert.deepEqual(originals.map(m => m.lesson.key).sort(), all.map(l => l.key).sort());
+  assert.equal(new Set(maps.map(m => m.lesson.key)).size, maps.length);
   assert.equal(new Set(skills.map(s => s.slug)).size, skills.length);
   publicFile(skillAcademy.image);
   Object.values(academyBanner).forEach(publicFile);
@@ -36,11 +38,16 @@ test('Skill Academy lists each original position once, with its own link and sou
     for (const map of skill.maps) {
       const key = map.lesson.key;
       assert.match(key, /^[a-z0-9-]+$/);
-      assert.equal(map.lesson, lesson(key), key + ' must use the original lesson object');
+      if (map.origin.kind !== 'hero') assert.equal(map.lesson, lesson(key), key + ' must use the original lesson object');
       assert.ok(map.goal && map.hero && map.portrait, key);
       publicFile(map.portrait);
       for (const term of [map.hero, map.origin.name, map.lesson.ability, skill.title]) {
         assert.ok(map.terms.includes(term), key + ' missing ' + term);
+      }
+      if (map.origin.kind === 'hero') {
+        assert.ok(map.primary.some(id => identity(id).path === map.origin.path));
+        assert.equal(map.beginner, false);
+        continue;
       }
       const guide = Object.keys(guides).find(name => guides[name].includes(map.lesson));
       assert.equal(map.beginner, summonLessons.includes(map.lesson));
@@ -51,17 +58,19 @@ test('Skill Academy lists each original position once, with its own link and sou
   }
 });
 
-test('each Academy face identifies the hero named beside the ability', () => {
-  const names = reference.map(h => [h.name, h.full_name, ...h.aliases]);
-  for (const { lesson, beginner, portrait } of skills.flatMap(s => s.maps)) {
-    const owner = beginner ? 'Bellator' : lesson.ability.split(' · ')[0];
-    const face = portrait.split('/').at(-1).replace(/\.webp$/, '');
-    assert.ok(names.some(n => n.includes(owner) && n.includes(face)), lesson.key + ': ' + face + ' / ' + owner);
+test('each face belongs to its recorded lead, even if a teammate supplies the ability', () => {
+  for (const map of exercises) {
+    assert.equal(map.portrait, identity(map.primary[0]).portrait, map.lesson.key);
+    assert.ok(reference.some(h => h.unit_id === map.primary[0]));
+    assert.ok(map.primary.every(id => map.hero.includes(identity(id).name)));
   }
+  assert.deepEqual(forGuide('thousTerminator').map(m => m.lesson.key), ['missiles', 'toth-shot', 'toth-finale']);
+  assert.deepEqual(forGuide('thousInfernalMaster').slice(0,3).map(m => m.lesson.key), ['first-screamer','swap','toth-shot']);
+  assert.ok(!forGuide('ultraEliminatorSgt').some(m => m.lesson.key === 'bellator-2'));
 });
 
 test('related puzzles stay together and each landing board has a distinct name', () => {
-  const group = slug => skills.find(s => s.slug === slug).maps;
+  const group = slug => skills.find(s => s.slug === slug).maps.filter(m => m.origin.kind !== 'hero');
   assert.deepEqual(group('overwatch').map(m => m.lesson.key), ['overwatch', 'nightshroud']);
   const bellator = group('summons').filter(m => m.hero === 'Bellator');
   assert.deepEqual(bellator.map(m => m.lesson.key), [...summonLessons.map(l => l.key), 'shock']);

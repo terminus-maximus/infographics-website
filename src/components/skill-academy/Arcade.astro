@@ -1,0 +1,46 @@
+---
+import { eligible, exercises } from './catalog';
+import './arcade.css';
+const games = exercises.filter(map=>eligible(map,'fun'));
+---
+<section data-arcade hidden aria-labelledby="arcade">
+  <div class="arcade-marquee">
+    <div class="arcade-top">
+      <h2 id="arcade" tabindex="-1">Arcade</h2>
+      <div class="arcade-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <div class="round-panel">
+      <span class="round-id" data-round-id></span>
+      <h3>Daily Challenge</h3>
+      <p>Five maps. Your first answer counts. Retry as often as you like to see what you missed.</p>
+      <div class="score-row"><div class="score-slots" data-home-score></div><strong data-home-count></strong></div>
+      <a class="arcade-start" href="#daily" data-daily-link>Play today’s five →</a>
+      <p class="arcade-reset" data-reset>New maps at 00:00 UTC</p>
+    </div>
+  </div>
+  <div class="fun-top"><h3>Just for Fun</h3><span>No score. No witnesses.</span></div>
+  <ol class="fun-games">
+    {games.map(m=><li>
+      <a href={'#fun/'+m.lesson.key}>
+        <img src={m.portrait} width="56" height="56" loading="lazy" alt="" />
+        <span><small>{m.hero}</small><strong>{m.funTitle}</strong></span>
+        <span class="fun-arrow" aria-hidden="true">→</span>
+      </a>
+    </li>)}
+  </ol>
+  <a class="arcade-practice" href="#skills">← All skills</a>
+</section>
+<section data-round-result hidden aria-labelledby="round-title" class="arcade-marquee">
+  <div class="arcade-top"><a href="#arcade">← Arcade</a><span>Daily Challenge</span></div>
+  <div class="round-panel">
+    <span class="round-id" data-result-day></span>
+    <h2 id="round-title" tabindex="-1"></h2>
+    <div class="score-slots" data-final-score></div>
+    <label for="result-copy">Your spoiler-free result</label>
+    <textarea id="result-copy" readonly rows="5" spellcheck="false"></textarea>
+    <button type="button" class="arcade-start" data-copy>Copy result</button>
+    <p role="status" data-copy-state></p>
+    <a href="#arcade" class="arcade-practice" data-back-arcade>More in Arcade →</a>
+    <p class="arcade-reset" data-reset>New maps at 00:00 UTC</p>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+---
+import BoardShell from '../battle-tips/BoardShell.astro';
+---
+<div class="lesson-player" data-player>
+  <p role="status" data-loading hidden>Setting up the map…</p>
+  <div data-load-error hidden role="alert">
+    <p>This map didn’t load. You can still read the explanation below.</p>
+    <button type="button">Reload map</button>
+  </div>
+  <BoardShell />
+  <slot />
+</div>
+<style is:inline>
+  .lesson-player :is([hidden], [data-board-shell]:not([data-map])) { display:none !important }
+  .lesson-player [data-loading], .lesson-player [data-load-error] { padding: 1rem; background:#181817; border:1px solid #41403b; border-radius:12px; color:#ddd; }
+  .lesson-player [data-load-error] button { border:1px solid #ad9450; color:#f2ca61; min-height:44px; padding:0 12px; border-radius:8px; background:#24221b; font:inherit }
+  .lesson-player [data-fallback] { padding:12px 16px; background:#181817; border-radius:12px }
+  .lesson-player [data-fallback] summary { cursor:pointer; color:var(--tm-gold); padding-block:10px }
+  .lesson-player [data-fallback] p { margin:0 0 1rem; line-height:1.5 }
+  .lesson-player .bt .bt-ability { position:relative }
+  .lesson-player .bt [data-board-portrait] { width:44px; height:44px; border-radius:50%; border:1px solid #b8a061; background:#181817 }
+  .lesson-player .bt [data-board-portrait]:not([hidden]) + [data-ability-icon] { position:absolute; left:0; transform:translate(34%,33%) scale(.5); box-shadow:0 0 0 3px #201f1b }
+</style>

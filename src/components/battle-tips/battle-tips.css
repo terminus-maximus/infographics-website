@@ -674,7 +674,7 @@
   }
   @container answers (width < 21rem) {
     .bt .bt-choices[data-compact='true'] .bt-label,
-    .bt .bt-option .bt-outcome {
+    .bt .bt-option[aria-pressed='false'] .bt-outcome {
       display: none;
     }
     .bt .bt-option .bt-label {
@@ -793,7 +793,7 @@
     grid-area: steps;
     padding-inline: var(--pad);
   }
-  .bt .bt-detail [data-reason] {
+  .bt .bt-detail :is(p[data-reason], p[data-explanation]) {
     grid-area: detail;
     padding: 0 var(--pad) 14px;
   }
@@ -1056,5 +1056,97 @@
   .bt[data-beginner='true'] ~ [data-answer='battle'] {
     max-width: calc(100% - 2.6rem);
     text-align: left;
+  }
+}
+
+/* Empty hosts reserve no space and never show a previous lesson while loading. */
+.bt[data-board-shell]:not([data-map]) {
+  display: none;
+}
+.bt[data-board-shell] .origin {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--blue);
+  font-size: .86rem;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.bt [data-quip] {
+  display: block;
+  color: var(--text);
+  font-style: italic;
+  margin-top: .65rem;
+}
+.bt .bt-tag.bt-psychic {
+  color: #2d1741;
+  background: #e0baff;
+  font-size: clamp(11px, calc(42cqw / var(--columns)), 18px);
+}
+.bt .bt-tag.bt-survivor {
+  color: #320e00;
+  background: var(--negative);
+  font-size: clamp(9px, calc(31cqw / var(--columns)), 14px);
+}
+.bt .bt-hex[data-choice]:has(.bt-tag):not([data-occupied]) .bt-letter {
+  width: 39%;
+  bottom: 7%;
+  font-size: clamp(12px, calc(51cqw / var(--columns)), 22px);
+}
+.bt .bt-hex:has(.bt-survivor) {
+  --rim: var(--negative);
+  --surface: #7e362e;
+  --border: max(2px, .6cqw);
+}
+.bt[data-map='toth-finale'] .bt-hex[data-choice]:not([data-occupied]) .bt-tag {
+  top: 13%;
+}
+.bt[data-map='toth-finale'] .bt-hex:has(.bt-survivor) .bt-tag {
+  top: 16%;
+}
+.bt .bt-choices[data-compact='true'] .bt-option[aria-pressed='true'] .bt-outcome {
+  display: block;
+  font-size: .75rem;
+  white-space: normal;
+  margin: 0;
+}
+.bt .bt-choices[data-compact='true'] .bt-option[aria-pressed='true'] {
+  flex-direction: column;
+}
+.bt .bt-choices[data-compact='true'] .bt-option[aria-pressed='true'] .bt-label {
+  display: none;
+}
+@media (max-width: 800px) {
+  .bt .bt-option[aria-pressed='true'] .bt-outcome {
+    display: block;
+    margin: 0;
+    font-size: .72rem;
+    white-space: normal;
+  }
+  .bt .bt-option[aria-pressed='true'] .bt-letter {
+    display: none;
+  }
+}
+@container battle (width < 17rem) {
+  .bt .bt-option[aria-pressed='true'] {
+    flex-wrap: wrap;
+  }
+}
+
+.bt[data-board-shell] .bt-intro [data-question] {
+  margin: 0 0 .48rem;
+}
+.bt[data-board-shell] .bt-detail p[data-explanation] {
+  margin: .6rem 0 0;
+}
+@media (min-width: 801px) {
+  @container answers (width < 21rem) {
+    .bt .bt-choices:not([data-compact='true']) .bt-option[aria-pressed='true'] {
+      flex-wrap: wrap;
+    }
+    .bt .bt-option[aria-pressed='true'] .bt-outcome {
+      display: block;
+      font-size: .8rem;
+    }
   }
 }

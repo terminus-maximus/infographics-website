@@ -1,4 +1,5 @@
 // Existing site portraits identify heroes. Other units use small diagram symbols.
+import type { Lesson } from './position.ts';
 type Token = { name: string; src?: string; symbol?: string; side?: string };
 const heroes: Record<string, string> = {
   Abrax: 'Abraxas',
@@ -29,6 +30,11 @@ const tokens: Record<string, Token> = {
     Object.entries(heroes).map(([key, name]) => [key, { name, src: '/images/heroes/' + key + '.webp' }]),
   ),
   rock: { name: 'Blocked', symbol: 'rock', side: 'rock' },
+  kell: { name:'Kell', symbol:'guard', side:'ally' },
+  cadian: { name:'Cadian Guardsman', symbol:'guard', side:'ally' },
+  drone: { name:'Command-Link Drone', symbol:'open', side:'ally' },
+  hybrid: { name:'Neophyte Hybrid', symbol:'open', side:'ally' },
+  decoy: { name:'Decoy', symbol:'open', side:'open' },
   open: { name: 'Open', symbol: 'open', side: 'open' },
   scarab: { name: 'Scarab Swarm', src: '/design/first-week/scarab-81b533279d.webp' },
   inceptor: { name: 'Inceptor', src: '/design/first-week/summon-ae8ce8d60f.webp' },
@@ -44,13 +50,13 @@ const tokens: Record<string, Token> = {
   ork: { name: 'Ork', symbol: 'ork', side: 'enemy' },
   havoc: { name: 'Havoc', symbol: 'havoc', side: 'enemy' },
 };
-export function token(key: string) {
-  const t = tokens[key];
+export function token(key: string, portraits?: Lesson['portraits']): Token {
+  const t = portraits && Object.hasOwn(portraits, key) ? portraits[key] : Object.hasOwn(tokens, key) ? tokens[key] : undefined;
   if (!t) throw new Error('Unknown battle diagram token ' + key);
   return t;
 }
-export function portrait(key: string) {
-  const t = token(key);
+export function portrait(key: string, portraits?: Lesson['portraits']) {
+  const t = token(key, portraits);
   const span = document.createElement('span');
   span.className = 'bt-piece';
   span.dataset.side = t.side || 'ally';

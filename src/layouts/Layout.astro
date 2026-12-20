@@ -36,6 +36,7 @@ const schema = structuredPage({ path: absoluteUrl, title, description, image: ab
 			}
 		</script>
 
+		{import.meta.env.DEV && <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline'; connect-src 'self' ws://127.0.0.1:* ws://localhost:*" />}
 		<!-- Google tag (gtag.js) -->
 		<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-9K17FDPZKJ"></script>
 		<script is:inline>

@@ -1,0 +1,81 @@
+/* Arcade shares the board. Give the surrounding round its own colours and score strip. */
+.academy [hidden] { display:none!important }
+.academy-jumps a.arcade-entry,.academy .intro-copy p a { color:#81f0cf }
+.academy .intro-copy p a { text-decoration:underline; text-underline-offset:.16em }
+.arcade-marquee,.round-bar {
+  --mint:#91ffdb; --orchid:#e1bcff; --arcade-text:#d4e6ef;
+  color:#fff; background:#111e28; border:1px solid #3a756e; border-radius:16px;
+  overflow:hidden; position:relative; isolation:isolate;
+}
+.arcade-marquee {
+  background:linear-gradient(112deg,#0a2229 11%,#0d1b29ee 52%,#231b3ecc),url('/design/first-week/map-592e06659c.webp') center / cover;
+}
+.arcade-marquee:before {
+  content:""; position:absolute; inset:-20%; pointer-events:none; z-index:-1; opacity:.22; transform:rotate(-12deg);
+  background-image:linear-gradient(#86d4eb8c 1px,transparent 1px),linear-gradient(90deg,#86d4eb8c 1px,transparent 1px);
+  background-size:32px 32px; mask-image:linear-gradient(100deg,transparent 36%,black);
+}
+.arcade-top { display:flex; align-items:center; justify-content:space-between; padding:10px clamp(14px,3vw,28px); border-bottom:1px solid #4a777947; background:#070f19a3; gap:8px }
+.arcade-top h2,.arcade-top>span { margin:0; font-size:1.14rem; letter-spacing:.13em; text-transform:uppercase; font-style:italic; color:var(--mint); font-weight:800 }
+.arcade-top>span { font-size:.76rem; letter-spacing:.06em }
+.arcade-top a,.arcade-practice { color:#94ffe0; display:inline-flex; align-items:center; min-height:44px; font-size:.94rem; font-weight:600 }
+.arcade-top a:hover,.arcade-practice:hover { text-decoration:underline }
+.arcade-lights { display:flex; gap:6px; }
+.arcade-lights i { width:16px; height:16px; background:var(--mint); clip-path:polygon(0 0,100% 0,60% 100%,0 100%); transform:skew(-17deg) }
+.arcade-lights i:nth-child(2) { background:var(--orchid) }
+.arcade-lights i:nth-child(3) { background:#ffe380 }
+.round-panel { padding:clamp(16px,3vw,32px) }
+.round-panel h3,.round-panel h2 { font-size:clamp(1.8rem,4vw,3rem); letter-spacing:-.055em; line-height:1; margin:8px 0 14px; font-weight:750 }
+.round-panel p,.round-panel label { font-size:1rem; line-height:1.45; color:var(--arcade-text); margin:0; max-width:46ch }
+.round-id { color:var(--orchid); font-size:.83rem; letter-spacing:.05em; font-weight:600 }
+.score-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; margin:20px 0; font-size:.94rem }
+.score-slots { display:flex; align-items:center; gap:5px }
+.score-slots span { display:grid; place-items:center; width:clamp(31px,4.2vw,46px); aspect-ratio:1; background:#122232; border:1px solid #7491a2; border-radius:9px; font-size:1.1rem; color:#a2baca; font-weight:750; font-variant-numeric:tabular-nums }
+.score-slots [data-status=hit] { background:#8af9ca; color:#063121; border-color:#8af9ca }
+.score-slots [data-status=miss] { background:#ff9fa7; color:#530f1c; border-color:#ff9fa7 }
+.score-slots [aria-current=step] { outline:2px solid #fff1b5; outline-offset:2px }
+.academy .arcade-start { display:inline-flex; align-items:center; justify-content:center; padding:12px 20px; min-height:48px; border-radius:10px; border:1px solid #c5ffeb; background:var(--mint); color:#062521; font:inherit; font-weight:700; cursor:pointer }
+.academy .arcade-start:hover { background:#d8fff1 }
+.arcade-marquee .arcade-reset { font-size:.81rem; color:#c6dae6; margin:14px 0 0; max-width:none; font-variant-numeric:tabular-nums }
+.fun-top { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; margin:28px 0 12px; gap:4px 12px }
+.fun-top h3 { margin:0; font-size:1.4rem; letter-spacing:-.035em }
+.fun-top span { font-size:.86rem; color:#d1c0e9 }
+.fun-games { list-style:none; padding:0; margin:0 0 10px; display:grid; gap:8px }
+.fun-games a { display:flex; align-items:center; gap:14px; border:1px solid #494052; background:linear-gradient(100deg,#26202f,#19181c); border-radius:12px; padding:14px 18px }
+.fun-games a:hover { border-color:#d7aeff }
+.fun-games img { flex:none; border-radius:50%; border:1px solid #887097 }
+.fun-games small { color:#d8bee9; font-size:.78rem; font-weight:550; display:block }
+.fun-games strong { display:block; font-size:1.07rem; line-height:1.2; margin:4px 0 0 }
+.fun-arrow { color:#caa7ef; margin-left:auto; font-size:1.3rem }
+.round-bar { margin:0 0 12px; padding:12px 16px; border-radius:10px; font-size:.86rem }
+.round-bar .score-row { margin:0 0 8px; justify-content:space-between; gap:8px; font-size:.88rem }
+.round-bar .score-slots span { font-size:.85rem; width:25px; border-radius:5px }
+.round-bar strong { color:var(--mint) }
+.round-bar small { display:block; margin-top:4px; color:#b6cbd7; font-size:.76rem }
+[data-round-result] .score-slots { margin:18px 0 }
+[data-round-result] textarea { width:100%; max-width:40em; display:block; resize:vertical; font:inherit; font-size:1rem; line-height:1.35; border:1px solid #638085; background:#07131dd9; border-radius:10px; padding:12px; color:#fff; margin:8px 0 16px }
+[data-round-result] [data-copy-state] { color:var(--mint); margin-top:10px; font-size:.88rem }
+@media(max-width:680px){
+  .academy .arcade-start { width:100% }
+  .arcade-top { padding-block:12px }
+  .round-panel p { font-size:.93rem }
+  .fun-games a { padding:12px; gap:10px }
+  .fun-games img { width:44px; height:44px }
+  .fun-games strong { font-size:.96rem }
+  .round-bar { padding:10px; font-size:.8rem }
+  .round-bar .score-row { font-size:.78rem }
+  .round-bar .score-slots { gap:4px }
+  .round-bar .score-slots span { width:22px; font-size:.75rem }
+  .academy-jumps a { font-size:clamp(.76rem,3.5vw,.9rem) }
+  .my-progress { width:100%; margin:0 0 8px }
+  [data-round-result] textarea { min-height:11.25em }
+}
+
+.academy [data-round-result] { scroll-margin-block-start:calc(var(--practice-inset,0px) + 10px) }
+
+/* Keep the touch target on narrow screens without covering the return link or timer. */
+@media(max-width:780px) {
+  .academy [data-round-result] .arcade-reset { max-width:calc(100% - 56px) }
+  .academy [data-round-result] [data-back-arcade] { margin-right:56px }
+  .academy [data-round-result] .round-panel { padding-bottom:52px }
+}

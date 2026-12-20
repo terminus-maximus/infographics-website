@@ -1,3 +1,4 @@
+import { library } from './library';
 import { normalizeSearch } from '../../lib/guideSearch';
 
 const page = document.querySelector<HTMLElement>('.academy')!;
@@ -14,7 +15,6 @@ const mobile = matchMedia('(max-width: 1120px)');
 
 const entries = Array.from(index.querySelectorAll<HTMLAnchorElement>('.map-row'), (link) => ({
   link,
-  card: document.getElementById(link.hash.slice(1))!,
   words: normalizeSearch(link.dataset.search!),
 }));
 const groups = Array.from(index.querySelectorAll<HTMLAnchorElement>('.source-heading'), (heading) => ({
@@ -23,7 +23,7 @@ const groups = Array.from(index.querySelectorAll<HTMLAnchorElement>('.source-hea
   list: heading.parentElement!,
 }));
 
-// Search only changes the list of shortcuts. Every board stays mounted, with its own answers.
+// Search narrows shortcuts without moving or resetting the active map.
 function filter() {
   const words = search.value.trim().split(/\s+/).map(normalizeSearch).filter(Boolean);
   clear.hidden = !search.value;
@@ -83,19 +83,7 @@ function updatePosition() {
     const height = Math.round(Math.max(270, innerHeight - top - 15)) + 'px';
     if (rail.style.getPropertyValue('--rail-h') !== height) rail.style.setProperty('--rail-h', height);
   }
-  // Passive scrolling highlights a row without changing the URL or moving the reader.
-  const cut = inset + Math.min(255, innerHeight * 0.34);
-  let next: HTMLAnchorElement | undefined;
-  for (const { card, link } of entries) {
-    if (card.getBoundingClientRect().top > cut) break;
-    next = link;
-  }
-  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 5) next = entries.at(-1)?.link;
-  if (next === current) return;
-  current?.removeAttribute('aria-current');
-  current = next;
-  current?.setAttribute('aria-current', 'location');
-  if (!search.value && !index.matches(':hover, :focus-within')) revealCurrent();
+
 }
 function schedule() {
   if (!frame) frame = requestAnimationFrame(updatePosition);
@@ -130,72 +118,47 @@ mobile.addEventListener('change', () => {
   measure();
 });
 
-function jump(target: HTMLElement, focus: boolean) {
-  if (dialog.open) dialog.close();
-  if (search.value) {
-    search.value = '';
-    filter();
-  }
-  const heading = target.querySelector<HTMLElement>('[data-question], .skill-title') ?? target;
-  if (focus) heading.focus({ preventScroll: true });
-  target.scrollIntoView({ block: 'start', behavior: 'instant' });
-  // A jump may target a row below the visible portion of the sidebar.
-  requestAnimationFrame(() => {
-    schedule();
-    revealCurrent();
-  });
-}
+const browser = library(page);
 function followHash(focus: boolean) {
-  const target = document.getElementById(location.hash.slice(1));
-  if (target?.matches('.map-sheet, .skill-section, #skills')) jump(target, focus);
+  if (dialog.open) dialog.close();
+  if (search.value) { search.value = ''; filter(); }
+  current?.removeAttribute('aria-current');
+  const { selected, heading, target } = browser.show(location.hash.slice(1), focus);
+  current = selected;
+  current?.setAttribute('aria-current','location');
+  const top = target.getBoundingClientRect().top + scrollY;
+  if (focus) heading.focus({ preventScroll: true });
+  if (location.hash) window.scrollTo({top: Math.max(0, top-inset-10), behavior:'instant'});
+  else if (focus) window.scrollTo({top:0,behavior:'instant'});
+  requestAnimationFrame(() => { schedule(); revealCurrent(); });
+  if (!focus && location.hash && document.readyState !== 'complete') {
+    // Native fragment navigation runs again as fonts and images finish loading.
+    const initial = location.hash;
+    window.addEventListener('load', () => requestAnimationFrame(() => {
+      const y = target.getBoundingClientRect().top;
+      if (location.hash === initial && y >= -5 && y < inset + 8) {
+        window.scrollBy({top: y - inset - 10, behavior:'instant'});
+      }
+    }), { once: true });
+  }
 }
-page.addEventListener('click', (event) => {
-  if (
-    event.defaultPrevented ||
-    event.metaKey ||
-    event.ctrlKey ||
-    event.shiftKey ||
-    event.altKey ||
-    event.button
-  )
-    return;
-  const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href^="#"]');
-  if (!link) return;
-  const target = document.getElementById(link.hash.slice(1));
-  if (!target) return;
+page.addEventListener('click', event => {
+  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey ||
+      event.altKey || event.button || !(event.target instanceof Element)) return;
+  const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+  if (!link?.hash || !browser.accepts(link.hash.slice(1))) return;
   event.preventDefault();
   if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-  jump(target, true);
+  followHash(true);
 });
 window.addEventListener('hashchange', () => followHash(true));
 window.addEventListener('resize', measure);
 window.addEventListener('scroll', schedule, { passive: true });
-new ResizeObserver(measure).observe(bar);
-new ResizeObserver(schedule).observe(page.querySelector('#play-area')!);
-new ResizeObserver(() => {
-  const small = rail.clientWidth < 16 * parseFloat(getComputedStyle(document.documentElement).fontSize);
-  search.placeholder = small ? 'Search' : 'Hero, ability or campaign';
-}).observe(rail);
-
+if (typeof ResizeObserver !== 'undefined') {
+  new ResizeObserver(measure).observe(bar);
+  new ResizeObserver(schedule).observe(page.querySelector('#play-area')!);
+}
 bar.hidden = false;
 rail.querySelector<HTMLElement>('.map-search')!.hidden = false;
 measure();
-// Deep links need the actual board heights and fonts. Never move a player who has started browsing.
-let interacting = false;
-for (const type of ['pointerdown', 'keydown', 'wheel', 'touchstart']) {
-  window.addEventListener(
-    type,
-    () => {
-      interacting = true;
-    },
-    { once: true, passive: true },
-  );
-}
-window.addEventListener(
-  'load',
-  async () => {
-    await document.fonts.ready;
-    if (!interacting) followHash(false);
-  },
-  { once: true },
-);
+followHash(false);

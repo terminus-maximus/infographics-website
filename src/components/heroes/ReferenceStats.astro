@@ -133,4 +133,10 @@ document.querySelectorAll<HTMLElement>('[data-hero-reference]').forEach(root => 
     Object.values(pickers).forEach(picker=>{if(!picker.contains(target))picker.open=false;});
   });
 });
+
+// Keep the practice loader off guides without a reviewed exercise.
+const tips = document.querySelector<HTMLElement>('[data-practice-hero]');
+if (tips) void import('../skill-academy/guideEntry').then(({attachGuide})=>attachGuide(tips)).catch(() => {
+  // The server-rendered explanations are still readable.
+});
 </script>

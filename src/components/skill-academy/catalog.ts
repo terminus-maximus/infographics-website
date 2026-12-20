@@ -1,5 +1,9 @@
 import { guides, replayTargets, type Guide } from '../battle-tips/guides.ts';
-import { token } from '../battle-tips/pieces.ts';
+import { heroes, heroHref, heroById } from '../../lib/heroes.mjs';
+import portraits from '../../data/heroes/round-portraits.json' with { type: 'json' };
+import { originals } from './originals.ts';
+import { additions } from './additions.ts';
+import { skillNames, type Review, type Skill, type Placement } from './records.ts';
 import type { Lesson } from '../battle-tips/position.ts';
 import { summonLessons } from '../new-player/summon-challenge.js';
 import { skillArt } from '../../data/skillAcademy.ts';
@@ -89,47 +93,84 @@ function register(lessons: Lesson[], guide?: Guide) {
 register(summonLessons);
 for (const key of Object.keys(guides) as Guide[]) register(guides[key], key);
 
-export const skills = sections.map(({ maps, ...section }) => ({
-  ...section,
-  art: skillArt[section.slug],
-  maps: maps.map(([key, goal, aliases, context]) => {
+type Origin = { kind: 'hero' | 'campaign' | 'beginner'; name: string; path: string; context?: string };
+export interface Exercise extends Review {
+  lesson: Lesson;
+  skill: Skill;
+  hero: string;
+  portrait: string;
+  goal: string;
+  terms: string;
+  origin: Origin;
+  beginner: boolean;
+  replayKey?: string;
+  replayPath?: string;
+  funTitle?: string;
+}
+const portraitsById: Record<string, { src: string }> = portraits;
+export function identity(unitId: string) {
+  const hero = heroById.get(unitId);
+  if (!hero || !portraitsById[unitId]) throw new Error('Unknown lesson unit or portrait: ' + unitId);
+  return { id: unitId, name: hero.name, aliases: [hero.full_name, ...hero.aliases].join(' '), slug: hero.slug, path: heroHref(hero), portrait: portraitsById[unitId].src };
+}
+
+const entries: Exercise[] = [];
+function add(review: Review, lesson: Lesson, skill: Skill, goal: string, origin: Origin,
+  aliases?: string, replayKey?: string, funTitle?: string, replayPath?: string) {
+  const { primary, supporting } = review;
+  const hero = primary.map(id => identity(id).name).join(' & ');
+  const terms = [hero, goal, skillNames[skill], origin.name, lesson.ability, aliases, origin.context,
+    ...[...primary,...supporting].flatMap(id => {
+      const unit = heroById.get(id)!;
+      return [unit.full_name, ...unit.aliases];
+    })].filter(Boolean).join(' ');
+  entries.push({ ...review, lesson, skill, hero, goal, terms, origin, replayKey, funTitle, replayPath,
+    portrait: identity(primary[0]).portrait, beginner: origin.kind === 'beginner' });
+}
+
+// Preserve the campaign and first-week objects and their source URLs. Replay availability
+// is editorial, including specific steps of longer sequences.
+const replayOmissions = new Set(['missiles', 'first-screamer']);
+for (const section of sections) {
+  for (const [key, goal, aliases, context] of section.maps) {
     const source = sources.get(key);
-    if (!source) throw new Error('Missing or repeated Academy map: ' + key);
+    const meta = originals[key];
+    if (!source || !meta) throw new Error('Missing or repeated Academy map: ' + key);
     sources.delete(key);
     const { lesson, guide } = source;
-    const origin = guide
-      ? { name: campaignNames[guide], path: '/campaigns/' + guide + '/' }
-      : { name: 'Your first 7 days', path: '/beginner-guide/' };
-    // Toth takes the shot, but the named ability and its portrait belong to Abraxas.
-    const hero = key === 'toth-shot' ? 'Toth & Abraxas' : guide ? lesson.ability.split(' · ')[0] : 'Bellator';
-    const portrait = token(lesson.icon.split('-')[0]).src;
-    const terms = [
-      hero,
-      goal,
-      section.title,
-      origin.name,
-      lesson.ability,
-      aliases,
-      context,
-      lesson.question,
-      ...lesson.legend.map((name) => token(name).name),
-    ].join(' ');
-    return {
-      lesson,
-      hero,
-      portrait,
-      goal,
-      terms,
-      origin: { ...origin, context },
-      beginner: !guide,
-      // Elite 39 illustrates only the swap and Toth's follow-up. Neither requires a prior solve here.
-      replayKey:
-        guide && (guide !== 'saim-hann-mirror' || key === 'swap' || key === 'toth-shot')
-          ? replayTargets[guide]
-          : undefined,
-    };
-  }),
-}));
+    const origin: Origin = guide
+      ? { kind: 'campaign', name: campaignNames[guide], path: '/campaigns/' + guide + '/' }
+      : { kind: 'beginner', name: 'Your first 7 days', path: '/beginner-guide/', context };
+    add({ ...meta, places: [...meta.places, origin.kind] }, lesson, section.slug, goal, origin,
+      aliases, guide && !replayOmissions.has(key) ? replayTargets[guide] : undefined);
+  }
+}
+if (sources.size) throw new Error('Unlisted maps: ' + [...sources.keys()].join(', '));
 
-if (sources.size)
-  throw new Error('Add these battle maps to Skill Academy: ' + [...sources.keys()].join(', '));
+for (const {lesson, skill, goal, aliases, originHero, replayGuide, funTitle, ...meta} of additions) {
+  const owner = identity(originHero);
+  add(meta, lesson, skill, goal, { kind: 'hero', name: owner.name + ' Hero Guide', path: owner.path },
+      aliases, replayGuide ? replayTargets[replayGuide] : undefined, funTitle,
+      replayGuide ? '/campaigns/' + replayGuide + '/' : undefined);
+}
+
+export const exercises = entries;
+export const byKey = new Map(entries.map(map => [map.lesson.key, map]));
+if (byKey.size !== entries.length) throw new Error('Duplicate exercise ID');
+export const eligible = (map: Exercise, place: Placement) => map.places.includes(place);
+export const skills = (Object.keys(skillNames) as Skill[]).map(slug => ({
+  slug, title: skillNames[slug], art: skillArt[slug],
+  maps: entries.filter(m => m.skill === slug && eligible(m, 'academy')),
+})).filter(s => s.maps.length);
+export const aboutHero = (id: string) => entries.filter(m => m.primary.includes(id) && eligible(m, 'academy'));
+export const featuringHero = (id: string) => entries.filter(m => m.supporting.includes(id) && eligible(m, 'academy'));
+export const forGuide = (id: string) => entries.filter(m => eligible(m, 'hero') && m.feature[id])
+  .sort((a,b) => a.feature[id] - b.feature[id]);
+export const availableHeroes = heroes.map(h => identity(h.unit_id))
+  .filter(h => aboutHero(h.id).length || featuringHero(h.id).length);
+
+// This is the only part of an exercise fetched for actual play. The index carries no positions.
+export function boardData(map: Exercise) {
+  const { lesson, beginner, origin, replayKey, portrait, replayPath } = map;
+  return { lesson, beginner, portrait, replayKey, replayPath, origin: origin.kind === 'hero' ? undefined : origin };
+}

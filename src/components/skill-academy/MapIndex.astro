@@ -1,5 +1,5 @@
 ---
-import { skills } from './catalog';
+import { skills, identity } from './catalog';
 ---
 <div class="desktop-list">
   <aside class="library" id="library" aria-label="Map index">
@@ -26,9 +26,13 @@ import { skills } from './catalog';
             {skill.title}
             <svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20"><path d="M10 3v14M4 11l6 6 6-6"/></svg>
           </a>
-          {skill.maps.map(({lesson, hero, portrait, goal, terms}) => (
-            <a class="map-row" href={'#' + lesson.key} data-search={terms}>
-              <img class="map-portrait" src={portrait} alt="" width="40" height="40" loading="lazy" />
+          {skill.maps.map(({lesson, hero, portrait, goal, terms, family, primary, supporting, difficulty, origin, funTitle}) => (
+            <a class="map-row" href={'#' + lesson.key} data-search={terms} data-key={lesson.key}
+              data-skill={skill.slug} data-primary={primary.map(id=>identity(id).slug).join(' ')}
+              data-support={supporting.map(id=>identity(id).slug).join(' ') || undefined}
+              data-family={family} data-level={difficulty} data-new={origin.kind==='hero' ? '' : undefined}
+              data-fun={funTitle} data-why={lesson.choices.find(c=>c.correct)?.reason}>
+              <img class="map-portrait" data-src={portrait} alt="" width="40" height="40" loading="lazy" />
               <span class="map-copy"><strong>{hero}</strong><span>{goal}</span></span>
               <span class="map-marker" aria-hidden="true">›</span>
             </a>

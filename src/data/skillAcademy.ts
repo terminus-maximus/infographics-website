@@ -16,4 +16,7 @@ export const skillArt = {
   positioning: '/design/heroes/eldryon.webp',
   summons: '/design/heroes/archimatos.webp',
   'turn-order': '/design/heroes/yazaghor.webp',
+  survival: '/design/heroes/isabella.webp',
+  counterplay: '/design/heroes/revas.webp',
+  synergy: '/design/heroes/actus.webp',
 };

@@ -1,0 +1,109 @@
+---
+import type { Lesson } from './position';
+import { skillAcademy } from '../../data/skillAcademy';
+import Symbols from './Symbols.astro';
+
+interface Props {
+  // Passing no positions creates a reusable, empty on-demand player.
+  lessons?: Lesson[];
+  beginner?: boolean;
+  replayKey?: string;
+  // Academy instances have one independent map and share one Symbols sprite per page.
+  origin?: { name: string; path: string; context?: string };
+}
+const { lessons = [], beginner = false, replayKey, origin } = Astro.props;
+const first = lessons[0];
+const dynamic = !first;
+const prefix = dynamic ? 'bt-live' : origin ? 'bt-' + first.key : beginner ? 'summon' : 'battle';
+const titleId = dynamic || origin ? prefix + '-question' : beginner ? 'btitle' : 'bt-question';
+const sequence = !dynamic && (first.key === 'first-screamer' || first.key === 'swap' || first.key === 'toth-shot');
+const guideSection = beginner ? 'practice' : 'battle-tips';
+const [mode, stage] = (replayKey ?? '').split(':');
+---
+<div class:list={['bt',{'summon-challenge':beginner}]}
+  id={!origin && lessons.some(lesson=>lesson.key==='shock')?'bellator-next-turn':undefined}
+  data-battle-tips data-board-shell={dynamic ? '' : undefined} data-beginner={beginner?'true':'false'}>
+  {!origin && <Symbols />}
+  {!dynamic && <script type="application/json" is:inline data-positions set:html={JSON.stringify(lessons).replaceAll('<','\\u003c')} />}
+  <div class="bt-heading">
+    <div class="bt-ability"><slot name="portrait" />
+      {dynamic && <img data-board-portrait class="hero-portrait" alt="" width="44" height="44" loading="lazy" hidden />}
+      <img data-ability-icon src={first && (first.iconSrc ?? `/images/abilities/${first.icon}.webp`)} alt="" width="42" height="42" loading="lazy" />
+      <div>
+        <span data-when data-context={origin?.context}>{first?.when}</span>
+        <strong data-ability>{first?.ability}</strong>
+      </div>
+    </div>
+    {dynamic ? <a class="origin" data-origin target="_blank" rel="noopener" hidden /> : origin ? (
+      <a class="origin" href={`${origin.path}?practice=${first.key}#${guideSection}`}
+        target="_blank" rel="noopener" aria-label={`Open ${origin.name} in a new tab`}>
+        {origin.name}
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"/></svg>
+      </a>
+    ) : <div class="bt-progress" role="group" aria-label="Practice maps" data-interactive hidden>
+      <span class="bt-index">Map <span id={prefix+'-index'} data-index>1</span> / {lessons.length}</span>
+      {lessons.map((lesson,i)=><button type="button" data-go={i} aria-current={i===0?'step':undefined}
+        aria-label={`Map ${i+1}. ${lesson.ability}`} title={lesson.ability}>{i+1}</button>)}
+    </div>}
+  </div>
+  {dynamic && <div data-opening hidden />}
+  <div class="bt-body">
+    <div class="bt-intro">
+      {(!beginner || origin) && <h3 id={titleId} tabindex="-1" data-question
+        aria-label={origin?.context ? `Bellator, ${origin.context}. ${first.question}` : undefined}>{first?.question}</h3>}
+      <p id={prefix+'-rule'} data-setup>{first?.setup}</p>
+    </div>
+    <div class="bt-field" data-interactive hidden>
+      <div class="bt-stage">
+        <div class="bt-grid" role="group" id={prefix+'-map'} aria-labelledby={titleId}
+          aria-describedby={prefix+'-rule '+prefix+'-reading'} data-grid></div>
+        <svg class="bt-arrows" data-arrows aria-hidden="true"></svg>
+        <span class="bt-flag" data-flag aria-hidden="true" hidden></span>
+      </div>
+      <div class="bt-legend" data-legend aria-hidden="true"></div>
+      <p class="bt-sr" id={prefix+'-reading'} data-reading></p>
+    </div>
+    <div class="bt-options" data-interactive hidden>
+      <div class:list={['bt-choices',{'summon-choices':beginner}]} role="group" aria-label="Choose by name or letter" data-choices></div>
+    </div>
+    <div class="bt-report" data-interactive hidden>
+      <div class="bt-line">
+        <strong id={prefix+'-result'} data-result></strong>
+        {dynamic && <span class="bt-inceptors" hidden aria-hidden="true" />}
+        {beginner && <span class="bt-inceptors" aria-hidden="true">
+          {Array.from({length:3},()=> <img src="/design/first-week/summon-ae8ce8d60f.webp" alt="" width="26" height="26" loading="lazy"/>)}
+        </span>}
+      </div>
+      <div class="bt-actions">
+        <button type="button" data-next id={prefix+'-next'} hidden>Next map →</button>
+        <button type="button" data-retry id={prefix+'-reset'} hidden>Try again</button>
+        <button type="button" data-reveal hidden>Show me why</button>
+      </div>
+      <div class="bt-detail">
+        {dynamic
+          ? <p id={prefix+'-reason'} data-explanation><span data-reason /><em data-quip hidden /></p>
+          : <p id={prefix+'-reason'} data-reason></p>}
+        <div class="bt-replay" data-steps hidden>
+          <div class="bt-frames" role="group" aria-label="Review the move one step at a time" data-frames></div>
+          <p data-caption></p>
+        </div>
+      </div>
+      {dynamic && <a class="bt-link" data-tip-stage hidden target="_blank" rel="noopener" />}
+      {replayKey && <a class="bt-link" data-tip-stage={replayKey} data-pick={sequence && !origin ? replayKey : undefined}
+        data-elite={sequence && !origin ? "" : undefined} hidden
+        target={origin ? '_blank' : undefined} rel={origin ? 'noopener' : undefined}
+        href={`${origin?.path ?? ''}?mode=${mode}&stage=${encodeURIComponent(replayKey)}#${sequence ? 'stage-help' : 'campaign-replays'}`}>
+        {sequence ? `See Caoryn’s Elite ${stage} swap` : `See ${mode === 'normal' ? 'Normal' : 'Elite'} ${stage} replays`} →
+      </a>}
+      {beginner && !origin && <a class="bt-link" data-follow hidden aria-label="Bellator’s next turn in Indomitus" href="/campaigns/indomitus/#bellator-next-turn">Bellator’s next turn →</a>}
+    </div>
+  </div>
+  <div class="bt-sr" role="status" aria-live="polite" aria-atomic="true" data-status></div>
+  {dynamic && <div data-follow-up hidden />}
+  {!dynamic && !origin && <a class="bt-academy" data-academy-link href={skillAcademy.href + '#' + first.key}>
+    More practice in Skill Academy →
+  </a>}
+  {!dynamic && <noscript>
+    <p>{first.choices.find(c=>c.correct)?.reason} Enable JavaScript to try the practice maps.</p>
+  </noscript>}
+</div>

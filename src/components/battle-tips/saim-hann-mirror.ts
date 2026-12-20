@@ -91,7 +91,7 @@ function swap(): Lesson {
     when: active,
     question: 'Who acts first to restart the chain?',
     setup:
-      'Later this turn, all six hexes around Abraxas are full. Yazaghor has a target and Toth can still shoot.',
+      'All six hexes around Abraxas are full. Toth can still shoot. The enemy can survive Yazaghor’s attack and Toth’s Flame hits.',
     start: { pieces: start, layers: [mark('outline', ring)] },
     legend: ['Abrax', 'Yaz', 'Toth', 'screamer', 'enemy', 'rock'],
     reading:
@@ -151,7 +151,7 @@ function followUp(): Lesson {
     when: active,
     question: 'Where can Toth trigger one more Screamer?',
     setup:
-      'After the swap, Toth can still shoot. In this exercise the enemy survives his Flame hits. Pick his firing hex.',
+      'Maelstrom is active. Yazaghor has swapped with Abraxas. Toth still has his normal shot. The enemy survives the Flame hits. Pick his firing hex.',
     start: { pieces: [...fixed, unit('Toth', toth)] },
     legend: ['Abrax', 'Toth', 'enemy'],
     reading:

@@ -1,4 +1,5 @@
 // Axial coordinates. Positions and outcomes are built in Astro, one guide at a time.
+import type { TimeFlux } from './time-flux.ts';
 export type Hex = [number, number];
 export type Piece = [Hex, string];
 export type Tint = 'reach' | 'ring' | 'hit' | 'miss' | 'lane' | 'aura' | 'outline';
@@ -22,6 +23,7 @@ export interface Choice {
   correct: boolean;
   result: string;
   reason: string;
+  quip?: string;
   frames: Frame[];
   icon?: string;
   count?: number;
@@ -30,6 +32,9 @@ export interface Lesson {
   key: string;
   ability: string;
   icon: string;
+  iconSrc?: string;
+  portraits?: Record<string, {name: string; src: string}>;
+  opening?: TimeFlux;
   when: string;
   question: string;
   setup: string;

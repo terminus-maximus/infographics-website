@@ -2,15 +2,17 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import BattleTips from '../../components/battle-tips/BattleTips.astro';
-import Symbols from '../../components/battle-tips/Symbols.astro';
+import Arcade from '../../components/skill-academy/Arcade.astro';
+import Player from '../../components/skill-academy/Player.astro';
+import { paths } from '../../components/skill-academy/paths';
 import SummonTiming from '../../components/new-player/SummonTiming.astro';
 import MapIndex from '../../components/skill-academy/MapIndex.astro';
-import { skills } from '../../components/skill-academy/catalog';
+import { skills, availableHeroes, aboutHero, featuringHero, forGuide } from '../../components/skill-academy/catalog';
 import { academyBanner, skillAcademy } from '../../data/skillAcademy';
 import { displaySources } from '../../lib/displayPreviews';
 import '../../components/new-player/first-week.css';
 import '../../components/skill-academy/academy.css';
+import '../../components/skill-academy/explorer.css';
 
 const figures = await Promise.all(Object.entries(academyBanner).map(async ([role, src]) => ({
   role, src, sizes: await displaySources('banner', src),
@@ -22,12 +24,12 @@ const shortcuts = await Promise.all(skills.map(async skill => ({
 
 <Layout
   title="Tacticus Skill Academy | Terminus Maximus"
-  description="Practise targeting, Overwatch, positioning, summons and turn order on interactive Tacticus maps. Pick a hero and try a move from any of the eight campaigns."
+  description="Try a Tacticus Battle Tip, practise by hero or skill, or take on five new decisions each day in the Arcade."
   image={skillAcademy.image}
 >
   <Header />
   <main class="academy">
-    <Symbols />
+
     <section class="academy-cover" aria-labelledby="academy-title">
       <div class="tm-wrap cover-content">
         <div class="academy-art" aria-hidden="true">
@@ -38,17 +40,21 @@ const shortcuts = await Promise.all(skills.map(async skill => ({
         <div class="intro-copy">
           <div class="kicker"><a href="/beginner-guide/">New players</a><i aria-hidden="true">/</i> Battle tips</div>
           <h1 id="academy-title">Skill <span>Academy</span></h1>
-          <p>Pick a skill or scroll through the maps. Play in any order.</p>
+          <p>Pick a skill, find your hero or play today’s five maps in the <a href="#arcade">Arcade</a>.</p>
         </div>
       </div>
     </section>
     <noscript><p class="tm-wrap">Turn on JavaScript to play the maps. You can still browse the questions and read the answers.</p></noscript>
+    <nav class="academy-jumps tm-wrap" aria-label="Practise by">
+      <a href="#skills">Skills</a><a href="#heroes">Heroes</a><a href="#paths">Learning paths</a><a href="#arcade" class="arcade-entry">Arcade</a>
+      <span class="my-progress" data-progress></span>
+    </nav>
     <nav class="skills tm-wrap" aria-label="Jump to a skill" id="skills" tabindex="-1">
       {shortcuts.map(skill => (
         <a href={'#skill-' + skill.slug} class={'shortcut ' + skill.slug}>
           <img src={skill.art} {...skill.sizes} alt="" />
           <strong>{skill.title}</strong>
-          <span class="size">{skill.maps.length} maps
+          <span class="size">{skill.maps.length} {skill.maps.length === 1 ? 'map' : 'maps'}
             <svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20"><path d="M10 3v14M4 11l6 6 6-6"/></svg>
           </span>
         </a>
@@ -57,24 +63,79 @@ const shortcuts = await Promise.all(skills.map(async skill => ({
     <div class="shelf-layout tm-wrap">
       <MapIndex />
       <div id="play-area" class="play-area" data-practice-area>
-        {skills.map(skill => (
-          <section id={'skill-' + skill.slug} class="skill-section" aria-labelledby={'skill-' + skill.slug + '-heading'}>
-            <h2 class="skill-title" id={'skill-' + skill.slug + '-heading'} tabindex="-1">
-              {skill.title}<span class="divider" aria-hidden="true"></span>
-            </h2>
-            {skill.maps.map(({ lesson, hero, portrait, beginner, origin, replayKey }) => (
-              <article class="map-sheet" id={lesson.key} aria-labelledby={'bt-' + lesson.key + '-question'}>
-                <BattleTips lessons={[lesson]} {beginner} {origin} {replayKey}>
-                  <img slot="portrait" class="hero-portrait" src={portrait} alt="" title={hero}
-                    width="44" height="44" loading="lazy" />
-                </BattleTips>
-                {lesson.key === 'bellator-3' && (
-                  <div class="tm-first timing" id="timing"><SummonTiming /></div>
-                )}
-              </article>
-            ))}
+        <div id="browse" tabindex="-1">
+          <Arcade />
+          <div data-heroes hidden>
+            <div class="browse-top">
+              <h2 id="heroes" class="skill-title" tabindex="-1">Practise by hero</h2>
+              <label class="hero-finder"><span class="visually-hidden">Find a hero</span>
+                <input type="search" id="hero-find" placeholder="Find a hero" autocomplete="off" spellcheck="false" />
+              </label>
+            </div>
+            <a class="fresh-game" href="#toth-finale">
+              <img src="/images/heroes/Toth.webp" width="56" height="56" alt="" />
+              <span><small>New challenge</small><strong>Toth Has Had Enough</strong></span>
+              <span class="fresh-link">Play <span aria-hidden="true">→</span></span>
+            </a>
+            <p role="status" id="hero-results"></p>
+            <div class="portrait-grid">
+              {availableHeroes.map(h => {
+                const maps = aboutHero(h.id), count = maps.length, guest = featuringHero(h.id).length;
+                const recent = maps.filter(m=>m.origin.kind==='hero');
+                return <a class="practice-hero" href={'#hero-'+h.slug} data-hero={h.slug} data-aliases={h.aliases} data-feature={forGuide(h.id).map(m=>m.lesson.key).join(' ')}>
+                  <img data-src={h.portrait} alt="" width="64" height="64" loading="lazy" />
+                  <strong>{h.name}</strong>
+                  <span>{count ? count + (count===1 ? ' map' : ' maps') : 'Featured in ' + guest}</span>
+                  {recent.length>0 && <small>New</small>}
+                </a>;
+              })}
+            </div>
+          </div>
+          <div data-paths hidden>
+            <h2 class="skill-title" id="paths" tabindex="-1">Learning paths</h2>
+            <div class="training-paths">
+              {paths.map((path,i)=><a class="training-path" href={'#path-'+path.slug}>
+                <span aria-hidden="true">0{i+1}</span>
+                <div><strong>{path.title}</strong><p>{path.intro}</p><small>{path.keys.length} maps</small></div>
+              </a>)}
+            </div>
+          </div>
+          <section data-list hidden aria-labelledby="list-title">
+            <nav class="trail" aria-label="Browse practice" data-trail></nav>
+            <h2 class="skill-title" id="list-title" tabindex="-1"></h2>
+            <p class="list-intro" data-summary></p>
+            <div data-choices-list></div>
           </section>
-        ))}
+          <article data-current hidden>
+            <nav class="trail" aria-label="Return to practice list" data-current-trail></nav>
+            <div class="round-bar" data-round-bar hidden>
+              <div class="score-row"><strong data-round-number></strong><div class="score-slots" data-round-score></div><b data-round-count></b></div>
+              <span data-round-note role="status"></span>
+              <small data-round-reset></small>
+            </div>
+            <div class="map-heading-line">
+              <h2 class="skill-title" tabindex="-1" data-current-title></h2>
+              <span data-current-progress></span>
+            </div>
+            <Player><p data-fallback></p></Player>
+            <div class="tm-first timing" id="timing" hidden><SummonTiming /></div>
+            <div class="board-tools">
+              <nav aria-label="Related Hero Guides" data-guide-links></nav>
+              <button type="button" data-again>Practise again ↻</button>
+            </div>
+          </article>
+          <p class="storage-note" data-store>Progress is saved on this device.</p>
+        </div>
+        <noscript>
+          {skills.map(skill => <section id={'skill-' + skill.slug}>
+            <h2 class="skill-title">{skill.title}</h2>
+            {skill.maps.map(({lesson,goal,origin}) => <details id={lesson.key} class="no-js-answer">
+              <summary>{goal}</summary><p>{lesson.question} {lesson.setup}</p>
+              <p>{lesson.choices.find(c=>c.correct)?.reason}</p><a href={origin.path}>{origin.name} →</a>
+            </details>)}
+          </section>)}
+          <style is:inline>#browse,.academy-jumps,.desktop-list{display:none!important}.shelf-layout{display:block!important}</style>
+        </noscript>
       </div>
     </div>
     <div class="academy-note tm-wrap">

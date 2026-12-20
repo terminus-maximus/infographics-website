@@ -69,15 +69,15 @@ export function buildBoard(root: HTMLElement, lesson: Lesson, mirrored: boolean)
   }
   legend.replaceChildren(
     ...lesson.legend.map((key) => {
-      const item = make('span', 'bt-key', token(key).name);
-      item.prepend(portrait(key));
+      const item = make('span', 'bt-key', token(key, lesson.portraits).name);
+      item.prepend(portrait(key, lesson.portraits));
       return item;
     }),
   );
   options.replaceChildren(
     ...choices.map((c, i) => {
       const b = button(i, 'bt-option');
-      if (c.icon) b.append(portrait(c.icon));
+      if (c.icon) b.append(portrait(c.icon, lesson.portraits));
       b.append(make('span', 'bt-label', c.label), make('span', 'bt-outcome'));
       return b;
     }),
@@ -99,7 +99,8 @@ export function buildBoard(root: HTMLElement, lesson: Lesson, mirrored: boolean)
     );
     g.setAttribute('class', 'bt-' + kind);
     const shape = document.createElementNS(svg, 'path');
-    const tip = length - 19,
+    // Keep the arrowhead clear of the verdict on an emptied target hex.
+    const tip = length - (tile(b).el.hasAttribute('data-choice') && !tile(b).el.dataset.occupied && length > 150 ? 42 : 19),
       base = tip - 24;
     shape.setAttribute('d', `M21 -6 H${base} V-17 L${tip} 0 ${base} 17 V6 H21Z`);
     g.append(shape);
@@ -119,7 +120,7 @@ export function buildBoard(root: HTMLElement, lesson: Lesson, mirrored: boolean)
       el.dataset.occupied = key;
       if (key === 'rock') el.dataset.blocked = 'true';
       if (contents.dataset.piece !== key) {
-        contents.replaceChildren(portrait(key));
+        contents.replaceChildren(portrait(key, lesson.portraits));
         contents.dataset.piece = key;
       }
       contents.hidden = false;
@@ -128,6 +129,8 @@ export function buildBoard(root: HTMLElement, lesson: Lesson, mirrored: boolean)
     arrows.replaceChildren(...(scene.arrows ?? []).map(line));
     for (const [h, text] of scene.tags ?? []) {
       const badge = make('span', 'bt-tag', text);
+      if (text === 'Ψ') badge.classList.add('bt-psychic');
+      if (text === 'Alive') badge.classList.add('bt-survivor');
       if (text === 'infiltrate' || text === 'overwatch') {
         const img = make('img', 'bt-trait');
         img.alt = '';
