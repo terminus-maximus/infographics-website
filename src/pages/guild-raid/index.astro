@@ -36,9 +36,10 @@ const guildRaidArchive = discoveryGraphics.find(
       <div class="tm-row"><h2>Raid guides</h2><a href={guildRaidArchive.href}>Season archive <Arrow /></a></div>
       <div class="tm-tiles">
         <Tile label="Team selection" title="Boss Meta" figure="cawl" scene="meridian" href="/guild-raid/boss-meta/" />
+        <Tile label={`Season ${currentGuildRaidSeason.seasonNumber}`}
+          title={currentGuildRaidSeason.title} detail={currentGuildRaidSeason.description} figure="titus" scene="stars" href={currentGuildRaidSeason.href} />
         <Tile label={nextGuildRaidSeason.fullGuideHref ? `Season ${nextGuildRaidSeason.seasonNumber}` : 'Availability'}
           title={nextGuildRaidSeason.title} detail={nextGuildRaidSeason.description} figure="tank" scene="city" href={nextGuildRaidSeason.href} />
-        <Tile label="Hero ratings" title="Hero Guides" figure="titus" scene="stars" href="/heroes/" />
       </div>
       {!nextGuildRaidSeason.fullGuideHref && <p class="pending">{nextGuildRaidSeason.description}</p>}
     </section>
