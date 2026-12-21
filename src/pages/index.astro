@@ -14,17 +14,22 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import RequiredHeroIcons from "../components/campaign/RequiredHeroIcons.astro";
-import { newsArticles, gameUpdate145 } from "../data/news";
-import { skillAcademy } from "../data/skillAcademy";
+import { newsArticles, spoilsOfGrotmas } from "../data/news";
+
 import { discoveryGraphics } from "../data/graphics";
 
 // Keep featuredContent as the ordered promotion inventory. The beginner link is always directory navigation.
 const ranked = publication ? topRows(publication.heroes, publication.cutoff_count, publication.include_cutoff_ties) : [];
 const featuredContent = [
   {
-    id: "game-update-1-45", href: gameUpdate145.href, title: gameUpdate145.title,
-    description: "Unlock Reszan and Grimaldus, plan two weeks of Grotmas and check all ten support buffs.",
-    cta: "Read the update", image: gameUpdate145.webImage, figure: "grimaldus-update",
+    id: "campaign-event", href: "/campaign-event/", title: "Campaign Event",
+    description: "Compare the required heroes for all seven paths before you choose on Dec 24.",
+    cta: "Compare paths", image: "/images/web/campaign-event.webp", figure: "heroes/tarvakh",
+  },
+  {
+    id: "spoils-of-grotmas", href: spoilsOfGrotmas.href, title: spoilsOfGrotmas.title,
+    description: "Re’vas shards are only in the shop on Dec 25 and 26.",
+    image: spoilsOfGrotmas.webImage, figure: "",
   },
   {
     id: "reszan-hre", href: "/hre/reszan/", title: "Reszan HRE Missions",
@@ -32,22 +37,17 @@ const featuredContent = [
     image: "/images/web/hre-reszan.webp", figure: "heroes/reszan",
   },
   {
-    id: "grimaldus", href: "/heroes/grimaldus/", title: "Grimaldus",
-    description: "See why his melee buff looks so good for Laviscus teams.",
-    image: "/design/heroes/grimaldus.webp", figure: "heroes/grimaldus",
-  },
-  {
-    id: "skill-academy", href: skillAcademy.href, title: skillAcademy.title,
-    description: skillAcademy.description,
-    image: skillAcademy.image, figure: "",
+    id: "farsight-lre", href: "/lre/farsight/", title: "Farsight LRE 3",
+    description: "Pick your teams for his final event on Jan 17.",
+    image: "/images/web/farsight-lre.webp", figure: "heroes/farsight",
   },
 ];
 const [lead, ...more] = featuredContent;
 const art: Record<string, {scene: string; label: string; png?: string}> = {
-  "game-update-1-45": { scene:"ruins", label:gameUpdate145.period, png:gameUpdate145.image },
+  "campaign-event": { scene:"worlds/horizon", label:"Seven paths", png:"/images/campaign-event.png" },
+  "spoils-of-grotmas": { scene:"grotmas", label:"Shop · Dec 25", png:spoilsOfGrotmas.image },
   "reszan-hre": { scene:"hall", label:"Know No Fear", png:"/images/hre-reszan.png" },
-  grimaldus: { scene:"worlds/chapel", label:"Hero Guide · Raid" },
-  "skill-academy": { scene:skillAcademy.image, label:"Battle tips" },
+  "farsight-lre": { scene:"worlds/fleet", label:"Final event · Jan 17", png:"/images/farsight-lre.png" },
 };
 const leadArt = lead && art[lead.id];
 // Changes in content, order or artwork produce a new measurable feature set.
@@ -122,7 +122,7 @@ function previewProps(src: string, count: number, news = false) {
     <Cover variant="mainstory" prefix="Tacticus" kicker={leadArt.label}
       title={lead.title} summary={lead.description}
       figure={lead.figure} scene={leadArt.scene} feature={lead.id}
-      framing="--art-x:61%;--art-y:35%;--art-h:180%;--art-phone:137%;--art-mobile-left:81%"
+      framing="--art-x:51%;--art-y:25%;--art-h:156%;--art-phone:156%;--art-mobile-left:81%"
       target={lead.href} cta={lead.cta} artwork={leadArt.png} artworkTitle={lead.title} />
     <section class="tm-block tm-wrap featured-guides">
       <div class="tm-row">
@@ -215,12 +215,12 @@ function previewProps(src: string, count: number, news = false) {
 
 <style>
   @media (min-width: 761px) {
-    .featured-guides :global([data-home-feature="skill-academy"]:after) {
+    .featured-guides :global([data-home-feature="spoils-of-grotmas"]:after) {
       background:
         radial-gradient(ellipse 26% 36% at 8% 86%, #080909da, transparent),
         linear-gradient(165deg, #060909fa 5%, #060909ce 32%, transparent 62%);
     }
-    .tm-home :global(.tm-mainstory[data-home-feature="game-update-1-45"] h1) {
+    .tm-home :global(.tm-mainstory[data-home-feature="campaign-event"] h1) {
       font-size: clamp(50px, 6.5vw, 86px);
     }
   }
@@ -253,17 +253,34 @@ function previewProps(src: string, count: number, news = false) {
     left: 80%;
     transform: translate(-50%, -18%);
   }
-  .featured-guides :global([data-home-feature="skill-academy"] .tm-wash) {
+  .featured-guides :global([data-home-feature="spoils-of-grotmas"] .tm-wash) {
     opacity: 1;
-    background-position: left top;
+    background-position: 40% 33%;
+    left: 26%;
+    mask-image: linear-gradient(90deg, transparent, #000 47%);
+  }
+  .featured-guides :global([data-home-feature="farsight-lre"] .tm-figure) {
+    transform: translate(-54%, -15%);
   }
   .featured-guides :global(.tm-tiletext h3) { overflow-wrap: anywhere; }
   @media (max-width: 760px) {
     .featured-guides :global(.tm-tile:not(:first-child) .tm-figure) { top: 62%; left: 70%; }
-    .featured-guides :global(.tm-tile:not(:first-child) .tm-tiletext h3) {
+    .featured-guides :global(.tm-tile .tm-tiletext h3) {
       max-width: 100%;
       margin: 6px 0 0;
       font-size: clamp(1rem, 5.3vw, 1.5rem);
+    }
+  }
+  .featured-guides :global([data-home-feature="farsight-lre"] h3) {
+    width: 8ch;
+  }
+  @media (max-width: 760px) {
+    .tm-home :global(.tm-mainstory[data-home-feature="campaign-event"] h1) {
+      max-width: 63%;
+      font-size: clamp(31px, 10.2vw, 54px);
+    }
+    .featured-guides :global([data-home-feature="spoils-of-grotmas"] .tm-wash) {
+      left: 36%;
     }
   }
   .home-groups section {
