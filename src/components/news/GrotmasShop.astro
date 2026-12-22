@@ -8,6 +8,10 @@ const requisitions = [
   { label: 'Requisition', icon: 'requisition', price: 15, limit: 15 },
   { label: 'Blessed', icon: 'blessed-requisition', price: 20, limit: 10 },
 ];
+const shardOffers = [
+  { rarity: 'Regular', cost: 45, limit: 'Up to 5 packs', eligibility: 'Below Blue Star' },
+  { rarity: 'Mythic', cost: 220, limit: '1 pack only', eligibility: 'Blue Star or higher' },
+];
 const book = { high: 'Mythic', medium: 'Legendary', low: 'Rare' };
 const shopArt = '/images/news/spoils-of-grotmas/';
 ---
@@ -70,6 +74,13 @@ const shopArt = '/images/news/spoils-of-grotmas/';
                 {day.units.map(unit => (
                   <span><img src={unit.icon} width="40" height="40" alt="" loading="lazy" />{unit.name}</span>
                 ))}
+                {day.units.length > 0 && (
+                  <small class="shard-limits">
+                    <span>Up to 125 regular shards</span>
+                    <span>or up to 25 Mythic shards</span>
+                    <span>per unit</span>
+                  </small>
+                )}
                 {!day.units.length && requisitions.map(req => (
                   <span><img src={'/images/news/rewards/' + req.icon + '.webp'} alt="" width="40" height="40" loading="lazy" />
                     <span>{req.label}<small>{req.price} each · {req.limit} max</small></span>
@@ -98,7 +109,25 @@ const shopArt = '/images/news/spoils-of-grotmas/';
                 {dayIndex === 5 && ' Finish this week’s missions today.'}
                 {dayIndex === 6 && ' Last shopping day for this faction.'}
               </p>
-              {day.units.length > 0 && <p>25 regular shards for 45 Stikkbombs, up to five times per unit. At Blue Star or higher, 25 Mythic shards for 220 once per unit.</p>}
+              {day.units.length > 0 && (
+                <div class="day-shards">
+                  {day.units.map(unit => (
+                    <div>
+                      <strong>{unit.name}</strong>
+                      {shardOffers.map(offer => (
+                        <div class="shard-offer">
+                          <ShopIcon category="Shards" rarity={offer.rarity} icon={unit.icon} size={48} />
+                          <span>25 {offer.rarity} shards<small>{offer.eligibility}</small></span>
+                          <span>
+                            <b><img src={currency} alt="" width="20" height="20" loading="lazy" />{offer.cost} Stikkbombs</b>
+                            <small>{offer.limit}</small>
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              )}
               {tiers.map(tier => (
                 <div data-tier={tier}>
                   {tier === 'high' && <p>Already own {day.featured.name}? The shop offers {item(day.high[0]).name} in that slot instead.</p>}

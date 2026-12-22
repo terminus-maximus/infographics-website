@@ -122,6 +122,24 @@
 .shop-days small { display: block; color: #bcbab7; margin-top: .18rem; font-size: .8rem; }
 .day-roster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
 .day-roster > span, .day-item, .stock-name { display: flex; align-items: center; gap: .55rem; }
+.shop-days .shard-limits { grid-column: 1 / -1; margin: 0; color: #eee6d3; text-wrap: balance; }
+.shard-limits span { display: inline-block; }
+.day-shards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 345px), 1fr)); gap: .8rem; margin-block: 1rem; }
+.day-shards > div { padding: .65rem .85rem .2rem; background: var(--wash); border-radius: 8px; }
+.day-shards strong { display: block; color: var(--faction); margin-bottom: .4rem; }
+.shard-offer { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .6rem; border-top: 1px solid #ffffff26; padding-block: .55rem; font-size: .87rem; line-height: 1.35; }
+.shard-offer > span:last-child { text-align: right; }
+.shard-offer b { display: flex; align-items: center; justify-content: end; gap: .25rem; color: var(--winter-gold); }
+@media (max-width: 440px) {
+  .shop-days .day-stock { padding: .75rem; }
+  .day-shards > div { padding-inline: .5rem; }
+  .shard-offer { gap: .35rem; font-size: .8rem; grid-template-columns: auto 1fr auto; }
+  .shard-offer .skull-shop-icon { width: 36px; height: 36px; }
+}
+@media (max-width: 365px) {
+  .shard-offer b { display: block; max-width: 7em; }
+  .shard-offer b img { vertical-align: middle; margin-right: .25rem; }
+}
 .open-mark { color: var(--faction); justify-self: end; font-size: 1.45rem; }
 .open-mark::before { content: '+'; }
 details[open] > summary .open-mark::before { content: '−'; }
