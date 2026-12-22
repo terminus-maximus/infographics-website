@@ -2,12 +2,11 @@
 import Cover from './Cover.astro';
 import Viewer from './Viewer.astro';
 import { heroArt } from '../../lib/heroArt';
+import type { CoverBreadcrumbs } from '../../lib/coverBreadcrumbs';
 import '../../styles/guide-opening.css';
 
-interface Props {
+interface Props extends CoverBreadcrumbs {
   title: string;
-  kicker: string;
-  prefix?: string;
   hero?: string;
   scene?: string;
   figure?: string;

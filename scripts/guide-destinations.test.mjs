@@ -11,6 +11,7 @@ import {
 } from '../src/lib/guideDestinations.ts';
 import { createSearchMeasurement, destinationType, matchGuides } from '../src/lib/guideSearch.ts';
 import { topRows } from '../src/lib/hero-scoring.mjs';
+import { coverSections, guildRaidCrumb, heroFilter } from '../src/lib/coverBreadcrumbs.ts';
 
 const read = (path) => readFileSync(new URL('../src/' + path, import.meta.url), 'utf8');
 const data = (file) => JSON.parse(read('data/' + file + '.json'));
@@ -31,6 +32,24 @@ const { currentSeason } = data('guild-raid/website-season');
 const pathsFor = (season) => ['/guild-raid/s' + season + '/'];
 const guide = currentBossGuide(String(currentSeason), pathsFor(currentSeason));
 const deepLinks = bossSearchEntries(guide);
+
+test('Boss Meta and season covers link home and to the Guild Raid section', () => {
+  assert.equal(coverSections.Tacticus, '/');
+  assert.deepEqual(guildRaidCrumb, { label: 'Guild Raid', href: '/guild-raid/' });
+  assert.equal(coverSections[guildRaidCrumb.label], guildRaidCrumb.href);
+});
+
+test('cover links preserve directory filters and default rating order', () => {
+  for (const [field, label] of [['alliance', 'Xenos'], ['faction', "T'au Empire"], ['faction', "Emperor's Children"]]) {
+    const crumb = heroFilter(field, label);
+    assert.equal(crumb.label, label);
+    const url = new URL(crumb.href, 'https://example.test/');
+    assert.equal(url.pathname, '/heroes/');
+    assert.deepEqual(Object.fromEntries(new URLSearchParams(url.hash.slice(1))), {
+      [field]: label, sort: 'overall', direction: 'desc',
+    });
+  }
+});
 
 test('Boss Meta, replay controls, catalog and current lineup agree on canonical boss keys', () => {
   const canonical = new Set(bossKeys);

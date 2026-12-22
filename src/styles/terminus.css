@@ -695,6 +695,18 @@ html:has(:is(.tm-viewer, .tm-finder, .tm-drawer)[open]) {
 .tm-label {
   gap: 12px;
 }
+.tm-breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+  /* Extend the tap area without changing the line height or flex spacing. */
+  padding-block: 6px;
+  margin-block: -6px;
+}
+.tm-breadcrumb a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  outline-offset: 1px;
+}
 .tm-label:before {
   content: '';
   height: 2px;

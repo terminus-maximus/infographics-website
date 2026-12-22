@@ -1,6 +1,7 @@
 ---
 import GuideOpening from '../../components/art/GuideOpening.astro';
 import { raidArt } from '../../lib/raidArt';
+import { guildRaidCrumb } from '../../lib/coverBreadcrumbs';
 import '../../styles/field-guides.css';
 import Viewer from '../../components/art/Viewer.astro';
 import Arrow from '../../components/art/Arrow.astro';
@@ -30,7 +31,7 @@ const imageAlt = "November 2026 Guild Raid Boss Meta infographic with Meta and A
   <Header />
 
   <main class="tm-guide tm-meta">
-    <GuideOpening title="Boss Meta Guide" prefix="Tacticus" kicker="Guild Raid" {...raidArt('Cawl')}>
+    <GuideOpening title="Boss Meta Guide" prefix="Tacticus" kicker={guildRaidCrumb} {...raidArt('Cawl')}>
       <a slot="buttons" class="tm-button tm-primary" href="#boss-jump-nav"
         data-ga4-nav-location="boss_meta_shortcut" data-ga4-nav-section="boss_chooser">Boss teams <Arrow /></a>
       <a slot="buttons" class="tm-button" href={imageSrc} target="_blank" rel="noopener noreferrer"

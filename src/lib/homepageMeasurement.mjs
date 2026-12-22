@@ -35,7 +35,7 @@ export function installHomepageMeasurement(root, win = window, doc = document) {
   const featureParams = el => ({
     feature_id: el.dataset.homeFeature,
     feature_position: features.indexOf(el) + 1,
-    destination: new URL(el.querySelector('a[href]').href, win.location.href).pathname,
+    destination: new URL(el.querySelector('a[data-home-feature-link="heading"]').href, win.location.href).pathname,
   });
   const visibleEnough = el => {
     const r = el.getBoundingClientRect();
@@ -72,6 +72,7 @@ export function installHomepageMeasurement(root, win = window, doc = document) {
     const link = event.target?.closest?.('a[href]');
     if (!link || !root.contains(link) || link.hasAttribute?.('data-ga4-infographic-open')) return;
     const feature = link.closest('[data-home-feature]');
+    if (feature && !link.dataset.homeFeatureLink) return; // Breadcrumbs also sit inside the cover.
     const directory = link.closest('[data-home-directory]');
     if (!feature && !directory) return; // Header and News retain their existing listener.
     // Never add a second nav event if an existing global navigation container owns it.

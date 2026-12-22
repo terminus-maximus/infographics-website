@@ -1,10 +1,9 @@
 ---
 import '../../styles/focal-art.css';
 import Arrow from "./Arrow.astro";
-interface Props {
+import { coverSections, type CoverBreadcrumbs } from '../../lib/coverBreadcrumbs';
+interface Props extends CoverBreadcrumbs {
   title: string;
-  kicker: string;
-  prefix?: string;
   summary?: string;
   scene: string;
   figure?: string;
@@ -20,6 +19,10 @@ interface Props {
 const { title, kicker, prefix, summary, scene, figure, variant = 'compact', feature, target,
         artwork, artworkTitle = title, cta, anchor, framing } = Astro.props;
 const figures = figure?.split(' ').filter(Boolean) ?? [];
+const links = typeof kicker === 'string' ? [] : Array.isArray(kicker) ? kicker : [kicker];
+// A plain caption stays outside the navigation when its only link hides on phones.
+const Trail = links.length ? 'nav' : 'div';
+const Prefix = links.length ? 'span' : 'nav';
 ---
 <section class:list={['tm-cover', 'tm-'+variant, {'tm-framed': framing}]} data-home-feature={feature} style={framing}>
   <div class="tm-scene" style={`background-image:url(/design/${scene}.webp)`}></div>
@@ -29,7 +32,16 @@ const figures = figure?.split(' ').filter(Boolean) ?? [];
       {figures.map(name => <img class={'tm-person tm-'+name.replace(/^.*\//,'')} src={`/design/${name}.webp`} alt="" decoding="async" />)}
     </div>
     <div class="tm-copy">
-      <div class="tm-label">{prefix && <span class="tm-prefix">{prefix} &nbsp; / &nbsp;</span>} {kicker}</div>
+      <Trail class="tm-label tm-breadcrumb" aria-label={Trail === 'nav' ? 'Guide breadcrumb' : undefined}>
+        {prefix && <Prefix class="tm-prefix" aria-label={Prefix === 'nav' ? 'Guide breadcrumb' : undefined}>
+          <a href={coverSections[prefix]} aria-current={Astro.url.pathname === coverSections[prefix] ? 'page' : undefined}>{prefix}</a><span aria-hidden="true"> &nbsp; / &nbsp;</span>
+        </Prefix>}{' '}
+        {typeof kicker === 'string' ? kicker : (
+          <span>{links.map(({ label, href, suffix }, index) => (
+            <>{index > 0 && <span aria-hidden="true"> / </span>}<a href={href}>{label}</a>{suffix}</>
+          ))}</span>
+        )}
+      </Trail>
       <h1 id={anchor}>{feature && target ? <a href={target} data-home-feature-link="heading">{title}</a> : title}</h1>
       {summary && <p>{summary}</p>}
       <slot />

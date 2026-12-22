@@ -27,7 +27,8 @@ const guildRaidArchive = discoveryGraphics.find(
   <Header />
 
   <main class="raid-home">
-    <Cover title="Guild Raid" prefix="Tacticus" kicker={`Season ${currentGuildRaidSeason.seasonNumber}`}
+    <Cover title="Guild Raid" prefix="Tacticus"
+      kicker={{ label: `Season ${currentGuildRaidSeason.seasonNumber}`, href: `${currentGuildRaidSeason.href}/` }}
       summary="Study the boss lineup, compare teams and watch recorded runs before committing a token."
       variant="raids" figure="magnus" scene="fire" target={currentGuildRaidSeason.href} cta={currentGuildRaidSeason.title}>
       <a slot="buttons" class="tm-button" href="/replay-library/">Replay Library <Arrow /></a>

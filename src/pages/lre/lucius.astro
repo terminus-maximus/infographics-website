@@ -13,6 +13,6 @@ import { heroHrefById } from "../../lib/heroes.mjs";
   basicsTitle="Lucius LRE Basics"
   basicsContent={getLreBasicsContent("Lucius", heroHrefById("emperLucius"))}
 >
-  <GuideOpening slot="cover" title="Lucius" hero="emperLucius" prefix="Tacticus" kicker="Legendary Release Event"
+  <GuideOpening slot="cover" title="Lucius" hero="emperLucius" prefix="Tacticus" kicker={{ label: 'Legendary Release Event', href: '/lre/' }}
     cta="Event basics" target="#event-basics" artwork="/images/lucius-lre.png" artworkTitle="Lucius Legendary Release Event" />
 </FeaturedInfographicPage>

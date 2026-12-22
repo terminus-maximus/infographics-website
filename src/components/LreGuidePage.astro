@@ -51,7 +51,7 @@ const detailsStart = basics.indexOf('## Event Goal');
   <Fragment slot="infographic-key">{slug === 'farsight' && <FarsightTeams data={data} />}</Fragment>
   <GuideOpening slot="cover" title={character} hero={heroGuideId}
     scene={character === 'Lysander' ? 'ruins' : undefined}
-    kicker={`Legendary Release Event ${event.run} of 3`} prefix="Tacticus"
+    kicker={{ label: 'Legendary Release Event', href: '/lre/', suffix: ` ${event.run} of 3` }} prefix="Tacticus"
     cta="Plan a team" target="#tracks-heading" artwork={imageSrc} artworkTitle={title}>
     <p>{slug === 'farsight' ? 'Philosophies of War · Third and final event' : event.description}
       {event.artworkRun !== event.run && ` The infographic shows event ${event.artworkRun}.`}

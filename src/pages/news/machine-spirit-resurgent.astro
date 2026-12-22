@@ -44,7 +44,7 @@ const waveLabel = (wave: typeof eventData.waves[number]) => wave.clone ? 'Copies
   url={article.href} image={article.webImage} showReferralWidget={false}>
   <Header />
   <main class="tm-guide tm-press">
-    <GuideOpening title={article.title} kicker={`Past event · ${article.period}`} hero="admecManipulus"
+    <GuideOpening title={article.title} kicker={{ label: 'Past event', href: '/news/#past-events', suffix: ` · ${article.period}` }} hero="admecManipulus"
       cta="Teams" target="#team-plans" artwork={article.image} artworkTitle={article.title} />
     <div class="tm-wrap tm-manual news-page spirit-page">
       <article>

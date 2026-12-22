@@ -65,7 +65,7 @@ const missionSkulls = 500;
 <Layout article={article} title="Skull Harvest: World Eaters & Mythic Shop | Terminus Maximus" description={article.description} image={article.webImage} url={article.href} showReferralWidget={false}>
   <Header />
   <main class="tm-guide tm-press">
-    <GuideOpening title={article.title} kicker={`Past event · ${article.period}`} hero="worldKharn"
+    <GuideOpening title={article.title} kicker={{ label: 'Past event', href: '/news/#past-events', suffix: ` · ${article.period}` }} hero="worldKharn"
       cta="Mythic Shop" target="#mythic-shop" artwork={article.image} artworkTitle={article.title} />
     <div class="tm-wrap tm-manual news-page skull-page">
       <article>

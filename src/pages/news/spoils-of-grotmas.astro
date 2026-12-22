@@ -27,7 +27,7 @@ const links = [
   url={article.href} image={article.webImage} showReferralWidget={false}>
   <Header />
   <main class="tm-guide tm-press grotmas-cover">
-    <GuideOpening title={article.title} kicker={'Tacticus · ' + article.period} scene="grotmas" figure=""
+    <GuideOpening title={article.title} kicker={{ label: 'Tacticus', href: '/', suffix: ` · ${article.period}` }} scene="grotmas" figure=""
       summary="Shop T’au from Dec 25, then Aeldari from Jan 1. Unspent Stikkbombs carry over. Each week has its own Krates."
       cta="Daily shop" target="#shop" artwork={article.image} artworkTitle={article.title}>
       <a slot="buttons" class="tm-button creator-shortcut" href="#webstore-code">Code TERMINUS</a>

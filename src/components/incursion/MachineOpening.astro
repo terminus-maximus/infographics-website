@@ -1,6 +1,7 @@
 ---
 import GuideOpening from '../art/GuideOpening.astro';
 import type { Machine } from '../../lib/machine-types';
+import { heroFilter } from '../../lib/coverBreadcrumbs';
 import MachineRating from './MachineRating.astro';
 interface Props { machine: Machine; png?: string }
 const {machine,png} = Astro.props;
@@ -24,7 +25,7 @@ const art=scenes[machine.slug];
 const [scene,x,y,size,phone]=art ?? ['orbit',50,50,100,100];
 const framing=`--art-x:${x}%;--art-y:${y}%;--art-h:${size}%;--art-phone:${phone}%;--art-top:47%;--art-limit:${machine.slug==='boudicari'?'512px':'none'}`;
 ---
-<GuideOpening variant="machine" title={machine.name} kicker={machine.faction} prefix="Machines of War"
+<GuideOpening variant="machine" title={machine.name} kicker={heroFilter('faction', machine.faction)} prefix="Machines of War"
   figure={art ? 'machines/'+machine.slug : undefined} scene={scene} framing={framing}
   cta="Abilities" target="#abilities" artwork={png} artworkTitle={machine.name+' Unlock Guide'}>
   <div class="tm-rating"><span>My rating</span><MachineRating rating={machine.rating} /></div>

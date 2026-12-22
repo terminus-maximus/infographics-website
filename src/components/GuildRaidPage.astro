@@ -1,4 +1,5 @@
 ---
+import { guildRaidCrumb } from '../lib/coverBreadcrumbs';
 import GuideOpening from './art/GuideOpening.astro';
 import { historicalRaidBoss, raidArt } from '../lib/raidArt';
 import '../styles/field-guides.css';
@@ -245,7 +246,7 @@ const guideReplaySections = guides.map((guide) => {
   <Header />
 
   <main class="tm-guide tm-seasons">
-    <GuideOpening title={`Season ${seasonNumber}`} prefix="Tacticus" kicker="Guild Raid"
+    <GuideOpening title={`Season ${seasonNumber}`} prefix="Tacticus" kicker={guildRaidCrumb}
       {...raidArt(historicalRaidBoss[seasonNumber])}
       cta="Boss guides" target="#season-guides"
       artwork={pageImageGuide?.imageSrc} artworkTitle={pageImageGuide && `${title} - ${pageImageGuide.title}`}>

@@ -53,6 +53,6 @@ const leader = first ? heroArt(first.unit_id) : {scene:'orbit'};
       <ModeRatings assessments={hero.assessments} bonus={hero.guide_bonus} bonusGuides={hero.guides} popularityBenchmark={benchmark} heroPortrait={{...portraits[hero.unit_id],name:hero.name}} headingLevel={3} showGauges />
     </article>; })}</div>
   </> : <p>No monthly snapshot has been published yet. <a href="/heroes/">Browse current hero assessments.</a></p>}
-  <p class="top-ranking-meta">Previous editions: <a href="/heroes/top-10/nov2026/">November 2026 archive</a></p>
+  <p class="top-ranking-meta" id="previous-editions">Previous editions: <a href="/heroes/top-10/nov2026/">November 2026 archive</a></p>
   <RelatedDiscussions />
 </HeroLayout>

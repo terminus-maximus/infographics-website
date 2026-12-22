@@ -8,6 +8,7 @@ import ReferenceStats from '../../components/heroes/ReferenceStats.astro';
 import GuideLinks from '../../components/heroes/GuideLinks.astro';
 import { heroes, heroHref, currentRelease, readableDate } from '../../lib/heroes.mjs';
 import { heroArt } from '../../lib/heroArt';
+import { heroFilter } from '../../lib/coverBreadcrumbs';
 import { formatMode, formatOverall, modeNames } from '../../lib/hero-scoring.mjs';
 import { overallSummary } from '../../lib/hero-summaries.mjs';
 import type { Hero } from '../../lib/hero-types';
@@ -30,7 +31,10 @@ const preview = !hero.updated_on && (hero.availability_status?.includes('preview
 const longName = hero.name.split(/\s+/u).some(part=>part.length>11);
 ---
 <HeroLayout title={`${hero.name} Tacticus Guide — Stats & Hero Rating | Terminus Maximus`} description={description} image={hero.portrait?.src || undefined} path={heroHref(hero)} crumbs={[{name:hero.name,url:heroHref(hero)}]}>
-  <Cover slot="cover" variant="profile" title={hero.name} prefix="Hero Guides" kicker={unlock ? `${unlock.route} · ${unlock.date}` : `${hero.alliance}  /  ${hero.faction}`} {...art}>
+  <Cover slot="cover" variant="profile" title={hero.name} prefix="Hero Guides" {...art}
+    kicker={unlock
+      ? { label: unlock.route, href: unlock.href, suffix: ` · ${unlock.date}` }
+      : [heroFilter('alliance', hero.alliance), heroFilter('faction', hero.faction)]}>
     {!art.figure && <div slot="cast" class="portrait-setting"><Portrait hero={hero} large /></div>}
     <div class="hero-verdict" data-long-name={longName || undefined}>
       {unlock ? <p>{hero.initial_rarity} · {hero.faction}</p> : longSummary ? <p>{hero.title}</p> : <p class="overall-summary-copy" data-overall-summary>{summary}</p>}

@@ -53,6 +53,21 @@ test('clicks use one nav event per heading/image/CTA, with position and view lin
  const h=setup();h.click(3,'image');let p=events(h,'nav_click')[0][2];assert.equal(p.feature_viewed,0);assert.equal(events(h,'home_feature_view').length,0);assert.equal(p.link_text,'lysander-lre');
  h.intersect(3,1);h.advance(1000);h.click(3,'heading');h.click(3,'cta');const clicks=events(h,'nav_click');assert.equal(clicks.length,3);p=clicks[2][2];assert.equal(p.nav_location,'home_features');assert.equal(p.feature_position,4);assert.equal(p.feature_viewed,1);assert.equal(p.link_area,'cta');assert.equal(p.feature_set_id,'set-v1');assert.equal(p.home_view_id,events(h,'home_feature_view')[0][2].home_view_id);
 });
+test('the cover breadcrumb neither changes the promoted destination nor counts as a feature click', () => {
+  const h = setup();
+  const feature = h.features[0];
+  const home = { href: 'https://example.test/', dataset: {}, closest: selector =>
+    selector === '[data-home-feature]' ? feature : null };
+  const heading = { href: 'https://example.test/incursion-mow/' };
+  feature.querySelector = selector => selector === 'a[data-home-feature-link="heading"]' ? heading : home;
+  h.intersect(0, 1);
+  h.advance(1000);
+  assert.equal(events(h, 'home_feature_view')[0][2].destination, '/incursion-mow/');
+  h.root.click({ target: { closest: () => home } });
+  assert.equal(events(h, 'nav_click').length, 0);
+  h.click(0, 'heading');
+  assert.equal(events(h, 'nav_click')[0][2].destination, '/incursion-mow/');
+});
 test('directory clicks are distinct and never duplicate global header/News tracking',()=>{
  const h=setup();h.click(0,'other',{directory:true});const p=events(h,'nav_click')[0][2];assert.equal(p.nav_location,'home_directory');assert.equal(p.nav_section,'campaigns');assert.equal('feature_id' in p,false);h.click(0,'other',{directory:true,global:true});h.click(0,'image',{external:true});assert.equal(events(h,'nav_click').length,1);
 });
