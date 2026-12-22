@@ -358,7 +358,11 @@ assert.equal(observationCoverage(legacyGuide).reviewedClears, 1);
 assert.equal(observationCoverage(legacyGuide).threeMedalClears, 0);
 
 if (process.argv.includes('--built')) {
-  const hub = read('dist/campaign-event/index.html');
+  const outputFlag = process.argv.indexOf('--outDir');
+  const outDir = outputFlag === -1 ? 'dist' : process.argv[outputFlag + 1];
+  assert.ok(outDir && !outDir.startsWith('--'), '--outDir requires a build directory');
+  const built = path => read(resolve(root, outDir, path));
+  const hub = built('campaign-event/index.html');
   const alphabetical = [...data.events].sort((a, b) => a.displayTitle.localeCompare(b.displayTitle, 'en'));
   const menu = hub.match(/id="ce-guides-menu"[^>]*>([\s\S]*?)<\/div>/)?.[1] || '';
   const menuLinks = [...menu.matchAll(/<a[^>]+href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((match) => [match[1], match[2].trim()]);
@@ -368,17 +372,17 @@ if (process.argv.includes('--built')) {
     ['/campaign-event/tyranids/', 'Tyranids'],
     ['/campaign-event/', 'Explore All Guides'],
   ]);
-  const homepageCards = read('dist/index.html').match(/id="ce-guides"[^>]*>([\s\S]*?)<\/section>/)?.[1] || '';
+  const homepageCards = built('index.html').match(/id="ce-guides"[^>]*>([\s\S]*?)<\/section>/)?.[1] || '';
   assert.deepEqual([...homepageCards.matchAll(/<a[^>]+href="([^"]+)"/g)].map(match => match[1]), [
     '/campaign-event/blood-angels/', '/campaign-event/tyranids/', '/campaign-event',
   ]);
   for (const guide of alphabetical) {
-    const html = read(`dist/campaign-event/${guide.slug}/index.html`);
+    const html = built(`campaign-event/${guide.slug}/index.html`);
     const ruleTable = html.match(new RegExp(`<table aria-label="${guide.displayTitle} configured Extremis stage rules"[^>]*>([\\s\\S]*?)</table>`))?.[1] || '';
     const ruleRows = [...ruleTable.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].slice(1).map(match =>
       [...match[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/g)].map(cell => cell[1].replace(/<[^>]+>/g, '').trim()));
     assert.deepEqual(ruleRows, guide.stageRules.map(rule => [`E${rule.stageId}`, rule.rarityCap, String(rule.deploymentLimit), String(rule.lightningVictoryRounds)]), `${guide.id}: every live stage rule is rendered`);
-    for (const id of ['lowest-seen', 'alternates', 'replays', 'supports', 'tactics', 'rewards']) assert.ok(html.includes(`id="${id}"`), `${guide.id}: section ${id}`);
+    for (const id of ['lowest-seen', 'alternates', 'alternates-heading', 'replays', 'replays-heading', 'supports', 'tactics', 'rewards']) assert.ok(html.includes(`id="${id}"`), `${guide.id}: section ${id}`);
     assert.ok(html.includes(`/images/web/ce-${guide.slug}.webp`), `${guide.id}: event artwork`);
     assert.ok(html.includes(`/images/ce-${guide.slug}.png`), `${guide.id}: original artwork`);
     const revision = infographicRevisions[`/images/ce-${guide.slug}.png`];
@@ -407,7 +411,7 @@ if (process.argv.includes('--built')) {
       assert.equal(cards[0], update.previous, `${guide.id}: previous benchmark is the first alternate`);
       assert.deepEqual([...cards].sort(), [...update.alternatives].sort(), `${guide.id}: every existing alternate remains alongside the previous benchmark`);
       assert.ok(alternates.includes('Previous Lowest Seen'), `${guide.id}: former benchmark is labelled`);
-      assert.ok(html.includes('Team evidence updated') && html.includes('datetime="2026-11-07"'), `${guide.id}: distinguish new evidence from older artwork`);
+      assert.ok(html.includes('Team evidence updated') && html.includes('datetime="2026-11-07"'), `${guide.id}: date the team evidence independently of the artwork`);
     }
     if (guide.evidenceStatus === 'awaiting-clears') {
       assert.ok(html.includes('No E30 clear recorded yet') && html.includes('No replays are available yet'));
@@ -420,9 +424,51 @@ if (process.argv.includes('--built')) {
     const primaryCredit = html.match(/class="team-credit"[^>]*>([\s\S]*?)<\/div>/)?.[1] || '';
     const encodedHref = build => (build.resultSourceUrl || build.sourceUrl).replaceAll('&', '&amp;');
     if (primaryBuild) assert.ok(primaryCredit.includes(`href="${encodedHref(primaryBuild)}"`), `${guide.id}: main team links to the clear`);
-    for (const build of guide.research.builds.filter(build => build.kind === 'clear')) {
-      const card = guide.research.lowestSeen.recordIds.includes(build.id) ? primaryCredit : html.split(`data-build="${build.id}"`)[1]?.split('</article>')[0] || '';
-      assert.ok(card.includes(`href="${encodedHref(build)}"`), `${guide.id}/${build.id}: reviewed replay remains linked at its clear timestamp`);
+    const artLinks = html.match(/<a\b[^>]*data-ga4-infographic-open[^>]*>/g) || [];
+    assert.deepEqual(artLinks.map(link => link.match(/data-ga4-link-source="([^"]+)"/)?.[1]),
+      ['cover', 'image', 'full-size-link'], `${guide.id}: three distinct infographic entry points`);
+    for (const [i, link] of artLinks.entries()) {
+      assert.ok(link.includes(`href="/images/ce-${guide.slug}.png"`) && link.includes(`data-ga4-infographic-title="${guide.displayTitle} CE Guide"`));
+      assert.equal(link.includes('data-tm-view'), i < 2, 'Cover and preview use the viewer. The caption links directly to the PNG.');
+    }
+    assert.ok(html.includes('id="stage-rules"') && html.includes('href="#stage-rules"'));
+    assert.ok(!/Lowest Seen(?:shows|uses)|\.Safe Bet|infographic shows the previous benchmark/.test(html));
+    const replayIds = [...html.matchAll(/data-replay="([^"]+)"/g)].map(match => match[1]);
+    const recordings = guide.research.builds.filter(build => build.kind === 'clear');
+    assert.deepEqual([...replayIds].sort(), recordings.map(build => build.id).sort(), `${guide.id}: one listing per replay`);
+    const stages = replayIds.map(id => guide.research.builds.find(build => build.id === id).stageId);
+    assert.deepEqual(stages, guide.stageRules.flatMap(rule => recordings.filter(build => build.stageId === rule.stageId).map(() => rule.stageId)));
+    for (const build of recordings) {
+      const replay = html.split(`data-replay="${build.id}"`)[1].split('</article>')[0];
+      const rule = guide.stageRules.find(rule => rule.stageId === build.stageId);
+      assert.ok(replay.includes(`href="${encodedHref(build)}"`) && replay.includes(`Watch E${build.stageId}`), `${build.id}: exact replay link`);
+      assert.ok(replay.includes(`Lightning limit · ${rule.lightningVictoryRounds} rounds`), `${build.id}: configured limit`);
+      assert.equal(replay.includes(' · Lightning'), Boolean(build.lightning), `${build.id}: Lightning result`);
+      assert.equal(replay.includes('Three medals'), build.outcome === 'three_medal', `${build.id}: medal result`);
+      assert.equal(replay.includes('QA footage'), build.environmentKind === 'qa');
+      assert.equal(replay.includes('Test server'), build.environmentKind === 'test_server');
+    }
+    const alternates = new Set(guide.research.e30Teams.flatMap(team => team.recordIds));
+    const otherBuilds = guide.research.builds.filter(build => build !== primaryBuild &&
+      (alternates.has(build.id) || build.recommendation?.supportPool || build.kind === 'clear'));
+    assert.deepEqual([...html.matchAll(/data-build="([^"]+)"/g)].map(match => match[1]).sort(),
+      otherBuilds.map(build => build.id).sort(), `${guide.id}: each alternate and earlier battle appears once`);
+    for (const build of otherBuilds) {
+      const card = html.split(`data-build="${build.id}"`)[1].split('</article>')[0];
+      const ids = [...card.matchAll(/data-build-hero="([^"]+)"/g)].map(match => match[1]);
+      assert.deepEqual([...ids].sort(), build.heroes.map(hero => hero.heroId).sort(), `${build.id}: original lineup`);
+      assert.deepEqual(ids.slice(0, guide.requiredHeroIds.length), guide.requiredHeroIds, `${build.id}: align required heroes`);
+      const mainTeam = [...guide.requiredHeroIds, ...investmentSupportIds(guide)];
+      for (const [index, heroId] of mainTeam.entries()) {
+        if (ids.includes(heroId)) assert.equal(ids[index], heroId, `${build.id}: align shared hero ${heroId}`);
+      }
+      assert.ok(card.includes(`href="${encodedHref(build)}"`), `${build.id}: original source`);
+      for (const hero of build.heroes) {
+        const row = card.split(`data-build-hero="${hero.heroId}"`)[1].split('data-build-hero=')[0];
+        const values = [...row.matchAll(/<strong[^>]*>([^<]*)<\/strong>/g)].map(match => match[1]);
+        assert.deepEqual(values, ['rank', 'active', 'passive'].map(field => String(hero[field].value ?? '—')),
+          `${build.id}/${hero.heroId}: original ranks and abilities including unknowns`);
+      }
     }
     const related = html.match(/<section id="related-guides"[^>]*>([\s\S]*?)<\/section>/)?.[1] || '';
     assert.deepEqual([...related.matchAll(/data-recommendation-route="([^"]+)"/g)].map(match => match[1]), ['/campaign-event', ...alphabetical.filter(other => other.slug !== guide.slug).map(other => `/campaign-event/${other.slug}/`)], `${guide.id}: overview and six alphabetical CE guides`);
@@ -432,7 +478,7 @@ if (process.argv.includes('--built')) {
     for (const match of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${match[1]}"`), `${guide.id}: broken anchor ${match[1]}`);
     assert.ok(!/file:\/\/|\/Users\/|\/private\//i.test(html), `${guide.id}: private reference`);
     assert.ok(hub.includes(`/campaign-event/${guide.slug}/`));
-    assert.ok(read('dist/beginner-guide/index.html').includes(`data-recommendation-route="/campaign-event/${guide.slug}/"`));
+    assert.ok(built('beginner-guide/index.html').includes(`data-recommendation-route="/campaign-event/${guide.slug}/"`));
   }
 }
 console.log('Campaign Events: research invariants, 35 maintained heroes, complete teams, artwork, navigation, discovery, and built-page checks passed.');

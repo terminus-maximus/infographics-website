@@ -4,6 +4,33 @@
 
 The hub is `/campaign-event/`; seven static guides live at `/campaign-event/{slug}/`. The hub, Events page, and related CE links use the alphabetical catalog in `src/data/campaign-events/catalog.ts`. CE Guides lives inside Menu, between Campaign Guides and Guild Raid, with AdMech, Blood Angels, Tyranids, and Explore All Guides linking to the hub. The homepage features three standard cards: Blood Angels CE, Tyranids CE, and Explore All CE with the overview graphic. Individual guide cards on the homepage and in More to Explore have a thumbnail, short gold title, and three required-hero portraits. The CE overview keeps all seven expanded cards.
 
+## Grotmas refresh
+
+The seven routes use one `CampaignEventGuide.astro` and the existing `[slug].astro` route. Dan approved AdMech’s Cawl cover and E30 comparison as the model for this family. Start a visual review with the installed `grotmas-refresh` skill.
+
+| Part of the guide | Earlier design | Shared design |
+| --- | --- | --- |
+| Opening | A required hero and a separate introduction | The E30 opponent, one tactical sentence, and independent buttons for the team and the full infographic |
+| First lookup | Centered artwork with empty space on either side | Uncropped WebP beside three illustrated links on wide screens. On phones the image and full-size link come first |
+| Team | A separate legend and numbered panels | Gold-edged comparison, both sets of values in the same row, and a source note when the evidence differs |
+| Other builds | Teams ordered by source | Keep matching heroes in the same slots. Fill the open slots with substitutes and preserve every level and unknown |
+| Battles | Earlier replays separated from tips and E30 | Tips followed by all recordings in stage order. Return to the team for E30 and expand earlier builds in place |
+| Rewards | Common gold treatment | Use the event’s reward faction for the farm link, reward heading and shard cards. Keep playable colors on the roster |
+
+`src/data/campaign-events/extremis.ts` owns the cover selection, short opening advice, featured shard hero and support context. Check each portrait against the action it illustrates. The reward shortcut reads its stages and chest quantities from the assembled guide. `src/styles/extremis.css` keys colors by exact faction name. Extend the colors together with any new faction, keeping names and emblems visible.
+
+| Event | Final opponent | Playable factions |
+| --- | --- | --- |
+| AdMech | Cawl | Death Guard and World Eaters |
+| Blood Angels / Armageddon | Yarrick | Orks |
+| Dark Angels | The Lion | Necrons |
+| Death Guard | Mortarion | Adepta Sororitas and Black Templars |
+| Sisters | Celestine | World Eaters and Black Legion |
+| T’au | Riptide | Genestealer Cults and Tyranids |
+| Tyranids | Hive Tyrant | Ultramarines and Blood Angels |
+
+Blood Angels keeps its provisional Safe Bet, empty Lowest Seen cells and unranked supports until a qualifying clear is available. T’au E24 is a one-medal win. A recommendation can supply a target without supplying a recording. Death Guard and Tyranids keep their previous team first among alternatives. The November 8 graphics already reflect the November 7 teams. Show the artwork date and evidence date independently.
+
 ## Maintaining content
 
 - `src/data/campaign-events/required-heroes.csv` owns all Lowest Seen and Safe Bet ranks and active/passive levels for 35 heroes: three required heroes and two supports per event. Keep the column headers. Blank values stay blank; never fill them from an older research estimate.
@@ -12,10 +39,10 @@ The hub is `/campaign-event/`; seven static guides live at `/campaign-event/{slu
 - `presentation.ts` contains concise player-facing team summaries and Battle Tips. Each summary beneath the investment table draws only on tips that apply to the five Lowest Seen heroes; keep alternate-team tactics in their own context. Update it when a support pair or strategy changes. Numerical tables come from the CSV, not this prose.
 - Artwork uses `public/images/ce-{slug}.png`, `public/images/web/ce-{slug}.webp`, and `public/images/thumbnails/ce-{slug}-thumb.png`.
 - The hub and individual guides follow the existing guide-page preview standard: centered WebP images with `width: 100%`, `max-width: 700px`, and automatic height. This matches the 700-pixel-wide preview assets, avoids desktop upscaling, and lets previews shrink on mobile. Clicking the image or full-size link opens the original PNG.
-- Faction icons use `/images/faction-clear/{factionId}.webp`. This shared library contains all 23 factions, converted losslessly from `Tacticus/Infographics/Icons/Faction Clear` with original dimensions and transparency. The current Campaign Event pages use 13 of these icons. The matching Game-style library is `/images/faction-game/`, using the same faction IDs; see `docs/hero-guides.md` for source and conversion details. Character, ability, and rank icons reuse the website’s existing assets.
+- The hub uses `/images/faction-clear/{factionId}.webp`. Individual guide emblems use `/images/faction-game/{factionId}.webp`. This shared library contains all 23 factions, converted losslessly from `Tacticus/Infographics/Icons/Faction Clear` with original dimensions and transparency. The current Campaign Event pages use 13 of these icons. The matching Game-style library is `/images/faction-game/`, using the same faction IDs; see `docs/hero-guides.md` for source and conversion details. Character, ability, and rank icons reuse the website’s existing assets.
 - Reward equipment and upgrade icons in `public/images/campaign-events/rewards/` are original assets copied from `LocalDatabase/research/campaign-events/assets/`. `reward-icons.json` maps the localized reward names using that project's `analysis.json` and `assets.json` (game version 1.43.130). Chest rewards reuse character portraits.
 - `snapshot.updatedAt` in `guides.json` is the content revision shown on the guides. The overview retains its PNG revision date through the existing site component.
-- When new evidence replaces a headline team, retain the old build in `research.e30Teams` and `research.builds`, and list its ID in `research.previousLowestSeenRecordIds`. It renders first under Alternate Options with a Previous Lowest Seen label. Set the guide's `evidenceUpdatedAt` when the table has newer evidence than the infographic; the caption links readers to the updated table while the artwork keeps its actual revision date.
+- When new evidence replaces a headline team, retain the old build in `research.e30Teams` and `research.builds`, and list its ID in `research.previousLowestSeenRecordIds`. It renders first under Other E30 builds with a Previous Lowest Seen label. Set the guide’s `evidenceUpdatedAt` to the date of the team change. The caption links to the team while the artwork keeps its own revision date.
 
 The shared layout renders the infographic, maintained team targets, alternate E30 builds, earlier-stage replays, support tiers, battle tips, rewards, and collapsed credits. QA/test-server footage stays labelled. The UI does not repeat per-field provenance links, but those remain in the data. Current pages are indexable and included in the discovery catalog; a local build does not publish them.
 
@@ -23,7 +50,9 @@ Each individual CE guide ends with one Related Guides section: the CE overview f
 
 ## Verification
 
-Run `npm run build` followed by `npm run check:campaign-events`. The check preserves the research project’s data tests and verifies the built pages, all image paths, five maintained heroes per guide, navigation ordering, anchors, and discovery integration.
+Choose a fresh absolute build path outside the synced site. Run `npm run check`, `TZ=UTC npm run build -- --outDir "$OUT"` and `npm run check:campaign-events -- --outDir "$OUT"`. The audit defaults to `dist` for older callers. It compares the maintained values, alternate and replay lineups, every stage rule, the original timestamps, all three infographic links and the related guides against the source data.
+
+In the rendered site, test direct entry and a second visit with the Blackstone reminder visible. Check the compact button near shortcut links, support values and recordings, then open and dismiss it in an isolated browser. With outbound tracking blocked, expect one infographic event each for the cover, image and caption. Confirm the full-size PNG, keyboard focus return and all links to earlier teams. For an external single-page replay app, verify the visible player, opponent and battle controls in a browser. A response code alone can describe only the initial shell.
 
 For review: `npm run dev -- --host 127.0.0.1 --port 4324`, then open `/campaign-event/`. Check narrow and wide layouts, dropdown keyboard handling, full-size artwork, replay links, and expandable details.
 

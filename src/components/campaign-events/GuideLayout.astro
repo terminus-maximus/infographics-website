@@ -1,0 +1,99 @@
+---
+import GuideHeroLinks from '../heroes/GuideHeroLinks.astro';
+import type { HeroProfileGroup } from '../../lib/campaign-hero-profiles';
+import '../../styles/campaign-events.css';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../Header.astro';
+import Footer from '../Footer.astro';
+import RecommendationSections from '../RecommendationSections.astro';
+import { guideHref } from '../../lib/campaign-events';
+import type { CampaignEventGuide } from '../../data/campaign-events/types';
+interface Props { guide: CampaignEventGuide; groups: HeroProfileGroup[]; }
+const { guide, groups } = Astro.props;
+const awaitingClears = guide.evidenceStatus === 'awaiting-clears';
+const sources = [...new Map(guide.research.builds.map(build => {
+  const url = new URL(build.sourceUrl);
+  url.searchParams.delete('t');
+  return [url.href, { url: url.href, name: build.sourceLabel }];
+})).values()];
+const webImage = `/images/web/ce-${guide.slug}.webp`;
+---
+<Layout title={`${guide.displayTitle} CE Guide | Terminus Maximus`} description={awaitingClears ? `${guide.displayTitle} / Armageddon Campaign Event guide: required Orks, provisional Safe Bet targets, stage rules and rewards. Lowest Seen awaits clear evidence.` : `${guide.displayTitle} Campaign Event guide: Lowest Seen and Safe Bet teams, alternate E30 clears, replays, and Extremis rewards.`} image={webImage} url={`https://terminusmaximus.com${guideHref(guide)}`}>
+  <Header />
+  <main class="tm-guide">
+    <slot name="cover" />
+    <div class="tm-wrap tm-manual ce-page">
+      <slot />
+      <details class="guide-panel credits">
+        <summary>Credits &amp; research notes</summary>
+        <p>{awaitingClears ? <>The Blood Angels infographic supplies the provisional Safe Bet targets. The reward table also includes the E25B Relic Power Fist from the game data.</> : <>Thanks to the players and creators who shared their clears. Each Lowest Seen team comes from a replay, player report or community recommendation. Safe Bet is our recommendation. QA and test-server footage is labelled where it appears.</>}</p>
+        {!awaitingClears && <p>Community infographic recommendations are credited to <a href="https://discord.com/channels/874393406531596419/1478398043106578624/1536387096716124242" target="_blank" rel="noopener noreferrer">Forgotten Saber and the contributing players</a>.</p>}
+        <ul>{sources.map(source => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a></li>)}</ul>
+      </details>
+      <RecommendationSections showMoreToExplore={false} />
+      <GuideHeroLinks groups={groups} orderNote={awaitingClears ? "Required heroes first, then the planned support pair and other eligible Orks. Support rankings await clear evidence." : "Required heroes first, then supporting options in the S–A–B–C tiers used above."} />
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  // Keep the existing Blackstone button clear of shortcuts and comparison values.
+  // The shared widget still owns visibility, activation, dismissal and measurement.
+  const reminder = document.querySelector<HTMLButtonElement>('.floating-widgets [data-referral-reminder]');
+  if (reminder) {
+    const button = reminder;
+    const visible = new Set<Element>();
+    let frame = 0;
+    let fullWidth = 0;
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(position);
+    }
+    function position() {
+      frame = 0;
+      if (!button.offsetWidth) return;
+      if (!fullWidth) fullWidth = button.offsetWidth;
+      const dock = button.closest('.floating-widgets')!.getBoundingClientRect();
+      const areas = Array.from(visible, el => ({
+        box: el.getBoundingClientRect(), priority: el.matches('a, summary, .stat, .shard-card p'),
+      })).filter(({ box }) => box.width && box.right > dock.right - fullWidth - 4 && box.left < dock.right + 4)
+        .sort((a, b) => b.box.bottom - a.box.bottom);
+      const close = areas.some(({ box }) => box.top < dock.bottom + 4 && box.bottom > dock.bottom - 52);
+      button.toggleAttribute('data-ce-compact', close);
+      // Try to clear all labels first. In dense sections, prioritize actions and values.
+      const limit = Math.min(180, innerHeight * .32);
+      let lift = 0;
+      if (close) {
+        for (const essentialOnly of [false, true]) {
+          let bottom = dock.bottom;
+          for (const { box, priority } of areas) {
+            if (essentialOnly && !priority) continue;
+            if (box.right > dock.right - 48 && box.top < bottom + 4 && box.bottom > bottom - 48) {
+              bottom = box.top - 4;
+            }
+          }
+          lift = Math.ceil(dock.bottom - bottom);
+          if (lift <= limit) break;
+        }
+      }
+      button.style.setProperty('--ce-lift', lift <= limit ? lift + 'px' : '0px');
+    }
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      schedule();
+    });
+    document.querySelectorAll(
+      '.tm-cover a, .extremis :is(a, summary, .stat, .mobile-label, .shard-card p, time, .stage, .recording-action span)'
+    ).forEach(node => observer.observe(node));
+    addEventListener('scroll', schedule, { passive: true });
+    addEventListener('resize', () => {
+      button.removeAttribute('data-ce-compact');
+      fullWidth = 0;
+      schedule();
+    });
+    new ResizeObserver(schedule).observe(button);
+  }
+</script>

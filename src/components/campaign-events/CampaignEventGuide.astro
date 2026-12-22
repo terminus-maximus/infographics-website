@@ -1,70 +1,96 @@
 ---
+import GuideLayout from './GuideLayout.astro';
 import GuideOpening from '../art/GuideOpening.astro';
-import GuideHeroLinks from "../heroes/GuideHeroLinks.astro";
-import { eventHeroProfileGroups } from "../../lib/campaign-hero-profiles";
-import '../../styles/campaign-events.css';
-import Layout from '../../layouts/Layout.astro';
-import Header from '../Header.astro';
-import Footer from '../Footer.astro';
-import RecommendationSections from '../RecommendationSections.astro';
+import EventLead from './EventLead.astro';
 import InvestmentTeam from './InvestmentTeam.astro';
 import BuildCard from './BuildCard.astro';
+import EventBattles from './EventBattles.astro';
 import EventRewards from './EventRewards.astro';
-import ConfiguredStageRules from './ConfiguredStageRules.astro';
-import { eventCharacters, guideHref } from '../../lib/campaign-events';
-import { heroHrefById } from '../../lib/heroes.mjs';
-import { campaignEventCatalog, factionIcons } from '../../data/campaign-events/catalog';
-import { eventNotes } from '../../data/campaign-events/presentation';
-import InfographicUpdated from '../InfographicUpdated.astro';
 import type { CampaignEventGuide } from '../../data/campaign-events/types';
+import { campaignEventCatalog } from '../../data/campaign-events/catalog';
+import { eventOpenings } from '../../data/campaign-events/extremis';
+import { eventNotes } from '../../data/campaign-events/presentation';
+import { eventCharacters } from '../../lib/campaign-events';
+import { eventBuilds, eventHeroName } from '../../lib/campaign-event-display';
+import { investmentSupportIds } from '../../lib/campaign-events-validation.mjs';
+import { eventHeroProfileGroups } from '../../lib/campaign-hero-profiles';
+import { heroHrefById } from '../../lib/heroes.mjs';
+import '../../styles/extremis.css';
+
 interface Props { guide: CampaignEventGuide; }
 const { guide } = Astro.props;
-const awaitingClears = guide.evidenceStatus === 'awaiting-clears';
 const meta = campaignEventCatalog.find(event => event.slug === guide.slug)!;
+const opening = eventOpenings[meta.slug];
 const notes = eventNotes[guide.slug];
-const selectedIds = new Set(guide.research.lowestSeen.recordIds);
-const teamIds = new Set(guide.research.e30Teams.flatMap(team => team.recordIds));
-const previousIds = new Set(guide.research.previousLowestSeenRecordIds || []);
-const alternatives = guide.research.builds.filter(build => teamIds.has(build.id) && !selectedIds.has(build.id))
-  .sort((a, b) => Number(previousIds.has(b.id)) - Number(previousIds.has(a.id)));
-const evidenceUpdatedLabel = guide.evidenceUpdatedAt && new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${guide.evidenceUpdatedAt}T00:00:00Z`));
-const pools = guide.research.builds.filter(build => build.recommendation?.supportPool);
-const replays = guide.research.builds.filter(build => build.kind === 'clear' && !teamIds.has(build.id)).sort((a,b) => parseInt(a.stageId || '0') - parseInt(b.stageId || '0'));
-const tierLabels = { S: 'Lowest Seen E30 team', A: 'Other E30 three-medal options', B: 'Other Extremis use', C: 'Other eligible heroes' };
-const sources = [...new Map(guide.research.builds.map(build => { const url = new URL(build.sourceUrl); url.searchParams.delete('t'); return [url.href, { url: url.href, name: build.sourceLabel }]; })).values()];
+const awaitingClears = guide.evidenceStatus === 'awaiting-clears';
+const { benchmark, alternatives, previousIds, replays } = eventBuilds(guide);
+const teamOrder: string[] = [...guide.requiredHeroIds, ...investmentSupportIds(guide)];
+const groups = eventHeroProfileGroups(guide).map(group => ({
+  ...group, rows: group.rows.map(row => ({ ...row, name: eventHeroName(row.heroId) })),
+}));
 const fullImage = `/images/ce-${guide.slug}.png`;
-const webImage = `/images/web/ce-${guide.slug}.webp`;
+const artworkTitle = `${guide.displayTitle} CE Guide`;
 ---
-<Layout title={`${guide.displayTitle} CE Guide | Terminus Maximus`} description={awaitingClears ? `${guide.displayTitle} / Armageddon Campaign Event guide: required Orks, provisional Safe Bet targets, stage rules and rewards. Lowest Seen awaits clear evidence.` : `${guide.displayTitle} Campaign Event guide: Lowest Seen and Safe Bet teams, alternate E30 clears, replays, and Extremis rewards.`} image={webImage} url={`https://terminusmaximus.com${guideHref(guide)}`}>
-  <Header />
-  <main class="tm-guide">
-    <GuideOpening title={guide.displayTitle} prefix="Campaign Event" kicker={awaitingClears ? 'Armageddon · Extremis' : 'Extremis'}
-      hero={guide.requiredHeroes[0]?.heroId} cta={awaitingClears ? 'Plan a team' : 'Team guide'} target="#lowest-seen"
-      artwork={fullImage} artworkTitle={`${guide.displayTitle} CE Guide`} />
-    <div class="tm-wrap tm-manual ce-page">
-    <header class="ce-hero">
-      <div class="tm-path">
-        <a class="back-link" href="/campaign-event/">← All CE Guides</a>
-        <div class="play-as">Play as {guide.playableFactions.map(faction => <span><img src={`/images/faction-clear/${factionIcons[faction]}.webp`} alt="" width="26" height="26" />{faction}</span>)}</div>
-      </div>
-      <div class="hero-heading"><img src={`/images/faction-clear/${meta.icon}.webp`} alt="" width="44" height="44" /><p class="intro">{meta.description}</p></div>
-      <InfographicUpdated imageSrc={fullImage} />
-    </header>
-    {awaitingClears && <p class="callout"><strong>New campaign · awaiting clears.</strong> Lowest Seen, alternate teams, and replays are not available yet.</p>}
-    <figure class="ce-infographic"><a href={fullImage} target="_blank" rel="noopener noreferrer" data-ga4-infographic-open data-ga4-infographic-title={`${guide.displayTitle} CE Guide`} data-ga4-link-source="image"><img src={webImage} alt={`${guide.displayTitle} Campaign Event infographic: required heroes, Lowest Seen and Safe Bet investment, supports, and rewards`} width="1200" height="675" loading="lazy" /></a><figcaption><a href={fullImage} target="_blank" rel="noopener noreferrer" data-ga4-infographic-open data-ga4-infographic-title={`${guide.displayTitle} CE Guide`} data-ga4-link-source="full-size-link">Open full-size infographic ↗</a>{guide.evidenceUpdatedAt && <span>Team evidence updated <time datetime={guide.evidenceUpdatedAt}>{evidenceUpdatedLabel}</time>. The infographic shows the previous benchmark; <a href="#lowest-seen">see the updated Lowest Seen team below</a>.</span>}</figcaption></figure>
-    <nav class="jump-links" aria-label="On this page"><a href="#lowest-seen">Lowest Seen &amp; Safe Bet</a><a href="#alternates">Alternate Options</a><a href="#replays">Replays</a><a href="#supports">Support Roster</a><a href="#tactics">{awaitingClears ? 'Stage Preview' : 'Battle Tips'}</a><a href="#rewards">Rewards</a></nav>
-    <section class="guide-panel" id="lowest-seen" aria-labelledby="lowest-heading"><div class="section-heading"><span>01</span><h2 id="lowest-heading">{awaitingClears ? 'Plan your E30 team' : 'Your team for E30'}</h2></div><p class="section-intro">Three required heroes. Two supports. Aim for three medals on Extremis 30.</p><p class="hero-guide-note"><strong><a href="/heroes/">Hero Guides</a>:</strong> Select a hero’s name or portrait for stats, abilities, traits and ratings.</p><InvestmentTeam guide={guide} /><p class="callout">{notes.teamSummary}</p></section>
-    <section class="guide-panel" id="alternates" aria-labelledby="alternates-heading"><div class="section-heading"><span>02</span><h2 id="alternates-heading">Alternate Options</h2></div><p class="section-intro">{awaitingClears ? 'No alternate E30 clears recorded yet. Snappawrecka is also eligible, but no tested alternative team is available.' : guide.slug === 'admech' || guide.slug === 'tau' ? 'More E30 three-medal builds with the same support pair. Each keeps the investment from its own replay or recommendation.' : 'Other E30 three-medal teams and builds. Pick the option that best fits your roster.'}</p><div class="build-grid">{[...alternatives, ...pools].map(build => <BuildCard build={build} requiredHeroIds={guide.requiredHeroIds} previousLowestSeen={previousIds.has(build.id)} />)}</div></section>
-    <section class="guide-panel" id="replays" aria-labelledby="replays-heading"><div class="section-heading"><span>03</span><h2 id="replays-heading">{awaitingClears ? 'Replays' : 'More useful replays'}</h2></div><p class="section-intro">{awaitingClears ? 'No replays are available yet. Stage positioning, opening moves, and ability timing remain unverified.' : 'See the positioning, opening moves, and ability timing on earlier Extremis stages. E30 links are with the teams above.'}</p><div class="build-grid">{replays.map(build => <BuildCard build={build} requiredHeroIds={guide.requiredHeroIds} compact />)}</div></section>
-    <section class="guide-panel" id="supports" aria-labelledby="supports-heading"><div class="section-heading"><span>04</span><h2 id="supports-heading">Choose your supports</h2></div>{awaitingClears && <p class="section-intro">Gulgortz and Gibbascrapz are the infographic’s planned pair. Snappawrecka is the remaining eligible Ork. No support tiers are assigned until clear evidence is available.</p>}{Object.entries(awaitingClears ? { C: 'Eligible Ork supports · unranked' } : tierLabels).map(([tier, label]) => {
-      const heroes = guide.supportingHeroes.filter(hero => hero.tier === tier).sort((a,b) => eventCharacters[a.heroId].name.localeCompare(eventCharacters[b.heroId].name));
-      return heroes.length > 0 && <div class="tier-row"><div class="tier-title">{!awaitingClears && <b>{tier}</b>}<span>{label}</span></div><div class="support-roster">{heroes.map(hero => <a class="support-hero ce-hero-link" href={heroHrefById(hero.heroId)} title={`${eventCharacters[hero.heroId].name} Hero Guide · ${hero.rationale}`} aria-label={`${eventCharacters[hero.heroId].name} Hero Guide`} data-hero-guide-link><img src={eventCharacters[hero.heroId].portrait} alt="" width="52" height="52" loading="lazy" /><span class="hero-link-name">{eventCharacters[hero.heroId].name}</span></a>)}</div></div>;
-    })}</section>
-    <section class="guide-panel" id="tactics" aria-labelledby="tactics-heading"><div class="section-heading"><span>05</span><h2 id="tactics-heading">{awaitingClears ? 'Stage Preview' : 'Battle Tips'}</h2></div>{awaitingClears && <p class="section-intro">Planning notes for the campaign. Battle-tested tactics will follow when clears are available.</p>}<div class="tip-grid">{notes.tips.map(tip => <article class="tip"><span>{tip.stage}</span><h3>{tip.title}</h3><p>{tip.text}</p></article>)}</div><ConfiguredStageRules guide={guide} /></section>
-    <section class="guide-panel" id="rewards" aria-labelledby="rewards-heading"><div class="section-heading"><span>06</span><h2 id="rewards-heading">Extremis rewards</h2></div><EventRewards rewards={guide.rewards} eventName={guide.displayTitle} /></section>
-    <details class="guide-panel credits"><summary>Credits &amp; research notes</summary><p>{awaitingClears ? <>The team’s Safe Bet targets are transcribed from Terminus Maximus’s supplied Blood Angels infographic. Lowest Seen is deliberately blank. The reward table also includes the E25B Relic Power Fist, which is absent from the infographic.</> : <>Thanks to the players and creators who shared their clears. Lowest Seen combines recorded builds and community reports; Safe Bet is our recommendation. QA and test-server footage is labelled where it appears.</>}</p>{!awaitingClears && <p>Community infographic recommendations are credited to <a href="https://discord.com/channels/874393406531596419/1478398043106578624/1536387096716124242" target="_blank" rel="noopener noreferrer">Forgotten Saber and the contributing players</a>.</p>}<ul>{sources.map(source => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a></li>)}</ul></details>
-    <RecommendationSections showMoreToExplore={false} />
-  <GuideHeroLinks groups={eventHeroProfileGroups(guide)} orderNote={awaitingClears ? "Required heroes first, then the planned support pair and other eligible Orks. Support rankings await clear evidence." : "Required heroes first, then supporting options in the S–A–B–C tiers used above."} />
-    </div>
-  </main><Footer />
-</Layout>
+<GuideLayout guide={guide} groups={groups}>
+  <GuideOpening slot="cover" title={guide.displayTitle} prefix="Campaign Event"
+    kicker={awaitingClears ? 'Armageddon · Extremis' : 'Extremis'}
+    {...opening.art} summary={opening.summary} cta={awaitingClears ? 'Plan a team' : 'E30 team'}
+    target="#lowest-seen" artwork={fullImage} artworkTitle={artworkTitle} />
+  <div class="extremis">
+    <EventLead guide={guide} opening={opening} fullImage={fullImage} artworkTitle={artworkTitle} />
+
+    <section class="team" id="lowest-seen" aria-labelledby="lowest-heading">
+      <h2 id="lowest-heading">{awaitingClears ? 'Plan your E30 team' : 'Your team for E30'}</h2>
+      <InvestmentTeam guide={guide} teamOrder={teamOrder} build={benchmark} />
+      <p class="team-tip">{notes.teamSummary}</p>
+    </section>
+
+    <section class="roster" id="supports" aria-labelledby="supports-heading">
+      <h2 id="supports-heading">Choose your supports</h2>
+      <p id={awaitingClears ? 'alternates' : undefined}>
+        <span id={awaitingClears ? 'alternates-heading' : undefined}>{opening.supportNote}</span>
+        Select a hero for their stats, abilities and ratings.
+      </p>
+      {groups.filter(group => group.id !== 'required').map(group => (
+        <div class="support-group">
+          <h3>{group.tier && <b>{group.tier}</b>}{group.title}</h3>
+          <div>
+            {group.rows.map(({heroId, name}) => (
+              <a href={heroHrefById(heroId)} data-hero-guide-link data-faction={eventCharacters[heroId].faction}>
+                <img src={eventCharacters[heroId].portrait} width="52" height="52" loading="lazy" alt="" />
+                {name}
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+
+    {alternatives.length > 0 && (
+      <section id="alternates" aria-labelledby="alternates-heading">
+        <h2 id="alternates-heading">{alternatives.length === 1 ? 'Another E30 build' : 'Other E30 builds'}</h2>
+        <p>{opening.alternateNote} {alternatives.some(build => build.heroes.some(hero =>
+          !hero.rank.value || !hero.active.value || !hero.passive.value)) && 'A dash means the level wasn’t recorded.'}</p>
+        <div class="build-grid">
+          {alternatives.map(build => <BuildCard build={build} requiredHeroIds={guide.requiredHeroIds}
+            previousLowestSeen={previousIds.has(build.id)} teamOrder={teamOrder} />)}
+        </div>
+      </section>
+    )}
+
+    <EventBattles guide={guide} teamOrder={teamOrder} replays={replays} />
+
+    <section class="loot" id="rewards" aria-labelledby="rewards-heading" data-faction={guide.enemyFaction}>
+      <h2 id="rewards-heading">
+        <img src={`/images/faction-game/${meta.icon}.webp`} width="52" height="52" loading="lazy" alt="" />
+        {guide.displayTitle} rewards
+      </h2>
+      <EventRewards rewards={guide.rewards} eventName={guide.displayTitle} />
+    </section>
+
+    <nav class="event-return" aria-label="Continue exploring">
+      <a href="#lowest-seen">Back to the E30 team ↑</a>
+      <a href="/campaign-event/">All Campaign Events →</a>
+    </nav>
+  </div>
+</GuideLayout>

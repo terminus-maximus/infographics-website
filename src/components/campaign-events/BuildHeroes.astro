@@ -1,0 +1,28 @@
+---
+import type { ResearchBuild } from '../../data/campaign-events/research-types';
+import { eventCharacters } from '../../lib/campaign-events';
+import { heroHrefById } from '../../lib/heroes.mjs';
+import { eventHeroName, orderedBuildHeroes } from '../../lib/campaign-event-display';
+import HeroStats from './HeroStats.astro';
+
+interface Props { build: ResearchBuild; teamOrder: string[]; requiredHeroIds: string[]; }
+const { build, teamOrder, requiredHeroIds } = Astro.props;
+const heroes = orderedBuildHeroes(build, teamOrder);
+---
+<div class="build-team">
+  {heroes.map(hero => (
+    <div class="build-hero" data-faction={eventCharacters[hero.heroId].faction} data-build-hero={hero.heroId}>
+      <a class="identity ce-hero-link" href={heroHrefById(hero.heroId)} data-hero-guide-link>
+        <img src={eventCharacters[hero.heroId].portrait} alt="" width="44" height="44" loading="lazy" />
+        <span>
+          <span class="hero-link-name">{eventHeroName(hero.heroId)}</span>
+          <small>{requiredHeroIds.includes(hero.heroId) ? 'Required' : build.recommendation?.supportPool ? 'Option' : 'Support'}</small>
+        </span>
+      </a>
+      <HeroStats heroId={hero.heroId} rank={hero.rank.value} active={hero.active.value} passive={hero.passive.value} />
+      {hero.unassignedAbilities && <p>{hero.unassignedAbilities}</p>}
+      {hero.reportedRank && hero.reportedRank.value !== hero.rank.value &&
+        <p>The replay shows {hero.rank.value}. The creator reported {hero.reportedRank.value}.</p>}
+    </div>
+  ))}
+</div>

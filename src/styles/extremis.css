@@ -1,0 +1,352 @@
+/* Campaign Event detail pages only. Color always accompanies a name, portrait or badge. */
+.extremis {
+  container: event / inline-size;
+  --gold: #ffda83;
+  --edge: #3b3933;
+  --copy: #d8d6d0;
+  --muted: #bdbbb6;
+  line-height: 1.55;
+}
+.extremis [data-faction="Death Guard"] { --ink: #c4de87; --wash: #202a1b; }
+.extremis [data-faction="World Eaters"] { --ink: #ff9987; --wash: #351c1b; }
+.extremis [data-faction="Adeptus Mechanicus"] { --ink: #b9d9e8; --wash: #16232c; }
+.extremis [data-faction="Orks"] { --ink: #c3e86e; --wash: #222d13; }
+.extremis [data-faction="Blood Angels"] { --ink: #ff8c9a; --wash: #35171f; }
+.extremis [data-faction="Necrons"] { --ink: #c0f97c; --wash: #172d1b; }
+.extremis [data-faction="Dark Angels"] { --ink: #84debb; --wash: #102c25; }
+.extremis [data-faction="Adepta Sororitas"] { --ink: #ffc2cb; --wash: #351f28; }
+.extremis [data-faction="Black Templars"] { --ink: #e8e3cf; --wash: #292923; }
+.extremis [data-faction="Black Legion"] { --ink: #edba7f; --wash: #352517; }
+.extremis [data-faction="Genestealer Cults"] { --ink: #c7b4ff; --wash: #282037; }
+.extremis [data-faction="Tyranids"] { --ink: #ff87d4; --wash: #351b33; }
+.extremis [data-faction="T'au Empire"] { --ink: #80e3ef; --wash: #102c34; }
+.extremis [data-faction="Ultramarines"] { --ink: #8ec5ff; --wash: #142943; }
+.extremis :is(h2,h3,p,figure) { margin: 0; }
+.extremis :is(h2,h3) { line-height: 1.25; text-wrap: balance; }
+.extremis h3 { font-size: 1.17rem; }
+.extremis p { color: var(--copy); }
+.extremis a { color: var(--gold); text-underline-offset: .22em; }
+.extremis :is(a,summary):focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.extremis > section { margin: clamp(2.1rem, 4vw, 3.6rem) 0; }
+.extremis > section > h2 + p { margin: .55rem 0 1.25rem; }
+.extremis > section:not(.team) > h2 {
+  display: flex; align-items: center; gap: 1rem; color: var(--gold);
+}
+.extremis > section:not(.team) > h2::after {
+  content: ''; flex: 1; height: 1px; background: linear-gradient(90deg,#735d2d,transparent);
+}
+.extremis :is(.event-path,.event-path div,.event-path span,.event-return,figcaption) {
+  display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; align-items: center;
+}
+.extremis :is(.event-path, .event-return,figcaption) { justify-content: space-between; }
+.extremis .event-path { font-size: .9rem; color: var(--muted); margin-top: -.8rem; }
+.extremis .event-path div { gap: .4rem 1.1rem; }
+.extremis .event-path span { color: var(--ink); font-weight: 600; gap: .5rem; }
+.extremis .event-path img { object-fit: contain; }
+.extremis :is(.event-path,.event-return,figcaption) a { display: inline-flex; align-items: center; min-height: 44px; }
+.event-links { grid-column: 1 / -1; grid-row: 1; display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: .55rem; margin: .8rem 0 1.6rem; }
+.extremis .event-links a {
+  display: grid; place-items: center; text-align: center; padding: .4rem; min-height: 44px;
+  background: #1c1c1b; border: 1px solid #454440; border-radius: 7px;
+  font-size: .9rem; font-weight: 550; text-decoration: none; color: var(--tm-fg);
+}
+.extremis .event-links a:is(:hover,:focus-visible) { color: var(--gold); background: #2d2519; border-color: #998149; }
+.event-lead {
+  display: grid; grid-template-columns: minmax(0,700px) minmax(34%,1fr);
+  align-items: start; column-gap: clamp(1.5rem,3.3vw,3.25rem);
+}
+.event-lead figure { width: 100%; max-width: 700px; justify-self: center; }
+.event-lead figure > a { display: block; border-radius: 8px; }
+.event-lead figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.event-lead figure > a:hover { outline: 2px solid var(--gold); }
+.tm-guide .ce-page .event-lead figcaption { margin: .25rem 0 0; font-size: .85rem; }
+.extremis .evidence-date { display: flex; align-items: center; gap: 0 .35rem; flex-wrap: wrap; width: 100%; color: var(--muted); }
+.extremis .evidence-date a { margin-left: auto; }
+.extremis .plan h2 { margin-bottom: .6rem; }
+.extremis .plan a {
+  display: grid; grid-template-columns: auto 1fr; gap: 1.15rem; align-items: center;
+  border-top: 1px solid var(--edge); padding-block: 1.2rem; text-decoration: none;
+  font-size: .96rem; line-height: 1.5; color: var(--copy);
+}
+.plan img, .extremis .support-group img, .extremis .hero-identity img, .extremis .identity img {
+  border-radius: 50%; background: var(--wash); border: 1px solid var(--ink);
+}
+.plan b { display: block; color: var(--ink); font-size: 1.12rem; margin: 0 0 .3rem; }
+.plan a:is(:hover,:focus-visible) b { text-decoration: underline; }
+.plan a:is(:hover,:focus-visible) img { box-shadow: 0 0 18px var(--wash); }
+
+/* The gold edge marks the maintained team. Both investments stay visible. */
+.extremis .team {
+  border: 2px solid transparent; border-radius: 13px;
+  background: linear-gradient(145deg,#2e2616 0%,#171613 36%,#141413 76%) padding-box,
+              linear-gradient(120deg,#ffdc78,#967335 46%,#463c2b 95%) border-box;
+  padding: clamp(1rem,2.2vw,1.85rem); margin-top: 1.7rem;
+}
+.tm-guide .extremis .team h2, .team p strong { color: var(--gold); }
+.extremis .team p { font-size: .97rem; }
+.extremis :where([id]) { scroll-margin-top: 1rem; }
+.extremis :is(.investment-head,.investment-row) { display: grid; }
+.extremis .investment-head { font-weight: 600; }
+.extremis .investment-head > * { padding: 1rem; }
+.extremis .investment-row { border-top: 1px solid #333; }
+.extremis .hero-identity-link { display: flex; align-items: center; gap: .8rem; min-height: 44px; }
+.extremis .hero-identity img { flex-shrink: 0; }
+.extremis .hero-identity strong { font-size: .95rem; }
+.extremis .hero-identity small { display: block; }
+.extremis .mobile-label { display: none; }
+.extremis .stat img { object-fit: contain; grid-row: 1 / 3; }
+.extremis .stat strong, .extremis .stat small { line-height: 1.2; }
+.extremis .stat strong { font-weight: 600; }
+.extremis .team-credit { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; }
+.extremis .badge { padding: .2rem .5rem; border: 1px solid #645532; color: var(--gold); background: #302b1e; border-radius: 4px; white-space: nowrap; }
+.extremis .source-notes { color: var(--copy); font-size: .89rem; }
+.extremis .source-notes summary { padding-block: .6rem; min-height: 44px; }
+.extremis .source-notes ul { padding-left: 1.2rem; }
+.extremis .source-notes li { margin-block: .4rem; }
+.extremis .source-notes a { display: inline-flex; align-items: center; min-height: 44px; }
+.extremis .investment-table { border: 1px solid #494437; border-radius: 9px; overflow: visible; }
+.extremis :is(.investment-head,.investment-row) {
+  grid-template-columns: 1fr repeat(2,minmax(0,1.14fr)); align-items: stretch;
+}
+.extremis .investment-head {
+  background: #29261e; color: var(--gold); font-size: 1rem; border-radius: 9px 9px 0 0;
+}
+.extremis .investment-row { background: #191917; }
+.extremis .investment-row:nth-child(odd) { background: #151514; }
+.extremis .investment-row:last-child { border-radius: 0 0 9px 9px; }
+.extremis .investment-row > * { display: flex; align-items: center; padding: .72rem 1rem; }
+.extremis .investment-row .hero-identity { background: linear-gradient(100deg,var(--wash),transparent); }
+.extremis .investment-row.support-start { border-top: 2px solid #786034; }
+.extremis .hero-identity small { margin-top: .05rem; font-size: .81rem; color: var(--muted); }
+.extremis .ce-hero-link .hero-link-name { color: var(--ink,var(--gold)); text-decoration-color: color-mix(in srgb,currentColor 45%,transparent); }
+.extremis .ce-hero-link:is(:hover,:focus-visible) .hero-link-name { color: #fff; }
+.extremis .investment-row [data-investment="safe"], .extremis .investment-head span:last-child {
+  background: #f4cb5a08; border-left: 1px solid #433c2e;
+}
+.extremis .hero-stats { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: .5rem; width: 100%; }
+.extremis .stat { display: flex; align-items: center; gap: .47rem; font-variant-numeric: tabular-nums; }
+.extremis .stat:not(.rank) { display: grid; grid-template-columns: auto 1fr; gap: 0 .4rem; }
+.extremis .stat strong { font-size: 1.05rem; }
+.extremis .stat small { font-size: .73rem; color: var(--muted); }
+.extremis .stat.rank { color: var(--gold); }
+.extremis .rank-placeholder { grid-row: 1 / 3; width: 1.6rem; height: 1.6rem; }
+.extremis .stat.rank:has(.rank-placeholder) { display: grid; grid-template-columns: auto 1fr; gap: 0 .4rem; }
+.extremis :is(a, summary) { scroll-margin-bottom: 5rem; }
+.extremis .team-credit {
+  font-size: .91rem; color: var(--copy); justify-content: space-between; margin-top: .6rem;
+}
+.extremis .team-credit a { display: inline-flex; align-items: center; min-height: 44px; }
+.extremis .team-tip { padding-top: .9rem; margin-top: .55rem; border-top: 1px solid #51452e; }
+
+/* Keep eligible heroes distinct from the pair in the documented builds. */
+.extremis .support-group { display: grid; grid-template-columns: minmax(200px, 23%) 1fr; gap: 1.4rem; align-items: center; border-top: 1px solid var(--edge); padding: 1.1rem 0; }
+.extremis .support-group h3 { display: flex; align-items: center; gap: 1rem; font-size: .98rem; }
+.support-group h3 b { display: grid; flex: none; place-items: center; width: 2.25rem; height: 2.25rem; color: var(--gold); border-radius: .4rem; background: #2f2819; border: 1px solid #896c33; }
+.support-group > div { display: flex; flex-wrap: wrap; gap: 1rem; }
+.extremis .support-group a {
+  color: var(--ink); display: grid; justify-items: center; align-content: start; gap: .4rem;
+  width: 6.5rem; font-size: .91rem; text-align: center; line-height: 1.35; text-decoration-color: color-mix(in srgb,currentColor 45%,transparent);
+}
+.extremis .support-group a:hover { color: var(--tm-fg); }
+.extremis .build-card header { display: flex; align-items: start; justify-content: space-between; gap: .3rem .75rem; flex-wrap: wrap; }
+.extremis .build-card .build-byline { width: 100%; }
+.extremis .build-byline strong { color: var(--gold); }
+.extremis .pool-note { color: var(--copy); font-size: .9rem; }
+.extremis .build-card header h3 { margin-top: .25rem; }
+.extremis .build-card .build-hero { align-items: center; padding: .7rem 0; border-top: 1px solid #333; }
+.extremis .build-hero p { grid-column: 1 / -1; font-size: .83rem; }
+.extremis .identity { display: flex; gap: .6rem; align-items: center; min-height: 44px; }
+.extremis .identity img { flex-shrink: 0; }
+.extremis .identity small { display: block; margin-top: .2rem; color: var(--muted); }
+.extremis .build-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+.extremis .build-card { padding: 1.15rem; background: #181817; border: 1px solid var(--edge); border-radius: 10px; min-width: 0; display: flex; flex-direction: column; }
+.extremis .build-card .eyebrow { color: var(--gold); font-size: .77rem; letter-spacing: .08em; font-weight: 650; }
+.extremis .build-card h3 { color: var(--tm-fg); }
+.extremis .build-byline { color: var(--muted); margin-top: .3rem; font-size: .9rem; }
+.extremis .build-card .build-team { margin: 1rem 0; }
+.extremis .build-hero { display: grid; grid-template-columns: 1fr 1.5fr; gap: .6rem; }
+.extremis .identity { font-size: .92rem; line-height: 1.3; }
+.extremis .identity small, .extremis .badge { font-size: .77rem; }
+.extremis .build-footer { margin-top: auto; }
+.extremis .build-footer > span { color: var(--muted); font-size: .88rem; }
+.extremis .watch-link, .extremis .recording-action a {
+  padding: .65rem 1rem; display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  background: #2a2417; color: var(--gold); border: 1px solid #957638; border-radius: 7px;
+  font-weight: 600; font-size: .91rem; text-decoration: none; min-height: 44px;
+}
+.extremis :is(.watch-link,.recording-action a):hover { border-color: var(--gold); background: #372e1b; }
+
+/* The stage timer is a limit. Replay results keep their own outcome and source. */
+.extremis .battle-tips, .recordings { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin: 1.25rem 0 2rem; }
+.battle-tips article { padding: 1.25rem; border-left: 3px solid var(--ink); background: linear-gradient(105deg,var(--wash),#161615); }
+.battle-tips b { color: var(--ink); }
+.extremis .battle-tips h3 { margin: .45rem 0; }
+.recordings { grid-template-columns: repeat(3,minmax(0,1fr)); align-items: start; margin-bottom: 1.25rem; }
+.recording { border: 1px solid var(--edge); border-radius: 9px; padding: 1rem; background: #161615; }
+.recording .stage { display: grid; grid-template-columns: auto 1fr; align-items: center; color: var(--copy); gap: 0 1rem; font-size: .89rem; }
+.recording .stage strong { grid-row: span 2; color: var(--gold); font-size: 1.55rem; }
+.recording-action { display: grid; gap: .6rem; font-size: .83rem; margin: 1rem 0 .55rem; color: var(--muted); }
+.extremis .recording > a, .extremis .recording summary { display: flex; align-items: center; color: var(--gold); font-size: .89rem; min-height: 44px; padding: .4rem 0; }
+.extremis .recording summary { width: fit-content; }
+.extremis .recording summary::before { content: '+'; margin-right: .65rem; font-size: 1.2rem; }
+.extremis .recording details[open] > summary::before { content: '−'; }
+.extremis .recording .build-hero { grid-template-columns: minmax(0,1fr); padding: .6rem 0; border-top: 1px solid var(--edge); }
+.extremis .recording .identity { display: flex; gap: .65rem; align-items: center; min-height: 44px; }
+.extremis #stage-rules + p { margin: .6rem 0 1rem; }
+.extremis .recording .hero-stats { max-width: 22rem; }
+.extremis .recording .stat { display: flex; flex-direction: column; gap: .2rem; }
+.extremis .recording .rank { justify-content: center; }
+.extremis .recording .identity img { flex-shrink: 0; }
+
+.extremis .stage-rules { margin-top: 0; padding: .25rem 1rem; }
+.extremis .stage-rules summary { font-size: .98rem; }
+.extremis .stage-rules table { font-size: .92rem; }
+.extremis .stage-rules p { margin-block: .8rem; }
+
+/* Reward colors follow the event, including the Blood Angels rewards on Armageddon. */
+.tm-guide .extremis > section.loot > h2 {
+  background: linear-gradient(105deg,var(--wash),#181818 90%); color: var(--ink);
+  border-left: 3px solid var(--ink); padding: .75rem 1rem; margin-bottom: 1.15rem;
+}
+.extremis > section.loot > h2::after { content: none; }
+.extremis .loot .shard-card { background: linear-gradient(var(--wash),#171818); border-color: color-mix(in srgb,var(--ink) 30%,#202020); }
+.extremis .shard-card :is(h3,strong) { color: var(--ink); font-size: 1rem; }
+.extremis .shard-card span { font-size: .82rem; color: var(--muted); }
+.extremis .loot thead th { background: var(--wash); color: var(--ink); font-size: .92rem; }
+.extremis .loot table { font-size: .98rem; }
+.extremis .loot :is(small,.reward-note,.source) { font-size: .85rem; color: var(--muted); }
+.extremis .event-return { margin-bottom: 1.5rem; }
+
+@container event (width > 46rem) {
+  .extremis .build-card:only-child {
+    display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0,2fr) minmax(0,3fr);
+    gap: .8rem 2rem; align-items: end;
+  }
+  .extremis .build-card:only-child header { align-content: end; flex-direction: column; gap: .65rem; }
+  .extremis .build-card:only-child .build-team { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+  .extremis .build-card:only-child .build-hero:first-child { border-top: 0; }
+  .extremis .build-card:only-child .build-footer { margin: 0; align-self: start; align-items: flex-start; flex-direction: column; }
+}
+@container event (width > 36rem) {
+  .extremis .battle-tips > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@container event (width > 66rem) {
+  .extremis .recordings:has(> :last-child:nth-child(2)) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .extremis .recordings:has(> :last-child:nth-child(5)) { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .extremis .recordings:has(> :last-child:nth-child(5)) > * { grid-column: span 2; }
+  .extremis .recordings:has(> :last-child:nth-child(5)) > :nth-last-child(-n+2) { grid-column: span 3; }
+  .extremis .battle-tips:has(> :last-child:nth-child(3)) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .extremis .battle-tips > :last-child:nth-child(3) { grid-column: auto; }
+}
+@container event (width <= 66rem) {
+  .event-lead { grid-template-columns: 1.62fr 1fr; column-gap: 1.5rem; }
+  .extremis .plan a { padding-block: .9rem; gap: .85rem; font-size: .9rem; }
+  .plan b { font-size: 1rem; }
+  .plan img { width: 48px; height: 48px; }
+  .extremis .stat img { width: 23px; height: 23px; }
+  .extremis .stat small { font-size: .68rem; }
+  .extremis .stat strong { font-size: .96rem; }
+  .extremis .stat, .extremis .stat:not(.rank) { column-gap: .3rem; }
+  .extremis .build-hero { grid-template-columns: 1fr 1.2fr; }
+  .extremis .build-card .stat { display: flex; flex-direction: column; gap: .2rem; }
+  .extremis .build-card .rank { justify-content: center; }
+  .extremis .build-card .rank:has(.rank-placeholder) { justify-content: flex-start; }
+  .extremis .build-card .hero-stats { gap: .2rem; }
+  .extremis .build-card .hero-link-name { font-size: .83rem; }
+  .recordings { grid-template-columns: 1fr; gap: .6rem; }
+  .recording { display: grid; align-items: center; grid-template-columns: 1fr 1fr; gap: .5rem 1rem; }
+  .extremis .recording > :last-child { grid-column: 1/-1; }
+  .recording-action { margin: 0; }
+}
+@container event (width <= 55rem) {
+  .event-lead { grid-template-columns: 1fr; }
+  .extremis .plan a { padding-block: 1rem; }
+  .event-links { grid-row: auto; grid-template-columns: repeat(3,minmax(0,1fr)); margin: .8rem 0 1.5rem; }
+  .extremis .support-group { grid-template-columns: 1fr; gap: .9rem; }
+  .extremis .investment-row > *, .extremis .investment-head > * { padding: .65rem; }
+  .extremis .investment-row .hero-identity img { width: 44px; height: 44px; }
+  .extremis .hero-identity-link { gap: .55rem; }
+  .extremis .hero-identity strong { font-size: .88rem; }
+}
+@container event (width <= 46rem) {
+  .extremis .investment-head { display: none; }
+  .extremis .investment-row { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .extremis .investment-row .hero-identity { grid-column: 1 / -1; }
+  .extremis .investment-row > [role=cell] { flex-direction: column; align-items: stretch; }
+  .extremis .investment-row .hero-identity { padding-block: .5rem; }
+  .extremis .evidence-date a { margin-left: 0; }
+  .extremis .hero-identity-link > span { display: flex; gap: .25rem .65rem; align-items: center; flex-wrap: wrap; }
+  .extremis .hero-identity strong { font-size: 1rem; }
+  .extremis .mobile-label { display: block; margin-bottom: .35rem; font-size: .87rem; font-weight: 600; color: var(--gold); }
+  .extremis .build-grid { grid-template-columns: 1fr; }
+  .extremis .shard-grid { grid-template-columns: 1fr; gap: .45rem; }
+  .extremis .shard-card { display: grid; grid-template-columns: 1.5fr repeat(2,1fr); align-items: center; gap: .25rem; padding: .65rem; text-align: left; }
+  .extremis .shard-hero-link { display: flex; gap: .65rem; align-items: center; }
+  .extremis .shard-card :is(p,h3) { margin: 0; }
+  .extremis .shard-card p { text-align: center; }
+}
+@media (max-width: 620px) {
+  .tm-guide:has(.extremis) .tm-cover.tm-compact .tm-stage { padding-block: 24px 30px; }
+}
+@container event (width <= 36rem) {
+  .extremis .event-path { margin: -1rem 0 .75rem; gap: .15rem; font-size: .8rem; }
+  .extremis .event-path div { width: 100%; gap: .3rem .7rem; }
+  .extremis .event-path span { gap: .25rem; }
+  .extremis .event-path img { width: 24px; height: 24px; }
+  .event-links { gap: .4rem; margin: .45rem 0 1.2rem; }
+  .extremis .event-links a { font-size: .82rem; padding-inline: .17rem; }
+
+  .extremis .plan a { gap: .8rem; }
+  .extremis .team { padding: 1rem .7rem; }
+  .extremis .team p, .extremis > section > p { font-size: .89rem; }
+  .extremis .investment-row > * { padding: .55rem .4rem; }
+  .extremis .hero-stats { grid-template-columns: minmax(44px,1fr) repeat(2,minmax(0,1fr)); gap: .12rem; }
+  .extremis .investment-row .stat { display: flex; flex-direction: column; gap: .15rem; }
+  .extremis .stat img, .extremis .rank-placeholder { width: 25px; height: 25px; }
+  .extremis .stat small { font-size: .68rem; }
+  .extremis .stat strong { font-size: .9rem; }
+  .extremis .investment-row .rank:has(.rank-placeholder) { display: flex; gap: .15rem; }
+  .extremis .investment-row .rank strong { text-align: center; white-space: nowrap; }
+  .extremis .team-credit { font-size: .85rem; gap: .1rem .5rem; }
+  .support-group > div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .75rem .25rem; }
+  .extremis .support-group a { width: auto; font-size: .81rem; }
+  .extremis .build-card { padding: .9rem; }
+  .extremis .build-hero { grid-template-columns: minmax(0,1fr) minmax(0,1.16fr); }
+  .extremis .identity { gap: .4rem; }
+  .extremis .identity img { width: 36px; height: 36px; }
+  .extremis .battle-tips, .extremis .recording { grid-template-columns: 1fr; }
+  .recording { padding: .9rem; }
+  .extremis .stage-rules { padding-inline: .65rem; }
+  .extremis .stage-rules table { font-size: .77rem; }
+  .extremis .stage-rules :is(th,td) { padding: .6rem .18rem; }
+  .extremis .shard-hero-link { gap: .4rem; }
+  .extremis .shard-card { padding: .65rem .4rem; grid-template-columns: 1.55fr repeat(2,1fr); }
+  .extremis .shard-card img { width: 40px; height: 40px; }
+  .extremis .shard-card h3 { font-size: .83rem; }
+  .extremis .shard-card span { font-size: .72rem; line-height: 1.25; }
+  .extremis .loot table { font-size: .86rem; }
+  .extremis .loot small { font-size: .79rem; }
+}
+@container event (width <= 21rem) {
+  .extremis .hero-identity-link { max-width: calc(100% - 2.25rem); }
+  .extremis .build-hero { grid-template-columns: 1fr; }
+  .extremis .shard-hero-link { flex-direction: column; text-align: center; }
+  .extremis .stat small { font-size: .64rem; }
+  .extremis .team { padding-inline: .42rem; }
+  .extremis .investment-row > [role=cell] { padding-inline: .15rem; }
+}
+
+@container event (width < 17rem) {
+  .extremis .investment-row { grid-template-columns: 1fr; }
+  .extremis .investment-row > [role=cell] { border-left: 0; }
+  .extremis .event-links { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+/* Use the compact campaign reminder only where the full control overlaps guide content. */
+.floating-widgets [data-referral-reminder][data-ce-compact] {
+  position: relative; bottom: var(--ce-lift, 0px);
+  min-width: 44px; min-height: 44px; padding: 6px; justify-content: center; box-sizing: border-box;
+}
+.floating-widgets [data-referral-reminder][data-ce-compact] span {
+  position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden;
+}

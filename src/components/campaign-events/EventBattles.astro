@@ -1,0 +1,69 @@
+---
+import type { CampaignEventGuide } from '../../data/campaign-events/types';
+import { eventNotes } from '../../data/campaign-events/presentation';
+import { environmentLabel, eventHeroName, orderedBuildHeroes, type eventBuilds } from '../../lib/campaign-event-display';
+import BuildHeroes from './BuildHeroes.astro';
+import ConfiguredStageRules from './ConfiguredStageRules.astro';
+
+interface Props { guide: CampaignEventGuide; teamOrder: string[]; replays: ReturnType<typeof eventBuilds>['replays']; }
+const { guide, teamOrder, replays } = Astro.props;
+const { tips } = eventNotes[guide.slug];
+const list = new Intl.ListFormat('en');
+const trioOnly = list.format(guide.stageRules.filter(rule => rule.deploymentLimit === guide.requiredHeroIds.length)
+  .map(rule => `E${rule.stageId}`));
+const requiredNames = list.format(guide.requiredHeroIds.map(eventHeroName));
+const lastThree = replays.map(replay => replay.rule.stageId).join(',') === '28,29,30';
+const awaitingClears = guide.evidenceStatus === 'awaiting-clears';
+---
+<section id="tactics" aria-labelledby="tactics-heading">
+  <h2 id="tactics-heading">{awaitingClears ? 'Stage preview' : 'Battle tips'}</h2>
+  {awaitingClears && <p id="replays"><span id="replays-heading">No replays are available yet.</span> These notes cover stage rules and enemy lineups.</p>}
+  <div class="battle-tips">
+    {tips.map((tip, index) => (
+      <article data-faction={guide.playableFactions[index % guide.playableFactions.length]}>
+        <b>{tip.stage}</b>
+        <h3>{tip.title}</h3>
+        <p>{tip.text}</p>
+      </article>
+    ))}
+  </div>
+  {replays.length > 0 && <>
+    <h3 id="replays"><span id="replays-heading">{lastThree ? 'Watch the last three battles' : 'Battle replays'}</span></h3>
+    <div class="recordings">
+      {replays.map(({ rule, build, teamTarget }) => {
+        const environment = environmentLabel(build);
+        const multiple = replays.filter(replay => replay.rule === rule).length > 1;
+        const pair = orderedBuildHeroes(build, teamOrder).filter(hero => !guide.requiredHeroIds.includes(hero.heroId))
+          .map(hero => eventHeroName(hero.heroId)).join(' + ');
+        return <article class="recording" id={teamTarget ? undefined : build.id}
+          data-build={teamTarget ? undefined : build.id} data-replay={build.id}>
+          <div class="stage">
+            <strong>E{rule.stageId}</strong>
+            <span>{rule.rarityCap} · {rule.deploymentLimit} heroes</span>
+            <span>Lightning limit · {rule.lightningVictoryRounds} rounds</span>
+          </div>
+          <div class="recording-action">
+            <a href={build.resultSourceUrl || build.sourceUrl} target="_blank" rel="noopener noreferrer"
+              aria-label={`Watch E${rule.stageId}${multiple ? ' with ' + pair : ''} by ${build.sourceLabel}`}>
+              <span aria-hidden="true">▶</span> Watch E{rule.stageId} ↗
+            </a>
+            {multiple && <b>{pair}</b>}
+            <span>{build.sourceLabel}{environment && ` · ${environment}`}</span>
+            <span>{build.outcome === 'three_medal' ? 'Three medals' : guide.slug === 'tau' && rule.stageId === '24' ? 'One medal' : 'Victory'}
+              {build.lightning && ' · Lightning'}{build.resultBasis === 'player_reported' && ' · Player reported'}
+            </span>
+          </div>
+          {teamTarget
+            ? <a href={`#${teamTarget}`}>E30 replay build ↑</a>
+            : <details>
+                <summary>Team ranks &amp; abilities</summary>
+                <BuildHeroes build={build} teamOrder={teamOrder} requiredHeroIds={guide.requiredHeroIds} />
+              </details>}
+        </article>;
+      })}
+    </div>
+  </>}
+  <h3 id="stage-rules">Stage rules</h3>
+  <p>On {trioOnly}, you can only bring {requiredNames}. Your supports have to sit these battles out.</p>
+  <ConfiguredStageRules guide={guide} />
+</section>

@@ -1,0 +1,78 @@
+---
+import InfographicUpdated from '../InfographicUpdated.astro';
+import type { CampaignEventGuide } from '../../data/campaign-events/types';
+import type { EventOpening } from '../../data/campaign-events/extremis';
+import { factionIcons } from '../../data/campaign-events/catalog';
+import { eventCharacters } from '../../lib/campaign-events';
+import { imageDimensions } from '../../lib/imageMetadata';
+import { heroes } from '../../lib/heroes.mjs';
+import roundPortraitSource from '../../lib/hero-round-portraits.mjs';
+
+interface Props { guide: CampaignEventGuide; opening: EventOpening; fullImage: string; artworkTitle: string; }
+const { guide, opening, fullImage, artworkTitle } = Astro.props;
+const webImage = `/images/web/ce-${guide.slug}.webp`;
+const size = await imageDimensions(webImage);
+const awaitingClears = guide.evidenceStatus === 'awaiting-clears';
+const evidenceDate = guide.evidenceUpdatedAt && new Intl.DateTimeFormat('en-US', {
+  month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+}).format(new Date(guide.evidenceUpdatedAt));
+const jumps = awaitingClears
+  ? [['supports', 'Supports'], ['tactics', 'Stage preview'], ['stage-rules', 'Stage rules'],
+     ['rewards', 'Rewards'], ['hero-profiles', 'Hero Guides'], ['related-guides', 'Other events']]
+  : [['supports', 'Supports'], ['alternates', 'Other builds'], ['tactics', 'Battle tips'],
+     ['replays', 'Replays'], ['stage-rules', 'Stage rules'], ['rewards', 'Rewards']];
+const farm = guide.rewards.shardFarms.find(item => item.hero === opening.farmHero);
+const chest = guide.rewards.chestShards.find(item => item.hero === opening.farmHero);
+const hero = heroes.find(item => item.name === opening.farmHero);
+const portraits: Record<string, { src: string }> = roundPortraitSource;
+if (!farm || !chest || !hero || !portraits[hero.unit_id]) throw new Error(`Missing ${opening.farmHero} farm for ${guide.slug}`);
+const plan = [
+  ...opening.plan.map(item => {
+    const { portrait, faction } = eventCharacters[item.hero];
+    return { ...item, portrait, faction };
+  }),
+  { faction: guide.enemyFaction, portrait: portraits[hero.unit_id].src, target: 'rewards',
+    title: `Farm ${farm.hero} shards`,
+    text: `E${farm.regularStage} drops regular shards and E${farm.mythicStage} drops Mythic shards. The first ${guide.rewards.chestTrack.initialChestCount} chests give ${chest.initialTotal} more.` },
+];
+---
+<header class="event-path">
+  <a href="/campaign-event/">← All CE guides</a>
+  <div>Play as {guide.playableFactions.map(faction => (
+    <span data-faction={faction}>
+      <img src={`/images/faction-game/${factionIcons[faction]}.webp`} width="32" height="32" alt="" />
+      {faction}
+    </span>
+  ))}</div>
+</header>
+
+<div class="event-lead">
+  <figure>
+    <a href={fullImage} target="_blank" rel="noopener noreferrer" data-tm-view
+      data-ga4-infographic-open data-ga4-infographic-title={artworkTitle} data-ga4-link-source="image">
+      <img src={webImage} width={size.width} height={size.height}
+        alt={`${guide.displayTitle} Extremis infographic with required heroes, ${awaitingClears ? 'provisional Safe Bet targets' : 'Lowest Seen and Safe Bet ranks and abilities'}, supports and rewards`} />
+    </a>
+    <figcaption class="ce-hero">
+      <a href={fullImage} target="_blank" rel="noopener noreferrer" data-ga4-infographic-open
+        data-ga4-infographic-title={artworkTitle} data-ga4-link-source="full-size-link">Open full-size infographic ↗</a>
+      <InfographicUpdated imageSrc={fullImage} />
+      {guide.evidenceUpdatedAt && <span class="evidence-date">
+        Team evidence updated <time datetime={guide.evidenceUpdatedAt}>{evidenceDate}</time>
+        <a href="#lowest-seen">See the Lowest Seen team ↓</a>
+      </span>}
+    </figcaption>
+  </figure>
+  <nav class="event-links" aria-label="On this page">
+    {jumps.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+  </nav>
+  <aside class="plan" aria-labelledby="plan-heading">
+    <h2 id="plan-heading">The game plan</h2>
+    {plan.map(item => (
+      <a href={`#${item.target}`} data-faction={item.faction}>
+        <img src={item.portrait} width="60" height="60" alt="" />
+        <span><b>{item.title}</b>{item.text}</span>
+      </a>
+    ))}
+  </aside>
+</div>

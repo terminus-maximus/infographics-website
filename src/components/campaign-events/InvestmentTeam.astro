@@ -1,51 +1,84 @@
 ---
 import type { CampaignEventGuide } from '../../data/campaign-events/types';
+import type { ResearchBuild } from '../../data/campaign-events/research-types';
 import { eventCharacters } from '../../lib/campaign-events';
 import { heroHrefById } from '../../lib/heroes.mjs';
-import { investmentSupportIds } from '../../lib/campaign-events-validation.mjs';
-import { buildAction, buildLabel, environmentLabel } from '../../lib/campaign-event-display';
+import { eventHeroName, buildAction, buildLabel, environmentLabel } from '../../lib/campaign-event-display';
 import HeroStats from './HeroStats.astro';
-interface Props { guide: CampaignEventGuide; }
-const { guide } = Astro.props;
+
+interface Props { guide: CampaignEventGuide; teamOrder: string[]; build?: ResearchBuild; }
+const { guide, teamOrder, build } = Astro.props;
 const awaitingClears = guide.evidenceStatus === 'awaiting-clears';
-const supportIds: string[] = investmentSupportIds(guide);
-const heroes = [...guide.requiredHeroes, ...supportIds.map(id => guide.supportingHeroes.find(hero => hero.heroId === id)!)];
-const build = guide.research.builds.find(build => guide.research.lowestSeen.recordIds.includes(build.id));
+const roster = [...guide.requiredHeroes, ...guide.supportingHeroes];
+const heroes = teamOrder.map(id => roster.find(hero => hero.heroId === id)!);
+const requiredCount = guide.requiredHeroIds.length;
+const sourceNote = !build ? '' : build.kind === 'recommendation'
+  ? `uses the three-medal recommendation from ${build.sourceLabel}.`
+  : build.kind === 'player_report'
+    ? `shows the three-medal team reported by ${build.sourceLabel}.`
+    : build.resultBasis === 'player_reported'
+      ? `shows the replay team from ${build.sourceLabel}. The player reported three medals${build.lightning ? ' and Lightning Victory' : ''}.`
+      : `shows the three-medal team from a ${build.environmentKind === 'qa' ? 'QA ' : ''}replay by ${build.sourceLabel}.`;
+// Keep the editable guide values intact, with any differences from the evidence close at hand.
+const comparisons = build?.heroes.filter(source => {
+  const row = heroes.find(hero => hero.heroId === source.heroId)!.lowestSeen;
+  return (['rank', 'active', 'passive'] as const).some(field => {
+    return String(source[field].value) !== String(row[field].value);
+  });
+});
 ---
-<div class="investment-legend"><p><strong>Lowest Seen</strong><span>{awaitingClears ? 'No E30 clear recorded yet. Dashes mean unknown.' : 'The selected E30 three-medal team.'}</span></p><p><strong>Safe Bet{awaitingClears && ' · provisional'}</strong><span>{awaitingClears ? 'Planning targets from the new infographic; not yet validated by a clear.' : 'Our recommended investment targets.'}</span></p></div>
+{awaitingClears
+  ? <p><strong>No E30 clear recorded yet.</strong> Dashes mark unknown levels. <strong>Safe Bet · provisional</strong> gives you planning targets from the infographic.</p>
+  : <p><strong>Lowest Seen</strong>{` ${sourceNote} `}<strong>Safe Bet</strong> is our recommendation.</p>}
 <div class="investment-table" role="table" aria-label={`${guide.displayTitle} Lowest Seen and Safe Bet investment`}>
-  <div class="investment-head" role="row"><span role="columnheader">Your five-hero team</span><span role="columnheader">Lowest Seen</span><span role="columnheader">Safe Bet</span></div>
+  <div class="investment-head" role="row">
+    <span role="columnheader">Hero</span><span role="columnheader">Lowest Seen</span><span role="columnheader">Safe Bet</span>
+  </div>
   {heroes.map((hero, index) => {
     const character = eventCharacters[hero.heroId];
+    const name = eventHeroName(hero.heroId);
     const safe = hero.safeBetScenarios[0]?.investment;
-    return <div class:list={['investment-row', { 'support-start': index === 3 }]} role="row" data-investment-hero={hero.heroId}>
-      <div class="hero-identity" role="rowheader"><a class="hero-identity-link ce-hero-link" href={heroHrefById(hero.heroId)} title={`${character.name} Hero Guide`} data-hero-guide-link><img src={character.portrait} alt="" width="56" height="56" loading="lazy" /><span><strong class="hero-link-name">{character.name}</strong><small>{index < 3 ? 'Required' : 'Support'}</small></span></a></div>
-      <div role="cell" data-investment="lowest"><span class="mobile-label">Lowest Seen</span><HeroStats heroId={hero.heroId} rank={hero.lowestSeen.rank.value} active={hero.lowestSeen.active.value} passive={hero.lowestSeen.passive.value} /></div>
-      <div role="cell" data-investment="safe"><span class="mobile-label">Safe Bet</span><HeroStats heroId={hero.heroId} rank={safe?.rank.value} active={safe?.active.value} passive={safe?.passive.value} /></div>
+    return <div class:list={['investment-row', { 'support-start': index === requiredCount }]}
+      role="row" data-investment-hero={hero.heroId} data-faction={character.faction}>
+      <div class="hero-identity" role="rowheader">
+        <a class="hero-identity-link ce-hero-link" href={heroHrefById(hero.heroId)} title={`${name} Hero Guide`} data-hero-guide-link>
+          <img src={character.portrait} alt="" width="56" height="56" loading="lazy" />
+          <span><strong class="hero-link-name">{name}</strong>
+            <small>{index < requiredCount ? 'Required' : awaitingClears ? 'Planned support' : 'Support'}</small>
+          </span>
+        </a>
+      </div>
+      <div role="cell" data-investment="lowest">
+        <span class="mobile-label">Lowest Seen</span>
+        <HeroStats heroId={hero.heroId} rank={hero.lowestSeen.rank.value} active={hero.lowestSeen.active.value} passive={hero.lowestSeen.passive.value} />
+      </div>
+      <div role="cell" data-investment="safe">
+        <span class="mobile-label">Safe Bet</span>
+        <HeroStats heroId={hero.heroId} rank={safe?.rank.value} active={safe?.active.value} passive={safe?.passive.value} />
+      </div>
     </div>;
   })}
 </div>
-{build && <div class="team-credit"><span>{buildLabel(build)} · {build.sourceLabel}</span>{environmentLabel(build) && <span class="badge">{environmentLabel(build)}</span>}<a href={build.resultSourceUrl || build.sourceUrl} target="_blank" rel="noopener noreferrer">{buildAction(build)} ↗</a></div>}
-<style>
-  .investment-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem; }
-  .investment-legend p { margin: 0; padding: .8rem 1rem; border-left: 2px solid #d4af37; background: #252218; font-size: .84rem; line-height: 1.6; }
-  .investment-legend strong, .investment-legend span { display: block; }
-  .investment-legend strong { color: #f1d277; }
-  .investment-legend span { color: #bbb; }
-  .investment-table { border: 1px solid #3b3b3b; border-radius: 10px; overflow: hidden; }
-  .investment-head, .investment-row { display: grid; grid-template-columns: minmax(180px, 1fr) repeat(2, minmax(0, 1.2fr)); align-items: center; }
-  .investment-head { background: #28261f; color: #e4c55e; font-size: .8rem; font-weight: 600; }
-  .investment-head > *, .investment-row > * { padding: 1rem; min-width: 0; }
-  .investment-row { background: #171717; border-top: 1px solid #333; }
-  .investment-row.support-start { border-top: 2px solid #726239; }
-  .hero-identity-link { display: flex; align-items: center; gap: .8rem; }
-  .hero-identity img { border-radius: 50%; border: 1px solid #555; background: #242424; flex-shrink: 0; }
-  .hero-identity strong { font-size: .95rem; }
-  .hero-identity small { display: block; color: #aaa; font-size: .7rem; margin-top: .25rem; }
-  .mobile-label { display: none; }
-  .team-credit { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; color: #bbb; margin-top: 1rem; font-size: .78rem; }
-  a { color: #e4c55e; text-underline-offset: .2em; }
-  .badge { padding: .2rem .5rem; color: #e4c55e; background: #302b1e; border: 1px solid #645532; border-radius: 4px; }
-  @media (max-width: 800px) { .investment-head { display: none; } .investment-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hero-identity { grid-column: 1 / -1; padding-bottom: .35rem; } .mobile-label { display: block; font-size: .75rem; margin-bottom: .7rem; color: #e4c55e; } .investment-row > [role='cell']:last-child { border-left: 1px solid #333; } }
-  @media (max-width: 500px) { .investment-legend { grid-template-columns: 1fr; gap: .5rem; } .investment-row > * { padding: .7rem; } }
-</style>
+{build && <div class="team-credit">
+  <span>{buildLabel(build)} · {build.sourceLabel}</span>
+  {environmentLabel(build) && <span class="badge">{environmentLabel(build)}</span>}
+  <a href={build.resultSourceUrl || build.sourceUrl} target="_blank" rel="noopener noreferrer">{buildAction(build)} ↗</a>
+</div>}
+{build && comparisons && comparisons.length > 0 && (
+  <details class="source-notes">
+    <summary>Where the guide and the source differ</summary>
+    <p>The table follows the guide’s published values. The original {build.kind === 'clear' ? 'replay' : 'report'} has these differences.</p>
+    <ul>{comparisons.map(hero => (
+      <li><b>{eventHeroName(hero.heroId)}</b> · {hero.reportedRank && hero.reportedRank.value !== hero.rank.value
+        ? `The replay shows ${hero.rank.value}. The creator reported ${hero.reportedRank.value}.`
+        : hero.unassignedAbilities
+          ? `The reported levels were ${hero.unassignedAbilities.split(' ')[0]}. ${hero.active.value ? 'Only the active level was confirmed separately.' : 'The source did not specify ability order.'}`
+          : hero.active.value && hero.passive.value
+            ? `The source lists active ${hero.active.value} and passive ${hero.passive.value}.`
+            : 'The source does not confirm both ability levels.'}
+      </li>
+    ))}</ul>
+    {build.resultSourceUrl && build.sourceUrl !== build.resultSourceUrl &&
+      <a href={build.sourceUrl} target="_blank" rel="noopener noreferrer">Read the original build ↗</a>}
+  </details>
+)}

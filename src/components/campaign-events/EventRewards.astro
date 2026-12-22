@@ -12,6 +12,7 @@ const rewardHeroHref = (name: string) => {
   if (!hero) throw new Error(`Missing Hero Guide for reward character ${name}`);
   return heroHref(hero);
 };
+const rewardName = (name: string) => name === eventCharacters.deathRotbone.name ? profilesByName.get(name)!.full_name : name;
 const portrait = (name: string) => {
   const eventHero = Object.values(eventCharacters).find(hero => hero.name === name);
   if (eventHero) return eventHero.portrait;
@@ -26,16 +27,16 @@ const rewardIcon = (name: string) => {
 };
 ---
 <p class="intro">Repeatable shard farms and key Extremis rewards.{rewards.source.preview && ' Preview rewards; live rewards may change.'}</p>
-<div class="shard-grid">{rewards.shardFarms.map(shard => <article class="shard-card" data-reward="character-shards"><a class="shard-hero-link ce-hero-link" href={rewardHeroHref(shard.hero)} title={`${shard.hero} Hero Guide`} data-hero-guide-link><img src={portrait(shard.hero)} alt="" width="54" height="54" loading="lazy" /><h3 class="hero-link-name">{shard.hero}</h3></a><p><strong>E{shard.regularStage}</strong><span>Regular shards</span></p><p><strong>E{shard.mythicStage}</strong><span>Mythic shards</span></p></article>)}</div>
+<div class="shard-grid">{rewards.shardFarms.map(shard => <article class="shard-card" data-reward="character-shards"><a class="shard-hero-link ce-hero-link" href={rewardHeroHref(shard.hero)} title={`${rewardName(shard.hero)} Hero Guide`} data-hero-guide-link><img src={portrait(shard.hero)} alt="" width="54" height="54" loading="lazy" /><h3 class="hero-link-name">{rewardName(shard.hero)}</h3></a><p><strong>E{shard.regularStage}</strong><span>Regular shards</span></p><p><strong>E{shard.mythicStage}</strong><span>Mythic shards</span></p></article>)}</div>
 <table aria-label={`${eventName} Extremis rewards`}>
   <thead><tr><th scope="col">Reward</th><th scope="col">Where to earn it</th></tr></thead>
   <tbody>
     <tr data-reward="chest-shards">
-      <th scope="row"><div class="chest-rewards">{rewards.chestShards.map(shard => <a class="reward-identity ce-hero-link" href={rewardHeroHref(shard.hero)} title={`${shard.hero} Hero Guide`} data-hero-guide-link><img class="reward-portrait" src={portrait(shard.hero)} alt="" width="48" height="48" loading="lazy" /><span><span class="hero-link-name">{shard.hero}</span> <strong class="quantity">×{shard.initialTotal}</strong><small>Chest shards · total</small></span></a>)}</div></th>
+      <th scope="row"><div class="chest-rewards">{rewards.chestShards.map(shard => <a class="reward-identity ce-hero-link" href={rewardHeroHref(shard.hero)} title={`${rewardName(shard.hero)} Hero Guide`} data-hero-guide-link><img class="reward-portrait" src={portrait(shard.hero)} alt="" width="48" height="48" loading="lazy" /><span><span class="hero-link-name">{rewardName(shard.hero)}</span> <strong class="quantity">×{shard.initialTotal}</strong><small>Chest shards · total</small></span></a>)}</div></th>
       <td>First {rewards.chestTrack.initialChestCount} progress chests<small>Through {rewards.chestTrack.finalChestPoints.toLocaleString("en-US")} points, across Normal and Extremis</small></td>
     </tr>
     <tr data-reward="repeat-chest">
-      <th scope="row"><div class="chest-rewards">{rewards.chestShards.map(shard => <a class="reward-identity ce-hero-link" href={rewardHeroHref(shard.hero)} title={`${shard.hero} Hero Guide`} data-hero-guide-link><img class="reward-portrait" src={portrait(shard.hero)} alt="" width="48" height="48" loading="lazy" /><span><span class="hero-link-name">{shard.hero}</span> <strong class="quantity">×{shard.repeatQuantity}</strong><small>Chest shards · per repeat</small></span></a>)}</div></th>
+      <th scope="row"><div class="chest-rewards">{rewards.chestShards.map(shard => <a class="reward-identity ce-hero-link" href={rewardHeroHref(shard.hero)} title={`${rewardName(shard.hero)} Hero Guide`} data-hero-guide-link><img class="reward-portrait" src={portrait(shard.hero)} alt="" width="48" height="48" loading="lazy" /><span><span class="hero-link-name">{rewardName(shard.hero)}</span> <strong class="quantity">×{shard.repeatQuantity}</strong><small>Chest shards · per repeat</small></span></a>)}</div></th>
       <td>Repeatable final chest<small>Every {rewards.chestTrack.repeatPoints} additional progress points</small></td>
     </tr>
     {rewards.equipment.map(item => <tr data-reward={item.kind}>
@@ -48,8 +49,8 @@ const rewardIcon = (name: string) => {
     </tr>
   </tbody>
 </table>
-<p class="reward-note"><strong>Gold milestone:</strong> Lightning Victory with no characters lost and no borrowed heroes. Shard rows list repeatable drops; one-time shard bonuses are additional. Chest quantities are base rewards.</p>
-{!rewards.source.preview && <p class="source">Source: Tacticus game data {rewards.source.gameVersion} · verified {rewards.source.verifiedAt}.</p>}
+<p class="reward-note">Earn the <strong>gold milestone</strong> with a Lightning Victory, no characters lost and no borrowed heroes. Shard stages show repeatable drops. One-time bonuses are extra. Chest totals show base rewards.</p>
+{!rewards.source.preview && <p class="source">Tacticus game data {rewards.source.gameVersion} · verified {rewards.source.verifiedAt}.</p>}
 <style>
   .shard-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .7rem; margin-bottom: 1.5rem; }
   .shard-card { text-align: center; border: 1px solid #3b3b3b; border-radius: 9px; padding: 1rem .5rem; background: #151515; }
