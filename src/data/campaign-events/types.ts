@@ -107,6 +107,7 @@ export interface EventRewards {
   chestTrack: { initialChestCount: number; finalChestPoints: number; repeatPoints: number };
   equipment: { name: string; stage: string; kind: "relic" | "mythic_equipment"; exclusiveHero: string | null }[];
   finalUpgrade: string;
+  legendaryFarms: { name: string; stage: string; normalStage?: string }[];
 }
 export interface CampaignEventGuide {
   /** Launch previews keep editorial planning separate from clear evidence. */

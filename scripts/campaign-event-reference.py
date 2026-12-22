@@ -11,6 +11,31 @@ read = lambda p: json.loads(p.read_text())
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 
 
+def legendary_farms(tracks, campaigns, upgrades, icons):
+    """Use the repeatable loot roll. Stars and medals can award the same item once."""
+    def drops(track):
+        battles = campaigns[tracks[track]['campaign_id']]['battles']
+        for battle in battles:
+            uid = battle['loot'].get('chanceOf', '').partition('%')[0]
+            if upgrades.get(uid, {}).get('rarity') == 'Legendary':
+                yield uid, battle['battleId'].lstrip('0')
+
+    normal = dict(drops('standard'))
+    farms = []
+    for uid, stage in drops('extremis'):
+        name = upgrades[uid]['name']
+        # Reuse the game sprites already served by the shop where available.
+        paths = [f'/images/{folder}/{uid}.webp' for folder in ('campaign-events/rewards', 'news/skull-harvest/shop')]
+        icon = next((path for path in paths if (SITE / 'public' / path.lstrip('/')).is_file()), None)
+        assert icon, f'Missing Legendary material icon for {name} ({uid})'
+        icons[name] = icon
+        farm = {'name': name, 'stage': stage}
+        if uid in normal:
+            farm['normalStage'] = normal[uid]
+        farms.append(farm)
+    return farms
+
+
 def main():
     pack = LOCAL / 'research/campaign-events'
     analysis = read(pack / 'analysis.json')
@@ -94,6 +119,7 @@ def main():
                            for t in game['finite_chest_shard_totals']],
             'chestTrack': {'initialChestCount': len(finite), 'finalChestPoints': finite[-1]['requiredProgress'], 'repeatPoints': repeat[0]['requiredProgress']},
             'equipment': equipment, 'finalUpgrade': upgrade['name'],
+            'legendaryFarms': legendary_farms(game['tracks'], campaigns, config['upgrades'], icons),
         }
         event['ruleNote'] = 'Eligibility, deployment limits, rarity caps and rewards are verified against production game data 1.45.68.'
         event['rosterNote'] = 'All eligible supports for the playable factions in character build 1.45.68 are listed. Machines of War are excluded.'

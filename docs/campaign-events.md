@@ -2,17 +2,25 @@
 
 **November 13 live-data refresh.** All seven guides now use production **1.44.88**: 231 Extremis stage rules, eligibility, shard farms, chest tracks and equipment rewards were rebuilt from live data. Blood Angels no longer carries preview-configuration warnings. Its Lowest Seen and Safe Bet gaps remain evidence gaps. Maintained investments and every observed clear are preserved. The historical sections below retain their original dates. [Audit and validation](game-data-1.44-live-audit.md).
 
-The hub is `/campaign-event/`; seven static guides live at `/campaign-event/{slug}/`. The hub, Events page, and related CE links use the alphabetical catalog in `src/data/campaign-events/catalog.ts`. CE Guides lives inside Menu, between Campaign Guides and Guild Raid, with AdMech, Blood Angels, Tyranids, and Explore All Guides linking to the hub. The homepage features three standard cards: Blood Angels CE, Tyranids CE, and Explore All CE with the overview graphic. Individual guide cards on the homepage and in More to Explore have a thumbnail, short gold title, and three required-hero portraits. The CE overview has seven direct guide links and a comparison for teams and shard farms.
+The hub is `/campaign-event/`; seven static guides live at `/campaign-event/{slug}/`. The hub, Events page, and related CE links use the alphabetical catalog in `src/data/campaign-events/catalog.ts`. CE Guides lives inside Menu, between Campaign Guides and Guild Raid, with AdMech, Blood Angels, Tyranids, and Explore All Guides linking to the hub. The homepage features three standard cards: Blood Angels CE, Tyranids CE, and Explore All CE with the overview graphic. Individual guide cards on the homepage and in More to Explore have a thumbnail, short gold title, and three required-hero portraits. The CE overview has seven direct guide links and a comparison for required heroes, shard farms and resources.
 
 ## Choosing a path
 
 The hub pairs the complete overview image with seven alphabetical shortcuts. The Events page keeps the original discovery cards. Both use `EventGuideGrid.astro`. The banner shows Tarvakh, as in the overview. Keep the “What if?” note with the artwork. It has no eighth guide.
 
-The directory and both comparison views use the in-game name Armageddon for the Blood Angels path. Keep the existing URL, Blood Angels icon and color, Ork roster and original guide name on the detail page. On the Tyranids path, Blood Angels remains a playable faction. Evidence status belongs with the team targets on each guide.
+The directory and all three comparison views use the in-game name Armageddon for the Blood Angels path. Keep the existing URL, Blood Angels icon and color, Ork roster and original guide name on the detail page. On the Tyranids path, Blood Angels remains a playable faction. Evidence status belongs with the team targets on each guide.
 
-The comparison in PathComparison.astro shows either the playable factions and required trio or repeatable shard stages for five heroes. The farm view links to the rewards section of each guide. The switches are native radio buttons. Each row shows the repeatable E30 Mythic material from finalUpgrade, then one-time Relics in stage order. Select only equipment with kind equal to relic. The detailed guides include chest shards and other Mythic equipment. Use reward-icons.json for both views and keep the item name accessible.
+The three native radio buttons in `PathComparison.astro` keep each lookup separate.
 
-The four illustrations under How Campaign Events work live in public/images/campaign-events/basics. Keep each rule readable independently of its illustration.
+- **Required heroes** opens first. Each row lists playable factions and the required trio and links to its guide.
+- **Shard farms** compares the regular and Mythic stages for each of five heroes. Below the fifth farm, a light divider separates the Chest rewards row. Show each recipient from `chestShards` with the same portrait and name as the farm list. Rows link to `#rewards` on the corresponding guide, which gives the quantities.
+- **Resources** lists repeatable Mythic and Legendary materials, then the one-time Relics. Show each icon with its name and stage. Gold frames mark Legendary materials. Orange frames mark Mythic materials and Relics. Resource rows also link to `#rewards`. The hub provides the Legendary locations directly.
+
+The production 1.45.68 records include three Legendary farms on each path. E13B and E25B can share materials across paths. Each E23 material also drops on Normal 29. The E30 material comes from `finalUpgrade`. Only equipment with `kind` equal to `relic` belongs in the final group. Keep chest quantities and other Mythic equipment on the detailed guides.
+
+When refreshing, `scripts/campaign-event-reference.py` reads `loot.chanceOf` on both tracks, checks the upgrade rarity, and joins matching materials by game ID. It saves `legendaryFarms` and maps the original sprites through `reward-icons.json`. Reuse existing game artwork. For a missing Legendary material, provide its matching WebP under `public/images/campaign-events/rewards/<upgrade ID>.webp`. Verify the import with the Campaign Events checks. A stage cap, star or medal alone cannot establish a farm.
+
+The four illustrations under How Campaign Events work live in public/images/campaign-events/basics. They share the Required heroes portrait size at each breakpoint. Keep each rule readable independently of its illustration.
 
 Keep `#overview`, `#guides` and `#basics`, the PNG revision, and the existing analytics titles. The cover uses “Campaign Event Guides” and the preview and direct link use “Campaign Event Overview”. Color tokens live in `src/styles/campaign-event-theme.css`. Check the hub at phone, tablet and desktop widths with and without the returning visitor reminder.
 

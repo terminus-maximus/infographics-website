@@ -22,7 +22,7 @@ const art = heroArt('worldExecutions');
   <main class="tm-guide ce-hub">
     <GuideOpening title="Campaign Events" kicker="Seven paths" prefix="Tacticus"
       scene="worlds/horizon" figure={art.figure} framing={art.framing + ';--art-mobile-left:79%'}
-      summary="Check who you need and whose shards you can farm."
+      summary="Compare required heroes, shard farms and rewards across all seven paths."
       cta="Compare paths" target="#guides" artwork={overview} artworkTitle="Campaign Event Guides" />
 
     <div class="tm-wrap tm-manual ce-page">
@@ -54,22 +54,22 @@ const art = heroArt('worldExecutions');
           <h2 id="basics-heading">How Campaign Events work</h2>
           <div class="event-rules">
             <article>
-              <img src="/images/campaign-events/basics/path-lock.webp" alt="" width="96" height="96" loading="lazy" />
+              <img src="/images/campaign-events/basics/path-lock.webp" alt="" width="48" height="48" loading="lazy" />
               <h3>One path per event</h3>
               <p>Your path is locked for the rest of the <strong>14-day event</strong>. Progress carries over when events return, usually every five weeks.</p>
             </article>
             <article>
-              <img src="/images/campaign-events/basics/borrow-hero.webp" alt="" width="96" height="96" loading="lazy" />
+              <img src="/images/campaign-events/basics/borrow-hero.webp" alt="" width="48" height="48" loading="lazy" />
               <h3>Borrow heroes on Normal</h3>
               <p>On Normal, you can borrow any of the three required heroes at the <strong>stage’s rarity cap</strong>.</p>
             </article>
             <article>
-              <img src="/images/campaign-events/basics/own-trio.webp" alt="" width="96" height="96" loading="lazy" />
+              <img src="/images/campaign-events/basics/own-trio.webp" alt="" width="48" height="48" loading="lazy" />
               <h3>Bring your own trio</h3>
               <p>Finish Normal and own <strong>all three required heroes</strong> to enter Extremis. Some stages only let you field those three.</p>
             </article>
             <article>
-              <img src="/images/campaign-events/basics/three-medals.webp" alt="" width="96" height="96" loading="lazy" />
+              <img src="/images/campaign-events/basics/three-medals.webp" alt="" width="48" height="48" loading="lazy" />
               <h3>Aim for three medals</h3>
               <p>Keep everyone alive on <strong>E30</strong>, the final battle. If you’re stuck, check your supports, gear and abilities before ranking up your trio.</p>
             </article>
@@ -122,7 +122,7 @@ const art = heroArt('worldExecutions');
       }
       schedule();
     });
-    document.querySelectorAll('.tm-cover a, .hub-content :is(a:not(.path-row),label,svg,time,h3,.path-factions > span,.reward-group > span,.hub-trio > span,.farm-label span,.path-farm > span,.path-farm img,.event-rules img,.event-rules p)')
+    document.querySelectorAll('.tm-cover a, .hub-content :is(a:not(.path-row),label,svg,time,h3,.path-factions > span,.reward-group .path-label,.reward-slot img,.reward-name,.reward-stages,.hub-trio > span,.farm-label span,.path-farm > span,.path-farm img,.chest-label,.chest-hero,.event-rules img,.event-rules p)')
       .forEach(el => watch.observe(el));
     addEventListener('scroll',schedule,{passive:true});
     addEventListener('resize',() => {

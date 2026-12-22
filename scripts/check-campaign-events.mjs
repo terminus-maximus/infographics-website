@@ -27,6 +27,19 @@ const requiredByEvent = {
 };
 assert.deepEqual(validateCampaignEvents(data), [], 'Public guide content must satisfy the evidence contract');
 assert.equal(data.snapshot.characterBuild, canonical.characterBuild, 'Roster must identify its canonical character build');
+// Repeatable Legendary materials on the current seven paths. Gold medals award separate equipment.
+for (const { slug, rewards } of data.events) {
+  assert.deepEqual(rewards.legendaryFarms.map(item => [item.stage, item.normalStage]),
+    [['13B', undefined], ['23', '29'], ['25B', undefined]], slug + ' Legendary farming stages');
+  assert.equal(new Set(rewards.legendaryFarms.map(item => item.name)).size, 3);
+  for (const { name } of rewards.legendaryFarms) {
+    assert.ok(rewardIcons[name] && existsSync(resolve(root, 'public' + rewardIcons[name])), slug + ' icon for ' + name);
+  }
+}
+assert.deepEqual(data.events.filter(g => g.rewards.legendaryFarms.some(i =>
+  i.stage === '25B' && i.name === 'Archeotech Bionics')).map(g => g.slug).sort(), ['admech', 'death-guard']);
+assert.equal(data.events.find(g => g.slug === 'tyranids').rewards.legendaryFarms.find(i => i.stage === '23').name,
+  'Synaptic Augmentation');
 // Hash editorial content only: approval state and later artwork metadata do not alter copy.
 assert.equal(data.snapshot.contentHash, contentDigest(data), 'Content hash covers the assembled CSV and guide data');
 const researchBuilds = data.events.flatMap(event => event.research.builds);
@@ -375,33 +388,64 @@ if (process.argv.includes('--built')) {
   const shortcuts = [...hub.matchAll(/<a\b[^>]*class="guide-shortcut"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
   assert.deepEqual(shortcuts.map(m => m[1]), paths, 'All seven hub shortcuts in catalog order');
   const comparison = [...hub.matchAll(/<a\b[^>]*class="path-line path-row"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
-  assert.deepEqual(comparison.map(m => m[1]), [...paths, ...paths.map(path => path + '#rewards')]);
+  const rewardPaths = paths.map(path => path + '#rewards');
+  assert.deepEqual(comparison.map(m => m[1]), [...paths, ...rewardPaths, ...rewardPaths]);
+  assert.deepEqual([...hub.matchAll(/name="path-view" value="([^"]+)"[^>]*>([^<]*)<\/label>/g)].map(m => m.slice(1)),
+    [['teams', 'Required heroes'], ['farms', 'Shard farms'], ['resources', 'Resources']]);
+  assert.deepEqual([...hub.matchAll(/class="path-list" data-view="([^"]+)"/g)].map(m => m[1]), ['teams', 'farms', 'resources']);
   for (const [i, guide] of alphabetical.entries()) {
     const team = comparison[i][2];
     const farms = comparison[i + paths.length][2].replaceAll('&#39;', "'");
+    const resources = comparison[i + 2 * paths.length][2].replaceAll('&#39;', "'");
     const names = guide.requiredHeroIds.map(id => data.characters[id].name);
     for (const name of [...names, ...guide.playableFactions]) assert.ok(team.includes(name), guide.slug + ' team ' + name);
     const pathName = guide.slug === 'blood-angels' ? 'Armageddon' : guide.displayTitle;
     assert.equal(shortcuts[i][2].match(/<strong\b[^>]*>([^<]+)<\/strong>/)?.[1], pathName, guide.slug + ' shortcut');
-    const expectedDrops = [
-      [guide.rewards.finalUpgrade, '30'],
-      ...guide.rewards.equipment.filter(item => item.kind === 'relic').map(item => [item.name, item.stage]),
-    ];
-    for (const row of [team, farms]) {
+    for (const row of [team, farms, resources]) {
       assert.ok(row.includes('<h3>' + pathName + '</h3>'), guide.slug + ' path name');
       if (guide.slug === 'blood-angels') assert.ok(row.includes('/images/faction-game/BloodAngels.webp'));
-      assert.ok(row.includes('Mythic material') && row.includes('1-time Relics'), guide.slug + ' drop groups');
-      const slots = [...row.matchAll(/<span class="reward-slot"[^>]*>\s*<img src="([^"]+)" alt="([^"]+)"[^>]*>\s*<span>E([^<]+)<\/span>/g)];
-      assert.deepEqual(slots.map(m => m.slice(1)), expectedDrops.map(([name, stage]) => [rewardIcons[name], name, stage]),
-        guide.slug + ' E30 material followed by one-time relics');
     }
-    const shardCells = farms.split('class="path-farm"').slice(1);
+    assert.doesNotMatch(team + farms, /path-rewards|reward-slot|1-time Relics|Legendary materials|Mythic material/);
+    assert.doesNotMatch(resources, /class="(?:path-farms|hub-trio)"/);
+    const expected = [
+      ['material', 'Mythic material', [{ name: guide.rewards.finalUpgrade, stage: '30' }]],
+      ['legendary', 'Legendary materials', guide.rewards.legendaryFarms],
+      ['relic', '1-time Relics', guide.rewards.equipment.filter(item => item.kind === 'relic')],
+    ];
+    const groups = resources.split('class="reward-group"').slice(1);
+    assert.equal(groups.length, expected.length);
+    for (const [index, [key, label, items]] of expected.entries()) {
+      const group = groups[index];
+      assert.ok(group.includes('data-reward="' + key + '"') && group.includes('>' + label + '</span>'));
+      const slots = group.split('class="reward-slot"').slice(1);
+      assert.equal(slots.length, items.length, guide.slug + ' ' + label);
+      for (const [j, { name, stage, normalStage }] of items.entries()) {
+        assert.ok(slots[j].includes('src="' + rewardIcons[name] + '"') && slots[j].includes('>' + name + '</span>'), name);
+        assert.equal(slots[j].match(/<b>E([^<]+)<\/b>/)?.[1], stage, name);
+        assert.equal(slots[j].match(/<span>Normal (\d+)<\/span>/)?.[1], normalStage, name);
+        assert.ok(existsSync(resolve(root, outDir, '.' + rewardIcons[name])), name + ' built image');
+      }
+    }
+    assert.doesNotMatch(team + resources, /class="path-chests"|Chest rewards/);
+    const chestParts = farms.split('class="path-chests"');
+    assert.equal(chestParts.length, 2, guide.slug + ' has one Chest rewards row');
+    const [farmList, chestRow] = chestParts;
+    assert.match(chestRow, /class="chest-label">Chest rewards<\/span>/);
+    assert.doesNotMatch(chestRow, /class="path-farm"|class="farm-stage"/);
+    const shardCells = farmList.split('class="path-farm"').slice(1);
     assert.equal(shardCells.length, guide.rewards.shardFarms.length);
     for (const [index, farm] of guide.rewards.shardFarms.entries()) {
       const cell = shardCells[index];
       assert.ok(cell.includes(farm.hero), guide.slug + ' farm ' + farm.hero);
       assert.deepEqual([...cell.matchAll(/<\/span>E(\d+B?)<\/span>/g)].map(m => m[1]),
         [farm.regularStage, farm.mythicStage], guide.slug + ' regular and Mythic stages for ' + farm.hero);
+    }
+    const recipients = [...chestRow.matchAll(/class="chest-hero">\s*<img src="([^"]+)"[^>]*>\s*<span>([^<]+)<\/span>/g)];
+    assert.deepEqual(recipients.map(m => m[2]), guide.rewards.chestShards.map(item => item.hero),
+      guide.slug + ' chest recipients in game order');
+    for (const [, portrait, name] of recipients) {
+      const farm = shardCells.find(cell => cell.includes('>' + name + '</span>'));
+      assert.ok(farm?.includes('src="' + portrait + '"'), guide.slug + ' chest portrait for ' + name);
     }
   }
   const menu = hub.match(/id="ce-guides-menu"[^>]*>([\s\S]*?)<\/div>/)?.[1] || '';
