@@ -1,13 +1,21 @@
 ---
 import { thumbnailUrl } from '../../lib/imageMetadata';
 import { campaignEventCatalog, factionIcons } from '../../data/campaign-events/catalog';
-import { campaignEvents, eventCharacters } from '../../lib/campaign-events';
-interface Props { exclude?: string; }
-const { exclude } = Astro.props;
+import { campaignEvents, eventCharacters, guideHref, hubPathName } from '../../lib/campaign-events';
+interface Props { exclude?: string; directory?: boolean }
+const { exclude, directory = false } = Astro.props;
 ---
-<div class="event-grid">
+<div class={directory ? "hub-links" : "event-grid"}>
   {campaignEventCatalog.filter(event => event.slug !== exclude).map(event => {
     const guide = campaignEvents.find(guide => guide.slug === event.slug)!;
+    if (directory) return <a class="guide-shortcut" href={guideHref(guide)} data-faction={guide.enemyFaction}>
+      <img class="path-icon" src={'/images/faction-game/' + event.icon + '.webp'} alt="" width="38" height="38" />
+      <strong>{hubPathName(guide)}</strong>
+      <span class="preview-trio" aria-hidden="true">
+        {guide.requiredHeroIds.map(id => <img src={eventCharacters[id].portrait} alt="" width="36" height="36" loading="lazy" />)}
+      </span>
+      <span class="guide-open" aria-hidden="true">→</span>
+    </a>;
     return <a class="event-card" href={`/campaign-event/${event.slug}/`}>
       <img class="preview" src={thumbnailUrl(`/images/thumbnails/ce-${event.slug}-thumb.png`)} alt={`${event.name} Campaign Event infographic preview`} width="400" height="225" loading="lazy" />
       <div class="card-body"><h3><img src={`/images/faction-clear/${event.icon}.webp`} alt="" width="34" height="34" loading="lazy" />{event.name}<span aria-hidden="true">↗</span></h3>

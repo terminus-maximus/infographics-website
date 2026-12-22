@@ -12,6 +12,8 @@ export const campaignEvents = [...campaignEventData.events].sort((a, b) => a.dis
 export const eventCharacters = campaignEventData.characters;
 export const eventSnapshot = campaignEventData.snapshot;
 export const guideHref = (guide: CampaignEventGuide) => `/campaign-event/${guide.slug}/`;
+// Only the landing page uses the in-game path name. The faction and route are unchanged.
+export const hubPathName = (guide: CampaignEventGuide) => guide.slug === 'blood-angels' ? 'Armageddon' : guide.displayTitle;
 export const qualifiesForThreeMedal = (observation: ClearObservation, requiredHeroIds: string[]) =>
   qualifiesForThreshold(observation, requiredHeroIds);
 export { qualifiesForThreshold };

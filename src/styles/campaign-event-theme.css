@@ -1,0 +1,41 @@
+/* Campaign Event hub and Extremis guides. Color always accompanies a name, portrait or badge. */
+.extremis {
+  container: event / inline-size;
+  --gold: #ffda83;
+  --edge: #3b3933;
+  --copy: #d8d6d0;
+  --muted: #bdbbb6;
+  line-height: 1.55;
+}
+.extremis [data-faction="Death Guard"] { --ink: #c4de87; --wash: #202a1b; }
+.extremis [data-faction="World Eaters"] { --ink: #ff9987; --wash: #351c1b; }
+.extremis [data-faction="Adeptus Mechanicus"] { --ink: #b9d9e8; --wash: #16232c; }
+.extremis [data-faction="Orks"] { --ink: #c3e86e; --wash: #222d13; }
+.extremis [data-faction="Blood Angels"] { --ink: #ff8c9a; --wash: #35171f; }
+.extremis [data-faction="Necrons"] { --ink: #c0f97c; --wash: #172d1b; }
+.extremis [data-faction="Dark Angels"] { --ink: #84debb; --wash: #102c25; }
+.extremis [data-faction="Adepta Sororitas"] { --ink: #ffc2cb; --wash: #351f28; }
+.extremis [data-faction="Black Templars"] { --ink: #e8e3cf; --wash: #292923; }
+.extremis [data-faction="Black Legion"] { --ink: #edba7f; --wash: #352517; }
+.extremis [data-faction="Genestealer Cults"] { --ink: #c7b4ff; --wash: #282037; }
+.extremis [data-faction="Tyranids"] { --ink: #ff87d4; --wash: #351b33; }
+.extremis [data-faction="T'au Empire"] { --ink: #80e3ef; --wash: #102c34; }
+.extremis [data-faction="Ultramarines"] { --ink: #8ec5ff; --wash: #142943; }
+.extremis :is(h2,h3,p,figure) { margin: 0; }
+.extremis :is(h2,h3) { line-height: 1.25; text-wrap: balance; }
+.extremis h3 { font-size: 1.17rem; }
+.extremis p { color: var(--copy); }
+.extremis a { color: var(--gold); text-underline-offset: .22em; }
+.extremis :is(a,summary):focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.extremis > section { margin: clamp(2.1rem, 4vw, 3.6rem) 0; }
+.extremis > section > h2 + p { margin: .55rem 0 1.25rem; }
+.extremis > section:not(.team) > h2 {
+  display: flex; align-items: center; gap: 1rem; color: var(--gold);
+}
+.extremis > section:not(.team) > h2::after {
+  content: ''; flex: 1; height: 1px; background: linear-gradient(90deg,#735d2d,transparent);
+}
+.extremis :is(.event-path,.event-path div,.event-path span,.event-return,figcaption) {
+  display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; align-items: center;
+}
+.extremis :is(.event-path, .event-return,figcaption) { justify-content: space-between; }

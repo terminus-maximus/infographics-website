@@ -1,0 +1,106 @@
+---
+import { campaignEventCatalog, factionIcons } from '../../data/campaign-events/catalog';
+import { campaignEvents, eventCharacters, guideHref, hubPathName } from '../../lib/campaign-events';
+import rewardIcons from '../../data/campaign-events/reward-icons.json';
+import { heroes } from '../../lib/heroes.mjs';
+import roundPortraits from '../../lib/hero-round-portraits.mjs';
+import Arrow from '../art/Arrow.astro';
+
+const profiles = new Map(heroes.map(hero => [hero.name, hero]));
+const portraits: Record<string, { src: string }> = roundPortraits;
+function shardHero(name: string) {
+  const hero = profiles.get(name);
+  if (!hero || !portraits[hero.unit_id]) throw new Error('Missing shard hero ' + name);
+  return { name: hero.unit_id === 'deathRotbone' ? hero.full_name : name, src: portraits[hero.unit_id].src };
+}
+function drop(name: string, stage: string) {
+  const src = (rewardIcons as Record<string, string>)[name];
+  if (!src) throw new Error('Missing Campaign Event reward icon for ' + name);
+  return { name, stage, src };
+}
+const rows = campaignEvents.map(guide => ({
+  guide, icon: '/images/faction-game/' + campaignEventCatalog.find(event => event.slug === guide.slug)!.icon + '.webp',
+  trio: guide.requiredHeroIds.map(id => eventCharacters[id]),
+  farms: guide.rewards.shardFarms.map(farm => ({...farm, ...shardHero(farm.hero)})),
+  material: drop(guide.rewards.finalUpgrade, '30'),
+  relics: guide.rewards.equipment.filter(item => item.kind === 'relic').map(item => drop(item.name, item.stage)),
+}));
+---
+<section id="guides" class="hub-compare" aria-labelledby="guides-heading">
+  <header>
+    <h2 id="guides-heading">Compare paths</h2>
+    <fieldset>
+      <legend class="hub-sr">What would you like to compare?</legend>
+      <label><input class="hub-sr" type="radio" name="path-view" value="teams" checked />Required heroes</label>
+      <label><input class="hub-sr" type="radio" name="path-view" value="farms" />Shard farms</label>
+    </fieldset>
+  </header>
+  {(['teams', 'farms'] as const).map(view => (
+    <div class="path-list" data-view={view}>
+      {view === 'teams' ? <p>You can borrow heroes on Normal. For Extremis, you need all three in your roster.</p> : <p class="farm-key"><span>Farm <b>regular shards</b> at the first stage and <b>Mythic shards</b> at the second.</span> Select a path for all rewards.</p>}
+      <div class="path-line path-head" aria-hidden="true">
+        <span>Path</span>
+        {view === 'teams' ? <><span>Play as</span><span>Required trio</span></> : <span>Shard farms</span>}
+        <div class="path-rewards"><span>Mythic material</span><span>1-time Relics</span></div>
+      </div>
+      {rows.map(({ guide, icon, trio, farms, material, relics }) => (
+        <a class="path-line path-row" data-faction={guide.enemyFaction} data-event={guide.slug}
+          href={guideHref(guide) + (view === 'farms' ? '#rewards' : '')}>
+          <div class="path-name">
+            <img class="path-icon" src={icon} alt="" width="46" height="46" loading="lazy" />
+            <h3>{hubPathName(guide)}</h3>
+          </div>
+          {view === 'teams' ? (
+            <>
+              <div class="path-factions">
+                <span class="path-label">Play as</span>
+                {guide.playableFactions.map(faction => (
+                  <span data-faction={faction}>
+                    <img src={'/images/faction-game/' + factionIcons[faction] + '.webp'} alt="" width="29" height="29" loading="lazy" />
+                    {faction}
+                  </span>
+                ))}
+              </div>
+              <div class="hub-trio">
+                <span class="path-label">Required trio</span>
+                {trio.map(hero => (
+                  <span><img src={hero.portrait} alt="" width="56" height="56" loading="lazy" />{hero.name}</span>
+                ))}
+              </div>
+            </>
+          ) : (
+            <div class="path-farms">
+              <div class="farm-label" aria-hidden="true"><span>Shard farm</span><span>Regular</span><span>Mythic</span></div>
+              {farms.map(farm => (
+                <div class="path-farm">
+                  <img src={farm.src} alt="" width="46" height="46" loading="lazy" />
+                  <span>{farm.name}</span>
+                  <span class="farm-stage"><span class="hub-sr">Regular </span>E{farm.regularStage}</span>
+                  <span class="farm-stage"><span class="hub-sr">Mythic </span>E{farm.mythicStage}</span>
+                </div>
+              ))}
+            </div>
+          )}
+          <div class="path-rewards">
+            {[
+              { key: 'material', label: 'Mythic material', items: [material] },
+              { key: 'relic', label: '1-time Relics', items: relics },
+            ].map(group => (
+              <div class="reward-group" data-reward={group.key}>
+                <span class="path-label">{group.label}</span>
+                {group.items.map(item => (
+                  <span class="reward-slot" title={item.name + ' · E' + item.stage}>
+                    <img src={item.src} alt={item.name} width="48" height="48" loading="lazy" />
+                    <span>E{item.stage}</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+          <Arrow />
+        </a>
+      ))}
+    </div>
+  ))}
+  <p class="reward-key">You can farm <strong>Mythic materials</strong> on E30. To earn a <strong>Relic</strong>, get a Lightning Victory on its stage with no losses and no borrowed heroes.</p>
+</section>

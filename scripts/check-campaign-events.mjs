@@ -9,6 +9,8 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const read = (path) => readFileSync(resolve(root, path), 'utf8');
 const base = JSON.parse(read('src/data/campaign-events/guides.json'));
 const csv = read('src/data/campaign-events/required-heroes.csv');
+const rewardIcons = JSON.parse(read('src/data/campaign-events/reward-icons.json'));
+const ruleIcons = ['path-lock', 'borrow-hero', 'own-trio', 'three-medals'].map(key => '/images/campaign-events/basics/' + key + '.webp');
 const data = assembleCampaignEvents(base, csv);
 const infographicRevisions = JSON.parse(read('src/data/infographicRevisions.json'));
 const canonical = JSON.parse(read('src/data/lre/fabius.json'));
@@ -221,6 +223,7 @@ for (const guide of data.events) {
     assert.ok(guide.infographic.width > 0 && guide.infographic.height > 0, 'Infographic dimensions required');
   }
 }
+for (const path of ruleIcons) asset(path);
 asset('/images/campaign-event.png');
 asset('/images/web/campaign-event.webp');
 
@@ -364,6 +367,43 @@ if (process.argv.includes('--built')) {
   const built = path => read(resolve(root, outDir, path));
   const hub = built('campaign-event/index.html');
   const alphabetical = [...data.events].sort((a, b) => a.displayTitle.localeCompare(b.displayTitle, 'en'));
+  const paths = alphabetical.map(guide => '/campaign-event/' + guide.slug + '/');
+  for (const id of ['overview', 'guides', 'basics']) assert.ok(hub.includes('id="' + id + '"'), 'Hub anchor ' + id);
+  const basics = hub.match(/<section id="basics"[^>]*>([\s\S]+?)<\/section>/)?.[1] || '';
+  assert.deepEqual([...basics.matchAll(/<img src="([^"]+)"/g)].map(m => m[1]), ruleIcons);
+  assert.ok(!hub.includes('Provisional E30 targets') && !hub.includes('Chest shards'), 'Keep guide-specific details off the hub');
+  const shortcuts = [...hub.matchAll(/<a\b[^>]*class="guide-shortcut"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+  assert.deepEqual(shortcuts.map(m => m[1]), paths, 'All seven hub shortcuts in catalog order');
+  const comparison = [...hub.matchAll(/<a\b[^>]*class="path-line path-row"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+  assert.deepEqual(comparison.map(m => m[1]), [...paths, ...paths.map(path => path + '#rewards')]);
+  for (const [i, guide] of alphabetical.entries()) {
+    const team = comparison[i][2];
+    const farms = comparison[i + paths.length][2].replaceAll('&#39;', "'");
+    const names = guide.requiredHeroIds.map(id => data.characters[id].name);
+    for (const name of [...names, ...guide.playableFactions]) assert.ok(team.includes(name), guide.slug + ' team ' + name);
+    const pathName = guide.slug === 'blood-angels' ? 'Armageddon' : guide.displayTitle;
+    assert.equal(shortcuts[i][2].match(/<strong\b[^>]*>([^<]+)<\/strong>/)?.[1], pathName, guide.slug + ' shortcut');
+    const expectedDrops = [
+      [guide.rewards.finalUpgrade, '30'],
+      ...guide.rewards.equipment.filter(item => item.kind === 'relic').map(item => [item.name, item.stage]),
+    ];
+    for (const row of [team, farms]) {
+      assert.ok(row.includes('<h3>' + pathName + '</h3>'), guide.slug + ' path name');
+      if (guide.slug === 'blood-angels') assert.ok(row.includes('/images/faction-game/BloodAngels.webp'));
+      assert.ok(row.includes('Mythic material') && row.includes('1-time Relics'), guide.slug + ' drop groups');
+      const slots = [...row.matchAll(/<span class="reward-slot"[^>]*>\s*<img src="([^"]+)" alt="([^"]+)"[^>]*>\s*<span>E([^<]+)<\/span>/g)];
+      assert.deepEqual(slots.map(m => m.slice(1)), expectedDrops.map(([name, stage]) => [rewardIcons[name], name, stage]),
+        guide.slug + ' E30 material followed by one-time relics');
+    }
+    const shardCells = farms.split('class="path-farm"').slice(1);
+    assert.equal(shardCells.length, guide.rewards.shardFarms.length);
+    for (const [index, farm] of guide.rewards.shardFarms.entries()) {
+      const cell = shardCells[index];
+      assert.ok(cell.includes(farm.hero), guide.slug + ' farm ' + farm.hero);
+      assert.deepEqual([...cell.matchAll(/<\/span>E(\d+B?)<\/span>/g)].map(m => m[1]),
+        [farm.regularStage, farm.mythicStage], guide.slug + ' regular and Mythic stages for ' + farm.hero);
+    }
+  }
   const menu = hub.match(/id="ce-guides-menu"[^>]*>([\s\S]*?)<\/div>/)?.[1] || '';
   const menuLinks = [...menu.matchAll(/<a[^>]+href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((match) => [match[1], match[2].trim()]);
   assert.deepEqual(menuLinks, [

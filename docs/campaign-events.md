@@ -2,7 +2,19 @@
 
 **November 13 live-data refresh.** All seven guides now use production **1.44.88**: 231 Extremis stage rules, eligibility, shard farms, chest tracks and equipment rewards were rebuilt from live data. Blood Angels no longer carries preview-configuration warnings. Its Lowest Seen and Safe Bet gaps remain evidence gaps. Maintained investments and every observed clear are preserved. The historical sections below retain their original dates. [Audit and validation](game-data-1.44-live-audit.md).
 
-The hub is `/campaign-event/`; seven static guides live at `/campaign-event/{slug}/`. The hub, Events page, and related CE links use the alphabetical catalog in `src/data/campaign-events/catalog.ts`. CE Guides lives inside Menu, between Campaign Guides and Guild Raid, with AdMech, Blood Angels, Tyranids, and Explore All Guides linking to the hub. The homepage features three standard cards: Blood Angels CE, Tyranids CE, and Explore All CE with the overview graphic. Individual guide cards on the homepage and in More to Explore have a thumbnail, short gold title, and three required-hero portraits. The CE overview keeps all seven expanded cards.
+The hub is `/campaign-event/`; seven static guides live at `/campaign-event/{slug}/`. The hub, Events page, and related CE links use the alphabetical catalog in `src/data/campaign-events/catalog.ts`. CE Guides lives inside Menu, between Campaign Guides and Guild Raid, with AdMech, Blood Angels, Tyranids, and Explore All Guides linking to the hub. The homepage features three standard cards: Blood Angels CE, Tyranids CE, and Explore All CE with the overview graphic. Individual guide cards on the homepage and in More to Explore have a thumbnail, short gold title, and three required-hero portraits. The CE overview has seven direct guide links and a comparison for teams and shard farms.
+
+## Choosing a path
+
+The hub pairs the complete overview image with seven alphabetical shortcuts. The Events page keeps the original discovery cards. Both use `EventGuideGrid.astro`. The banner shows Tarvakh, as in the overview. Keep the “What if?” note with the artwork. It has no eighth guide.
+
+The directory and both comparison views use the in-game name Armageddon for the Blood Angels path. Keep the existing URL, Blood Angels icon and color, Ork roster and original guide name on the detail page. On the Tyranids path, Blood Angels remains a playable faction. Evidence status belongs with the team targets on each guide.
+
+The comparison in PathComparison.astro shows either the playable factions and required trio or repeatable shard stages for five heroes. The farm view links to the rewards section of each guide. The switches are native radio buttons. Each row shows the repeatable E30 Mythic material from finalUpgrade, then one-time Relics in stage order. Select only equipment with kind equal to relic. The detailed guides include chest shards and other Mythic equipment. Use reward-icons.json for both views and keep the item name accessible.
+
+The four illustrations under How Campaign Events work live in public/images/campaign-events/basics. Keep each rule readable independently of its illustration.
+
+Keep `#overview`, `#guides` and `#basics`, the PNG revision, and the existing analytics titles. The cover uses “Campaign Event Guides” and the preview and direct link use “Campaign Event Overview”. Color tokens live in `src/styles/campaign-event-theme.css`. Check the hub at phone, tablet and desktop widths with and without the returning visitor reminder.
 
 ## Grotmas refresh
 
@@ -17,7 +29,7 @@ The seven routes use one `CampaignEventGuide.astro` and the existing `[slug].ast
 | Battles | Earlier replays separated from tips and E30 | Tips followed by all recordings in stage order. Return to the team for E30 and expand earlier builds in place |
 | Rewards | Common gold treatment | Use the event’s reward faction for the farm link, reward heading and shard cards. Keep playable colors on the roster |
 
-`src/data/campaign-events/extremis.ts` owns the cover selection, short opening advice, featured shard hero and support context. Check each portrait against the action it illustrates. The reward shortcut reads its stages and chest quantities from the assembled guide. `src/styles/extremis.css` keys colors by exact faction name. Extend the colors together with any new faction, keeping names and emblems visible.
+`src/data/campaign-events/extremis.ts` owns the cover selection, short opening advice, featured shard hero and support context. Check each portrait against the action it illustrates. The reward shortcut reads its stages and chest quantities from the assembled guide. `src/styles/campaign-event-theme.css` keys colors by exact faction name. Extend the colors together with any new faction, keeping names and emblems visible.
 
 | Event | Final opponent | Playable factions |
 | --- | --- | --- |
@@ -39,7 +51,7 @@ Blood Angels keeps its provisional Safe Bet, empty Lowest Seen cells and unranke
 - `presentation.ts` contains concise player-facing team summaries and Battle Tips. Each summary beneath the investment table draws only on tips that apply to the five Lowest Seen heroes; keep alternate-team tactics in their own context. Update it when a support pair or strategy changes. Numerical tables come from the CSV, not this prose.
 - Artwork uses `public/images/ce-{slug}.png`, `public/images/web/ce-{slug}.webp`, and `public/images/thumbnails/ce-{slug}-thumb.png`.
 - The hub and individual guides follow the existing guide-page preview standard: centered WebP images with `width: 100%`, `max-width: 700px`, and automatic height. This matches the 700-pixel-wide preview assets, avoids desktop upscaling, and lets previews shrink on mobile. Clicking the image or full-size link opens the original PNG.
-- The hub uses `/images/faction-clear/{factionId}.webp`. Individual guide emblems use `/images/faction-game/{factionId}.webp`. This shared library contains all 23 factions, converted losslessly from `Tacticus/Infographics/Icons/Faction Clear` with original dimensions and transparency. The current Campaign Event pages use 13 of these icons. The matching Game-style library is `/images/faction-game/`, using the same faction IDs; see `docs/hero-guides.md` for source and conversion details. Character, ability, and rank icons reuse the website’s existing assets.
+- The hub and individual guide emblems use `/images/faction-game/{factionId}.webp`. This shared library contains all 23 factions, converted losslessly from `Tacticus/Infographics/Icons/Faction Clear` with original dimensions and transparency. The current Campaign Event pages use 13 of these icons. The matching Game-style library is `/images/faction-game/`, using the same faction IDs; see `docs/hero-guides.md` for source and conversion details. Character, ability, and rank icons reuse the website’s existing assets.
 - Reward equipment and upgrade icons in `public/images/campaign-events/rewards/` are original assets copied from `LocalDatabase/research/campaign-events/assets/`. `reward-icons.json` maps the localized reward names using that project's `analysis.json` and `assets.json` (game version 1.43.130). Chest rewards reuse character portraits.
 - `snapshot.updatedAt` in `guides.json` is the content revision shown on the guides. The overview retains its PNG revision date through the existing site component.
 - When new evidence replaces a headline team, retain the old build in `research.e30Teams` and `research.builds`, and list its ID in `research.previousLowestSeenRecordIds`. It renders first under Other E30 builds with a Previous Lowest Seen label. Set the guide’s `evidenceUpdatedAt` to the date of the team change. The caption links to the team while the artwork keeps its own revision date.
