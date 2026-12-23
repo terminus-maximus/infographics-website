@@ -1,15 +1,24 @@
 ---
+import { publicationGraphic } from '../../lib/heroes.mjs';
 import ModeLabel from './ModeLabel.astro';
 import ScoringFlow from './ScoringFlow.astro';
 import TopHeroesPromo from './TopHeroesPromo.astro';
 ---
 <section class="hero-section scoring-section" id="scoring" aria-labelledby="scoring-heading">
-  <p class="eyebrow">The methodology</p>
-  <h2 id="scoring-heading">How scoring works</h2>
+  <header>
+    <h2 id="scoring-heading">How scoring works</h2>
+    <a href="#roster-heading">↑ Back to Hero directory</a>
+  </header>
+  <p class="scoring-summary">
+    <strong>Overall</strong> is the average of <a href="#raid-details">Raid</a>, <a href="#war-details">War</a>, <a href="#horde-details">Horde</a> and <a href="#popularity-details">Popularity</a>.
+    A hero required in a Campaign or Campaign Event gets <strong>+0.25</strong> once, up to a total of 10.
+    If any score is missing, Overall stays <strong>Pending</strong>.
+  </p>
+  {publicationGraphic && <a class="ranking-jump" href="#monthly-rankings">See the monthly Top 10 infographic ↓</a>}
   <ScoringFlow />
   <TopHeroesPromo />
   <div class="methodology-content">
-    <h3><ModeLabel mode="raid" label="Guild Raid Details" /></h3>
+    <h3 id="raid-details"><ModeLabel mode="raid" label="Guild Raid Details" /></h3>
     <p>Ratings use a hero’s distinct boss matchups in the <a href="/guild-raid/boss-meta/">Boss Meta Guide</a>, supported by evidence in the <a href="/replay-library/">Replay Library</a>.</p>
     <div class="methodology-formula">
       <p><strong>Raid = coverage score + breadth bonus</strong></p>
@@ -20,7 +29,7 @@ import TopHeroesPromo from './TopHeroesPromo.astro';
     </div>
     <p>Count each boss once across Meta and Alternate teams, with Meta taking precedence. Heroes outside the selected teams retain their assessed raid and prime value. These are editorial bands; team results do not isolate individual damage.</p>
 
-    <h3><ModeLabel mode="war" label="Guild War Details" /></h3>
+    <h3 id="war-details"><ModeLabel mode="war" label="Guild War Details" /></h3>
     <p>Meds Up attack wins and defensive holds across five seasons, with BF3, BF4 and BF5 weighted equally. Each role’s average hero rate maps to 5, and the stronger supported role sets the base. The lower range is calibrated so the weakest combined performer receives 1.</p>
     <div class="methodology-formula">
       <p><strong>War = nearest half-point(min(10, Base + Attack bonus + Defense bonus))</strong></p>
@@ -28,7 +37,7 @@ import TopHeroesPromo from './TopHeroesPromo.astro';
     <p>Attack bonus = +0.5 for membership in a Top 10 attacking core. Defense bonus = +0.5 for membership in a Top 10 defending team. Each bonus applies once, for a maximum of +1.</p>
     <p>Roles need sufficient battle, war and guild coverage; otherwise the rating remains Pending. The current evidence covers S23–27 through October 6, 2026.</p>
 
-    <h3><ModeLabel mode="horde" label="Horde Details" /></h3>
+    <h3 id="horde-details"><ModeLabel mode="horde" label="Horde Details" /></h3>
     <p>Survival, Legendary Release Events and Onslaught receive equal weight. Each assessment considers a hero’s strongest supported contribution: clearing waves, sustaining allies or enabling teammates.</p>
     <div class="methodology-formula">
       <p><strong>Horde = (Survival + LRE + Onslaught) ÷ 3</strong></p>
@@ -36,7 +45,7 @@ import TopHeroesPromo from './TopHeroesPromo.astro';
     </div>
     <p>No further curve or guide bonus applies. Team, positioning, event and relic dependencies remain part of the assessment; provisional and preview ratings keep their evidence labels.</p>
 
-    <h3><ModeLabel mode="popularity" label="Popularity Details" /></h3>
+    <h3 id="popularity-details"><ModeLabel mode="popularity" label="Popularity Details" /></h3>
     <p>Investment percentages from <a href="https://tacticusplanner.app/">Tacticus Planner</a> at Silver I (S1), Gold I (G1), Diamond I (D1), Diamond III (D3) and Adamantine II (A2) receive equal weight. Each percentage is divided by the highest percentage for that milestone.</p>
     <div class="methodology-formula">
       <p><strong>Investment index = (S1 ÷ max(S1) + G1 ÷ max(G1) + D1 ÷ max(D1) + D3 ÷ max(D3) + A2 ÷ max(A2)) ÷ 5</strong></p>
@@ -49,40 +58,57 @@ import TopHeroesPromo from './TopHeroesPromo.astro';
 </section>
 
 <style>
-  #scoring {
-    background: #1e1e1e;
-    border: 1px solid #333;
-    border-radius: 12px;
-    padding: 1.5rem;
+  .hero-section#scoring {
+    padding: 0;
+    border: 0;
     scroll-margin-top: 1rem;
   }
-
-  #scoring h2 {
-    color: #d4af37;
-    margin-top: 0;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid #333;
+  #scoring > header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1.5rem;
+    justify-content: space-between;
+    align-items: center;
   }
-
+  #scoring h2 { color: #ffda83; margin: 0; }
+  #scoring header a, .ranking-jump {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: .875rem;
+  }
+  #scoring .scoring-summary {
+    color: var(--tm-copy);
+    max-width: 53rem;
+    margin: .65rem 0 .2rem;
+    line-height: 1.7;
+  }
+  #scoring .scoring-summary strong { color: var(--tm-fg); }
   .methodology-content {
     max-width: 980px;
     margin: 0 auto;
-    color: #ccc;
+    color: #d5d3cc;
     line-height: 1.7;
   }
-
-  #scoring h3 {
-    background: linear-gradient(90deg, rgba(212, 175, 55, 0.12), rgba(212, 175, 55, 0.02));
-    border-left: 3px solid #d4af37;
-    border-radius: 0 8px 8px 0;
-    color: #d4af37;
-    font-size: clamp(1.05rem, 2vw, 1.25rem);
+  .methodology-content #raid-details { --tone: #e6b971; }
+  .methodology-content #war-details { --tone: #e5998e; }
+  .methodology-content #horde-details { --tone: #9cc4a0; }
+  .methodology-content #popularity-details { --tone: #9bbfe0; }
+  .methodology-content h3 {
+    display: flex; gap: 1rem; align-items: center;
+    color: var(--tone);
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
     line-height: 1.35;
-    margin: 2rem 0 0.85rem;
-    padding: 0.75rem 1rem;
+    margin: 2rem 0 .85rem;
   }
-
-  #scoring h3:first-child {
+  .methodology-content h3::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg,var(--tone),transparent);
+    opacity: .55;
+  }
+  .methodology-content h3:first-child {
     margin-top: 0.25rem;
   }
 
@@ -159,9 +185,4 @@ import TopHeroesPromo from './TopHeroesPromo.astro';
     color: #f5d76e;
   }
 
-  @media (max-width: 700px) {
-    #scoring {
-      padding: 1rem;
-    }
-  }
 </style>

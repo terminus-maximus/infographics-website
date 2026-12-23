@@ -1,37 +1,84 @@
 ---
-import { publication, publicationGraphic, monthLabel } from '../../lib/heroes.mjs';
-import { imageDimensions, thumbnailUrl } from '../../lib/imageMetadata';
-const thumbnail = publicationGraphic ? thumbnailUrl(publicationGraphic.thumbnailSrc) : null;
-const dimensions = thumbnail ? await imageDimensions(thumbnail) : null;
+import { publication, publicationGraphic, monthLabel, heroHref } from '../../lib/heroes.mjs';
+import { topRows, formatOverall } from '../../lib/hero-scoring.mjs';
+import summaries from '../../data/heroes/top-10-summaries.json';
+import InfographicUpdated from '../InfographicUpdated.astro';
+import Portrait from './Portrait.astro';
+
+const edition = publication && monthLabel(publication.month);
+const title = `${edition} Top 10 Heroes`;
+const notes = publication ? (summaries as Record<string,Record<string,string>>)[publication.month] : undefined;
+const leaders = publication ? topRows(publication.heroes, publication.cutoff_count, publication.include_cutoff_ties).slice(0, 3) : [];
 ---
-{publication && publicationGraphic && thumbnail && dimensions && (
-  <aside class="top-heroes-promo" aria-labelledby="top-heroes-promo-heading">
-    <a class="top-heroes-promo-link" href="/heroes/top-10/" aria-labelledby="top-heroes-promo-heading">
-      <img src={thumbnail} alt={publicationGraphic.alt} width={dimensions.width} height={dimensions.height} loading="lazy" decoding="async" />
-      <div class="promo-copy">
-        <p class="promo-edition">{monthLabel(publication.month)} · Hero rankings</p>
-        <h3 id="top-heroes-promo-heading">Explore the Top 10 Heroes</h3>
-        <p class="promo-description">See who made the list, what they do best, and explore their full Hero Guides.</p>
-        <span class="promo-cta">View the Top 10 <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
+{publication && publicationGraphic && (
+  <aside class="top-heroes-promo" id="monthly-rankings" aria-labelledby="top-heroes-promo-heading">
+    <header>
+      <h3 id="top-heroes-promo-heading">Top 10 Heroes <span>· {edition}</span></h3>
+      <a href="/heroes/top-10/" class="top-heroes-promo-link">View the Top 10 <span aria-hidden="true">→</span></a>
+    </header>
+    <figure>
+      <a class="ranking-preview" href={publicationGraphic.fullSizeSrc} target="_blank" rel="noopener noreferrer" data-tm-view
+        data-ga4-infographic-open data-ga4-infographic-title={title} data-ga4-link-source="image">
+        <img src={publicationGraphic.src} alt={publicationGraphic.alt} width={publicationGraphic.width}
+          height={publicationGraphic.height} loading="lazy" decoding="async" />
+      </a>
+      <figcaption>
+        <a href={publicationGraphic.fullSizeSrc} target="_blank" rel="noopener noreferrer"
+          data-ga4-infographic-open data-ga4-infographic-title={title} data-ga4-link-source="caption">Open the full-size infographic ↗</a>
+        <InfographicUpdated imageSrc={publicationGraphic.fullSizeSrc} />
+      </figcaption>
+    </figure>
+    <div class="ranking-leaders">
+      {leaders.map(hero => (
+        <a href={heroHref(hero)}>
+          <Portrait hero={hero} directory />
+          <span><b>{hero.name} <span>{formatOverall(hero.final_score)}</span></b>{notes?.[hero.unit_id]}</span>
+        </a>
+      ))}
+    </div>
   </aside>
 )}
 
 <style>
-  .top-heroes-promo { max-width: 980px; margin: 0 auto 2rem; }
-  .top-heroes-promo-link { display: grid; grid-template-columns: minmax(180px, .85fr) minmax(0, 1.5fr); gap: 1.5rem; align-items: center; padding: 1.5rem; border: 1px solid #f4d885; border-radius: 12px; background: linear-gradient(115deg, #a47c28 0%, #d4af55 40%, #f0d58f 100%); box-shadow: inset 0 1px 0 #fff5, 0 8px 25px #0002; text-decoration: none; }
-  .top-heroes-promo-link img { display: block; width: 100%; height: auto; border: 1px solid #30250b88; border-radius: 7px; box-shadow: 0 6px 16px #39290940; }
-  .promo-copy { min-width: 0; }
-  .promo-copy .promo-edition { margin: 0 0 .45rem; color: #49360c; font-size: .68rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
-  .promo-copy h3 { margin: 0 0 .65rem; color: #251d0c; font-size: clamp(1.25rem, 2.3vw, 1.65rem); line-height: 1.25; }
-  .promo-copy .promo-description { margin: 0 0 1rem; color: #3c3015; font-size: .88rem; line-height: 1.6; }
-  .promo-cta { display: inline-flex; align-items: center; gap: 1rem; min-height: 44px; padding: .6rem 1rem; border-radius: 6px; background: #292516; color: #ffe8a5; font-size: .85rem; font-weight: 650; }
-  .top-heroes-promo-link:hover .promo-cta { background: #14130c; color: #fff4d4; }
-  .top-heroes-promo-link:focus-visible { outline: 3px solid #fff0ba; outline-offset: 5px; }
-  @media (max-width: 600px) {
-    .top-heroes-promo-link { grid-template-columns: 1fr; gap: 1rem; padding: 1rem; }
-    .promo-copy h3 { font-size: 1.35rem; }
-    .promo-cta { justify-content: space-between; width: 100%; }
+  .top-heroes-promo {
+    display: grid; grid-template-columns: minmax(0,700px) minmax(34%,1fr); align-items: start;
+    gap: 1.15rem clamp(1.25rem,3vw,2.4rem); margin-block: 2.5rem 3rem;
+  }
+  header, figcaption, .ranking-leaders b {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .35rem 1rem;
+  }
+  header { grid-column: 1/-1; }
+  .top-heroes-promo h3 { font-size: clamp(1.25rem,2vw,1.65rem); color: var(--tm-fg); margin: 0; letter-spacing: -.03em; }
+  h3 span { color: #ffda83; }
+  .top-heroes-promo-link {
+    display: inline-flex; align-items: center; justify-content: space-between; gap: .8rem; min-height: 44px;
+    background: linear-gradient(#f5d476,#e6b641); color: #1a1307; text-decoration: none;
+    border-radius: 7px; padding: .6rem 1rem; font-size: .9rem; font-weight: 650;
+  }
+  .top-heroes-promo-link:is(:hover,:focus-visible) { background: #ffe49c; color: #17130c; }
+  figure { width: 100%; max-width: 700px; margin: 0; justify-self: center; }
+  .ranking-preview, .ranking-preview img { display: block; width: 100%; height: auto; border-radius: 9px; }
+  .ranking-preview:hover { outline: 2px solid var(--tm-gold); }
+  figcaption { font-size: .85rem; gap: 0 1rem; margin-top: .25rem; }
+  figcaption a { min-height: 44px; display: inline-flex; align-items: center; }
+  figcaption :global(.last-updated) { font-size: .82rem !important; color: var(--tm-muted) !important; margin: 0 !important; }
+  .ranking-leaders a {
+    display: grid; align-items: center; grid-template-columns: auto minmax(0,1fr); gap: .9rem;
+    color: var(--tm-copy); padding-block: 1.05rem; font-size: .91rem; line-height: 1.5; text-decoration: none;
+  }
+  .ranking-leaders a + a { border-top: 1px solid var(--tm-edge); }
+  .ranking-leaders a:first-child { padding-top: .35rem; }
+  .ranking-leaders :global(.hero-portrait) { width: 35px; border: 0; }
+  .ranking-leaders b { font-size: 1.08rem; color: var(--tm-fg); margin-bottom: .25rem; }
+  .ranking-leaders b span { font-variant-numeric: tabular-nums; color: #ffda83; }
+  .ranking-leaders a:is(:hover,:focus-visible) b { text-decoration: underline; text-underline-offset: .15em; }
+  @container reading (width < 62rem) {
+    .top-heroes-promo { grid-template-columns: 1fr; max-width: 700px; margin-inline: auto; }
+    .ranking-leaders a { padding-block: .85rem; }
+  }
+  @container reading (width < 32rem) {
+    .top-heroes-promo { gap: 1rem; margin-block: 2rem; }
+    header { gap: .75rem; }
+    .ranking-leaders a { font-size: .875rem; }
   }
 </style>
