@@ -1,7 +1,7 @@
 /* In narrow panels, keep the field labels beside the same recorded values. */
 .tm-war .gw-guide .evidence :is(.context-scroll,.table-scroll) { container: results / inline-size; }
 .tm-war .gw-guide .evidence :is(.scroll-hint,.table-hint,.field-name) { display: none; }
-@container results (max-width: 795px) {
+@container results (max-width: 795px) or (width < 50rem) {
   .tm-war .gw-guide .evidence :is(table,caption,tbody) { display: block; max-width: 100%; }
   .tm-war .gw-guide .evidence table { width: 100%; min-width: 0; }
   .tm-war .gw-guide .evidence table thead {
@@ -39,7 +39,7 @@
   }
   .tm-war .gw-guide .evidence .field-name {
     display: block;
-    font-size: 12px;
+    font-size: max(12px,.75rem);
     color: var(--tm-muted);
     line-height: 1.35;
     margin-bottom: .4em;
@@ -57,7 +57,7 @@
     min-width: 0;
     font-weight: 400;
   }
-  .tm-war .gw-guide .evidence .lineup .unit-name { font-size: 12px; }
+  .tm-war .gw-guide .evidence .lineup .unit-name { font-size: max(12px,.75rem); }
 }
 @container results (max-width: 300px) {
   .tm-war .gw-guide .evidence tbody tr { padding: 12px 6px; gap: 10px 8px; }
@@ -65,6 +65,3 @@
   .tm-war .gw-guide .evidence tbody tr .counter-portraits a { width: min(44px,calc((100% - 12px) / 5)); }
   .tm-war .gw-guide .evidence tbody tr .counter-portraits a img { max-width: 100%; height: auto; }
 }
-
-/* Bring focused controls clear of the return link on long team pages. */
-html:has([data-floating-team-list]:not([hidden])) { scroll-padding-block-end: calc(76px + env(safe-area-inset-bottom)); }

@@ -1,0 +1,37 @@
+---
+import { number, percent, ratio } from '../../lib/guildWarsFormat.mjs';
+import type { Metric } from '../../lib/guildWars';
+
+interface Props {
+  defense?: boolean;
+  stats: (Metric & { label: string; detail: string; prefix?: string })[];
+}
+const { stats, defense = false } = Astro.props;
+// The full attack breakdown groups each clear rate with its Perfect share.
+const primary = [stats[0], stats[defense ? 1 : 2]];
+---
+<div class="team-result">
+  {primary.map((stat, i) => (
+    <div class="headline-result" data-sample={i ? 'meds' : 'all'}>
+      <strong>{percent(stat.rate)}</strong>
+      <div>
+        <b>{i ? 'Meds Up ' : ''}{defense ? 'hold rate' : 'clear rate'}</b>
+        <span>{number(stat.numerator)} {defense ? 'holds' : 'clears'} in {number(stat.denominator)} attempts</span>
+      </div>
+    </div>
+  ))}
+  <details class="full-results">
+    <summary>Full results</summary>
+    <dl class="rate-grid">
+      {stats.map(stat => (
+        <div>
+          <dt>{stat.label}</dt>
+          <dd><strong>{stat.prefix}{percent(stat.rate)}</strong> <span>{ratio(stat.numerator, stat.denominator)}</span> <small>{stat.detail}</small></dd>
+        </div>
+      ))}
+    </dl>
+    <p>{defense
+      ? 'A hold means at least one defender survived. These results require all five heroes and the listed Machine of War.'
+      : 'A clear defeats all five defenders. A Perfect clear also keeps every attacker alive. Both require the full core.'}</p>
+  </details>
+</div>

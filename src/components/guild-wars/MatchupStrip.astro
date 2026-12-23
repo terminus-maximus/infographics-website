@@ -1,0 +1,52 @@
+---
+import { opponentInfo, opponents, type Side } from '../../lib/guildWarMatchups';
+interface Props { kind: Side; anchor: string }
+const { kind, anchor } = Astro.props;
+const attack = kind === 'attack';
+const rows = opponents(kind, anchor);
+const first = rows[0];
+const display = first && opponentInfo(kind, first);
+---
+{display && (
+  <div class="war-facing">
+    <a class="matchup-link" href={display.href} data-attack={first.attack} data-defend={first.defend}>
+      <img src={display.image} width="48" height="48" alt="" loading="lazy" />
+      <span class="pair-opponent">
+        <small>{attack ? 'Most clears overall against' : 'Most clears overall by'}</small>
+        <b><span>{display.title}</span> <span aria-hidden="true">→</span></b>
+      </span>
+      <span class="pair-count">
+        <span data-sample="all"><strong data-field="rate">{first.rate}</strong> clear rate</span>
+        <span data-sample="meds"><strong data-field="medsRate">{first.medsRate}</strong> Meds Up clear rate</span>
+        <small><span data-sample="all" data-field="record">{first.record}</span><span data-sample="meds" data-field="medsRecord">{first.medsRecord}</span></small>
+      </span>
+      <b data-sample="meds" data-field="medsEvidence">{first.medsEvidence}</b>
+      <b data-sample="all" data-field="evidence" data-supported={first.evidence === 'Supported' || undefined}>{first.evidence}</b>
+    </a>
+    <p>Full attack core against at least 3 of 5 defenders, with any Machine of War.</p>
+  </div>
+)}
+{attack && rows.length > 0 && (
+  <details class="matchups">
+    <summary>All defense matchups</summary>
+    <div class="disclosure-body">
+      <p>Ordered by total clears across all battles. One battle can count toward several defenses. Select one to see its lineup and other counters.</p>
+      <ol class="opponent-list">
+        {rows.map(row => {
+          const team = opponentInfo(kind, row);
+          return (
+            <li id={`${anchor}-vs-${team.anchor}`}>
+              <a href={team.href} data-attack={row.attack} data-defend={row.defend}>
+                <span><img src={team.image} width="38" height="38" loading="lazy" alt="" />{team.title} →</span>
+                <span class="pair-count" data-sample="all"><small>Clear rate</small><strong>{row.rate}</strong><span>{row.record}</span></span>
+                <span class="pair-count" data-sample="meds"><small>Meds Up clear rate</small><strong>{row.medsRate}</strong><span>{row.medsRecord}</span></span>
+                <span class="pair-support"><small>Overall · {row.wars}</small><b data-field="evidence" data-supported={row.evidence === 'Supported' || undefined}>{row.evidence}</b></span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+      <p>Supported means at least 30 attempts across 10 wars overall. A dash means no attempts for that rate.</p>
+    </div>
+  </details>
+)}

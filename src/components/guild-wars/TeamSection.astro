@@ -1,5 +1,7 @@
 ---
-import UnitPortrait from './UnitPortrait.astro';
+import TeamResult from './TeamResult.astro';
+import TeamHeading from './TeamHeading.astro';
+import MatchupStrip from './MatchupStrip.astro';
 import UsageOptions from './UsageOptions.astro';
 import FlexOptions from './FlexOptions.astro';
 import ObservedTeams from './ObservedTeams.astro';
@@ -11,7 +13,7 @@ const tipsHtml = team.tips ? marked.parse(team.tips) : '';
 const stats = [
   { label: 'Clear rate', numerator: team.clears, denominator: team.attempts, rate: team.clearRate, detail: 'clears / attempts' },
   { label: 'Perfect share of wins', ...team.metrics.perfect, detail: 'Perfect clears / clears' },
-  { label: 'Meds Up clear rate', ...team.metrics.meds_up, detail: 'Meds Up clears / attempts' },
+  { label: 'Meds Up clear rate', ...team.metrics.meds_up, detail: 'Meds Up clears / Meds Up attempts' },
   { label: 'Perfect share of Meds Up wins', ...team.metrics.perfect_meds_up, detail: 'Perfect Meds Up clears / Meds Up clears' },
 ];
 const mowOptions = team.mows.rows
@@ -20,58 +22,67 @@ const mowOptions = team.mows.rows
   .map(row => ({ unit: row.unit!, attempts: row.attempts, share: row.share }));
 ---
 <section class="panel team-section" id={team.anchor} aria-labelledby={`${team.anchor}-title`} data-core-id={team.id}>
-  <header class="team-header"><h2 id={`${team.anchor}-title`}><span class="team-number">{String(index + 1).padStart(2, '0')}</span>{team.title}</h2></header>
-  <h3 class="core-label">Core team</h3>
-  <div class="core-lineup">{team.core.map(id => <UnitPortrait id={id} core linkToGuide />)}</div>
-  <dl class="rate-grid">{stats.map(stat => <div><dt>{stat.label}</dt><dd><strong>{percent(stat.rate)}</strong><span>{ratio(stat.numerator, stat.denominator)}</span><small>{stat.detail}</small></dd></div>)}</dl>
+  <TeamHeading team={team} index={index} />
+  <TeamResult stats={stats} />
+  <MatchupStrip kind="attack" anchor={team.anchor} />
   <div class="options-grid">
-    <section aria-labelledby={`${team.anchor}-flex`}><h3 id={`${team.anchor}-flex`}>{team.flexAnalysis ? 'Conditional replacements' : 'Conditional flex options'}</h3><FlexOptions team={team} /></section>
-    <section aria-labelledby={`${team.anchor}-mow`}><h3 id={`${team.anchor}-mow`}>Machines of War</h3><UsageOptions options={mowOptions} /></section>
+    <section aria-labelledby={`${team.anchor}-flex`}><h3 id={`${team.anchor}-flex`}>{team.flexAnalysis ? 'Core replacements' : 'Flex options'}</h3><FlexOptions team={team} /></section>
+    <section class="mow-options" aria-labelledby={`${team.anchor}-mow`}><h3 id={`${team.anchor}-mow`}>Machines of War</h3><p class="cohort-note">Up to three Machines with at least 10% usage across {number(team.attempts)} full-core attacks.</p><UsageOptions options={mowOptions} /></section>
   </div>
   <div class="evidence">
-    <ObservedTeams evidence={team.observed} core={team.core} title={team.title} registry={units} linkHeroes />
-    <details><summary>Hard Maps</summary><div class="disclosure-body">
-      <div class="context-scroll" role="region" tabindex="0" aria-label={`${team.title} map and Medicae results`}>
-        <table><caption>Recorded map × Medicae results</caption><thead><tr><th scope="col">Clear rate</th><th scope="col">Map</th><th scope="col">Medicae</th><th scope="col">Attempts</th><th scope="col">Clears</th><th scope="col">Failures</th><th scope="col">Perfects</th><th scope="col">Clears with deaths</th></tr></thead>
-        <tbody>{team.contexts.map(row => <tr><td><span class="field-name" aria-hidden="true">Clear rate</span>{percent(row.clearRate)}</td><th scope="row">{mapLabels[row.map]}</th><td><span class="field-name" aria-hidden="true">Medicae</span>{medicaeLabels[row.medicae]}</td><td><span class="field-name" aria-hidden="true">Attempts</span>{number(row.attempts)}</td><td><span class="field-name" aria-hidden="true">Clears</span>{number(row.clears)}</td><td><span class="field-name" aria-hidden="true">Failures</span>{number(row.failures)}</td><td><span class="field-name" aria-hidden="true">Perfects</span>{number(row.perfect)}</td><td><span class="field-name" aria-hidden="true">Clears with deaths</span>{number(row.withDeaths)}</td></tr>)}</tbody></table>
-      </div>
-    </div></details>
-    <details class="team-tips">
-      <summary id={`${team.anchor}-tips`}>Team Tips</summary>
+    <ObservedTeams anchor={team.anchor} evidence={team.observed} core={team.core} title={team.title} registry={units} linkHeroes />
+    <details class="hard-maps">
+      <summary id={`${team.anchor}-hard-maps`}>Hard Maps</summary>
       <div class="disclosure-body">
-        {tipsHtml ? <div class="team-tips-content" set:html={tipsHtml} /> : <p class="placeholder">Team use tips coming soon.</p>}
+        <table aria-label={`${team.title} clear rate by map and Medicae`}>
+          <thead>
+            <tr><th scope="col">Map</th><th scope="col">Medicae</th><th scope="col">Clear rate</th><th scope="col">Clears / attempts</th></tr>
+          </thead>
+          <tbody>{team.contexts.map(row => (
+            <tr>
+              <th scope="row">{mapLabels[row.map]}</th>
+              <td>{medicaeLabels[row.medicae]}</td>
+              <td><strong>{percent(row.clearRate)}</strong></td>
+              <td>{ratio(row.clears, row.attempts)}</td>
+            </tr>
+          ))}</tbody>
+        </table>
       </div>
     </details>
+    {tipsHtml ? <details class="team-tips">
+      <summary id={`${team.anchor}-tips`}>Team Tips</summary>
+      <div class="disclosure-body">
+        <div class="team-tips-content" set:html={tipsHtml} />
+      </div>
+    </details> : <p class="cohort-note" id={`${team.anchor}-tips`}>{team.flexAnalysis ? <>For a one-hero swap, check <a href={`#${team.anchor}-flex`}>Core replacements</a>. The full core’s clear rate only applies to the original five.</> : <>Choose a hero for each open slot from the <a href={`#${team.anchor}-flex`}>flex options</a>.</>}</p>}
   </div>
 </section>
 <style>
-  .team-section { scroll-margin-top: 1rem; }
-  .team-header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #333; margin-bottom: 1.25rem; }
-  .team-header h2 { border: 0; margin: 0; display: flex; align-items: baseline; gap: .8rem; }
-  .team-number { color: #aaa; font-size: .875rem; font-weight: 400; }
-  .core-label { margin-top: 0; font-size: .95rem; }
-  .core-lineup { display: flex; flex-wrap: wrap; gap: .6rem; padding-bottom: 1.2rem; border-bottom: 1px solid #333; }
-  dt { color: #bbb; font-size: .875rem; line-height: 1.45; }
-  dd { margin: .35rem 0 0; font-variant-numeric: tabular-nums; }
-  .rate-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .75rem; margin-bottom: 0; }
-  .rate-grid > div { background: #121212; border: 1px solid #333; border-top: 2px solid #b69537; border-radius: 8px; padding: 1rem; }
-  .rate-grid dt { min-height: 2.9em; }
-  .rate-grid dd { display: flex; flex-direction: column; gap: .35rem; }
-  .rate-grid strong { font-size: 1.8rem; color: #f5d76e; }
-  .rate-grid span { font-size: .95rem; }
-  .rate-grid small { font-size: .8rem; color: #aaa; line-height: 1.5; }
-  .options-grid { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,3fr); gap: 1.5rem; margin-bottom: 1.5rem; }
   .team-tips-content { color: #ccc; font-size: .875rem; line-height: 1.65; }
   .team-tips-content :global(ul) { display: grid; gap: .75rem; padding-left: 1.25rem; margin: 0; }
   .team-tips-content :global(li::marker) { color: #d4af37; }
   .team-tips-content :global(p) { margin: 1rem 0 0; font-size: .8rem; }
   .team-tips-content :global(:first-child) { margin-top: 0; }
-  .context-scroll { max-width: 100%; overflow-x: auto; }
+  .hard-maps .disclosure-body { container: maps / inline-size; }
   table { width: 100%; border-collapse: collapse; font-size: .875rem; text-align: left; font-variant-numeric: tabular-nums; }
-  caption { text-align: left; color: #bbb; margin-bottom: .85rem; }
-  th, td { white-space: nowrap; border-bottom: 1px solid #333; padding: .75rem; }
-  th { font-weight: 500; } thead th { color: #d4af37; background: #202020; }
-  @media(max-width: 1100px) { .options-grid { grid-template-columns: minmax(0,1fr); gap: 0; } }
-  @media(max-width: 700px) { .rate-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .rate-grid > div { padding: .75rem; } .rate-grid dt { min-height: 4.35em; } .team-header { align-items: flex-start; } .team-header h2 { font-size: 1.35rem; } .core-lineup { gap: .5rem; } .core-lineup :global(.unit) { width: 76px; } }
-  @media(max-width: 360px) { .rate-grid { grid-template-columns: minmax(0,1fr); } .team-number { display: none; } }
+  th, td { padding: .75rem; border-bottom: 1px solid #333; }
+  th { font-weight: 500; }
+  thead th { color: #d4af37; background: #202020; }
+  tr > :nth-child(n+3) { text-align: right; }
+  td strong { color: var(--gold); font-size: 1rem; font-weight: 500; }
+  @container maps (width < 36rem) {
+    table, thead, tbody { display: block; }
+    tr {
+      display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: .2rem .6rem; align-items: center; padding: .7rem .35rem;
+      border-bottom: 1px solid #333; overflow-wrap: anywhere;
+    }
+    thead tr { background: #202020; }
+    th, td { padding: 0; border: 0; }
+    tr > :nth-child(2) { grid-row: 2; grid-column: 1; }
+    tr > :nth-child(even) { font-size: .8rem; color: #bbb; }
+  }
+  @container maps (width < 13rem) {
+    tr { padding-inline: 0; }
+  }
 </style>

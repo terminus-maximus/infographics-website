@@ -1,5 +1,28 @@
 # Guild Wars guide maintenance
 
+## Paired Attack and Defend guides
+
+Both routes use `RankedGuide.astro`. `EvidenceSummary.astro` combines the ranking and team links. Search matches the published team and core hero names. The All battles / Meds Up control changes the displayed numerator, denominator and rate together. It keeps the published order, overall usage shares and support labels. A hold is an attack failure against the exact five defenders and selected Machine of War. Use Full results for the other team metrics.
+
+On Attack, **Top 10 flex options** shows the first ten observed heroes in the importer’s usage order. For five-hero cores, **Top 10 replacement lineups** applies the same limit independently to actual lineups. Both lists rank by attack count and keep the existing tie order. Apply these limits only when rendering the evidence tables. Keep the full samples for usage, clear rates and source checks. The separate featured picks and Hero Guide relationships continue to use `visibleFlexOptions`.
+
+**Observed Teams** and **Observed Defenses** keep the existing top ten by win rate or hold rate among lineups with at least ten attempts. Within each list, show only rows with 20 or more attempts by default. The team’s **Include limited samples** checkbox reveals the 10–19 attempt rows in their original positions. Preserve the sample flags and the full rows in the HTML. Keep this control independent of Meds Up. Link directly to `#<team>-observed` on either guide.
+
+**Hard Maps** on Attack compares the map and Medicae conditions by clear rate and clears / attempts. Keep all recorded scenarios in source order and use the entire core. The source retains the full breakdown of outcomes. The direct link is `#<team>-hard-maps`.
+
+`src/lib/guildWarMatchups.ts` reads the accepted defender counters for both pages. Match the exact attack core ID, including when two team names or fragments coincide. A counter requires every core attacker and at least three of the five defenders, with any Machines. Related defenses can share observations. Order the lists by total clears. The picker starts on the pairing with the most recorded attempts. Only the overall pairing has a support grade. Keep a missing rate distinct from a measured zero.
+
+The original team and subsection fragments work directly. `src/scripts/guild-war-matchups.ts` carries the public `attack` and `defend` slugs and optional `meds=up` in the URL. A counter link records its source row so Back can reopen the disclosure. Keep the original fragments and the historical counter roster when refreshing a single side. Check both guides after either report changes.
+
+From the site root, use the same unsynced UTC output directory for both checks. The accepted report is an optional positional argument for each built check. The independent lineup audit reads the frozen battles.
+
+```sh
+node scripts/check-guild-wars.mjs --outDir "$OUT" "$ATTACK_REPORT"
+node scripts/check-guild-wars-defend.mjs --outDir "$OUT" "$DEFEND_REPORT"
+node scripts/check-guild-wars-observed.mjs "$ATTACKS_GZ"
+node --test scripts/hero-team-links.test.mjs
+```
+
 ## Companion-guide switch (November 30, 2026)
 
 Both guide titles now have a shared Attackers / Defenders navigation switch (`GuideSwitch.astro`). The current guide is marked with `aria-current="page"`; only the companion guide is a link. The switch works without JavaScript and uses the existing `nav_click` listener with `nav_location=guild_war_guide_switch`, `nav_section=guild_wars`, and the companion route as `destination`. GA4's page location identifies the source guide. Existing infographic image, full-size and download links retain `full_resolution_infographic_open` tracking.

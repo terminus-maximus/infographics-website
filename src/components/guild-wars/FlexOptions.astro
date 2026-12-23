@@ -6,58 +6,125 @@ import { visibleFlexOptions } from '../../lib/guildWarsFlex.mjs';
 interface Props { team: GuideTeam }
 const { team } = Astro.props;
 const cohort = team.flexAnalysis;
-const options = cohort?.flex || team.flex;
+// The importer orders both lists by attack count and resolves ties before display.
+const limit = 10;
+const mostUsed = <T extends { attempts: number }>(rows: T[]) =>
+  rows.filter(row => row.attempts > 0).slice(0, limit);
+const options = mostUsed(cohort?.flex ?? team.flex);
 const featured = team.featuredReplacements || [];
 const visible: FlexUsage[] = visibleFlexOptions(team);
 const owner = (id: string) => teams.find(other => other.id !== team.id && other.core.includes(id));
-const lineups = cohort?.replacementLineups || [];
+const lineups = mostUsed(cohort?.replacementLineups ?? []);
+const hasLimitedSample = [...options, ...lineups].some(row => row.attempts < 20);
 const ordered = (ids: string[]) => [...team.core.filter(id => ids.includes(id)), ...ids.filter(id => !team.core.includes(id))];
 ---
-<p class="cohort-note">{cohort ? <>Replacements for one core hero. Usage is out of {number(cohort.attempts)} distinct attacks with at least four of these five heroes: {number(cohort.completeCoreAttempts)} with the full core and {number(cohort.replacementAttempts)} with a replacement. Each attack counts once.</> : <>Options for the {5 - team.core.length} open {team.core.length === 4 ? 'slot' : 'slots'}. Usage is out of all {number(team.attempts)} eligible full-core attacks.</>}</p>
+<p class="cohort-note">{cohort ? <>Swap one hero at a time. Usage includes attacks with at least four core heroes.</> : <>Choose from these options for {5 - team.core.length} open {team.core.length === 4 ? 'slot' : 'slots'}. Usage counts all full-core attacks.</>}</p>
 <ul class="usage-options flex-options">
   {visible.map(option => <li data-flex-id={option.unit}>
     <UnitPortrait id={option.unit} linkToGuide />
     {featured.includes(option.unit) && <span class="featured">Named replacement</span>}
-    <span class="usage"><strong>{percent(option.share)} usage</strong><span>{ratio(option.attempts, option.denominator)} attacks</span></span>
-    <span class="performance">{option.attempts ? <><strong>{percent(option.clearRate)} clear rate</strong><span>{ratio(option.clears, option.attempts)} clears / attempts</span><span>{number(option.wars)} wars</span></> : <span>No observations in this window</span>}</span>
+    <span class="usage"><strong>{percent(option.share)} usage</strong></span>
+    {!option.attempts && <small>No observations in this window</small>}
     {option.attempts > 0 && option.attempts < 20 && <small>Limited sample</small>}
     {owner(option.unit) && <small>Historical flex · {owner(option.unit)!.title} core</small>}
   </li>)}
 </ul>
 {!visible.length && <p>No observed flex options in this window.</p>}
-<details class="flex-evidence"><summary>All flex evidence</summary><div class="disclosure-body">
-  <p>Every observed option, in usage order. Clear rates describe the lineups containing that option; they do not measure the effect of a substitution. Samples below 20 attempts are limited.</p>
-  <div class="flex-scroll" role="region" tabindex="0" aria-label={`${team.title} complete flex evidence, horizontally scrollable`}>
-    <table><caption>{cohort ? 'Single-hero replacements' : 'Open-slot options'} · {number(options.length)} options</caption>
-      <thead><tr><th scope="col">Option</th><th scope="col">Usage</th><th scope="col">Clear rate</th><th scope="col">Clears / attempts</th><th scope="col">Wars</th></tr></thead>
-      <tbody>{options.map(option => <tr data-flex-evidence-id={option.unit}><th scope="row"><UnitPortrait id={option.unit} compact linkToGuide />{owner(option.unit) && <small>Historical flex · {owner(option.unit)!.title} core</small>}{featured.includes(option.unit) && <small>Named replacement</small>}</th><td>{percent(option.share)}<small>{ratio(option.attempts, option.denominator)} attacks</small></td><td>{percent(option.clearRate)}{option.attempts < 20 && <small>{option.attempts ? 'Limited sample' : 'No observations'}</small>}</td><td>{ratio(option.clears, option.attempts)}</td><td>{number(option.wars)}</td></tr>)}</tbody>
-    </table>
-  </div>
-  {cohort && <details class="replacement-lineups"><summary>Replacement lineups</summary><div class="disclosure-body">
-    <p>Actual five-hero lineups with one core hero replaced. Machines of War are combined here; the Observed Teams table separates them.</p>
-    <div class="flex-scroll" role="region" tabindex="0" aria-label={`${team.title} replacement lineups, horizontally scrollable`}>
-      <table><caption>{number(lineups.length)} observed replacement lineups</caption><thead><tr><th scope="col">Replacement</th><th scope="col">Actual lineup</th><th scope="col">Clear rate</th><th scope="col">Clears / attempts</th><th scope="col">Wars</th></tr></thead>
-        <tbody>{lineups.map(row => <tr><th scope="row">{row.omittedCore.map(id => units[id].name).join(', ')} → {units[row.replacement].name}</th><td class="lineup-names">{ordered(row.team).map((id, index) => <>{index > 0 && ' + '}<a href={heroHrefById(id)}>{units[id].name}</a></>)}</td><td>{percent(row.clearRate)}{row.attempts < 20 && <small>Limited sample</small>}</td><td>{ratio(row.clears, row.attempts)}</td><td>{number(row.wars)}</td></tr>)}</tbody>
-      </table>
+{options.length > 0 && (
+  <details class="flex-evidence">
+    <summary id={`${team.anchor}-flex-evidence`}>{options.length >= limit ? `Top ${limit} flex options` : 'Flex evidence'}</summary>
+    <div class="disclosure-body">
+      <p>{cohort ? <>Of {number(cohort.attempts)} attacks, {number(cohort.completeCoreAttempts)} used the full core and {number(cohort.replacementAttempts)} swapped one hero. Each attack counts once.</> : <>Usage is out of {number(team.attempts)} eligible full-core attacks.</>}</p>
+      <p>Clear rate covers attacks using that hero.{hasLimitedSample && ' A limited sample has fewer than 20 attempts.'}</p>
+      <div class="flex-results">
+        <table aria-label={`${team.title} flex options by usage`}>
+          <caption>{cohort ? 'Replacements' : 'Open slots'} · most used first</caption>
+          <thead><tr><th scope="col">Hero</th><th scope="col">Usage</th><th scope="col">Clear rate<small>Clears / attempts</small></th><th scope="col">Wars</th></tr></thead>
+          <tbody>{options.map(option => (
+            <tr data-flex-evidence-id={option.unit}>
+              <th scope="row">
+                <UnitPortrait id={option.unit} compact linkToGuide />
+                {owner(option.unit) && <small>Historical flex · {owner(option.unit)!.title} core</small>}
+                {featured.includes(option.unit) && <small>Named replacement</small>}
+              </th>
+              <td><span class="field-name" aria-hidden="true">Usage</span>{percent(option.share)}<small>{ratio(option.attempts, option.denominator)} attacks</small></td>
+              <td><span class="field-name" aria-hidden="true">Clear rate</span>{percent(option.clearRate)}<small>{ratio(option.clears, option.attempts)}</small>{option.attempts < 20 && <small class="limited">Limited sample</small>}</td>
+              <td class="wars">{number(option.wars)}<span class="field-name" aria-hidden="true">{option.wars === 1 ? ' war' : ' wars'}</span></td>
+            </tr>
+          ))}</tbody>
+        </table>
+      </div>
+      {lineups.length > 0 && (
+        <details class="replacement-lineups">
+          <summary id={`${team.anchor}-replacement-lineups`}>{lineups.length >= limit ? `Top ${limit} replacement lineups` : 'Replacement lineups'}</summary>
+          <div class="disclosure-body">
+            <p>See Observed Teams for results by Machine of War.</p>
+            <div class="flex-results">
+              <table aria-label={`${team.title} replacement lineups by usage`}>
+                <caption>Five-hero lineups · most used first</caption>
+                <thead><tr><th scope="col">Replacement</th><th scope="col">Lineup</th><th scope="col">Clear rate<small>Clears / attempts</small></th><th scope="col">Wars</th></tr></thead>
+                <tbody>{lineups.map(row => (
+                  <tr>
+                    <th scope="row">{row.omittedCore.map(id => units[id].name).join(', ')} → {units[row.replacement].name}</th>
+                    <td class="lineup-names">{ordered(row.team).map((id, index) => <>{index > 0 && ' + '}<a href={heroHrefById(id)}>{units[id].name}</a></>)}</td>
+                    <td><span class="field-name" aria-hidden="true">Clear rate</span>{percent(row.clearRate)}<small>{ratio(row.clears, row.attempts)}</small>{row.attempts < 20 && <small class="limited">Limited sample</small>}</td>
+                    <td class="wars">{number(row.wars)}<span class="field-name" aria-hidden="true">{row.wars === 1 ? ' war' : ' wars'}</span></td>
+                  </tr>
+                ))}</tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      )}
     </div>
-  </div></details>}
-</div></details>
+  </details>
+)}
 <style>
   .cohort-note, .disclosure-body p { font-size: .85rem; line-height: 1.6; color: #bbb; }
   .flex-options { display: flex; flex-wrap: wrap; gap: .75rem; padding: 0; margin: 0; list-style: none; }
-  .flex-options li { display: flex; flex: 1 1 142px; max-width: 190px; flex-direction: column; align-items: center; gap: .6rem; padding: .9rem .6rem; border: 1px solid #333; border-radius: 8px; background: #161616; text-align: center; }
-  .usage, .performance { display: flex; flex-direction: column; gap: .25rem; font-size: .75rem; line-height: 1.5; color: #bbb; }
+  .flex-options li { display: flex; flex-direction: column; align-items: center; gap: .6rem; padding: .9rem .6rem; border: 1px solid #333; border-radius: 8px; background: #161616; text-align: center; }
+  .usage { display: flex; flex-direction: column; gap: .25rem; font-size: .75rem; line-height: 1.5; color: #bbb; }
   .usage strong { color: #f5d76e; font-size: 1rem; font-weight: 500; }
-  .performance strong { color: #eee; font-weight: 500; }
   .featured { color: #f5d76e; font-size: .72rem; }
   small { display: block; color: #aaa; font-size: .72rem; line-height: 1.5; }
   .flex-evidence { margin-top: 1rem; }
-  .flex-scroll { max-width: 100%; overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: .8rem; text-align: left; font-variant-numeric: tabular-nums; }
-  caption { text-align: left; margin-bottom: .75rem; color: #bbb; }
-  th, td { border-bottom: 1px solid #333; padding: .75rem; white-space: nowrap; }
+  .flex-evidence summary { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+  .flex-results { container: flex-results / inline-size; }
+  table { width: 100%; border-collapse: collapse; font-size: .83rem; text-align: left; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; color: #bbb; margin-bottom: .75rem; }
+  th, td { border-bottom: 1px solid #333; padding: .65rem .55rem; overflow-wrap: anywhere; }
   th { font-weight: 500; }
-  thead th { color: #d4af37; background: #202020; }
-  .lineup-names { min-width: 300px; max-width: 440px; white-space: normal; line-height: 1.7; }
-  @media(max-width:480px) { .flex-options { gap: .5rem; } .flex-options li { flex-basis: 130px; max-width: none; } }
+  thead th { color: #f5d76e; background: #202020; white-space: nowrap; }
+  tbody th { width: 35%; }
+  .lineup-names { line-height: 1.7; }
+  .lineup-names a { display: inline-block; max-width: 100%; }
+  .replacement-lineups tbody th { width: 24%; }
+  .wars { text-align: right; }
+  thead th:last-child { text-align: right; }
+  .field-name { display: none; }
+  .limited { color: #ffcb83; }
+  @media (width < 23rem) {
+    .flex-evidence .replacement-lineups > summary { padding-inline: .6rem; font-size: .9rem; }
+  }
+  @container flex-results (width < 32rem) {
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    table, tbody, caption { display: block; }
+    tbody tr {
+      display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem .7rem;
+      padding: .75rem .2rem; border-top: 1px solid #393939; align-items: start;
+    }
+    tbody th, .replacement-lineups tbody th, td { width: auto; border: 0; padding: 0; }
+    tbody th { grid-column: 1/-1; grid-row: 1; padding-right: 4.8rem; }
+    tbody th :global(.unit) { max-width: 100%; min-width: 0; }
+    .field-name { display: block; font-size: .75rem; color: #ccc; }
+    .wars { grid-column: 2; grid-row: 1; place-self: center end; color: #bbb; font-size: .75rem; }
+    .wars .field-name { display: inline; color: inherit; }
+    .replacement-lineups tbody th, .lineup-names { grid-column: 1/-1; padding-right: 0; }
+    .replacement-lineups .wars { grid-row: 3; }
+  }
+  @container flex-results (width < 13rem) {
+    tbody tr { grid-template-columns: minmax(0,1fr); }
+    tbody th { padding-right: 0; }
+    .wars, .replacement-lineups .wars { grid-column: 1; grid-row: auto; justify-self: start; text-align: left; }
+  }
 </style>

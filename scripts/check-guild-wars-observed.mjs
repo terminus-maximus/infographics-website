@@ -4,11 +4,12 @@ import { createGunzip } from 'node:zlib';
 import { createInterface } from 'node:readline';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { withoutMobileLabels } from './guild-war-guide-checks.mjs';
 import { percent, ratio } from '../src/lib/guildWarsFormat.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const all = (html, re) => [...html.matchAll(re)];
-const strip = html => html.replace(/<[^>]*>/g, ' ').replace(/&#(x[\da-f]+|\d+);/gi, (_, n) => String.fromCodePoint(n[0].toLowerCase() === 'x' ? parseInt(n.slice(1), 16) : Number(n))).replaceAll('&amp;', '&').replace(/\s+/g, ' ').trim();
+const strip = html => withoutMobileLabels(html).replace(/<[^>]*>/g, ' ').replace(/&#(x[\da-f]+|\d+);/gi, (_, n) => String.fromCodePoint(n[0].toLowerCase() === 'x' ? parseInt(n.slice(1), 16) : Number(n))).replaceAll('&amp;', '&').replace(/\s+/g, ' ').trim();
 const key = row => `${[...row.team].sort().join('|')}|${row.mow}`;
 
 export function checkObserved(section, evidence, core, registry, defense = false) {
@@ -16,7 +17,18 @@ export function checkObserved(section, evidence, core, registry, defense = false
   assert.equal(disclosures.length, 1, 'Exactly one observed disclosure per team');
   const html = disclosures[0][1];
   assert.equal(strip(html.match(/<summary[^>]*>(.*?)<\/summary>/)[1]), defense ? 'Observed Defenses' : 'Observed Teams');
-  assert(strip(html).includes('Minimum 10 attempts.'));
+  const limited = evidence.rows.filter(row => row.attempts < 20).length;
+  const controls = all(html, /<input\b[^>]*type="checkbox"[^>]*>/g);
+  assert.equal(controls.length, limited ? 1 : 0, 'Show a sample control only when there are limited rows');
+  if (limited) {
+    assert(!/\bchecked\b/.test(controls[0][0]), 'Limited samples start hidden');
+    const target = controls[0][0].match(/aria-controls="([^"]+)"/)?.[1];
+    assert(target && html.includes(`id="${target}"`), 'Sample filter target');
+    assert(strip(html).includes('Include limited samples (10–19 attempts)'));
+    assert(strip(html).includes(`${evidence.rows.length - limited} of ${evidence.rows.length} shown`));
+    assert(strip(html).includes(`${evidence.rows.length} of ${evidence.rows.length} shown`));
+    assert.equal(html.includes('class="no-large-sample"'), limited === evidence.rows.length);
+  }
   assert(!strip(html).includes('A win defeats all five defenders'));
   assert.equal(evidence.rows.length, Math.min(10, evidence.total));
   assert.equal(new Set(evidence.rows.map(key)).size, evidence.rows.length);
@@ -24,13 +36,13 @@ export function checkObserved(section, evidence, core, registry, defense = false
   assert.equal(rows.length, evidence.rows.length);
   if (rows.length) {
     assert.deepEqual(all(html, /<th scope="col"[^>]*>(.*?)<\/th>/g).map(([, cell]) => strip(cell)), ['Complete Team', defense ? 'Hold Rate ↓' : 'Win Rate ↓', defense ? 'Holds / Attempts' : 'Wins / Attempts']);
-    assert(strip(html).includes(`Sorted by highest ${defense ? 'hold' : 'win'} rate.`));
-    assert(strip(html).includes('Limited sample : fewer than 20 attempts.'));
+    assert(strip(html).includes(`by ${defense ? 'hold' : 'win'} rate.`));
   }
   for (const [i, row] of evidence.rows.entries()) {
     assert(row.attempts >= 10);
     assert.equal(row.rate, row.wins / row.attempts);
     assert.equal(row.limited, row.attempts < 20);
+    assert.equal(/^<tr\b[^>]*\bdata-limited\b/.test(rows[i][0]), row.limited, 'Sample filter flag must match attempt count');
     assert.equal(new Set(row.team).size, 5);
     const matching = core.filter(id => row.team.includes(id));
     assert(matching.length >= (defense || core.length === 5 ? 4 : core.length));

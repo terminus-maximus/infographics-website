@@ -1,13 +1,89 @@
 ---
-import { percent, number } from '../../lib/guildWarsFormat.mjs';
-interface Row { id:string; anchor:string; title:string; attempts:number; clears?:number; failures:number; clearRate?:number|null; failureRate?:number|null }
-interface Props { teams:Row[]; kind:'attack'|'defend'; seasons:number[]; tiers:number[] }
-const { teams, kind, seasons, tiers } = Astro.props;
+import { teams as attackers, scope as attackScope, units as attackUnits } from '../../lib/guildWars';
+import { teams as defenders, scope as defendScope, units as defendUnits, percent, ratio } from '../../lib/guildWarsDefend';
+import type { Side } from '../../lib/guildWarMatchups';
+
+interface Props { kind: Side }
+const { kind } = Astro.props;
 const attack = kind === 'attack';
+const scope = attack ? attackScope : defendScope;
+const units = attack ? attackUnits : defendUnits;
+const label = attack ? 'Clear rate' : 'Hold rate';
+const rows = attack ? attackers.map(t => ({
+  ...t, heroes: t.core, machine: '', rate: t.clearRate, count: t.clears,
+  meds: t.metrics.meds_up,
+})) : defenders.map(t => ({
+  ...t, machine: t.mow, rate: t.failureRate, count: t.failures,
+  meds: { numerator: t.medsUp.failures, denominator: t.medsUp.attempts, rate: t.medsUp.failureRate },
+}));
 ---
-<section class="panel evidence-summary" aria-labelledby="results-summary-title">
-  <h2 id="results-summary-title">Results at a glance</h2>
-  <p>Seasons {seasons.join('–')} · Battlefield {tiers.join('–')} · Eligible complete-team attempts, excluding cleanups. {attack ? 'Clear rate means all five defenders defeated.' : 'Attack failure rate means the attacking team did not clear all five defenders.'} These are observed results within this guide’s selection rules.</p>
-  <div class="summary-scroll" tabindex="0" role="region" aria-label="Team results summary"><table><thead><tr><th>Selected {attack ? 'attack core' : 'defense team'}</th><th>{attack ? 'Clear rate' : 'Attack failure rate'}</th><th>{attack ? 'Clears / attempts' : 'Failed attacks / attempts'}</th></tr></thead><tbody>{teams.map(team => <tr data-summary-team={team.id}><th scope="row"><a href={`#${team.anchor}`}>{team.title}</a></th><td>{percent((attack ? team.clearRate : team.failureRate) ?? null)}</td><td>{number(attack ? team.clears! : team.failures)} / {number(team.attempts)}</td></tr>)}</tbody></table></div>
-</section>
-<style>.evidence-summary h2{margin-top:0}.evidence-summary p{font-size:.95rem;line-height:1.6}.summary-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;padding:.65rem;border-bottom:1px solid #393939}td{white-space:nowrap}a{color:#d4af37}thead{color:#d4af37}</style>
+<nav class="team-jump-nav evidence-summary" id="team-jump-nav" aria-labelledby="team-list-title" tabindex="-1">
+  <header>
+    <h2 id="team-list-title">{attack ? 'Attack' : 'Defense'} rankings</h2>
+    <div class="war-search" hidden>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input id="find-team" type="search" aria-label={attack ? 'Find a team or core hero' : 'Find a team or defender'}
+        placeholder={attack ? 'Find a team or core hero' : 'Find a team or defender'} aria-controls="ranked-teams" autocomplete="off" />
+      <button type="button" aria-label="Clear search" hidden>×</button>
+    </div>
+  </header>
+  <p id="results-summary-title">
+    <strong>Seasons {scope.seasons[0]}–{scope.seasons.at(-1)} · Battlefield {scope.tiers[0]}–{scope.tiers.at(-1)}.</strong>{' '}
+    {attack
+      ? 'A clear defeats all five defenders. Every core hero must be present.'
+      : 'A hold means at least one defender survived. It counts failed attacks against these five heroes with their listed Machine of War.'}
+    Complete battles only, excluding cleanups.
+    <span data-sample="meds">Meds Up shows battles with a defender health buff. Rank and usage still reflect all battles.</span>
+  </p>
+  <p class="search-status" role="status"></p>
+  <div class="ranking-labels" aria-hidden="true">
+    <span>Team</span><span>{attack ? 'Core heroes' : 'Heroes + Machine of War'}</span>
+    <span><span data-sample="meds">Meds Up · </span>{label}</span>
+  </div>
+  <ol id="ranked-teams">
+    {rows.map((t, index) => (
+      <li data-summary-team={t.id} data-keywords={[t.title,...t.heroes.map(id => units[id].name)].join(' ')}
+        style={`--rank-light:${Math.max(0, 1 - index * .36)}`}>
+        <a href={`#${t.anchor}`}>
+          <span class="rank-team"><b>{String(index+1).padStart(2,'0')}</b>{t.title}</span>
+          <span class="rank-lineup">
+            {t.heroes.map(id => <img src={units[id].image!} width="44" height="44" alt={units[id].name} title={units[id].name} loading="lazy" />)}
+            {t.machine ? <img class="rank-machine" src={units[t.machine].image!} width="44" height="44"
+              alt={units[t.machine].name} title={units[t.machine].name} loading="lazy" /> :
+            t.heroes.length < 5 && <small>+{5 - t.heroes.length} flex</small>}
+          </span>
+          <span class="rank-rate" data-sample="all"><span class="sr-label">{label}</span><strong>{percent(t.rate)}</strong>
+            <span>{ratio(t.count, t.attempts)}</span></span>
+          <span class="rank-rate" data-sample="meds"><span class="sr-label">Meds Up {label}</span><strong>{percent(t.meds.rate)}</strong>
+            <span>{ratio(t.meds.numerator, t.meds.denominator)}</span></span>
+          <span aria-hidden="true" class="rank-arrow">→</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>
+<script>
+  const search = document.querySelector<HTMLElement>('.war-search');
+  if (search) {
+    const field = search.querySelector('input')!;
+    const reset = search.querySelector('button')!;
+    const status = document.querySelector<HTMLElement>('.search-status')!;
+    const entries = [...document.querySelectorAll<HTMLElement>('[data-summary-team]')];
+    const normalize = (s: string) => s.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
+    const filter = () => {
+      const query = normalize(field.value);
+      let count = 0;
+      for (const row of entries) {
+        row.hidden = !normalize(row.dataset.keywords!).includes(query);
+        if (!row.hidden) count++;
+      }
+      reset.hidden = !field.value;
+      status.textContent = !field.value ? '' : count ? `${count} of ${entries.length} teams` : 'No matching team. Try another name.';
+    };
+    search.hidden = false;
+    field.addEventListener('input', filter);
+    reset.addEventListener('click', () => { field.value = ''; filter(); field.focus(); });
+    window.addEventListener('pageshow', filter);
+    filter();
+  }
+</script>

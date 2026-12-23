@@ -1,0 +1,23 @@
+---
+import UnitPortrait from './UnitPortrait.astro';
+import { units, type GuideTeam } from '../../lib/guildWars';
+import { units as defenseUnits, type DefendTeam } from '../../lib/guildWarsDefend';
+
+interface Props { team: GuideTeam | DefendTeam; index: number }
+const { team, index } = Astro.props;
+const isDefense = 'heroes' in team;
+const heroes = isDefense ? team.heroes : team.core;
+const registry = isDefense ? defenseUnits : units;
+const machine = isDefense && defenseUnits[team.mow];
+---
+<header class="team-header">
+  <h2 id={`${team.anchor}-title`}><span class="team-number">{String(index + 1).padStart(2, '0')}</span>{team.title}</h2>
+  {machine ? <span class="team-setup">
+    {machine.image && <img src={machine.image} width="38" height="38" alt="" loading="lazy" />}
+    <span>Defense with <b>{machine.name}</b></span>
+  </span> :
+  <span class="team-setup">{heroes.length === 5 ? 'Full attack core' : `${heroes.length} core + ${5 - heroes.length} flex`}</span>}
+</header>
+<div class="core-lineup">
+  {heroes.map(id => <UnitPortrait id={id} core registry={registry} linkToGuide />)}
+</div>

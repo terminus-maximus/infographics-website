@@ -1,0 +1,69 @@
+---
+import GuideOpening from '../art/GuideOpening.astro';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../Header.astro';
+import Footer from '../Footer.astro';
+import InfographicUpdated from '../InfographicUpdated.astro';
+import RecommendationSections from '../RecommendationSections.astro';
+import FloatingTeamList from './FloatingTeamList.astro';
+import GuideSwitch from './GuideSwitch.astro';
+import Matchup from './Matchup.astro';
+import EvidenceSummary from './EvidenceSummary.astro';
+import attack from '../../data/guild-wars/editorial.json';
+import defend from '../../data/guild-wars/defend-editorial.json';
+import { mostRecorded, type Side } from '../../lib/guildWarMatchups';
+import '../../styles/field-guides.css';
+import '../../styles/guild-wars.css';
+import '../../styles/war-results.css';
+import '../../styles/guild-war-teams.css';
+
+interface Props { kind: Side }
+const { kind } = Astro.props;
+const offense = kind === 'attack';
+const { title, description, edition, infographic } = offense ? attack : defend;
+const alt = offense
+  ? 'Guild War Top 10 Attack Teams with core heroes, flex choices and Machines of War'
+  : 'Guild War Top 10 Defend Teams with Machines of War and their most common counters';
+---
+<Layout title={`${title} | Terminus Maximus Infographics`} description={description} image={infographic.webp} url={`/guild-wars/${kind}/`}>
+  <Header />
+  <main class="tm-guide tm-war gw-ranked" data-guide={kind}>
+    <GuideOpening title={title.replace(/^Guild War /, '')}
+      kicker={{ label: 'Guild Wars', href: '/guild-wars/', suffix: ` · ${edition}` }}
+      hero={offense ? 'genesKelermorph' : 'deathBlightlord'}
+      summary={offense ? 'Pick a core, check its matchups and fill the open slots.' : 'Find the defense you face and see which teams cleared it.'}
+      cta="Find a team" target="#team-jump-nav" artwork={infographic.png} artworkTitle={title} />
+    <div class="tm-wrap tm-manual gw-guide">
+      <div class="war-nav">
+        <GuideSwitch current={kind} />
+        <FloatingTeamList />
+        <fieldset class="battle-condition">
+          <legend class="sr-label">Battle sample for rankings and matchup rates</legend>
+          <label><input type="radio" name="condition" value="all" checked /><span>All<span class="long-label"> battles</span></span></label>
+          <label><input id="meds-up" type="radio" name="condition" value="meds" /><span>Meds Up</span></label>
+        </fieldset>
+      </div>
+      <div class="war-lead">
+        <figure id="infographic-title" aria-label={alt}>
+          <a class="image-link" href={infographic.png} target="_blank" rel="noopener noreferrer" data-tm-view
+            data-ga4-infographic-open data-ga4-infographic-title={title} data-ga4-link-source="image">
+            <img class="infographic" src={infographic.webp} alt={alt} width={infographic.width} height={infographic.height} fetchpriority="high" />
+          </a>
+          <figcaption>
+            <a href={infographic.png} target="_blank" rel="noopener noreferrer" data-ga4-infographic-open
+              data-ga4-infographic-title={title} data-ga4-link-source="caption">Full-size infographic ↗</a>
+            <a href={infographic.png} download data-ga4-infographic-open data-ga4-infographic-title={title} data-ga4-link-source="download">Download PNG ↓</a>
+            <InfographicUpdated imageSrc={infographic.png} />
+          </figcaption>
+        </figure>
+        {mostRecorded && <Matchup />}
+      </div>
+      <EvidenceSummary kind={kind} />
+      <slot name="methods" />
+      <p class="hero-guide-note">Select a hero below to open their <a href="/heroes/">Hero Guide</a> with stats, abilities and ratings.</p>
+      <slot />
+      <RecommendationSections />
+    </div>
+  </main>
+  <Footer />
+</Layout>

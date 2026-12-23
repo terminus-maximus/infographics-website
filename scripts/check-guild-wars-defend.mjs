@@ -6,23 +6,27 @@ import { readReport, fraction } from './import-guild-wars.mjs';
 import { normalizeDefendReport, recordsPathFor } from './import-guild-wars-defend.mjs';
 import { checkObserved } from './check-guild-wars-observed.mjs';
 import { percent, ratio } from '../src/lib/guildWarsFormat.mjs';
+import { guideBuild, checkGuide, checkMatchups, withoutMobileLabels } from './guild-war-guide-checks.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const { built, reportPath } = guideBuild(root);
 const read = file => readFileSync(resolve(root, file), 'utf8');
 const dataText = read('src/data/guild-wars/defenders.json'), data = JSON.parse(dataText);
 const meta = JSON.parse(read('src/data/guild-wars/defend-editorial.json'));
 const attackMeta = JSON.parse(read('src/data/guild-wars/editorial.json'));
-const page = read('dist/guild-wars/defend/index.html');
-const attack = read('dist/guild-wars/attack/index.html');
-const landing = read('dist/guild-wars/index.html'), home = read('dist/index.html');
+const page = built('guild-wars/defend/index.html');
+const attack = built('guild-wars/attack/index.html');
+const landing = built('guild-wars/index.html'), home = built('index.html');
 const all = (html, re) => [...html.matchAll(re)];
-const strip = html => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+const strip = html => withoutMobileLabels(html).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 assert(page.includes(meta.title) && page.includes(meta.description));
 assert.equal(data.units['mow:death_crawler_01'].name, 'PBC');
 assert(!page.includes('Foetid Bloat-Drone'));
 assert(page.includes('rel="canonical" href="https://terminusmaximus.com/guild-wars/defend/"'));
 assert(!/Heroes exactly|Complete Team exactly|Hard Maps|Popular flex options|Flex choices/.test(page));
-assert.equal(all(page, /Team Tips coming soon/g).length, 10);
+assert(!page.includes('Team Tips coming soon'));
+const ranking = checkGuide(page, meta, data, true);
+checkMatchups(attack, page, attackMeta, meta, data);
 assert.equal(data.teams.length, 10);
 assert.equal(data.teams.reduce((n, t) => n + t.attempts, 0), data.scope.exactDefenseAttempts);
 if (meta.edition === 'November 2026') {
@@ -79,8 +83,14 @@ for (const [index, team] of data.teams.entries()) {
   assert(strip(grid).includes(`BF${commonTier.tier} ${percent(commonTier.share)}`));
   const core = section.match(/<div class="core-lineup"[^>]*>([\s\S]*?)<\/div>/)[1];
   assert.deepEqual(all(core, /data-unit-id="([^"]+)"/g).map(([, id]) => id), editorial.heroes);
-  const jump = page.match(new RegExp(`<a href="#${editorial.anchor}"[^>]*>([\\s\\S]*?)<\\/a>`))[1];
+  const jump = ranking.match(new RegExp(`<a href="#${editorial.anchor}"[^>]*>([\\s\\S]*?)<\\/a>`))[1];
   assert(jump.includes(`src="${data.units[editorial.heroes[0]].image}"`), 'Defender captain portrait');
+  const overlapping = meta.teams.filter(m => m.id !== editorial.id && m.heroes.some(hero => editorial.heroes.includes(hero)));
+  if (overlapping.length) {
+    const shared = section.split(`id="${editorial.anchor}-tips"`)[1].split('</details>')[0];
+    assert(shared.includes('Shared heroes'));
+    for (const other of overlapping) assert(shared.includes(`href="#${other.anchor}"`));
+  }
   const usage = section.match(/<ul class="usage-options"[^>]*>([\s\S]*?)<\/ul>/)[1];
   const options = team.mows.filter(m => m.share >= .05);
   assert.deepEqual(all(usage, /data-unit-id="([^"]+)"/g).map(([, id]) => id), options.map(m => m.unit));
@@ -92,7 +102,8 @@ for (const [index, team] of data.teams.entries()) {
   checkObserved(section, team.observed, editorial.heroes, data.units, true);
   const tables = all(section, /<tbody[^>]*>([\s\S]*?)<\/tbody>/g);
   assert.equal(tables.length, 3);
-  const counterRows = all(tables[1][1], /<tr\b[^>]*>([\s\S]*?)<\/tr>/g);
+  const tableBody = name => section.split(`<table class="${name}"`)[1].match(/<tbody[^>]*>([\s\S]*?)<\/tbody>/)[1];
+  const counterRows = all(tableBody('counter-table'), /<tr\b[^>]*>([\s\S]*?)<\/tr>/g);
   assert.equal(counterRows.length, 10);
   for (const [i, counter] of team.counters.entries()) {
     if (i) assert(team.counters[i - 1].clears >= counter.clears, 'Counter clear-count order');
@@ -106,16 +117,17 @@ for (const [index, team] of data.teams.entries()) {
       assert(attack.includes(`id="${linked.anchor}"`));
     } else assert(!row.includes('href="/guild-wars/attack/#'), 'Removed cores must not link to a missing section');
     assert.deepEqual(all(row, /<img[^>]*src="([^"]+)"/g).map(([, src]) => src), historical.core.map(id => data.units[id].image), 'Counter portrait order');
+    assert(row.includes(`>${counter.evidence}</span>`));
     assert.equal(counter.perfectPerAttempt, fraction(counter.perfect, counter.attempts));
     assert.equal(counter.perfectPerClear, fraction(counter.perfect, counter.clears));
     assert.deepEqual(all(row, /<td[^>]*>([\s\S]*?)<\/td>/g).map(([, cell]) => strip(cell)), [
-      `${percent(counter.clearRate)} ${ratio(counter.clears, counter.attempts)}`,
-      `${percent(counter.medsUp.clearRate)} ${ratio(counter.medsUp.clears, counter.medsUp.attempts)}`,
-      `${percent(counter.perfectPerAttempt)} ${ratio(counter.perfect, counter.attempts)}`,
-      `${percent(counter.perfectPerClear)} ${ratio(counter.perfect, counter.clears)}`,
+      `${percent(counter.clearRate)} ${counter.attempts ? ratio(counter.clears, counter.attempts) : 'No attempts'}`,
+      `${percent(counter.medsUp.clearRate)} ${counter.medsUp.attempts ? ratio(counter.medsUp.clears, counter.medsUp.attempts) : 'No attempts'}`,
+      `${percent(counter.perfectPerAttempt)} ${counter.attempts ? ratio(counter.perfect, counter.attempts) : 'No attempts'}`,
+      `${percent(counter.perfectPerClear)} ${counter.clears ? ratio(counter.perfect, counter.clears) : 'No clears'}`,
     ]);
   }
-  const tierRows = all(tables[2][1], /<tr\b[^>]*>([\s\S]*?)<\/tr>/g);
+  const tierRows = all(tableBody('battlefield-table'), /<tr\b[^>]*>([\s\S]*?)<\/tr>/g);
   assert.equal(tierRows.length, data.scope.tiers.length);
   assert.deepEqual(tiers.map(t => t.tier), data.scope.tiers);
   for (const key of ['attempts', 'failures', 'clears', 'perfect', 'withDeaths']) {
@@ -139,7 +151,7 @@ assert.equal(noData.length, 1);
 assert.equal(noData[0].clearRate, null);
 assert.equal(percent(noData[0].clearRate), '—');
 assert.equal(percent(0), '0.0%');
-const methods = page.slice(page.indexOf('<details class="methods-definitions"'), page.indexOf('<nav class="panel team-jump-nav"'));
+const methods = page.slice(page.indexOf('<details class="methods-definitions"'), page.indexOf('<p class="hero-guide-note"'));
 assert.deepEqual(all(methods, /<summary[^>]*>(.*?)<\/summary>/g).map(([, heading]) => heading), ['Methods &amp; Definitions', 'Criteria', 'Data Sources', 'Metrics Explained', 'Methodology']);
 assert.deepEqual(all(landing, /class="card" href="([^"]+)"/g).map(([, href]) => href), ['/guild-wars/attack/', '/guild-wars/defend/']);
 const homeWars = home.match(/<h2[^>]*>Guild Wars<\/h2>([\s\S]*?)<\/section>/)[1];
@@ -148,8 +160,8 @@ const menu = home.match(/id="guild-wars-menu"[^>]*>([\s\S]*?)<\/div>/)[1];
 assert.deepEqual(all(menu, /href="([^"]+)"/g).map(([, href]) => href), ['/guild-wars/attack/', '/guild-wars/defend/']);
 assert(attack.includes('data-recommendation-route="/guild-wars/defend/"'));
 assert(!page.includes('data-recommendation-route="/guild-wars/defend/"'));
-if (process.argv[2]) {
-  const sourcePath = resolve(process.argv[2]);
+if (reportPath) {
+  const sourcePath = resolve(reportPath);
   const report = readReport(sourcePath), recordsPath = recordsPathFor(sourcePath);
   assert.deepEqual(data, await normalizeDefendReport(report, recordsPath));
   const badSwap = structuredClone(report);

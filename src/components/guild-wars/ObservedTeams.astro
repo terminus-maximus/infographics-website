@@ -2,18 +2,39 @@
 import UnitPortrait from './UnitPortrait.astro';
 import { number, percent, ratio, type ObservedSet, type Unit } from '../../lib/guildWars';
 import { heroHrefById } from '../../lib/heroes.mjs';
-interface Props { evidence: ObservedSet; core: string[]; title: string; registry: Record<string, Unit>; defense?: boolean; linkHeroes?: boolean }
-const { evidence, core, title, registry, defense = false, linkHeroes = false } = Astro.props;
+interface Props { anchor: string; evidence: ObservedSet; core: string[]; title: string; registry: Record<string, Unit>; defense?: boolean; linkHeroes?: boolean }
+const { anchor, evidence, core, title, registry, defense = false, linkHeroes = false } = Astro.props;
 const rateLabel = defense ? 'Hold Rate' : 'Win Rate';
 const allowSwap = defense || core.length === 5;
+// Apply the display filter after ranking, without promoting rows from outside the top ten.
+const limitedCount = evidence.rows.filter(row => row.limited).length;
+const shownCount = evidence.rows.length - limitedCount;
+const tableId = `${anchor}-lineups`;
 ---
 <details class="observed-teams">
-  <summary>{defense ? 'Observed Defenses' : 'Observed Teams'}</summary>
+  <summary id={`${anchor}-observed`}>{defense ? 'Observed Defenses' : 'Observed Teams'}</summary>
   <div class="disclosure-body">
-    <p class="table-intro">Exact five heroes + recorded MoW. {allowSwap ? 'Includes single-hero swaps.' : 'Every core hero is required.'} Minimum 10 attempts.</p>
     {evidence.rows.length ? <>
-      <p class="table-count">{evidence.total > 10 ? `Top 10 of ${number(evidence.total)} qualifying combinations.` : `${number(evidence.total)} qualifying ${evidence.total === 1 ? 'combination' : 'combinations'}.`} Sorted by highest {rateLabel.toLowerCase()}. <span class="limited-sample">Limited sample</span>: fewer than 20 attempts.</p>
-      <div class="table-scroll" tabindex="0" role="region" aria-label={`${title} observed ${defense ? 'defenses' : 'teams'}`}>
+      <p class="table-intro">Five heroes and their recorded MoW. {allowSwap ? 'Includes single-hero swaps.' : 'Every core hero is required.'}</p>
+      <p class="table-count">
+        {evidence.total > evidence.rows.length
+          ? `Top ${evidence.rows.length} of ${number(evidence.total)} qualifying lineups by ${rateLabel.toLowerCase()}.`
+          : `${number(evidence.total)} qualifying ${evidence.total === 1 ? 'lineup' : 'lineups'} by ${rateLabel.toLowerCase()}.`}
+      </p>
+      {limitedCount > 0 && (
+        <div class="sample-filter">
+          <label>
+            <input type="checkbox" aria-controls={tableId} />
+            <span>Include limited samples <span class="range">(10–19 attempts)</span></span>
+          </label>
+          <span class="sample-count" role="status">
+            <span class="regular-count">{shownCount} of {evidence.rows.length} shown</span>
+            <span class="all-count">{evidence.rows.length} of {evidence.rows.length} shown</span>
+          </span>
+        </div>
+      )}
+      {shownCount === 0 && <p class="no-large-sample">No lineup in this list has 20 attempts yet. Include limited samples to see the results.</p>}
+      <div class="table-scroll" id={tableId} tabindex="0" role="region" aria-label={`${title} observed ${defense ? 'defenses' : 'teams'}`}>
         <table>
           <caption>{title}: observed {defense ? 'defenses' : 'teams'}, highest {rateLabel.toLowerCase()} first</caption>
           <thead><tr><th scope="col">Complete Team</th><th scope="col">{rateLabel} ↓</th><th scope="col">{defense ? 'Holds' : 'Wins'} / Attempts</th></tr></thead>
@@ -21,7 +42,7 @@ const allowSwap = defense || core.length === 5;
             const removed = core.filter(id => !row.team.includes(id));
             const added = row.team.filter(id => !core.includes(id));
             const ordered = [...core.filter(id => row.team.includes(id)), ...added];
-            return <tr>
+            return <tr data-limited={row.limited || undefined}>
               <th scope="row"><div class="lineup">{ordered.map(id => <UnitPortrait id={id} compact core={core.includes(id)} registry={registry} linkToGuide={linkHeroes} />)}<UnitPortrait id={row.mow} compact registry={registry} /></div>{removed.length === 1 && <p class="swap-note">Swap: {linkHeroes ? <a href={heroHrefById(removed[0])} title={`${registry[removed[0]].name} Hero Guide`} data-hero-guide-link>{registry[removed[0]].name}</a> : registry[removed[0]].name} → {added.map((id, index) => <>{index > 0 && ', '}{linkHeroes ? <a href={heroHrefById(id)} title={`${registry[id].name} Hero Guide`} data-hero-guide-link>{registry[id].name}</a> : registry[id].name}</>)}</p>}</th>
               <td><span class="field-name" aria-hidden="true">{rateLabel}</span><strong>{percent(row.rate)}</strong>{row.limited && <span class="limited-sample">Limited sample</span>}</td>
               <td><span class="field-name" aria-hidden="true">{defense ? 'Holds' : 'Wins'} / Attempts</span>{ratio(row.wins, row.attempts)}</td>
@@ -38,8 +59,29 @@ const allowSwap = defense || core.length === 5;
   table { width: 100%; border-collapse: collapse; text-align: left; font-size: .875rem; font-variant-numeric: tabular-nums; }
   caption { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .table-intro { font-size: .875rem; }
-  .table-note, .table-count, .table-hint { font-size: .8rem; }
-  .table-hint { display: none; }
+  .table-note, .table-count, .no-large-sample { font-size: .8rem; }
+  .table-intro { margin-bottom: .25rem; }
+  .table-count { margin: 0 0 .65rem; color: #bbb; }
+  .sample-filter {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    gap: .2rem 1rem; padding: .25rem 0; margin-bottom: .65rem;
+  }
+  .sample-filter label {
+    display: flex; align-items: center; gap: .6rem; min-height: 44px;
+    font-size: .875rem; cursor: pointer; line-height: 1.5;
+  }
+  .sample-filter input { width: 1.1rem; height: 1.1rem; margin: 0; flex: none; accent-color: var(--gold); }
+  .range, .sample-count { color: #bbb; font-size: .8rem; }
+  .range { display: inline-block; }
+  .sample-count { font-variant-numeric: tabular-nums; }
+  .sample-filter:has(input:not(:checked)) ~ .table-scroll tr[data-limited],
+  .sample-filter:has(input:not(:checked)) ~ .no-large-sample + .table-scroll,
+  .sample-filter:has(input:not(:checked)) .all-count,
+  .sample-filter:has(input:checked) .regular-count,
+  .sample-filter:has(input:checked) ~ .no-large-sample { display: none; }
+  @supports not selector(:has(*)) {
+    .sample-filter, .no-large-sample { display: none; }
+  }
   th, td { padding: .7rem .8rem; border-bottom: 1px solid #333; vertical-align: middle; }
   th { font-weight: 500; }
   thead th { color: #d4af37; background: #202020; white-space: nowrap; }
@@ -50,5 +92,4 @@ const allowSwap = defense || core.length === 5;
   .swap-note { margin: .65rem 0 0; font-size: .75rem; }
   .limited-sample { display: inline-block; color: #d6c89a; border: 1px solid #6c5b35; border-radius: 4px; padding: .15rem .35rem; font-size: .65rem; }
   td .limited-sample { margin-top: .4rem; }
-  @media(max-width: 900px) { .table-hint { display: block; } }
 </style>

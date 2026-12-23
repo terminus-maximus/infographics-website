@@ -5,14 +5,16 @@ import { resolve } from 'node:path';
 import { readReport, normalizeReport, fraction } from './import-guild-wars.mjs';
 import { checkObserved } from './check-guild-wars-observed.mjs';
 import { percent, ratio } from '../src/lib/guildWarsFormat.mjs';
+import { guideBuild, checkGuide, withoutMobileLabels } from './guild-war-guide-checks.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const { built, reportPath } = guideBuild(root);
 const read = file => readFileSync(resolve(root, file), 'utf8');
 const dataText = read('src/data/guild-wars/attackers.json');
 const data = JSON.parse(dataText);
 const editorial = JSON.parse(read('src/data/guild-wars/editorial.json'));
-const page = read('dist/guild-wars/attack/index.html');
-const landing = read('dist/guild-wars/index.html');
+const page = built('guild-wars/attack/index.html');
+const landing = built('guild-wars/index.html');
 const strip = html => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 const all = (html, regex) => [...html.matchAll(regex)];
 
@@ -46,9 +48,9 @@ assert(!/[√�]/.test(dataText));
 assert(!/\/Users\/|file:\/\/|entry_id|player_id|war_id|source_url|assigned_distribution|boundary_alternatives|snapshot_sha256/.test(dataText + page + landing), 'Private or unneeded source fields leaked');
 assert(!page.includes('id="report-data"'));
 for (const path of Object.values(editorial.infographic).filter(v => typeof v === 'string')) assert(existsSync(resolve(root, `public${path}`)));
-assert.equal(all(page, /data-ga4-infographic-open/g).length, 4); // Three links + shared analytics listener.
-assert.equal(all(page, /Team use tips coming soon\./g).length, editorial.teams.filter(team => !team.tips).length);
-const methods = page.slice(page.indexOf('<details class="methods-definitions"'), page.indexOf('<nav class="panel team-jump-nav"'));
+const ranking = checkGuide(page, editorial, data);
+assert(!page.includes('Team use tips coming soon.'));
+const methods = page.slice(page.indexOf('<details class="methods-definitions"'), page.indexOf('<p class="hero-guide-note"'));
 assert(methods, 'Missing Methods & Definitions disclosure');
 assert(strip(methods).startsWith('Methods &amp; Definitions'));
 assert.deepEqual(all(methods, /<details class="methods-section"[^>]*>\s*<summary[^>]*>(.*?)<\/summary>/g).map(([, heading]) => heading), ['Criteria', 'Data Sources', 'Metrics Explained', 'Methodology']);
@@ -56,6 +58,17 @@ assert(!/Methodology Notes|Methodology Explained|Coming soon/.test(methods));
 assert(methods.includes('https://www.tacticus.xyz/'));
 assert.equal(all(page, /Shares can add up to more than 100%/g).length, 1);
 assert(!/class="scope"|class="usage-note"|Methodology notes coming soon\.|All \d characters included in every result below/.test(page));
+
+assert(!page.includes('All flex evidence'));
+const mapLabels = { hard: 'Hard map', normal: 'Normal map', unknown: 'Unknown map' };
+const medicaeLabels = { up: 'Meds Up', down_provisional: 'No Meds Buff', unknown: 'Unknown' };
+const mostUsed = rows => rows.filter(row => row.attempts > 0).sort((a,b) => b.attempts - a.attempts).slice(0, 10);
+const evidenceCells = html => all(withoutMobileLabels(html), /<td\b[^>]*>([\s\S]*?)<\/td>/g).map(([,cell]) => strip(cell));
+const outcomeCells = row => [
+  `${percent(row.clearRate)} ${ratio(row.clears, row.attempts)}${row.attempts < 20 ? ' Limited sample' : ''}`,
+  row.wars.toLocaleString('en-US'),
+];
+let flexCount = 0, lineupCount = 0;
 
 for (const [index, meta] of editorial.teams.entries()) {
   const t = data.teams[index];
@@ -70,7 +83,7 @@ for (const [index, meta] of editorial.teams.entries()) {
   assert(bodyText.includes(meta.title));
   const core = section.match(/<div class="core-lineup"[^>]*>([\s\S]*?)<\/div>/)[1];
   assert.deepEqual(all(core, /data-unit-id="([^"]+)"/g).map(([, id]) => id), meta.core, 'Core portrait order');
-  const jump = page.match(new RegExp(`<a href="#${meta.anchor}"[^>]*>([\\s\\S]*?)<\\/a>`))[1];
+  const jump = ranking.match(new RegExp(`<a href="#${meta.anchor}"[^>]*>([\\s\\S]*?)<\\/a>`))[1];
   assert(jump.includes(`src="${data.units[meta.core[0]].image}"`), 'Captain portrait');
   assert.equal(t.clears + t.failures, t.attempts);
   assert.equal(t.perfect + t.withDeaths, t.clears);
@@ -92,26 +105,55 @@ for (const [index, meta] of editorial.teams.entries()) {
     const eligible = listIndex === 0 ? (meta.featuredReplacements?.length ? meta.featuredReplacements.map(id => candidates.find(row => row.unit === id)) : candidates.slice(0, 5)) : candidates.filter(row => row.share !== null && row.share >= minimum).slice(0, limit);
     assert.deepEqual(displayed, eligible.map(row => row.unit), `${meta.title} usage cutoff/order differs`);
     for (const row of eligible) {
-      assert(strip(usageLists[listIndex][1]).includes(listIndex === 0 ? `${ratio(row.attempts, row.denominator)} attacks` : `${row.attempts.toLocaleString('en-US')} attacks`));
       assert(strip(usageLists[listIndex][1]).includes(percent(row.share)));
-      if (listIndex === 0) {
-        assert(strip(usageLists[0][1]).includes(percent(row.clearRate)));
-        assert(strip(usageLists[0][1]).includes(`${ratio(row.clears, row.attempts)} clears / attempts`));
-        assert(strip(usageLists[0][1]).includes(`${row.wars.toLocaleString('en-US')} wars`));
-      }
+      if (listIndex === 1) assert(strip(usageLists[1][1]).includes(`${row.attempts.toLocaleString('en-US')} attacks`));
     }
   }
   checkObserved(section, t.observed, meta.core, data.units);
   const flexRows = t.flexAnalysis?.flex || t.flex;
-  assert.deepEqual(all(section, /data-flex-evidence-id="([^"]+)"/g).map(([,id]) => id), flexRows.map(row => row.unit));
+  const options = mostUsed(flexRows);
+  const evidence = all(section, /<tr data-flex-evidence-id="([^"]+)"[^>]*>([\s\S]*?)<\/tr>/g);
+  assert.deepEqual(evidence.map(([,id]) => id), options.map(row => row.unit), `${meta.title} most-used flex heroes`);
+  if (options.length === 10) assert(section.includes('>Top 10 flex options</summary>'));
+  for (const [i, row] of options.entries()) {
+    assert.deepEqual(evidenceCells(evidence[i][2]), [
+      `${percent(row.share)} ${ratio(row.attempts, row.denominator)} attacks`, ...outcomeCells(row),
+    ], row.unit);
+  }
+  flexCount += evidence.length;
+  const lineups = mostUsed(t.flexAnalysis?.replacementLineups ?? []);
+  const nested = section.match(/<details class="replacement-lineups"[^>]*>([\s\S]*?)<\/details>/)?.[1] ?? '';
+  const rendered = all(nested, /<tr\b[^>]*>([\s\S]*?)<\/tr>/g).slice(1);
+  assert.equal(rendered.length, lineups.length, `${meta.title} most-used replacements`);
+  if (lineups.length === 10) assert(nested.includes('>Top 10 replacement lineups</summary>'));
+  for (const [i, row] of lineups.entries()) {
+    const html = rendered[i][1].replaceAll('&#39;', "'").replaceAll('&#x27;', "'").replaceAll('&amp;', '&');
+    const names = ids => ids.map(id => data.units[id].name);
+    const heroes = [...meta.core.filter(id => row.team.includes(id)), row.replacement];
+    assert.equal(strip(html.match(/<th\b[^>]*>([\s\S]*?)<\/th>/)[1]), `${names(row.omittedCore).join(', ')} → ${data.units[row.replacement].name}`);
+    assert.deepEqual(evidenceCells(html), [names(heroes).join(' + '), ...outcomeCells(row)], meta.title);
+    assert.equal(all(html, /<a href="\/heroes\//g).length, 5);
+  }
+  lineupCount += rendered.length;
+  // Validate the entire underlying sample, including options outside the top ten.
   for (const row of flexRows) {
     assert.equal(row.share, fraction(row.attempts, row.denominator));
     assert.equal(row.clearRate, fraction(row.clears, row.attempts));
     assert.equal(row.denominator, t.flexAnalysis?.attempts || t.attempts);
   }
-  const tables = all(section.slice(section.indexOf('<div class="evidence"')), /<tbody\b[^>]*>([\s\S]*?)<\/tbody>/g);
-  assert.equal(tables.length, 2);
-  assert.equal(all(tables[1][1], /<tr\b[^>]*>/g).length, t.contexts.length);
+  const maps = section.match(/<details class="hard-maps"[^>]*>([\s\S]*?)<\/details>/)?.[1];
+  assert(maps?.includes(`id="${meta.anchor}-hard-maps"`));
+  const mapRows = all(maps, /<tr\b[^>]*>([\s\S]*?)<\/tr>/g);
+  const mapCells = html => all(html, /<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/g).map(([,cell]) => strip(cell));
+  assert.deepEqual(mapCells(mapRows[0][1]), ['Map', 'Medicae', 'Clear rate', 'Clears / attempts']);
+  assert.equal(mapRows.length, t.contexts.length + 1);
+  for (const [i, context] of t.contexts.entries()) {
+    assert.equal(context.clearRate, fraction(context.clears, context.attempts));
+    assert.deepEqual(mapCells(mapRows[i+1][1]), [
+      mapLabels[context.map], medicaeLabels[context.medicae],
+      percent(context.clearRate), ratio(context.clears, context.attempts),
+    ], `${meta.title} map and Medicae results`);
+  }
   if (t.flexAnalysis) {
     const f = t.flexAnalysis;
     assert.equal(f.flex.reduce((n,r) => n+r.attempts,0), f.replacementAttempts);
@@ -131,7 +173,6 @@ if (editorial.edition === 'November 2026') {
   const blood = data.teams[2].flexAnalysis.flex.find(r => r.unit === 'bloodTerminator');
   assert.deepEqual([gsc.attempts,gsc.denominator,gsc.clears,gsc.wars],[948,5032,910,180]);
   assert.deepEqual([blood.attempts,blood.denominator,blood.clears,blood.wars],[763,3997,643,185]);
-  assert(page.includes('Last updated on') && page.includes('datetime="2026-11-22"'));
   assert(!page.includes('October 2026 infographic'));
   assert(!page.includes('3.8% occurrence'));
 }
@@ -158,8 +199,8 @@ if (editorial.edition === 'September 2026') {
   assert.deepEqual(howl.flex.slice(0,3).map(r => [data.units[r.unit].name,r.attempts,r.share]), [['Khârn',1215,1215/2199],['Kariyan',1004,1004/2199],['Bellator',575,575/2199]]);
 }
 
-if (process.argv[2]) {
-  const report = readReport(resolve(process.argv[2]));
+if (reportPath) {
+  const report = readReport(resolve(reportPath));
   assert.deepEqual(normalizeReport(report), data, 'Generated dataset differs from the explicit accepted report');
   const bad = { ...report, cards: report.cards.slice(1) };
   assert.throws(() => normalizeReport(bad), /Editorial mapping required/);
@@ -198,4 +239,4 @@ if (process.argv[2]) {
   }
   console.log('Accepted report reconciled; changed-core rejection and exact co-occurrence checks passed.');
 }
-console.log(`Guild Wars checks passed: 10 cores, ${new Set(data.teams.flatMap(t => t.core)).size} distinct heroes, 20 rendered tables, single observed disclosure per core, up to ten rate-ranked configurations, counts, denominators, assets, and labels.`);
+console.log(`Guild Wars checks passed: 10 cores, ${new Set(data.teams.flatMap(t => t.core)).size} distinct heroes, ${flexCount} flex heroes, ${lineupCount} replacement lineups, single observed disclosure per core, up to ten rate-ranked configurations, counts, denominators, assets, and labels.`);

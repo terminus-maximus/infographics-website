@@ -1,0 +1,54 @@
+---
+import { matchups, mostRecorded as initial, roster } from '../../lib/guildWarMatchups';
+import { units, scope } from '../../lib/guildWarsDefend';
+
+const sides = ['attack', 'defend'] as const;
+---
+<section class="war-picker" id="matchup" tabindex="-1" aria-labelledby="matchup-title" data-matchups={JSON.stringify(matchups)}>
+  <header>
+    <h2 id="matchup-title">Check a matchup</h2>
+    <span>BF{scope.tiers[0]}–{scope.tiers.at(-1)} · S{scope.seasons[0]}–{scope.seasons.at(-1)}</span>
+  </header>
+  <div class="pair-teams">
+    {sides.map(side => (
+      <div class="pair-side" data-side={side}>
+        <label for={`pick-${side}`}>{side === 'attack' ? 'Attack core' : 'Defense'}</label>
+        <div class="pair-choice" hidden>
+          <span aria-hidden="true">{roster[side].find(team => team.anchor === initial[side])!.title}</span>
+          <svg width="15" height="10" viewBox="0 0 15 10" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="m2 2 5.5 5.5L13 2" /></svg>
+          <select id={`pick-${side}`}>
+            {roster[side].map(team =>
+              <option value={team.anchor} selected={team.anchor === initial[side]}>{team.title}</option>)}
+          </select>
+        </div>
+        {roster[side].map(team =>
+          <a class="pair-lineup" href={`/guild-wars/${side}/#${team.anchor}`} data-lineup={team.anchor} hidden={team.anchor !== initial[side]}
+            aria-label={`Open ${team.title} ${side === 'attack' ? 'attack core' : 'defense'} · ${team.heroes.map(id => units[id].name).join(', ')}`}>
+            <strong>{team.title}</strong>
+            <span class="pair-portraits">{team.heroes.map(id => <img src={units[id].image!} alt="" title={units[id].name} width="38" height="38" loading="lazy" />)}</span>
+            <span>{side === 'attack' ? 'Attack lineup' : 'Defense lineup'} <span aria-hidden="true">→</span></span>
+          </a>)}
+      </div>
+    ))}
+  </div>
+  <div role="status" aria-atomic="true">
+    <div class="pair-score">
+      <div data-sample="all"><strong data-field="rate">{initial.rate}</strong><span>Clear rate</span></div>
+      <div data-sample="meds"><strong data-field="medsRate">{initial.medsRate}</strong><span>Meds Up clear rate</span></div>
+      <p><b data-sample="all" data-field="record">{initial.record}</b><b data-sample="meds" data-field="medsRecord">{initial.medsRecord}</b>
+        <span data-sample="meds" data-field="medsEvidence">{initial.medsEvidence}</span>
+        <span data-sample="all" data-field="evidence" data-supported={initial.evidence === 'Supported' || undefined}>{initial.evidence}</span>
+      </p>
+    </div>
+  </div>
+  <p class="pair-rule">All core attackers against at least <strong>3 of 5 defenders</strong>, with any Machine of War. Meds Up means a defender health buff.</p>
+  <details class="sample-detail">
+    <summary>Matchup evidence</summary>
+    <p>Overall clears · <b data-field="record">{initial.record}</b> across <span data-field="wars">{initial.wars}</span>.<br />
+    Meds Up clears · <b data-field="medsRecord">{initial.medsRecord}</b>.</p>
+    <p>Overall evidence · <b data-field="evidence">{initial.evidence}</b>. A supported matchup has at least 30 attempts across 10 wars. The Meds Up sample has no separate rating.</p>
+  </details>
+</section>
+<script>
+  import '../../scripts/guild-war-matchups';
+</script>
