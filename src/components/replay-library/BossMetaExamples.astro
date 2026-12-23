@@ -1,0 +1,124 @@
+---
+import type { ReplayLibraryReplay } from "../../lib/replayLibrary";
+import { getReplayIconPath } from "../../lib/replayLibrary";
+import { formatInfographicDate } from "../../lib/infographicDates";
+
+interface Props {
+  replays: (ReplayLibraryReplay & { supplemental: boolean })[];
+  headingId: string;
+  label: string;
+  archetype: string;
+}
+
+const { replays, headingId, label, archetype } = Astro.props;
+const id = `${headingId}-replays`;
+const hasRaidman = replays.some(r => r.source === "raidman");
+---
+
+<details class="replay-examples-disclosure">
+  <summary id={id}>
+    <span class="replay-examples-title"><span class="replay-role">{label} · </span>{archetype} replays</span>
+    <span class="replay-sources" aria-hidden="true">
+      {replays.some(r => r.source === "youtube") && <img src="/images/replay-library/YTLogo.webp" width="22" height="16" alt="" loading="lazy" />}
+      {hasRaidman && <img src="/images/replay-library/RaidmanLogo.svg" width="22" height="19" alt="" loading="lazy" />}
+    </span>
+    <span class="replay-count-hint">{replays.length} {replays.length === 1 ? "example" : "examples"}</span>
+  </summary>
+  {replays.length === 0 ? (
+    <p class="empty-state">No replay examples are available for this lineup yet.</p>
+  ) : (
+    <div class="replay-examples-content">
+      <div class="example-tools">
+        <p>{hasRaidman ? "Raidman may ask you to sign in." : "Each run uses this exact lineup."}</p>
+        {replays.length > 1 && (
+          <label hidden>Sort by
+            <select aria-label={`Sort ${label} team examples`}>
+              <option value="original">Guide order</option>
+              <option value="damage-desc">Highest damage</option>
+              <option value="damage-asc">Lowest damage</option>
+              <option value="tier-desc">Highest tier</option>
+              <option value="tier-asc">Lowest tier</option>
+              <option value="map-asc">Map A–Z</option>
+              <option value="map-desc">Map Z–A</option>
+              <option value="creator-asc">Creator A–Z</option>
+              <option value="creator-desc">Creator Z–A</option>
+              <option value="date-desc">Newest first</option>
+              <option value="date-asc">Oldest first</option>
+            </select>
+          </label>
+        )}
+      </div>
+      <ul class="meta-runs" aria-labelledby={id}>
+        {replays.map(run => {
+          const date = run.publishedAtTimestamp ? new Date(run.publishedAtTimestamp).toISOString().slice(0, 10) : null;
+          const mapLabel = run.map.replace(/^.*?_([0-9_]+)$/, "Map $1");
+          const raidman = run.source === "raidman";
+          return (
+            <li class="replay-row" data-replay-url={run.videoUrl} data-damage={run.damage} data-creator={run.creator}
+              data-tier={run.tier} data-map={mapLabel} data-date={run.publishedAtTimestamp}>
+              <a class="replay-cell-link" href={run.videoUrl} target="_blank" rel="noopener noreferrer">
+                <span class="run-map" title={run.map}>
+                  <img src={getReplayIconPath("maps", run.map)} width="36" height="48" alt="" loading="lazy" />
+                  <span>{mapLabel}</span>
+                </span>
+                <span class="run-result">
+                  <strong>{run.tier}</strong>
+                  <b title={`${run.damage.toLocaleString("en-US")} damage`}>{run.damageLabel}<span class="sr-only"> damage</span></b>
+                </span>
+                <span class="run-byline">
+                  <b>{run.creator}</b>
+                  {date && <time datetime={date} title={`${run.dateBasis} · ${run.publishedAt}`}>{raidman ? "Battle" : "Upload"} · {formatInfographicDate(date)}</time>}
+                </span>
+                <span class="run-watch" title={[run.sourceLabel, ...(run.sourceLibraries ?? [])].join(" · ")}>
+                  <img src={raidman ? "/images/replay-library/RaidmanLogo.svg" : "/images/replay-library/YTLogo.webp"}
+                    width="24" height="20" alt="" loading="lazy" />
+                  <span><span class="sr-only">Watch on </span>{run.sourceLabel} ↗</span>
+                </span>
+                {run.supplemental && <small class="run-note">L1–L3 example · Excluded from scoring and damage stats</small>}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  )}
+</details>
+
+<script>
+  const compare = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+  document.querySelectorAll<HTMLElement>(".tm-meta .replay-examples-content").forEach(group => {
+    const details = group.closest("details")!;
+    const summary = details.querySelector("summary")!;
+    const list = group.querySelector("ul");
+    // A disclosure near the bottom of a phone can open entirely below the screen.
+    // Reveal the first run on activation while keeping the team label in view.
+    summary.addEventListener("click", () => {
+      requestAnimationFrame(() => {
+        if (!details.open || !list?.firstElementChild) return;
+        const bottom = list.firstElementChild.getBoundingClientRect().bottom;
+        const top = summary.getBoundingClientRect().top;
+        const distance = Math.min(bottom - window.innerHeight + 12, top - 12);
+        if (distance > 0) window.scrollBy({ top: distance, behavior: "instant" });
+      });
+    });
+
+    // The boss, archetype, lineup and machine are constant within each list.
+    const sort = group.querySelector("select");
+    if (!sort || !list) return;
+    const original = Array.from(list.querySelectorAll("li"));
+    sort.closest("label")!.hidden = false;
+    sort.addEventListener("change", () => {
+      const [key, direction] = sort.value.split("-");
+      const ordered = [...original];
+      if (key !== "original") {
+        ordered.sort((a, b) => {
+          const left = a.dataset[key] ?? "";
+          const right = b.dataset[key] ?? "";
+          const result = key === "damage" || key === "date" ? Number(left) - Number(right) : compare.compare(left, right);
+          return (direction === "asc" ? result : -result) || Number(b.dataset.damage) - Number(a.dataset.damage);
+        });
+      }
+      list.append(...ordered);
+    });
+  });
+</script>

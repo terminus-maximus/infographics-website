@@ -1,10 +1,12 @@
 ---
-import GuideOpening from '../../components/art/GuideOpening.astro';
-import { raidArt } from '../../lib/raidArt';
-import { guildRaidCrumb } from '../../lib/coverBreadcrumbs';
-import '../../styles/field-guides.css';
-import Viewer from '../../components/art/Viewer.astro';
-import Arrow from '../../components/art/Arrow.astro';
+import GuideOpening from "../../components/art/GuideOpening.astro";
+import { raidArt } from "../../lib/raidArt";
+import { guildRaidCrumb } from "../../lib/coverBreadcrumbs";
+import { imageDimensions } from "../../lib/imageMetadata";
+import "../../styles/field-guides.css";
+import "../../styles/boss-meta.css";
+import Viewer from "../../components/art/Viewer.astro";
+import Arrow from "../../components/art/Arrow.astro";
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import InfographicUpdated from "../../components/InfographicUpdated.astro";
@@ -12,26 +14,21 @@ import Footer from "../../components/Footer.astro";
 import BossMetaScoringFlow from "../../components/replay-library/BossMetaScoringFlow.astro";
 import BossMetaResults from "../../components/replay-library/BossMetaResults.astro";
 import RecommendationSections from "../../components/RecommendationSections.astro";
+import policy from "../../data/boss-meta-policy.json";
 
 const title = "Guild Raid Boss Meta Guide";
 const description =
   "Meta and alternate Guild Raid boss teams, built from researched replay data and creator examples.";
-
 const imageSrc = "/images/boss-meta.png";
 const webImageSrc = "/images/web/boss-meta.webp";
-const imageAlt = "November 2026 Guild Raid Boss Meta infographic with Meta and Alternate teams for all 12 bosses";
-
+const size = await imageDimensions(webImageSrc);
 ---
 
-<Layout
-  title={`${title} | Terminus Maximus Infographics`}
-  description={description}
-  image={webImageSrc}
->
+<Layout title={`${title} | Terminus Maximus Infographics`} description={description} image={webImageSrc}>
   <Header />
-
   <main class="tm-guide tm-meta">
-    <GuideOpening title="Boss Meta Guide" prefix="Tacticus" kicker={guildRaidCrumb} {...raidArt('Cawl')}>
+    <GuideOpening title="Boss Meta Guide" prefix="Tacticus" kicker={guildRaidCrumb} {...raidArt("Cawl")}
+      summary="Compare both teams, then find a replay on your map.">
       <a slot="buttons" class="tm-button tm-primary" href="#boss-jump-nav"
         data-ga4-nav-location="boss_meta_shortcut" data-ga4-nav-section="boss_chooser">Boss teams <Arrow /></a>
       <a slot="buttons" class="tm-button" href={imageSrc} target="_blank" rel="noopener noreferrer"
@@ -39,465 +36,104 @@ const imageAlt = "November 2026 Guild Raid Boss Meta infographic with Meta and A
         data-ga4-link-source="cover"><Arrow zoom />Infographic</a>
     </GuideOpening>
     <Viewer />
+
     <div class="tm-wrap tm-manual">
-      <div class="tm-reference">
-        <p class="tm-context-copy">{description}</p>
-        <InfographicUpdated imageSrc={imageSrc} />
-      </div>
-
-      <section class="infographic-section">
-        <a
-          href={imageSrc}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="image-link"
-          data-ga4-infographic-open
-          data-ga4-infographic-title={title}
-          data-ga4-link-source="image"
-        >
-          <img
-            src={webImageSrc || imageSrc}
-            alt={imageAlt}
-            class="infographic"
-            width="700"
-            height="394"
-            loading="lazy"
-          />
-        </a>
-
-        <p class="caption">
-          <a
-            href={imageSrc}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="caption-link"
-            data-ga4-infographic-open
-            data-ga4-infographic-title={title}
-            data-ga4-link-source="caption"
-          >
-            CLICK FULL-SIZE INFOGRAPHIC
+      <BossMetaResults>
+        <figure id="infographic" class="meta-sheet">
+          <a href={imageSrc} target="_blank" rel="noopener noreferrer" data-tm-view
+            data-ga4-infographic-open data-ga4-infographic-title={title} data-ga4-link-source="image">
+            <img src={webImageSrc} width={size.width} height={size.height} fetchpriority="high"
+              alt="November 2026 Guild Raid Boss Meta infographic with Meta and Alternate teams for all 12 bosses" />
           </a>
-        </p>
-      </section>
+          <figcaption>
+            <a href={imageSrc} target="_blank" rel="noopener noreferrer" data-ga4-infographic-open
+              data-ga4-infographic-title={title} data-ga4-link-source="caption">Open full-size infographic ↗</a>
+            <InfographicUpdated imageSrc={imageSrc} />
+          </figcaption>
+        </figure>
+      </BossMetaResults>
 
-      <section class="content-section">
-        <h2>Boss Meta Guide Basics</h2>
-        <div class="markdown-content">
-          <div class="markdown-content">
-      <p>
-        This guide selects teams from the last 90 days of YouTube replays and main-boss Raidman recordings, with a wider window for bosses that lack recent evidence. Scores reflect those recorded runs; they do not adjust for differences in character investment or maps.
-      </p>
-
-      <ul>
-        <li><strong>⭐ Meta Team</strong> — The highest-scoring team under the current replay rules.</li>
-        <li><strong>🔄 Alternate Team</strong> — The highest-scoring eligible team from a different archetype. The same rule applies to every boss.</li>
-      </ul>
-
-      <p>
-        Every recommendation includes the exact five-character lineup, recommended Machine of War, summary performance statistics, and curated replay examples so you can study how the team plays.
-      </p>
-      </div>
-        </div>
-      </section>
-
-      <section class="content-section">
-        <h2>Boss Meta Teams &amp; Replay Results</h2>
-        <p class="section-intro">
-          Explore the recommended Meta and Alternate team for each Guild Raid boss, including the selected lineup, analyzed performance, and curated replay examples.
-        </p>
-        <p class="section-intro">
-          Replay counts and damage statistics cover the looping stages: <strong>L4, L5, M1, M2 and M3</strong>.
-          Each card states its evidence window beside the replay count. Examples prioritize those stages, with L1–L3 replays from the same window filling available places. These extra examples do not affect the statistics.
-        </p>
-        <p class="hero-guide-note"><strong><a href="/heroes/">Hero Guides</a>:</strong> Select a hero’s name or portrait in a Meta or Alternate team summary for stats, abilities, traits and ratings.</p>
-        <BossMetaResults />
-      </section>
-
-      <section class="content-section" id="methodology">
-        <h2>Methodology & Results</h2>
+      <section id="methodology" aria-labelledby="scoring-title" tabindex="-1">
+        <h2 id="scoring-title">Scoring rules</h2>
         <BossMetaScoringFlow />
         <details class="scoring-rules">
           <summary>Read the full scoring rules</summary>
-        <div class="markdown-content">
           <div class="markdown-content">
-      <h3>How the Analysis Works</h3>
+            <h3>Which runs count?</h3>
+            <p>
+              The <a href="/replay-library/">Replay Library</a> combines reviewed YouTube videos and
+              source-reported Raidman battle records. We use the upload date for YouTube and the battle date for
+              Raidman. A recent upload can show an older battle. The newest complete qualifying record sets
+              the cutoff for every team.
+            </p>
+            <p>
+              To qualify, the same five distinct heroes and Machine of War need at least {policy.minimum_exact_team_replays} complete
+              runs against the same main boss in {policy.evidence_window_days} days. Only the looping tiers count
+              ({policy.eligible_stages.join(", ")}). The library also keeps older runs.
+            </p>
 
-      <p class="methodology-lead">
-        These recommendations use the <a href="/replay-library/">Replay Library</a>, combining reviewed YouTube videos and source-reported Raidman battle metadata across multiple raid seasons.
-      </p>
+            <h3>Compare damage within each tier</h3>
+            <p>
+              Divide each replay’s damage by the freshness-weighted median for the same boss and tier in the
+              same window. Even a lineup with a single run contributes to that median.
+              The weight of a recording halves every {policy.recency_half_life_days} days.
+              The team’s tier result is the weighted average of those relative damage values.
+            </p>
 
-      <p>
-        The analysis uses these recorded fields:
-      </p>
+            <h3>Give repeated runs more weight</h3>
+            <p>
+              Add the freshness weights for that exact team and tier to get its effective support. The support
+              factor is <code>effective support / (effective support + {policy.tier_support_prior})</code>.
+              Two fresh runs give about {Math.round(200 / (2 + policy.tier_support_prior))}% of a tier’s weight.
+              Additional runs increase that share gradually.
+            </p>
+            <dl class="tier-weights">
+              {Object.entries(policy.stage_importance).map(([tier, weight]) => (
+                <div><dt>{tier}</dt><dd>{weight.toFixed(2)}</dd></div>
+              ))}
+            </dl>
+            <p>
+              Multiply each tier’s relative damage by its support factor and the tier weight above.
+              Add the results and divide by the total weight of the tiers recorded for that boss in the
+              same window. A tier the team missed contributes zero. Multiply by 100 to get the ranking score.
+            </p>
 
-      <ul>
-        <li>Boss</li>
-        <li>Difficulty Tier</li>
-        <li>Damage Dealt</li>
-        <li>Five-Hero Team Composition</li>
-        <li>Machine of War</li>
-        <li>Battle date for Raidman, upload date for YouTube</li>
-      </ul>
+            <h3>Choose the two teams</h3>
+            <p>
+              The highest-scoring eligible lineup is the <strong>Meta</strong>. The highest-scoring eligible lineup
+              from a different archetype is the <strong>Alternate</strong>. Exact team identity breaks ties
+              alphabetically. Every boss follows these rules, including Magnus.
+            </p>
+            <p>
+              If either spot is empty, we run the same calculation over {policy.fallback_window_days} days.
+              An existing {policy.evidence_window_days}-day Meta keeps its spot. The Alternate must still use
+              a different archetype. If neither window supplies an eligible team, that spot stays empty.
+              Only compare scores for the same boss and time window.
+            </p>
 
-      <p class="methodology-key-point">
-        The objective is not simply to identify the single highest damage replay, but to determine which complete teams consistently perform best in today's Guild Raid environment.
-      </p>
-
-      <h3>Start with Current Evidence</h3>
-      <p>
-        An exact team means five distinct heroes and one Machine of War. It needs at least two complete main-boss recordings from L4, L5, M1, M2 or M3 within the last 90 days. These are the stages that loop during a season. The newest complete qualifying source date anchors the analysis, so every team uses the same cutoff.
-      </p>
-      <p>
-        YouTube records use upload dates; Raidman records use battle dates. A recent upload does not necessarily show a recent battle. The full Replay Library retains older recordings even when they fall outside this guide’s ranking window.
-      </p>
-
-      <h3>Compare Damage Within Each Tier</h3>
-      <p>
-        Each replay’s damage is divided by the freshness-weighted median for the same boss and tier inside the evidence window. Its weight halves every 90 days. The team’s result for that tier is the weighted average of those relative-damage values.
-      </p>
-
-      <h3>Account for Thin or Older Evidence</h3>
-      <p>
-        A tier supported by one run should not carry the same influence as a tier with repeated recent results. Add the freshness weights for that exact team and tier, then calculate its support factor as <code>effective support / (effective support + 1.25)</code>. Two fresh-equivalent runs give about 62% of a tier’s weight. More runs increase that factor gradually; older runs contribute less.
-      </p>
-      <p>
-        Tier importance remains L4 1.25, L5 1.33, M1 1.42, M2 1.50 and M3 1.75. Multiply each tier’s relative-damage average by its support factor and importance, add the results, then divide by the total importance of the boss’s tiers observed in the same window. Missing team tiers contribute zero. Multiply by 100 for the displayed ranking score.
-      </p>
-
-      <h3>Select META and ALTERNATE Consistently</h3>
-      <p>
-        The highest-scoring eligible exact team becomes <strong>META</strong>. The highest-scoring eligible team from a different classified archetype becomes <strong>ALTERNATE</strong>. Equal scores are resolved by exact team identity. Every boss follows these rules, including Magnus; there are no named-team overrides.
-      </p>
-
-      <h3>Use a Wider Window When Needed</h3>
-      <p>
-        If recent evidence cannot fill a slot, the same calculation runs over 365 days. An existing 90-day META stays in place, and its fallback ALTERNATE must still come from a different archetype. Hive Tyrant and Tervigon currently use this wider window. The replay count shows the window used; if no team qualifies in either window, the slot stays empty.
-      </p>
-      <p>
-        Compare ranking scores within the same boss and evidence window.
-      </p>
-
-      <h3>Replay Examples and Damage Statistics</h3>
-      <p>
-        Each card shows up to ten matching examples from its selected evidence window. L4–M3 ranking examples come first, ordered by damage. L1–L3 examples fill any remaining places and help demonstrate positioning and execution; they never affect eligibility, rankings or statistics.
-      </p>
-      <p>
-        Replay counts, average damage and maximum damage cover all qualifying L4–M3 recordings for that exact team inside the card’s window. They are raw observations, separate from the ranking score. Every displayed example matches both the five heroes and the Machine of War.
-      </p>
-      <p class="methodology-closing">
-        The ranking score discounts limited evidence; it is not a predicted damage result or a confidence percentage. Raidman damage remains source-reported. Matching hashes across Raidman libraries count once, while possible overlap with YouTube footage remains unconfirmed. Replay counts do not establish independent players or independent battles. New evidence can change the selections when the guide is recalculated.
-      </p>
-      </div>
-        </div>
+            <h3>Read the replay examples</h3>
+            <p>
+              Each list shows up to ten runs with those exact five heroes and Machine of War in the selected
+              window. L4–M3 examples come first, highest damage first. L1–L3 runs can fill the remaining
+              places to show positioning and execution. They never affect eligibility, rankings or statistics.
+            </p>
+            <p>
+              Replay counts, average damage and maximum damage cover all qualifying L4–M3 runs for that
+              lineup in its window. We don’t adjust damage for map or hero investment. The score
+              measures relative performance and support, so it doesn’t predict your damage or express a
+              confidence percentage.
+            </p>
+            <p>
+              Raidman supplies its own damage figures. We count matching hashes across Raidman libraries
+              once. The same battle may also appear on YouTube. Recordings can share a player or battle,
+              and new evidence can change the picks.
+            </p>
+          </div>
         </details>
-        <p class="methodology-back-to-bosses">
-          <a href="#boss-jump-nav">↑ Back to Boss List</a>
-        </p>
+        <a class="boss-return" href="#boss-jump-nav">↑ Back to bosses</a>
       </section>
-
       <RecommendationSections />
     </div>
   </main>
-
   <Footer />
 </Layout>
-
-<style>
-  .hero-guide-note { margin: 0 0 1.5rem; font-size: .85rem; line-height: 1.7; }
-  :global(body) {
-    background-color: #121212;
-    color: #f5f5f5;
-    font-family: 'Lexend', sans-serif;
-    margin: 0;
-    overflow-x: hidden;
-  }
-
-  .section-intro {
-    color: #cccccc;
-    line-height: 1.6;
-  }
-
-  section {
-    margin-bottom: 4rem;
-  }
-
-  .infographic-section,
-  .content-section {
-    background: #1e1e1e;
-    border: 1px solid #333;
-    border-radius: 12px;
-    padding: 1.5rem;
-  }
-
-  section h2 {
-    color: #d4af37;
-    margin-top: 0;
-    margin-bottom: 1rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid #333;
-  }
-
-  .image-link {
-    display: block;
-  }
-
-  .infographic {
-    max-width: 700px;
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
-    display: block;
-    margin: 0 auto;
-  }
-
-  .caption {
-    margin-bottom: 0;
-  }
-
-  .caption-link {
-    display: block;
-    text-align: center;
-    color: #d4af37;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-decoration: none;
-    margin-top: 1rem;
-  }
-
-  .caption-link:hover {
-    text-decoration: underline;
-  }
-
-  .markdown-content {
-    color: #cccccc;
-    line-height: 1.7;
-  }
-
-  .scoring-rules > summary {
-    padding: .85rem 0;
-    color: #f2d582;
-    font-weight: 650;
-    cursor: pointer;
-  }
-
-  #methodology {
-    scroll-margin-top: 1rem;
-  }
-
-  #methodology .markdown-content > .markdown-content {
-    margin: 0 auto;
-    max-width: 980px;
-  }
-
-  #methodology .markdown-content h3 {
-    background: linear-gradient(90deg, rgba(212, 175, 55, 0.12), rgba(212, 175, 55, 0.02));
-    border-left: 3px solid #d4af37;
-    border-radius: 0 8px 8px 0;
-    color: #d4af37;
-    font-size: clamp(1.05rem, 2vw, 1.25rem);
-    line-height: 1.35;
-    margin: 2rem 0 0.85rem;
-    padding: 0.75rem 1rem;
-  }
-
-  #methodology .markdown-content h3:first-child {
-    margin-top: 0.25rem;
-  }
-
-  #methodology .markdown-content p {
-    margin: 0.8rem 0;
-  }
-
-  #methodology .markdown-content a {
-    color: #d4af37;
-    font-weight: 700;
-    text-decoration-color: rgba(212, 175, 55, 0.65);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
-  }
-
-  #methodology .markdown-content a:hover,
-  #methodology .markdown-content a:focus-visible {
-    color: #f5d76e;
-    text-decoration-thickness: 2px;
-  }
-
-  #methodology .markdown-content strong {
-    color: #f5d76e;
-  }
-
-  #methodology .markdown-content ul {
-    background: #161616;
-    border: 1px solid #333;
-    border-radius: 8px;
-    display: grid;
-    gap: 0.35rem 1.5rem;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin: 0.85rem 0 1.1rem;
-    padding: 0.85rem 1rem 0.85rem 2.4rem;
-  }
-
-  #methodology .markdown-content li::marker {
-    color: #d4af37;
-  }
-
-  #methodology .methodology-lead,
-  #methodology .methodology-closing {
-    background: #151515;
-    border: 1px solid #3a3a3a;
-    border-left: 3px solid #d4af37;
-    border-radius: 8px;
-    color: #e4e4e4;
-    padding: 1rem 1.1rem;
-  }
-
-  #methodology .methodology-lead {
-    font-size: 1.02rem;
-  }
-
-  #methodology .methodology-key-point {
-    border-left: 2px solid rgba(212, 175, 55, 0.65);
-    color: #e0e0e0;
-    font-weight: 650;
-    padding: 0.2rem 0 0.2rem 0.9rem;
-  }
-
-  #methodology .methodology-threshold-callout {
-    align-items: flex-start;
-    background: #161616;
-    border: 1px solid #333;
-    border-left: 3px solid #d4af37;
-    border-radius: 8px;
-    color: #e4e4e4;
-    display: flex;
-    font-weight: 400;
-    gap: 0.65rem;
-    margin: 0.85rem 0 1.1rem;
-    padding: 0.85rem 1rem;
-  }
-
-  #methodology .methodology-threshold-callout::before {
-    color: #d4af37;
-    content: "•";
-    flex: 0 0 auto;
-    font-weight: 800;
-  }
-
-  #methodology .methodology-closing {
-    margin-top: 1.25rem;
-  }
-
-  .methodology-back-to-bosses {
-    margin: 1.25rem 0 0;
-    text-align: right;
-  }
-
-  .methodology-back-to-bosses a {
-    background: #121212;
-    border: 1px solid #444;
-    border-radius: 999px;
-    color: #d4af37;
-    display: inline-block;
-    font-size: 0.9rem;
-    font-weight: 700;
-    padding: 0.55rem 0.85rem;
-    text-decoration: none;
-    transition: border-color 0.2s ease, transform 0.2s ease;
-  }
-
-  .methodology-back-to-bosses a:hover,
-  .methodology-back-to-bosses a:focus-visible {
-    border-color: #d4af37;
-    outline: none;
-    transform: translateY(-2px);
-  }
-
-  .card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 320px));
-    gap: 1.5rem;
-    justify-content: start;
-  }
-
-  .card {
-    background: #121212;
-    border: 1px solid #333;
-    border-radius: 12px;
-    padding: 1.5rem;
-    text-decoration: none;
-    color: inherit;
-    transition: border-color 0.2s ease, transform 0.2s ease;
-  }
-
-  .card:hover,
-  .card:focus-visible {
-    border-color: #d4af37;
-    transform: translateY(-3px);
-    outline: none;
-  }
-
-  .card-image-wrap {
-    width: 100%;
-    height: 120px;
-    overflow: hidden;
-    border-radius: 8px;
-    margin-bottom: 1rem;
-    background: #121212;
-    border: 1px solid #333;
-  }
-
-  .card-image {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: top;
-    display: block;
-  }
-
-  .card h3 {
-    margin: 0 0 0.5rem;
-    color: #d4af37;
-    font-size: 1.1rem;
-    line-height: 1.3;
-  }
-
-  .card p {
-    color: #cccccc;
-    line-height: 1.5;
-    margin-bottom: 0;
-  }
-
-  @media (max-width: 700px) {
-
-    section {
-      margin-bottom: 3rem;
-    }
-
-    .infographic-section,
-    .content-section {
-      padding: 1rem;
-    }
-
-    .caption {
-      display: none;
-    }
-
-    .card-grid {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-
-    .card {
-      padding: 1rem;
-    }
-
-    #methodology .markdown-content ul {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    html { scroll-behavior: smooth; }
-  }
-
-</style>

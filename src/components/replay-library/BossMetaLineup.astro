@@ -1,0 +1,56 @@
+---
+import type teamSummaryRows from "../../data/BossMeta_TeamSummary.json";
+import { formatReplayDamage, getReplayIconPath } from "../../lib/replayLibrary";
+import { replayHeroGuide, replayMachineGuide } from "../../lib/replayUnitLabels";
+import { formatInfographicDate } from "../../lib/infographicDates";
+import { replayHeroSlots } from "../../lib/replayHeroOrder";
+
+interface Props {
+  summary: (typeof teamSummaryRows)[number];
+  headingId: string;
+  label: string;
+}
+
+const { summary, headingId, label } = Astro.props;
+const heroes = replayHeroSlots(summary).map(token => replayHeroGuide(token, false));
+const machine = replayMachineGuide(summary.mow);
+const historicalNotice = summary.historical_fallback && !["Hive Tyrant", "Tervigon"].includes(summary.boss_clean);
+---
+
+<section class="team-summary" aria-labelledby={headingId}>
+  <h4 class="team-choice" id={headingId} tabindex="-1">
+    <span class="team-choice-label">{label}<span class="sr-only"> team against {summary.boss_clean}</span></span>
+    <span class="archetype">{summary.team_archetype}</span>
+  </h4>
+
+  <div class="hero-lineup">
+    {heroes.map(hero => (
+      <a class="summary-hero-link" href={hero.href} data-unit-id={hero.id} data-hero-guide-link
+        aria-label={`${hero.name} Hero Guide`} title={`${hero.name} Hero Guide`}>
+        <img src={getReplayIconPath("heroes", hero.token)} width="56" height="56" alt="" loading="lazy" />
+        <span class="summary-hero-name">{hero.label}</span>
+      </a>
+    ))}
+  </div>
+  <a class="meta-machine" href={machine.href} aria-label={`${machine.name} Incursion Guide`} title={`${machine.name} Incursion Guide`}>
+    <img src={getReplayIconPath("mow", summary.mow)} width="40" height="40" alt="" loading="lazy" />
+    <span><small>Machine of War</small>{machine.name}</span>
+  </a>
+
+  <dl class="team-stats" aria-labelledby={headingId}>
+    <div><dt>Score</dt><dd>{summary.score.toFixed(2)}</dd></div>
+    <div><dt>Avg. damage</dt><dd>{formatReplayDamage(summary.average_damage)}</dd></div>
+    <div><dt>Max damage</dt><dd>{formatReplayDamage(summary.max_damage)}</dd></div>
+  </dl>
+  <div class="score-evidence">
+    <p><b>{summary.replay_count.toLocaleString("en-US")} replays</b> · {summary.evidence_window_days} days</p>
+    <p>{summary.youtube_count} YouTube · {summary.raidman_count} Raidman</p>
+    <p>Latest <time datetime={summary.latest_replay}>{formatInfographicDate(summary.latest_replay)}</time></p>
+    {historicalNotice && (
+      <p class="historical-evidence">Wider window. {summary.recent_replay_count} of these runs fell within 90 days.</p>
+    )}
+    {!summary.historical_fallback && summary.replay_count < 5 && (
+      <p class="limited-evidence">Limited evidence</p>
+    )}
+  </div>
+</section>

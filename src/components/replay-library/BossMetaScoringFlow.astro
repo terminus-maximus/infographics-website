@@ -178,7 +178,7 @@ const choices = [
   @media (prefers-reduced-motion: reduce) {
     .factor::before, .collector i, .split::before, .split::after { animation: none; }
   }
-  @media (max-width: 720px) {
+  @container raid (max-width: 45rem) {
     .flow-heading { align-items: start; flex-wrap: wrap; gap: .7rem; }
     .factors {
       grid-template-columns: 1fr;
@@ -190,16 +190,16 @@ const choices = [
     @media (prefers-reduced-motion: no-preference) {
       .factors { animation: travel 2.2s linear infinite var(--play); }
     }
-    .factor { grid-template-rows: auto; grid-template-columns: 15px 1fr; }
+    .factor { grid-template-rows: auto; grid-template-columns: 15px minmax(0, 1fr); }
     .factor::before { align-self: center; justify-self: stretch; height: 1px; width: auto; background: var(--wire); animation: none; }
     .collector { display: block; height: 20px; margin-left: .55rem; border-left: 1px solid var(--wire); }
     .collector i, .collector::after { display: none; }
     .ranking { align-items: start; flex-direction: column; gap: .25rem; }
     .boss-flow .card-copy { max-width: 42ch; }
   }
-  @media (max-width: 520px) {
+  @container raid (max-width: 32.5rem) {
     .evidence { align-items: start; flex-direction: column; gap: .6rem; }
-    .sources { flex-direction: row; gap: .85rem; border: 0; padding: 0; }
+    .sources { flex-direction: row; flex-wrap: wrap; gap: .5rem .85rem; border: 0; padding: 0; }
     .picks { grid-template-columns: minmax(0, 1fr); gap: .65rem; margin-left: .55rem; padding-left: 15px; border-left: 1px solid var(--wire); }
     .pick { position: relative; grid-template-columns: minmax(0, 1fr); }
     .team-example { flex-wrap: wrap; }
@@ -207,8 +207,16 @@ const choices = [
     .split { display: block; height: 16px; margin-left: .55rem; border-left: 1px solid var(--wire); }
     .split::before, .split::after { display: none; }
   }
-  @media (max-width: 360px) {
+  @container raid (max-width: 22.5rem) {
     .team-example { gap: .4rem; padding: .65rem; }
     .team-example img { width: 24px; height: 24px; }
+  }
+  @container raid (width < 18rem) {
+    .boss-flow, .evidence, .ranking, .pick-rule, .flip-copy { padding: .45rem; }
+    .boss-flow .tier-chart { gap: .15rem; }
+    .boss-flow .tier-chart i { width: .95rem; }
+    .boss-flow .metric { font-size: 1.65rem; }
+    .flow-heading h3 { font-size: 1.1rem; }
+    .ranking strong { flex-shrink: 1; }
   }
 </style>
