@@ -1,5 +1,6 @@
 ---
 import { displaySources } from "../lib/displayPreviews";
+import "../styles/grotmas-cover.css";
 import Cover from "../components/art/Cover.astro";
 import Tile from "../components/art/Tile.astro";
 import Sheet from "../components/art/Sheet.astro";
@@ -22,14 +23,14 @@ import { discoveryGraphics } from "../data/graphics";
 const ranked = publication ? topRows(publication.heroes, publication.cutoff_count, publication.include_cutoff_ties) : [];
 const featuredContent = [
   {
-    id: "campaign-event", href: "/campaign-event/", title: "Campaign Event",
-    description: "Compare the required heroes for all seven paths before you choose on Dec 24.",
-    cta: "Compare paths", image: "/images/web/campaign-event.webp", figure: "heroes/tarvakh",
+    id: "spoils-of-grotmas", href: spoilsOfGrotmas.href, title: spoilsOfGrotmas.title,
+    description: "Mythic Shop event featuring Xenos.",
+    cta: "Shop Details", image: spoilsOfGrotmas.webImage, figure: "",
   },
   {
-    id: "spoils-of-grotmas", href: spoilsOfGrotmas.href, title: spoilsOfGrotmas.title,
-    description: "Re’vas shards are only in the shop on Dec 25 and 26.",
-    image: spoilsOfGrotmas.webImage, figure: "",
+    id: "campaign-event", href: "/campaign-event/", title: "Campaign Event",
+    description: "Compare the required heroes for all seven paths.",
+    image: "/images/web/campaign-event.webp", figure: "heroes/tarvakh",
   },
   {
     id: "reszan-hre", href: "/hre/reszan/", title: "Reszan HRE Missions",
@@ -118,11 +119,10 @@ function previewProps(src: string, count: number, news = false) {
 <Layout description="Plan your Tacticus roster with hero ratings, campaign guides, Guild War analysis and searchable Guild Raid replays from Terminus Maximus." image="/images/web/TerminusMaximusInfographics.webp">
   <Header />
 
-  <main class="tm-home" data-home-layout="illustrated-v3" data-home-feature-set={featureSetId}>
+  <main class:list={["tm-home", { "grotmas-cover": lead.id === "spoils-of-grotmas" }]} data-home-layout="illustrated-v3" data-home-feature-set={featureSetId}>
     <Cover variant="mainstory" prefix="Tacticus" kicker={leadArt.label}
       title={lead.title} summary={lead.description}
       figure={lead.figure} scene={leadArt.scene} feature={lead.id}
-      framing="--art-x:51%;--art-y:25%;--art-h:156%;--art-phone:156%;--art-mobile-left:81%"
       target={lead.href} cta={lead.cta} artwork={leadArt.png} artworkTitle={lead.title} />
     <section class="tm-block tm-wrap featured-guides">
       <div class="tm-row">
@@ -220,7 +220,7 @@ function previewProps(src: string, count: number, news = false) {
         radial-gradient(ellipse 26% 36% at 8% 86%, #080909da, transparent),
         linear-gradient(165deg, #060909fa 5%, #060909ce 32%, transparent 62%);
     }
-    .tm-home :global(.tm-mainstory[data-home-feature="campaign-event"] h1) {
+    .tm-home :global(.tm-mainstory[data-home-feature="spoils-of-grotmas"] h1) {
       font-size: clamp(50px, 6.5vw, 86px);
     }
   }
@@ -253,11 +253,8 @@ function previewProps(src: string, count: number, news = false) {
     left: 80%;
     transform: translate(-50%, -18%);
   }
-  .featured-guides :global([data-home-feature="spoils-of-grotmas"] .tm-wash) {
-    opacity: 1;
-    background-position: 40% 33%;
-    left: 26%;
-    mask-image: linear-gradient(90deg, transparent, #000 47%);
+  .featured-guides :global([data-home-feature="campaign-event"] .tm-figure) {
+    transform: translate(-50%, -19%);
   }
   .featured-guides :global([data-home-feature="farsight-lre"] .tm-figure) {
     transform: translate(-54%, -15%);
@@ -275,7 +272,7 @@ function previewProps(src: string, count: number, news = false) {
     width: 8ch;
   }
   @media (max-width: 760px) {
-    .tm-home :global(.tm-mainstory[data-home-feature="campaign-event"] h1) {
+    .tm-home :global(.tm-mainstory[data-home-feature="spoils-of-grotmas"] h1) {
       max-width: 63%;
       font-size: clamp(31px, 10.2vw, 54px);
     }
