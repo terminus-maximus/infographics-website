@@ -4,8 +4,31 @@ export interface Krate {
   coins: number[];
 }
 
-export function milestoneCurrency(milestones: { points: number; stikkbombs: number }[], points: number) {
+type Milestone = { points: number; stikkbombs: number };
+
+export function milestoneCurrency(milestones: Milestone[], points: number) {
   return milestones.reduce((sum, row) => sum + (row.points <= points ? row.stikkbombs : 0), 0);
+}
+
+// Both weeks use the first 15 Home Screen currency payouts, before the last 50.
+export function shipmentExample(milestones: Milestone[], days: number, calendarClaims: number) {
+  const milestoneTarget = 3580;
+  const rows = [
+    {
+      source: 'Milestones', amount: milestoneCurrency(milestones, milestoneTarget),
+      payouts: milestones.filter(row => row.points <= milestoneTarget).length,
+    },
+    { source: 'Home Screen Event', amount: 240, payouts: 15 },
+    { source: 'Premium missions', amount: 10 * 50, payouts: 10 },
+    { source: 'Gobbo’s Sack', amount: days * 5, payouts: days },
+    { source: 'Offer calendar', amount: calendarClaims * 10, payouts: calendarClaims },
+    { source: 'Web Store gift', amount: 5, payouts: 0 },
+    { source: 'Shipment up front', amount: 200, payouts: 0 },
+  ];
+  const base = rows.reduce((sum, row) => sum + row.amount, 0);
+  const payouts = rows.reduce((sum, row) => sum + row.payouts, 0);
+  const bonus = payouts * 8;
+  return { rows, base, payouts, bonus, total: base + bonus };
 }
 
 export function krateProgress(krates: Krate[], spent: number) {

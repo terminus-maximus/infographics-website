@@ -1,9 +1,11 @@
 ---
-import { format, weeks } from '../../data/news/grotmas';
-import { source, milestones } from '../../data/news/grotmas-shop.json';
-import { milestoneCurrency } from '../../lib/grotmas';
+import { dayLabel, format, weeks } from '../../data/news/grotmas';
+import { source, milestones, krates } from '../../data/news/grotmas-shop.json';
+import { milestoneCurrency, shipmentExample } from '../../lib/grotmas';
 import UpdateDate from './UpdateDate.astro';
 const missionPoints = 20 * 90 + 6 * 100;
+const example = shipmentExample(milestones, weeks[0].days.length, weeks[0].calendarClaims.length);
+const target = krates[19].spend;
 const freeOffers = 60;
 const budgets = weeks.map((week, i) => {
   const points = missionPoints + week.battlePassPoints;
@@ -23,17 +25,17 @@ const budgets = weeks.map((week, i) => {
       <tr><th scope="row">Milestones</th>{budgets.map(w => <td>{w.currency}<small>{format(w.points)} points</small></td>)}</tr>
       <tr><th scope="row">Free offers</th>{budgets.map(() => <td>{freeOffers}</td>)}</tr>
       <tr><th scope="row">Home Screen Event</th>{budgets.map(w => <td>{w.home}<small>{w.homeEvent}</small></td>)}</tr>
-      <tr><th scope="row">Stikkbombs earned</th>{budgets.map(w => <td><strong>{w.total}</strong></td>)}</tr>
     </tbody>
+    <tfoot><tr><th scope="row">Stikkbombs earned</th>{budgets.map(w => <td>{w.total}</td>)}</tr></tfoot>
   </table>
   <p>Da Red Gobbo’s last payout would take week one to <strong>800</strong>. Week two reaches <strong>800</strong> if you get the last 75 from milestones. Add any Stikkbombs you carried over separately.</p>
 
   <div class="grotmas-alert" id="week-two-points">
     <h3>Week two could leave free players 30 points short</h3>
     <p>The event overview lists 1,200 Battle Pass points for both weeks. I count 18 missions in week one and 17 in week two. The difference is one 50-point mission.</p>
-    <p>That puts week two at <strong>2,400 + 1,150 = 3,550 points</strong>. You need 3,580 for the final 75 Stikkbombs. <a href="https://www.youtube.com/watch?v=BF62FljTHgk&amp;t=314s" target="_blank" rel="noopener noreferrer">cpunerd flagged this gap in his preview</a>.</p>
+    <p>That puts week two at <strong>2,400 + 1,150 = 3,550 points</strong>. You need 3,580 for the final 75 Stikkbombs. <a href="https://www.youtube.com/watch?v=BF62FljTHgk&amp;t=314s" target="_blank" rel="noopener noreferrer">cpunerd flagged this gap in his preview</a>. His <a href="#bonus-shipment">Krate 20 update</a> doesn’t say whether the free missions changed.</p>
     <p>If your Aeldari plans need all 450 milestone Stikkbombs, <strong>save 75 from week one</strong>. Budget for 375 from milestones until you see a way to reach 3,580 in the game.</p>
-    <p class="note">These figures come from the <time datetime={source.reviewed}>Dec 18</time> game data for Tacticus {source.appVersion}. Check the mission list when week two opens Jan 1.</p>
+    <p class="note">The live game files for Tacticus {source.appVersion} still showed 17 Battle Pass missions on <time datetime={source.reviewed}>{dayLabel(source.reviewed)}</time>. Check the list when week two opens Jan 1.</p>
   </div>
 
   <h3>Where the points come from</h3>
@@ -90,12 +92,20 @@ const budgets = weeks.map((week, i) => {
   </div>
 
   <div id="shipment-math">
-    <h3>Will the Bonus Shipment get you to Krate 20?</h3>
-    <p>Start with the 750 example for week one. Add 200 up front and 500 for the ten premium missions. That gives you <strong>1,450 Stikkbombs</strong>, leaving 395 to earn from the shipment’s +8 bonuses.</p>
-    <ul>
-      <li>49 qualifying payouts give you 392 more. That’s <strong>1,842</strong>, three short.</li>
-      <li>50 qualifying payouts give you 400 more. That’s <strong>1,850</strong>, five to spare.</li>
-    </ul>
-    <p>Check which payouts actually get the bonus. Those are examples, and the shipment alone doesn’t guarantee the last Krate. In week two, completing the premium missions also takes you past the 3,580-point milestone. Include the extra 75 only once.</p>
+    <h3>How to reach Krate 20 with the Bonus Shipment</h3>
+    <p>Aim for <strong>1,435 points in Da Red Gobbo</strong> or <strong>215 Teef in Squig Smash</strong>. Either gets you 240 Stikkbombs in 15 payouts. You can skip the last 50 if all seven daily claims and both calendar offers get the +8.</p>
+    <p>Finish all ten premium missions and reach 3,580 event points. In week two, the 900 premium points take you past the gap above. The 450 Stikkbombs below already include the last 75.</p>
+    <table class="compact-table budget-table">
+      <thead><tr><th scope="col">One week</th><th scope="col">Stikkbombs</th><th scope="col">+8 bonuses counted</th></tr></thead>
+      <tbody>
+        {example.rows.map(row => (
+          <tr><th scope="row">{row.source}</th><td>{row.amount}</td><td>{row.payouts}</td></tr>
+        ))}
+      </tbody>
+      <tfoot><tr><th scope="row">Before bonuses</th><td>{format(example.base)}</td><td>{example.payouts}</td></tr></tfoot>
+    </table>
+    <p>That’s {example.payouts} × 8 = {example.bonus} extra Stikkbombs, bringing you to <strong>{format(example.total)}</strong>. Spend <strong>{format(target)}</strong> to open Krate 20 and you’ll have {example.total - target} left. Without the Web Store gift, you’d have exactly enough.</p>
+    <p>I’ve counted the 5 from the Web Store and the 200 up front. I haven’t confirmed a +8 on either. One extra bonus takes you to {format(example.total + 8)}, both to {format(example.total + 16)}.</p>
+    <p>Only got {example.payouts - 1} bonuses on the full {format(example.base)}? That leaves you at <strong>{format(example.total - 8)}</strong>, three short. Go for the last 50 in the Home Screen Event. The 100 from the T’au Krate only arrives after you open it.</p>
   </div>
 </section>

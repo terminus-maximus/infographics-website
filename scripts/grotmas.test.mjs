@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import shop from '../src/data/news/grotmas-shop.json' with { type: 'json' };
 import calendar from '../src/data/news/update145-schedule.json' with { type: 'json' };
-import { milestoneCurrency, krateProgress, planGrotmas } from '../src/lib/grotmas.ts';
+import { milestoneCurrency, krateProgress, planGrotmas, shipmentExample } from '../src/lib/grotmas.ts';
 import { heroes } from '../src/lib/heroes.mjs';
 
 const { events } = calendar;
@@ -86,11 +86,23 @@ test('spending, not earnings, determines Krates on both sides of every boundary'
   for (const bad of [[100,101,50],[9,-1,10],[100,0,NaN],[1,0,0.5]]) assert.equal(planGrotmas(krates, ...bad), null);
 });
 
+test('either weekly shipment reaches Krate 20 with nine in-game offer bonuses and no bonus on the gift or initial 200', () => {
+  for (const week of weeks) {
+    const { rows, base, payouts, bonus, total } = shipmentExample(milestones, week.days.length, week.calendarClaims.length);
+    assert.deepEqual(rows.map(row => [row.amount, row.payouts]), [
+      [450, 16], [240, 15], [500, 10], [35, 7], [20, 2], [5, 0], [200, 0],
+    ]);
+    assert.deepEqual([base, payouts, bonus, total], [1450, 50, 400, 1850]);
+    assert.equal(total - 5, krates[19].spend);
+    assert.deepEqual([total + 8, total + 16], [1858, 1866]);
+  }
+});
+
 test('only an opened Krate 20 adds the 100 Stikkbombs, and only once', () => {
-  const paid = count => 750 + 200 + 500 + 8 * count;
-  const short = planGrotmas(krates, paid(49), paid(49), 0);
+  const { total } = shipmentExample(milestones, weeks[0].days.length, weeks[0].calendarClaims.length);
+  const short = planGrotmas(krates, total - 8, total - 8, 0);
   assert.deepEqual([short.tau.number, short.tau.toNext, short.bonus, short.available], [19,3,0,0]);
-  const complete = planGrotmas(krates, paid(50), 1845, 1740);
+  const complete = planGrotmas(krates, total, 1845, 1740);
   assert.deepEqual([complete.tau.number, complete.saved, complete.bonus, complete.available, complete.aeldari.number], [20,5,100,1845,20]);
   assert.deepEqual(complete.aeldari.shards, [150,178]);
   assert.deepEqual(complete.aeldari.coins, [285400,313940]);

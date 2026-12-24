@@ -176,10 +176,11 @@ details[open] > summary .open-mark::before { content: '−'; }
 .grotmas-page .compact-table :is(td,th) { min-width: 0; text-align: right; padding: .62rem .88rem; vertical-align: middle; }
 .grotmas-page .compact-table tr > :first-child { text-align: left; }
 .grotmas-page .budget-table thead th { color: var(--faction,var(--winter-gold)); background: var(--wash,#242424); }
-.grotmas-page .budget-table tbody td { font-size: 1.2rem; }
+.grotmas-page .budget-table td { font-size: 1.2rem; }
 .grotmas-page .budget-table tbody small { font-size: .82rem; }
-.grotmas-page .budget-table tbody tr:last-child > * { border-block: 1px solid #54504b; }
-.grotmas-page .budget-table tbody strong { color: var(--winter-gold); }
+.grotmas-page .budget-table tfoot tr > * { border-block: 1px solid #54504b; }
+.grotmas-page .budget-table tfoot td { font-weight: 700; color: var(--winter-gold); }
+#shipment-math th { overflow-wrap: normal; }
 .grotmas-alert { margin: 1.4rem 0 1.9rem; padding: 1.35rem 1.6rem; background: linear-gradient(115deg, #2e251a, #1b1a18); border-left: 3px solid var(--winter-gold); }
 .grotmas-page .grotmas-alert h3 { color: var(--winter-gold); margin-top: 0; font-size: 1.25rem; }
 .grotmas-page .grotmas-alert p:last-child, .grotmas-page .home-events ul { margin-bottom: 0; }
