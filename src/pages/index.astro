@@ -46,7 +46,7 @@ const featuredContent = [
 const [lead, ...more] = featuredContent;
 const art: Record<string, {scene: string; label: string; png?: string}> = {
   "campaign-event": { scene:"worlds/horizon", label:"Seven paths", png:"/images/campaign-event.png" },
-  "spoils-of-grotmas": { scene:"grotmas", label:"Shop · Dec 25", png:spoilsOfGrotmas.image },
+  "spoils-of-grotmas": { scene:"march", label:"Shop · Dec 25", png:spoilsOfGrotmas.image },
   "reszan-hre": { scene:"hall", label:"Know No Fear", png:"/images/hre-reszan.png" },
   "farsight-lre": { scene:"worlds/fleet", label:"Final event · Jan 17", png:"/images/farsight-lre.png" },
 };
@@ -216,7 +216,14 @@ function previewProps(src: string, count: number, news = false) {
 
 <style>
   .grotmas-cover :global(.tm-mainstory .tm-scene) {
-    filter: blur(18px) saturate(.8);
+    filter: none;
+  }
+  .grotmas-cover :global(.tm-mainstory .tm-scene::after) {
+    background:
+      radial-gradient(ellipse at 55% 43%, #ffa94066, transparent 52%),
+      linear-gradient(110deg, #610e18bb, #9f252555 55%, #0a102777);
+    mix-blend-mode: normal;
+    opacity: 1;
   }
   @media (min-width: 761px) {
     .featured-guides :global([data-home-feature="spoils-of-grotmas"]:after) {
