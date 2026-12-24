@@ -25,7 +25,7 @@ const featuredContent = [
   {
     id: "spoils-of-grotmas", href: spoilsOfGrotmas.href, title: spoilsOfGrotmas.title,
     description: "Mythic Shop event featuring Xenos.",
-    cta: "Shop Details", image: spoilsOfGrotmas.webImage, figure: "",
+    cta: "Shop Details", image: spoilsOfGrotmas.webImage, figure: "heroes/red-gobbo",
   },
   {
     id: "campaign-event", href: "/campaign-event/", title: "Campaign Event",
@@ -123,6 +123,7 @@ function previewProps(src: string, count: number, news = false) {
     <Cover variant="mainstory" prefix="Tacticus" kicker={leadArt.label}
       title={lead.title} summary={lead.description}
       figure={lead.figure} scene={leadArt.scene} feature={lead.id}
+      framing={lead.id === "spoils-of-grotmas" ? "--art-x:46%;--art-y:54%;--art-h:119%;--art-top:58%;--art-left:71%;--art-phone:88%;--art-mobile-top:47%;--art-mobile-left:66%" : undefined}
       target={lead.href} cta={lead.cta} artwork={leadArt.png} artworkTitle={lead.title} />
     <section class="tm-block tm-wrap featured-guides">
       <div class="tm-row">
@@ -214,6 +215,9 @@ function previewProps(src: string, count: number, news = false) {
 </script>
 
 <style>
+  .grotmas-cover :global(.tm-mainstory .tm-scene) {
+    filter: blur(18px) saturate(.8);
+  }
   @media (min-width: 761px) {
     .featured-guides :global([data-home-feature="spoils-of-grotmas"]:after) {
       background:
