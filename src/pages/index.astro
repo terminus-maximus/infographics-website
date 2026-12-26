@@ -23,19 +23,19 @@ import { discoveryGraphics } from "../data/graphics";
 const ranked = publication ? topRows(publication.heroes, publication.cutoff_count, publication.include_cutoff_ties) : [];
 const featuredContent = [
   {
+    id: "reszan-hre", href: "/hre/reszan/", title: "Reszan HRE Missions",
+    description: "Unlock him with the reworked mode on Dec 27",
+    image: "/images/web/hre-reszan.webp", figure: "heroes/reszan",
+  },
+  {
     id: "spoils-of-grotmas", href: spoilsOfGrotmas.href, title: spoilsOfGrotmas.title,
     description: "Mythic Shop event featuring Xenos.",
     cta: "Shop Details", image: spoilsOfGrotmas.webImage, figure: "heroes/red-gobbo",
   },
   {
-    id: "campaign-event", href: "/campaign-event/", title: "Campaign Event",
-    description: "Compare the required heroes for all seven paths.",
-    image: "/images/web/campaign-event.webp", figure: "heroes/tarvakh",
-  },
-  {
-    id: "reszan-hre", href: "/hre/reszan/", title: "Reszan HRE Missions",
-    description: "Plan all three free chains and 14 days of Battle Pass missions from Dec 27.",
-    image: "/images/web/hre-reszan.webp", figure: "heroes/reszan",
+    id: "guild-raid-s117", href: "/guild-raid/s117/", title: "Guild Raid Season 117",
+    description: "Check the boss maps, teams and replays.",
+    image: "/images/web/guild-raid-s117.webp", figure: "raids/king",
   },
   {
     id: "farsight-lre", href: "/lre/farsight/", title: "Farsight LRE 3",
@@ -45,7 +45,7 @@ const featuredContent = [
 ];
 const [lead, ...more] = featuredContent;
 const art: Record<string, {scene: string; label: string; png?: string}> = {
-  "campaign-event": { scene:"worlds/horizon", label:"Seven paths", png:"/images/campaign-event.png" },
+  "guild-raid-s117": { scene:"green", label:"Dec 30", png:"/images/guild-raid-s117.png" },
   "spoils-of-grotmas": { scene:"march", label:"Shop · Dec 25", png:spoilsOfGrotmas.image },
   "reszan-hre": { scene:"hall", label:"Know No Fear", png:"/images/hre-reszan.png" },
   "farsight-lre": { scene:"worlds/fleet", label:"Final event · Jan 17", png:"/images/farsight-lre.png" },
@@ -123,7 +123,8 @@ function previewProps(src: string, count: number, news = false) {
     <Cover variant="mainstory" prefix="Tacticus" kicker={leadArt.label}
       title={lead.title} summary={lead.description}
       figure={lead.figure} scene={leadArt.scene} feature={lead.id}
-      framing={lead.id === "spoils-of-grotmas" ? "--art-x:46%;--art-y:54%;--art-h:119%;--art-top:58%;--art-left:71%;--art-phone:88%;--art-mobile-top:47%;--art-mobile-left:66%" : undefined}
+      framing={lead.id === "reszan-hre" ? "--art-x:61%;--art-y:35%;--art-h:180%;--art-top:60%;--art-phone:137%;--art-mobile-left:81%"
+        : lead.id === "spoils-of-grotmas" ? "--art-x:46%;--art-y:54%;--art-h:119%;--art-top:58%;--art-left:71%;--art-phone:88%;--art-mobile-top:47%;--art-mobile-left:66%" : undefined}
       target={lead.href} cta={lead.cta} artwork={leadArt.png} artworkTitle={lead.title} />
     <section class="tm-block tm-wrap featured-guides">
       <div class="tm-row">
@@ -266,6 +267,9 @@ function previewProps(src: string, count: number, news = false) {
   }
   .featured-guides :global([data-home-feature="campaign-event"] .tm-figure) {
     transform: translate(-50%, -19%);
+  }
+  .featured-guides :global([data-home-feature="guild-raid-s117"] .tm-figure) {
+    transform: translate(-66%, -35%);
   }
   .featured-guides :global([data-home-feature="farsight-lre"] .tm-figure) {
     transform: translate(-54%, -15%);
