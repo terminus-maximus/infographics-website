@@ -146,7 +146,7 @@ function previewProps(src: string, count: number, news = false) {
       </article>
       <div class="tm-tiles">
         <Tile label="Normal & Elite" title="Campaign Guides" href="/campaigns/" figure="heroes/archimatos" scene="green" />
-        <Tile label="Rankings & stats" title="Hero Guides" href="/heroes/" figure="titus" scene="stars" />
+        <Tile label="Rankings & stats" title="Hero Guides" href="/heroes/" figure="heroes/kariyan" scene="stars" />
         <Tile label="Battle tips" title={skillAcademy.title} href={skillAcademy.href} figure="first-week/bellator-ee58336e9e" scene={skillAcademy.image} detail={skillAcademy.description} />
       </div>
       <div class="tm-linkrow">
@@ -307,6 +307,21 @@ function previewProps(src: string, count: number, news = false) {
     .first-week p { font-size: 13px; max-width: 54%; text-wrap: pretty; }
     .first-week img { height: 201%; left: 80%; top: 44%; mask-image: linear-gradient(90deg, transparent 8%, black 32%); }
     .first-week .tm-button { min-height: 36px; margin-top: 12px; font-size: 13px; padding: 6px 12px; }
+  }
+  [data-home-directory="guides"] :global(.tm-tile[class~="tm-t-heroes/kariyan"] .tm-figure) {
+    width: auto;
+    max-width: none;
+    height: 222%;
+    left: 79%;
+    top: 42%;
+    transform: translate(-49%, -18%);
+  }
+  @media (max-width: 900px) {
+    [data-home-directory="guides"] :global(.tm-tile[class~="tm-t-heroes/kariyan"] .tm-figure) {
+      height: 166%;
+      left: 67%;
+      top: 64%;
+    }
   }
   /* Anchor Archimatos by his face as the Campaigns card changes shape. */
   [data-home-directory="guides"] :global(.tm-tile[class~="tm-t-heroes/archimatos"] .tm-figure) {
