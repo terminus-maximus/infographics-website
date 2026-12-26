@@ -3,10 +3,8 @@ import { displaySources } from "../lib/displayPreviews";
 import "../styles/grotmas-cover.css";
 import Cover from "../components/art/Cover.astro";
 import Tile from "../components/art/Tile.astro";
-import Sheet from "../components/art/Sheet.astro";
-import Viewer from "../components/art/Viewer.astro";
 import Arrow from "../components/art/Arrow.astro";
-import { currentGuildRaidSeason } from "../data/guildRaid";
+import { skillAcademy } from "../data/skillAcademy";
 import { rankingDestination } from "../lib/guideDestinations";
 import { publication } from "../lib/heroes.mjs";
 import { topRows } from "../lib/hero-scoring.mjs";
@@ -25,7 +23,7 @@ const featuredContent = [
   {
     id: "reszan-hre", href: "/hre/reszan/", title: "Reszan HRE Missions",
     description: "Unlock him with the reworked mode on Dec 27",
-    image: "/images/web/hre-reszan.webp", figure: "heroes/reszan",
+    cta: "Mission Guides", image: "/images/web/hre-reszan.webp", figure: "heroes/reszan",
   },
   {
     id: "spoils-of-grotmas", href: spoilsOfGrotmas.href, title: spoilsOfGrotmas.title,
@@ -44,11 +42,11 @@ const featuredContent = [
   },
 ];
 const [lead, ...more] = featuredContent;
-const art: Record<string, {scene: string; label: string; png?: string}> = {
-  "guild-raid-s117": { scene:"green", label:"Dec 30", png:"/images/guild-raid-s117.png" },
-  "spoils-of-grotmas": { scene:"march", label:"Shop · Dec 25", png:spoilsOfGrotmas.image },
-  "reszan-hre": { scene:"hall", label:"Know No Fear", png:"/images/hre-reszan.png" },
-  "farsight-lre": { scene:"worlds/fleet", label:"Final event · Jan 17", png:"/images/farsight-lre.png" },
+const art: Record<string, {scene: string; label: string}> = {
+  "guild-raid-s117": { scene:"green", label:"Dec 30" },
+  "spoils-of-grotmas": { scene:"march", label:"Shop · Dec 25" },
+  "reszan-hre": { scene:"worlds/chapel", label:"Know No Fear" },
+  "farsight-lre": { scene:"worlds/fleet", label:"Final event · Jan 17" },
 };
 const leadArt = lead && art[lead.id];
 // Changes in content, order or artwork produce a new measurable feature set.
@@ -119,17 +117,16 @@ function previewProps(src: string, count: number, news = false) {
 <Layout description="Plan your Tacticus roster with hero ratings, campaign guides, Guild War analysis and searchable Guild Raid replays from Terminus Maximus." image="/images/web/TerminusMaximusInfographics.webp">
   <Header />
 
-  <main class:list={["tm-home", { "grotmas-cover": lead.id === "spoils-of-grotmas" }]} data-home-layout="illustrated-v3" data-home-feature-set={featureSetId}>
+  <main class:list={["tm-home", { "grotmas-cover": lead.id === "spoils-of-grotmas" }]} data-home-layout="illustrated-v4" data-home-feature-set={featureSetId}>
     <Cover variant="mainstory" prefix="Tacticus" kicker={leadArt.label}
       title={lead.title} summary={lead.description}
       figure={lead.figure} scene={leadArt.scene} feature={lead.id}
       framing={lead.id === "reszan-hre" ? "--art-x:61%;--art-y:35%;--art-h:180%;--art-top:60%;--art-phone:137%;--art-mobile-left:81%"
         : lead.id === "spoils-of-grotmas" ? "--art-x:46%;--art-y:54%;--art-h:119%;--art-top:58%;--art-left:71%;--art-phone:88%;--art-mobile-top:47%;--art-mobile-left:66%" : undefined}
-      target={lead.href} cta={lead.cta} artwork={leadArt.png} artworkTitle={lead.title} />
+      target={lead.href} cta={lead.cta} />
     <section class="tm-block tm-wrap featured-guides">
       <div class="tm-row">
         <h2>Featured guides</h2>
-        <span data-home-directory="first_week"><a href="/beginner-guide/">Your first 7 days <Arrow /></a></span>
       </div>
       <div class="tm-tiles">
         {more.map(f => <Tile feature={f.id} label={art[f.id].label} title={f.title} href={f.href}
@@ -137,25 +134,28 @@ function previewProps(src: string, count: number, news = false) {
       </div>
     </section>
     <section class="tm-block tm-wrap" data-home-directory="guides">
-      <div class="tm-row"><h2>Explore Tacticus</h2><a href="/heroes/" data-home-directory="heroes">All heroes <Arrow /></a></div>
+      <div class="tm-row"><h2>Explore Tacticus</h2></div>
+      <article class="first-week" data-home-directory="first_week">
+        <a href="/beginner-guide/">
+          <img src="/design/heroes/tigurius.webp" alt="" loading="lazy" />
+          <span class="tm-mini">New player guide</span>
+          <h3>First 7 Days</h3>
+          <p>Build your Indomitus team and earn three medals.</p>
+          <span class="tm-button tm-primary">Start here <Arrow /></span>
+        </a>
+      </article>
       <div class="tm-tiles">
+        <Tile label="Normal & Elite" title="Campaign Guides" href="/campaigns/" figure="heroes/archimatos" scene="green" />
         <Tile label="Rankings & stats" title="Hero Guides" href="/heroes/" figure="titus" scene="stars" />
-        <Tile label={`Season ${currentGuildRaidSeason.seasonNumber}`} title="Guild Raid" href="/guild-raid/" figure="cawl" scene="meridian" />
-        <Tile label="Normal & Elite" title="Campaigns" href="/campaigns/" figure="heroes/archimatos" scene="green" />
+        <Tile label="Battle tips" title={skillAcademy.title} href={skillAcademy.href} figure="first-week/bellator-ee58336e9e" scene={skillAcademy.image} detail={skillAcademy.description} />
       </div>
       <div class="tm-linkrow">
+        <a href="/guild-raid/">Guild Raid <Arrow /></a>
         <a href="/guild-wars/">Guild Wars <Arrow /></a><a href="/events/">Events <Arrow /></a>
         <a id={newsArticles.length ? undefined : "news"} href="/news/">News <Arrow /></a><a href="/replay-library/">Replay Library <Arrow /></a>
         <a href="#directory">All guides <Arrow /></a>
       </div>
     </section>
-    {featuredContent.some(f => art[f.id]?.png) && <section class="tm-block tm-wrap">
-      <div class="tm-row"><h2>Infographics</h2></div>
-      <div class="tm-tiles">
-        {featuredContent.map(f => art[f.id]?.png && <Sheet name={f.title} href={art[f.id].png!} preview={f.image} />)}
-        <Sheet name="Reszan HRE Dailies" href="/images/hre-reszan-dailies.png" preview="/images/web/hre-reszan-dailies.webp" />
-      </div>
-    </section>}
     <div class="tm-wrap home-groups" id="directory">
       {newsArticles.length > 0 && (
         <section id="news" data-ga4-nav-location="home_news">
@@ -205,7 +205,6 @@ function previewProps(src: string, count: number, news = false) {
       ))}
     </div>
   </main>
-  <Viewer />
 
   <Footer />
 </Layout>
@@ -235,6 +234,79 @@ function previewProps(src: string, count: number, news = false) {
     .tm-home :global(.tm-mainstory[data-home-feature="spoils-of-grotmas"] h1) {
       font-size: clamp(50px, 6.5vw, 86px);
     }
+  }
+  .first-week {
+    margin-bottom: 18px;
+    border-radius: 12px;
+    border: 1px solid #ffffff29;
+    overflow: hidden;
+    background: linear-gradient(90deg, #0b1019 4%, #0b1019ed 28%, #0b101930 78%),
+      url("/design/first-week/back-d04fd3e10f.webp") center / cover;
+  }
+  .first-week:hover, .first-week:focus-within { border-color: var(--tm-gold); }
+  .first-week a {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: clamp(236px, 20vw, 306px);
+    padding: 24px 4%;
+  }
+  .first-week img {
+    position: absolute;
+    z-index: -1;
+    height: 316%;
+    width: auto;
+    max-width: none;
+    top: 40%;
+    left: 77%;
+    transform: translate(-52%, -48%);
+  }
+  .first-week h3 { font-size: clamp(40px, 4.3vw, 66px); margin: 6px 0; }
+  .first-week p { color: #e2e0da; font-size: 16px; line-height: 1.4; max-width: 55%; }
+  .first-week .tm-button { min-height: 42px; margin-top: 18px; }
+  .first-week:hover .tm-button { background: #ffe092; }
+  /* Keep the hex map behind the text and frame Bellator separately. */
+  .first-week + .tm-tiles :global(.tm-tile:last-child .tm-wash) {
+    left: -95%;
+    background-position: right center;
+  }
+  .first-week + .tm-tiles :global(.tm-tile:last-child .tm-figure) {
+    width: auto;
+    max-width: none;
+    height: 121%;
+    top: 0;
+    left: 80%;
+    transform: translateX(-43%);
+    mask-image: linear-gradient(90deg, transparent, black 25%);
+  }
+  .first-week + .tm-tiles :global(.tm-tile:last-child::after) {
+    background: linear-gradient(90deg, #090b10ed, #090b1099 40%, transparent 69%);
+  }
+  @media (max-width: 900px) {
+    .first-week + .tm-tiles :global(.tm-tile:last-child .tm-figure) {
+      height: 90%;
+      left: 68%;
+      top: 26%;
+    }
+    .first-week + .tm-tiles :global(.tm-tile:last-child::after) {
+      background: linear-gradient(155deg, #080a10f5, #080a1080 42%, transparent 60%);
+    }
+  }
+  @media (max-width: 760px) {
+    .first-week + .tm-tiles :global(.tm-tile:first-child h3) {
+      font-size: clamp(20px, 6.3vw, 25px);
+      max-width: 52%;
+      overflow-wrap: normal;
+    }
+    .first-week { margin-bottom: 12px; }
+    .first-week a { min-height: 188px; padding: 18px; }
+    .first-week h3 { font-size: clamp(26px, 8vw, 40px); }
+    .first-week p { font-size: 13px; max-width: 54%; text-wrap: pretty; }
+    .first-week img { height: 201%; left: 80%; top: 44%; mask-image: linear-gradient(90deg, transparent 8%, black 32%); }
+    .first-week .tm-button { min-height: 36px; margin-top: 12px; font-size: 13px; padding: 6px 12px; }
   }
   /* Anchor Archimatos by his face as the Campaigns card changes shape. */
   [data-home-directory="guides"] :global(.tm-tile[class~="tm-t-heroes/archimatos"] .tm-figure) {
