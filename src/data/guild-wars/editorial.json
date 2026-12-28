@@ -1,5 +1,5 @@
 {
-  "edition": "November 2026",
+  "edition": "December 2026",
   "title": "Guild War Top 10 Attack Teams",
   "description": "Explore ten Guild War attack teams and their recorded results.",
   "landingIntro": "Guides to Guild Wars - both Attack and Defense, and Counters",
@@ -9,9 +9,9 @@
     "webp": "/images/web/guild-wars-attack.webp",
     "thumbnail": "/images/thumbnails/guild-wars-attack-thumb.png",
     "width": 700,
-    "height": 399,
+    "height": 394,
     "thumbnailWidth": 600,
-    "thumbnailHeight": 341
+    "thumbnailHeight": 337
   },
   "methodology": "",
   "teams": [
@@ -45,6 +45,19 @@
       "featuredReplacements": []
     },
     {
+      "id": "c_blackPossession_thousAhriman_thousInfernalMaster_thousTzaangor",
+      "title": "Yaz/Abrax",
+      "anchor": "yaz-abrax",
+      "core": [
+        "thousInfernalMaster",
+        "thousTzaangor",
+        "thousAhriman",
+        "blackPossession"
+      ],
+      "tips": "- Start Abraxas’s active and let the initial summon chain resolve before swapping him with Yazaghor.\n- Swap into free summon space with reachable enemies; moving farther forward alone does not help.\n- Save Archimatos’s Psychic action—or another fresh Psychic hit—to restart the chain after the swap.\n- Yazaghor deals his damage before swapping; that hit cannot restart the chain at Abraxas’s new position.\n\nCommunity discussion: [Abraxas–Yazaghor sequence troubleshooting](https://www.reddit.com/r/WH40KTacticus/comments/1hwv2lc/abraxas_yazaghor_am_i_doing_it_wrong/).",
+      "featuredReplacements": []
+    },
+    {
       "id": "c_bloodDante_bloodDeathCompany_bloodIntercessor_bloodMephiston_bloodSanguinary",
       "title": "Blood Angels",
       "anchor": "blood-angels",
@@ -61,21 +74,21 @@
       ]
     },
     {
-      "id": "c_blackPossession_thousAhriman_thousInfernalMaster_thousTzaangor",
-      "title": "Yaz/Abrax",
-      "anchor": "yaz-abrax",
+      "id": "c_adeptCelestine_adeptHospitaller_astraDreir_astraYarrick",
+      "title": "Imperial Summons",
+      "anchor": "imperials",
       "core": [
-        "thousInfernalMaster",
-        "thousTzaangor",
-        "thousAhriman",
-        "blackPossession"
+        "adeptCelestine",
+        "adeptHospitaller",
+        "astraDreir",
+        "astraYarrick"
       ],
-      "tips": "- Start Abraxas’s active and let the initial summon chain resolve before swapping him with Yazaghor.\n- Swap into free summon space with reachable enemies; moving farther forward alone does not help.\n- Save Archimatos’s Psychic action—or another fresh Psychic hit—to restart the chain after the swap.\n- Yazaghor deals his damage before swapping; that hit cannot restart the chain at Abraxas’s new position.\n\nCommunity discussion: [Abraxas–Yazaghor sequence troubleshooting](https://www.reddit.com/r/WH40KTacticus/comments/1hwv2lc/abraxas_yazaghor_am_i_doing_it_wrong/).",
+      "tips": "- Keep the support group together around Isabella; her resurrection only covers eligible non-Mechanical Imperial units.\n- If time allows, use expendable Guardsmen to build Yarrick’s summon count. Do not delay a needed attack chasing maximum bodies.\n- Keep charge lanes open for Dreir’s riders before crowding the board with summons.\n- Plan Celestine’s advance alongside the team’s follow-up so her target does not leave the support group exposed.\n\nCommunity discussion: [Dreir, Isabella and Imperial summon teams](https://www.reddit.com/r/WH40KTacticus/comments/1nikbh4/do_you_think_lord_marshal_dreir_will_be_truly/).",
       "featuredReplacements": []
     },
     {
       "id": "c_deathTyphus_spaceStormcaller_thousTerminator",
-      "title": "Z’kar Psykers",
+      "title": "Z’kar Bomb",
       "anchor": "zkar-psykers",
       "core": [
         "deathTyphus",
@@ -99,16 +112,15 @@
       "featuredReplacements": []
     },
     {
-      "id": "c_adeptCelestine_adeptHospitaller_astraDreir_astraYarrick",
-      "title": "Imperial Summons",
-      "anchor": "imperials",
+      "id": "c_blackAbaddon_deathBlightlord_deathRotbone",
+      "title": "Death Guard",
+      "anchor": "death-guard",
       "core": [
-        "adeptCelestine",
-        "adeptHospitaller",
-        "astraDreir",
-        "astraYarrick"
+        "deathBlightlord",
+        "deathRotbone",
+        "blackAbaddon"
       ],
-      "tips": "- Keep the support group together around Isabella; her resurrection only covers eligible non-Mechanical Imperial units.\n- If time allows, use expendable Guardsmen to build Yarrick’s summon count. Do not delay a needed attack chasing maximum bodies.\n- Keep charge lanes open for Dreir’s riders before crowding the board with summons.\n- Plan Celestine’s advance alongside the team’s follow-up so her target does not leave the support group exposed.\n\nCommunity discussion: [Dreir, Isabella and Imperial summon teams](https://www.reddit.com/r/WH40KTacticus/comments/1nikbh4/do_you_think_lord_marshal_dreir_will_be_truly/).",
+      "tips": "- Keep vulnerable Chaos allies adjacent to Rotbone; his rescue is chance-based, not guaranteed.\n- Advance together. Check whether fire or a retreating target could split the slow formation.\n- Save Maladus’s active for a decisive kill against Rotbone-supported enemies; Always Overkilled prevents their usual recovery.\n- Set up Maladus’s passive chain by choosing a victim beside another enemy that is also adjacent to Maladus.\n\nCommunity discussion: [Rotbone, Maladus and formation weaknesses](https://www.reddit.com/r/WH40KTacticus/comments/1t257cj/i_gotta_ask_why_rotbone/).",
       "featuredReplacements": []
     },
     {
@@ -138,19 +150,11 @@
         "darkaSternguard"
       ],
       "featuredReplacements": []
-    },
-    {
-      "id": "c_blackAbaddon_deathBlightlord_deathRotbone",
-      "title": "Death Guard",
-      "anchor": "death-guard",
-      "core": [
-        "deathBlightlord",
-        "deathRotbone",
-        "blackAbaddon"
-      ],
-      "tips": "- Keep vulnerable Chaos allies adjacent to Rotbone; his rescue is chance-based, not guaranteed.\n- Advance together. Check whether fire or a retreating target could split the slow formation.\n- Save Maladus’s active for a decisive kill against Rotbone-supported enemies; Always Overkilled prevents their usual recovery.\n- Set up Maladus’s passive chain by choosing a victim beside another enemy that is also adjacent to Maladus.\n\nCommunity discussion: [Rotbone, Maladus and formation weaknesses](https://www.reddit.com/r/WH40KTacticus/comments/1t257cj/i_gotta_ask_why_rotbone/).",
-      "featuredReplacements": []
     }
   ],
-  "statsUpdatedOn": "2026-11-22"
+  "statsUpdatedOn": "2026-12-28",
+  "captureDate": "December 26, 2026",
+  "reportDate": "December 26, 2026",
+  "presentationDate": "December 28, 2026",
+  "indexedWars": 207
 }

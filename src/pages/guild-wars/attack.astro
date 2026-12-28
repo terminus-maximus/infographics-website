@@ -24,7 +24,7 @@ const span = (values: number[]) => values.join('–');
       <details class="methods-section">
         <summary id="data-source-title">Data Sources</summary>
         <div class="disclosure-body">
-          <p>Source: <a href="https://www.tacticus.xyz/">TacticusXYZ</a>. Detailed results use the source counts.</p>
+          <p>We used <a href="https://www.tacticus.xyz/">TacticusXYZ</a> logs captured through {editorial.captureDate}. Of {number(editorial.indexedWars)} indexed wars, {number(scope.wars)} had battle records. We updated the guide on {editorial.presentationDate}.</p>
           <dl class="source-facts">
             <div><dt>Edition</dt><dd>{editorial.edition}</dd></div>
             <div><dt>Seasons</dt><dd>{scope.seasons[0]}–{scope.seasons.at(-1)}</dd></div>
@@ -54,7 +54,7 @@ const span = (values: number[]) => values.join('–');
         <div class="disclosure-body">
           <ul class="methodology-notes">
             <li><strong>Core teams:</strong> Main metrics, Machines of War and Hard Maps require every listed core hero. Eligible attacks exclude cleanups and include failures. Five-hero cores use a separate four-of-five pool for popular flex and Observed Teams; each attack counts once in that pool.</li>
-            <li>GSC and Blood Angels feature named replacements. Other teams feature up to five popular options. <strong>Top 10 flex options</strong> ranks heroes by how often they appear in attacks. Five-hero cores also list their 10 most common replacement lineups. Shares can add up to more than 100% because teams have multiple flex slots. Historical flex identifies heroes assigned to another ranked core.</li>
+            <li>The featured flex options are Winged Prime for GSC and Cezare for Blood Angels. Other teams show up to five popular options. <strong>Top 10 flex options</strong> ranks heroes by how often they appear in attacks. Five-hero cores also list their 10 most common replacement lineups. Shares can add up to more than 100% because teams have multiple flex slots. Historical flex identifies heroes assigned to another ranked core.</li>
             <li><strong>Machines of War:</strong> Up to three options are shown, ranked by observed usage, with at least 10% occurrence. Recorded support does not establish that its abilities were activated.</li>
             <li><strong>MoW not recorded:</strong> The source does not identify a Machine of War; this does not confirm that none was deployed.</li>
             <li><strong>Observed Teams:</strong> Each row is an exact five-hero lineup plus its recorded Machine of War. Three- and four-hero cores require every core hero; five-hero cores also include single-hero swaps. Win Rate is clears / attempts for that exact combination.</li>

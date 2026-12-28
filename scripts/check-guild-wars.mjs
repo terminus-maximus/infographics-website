@@ -25,6 +25,8 @@ assert.equal(ratio(2808, 4010), '2,808 / 4,010');
 assert.equal(data.teams.length, 10);
 assert.equal(new Set(data.teams.flatMap(t => t.core)).size, data.teams.flatMap(t => t.core).length, 'Repeated core heroes');
 assert.equal(all(page, /class="panel team-section"/g).length, 10);
+assert.equal(all(page, /<h3 id="[^"]+-flex"[^>]*>Flex options<\/h3>/g).length, 10, 'Every attack team uses the shared flex heading');
+assert(!/\bALTS\b|Core replacements/i.test(page));
 assert.equal(all(landing, /class="card"/g).length, 2);
 assert(landing.includes('href="/guild-wars/attack/"'));
 assert(landing.includes('Guides to Guild Wars - both Attack and Defense, and Counters'));
@@ -160,6 +162,26 @@ for (const [index, meta] of editorial.teams.entries()) {
     for (const row of f.flex) assert.equal(row.share,row.attempts/f.attempts);
     assert(bodyText.includes('Each attack counts once.'));
   }
+}
+
+if (editorial.edition === 'December 2026') {
+  assert.deepEqual(data.scope, { seasons: [27, 28, 29], tiers: [4, 5], wars: 202, eligibleAttacks: 83429 });
+  assert.equal(editorial.statsUpdatedOn, '2026-12-28');
+  assert.equal(new Set(data.teams.flatMap(t => t.core)).size, 42);
+  assert.deepEqual(editorial.teams.map(t => t.title), ['GSC', 'Double Howl', 'Yaz/Abrax', 'Blood Angels', 'Imperial Summons',
+    'Z’kar Bomb', 'Revas OW', 'Death Guard', 'Necrons · Thothmek', 'Dark Angels · Ramus']);
+  assert.deepEqual(data.teams.map(t => [t.clears, t.attempts]), [
+    [2888,3045], [993,1105], [1969,2262], [2388,2752], [405,474], [549,648], [279,330], [2527,3017], [223,272], [145,181],
+  ]);
+  assert.equal(data.teams.reduce((n, t) => n + t.attempts, 0), 14086);
+  const replacement = (anchor, unit) => {
+    const team = data.teams.find(t => t.id === editorial.teams.find(m => m.anchor === anchor).id);
+    const row = team.flexAnalysis.flex.find(o => o.unit === unit);
+    return [row.attempts, row.denominator, row.clears, row.wars];
+  };
+  assert.deepEqual(replacement('genestealers', 'tyranWingedPrime'), [952, 5325, 915, 189]);
+  assert.deepEqual(replacement('blood-angels', 'bloodTerminator'), [899, 4278, 773, 194]);
+  assert(!/Z.kar Psykers|Death Guard · Toth|Death Guard v[12]/.test(page));
 }
 
 if (editorial.edition === 'November 2026') {

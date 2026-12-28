@@ -22,7 +22,7 @@ const ordered = (ids: string[]) => [...team.core.filter(id => ids.includes(id)),
 <ul class="usage-options flex-options">
   {visible.map(option => <li data-flex-id={option.unit}>
     <UnitPortrait id={option.unit} linkToGuide />
-    {featured.includes(option.unit) && <span class="featured">Named replacement</span>}
+    {featured.includes(option.unit) && <span class="featured">Featured flex</span>}
     <span class="usage"><strong>{percent(option.share)} usage</strong></span>
     {!option.attempts && <small>No observations in this window</small>}
     {option.attempts > 0 && option.attempts < 20 && <small>Limited sample</small>}
@@ -45,7 +45,7 @@ const ordered = (ids: string[]) => [...team.core.filter(id => ids.includes(id)),
               <th scope="row">
                 <UnitPortrait id={option.unit} compact linkToGuide />
                 {owner(option.unit) && <small>Historical flex · {owner(option.unit)!.title} core</small>}
-                {featured.includes(option.unit) && <small>Named replacement</small>}
+                {featured.includes(option.unit) && <small>Featured flex</small>}
               </th>
               <td><span class="field-name" aria-hidden="true">Usage</span>{percent(option.share)}<small>{ratio(option.attempts, option.denominator)} attacks</small></td>
               <td><span class="field-name" aria-hidden="true">Clear rate</span>{percent(option.clearRate)}<small>{ratio(option.clears, option.attempts)}</small>{option.attempts < 20 && <small class="limited">Limited sample</small>}</td>

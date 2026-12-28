@@ -1,37 +1,24 @@
 {
-  "edition": "November 2026",
+  "edition": "December 2026",
   "title": "Guild War Top 10 Defend Teams",
   "description": "Explore ten Guild War defend teams and their most common counters.",
   "cardDescription": "Guild War Top 10 Defend Teams and their most common counters",
-  "captureDate": "November 13, 2026",
-  "reportDate": "November 21, 2026",
-  "presentationDate": "November 22, 2026",
+  "captureDate": "December 26, 2026",
+  "reportDate": "December 26, 2026",
+  "presentationDate": "December 28, 2026",
   "infographic": {
     "png": "/images/guild-wars-defend.png",
     "webp": "/images/web/guild-wars-defend.webp",
     "thumbnail": "/images/thumbnails/guild-wars-defend-thumb.png",
     "width": 700,
-    "height": 397,
+    "height": 394,
     "thumbnailWidth": 600,
-    "thumbnailHeight": 340
+    "thumbnailHeight": 337
   },
   "teams": [
     {
-      "id": "D_ed8c5c5018c5d1",
-      "title": "Death Guard v1",
-      "anchor": "death-guard",
-      "heroes": [
-        "deathBlightlord",
-        "deathRotbone",
-        "deathTyphus",
-        "blackAbaddon",
-        "blackObliterator"
-      ],
-      "sourceTitle": "Death Guard · Volk/Abaddon"
-    },
-    {
       "id": "D_bef6bbe9854322",
-      "title": "Z’kar Psykers",
+      "title": "Z’kar Bomb",
       "anchor": "zkar-psykers",
       "heroes": [
         "deathTyphus",
@@ -39,6 +26,30 @@
         "blackObliterator",
         "emperLucius",
         "worldTerminator"
+      ]
+    },
+    {
+      "id": "D_b869f62fb0f457",
+      "title": "Death Guard · Volk",
+      "anchor": "death-guard-v2",
+      "heroes": [
+        "deathBlightlord",
+        "deathRotbone",
+        "deathBlightbringer",
+        "emperLucius",
+        "blackObliterator"
+      ]
+    },
+    {
+      "id": "D_3e6edeb13c74bb",
+      "title": "GSC",
+      "anchor": "genestealers",
+      "heroes": [
+        "genesKelermorph",
+        "genesPrimus",
+        "genesBiophagus",
+        "genesPatriarch",
+        "genesMagus"
       ]
     },
     {
@@ -51,19 +62,6 @@
         "necroOverlord",
         "necroPlasmancer",
         "votanMemnyr"
-      ],
-      "sourceTitle": "Necron support"
-    },
-    {
-      "id": "D_3e6edeb13c74bb",
-      "title": "GSC",
-      "anchor": "genestealers",
-      "heroes": [
-        "genesKelermorph",
-        "genesPrimus",
-        "genesBiophagus",
-        "genesPatriarch",
-        "genesMagus"
       ]
     },
     {
@@ -79,18 +77,6 @@
       ]
     },
     {
-      "id": "D_3cc9a9305f2d82",
-      "title": "Necrons",
-      "anchor": "necrons",
-      "heroes": [
-        "necroDestroyer",
-        "necroOverlord",
-        "necroSpyder",
-        "necroPlasmancer",
-        "necroWarden"
-      ]
-    },
-    {
       "id": "D_d41523e1a57cab",
       "title": "Orks/T’au",
       "anchor": "orks-tau",
@@ -100,6 +86,30 @@
         "tauAunShi",
         "tauCrisis",
         "tauMarksman"
+      ]
+    },
+    {
+      "id": "D_a79ef8b1bac961",
+      "title": "Death Guard · Typhus",
+      "anchor": "death-guard",
+      "heroes": [
+        "deathBlightlord",
+        "deathRotbone",
+        "deathTyphus",
+        "blackAbaddon",
+        "thousTerminator"
+      ]
+    },
+    {
+      "id": "D_3cc9a9305f2d82",
+      "title": "Necrons",
+      "anchor": "necrons",
+      "heroes": [
+        "necroDestroyer",
+        "necroOverlord",
+        "necroSpyder",
+        "necroPlasmancer",
+        "necroWarden"
       ]
     },
     {
@@ -113,19 +123,6 @@
         "bloodSanguinary",
         "bloodDante"
       ]
-    },
-    {
-      "id": "D_d5844d7393f6fe",
-      "title": "Death Guard v2",
-      "anchor": "death-guard-v2",
-      "heroes": [
-        "deathBlightlord",
-        "deathRotbone",
-        "deathBlightbringer",
-        "emperLucius",
-        "tauMarksman"
-      ],
-      "sourceTitle": "Death Guard · Lucius/Sho’syl"
     },
     {
       "id": "D5",
@@ -165,6 +162,17 @@
       ]
     },
     {
+      "id": "c_blackPossession_thousAhriman_thousInfernalMaster_thousTzaangor",
+      "title": "Yaz/Abrax",
+      "anchor": "yaz-abrax",
+      "core": [
+        "thousInfernalMaster",
+        "thousTzaangor",
+        "thousAhriman",
+        "blackPossession"
+      ]
+    },
+    {
       "id": "c_bloodDante_bloodDeathCompany_bloodIntercessor_bloodMephiston_bloodSanguinary",
       "title": "Blood Angels",
       "anchor": "blood-angels",
@@ -177,19 +185,19 @@
       ]
     },
     {
-      "id": "c_blackPossession_thousAhriman_thousInfernalMaster_thousTzaangor",
-      "title": "Yaz/Abrax",
-      "anchor": "yaz-abrax",
+      "id": "c_adeptCelestine_adeptHospitaller_astraDreir_astraYarrick",
+      "title": "Imperial Summons",
+      "anchor": "imperials",
       "core": [
-        "thousInfernalMaster",
-        "thousTzaangor",
-        "thousAhriman",
-        "blackPossession"
+        "adeptCelestine",
+        "adeptHospitaller",
+        "astraDreir",
+        "astraYarrick"
       ]
     },
     {
       "id": "c_deathTyphus_spaceStormcaller_thousTerminator",
-      "title": "Z’kar Psykers",
+      "title": "Z’kar Bomb",
       "anchor": "zkar-psykers",
       "core": [
         "deathTyphus",
@@ -209,14 +217,13 @@
       ]
     },
     {
-      "id": "c_adeptCelestine_adeptHospitaller_astraDreir_astraYarrick",
-      "title": "Imperial Summons",
-      "anchor": "imperials",
+      "id": "c_blackAbaddon_deathBlightlord_deathRotbone",
+      "title": "Death Guard",
+      "anchor": "death-guard",
       "core": [
-        "adeptCelestine",
-        "adeptHospitaller",
-        "astraDreir",
-        "astraYarrick"
+        "deathBlightlord",
+        "deathRotbone",
+        "blackAbaddon"
       ]
     },
     {
@@ -242,17 +249,8 @@
         "darkaHellblaster",
         "darkaSternguard"
       ]
-    },
-    {
-      "id": "c_blackAbaddon_deathBlightlord_deathRotbone",
-      "title": "Death Guard",
-      "anchor": "death-guard",
-      "core": [
-        "deathBlightlord",
-        "deathRotbone",
-        "blackAbaddon"
-      ]
     }
   ],
-  "statsUpdatedOn": "2026-11-22"
+  "statsUpdatedOn": "2026-12-28",
+  "indexedWars": 207
 }

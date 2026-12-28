@@ -37,7 +37,9 @@ test('current Re’vas and Abaddon memberships retain multiple named roles',()=>
   const links=loadTeamGuideRelationships();
   const war=id=>links[id]?.filter(g=>g.category==='war').flatMap(g=>g.appearances.map(a=>a.label));
   assert.deepEqual(war('tauCrisis'),['Revas OW Attack Team','Necrons · Thothmek Attack Team — Flex','CRIMJ Defense Team','Orks/T’au Defense Team']);
-  assert.deepEqual(war('blackAbaddon'),['Death Guard Attack Team','Death Guard v1 Defense Team']);
+  assert.deepEqual(war('blackAbaddon'),['Death Guard Attack Team','Death Guard · Typhus Defense Team']);
+  assert.deepEqual(war('deathBlightlord'),['Death Guard Attack Team','Death Guard · Volk Defense Team','Death Guard · Typhus Defense Team']);
+  assert.deepEqual(war('thousTerminator'),['Yaz/Abrax Attack Team — Flex','Z’kar Bomb Attack Team','Z’kar Bomb Defense Team','Death Guard · Typhus Defense Team']);
   assert.equal(links.emperKakophonist,undefined);
   assert.equal(links.blackAbaddon.find(g=>g.category==='raid').appearances[0].label,'Alternate on Avatar');
 });

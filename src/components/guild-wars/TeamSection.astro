@@ -26,7 +26,7 @@ const mowOptions = team.mows.rows
   <TeamResult stats={stats} />
   <MatchupStrip kind="attack" anchor={team.anchor} />
   <div class="options-grid">
-    <section aria-labelledby={`${team.anchor}-flex`}><h3 id={`${team.anchor}-flex`}>{team.flexAnalysis ? 'Core replacements' : 'Flex options'}</h3><FlexOptions team={team} /></section>
+    <section aria-labelledby={`${team.anchor}-flex`}><h3 id={`${team.anchor}-flex`}>Flex options</h3><FlexOptions team={team} /></section>
     <section class="mow-options" aria-labelledby={`${team.anchor}-mow`}><h3 id={`${team.anchor}-mow`}>Machines of War</h3><p class="cohort-note">Up to three Machines with at least 10% usage across {number(team.attempts)} full-core attacks.</p><UsageOptions options={mowOptions} /></section>
   </div>
   <div class="evidence">
@@ -54,7 +54,7 @@ const mowOptions = team.mows.rows
       <div class="disclosure-body">
         <div class="team-tips-content" set:html={tipsHtml} />
       </div>
-    </details> : <p class="cohort-note" id={`${team.anchor}-tips`}>{team.flexAnalysis ? <>For a one-hero swap, check <a href={`#${team.anchor}-flex`}>Core replacements</a>. The full core’s clear rate only applies to the original five.</> : <>Choose a hero for each open slot from the <a href={`#${team.anchor}-flex`}>flex options</a>.</>}</p>}
+    </details> : <p class="cohort-note" id={`${team.anchor}-tips`}>{team.flexAnalysis ? <>For a one-hero swap, check <a href={`#${team.anchor}-flex`}>flex options</a>. The full core’s clear rate only applies to the original five.</> : <>Choose a hero for each open slot from the <a href={`#${team.anchor}-flex`}>flex options</a>.</>}</p>}
   </div>
 </section>
 <style>

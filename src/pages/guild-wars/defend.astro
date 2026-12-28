@@ -17,7 +17,7 @@ const fullFiveCounters = editorial.counterTeams.filter(team => team.core.length 
         <div class="disclosure-body">
           <ul class="methodology-notes">
             <li><strong>10 complete teams, {distinctHeroes} distinct heroes.</strong> Each hero appears at most twice, and no pair of teams shares more than two heroes. Teams with shared heroes are alternatives; Machines of War may repeat.</li>
-            <li><strong>Evidence across wars.</strong> Candidates needed at least {support.attacks} attempts, {support.wars} wars and {support.guilds} known defending guilds, with no more than {support.max_war_share * 100}% of attempts from one war or {support.max_guild_share * 100}% from one guild. The starting threshold of 100 attempts allowed ten teams under the overlap limits.</li>
+            <li><strong>Evidence across wars.</strong> Candidates needed at least {support.attacks} attempts, {support.wars} wars and {support.guilds} known defending guilds, with no more than {support.max_war_share * 100}% of attempts from one war or {support.max_guild_share * 100}% from one guild. All ten teams met these limits.</li>
             <li><strong>Ordered by hold rate (attack failure rate).</strong> Highest unrounded rate first.</li>
             <li><strong>Complete battle records.</strong> Both clears and failures count. Cleanup attacks and incomplete or ambiguous records are excluded from performance metrics.</li>
           </ul>
@@ -26,7 +26,7 @@ const fullFiveCounters = editorial.counterTeams.filter(team => team.core.length 
       <details class="methods-section">
         <summary id="data-source-title">Data Sources</summary>
         <div class="disclosure-body">
-          <p>Source: <a href="https://www.tacticus.xyz/">TacticusXYZ</a>. Captures end {editorial.captureDate}; the report is dated {editorial.reportDate}, with community names and hero order updated {editorial.presentationDate}.</p>
+          <p>We used <a href="https://www.tacticus.xyz/">TacticusXYZ</a> logs captured through {editorial.captureDate}. Of {number(editorial.indexedWars)} indexed wars, {number(scope.wars)} had battle records. We updated the guide on {editorial.presentationDate}.</p>
           <dl class="source-facts">
             <div><dt>Edition</dt><dd>{editorial.edition}</dd></div>
             <div><dt>Seasons</dt><dd>{scope.seasons[0]}–{scope.seasons.at(-1)}</dd></div>
@@ -64,6 +64,7 @@ const fullFiveCounters = editorial.counterTeams.filter(team => team.core.length 
             <li>We rank lineups with at least 10 attempts by hold rate and keep the top 10. Initially you see only those with 20 or more attempts. Select <strong>Include limited samples</strong> to see the remaining lineups with 10–19 attempts. These exploratory variants use a lower evidence threshold than the ranked defenses above. Missing support is labelled MoW not recorded.</li>
             <li><strong>Counter matching:</strong> Every named attack core hero must be present; remaining heroes and both Machines of War are unrestricted. The observed defense must share at least three of the target team's five heroes. {fullFiveCounters} require all five named heroes; their four-of-five replacement cohorts are excluded here.</li>
             <li><strong>Counter order and support:</strong> All ten attack cores remain visible for every defense, sorted by total clear count descending, then attempts, wars and canonical core ID. Supported means at least 30 eligible attempts across 10 wars; smaller samples are Low support, and zero attempts means No data. Support labels describe the overall matchup, not each Meds Up subset.</li>
+            <li>The infographic shows five counters per defense. It puts supported results first, then ranks by clear rate. An asterisk marks a matchup with fewer than 30 attempts or fewer than 10 wars.</li>
             <li><strong>One attack, one observation:</strong> Each attack counts once within a matchup, even if several hero trios match. Related defenses can share observations, so their counter totals are not additive.</li>
             <li><strong>Eligible outcomes:</strong> Performance requires five distinct identified heroes on each side, known death states, and the source's initial-convention marker (an em dash with no numeric debuff). A numeric debuff of at least one is Cleanup; numeric zero or ambiguous markers are excluded. The marker does not verify full starting health or the first attack against a deployment.</li>
             <li><strong>Machines of War:</strong> Only options with at least 5% unrounded usage are shown, ordered by occurrence count. Missing or ambiguous Machines remain in the denominator. Recorded support does not establish that its abilities were activated, and the most common option is not selected by its failure rate.</li>

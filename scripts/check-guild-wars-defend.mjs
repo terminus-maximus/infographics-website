@@ -29,7 +29,26 @@ const ranking = checkGuide(page, meta, data, true);
 checkMatchups(attack, page, attackMeta, meta, data);
 assert.equal(data.teams.length, 10);
 assert.equal(data.teams.reduce((n, t) => n + t.attempts, 0), data.scope.exactDefenseAttempts);
-if (meta.edition === 'November 2026') {
+if (meta.edition === 'December 2026') {
+  assert.equal(new Set(data.teams.flatMap(t => t.heroes)).size, 36);
+  assert.equal(meta.statsUpdatedOn, '2026-12-28');
+  assert.deepEqual(data.scope, { seasons: [27, 28, 29], tiers: [4, 5], wars: 202, records: 109475, eligibleAttacks: 83429, exactDefenseAttempts: 4224 });
+  assert.deepEqual(data.support, { attacks: 100, wars: 10, guilds: 5, max_war_share: .2, max_guild_share: .5 });
+  assert.deepEqual(meta.teams.map(t => t.title), ['Z’kar Bomb', 'Death Guard · Volk', 'GSC', 'Mech Medley', 'CRIMJ',
+    'Orks/T’au', 'Death Guard · Typhus', 'Necrons', 'Blood Angels', 'Orks']);
+  assert.deepEqual(data.teams.map(t => [t.failures, t.attempts]), [
+    [165,419], [41,111], [322,965], [76,243], [467,1650], [40,143], [28,106], [32,136], [25,136], [50,315],
+  ]);
+  assert.deepEqual(data.teams.map(t => t.flex.length), [1,3,2,0,0,0,4,0,0,0]);
+  assert.deepEqual(meta.counterTeams, attackMeta.teams.map(({ id, title, anchor, core }) => ({ id, title, anchor, core })));
+  const cells = data.teams.flatMap(t => t.counters);
+  // A single battle can match several defenses. This is a sum of cell counts.
+  assert.equal(cells.reduce((n, c) => n + c.attempts, 0), 9159);
+  assert.deepEqual(['Supported', 'Low support', 'No data'].map(label => cells.filter(c => c.evidence === label).length), [49, 51, 0]);
+  assert(!/Z.kar Psykers|Death Guard · Toth|Death Guard v[12]/.test(page));
+  assert(strip(page).includes('10 complete teams, 36 distinct heroes.'));
+  assert(strip(page).includes('at least 100 attempts, 10 wars and 5 known defending guilds'));
+} else if (meta.edition === 'November 2026') {
   assert.equal(new Set(data.teams.flatMap(t => t.heroes)).size, 36);
   assert.deepEqual(data.scope, { seasons: [26, 27, 28], tiers: [4, 5], wars: 194, records: 105806, eligibleAttacks: 81960, exactDefenseAttempts: 3747 });
   assert.deepEqual(data.support, { attacks: 100, wars: 10, guilds: 5, max_war_share: .2, max_guild_share: .5 });
@@ -146,10 +165,14 @@ for (const [index, team] of data.teams.entries()) {
     ]);
   }
 }
-const noData = data.teams.flatMap(t => t.counters).filter(c => c.evidence === 'No data');
-assert.equal(noData.length, 1);
-assert.equal(noData[0].clearRate, null);
-assert.equal(percent(noData[0].clearRate), '—');
+for (const counter of data.teams.flatMap(t => t.counters)) {
+  assert.equal(counter.evidence === 'No data', counter.attempts === 0);
+  for (const sample of [counter, counter.medsUp]) {
+    assert.equal(sample.clearRate, fraction(sample.clears, sample.attempts));
+    if (!sample.attempts) assert.equal(percent(sample.clearRate), '—');
+  }
+}
+assert.equal(percent(fraction(0, 0)), '—');
 assert.equal(percent(0), '0.0%');
 const methods = page.slice(page.indexOf('<details class="methods-definitions"'), page.indexOf('<p class="hero-guide-note"'));
 assert.deepEqual(all(methods, /<summary[^>]*>(.*?)<\/summary>/g).map(([, heading]) => heading), ['Methods &amp; Definitions', 'Criteria', 'Data Sources', 'Metrics Explained', 'Methodology']);

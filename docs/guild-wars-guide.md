@@ -23,6 +23,20 @@ node scripts/check-guild-wars-observed.mjs "$ATTACKS_GZ"
 node --test scripts/hero-team-links.test.mjs
 ```
 
+## December 28, 2026 — Seasons 27–29 on BF4 and BF5
+
+The accepted reports are in `TacticusXYZ/analysis/attacker_core_discovery/2026-12-28-s27-s29/exports/report-data.json` and `TacticusXYZ/analysis/defender_core_discovery/2026-12-28-s27-s29/exports/report_data.json`. They share the same frozen battle records. The December 26 capture contains 109,475 attacks from 202 of 207 indexed wars. Five wars supplied no battle records. Removing 21,373 cleanup and 4,673 incomplete records leaves 83,429 eligible attacks.
+
+Use **FLEX** on all ten Attack cards and **Flex options** for every team’s website heading. Explain below the heading whether a player can fill open slots or swap one hero. Keep the two usage calculations separate.
+
+Ten returning attack cores account for 14,086 attempts. The four replacement pools include full fives and single swaps. Winged Prime appeared in 952 of 5,325 GSC attacks and Cezare in 899 of 4,278 Blood Angels attacks in those pools.
+
+Eight defenses return. The ten teams account for 4,224 attempts against the exact defenders and selected Machine of War. They have ten supported single swaps. All 100 matchups have observations and 49 meet the support thresholds. The remaining 51 keep the low support label. The 9,159 observations across all cells represent 7,139 distinct battles with a ranked attack core. The website orders counters by total clears. The infographic lists five per team, supported first, then by clear rate. Eight of the 50 picks have limited evidence.
+
+The name **Z’kar Bomb** applies to both teams and the counter roster. The published fragment `#zkar-psykers` still works. Each new Death Guard lineup inherits the bookmark of the November team with four shared heroes. **Death Guard · Volk** uses `#death-guard-v2`. **Death Guard · Typhus** uses `#death-guard` and retains Toth in the fifth slot. Both keep Maladus first. Hero Guide relationships follow the displayed teams and featured flex options. All hero scores and other guide relationships are unchanged.
+
+Both source checks, the independent observed-lineup audit, the Hero Guide link tests and the UTC build passed. Browser checks at 1,440, 1,024, 390 and 320 pixels covered the ordered lineups, search, sample toggles, all 100 pairings, cross-guide links, return navigation and full-size graphics. Use [the site maintenance workflow](site-maintenance.md) for the artwork and [the PNG revision history](infographic-dates.md) for the date shown under each image.
+
 ## Companion-guide switch (November 30, 2026)
 
 Both guide titles now have a shared Attackers / Defenders navigation switch (`GuideSwitch.astro`). The current guide is marked with `aria-current="page"`; only the companion guide is a link. The switch works without JavaScript and uses the existing `nav_click` listener with `nav_location=guild_war_guide_switch`, `nav_section=guild_wars`, and the companion route as `destination`. GA4's page location identifies the source guide. Existing infographic image, full-size and download links retain `full_resolution_infographic_open` tracking.
