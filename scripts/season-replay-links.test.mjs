@@ -44,3 +44,23 @@ test('avoid empty, redundant or example-only narrower destinations', () => {
     assert.equal(results[0].count, rows.length);
   }
 });
+
+test('Raidman examples compare by source identity when offering the five-hero filter', () => {
+  const first = { ...raidman, id: 'raidman:one' };
+  const spec = { ...rec, examples: [{ videoId: first.id }] };
+  assert.equal(links([first, variant], spec).length, 1);
+  assert.equal(links([first, variant, { ...first, id: 'raidman:two' }], spec).length, 2);
+});
+
+test('Raidman board IDs and YouTube map labels share one filter and sample', async () => {
+  const { createReplayLibraryData } = await import('../src/lib/replayLibrary.ts');
+  const boss = 'Hive Tyrant';
+  const row = { boss_final: boss, tier_final: 'M2', team_archetype: 'Laviscus', damage_final: 500000 };
+  const library = createReplayLibraryData([
+    { ...row, source: 'raidman', review_status: 'SOURCE_REPLAY', source_id: 'a'.repeat(64), map: 'Hive_Tyrant_04' },
+    { ...row, review_status: 'VALID_REPLAY', video_url: 'https://www.youtube.com/watch?v=12345678901', map: 'Hive Tyrant_04' },
+  ], [{ Boss: boss }], [], [{ boss_name: boss, map_name: 'Hive Tyrant_04' }], []);
+  const [link] = seasonReplayLinks(boss, { ...rec, maps: ['Hive_Tyrant_04'] }, library);
+  assert.equal(link.count, 2);
+  assert.match(link.href, /map=Hive\+Tyrant_04/);
+});

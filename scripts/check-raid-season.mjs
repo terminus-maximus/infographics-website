@@ -22,7 +22,12 @@ for (const { season } of registry.seasons) {
   same(guide.provenance.lineupSource, lineup.source, 'lineup provenance');
   same(guide.evidenceOverrides ?? null, overrides, 'evidence overrides');
   same(guide.provenance.evidenceOverridesSha256 ?? null, overridesSha256, 'evidence override hash');
-  same(guide.provenance.policyVersion, selectionPolicyVersion(overrides), 'selection policy version');
+  const combined = Boolean(guide.provenance.raidmanSha256);
+  if (combined) {
+    same(/^[a-f0-9]{64}$/.test(guide.provenance.raidmanSha256), true, 'Raidman hash');
+    same(guide.provenance.raidmanEligible > 0, true, 'Raidman count');
+  }
+  same(guide.provenance.policyVersion, selectionPolicyVersion(overrides, combined), 'selection policy version');
   same(guide.slots.map(({ tier, rarity, boss, map }) => ({ tier, rarity, boss, map })),
     lineup.slots.map(({ tier, rarity, boss, map }) => ({ tier, rarity, boss, map })), 'guide encounters');
   for (const encounter of guide.slots) {

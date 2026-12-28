@@ -69,7 +69,7 @@ export function validateEvidenceOverrides(lineup, overrides) {
 }
 
 // Version 2 adds explicit season-scoped exceptions; ordinary snapshots retain v1.
-export const selectionPolicyVersion = overrides => overrides ? 2 : 1;
+export const selectionPolicyVersion = (overrides, combined = false) => combined ? 3 : overrides ? 2 : 1;
 export const graphicEligible = rec => ['exact', 'pooled', 'cross-map'].includes(rec.kind) && rec.sample >= 3;
 
 export function evidencePool(rows, slot, policy = POLICY) {
@@ -116,9 +116,14 @@ function summarizeArchetype(rows, slot, archetype, override) {
     maxDistance: Math.max(...sorted.map(r => distance(r.tier, slot.tier))) };
 }
 
-export function buildSeasonGuide(lineup, rows, overrides = null) {
+export function buildSeasonGuide(lineup, rows, overrides = null, raidman = null) {
   validateEvidenceOverrides(lineup, overrides);
   const { replays, rejected } = normalizeReplays(rows);
+  if (raidman) {
+    replays.push(...raidman);
+    // Match the pinned board IDs even when the directory uses spaces (Hive Tyrant).
+    for (const replay of replays) replay.map = replay.map.replaceAll(' ', '_');
+  }
   const kinds = { exact: 0, 'cross-map': 0, pooled: 1, 'distant-tier': 2, 'other-map': 3 };
   const slots = lineup.slots.map(slot => {
     const candidates = replays.filter(r => r.boss === slot.boss);

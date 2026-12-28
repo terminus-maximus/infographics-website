@@ -12,7 +12,9 @@ export function seasonReplayQuery(boss: string, rec: SeasonRecommendation) {
 
 export function seasonReplayLinks(boss: string, rec: SeasonRecommendation, library: ReplayLibraryData) {
   const params = seasonReplayQuery(boss, rec);
-  const map = params.get('map');
+  const board = params.get('map');
+  const map = library.mapsByBoss[boss]?.find(name => name.replaceAll(' ', '_') === board?.replaceAll(' ', '_')) ?? board;
+  if (map) params.set('map', map);
   // The guide sample is frozen. Use the same current, combined catalog the
   // destination renders, including Raidman and runs added after the snapshot.
   const matches = library.replays.filter(row =>
@@ -34,7 +36,7 @@ export function seasonReplayLinks(boss: string, rec: SeasonRecommendation, libra
   const five = matches.filter(row => rec.team.heroes.every(hero => row.heroes.includes(hero)));
   // Offer a narrower view only if it reveals additional runs and changes the results.
   const featured = new Set(rec.examples.map(example => example.videoId));
-  if (five.length < matches.length && five.some(row => !featured.has(row.videoId))) {
+  if (five.length < matches.length && five.some(row => !featured.has(row.source === 'raidman' ? row.id : row.videoId))) {
     rec.team.heroes.forEach(hero => params.append('hero', hero));
     links.unshift(link(five.length, true));
   }

@@ -1,10 +1,16 @@
 {
   "season": 117,
   "provenance": {
-    "generatedAt": "2026-12-13T17:43:51.679Z",
-    "masterSha256": "3332ec489549afa1c68f5cd91ce486afbb5d156315c071a084c676a3597820b2",
-    "lineupSha256": "b0c596f99b4dd2f36fdccc8212960fbfe602abdd47344b3c2ed6554650f914cb",
-    "source": "Reviewed Replay Library master",
+    "generatedAt": "2026-12-28T21:43:41.521Z",
+    "masterSha256": "bc98f45c163aad8f41ae7b170cfa59d2af2e76e60e3f1c4d4f6c9319d2f64c18",
+    "lineupSha256": "136446d98eacf0e09cb40ce765f8d855ce9e47ff2da98421b8cfd92ed51018fc",
+    "source": "Reviewed YouTube master and Raidman main-boss export",
+    "raidmanSha256": "25612209a07c7011b853e08a02d6aa4a973e73cfccab418aac0b255e767ec083",
+    "raidmanEligible": 1676,
+    "raidmanExcluded": {
+      "unclassified": 179,
+      "incomplete": 1
+    },
     "lineupSource": {
       "system": "LocalDatabase",
       "schemaVersion": 1,
@@ -14,9 +20,9 @@
       "catalogSha256": "f26f816940f756bd23770004cf9eb9c6655d2a3f9b191fb3eff3a4cea03f6152",
       "configFingerprint": "0e8b484f4d4ffebadf2a133c8b645ab6742366235b32f79c4c0475a0babfcb25",
       "mappingsSha256": "cf061ce826d988e9a007b3c91dd6711fb6ee654fad41f1f1f3ea5a6f6a1b77df",
-      "seasonBindingSha256": "d20658f6ce100ce97ec84b0c82ee0ff6e5f6d785385259f107f19590cb150ead"
+      "seasonBindingSha256": "38c9379102249e1cbfade177861d0f14447ca88725105fa260dc1d78a850277b"
     },
-    "policyVersion": 1
+    "policyVersion": 3
   },
   "policy": {
     "minimumSample": 5,
@@ -35,8 +41,8 @@
         {
           "archetype": "Laviscus",
           "archetypeIcon": "/images/replay-library/heroes/Lav.webp",
-          "averageDamage": 2464889,
-          "sample": 9,
+          "averageDamage": 2131386,
+          "sample": 24,
           "sourceTiers": [
             "M2"
           ],
@@ -56,8 +62,8 @@
         {
           "archetype": "AdMech",
           "archetypeIcon": "/images/replay-library/heroes/Rho.webp",
-          "averageDamage": 1471005,
-          "sample": 7,
+          "averageDamage": 1454783,
+          "sample": 8,
           "sourceTiers": [
             "M1",
             "M2"
@@ -76,8 +82,8 @@
         {
           "archetype": "Laviscus",
           "archetypeIcon": "/images/replay-library/heroes/Lav.webp",
-          "averageDamage": 1524074,
-          "sample": 27,
+          "averageDamage": 1292742,
+          "sample": 67,
           "sourceTiers": [
             "M1",
             "M2"
@@ -85,20 +91,19 @@
           "kind": "pooled"
         },
         {
-          "archetype": "Neuro",
-          "archetypeIcon": "/images/replay-library/heroes/Neuro.webp",
-          "averageDamage": 891667,
+          "archetype": "AdMech",
+          "archetypeIcon": "/images/replay-library/heroes/Rho.webp",
+          "averageDamage": 860178,
           "sample": 6,
           "sourceTiers": [
-            "L5",
             "M1"
           ],
           "kind": "pooled"
         },
         {
-          "archetype": "AdMech",
-          "archetypeIcon": "/images/replay-library/heroes/Rho.webp",
-          "averageDamage": 860178,
+          "archetype": "Neuro",
+          "archetypeIcon": "/images/replay-library/heroes/Neuro.webp",
+          "averageDamage": 789514,
           "sample": 6,
           "sourceTiers": [
             "M1"
@@ -117,8 +122,8 @@
         {
           "archetype": "AdMech",
           "archetypeIcon": "/images/replay-library/heroes/Rho.webp",
-          "averageDamage": 1149500,
-          "sample": 4,
+          "averageDamage": 962945,
+          "sample": 6,
           "sourceTiers": [
             "M3"
           ],
@@ -127,8 +132,8 @@
         {
           "archetype": "Neuro",
           "archetypeIcon": "/images/replay-library/heroes/Neuro.webp",
-          "averageDamage": 1072222,
-          "sample": 9,
+          "averageDamage": 927533,
+          "sample": 17,
           "sourceTiers": [
             "M3"
           ],
@@ -137,8 +142,8 @@
         {
           "archetype": "Laviscus",
           "archetypeIcon": "/images/replay-library/heroes/Lav.webp",
-          "averageDamage": 730800,
-          "sample": 15,
+          "averageDamage": 624039,
+          "sample": 34,
           "sourceTiers": [
             "M3"
           ],
@@ -154,10 +159,20 @@
       "mapImage": "/images/replay-library/maps/Lion_03.webp",
       "recommendations": [
         {
+          "archetype": "Battlesuits",
+          "archetypeIcon": "/images/replay-library/heroes/Farsight.webp",
+          "averageDamage": 690663,
+          "sample": 8,
+          "sourceTiers": [
+            "M1"
+          ],
+          "kind": "pooled"
+        },
+        {
           "archetype": "Laviscus",
           "archetypeIcon": "/images/replay-library/heroes/Lav.webp",
-          "averageDamage": 842231,
-          "sample": 39,
+          "averageDamage": 633262,
+          "sample": 122,
           "sourceTiers": [
             "M1"
           ],
@@ -166,18 +181,8 @@
         {
           "archetype": "Neuro",
           "archetypeIcon": "/images/replay-library/heroes/Neuro.webp",
-          "averageDamage": 770500,
-          "sample": 6,
-          "sourceTiers": [
-            "M1"
-          ],
-          "kind": "pooled"
-        },
-        {
-          "archetype": "Battlesuits",
-          "archetypeIcon": "/images/replay-library/heroes/Farsight.webp",
-          "averageDamage": 745714,
-          "sample": 7,
+          "averageDamage": 598112,
+          "sample": 17,
           "sourceTiers": [
             "M1"
           ],
@@ -195,8 +200,8 @@
         {
           "archetype": "Laviscus",
           "archetypeIcon": "/images/replay-library/heroes/Lav.webp",
-          "averageDamage": 1541350,
-          "sample": 20,
+          "averageDamage": 1451450,
+          "sample": 28,
           "sourceTiers": [
             "L4"
           ],
@@ -216,8 +221,8 @@
         {
           "archetype": "Custodes",
           "archetypeIcon": "/images/replay-library/heroes/Kari.webp",
-          "averageDamage": 961667,
-          "sample": 3,
+          "averageDamage": 1009464,
+          "sample": 6,
           "sourceTiers": [
             "L3",
             "L4"

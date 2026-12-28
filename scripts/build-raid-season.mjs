@@ -1,3 +1,4 @@
+import { seasonRaidman } from './raid-season-raidman.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -19,16 +20,32 @@ const masterPath = args.master || resolve(SITE, '../ReplayLibrary/data/replays_m
 const master = readFileSync(masterPath, 'utf8');
 const lineupText = JSON.stringify(lineup, null, 2) + '\n';
 const { overrides, overridesSha256 } = loadEvidenceOverrides(lineup);
-const policyVersion = selectionPolicyVersion(overrides);
-const guide = buildSeasonGuide(lineup, parseCsv(master), overrides);
+const combined = Number(season) >= 117;
+const policyVersion = selectionPolicyVersion(overrides, combined);
 const archetypeIcons = Object.fromEntries(JSON.parse(readFileSync(resolve(SITE, 'src/data/replay-library/team_archetype.json'), 'utf8')).map(r => [r.team_archetype, `/images/replay-library/heroes/${r.team_icon}.webp`]));
+const rows = parseCsv(master);
+let raidman = null;
+let sources = {};
+if (combined) {
+  const path = 'src/data/replay-library/raidman-replays.json';
+  const text = readFileSync(resolve(SITE, path), 'utf8');
+  const manifest = JSON.parse(readFileSync(resolve(SITE, 'src/data/replay-library/raidman-export-manifest.json'), 'utf8'));
+  const records = JSON.parse(text);
+  if (!records.length || records.length !== manifest.replay_count || manifest.scope !== 'Main bosses only' ||
+      sha256(text) !== manifest.outputs[path]) throw new Error('Raidman export does not match its main-boss manifest');
+  const { replays, excluded } = seasonRaidman(records, rows, archetypeIcons);
+  if (!replays.length) throw new Error('No eligible Raidman replays');
+  raidman = replays;
+  sources = { raidmanSha256: sha256(text), raidmanEligible: raidman.length, raidmanExcluded: excluded };
+}
+const guide = buildSeasonGuide(lineup, rows, overrides, raidman);
 const guidePath = resolve(SITE, `src/data/guild-raid/s${season}-guide.json`);
 const prior = existsSync(guidePath) ? JSON.parse(readFileSync(guidePath, 'utf8')) : null;
-const unchanged = prior?.provenance?.masterSha256 === sha256(master) && prior?.provenance?.lineupSha256 === sha256(lineupText)
+const unchanged = prior?.provenance?.raidmanSha256 === sources.raidmanSha256 && prior?.provenance?.masterSha256 === sha256(master) && prior?.provenance?.lineupSha256 === sha256(lineupText)
   && prior?.provenance?.policyVersion === policyVersion && (prior?.provenance?.evidenceOverridesSha256 ?? null) === overridesSha256
   && JSON.stringify(prior.slots) === JSON.stringify(guide.slots);
 guide.provenance = { generatedAt: unchanged ? prior.provenance.generatedAt : new Date().toISOString(),
-  masterSha256: sha256(master), lineupSha256: sha256(lineupText), source: 'Reviewed Replay Library master',
+  masterSha256: sha256(master), lineupSha256: sha256(lineupText), source: combined ? 'Reviewed YouTube master and Raidman main-boss export' : 'Reviewed Replay Library master', ...sources,
   lineupSource: lineup.source, policyVersion, ...(overrides ? { evidenceOverridesSha256: overridesSha256 } : {}) };
 const summary = {
   season: guide.season, provenance: guide.provenance, policy: guide.policy,

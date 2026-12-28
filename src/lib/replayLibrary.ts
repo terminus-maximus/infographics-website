@@ -131,6 +131,7 @@ export function createReplayLibraryData(
     bossRows.map((boss) => [boss.Boss, boss["Long Name"] || boss.Boss])
   );
 
+  const directoryNames = new Map(mapRows.map(row => [row.map_name.replaceAll(' ', '_'), row.map_name]));
   const replays = replayRows
     .filter((replay) => replay.source === "raidman"
       ? replay.review_status === "SOURCE_REPLAY" && /^[a-f0-9]{64}$/.test(replay.source_id || "")
@@ -152,7 +153,7 @@ export function createReplayLibraryData(
         boss: replay.boss_final || "Unknown",
         bossLongName: bossLongNames[replay.boss_final || ""] || replay.boss_final || "Unknown",
         team: replay.team_archetype || "Unknown",
-        map: replay.map || "Unmapped",
+        map: replay.map ? directoryNames.get(replay.map.replaceAll(" ", "_")) ?? replay.map : "Unmapped",
         tier: replay.tier_final || "",
         damage,
         damageLabel: formatReplayDamage(damage),

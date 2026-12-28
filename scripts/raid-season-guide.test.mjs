@@ -122,3 +122,27 @@ test('S114 snapshot and graphic export agree; every slot, asset and example reta
     }
   }
 });
+
+test('combined season pools both sources before tier expansion and selects the best recording', async () => {
+  const { seasonRaidman } = await import('./raid-season-raidman.mjs');
+  const master = [1, 2, 3, 4].map(i => raw({ video_id: String(i).repeat(11) }));
+  master.push(raw({ tier_final: 'M1', damage_final: '5000000' }));
+  const record = i => {
+    const hash = String(i).repeat(64);
+    return { ...raw(), source: 'raidman', review_status: 'SOURCE_REPLAY', source_id: hash,
+      replay_id: 'raidman:' + hash, replay_url: 'https://tacticus-raidman.com/public/replays/' + hash,
+      recorded_at: '2026-12-01T01:00:00Z', damage_final: 2000000 };
+  };
+  const normalize = rows => seasonRaidman(rows, master, { Laviscus: 'Lav' });
+  const { replays, excluded } = normalize([record(1), { ...record(2), MoW: '' },
+    { ...record(3), team_archetype: 'Unclassified' }, { ...record(4), hero_1: 'B' }]);
+  assert.deepEqual(excluded, { unclassified: 1, incomplete: 2 });
+  assert.throws(() => normalize([record(1), record(1)]), /duplicate/);
+  assert.throws(() => normalize([{ ...record(1), replay_url: 'invalid' }]), /identity/);
+  const guide = buildSeasonGuide({ slots: [slot], loop: ['L5'] }, master, null, replays);
+  const rec = guide.slots[0].recommendations[0];
+  assert.deepEqual([rec.kind, rec.sample, rec.average, rec.maximum], ['exact', 5, 1200000, 2000000]);
+  assert.equal(rec.examples[0].url, record(1).replay_url);
+  assert.equal(rec.team.sourceVideoId, record(1).replay_id);
+  assert.equal(selectionPolicyVersion(null, true), 3);
+});

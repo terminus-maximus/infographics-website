@@ -54,7 +54,9 @@ const links = seasonReplayLinks(boss, rec, replayLibraryData);
     <div class="actions">
       {rec.examples.map(replay => (
         <a class="watch" href={replay.url} target="_blank" rel="noopener noreferrer">
-          <img src="/images/replay-library/YTLogo.webp" alt="YouTube" width="24" height="18" loading="lazy" />
+          {replay.source === 'raidman'
+            ? <img src="/images/replay-library/RaidmanLogo.svg" alt="Raidman" width="24" height="18" loading="lazy" />
+            : <img src="/images/replay-library/YTLogo.webp" alt="YouTube" width="24" height="18" loading="lazy" />}
           <span>Watch {replay.creator}</span>
           <strong>{formatReplayDamage(replay.damage)} <span aria-hidden="true">↗</span></strong>
           <small>

@@ -1,5 +1,6 @@
 export interface SeasonReplay {
   videoId: string;
+  source?: string;
   url: string;
   boss: string;
   tier: string;
@@ -36,6 +37,7 @@ export interface SeasonEncounter {
 export interface RaidSeasonGuide {
   season: number;
   startDate: string;
+  provenance?: { policyVersion: number };
   slots: SeasonEncounter[];
   policy: { minimumSample: number; maximumTierDistance: number };
   evidenceOverrides?: { encounters: { tier: string; boss: string; scope: string }[] };
