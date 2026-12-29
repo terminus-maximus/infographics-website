@@ -1,0 +1,74 @@
+---
+import { displaySources } from '../../lib/displayPreviews';
+import { skills, availableHeroes, forGuide, collectionSize, byKey } from './catalog';
+import { paths } from './paths';
+import { sections } from './directory';
+import BattleFinder from './BattleFinder.astro';
+
+const shortcuts = await Promise.all(skills.map(async skill => ({
+  ...skill, sizes: await displaySources('skill', skill.art),
+})));
+const courses = paths.map(path => ({ ...path, count:collectionSize(path), first:byKey.get(path.keys[0])! }));
+---
+<section data-heroes hidden aria-labelledby="heroes">
+  <div class="browse-top">
+    <h2 id="heroes" class="skill-title" tabindex="-1">Choose a hero</h2>
+    <label class="hero-finder"><span class="visually-hidden">Find a hero</span>
+      <input type="search" id="hero-find" placeholder="Find a hero" autocomplete="off" spellcheck="false" enterkeyhint="go" />
+    </label>
+  </div>
+  <p role="status" id="hero-results" class="match-count"></p>
+  <div class="portrait-grid">
+    {availableHeroes.map(h => <a class="practice-hero" href={'#hero-'+h.slug} data-hero={h.slug} data-aliases={h.aliases}
+      data-feature={forGuide(h.id).map(m=>m.lesson.key).join(' ')}>
+      <img data-src={h.portrait} alt="" width="64" height="64" loading="lazy" />
+      <strong>{h.name}</strong><span></span>
+    </a>)}
+  </div>
+  <div data-hero-pages></div>
+</section>
+<section data-skills hidden aria-labelledby="skills">
+  <h2 class="skill-title" id="skills" tabindex="-1">Choose a skill</h2>
+  <nav class="skills" aria-label="Battle skills">
+    {shortcuts.map(skill => (
+      <a href={'#maps-' + skill.slug} class={'shortcut ' + skill.slug} data-course={'skill-'+skill.slug}>
+        <img data-src={skill.art} {...skill.sizes} sizes="(max-width: 660px) 160px, 210px" alt="" loading="lazy" />
+        <strong>{skill.title}</strong>
+        <small class="size">{skill.maps[0].goal}</small>
+      </a>
+    ))}
+  </nav>
+  <a class="directory-link" href="#foundations">Short practice sets <span>Start with your first 10 battles →</span></a>
+</section>
+<section data-paths hidden aria-labelledby="paths">
+  <h2 class="skill-title" id="paths" tabindex="-1"></h2>
+  <BattleFinder />
+  {Object.entries(sections).map(([id,name])=>
+    <section class="course-set" data-section={id} hidden>
+      <h3>{name}</h3>
+      <div class="training-paths">
+        {courses.filter(p => (p.section ?? 'Foundations') === name).map(p =>
+          <a class="training-path" href={'#path-'+p.slug} data-course={'path-'+p.slug}>
+            <img data-src={p.first.portrait} alt="" width="54" height="54" loading="lazy" />
+            <span><strong>{p.title}</strong><small>{p.keys.length} games</small></span>
+            <svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18" fill="currentColor"><path d="M1 2a1.5 1.5 0 0 1 2.2-1.3l12 7a1.5 1.5 0 0 1 0 2.6l-12 7A1.5 1.5 0 0 1 1 16Z"/></svg>
+          </a>)}
+      </div>
+    </section>)}
+</section>
+<section data-list hidden aria-labelledby="list-title">
+  <div class="browse-top">
+    <h2 class="skill-title" id="list-title" tabindex="-1"></h2>
+    <label class="hero-finder" data-list-filter hidden><span class="visually-hidden">Search these games</span>
+      <input type="search" id="list-find" placeholder="Search these games" autocomplete="off" spellcheck="false" enterkeyhint="go" />
+    </label>
+  </div>
+  <p class="list-intro" data-summary></p>
+  <p class="match-count" data-list-count role="status"></p>
+  <div data-choices-list></div>
+  <div class="list-links">
+    {courses.filter(p=>p.count>p.keys.length).map(p=>
+      <a class="set-link" href={'#set-'+p.slug} aria-label={'All '+p.count+' games for '+p.title} hidden>All {p.count} {p.title} games →</a>)}
+    <a data-related-guide hidden></a>
+  </div>
+</section>

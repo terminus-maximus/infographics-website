@@ -1,14 +1,21 @@
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
-import { exercises, boardData, skills } from '../src/components/skill-academy/catalog.ts';
+import { exercises, boardData, skills, identity, availableHeroes, forGuide } from '../src/components/skill-academy/catalog.ts';
+import { directory, listId, warTeam } from '../src/components/skill-academy/directory.ts';
+import { machineRules, machineSubjects } from '../src/components/skill-academy/training/machines.ts';
+import { courses, tips, warLessons } from '../src/components/skill-academy/courses.ts';
+import { stagePractice, bossPractice, stages } from '../src/components/skill-academy/stages.ts';
+import { battles, rankThreats } from '../src/lib/battle-help.ts';
+import { skillAcademy } from '../src/data/skillAcademy.ts';
+import worked from '../src/data/campaigns/worked.json' with {type:'json'};
 import { paths } from '../src/components/skill-academy/paths.ts';
 import { dailyPoolV1 } from '../src/components/skill-academy/daily.ts';
 import { skillNames } from '../src/components/skill-academy/records.ts';
 import { guides, replayTargets } from '../src/components/battle-tips/guides.ts';
 import { heroes, reference } from '../src/lib/heroes.mjs';
-import { boardCells, id } from '../src/components/battle-tips/position.ts';
+import { boardCells, id, replayLesson } from '../src/components/battle-tips/position.ts';
 import { token } from '../src/components/battle-tips/pieces.ts';
 
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
@@ -34,12 +41,17 @@ export function validateMap(m) {
   expect(m.places.length && m.places.every(p=>place.has(p)) && unique(m.places),'invalid placement');
   expect(m.primary.length,'no primary');
   const people=[...m.primary,...m.supporting];
-  expect(unique(people) && people.every(h=>knownHeroes.has(h)),'missing or repeated unit');
-  expect(m.rules.length && m.rules.every(r=>knownRules.has(r)) && unique(m.rules),'missing or repeated rule');
+  expect(unique(people) && people.every(h=>knownHeroes.has(h)||machineSubjects.has(h)),'missing or repeated unit');
+  const machine=machineSubjects.has(m.primary[0]);
+  expect(m.supporting.every(id=>knownHeroes.has(id)) && (machine
+    ? m.origin.kind==='machine' && m.primary.length===1 && m.rules.some(id=>machineRules.has(id))
+    : m.origin.kind!=='machine' && m.primary.every(id=>knownHeroes.has(id))), 'invalid machine placement');
+  expect(m.rules.length && m.rules.every(r=>knownRules.has(r)||machineRules.has(r)) && unique(m.rules),'missing or repeated rule');
   expect(m.places.includes('hero')===Boolean(Object.keys(m.feature).length),'hero placement has no rank');
   for(const [unit,n] of Object.entries(m.feature)) expect(m.primary.includes(unit) && [1,2,3].includes(n),'rank or primary mismatch');
   if(m.places.includes('fun')) expect(m.places.includes('academy') && copy(m.funTitle),'missing Arcade title or Academy placement');
   if(m.origin.kind==='hero') expect(m.primary.some(h=>m.origin.path==='/heroes/'+knownHeroes.get(h).slug+'/'),'broken origin guide');
+  else if(m.origin.kind==='machine') expect(machineSubjects.get(m.primary[0])?.path===m.origin.path&&!m.places.includes('hero'),'broken machine guide');
   else if(m.origin.kind==='campaign') expect(campaignPaths.has(m.origin.path) && m.places.includes('campaign'),'broken campaign');
   else expect(m.origin.kind==='beginner' && m.origin.path==='/beginner-guide/' && m.places.includes('beginner'),'broken beginner route');
   if(m.replayKey || m.replayPath) {
@@ -82,6 +94,11 @@ export function validateMap(m) {
       ...(scene.arrows??[]).flatMap(([a,b])=>[a,b])];
     expect(points.every(p=>visible.has(id(p))),'outcome outside the visible board');
   }
+  if (l.deploymentReplay) {
+    expect(machine && l.crop?.length && copy(l.hint) && copy(l.deploymentReplay.hint), 'missing deployment board or instructions');
+    const { deploymentReplay, ...replay } = replayLesson(l);
+    validateMap({ ...m, lesson: replay });
+  }
 }
 
 export function validateCatalog(items=exercises,lists=paths) {
@@ -112,6 +129,7 @@ export function validateCatalog(items=exercises,lists=paths) {
 // temporarily by an ability are also checked independently of a hero's starting traits.
 export function snapshot(roster=reference.heroes,info=reference.snapshot,items=exercises) {
   const units={},rules=new Map();
+  for(const [id,ability] of machineRules)rules.set(id,new Set([sig(ability)]));
   for(const h of roster) {
     const active = [...h.abilities,...h.traits];
     units[h.unit_id]=sig([h.name,h.faction_id,h.alliance,h.movement,h.weapons,h.progression,h.default_rank,active]);
@@ -151,13 +169,111 @@ export function coverage(roster=heroes,items=exercises,pending={},asOf=new Date(
   });
 }
 export function built(root,items=exercises) {
-  const read=p=>readFileSync(join(root,p,'index.html'),'utf8');
+  const pages=new Map();
+  const read=p=>{
+    if(!pages.has(p))pages.set(p,readFileSync(join(root,p,'index.html'),'utf8'));
+    return pages.get(p);
+  };
   const academy=read('beginner-guide/skill-academy');
+  const payload=academy.match(/<script [^>]*id="academy-games"[^>]*>([\s\S]*?)<\/script>/);
+  assert.ok(payload, 'missing Academy game index');
+  const games=JSON.parse(payload[1]);
+  const indexed=new Map(games.map(game=>[game.key,game]));
+  assert.equal(indexed.size,games.length,'duplicate Academy index entry');
+  const links=new Set([...academy.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]));
+  // A removed game must disappear from both the index and the published board files.
+  const catalogKeys = items.filter(m=>m.places.includes('academy')).map(m=>m.lesson.key);
+  assert.deepEqual(new Set(indexed.keys()), new Set(catalogKeys), 'Academy index contains missing or stale games');
+  const people=availableHeroes.map(h=>({...h,featured:forGuide(h.id).map(m=>m.lesson.key)}));
+  const {groups,resolve,groupFor}=directory(games, people, items.filter(m=>m.places.includes('fun')).map(m=>m.lesson.key));
+  for(const group of groups.values()){
+    if(group.id!=='fun') assert.equal(groupFor(listId(group)),group,'unreachable game list '+group.id);
+    for(const key of [...group.keys,...(group.guest??[])]) {
+      assert.ok(indexed.has(key),'missing game in '+group.id);
+      assert.equal(resolve(group.id+'/'+key)?.key,key,'broken game link in '+group.id);
+    }
+  }
+  for(const target of ['campaigns','heroes','machines','modes','skills','arcade','foundations','daily','path-first-10/bellator-1'])
+    assert.ok(links.has(target),'missing Academy destination '+target);
+  assert.ok(!/class="academy-jumps"|id="map-dialog"|id="library"/.test(academy),'stale navigation on Academy');
+  const boards = readdirSync(join(root,'practice')).filter(name=>name.endsWith('.json')).sort();
+  assert.deepEqual(boards, items.map(m=>m.lesson.key+'.json').sort(), 'Missing or stale practice boards');
+  // Validate actual destinations in the rendered guides as well as the catalog.
+  // A key can occur once in the finder and again in a write-up and worked example.
+  const heroRoutes=new Set([...academy.matchAll(/data-hero="([^"]+)"/g)].map(m=>m[1]));
+  for(const course of courses){
+    const [path,anchor]=course.source.split('#');
+    const page=read(path);
+    if(anchor)assert.ok(page.includes('id="'+anchor+'"'),course.source+' missing guide section');
+    const pathId='path-'+course.slug;
+    const entry=skillAcademy.href+'#'+pathId;
+    const all = new Set([...course.keys, ...items.filter(m=>course.track&&m.track===course.track).map(m=>m.lesson.key)]);
+    assert.equal(links.has('set-'+course.slug),all.size>course.keys.length,'full course link '+course.slug);
+    if (all.size>course.keys.length) assert.ok(academy.includes('aria-label="All '+all.size+' games for '+course.title+'"'),'catalog size '+course.slug);
+    assert.ok(links.has(pathId)&&page.includes('href="'+entry+'"'),'missing course link '+course.slug);
+    if(course.slug==='last-stand')for(const [i,key] of course.keys.entries()){
+      assert.ok(page.includes('id="survival-wave-'+(i+1)+'"')&&page.includes('href="'+entry+'/'+key+'"'),'missing wave exercise '+key);
+    }
+    if(course.slug.startsWith('war-')){
+      for(const [anchor,key] of Object.entries(warLessons[course.slug.slice(4)])){
+        assert.ok(course.keys.includes(key)&&page.includes('href="'+entry+'/'+key+'"'),'missing team exercise '+key);
+        assert.ok(page.includes('id="'+anchor+'"'),'missing return team '+anchor);
+        assert.equal(warTeam(groups.get(pathId),key),path+'#'+anchor);
+      }
+    }
+    if(course.section!=='Campaigns')continue;
+    const slug=course.slug, campaign=battles[slug];
+    const expected=[];
+    const selector=[...academy.matchAll(/<option [^>]*value="([^"]+)"[^>]*data-normal="([^"]+)"[^>]*data-elite="([^"]+)"[^>]*data-bosses="([^"]+)"/g)].find(m=>m[1]===slug);
+    assert.ok(selector,'missing battle finder '+slug);
+    const choices={normal:selector[2].split(','),elite:selector[3].split(',')};
+    assert.equal(choices.normal.length,campaign.normal.length);
+    assert.equal(choices.elite.length,campaign.elite.length);
+    const bosses=campaign.normal.flatMap(({boss})=>boss?[boss+':'+bossPractice(slug,boss).key]:[]);
+    assert.deepEqual(selector[4].split(','),bosses,'boss play order '+slug);
+    const follow=course.keys.filter(key=>!guides[slug].some(m=>m.key===key));
+    const next=page.match(/<a [^>]*data-continue-guide="([^"]+)"[^>]*>/)?.[0];
+    assert.ok(follow.length && next?.includes('data-continue-guide="'+follow.join(' ')+'"') &&
+      next.includes('href="'+entry+'/'+follow[0]+'"'),'continue from battle tips '+slug);
+    for(const key of tips[slug])assert.ok(page.includes('href="'+entry+'/'+key+'"'),'missing strategy tip '+key);
+    for(const mode of ['normal','elite'])for(const [i,b] of campaign[mode].entries()){
+      const link=stagePractice(slug,mode,i+1,rankThreats(slug,b)[0],b.boss);
+      if(b.required?.length===0){
+        assert.equal(choices[mode][i],'');
+        continue;
+      }
+      assert.equal(choices[mode][i],(stages[slug][mode][i+1]?'*':'')+link.key,slug+' '+mode+' '+(i+1));
+      assert.ok(link,slug+' '+mode+' '+(i+1));
+      expected.push(link.href);
+      if(stages[slug][mode][i+1])expected.push(link.href);
+      if(mode==='normal'&&b.boss){
+        assert.ok(page.includes('id="boss-'+b.boss+'"'),'missing boss card '+b.boss);
+        expected.push(bossPractice(slug,b.boss).href);
+      }
+    }
+    const example=worked[slug];
+    expected.push(stagePractice(slug,example.mode,example.stage).href);
+    const actual=[...page.matchAll(/<a [^>]*class="stage-practice"[^>]*href="([^"]+)"/g)].map(m=>m[1]);
+    assert.deepEqual(actual.sort(),expected.sort(),'practice destinations on '+slug);
+    const named=[...page.matchAll(/href="\/beginner-guide\/skill-academy\/#hero-([^"]+)"/g)].map(m=>m[1]);
+    assert.ok(named.length>=3&&named.every(hero=>heroRoutes.has(hero)),'missing hero practice on '+slug);
+    for(const hero of named)
+      assert.equal(page.split('id="practice-'+hero+'"').length,2,'missing or duplicate hero return '+slug+' '+hero);
+  }
   for(const m of items) {
     const k=m.lesson.key;
     const url='practice/'+k+'.json';
     assert.deepEqual(JSON.parse(readFileSync(join(root,url),'utf8')),JSON.parse(JSON.stringify(boardData(m))),url);
-    if(m.places.includes('academy'))assert.ok(academy.includes('data-key="'+k+'"') && academy.includes('href="#'+k+'"'),'no index link '+k);
+    if(m.places.includes('academy')){
+      const row=indexed.get(k);
+      assert.ok(row && resolve(k)?.key===k && groups.get('skill-'+m.skill)?.keys.includes(k),'no playable index route '+k);
+      assert.deepEqual(row.primary,m.primary.map(id=>identity(id).slug),'primary subjects '+k);
+      assert.deepEqual(row.support??[],m.supporting.map(id=>identity(id).slug),'supporting subjects '+k);
+      assert.equal(row.goal,m.goal,'game title '+k);
+      assert.equal(row.terms,m.terms,'game search terms '+k);
+      assert.equal(row.why,m.lesson.choices.find(c=>c.correct)?.reason,'fallback answer '+k);
+      assert.ok(academy.includes('<details id="'+k+'"'),'no text alternative '+k);
+    }
     const source=read(m.origin.path);
     if(m.replayKey){
       const target=m.replayPath?read(m.replayPath):source;
@@ -171,10 +287,13 @@ export function built(root,items=exercises) {
     const found=[...page.matchAll(/data-pick-map="([^"]+)"/g)].map(m=>m[1]);
     assert.deepEqual(found,g.featured,'featured maps '+g.slug);
     if(found.length) {
+      const series=groups.get('hero-'+g.slug).keys;
+      assert.ok(page.includes('data-series="'+series.join(' ')+'"'),'continue from hero guide '+g.slug);
+      assert.deepEqual(series.slice(0,found.length),found,'play order from hero guide '+g.slug);
       assert.ok(page.indexOf('id="analysis"')<at&&at<page.indexOf('id="reference"'),'wrong placement '+g.slug);
       assert.ok((page.match(/data-board-shell(?:\s|>)/g)??[]).length===1,'board count '+g.slug);
     } else {
-      assert.ok(at===-1&&!page.includes('data-board-shell')&&!page.includes('bt-flux'),'empty component '+g.slug);
+      assert.ok(at===-1&&!page.includes('data-board-shell'),'empty component '+g.slug);
     }
   }
 }

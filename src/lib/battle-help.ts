@@ -1,5 +1,5 @@
 import data from '../data/campaigns/battles.json' with { type: 'json' };
-import { characterReferences as characters } from './campaigns';
+import { characterReferences as characters } from './campaigns.ts';
 
 export type Battle = {
   slots: number;
@@ -395,6 +395,15 @@ const campaign: Record<string, Catalog> = {
   },
 };
 
+export function rankThreats(slug: string, b: Battle) {
+  return Object.entries(b.enemies)
+    .flatMap(([name, count]) => {
+      const tip = campaign[slug][name] ?? common[name];
+      return tip && count ? [{ name, count, tip, priority: tip[0] + Math.min(count - 1, 4) }] : [];
+    })
+    .sort((a, z) => z.priority - a.priority || z.count - a.count);
+}
+
 export function advice(
   slug: string,
   mode: string,
@@ -408,12 +417,7 @@ export function advice(
       'Use the marked move. Focus on a single Warrior where the game gives you a choice.',
       'A missing hero here is part of the tutorial. The regular trio starts at battle 5.',
     ];
-  const lines = Object.entries(b.enemies)
-    .flatMap(([name, count]) => {
-      const tip = campaign[slug][name] ?? common[name];
-      return tip && count ? [{ name, count, tip, priority: tip[0] + Math.min(count - 1, 4) }] : [];
-    })
-    .sort((a, z) => z.priority - a.priority || z.count - a.count);
+  const lines = rankThreats(slug, b);
   const lead = lines[0];
   if (!lead) throw new Error('Check the enemy roster for ' + slug + ' ' + mode + ' ' + n);
   const [, danger, opening, mistake] = lead.tip;

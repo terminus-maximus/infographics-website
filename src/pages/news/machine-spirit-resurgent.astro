@@ -1,4 +1,6 @@
 ---
+import { skillAcademy } from '../../data/skillAcademy';
+import CourseLink from '../../components/skill-academy/CourseLink.astro';
 import GuideOpening from '../../components/art/GuideOpening.astro';
 import '../../styles/field-guides.css';
 import GuideByline from '../../components/GuideByline.astro';
@@ -11,7 +13,7 @@ import CreatorCheckoutDemo from '../../components/news/CreatorCheckoutDemo.astro
 import { machineSpiritResurgent as article } from '../../data/news';
 import { heroById } from '../../lib/heroes.mjs';
 import { heroIcon, factionIcon, relicBoltPistol } from '../../data/news/icons';
-import eventData from '../../data/news/machine-spirit-resurgent.json';
+import eventData from '../../data/news/machine-spirit-resurgent.json' with { type: 'json' };
 import artwork from '../../data/news/machine-spirit-artwork.json';
 import { rewardPlan } from '../../data/news/machine-spirit-rewards';
 import { picks, tiers, teams, powerUps, waveNotes } from '../../data/news/machine-spirit-resurgent';
@@ -238,6 +240,7 @@ const waveLabel = (wave: typeof eventData.waves[number]) => wave.clone ? 'Copies
 
         <section id="last-stand" aria-labelledby="rules-heading">
           <h2 id="rules-heading">Last Stand: keep both points working</h2>
+          <CourseLink slug="survival" />
           <div class="eligible-factions"><h3>Eligible factions</h3><NewsIcons items={factions} /><p class="note">35 heroes including Actus. No Machines of War.</p></div>
           <figure class="spirit-map">
             <img src={artwork.map.src} width={artwork.map.width} height={artwork.map.height} alt="Last Stand map with two gold Strategic Points, one southwest and one northeast, connected by lower central ground and raised outer walkways." loading="lazy" />
@@ -263,6 +266,7 @@ const waveLabel = (wave: typeof eventData.waves[number]) => wave.clone ? 'Copies
 
         <section id="waves" aria-labelledby="waves-heading">
           <h2 id="waves-heading">The waves worth planning around</h2>
+          <CourseLink slug="last-stand" />
           <div class="spirit-three spirit-checkpoints">
             <div><span>Clear wave 6</span><strong>5 Epic books</strong><p>First XP checkpoint.</p></div>
             <div><span>Clear wave 11</span><strong>3 Legendary books</strong><p>Aeldari, including Lhykhis.</p></div>
@@ -278,8 +282,10 @@ const waveLabel = (wave: typeof eventData.waves[number]) => wave.clone ? 'Copies
             <p class="spirit-scroll-hint">Swipe across the table for pickups and rewards.</p>
             <div class="table-scroll" tabindex="0" role="region" aria-label="All Survival waves">
               <table class="spirit-wave-table"><thead><tr><th scope="col">Wave / cap</th><th scope="col">Enemies</th><th scope="col">After the clear</th></tr></thead><tbody>
-                {eventData.waves.map(wave => <tr><th scope="row">{wave.wave}<small>{wave.cap}</small></th>
-                  <td><strong>{waveLabel(wave)}</strong><p>{wave.clone ? 'Copies of your fighters at 80% Health.' : wave.enemies.map(enemy => `${enemy.count}× ${enemy.name}`).join(' · ')}</p>{waveNotes[wave.wave] && <small>{waveNotes[wave.wave]}</small>}</td>
+                {eventData.waves.map(wave => <tr id={'survival-wave-'+wave.wave}><th scope="row">{wave.wave}<small>{wave.cap}</small></th>
+                  <td><strong>{waveLabel(wave)}</strong><p>{wave.clone ? 'Copies of your fighters at 80% Health.' : wave.enemies.map(enemy => `${enemy.count}× ${enemy.name}`).join(' · ')}</p>{waveNotes[wave.wave] && <small>{waveNotes[wave.wave]}</small>}
+                    <a class="wave-practice" href={skillAcademy.href+'#path-last-stand/last-stand-wave-'+wave.wave}>Practise wave {wave.wave} →</a>
+                  </td>
                   <td>{wave.medalReward && <strong class="spirit-wave-reward">{wave.medalReward}</strong>}{wave.nextCap && <strong class="spirit-cap">{wave.nextCap} cap · +15 event points</strong>}<span>{wave.pickups.join(' · ') || 'No pickup'}</span></td>
                 </tr>)}
               </tbody></table>
@@ -402,3 +408,7 @@ const waveLabel = (wave: typeof eventData.waves[number]) => wave.clone ? 'Copies
     }
   });
 </script>
+
+<style>
+  .spirit-wave-table .wave-practice { display:inline-flex; min-height:44px; align-items:center; color:#ffda80; font-weight:620; text-decoration:underline; text-underline-offset:4px }
+</style>

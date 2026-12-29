@@ -6,7 +6,7 @@ import {createReadStream} from 'node:fs';
 const root = await realpath(process.argv[2] || 'dist');
 const port = Number(process.argv[3] || '4321');
 await stat(resolve(root,'heroes/toth/index.html'));
-await stat(resolve(root,'practice/toth-finale.json'));
+await stat(resolve(root,'practice/missiles.json'));
 const mime = {'.js':'text/javascript', '.mjs':'text/javascript', '.json':'application/json', '.css':'text/css',
   '.webp':'image/webp','.woff2':'font/woff2','.html':'text/html; charset=utf-8','.png':'image/png',
   '.svg':'image/svg+xml','.jpg':'image/jpeg','.ico':'image/x-icon','.xml':'application/xml','.avif':'image/avif'};

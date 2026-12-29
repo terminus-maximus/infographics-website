@@ -1,4 +1,5 @@
 ---
+import CourseLink from '../skill-academy/CourseLink.astro';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../Header.astro';
 import Footer from '../Footer.astro';
@@ -87,6 +88,7 @@ const showArchive = team === 'Laviscus' && !rows.some(r => r.boss === 'Avatar' &
       <section id="strategy" class="rt-block" aria-labelledby="rt-learn-title">
         <h2 id="rt-learn-title">How to play {team}</h2>
         <p class="rt-intro">{copy.focus}.</p>
+    <CourseLink slug={team.toLowerCase()} />
         <div class="rt-lessons">
           {copy.lessons.map((lesson, i) => (
             <article>

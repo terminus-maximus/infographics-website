@@ -1,5 +1,5 @@
 import { buildBoard, letters, make } from './board';
-import type { Lesson, Choice } from './position';
+import { replayLesson, type Lesson, type Choice } from './position';
 import { exerciseRun } from '../../scripts/campaignMeasurement';
 
 // The host owns persistence, routing and scoring. A restore is silent.
@@ -36,14 +36,16 @@ export interface BoardOptions {
   focus?: boolean;
   mirrored?: boolean;
   allowSkip?: boolean;
+  advanceAfterReveal?: boolean;
   onNext?: () => void;
   nextLabel?: string;
+  nextPreview?: string;
+  finish?: { title: string; other: string; onOther: () => void };
 }
 
 type Progress = BoardState & { scores: Map<number, string> };
 const fresh = (): Progress => ({ solved: false, misses: 0, assisted: false, attempts: 0, scores: new Map() });
 const instances = new WeakMap<HTMLElement, () => void>();
-const watched = new WeakSet<HTMLElement>();
 
 /** One player with a replaceable position, shared by the Hero Guide, Academy and Arcade. */
 export function mountLesson(root: HTMLElement, map: BattleMap, options: BoardOptions = {}) {
@@ -70,14 +72,19 @@ function play(root: HTMLElement, map?: BattleMap, options: BoardOptions = {}) {
     next = get('next'),
     reveal = get('reveal'),
     status = get('status');
-  const progress = maps.map(fresh);
+  const finish = options.finish;
+  const endTitle = finish && make('span', 'bt-end', finish.title);
+  const other = finish && make('button', 'bt-other', finish.other);
   if (map) {
-    for (const element of [get('opening'), get('follow-up')]) {
-      element.hidden = true;
-      element.replaceChildren();
+    next.textContent = options.nextLabel || 'Next map →';
+    if (options.nextPreview) next.append(make('small', 'bt-preview', options.nextPreview));
+    if (endTitle && other) {
+      other.type = 'button';
+      next.before(endTitle);
+      next.after(other);
     }
-    root.querySelector<HTMLElement>('.bt-body')!.hidden = false;
   }
+  const progress = maps.map(fresh);
   if (map && options.restore) {
     const state = options.restore;
     const p = progress[0];
@@ -97,6 +104,7 @@ function play(root: HTMLElement, map?: BattleMap, options: BoardOptions = {}) {
   let runs = map ? [] : maps.map((map) => exerciseRun(map.key, runNumber, false));
   const stageLink = get<HTMLAnchorElement>('tip-stage');
   const academyLink = get<HTMLAnchorElement>('academy-link');
+  const continueGuide = get<HTMLAnchorElement>('continue-guide');
   const mapIndex = get('index');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let index = 0,
@@ -164,7 +172,7 @@ function play(root: HTMLElement, map?: BattleMap, options: BoardOptions = {}) {
     return parseFloat(getComputedStyle(root).getPropertyValue('--practice-inset')) || 0;
   }
   function availableHeight() {
-    const reminder = document.querySelector('[data-referral-reminder]')?.getBoundingClientRect();
+    const reminder = document.querySelector('[data-referral-reminder]:not(.phone-bar *)')?.getBoundingClientRect();
     return Math.min(innerHeight, reminder?.height ? reminder.top : innerHeight) - 10;
   }
   function keepVisible(el: HTMLElement, ...extras: HTMLElement[]) {
@@ -195,12 +203,17 @@ function play(root: HTMLElement, map?: BattleMap, options: BoardOptions = {}) {
     if (mapIndex) mapIndex.textContent = String(index + 1);
     if (map) {
       const p = progress[index];
-      next.hidden = !options.onNext || !(p.solved || (options.allowSkip && p.attempts));
-      next.textContent = options.nextLabel || 'Next map →';
+      next.hidden = !options.onNext ||
+        !(p.solved || (options.allowSkip && p.attempts) || (options.advanceAfterReveal && p.shown));
+      if (endTitle && other) endTitle.hidden = other.hidden = next.hidden;
       stageLink.hidden = !p.solved || !stageLink.dataset.tipStage;
       return;
     }
     next.hidden = !progress[index].solved;
+    if (continueGuide) {
+      continueGuide.hidden = index !== maps.length - 1 || !progress.every((p) => p.solved);
+      academyLink.hidden = !continueGuide.hidden;
+    }
     next.textContent =
       index < maps.length - 1
         ? 'Next map →'
@@ -253,7 +266,8 @@ function play(root: HTMLElement, map?: BattleMap, options: BoardOptions = {}) {
     root.dataset.grade = demo ? 'shown' : c.correct ? 'right' : 'wrong';
     progressLabels();
     board.select(i, grade, p.scores);
-    retry.hidden = false;
+    retry.hidden = p.solved && !!(options.nextPreview || finish || (continueGuide && !continueGuide.hidden));
+    if (endTitle && finish) endTitle.textContent = p.solved ? finish.title : 'Keep playing';
     reveal.hidden = p.solved || demo || p.misses < 2;
     const practice = options.allowSkip && ((p.attempts ?? 0)>1 || demo)
       ? (p.firstCorrect ? ' Practice · first hit counts.' : ' Practice · first miss counts.') : '';
@@ -293,7 +307,9 @@ function play(root: HTMLElement, map?: BattleMap, options: BoardOptions = {}) {
             ' ' +
             c.reason + (c.quip ? ' ' + c.quip : '') +
             (!reveal.hidden ? ' Show me why is available.' : '') +
-            (!p.solved || c.correct ? '' : ' Map already solved.'),
+            (!p.solved || c.correct ? '' : ' Map already solved.') +
+            (next.hidden || !options.nextLabel ? '' : ' ' +
+              (finish ? endTitle!.textContent + '. ' + options.nextLabel + ' or ' + finish.other : options.nextLabel)),
         ),
       );
     }
@@ -319,6 +335,10 @@ function play(root: HTMLElement, map?: BattleMap, options: BoardOptions = {}) {
         candidates.sort((a, b) => b.getBoundingClientRect().bottom - a.getBoundingClientRect().bottom);
         const span = floor - 8 - topInset();
         const fit = candidates.find((el) => el.getBoundingClientRect().bottom - box.top <= span);
+        if (!next.hidden && actions.getBoundingClientRect().bottom - box.top > span) {
+          keepVisible(actions, line, selected);
+          return;
+        }
         if (fit) keepVisible(fit, grid);
         else keepVisible(line, selected);
       } else {
@@ -355,7 +375,7 @@ function play(root: HTMLElement, map?: BattleMap, options: BoardOptions = {}) {
     get('result').textContent = options.allowSkip && p.attempts
       ? (p.firstCorrect ? 'Practice · first hit counts' : 'Practice · first miss counts')
       : p.solved ? '✓ Solved · Compare another choice' : 'Tap a gold hex or a letter';
-    get('reason').textContent = 'Each choice starts from the same position.';
+    get('reason').textContent = lesson.hint ?? 'Each choice starts from the same position.';
     root.querySelectorAll('.bt-inceptors img').forEach((img) => img.classList.remove('landed'));
     progressLabels();
   }
@@ -363,9 +383,8 @@ function play(root: HTMLElement, map?: BattleMap, options: BoardOptions = {}) {
   function start(n: number, moveFocus = true) {
     index = n;
     const original = maps[n];
-    const choices = original.choices;
-    // A replay reflects every coordinate together and changes which letter wins.
-    lesson = mirrored ? { ...original, choices: [...choices.slice(1), choices[0]] } : original;
+    // Directional deployments have a second solution for the reflected units.
+    lesson = mirrored ? replayLesson(original) : original;
     root.dataset.map = lesson.key;
     if (academyLink && !beginner) academyLink.hash = lesson.key;
     root.dataset.sequence = String(lesson.choices.some((c) => c.frames.length > 1));
@@ -447,10 +466,10 @@ function play(root: HTMLElement, map?: BattleMap, options: BoardOptions = {}) {
         lesson.choices.findIndex((c) => c.correct),
         'solution',
       );
-    if (b === next) {
+    if (b === next || b === other) {
       if (map) {
         publish('next', progress[index].solved);
-        if (!signal.aborted) options.onNext?.();
+        if (!signal.aborted) (b === other ? finish?.onOther : options.onNext)?.();
         return;
       }
       if (index < maps.length - 1) return start(index + 1);
@@ -469,28 +488,6 @@ function play(root: HTMLElement, map?: BattleMap, options: BoardOptions = {}) {
   const key = follow ? 'shock' : new URLSearchParams(location.search).get('practice');
   const jump = academyLink && key ? maps.findIndex((map) => map.key === key) : -1;
   start(Math.max(0, jump), !!options.focus);
-  const opening = map?.lesson.opening;
-  if (opening) {
-    const body = root.querySelector<HTMLElement>('.bt-body')!;
-    const shouldPlay = !reduced.matches && !progress[0].attempts && !watched.has(root);
-    const hadFocus = get('question') === document.activeElement;
-    if (shouldPlay) body.hidden = true;
-    import('./time-flux-intro').then(({ timeFluxIntro }) => {
-      if (signal.aborted) return;
-      timeFluxIntro(root, opening, signal, reduced, shouldPlay);
-      if (shouldPlay) {
-        watched.add(root);
-        if (hadFocus && document.activeElement === document.body)
-          get('skip-opening').focus({ preventScroll: true });
-      }
-    }).catch(() => {
-      // A failed optional presentation must never prevent the lesson.
-      if (!signal.aborted) {
-        get('opening').hidden = true;
-        body.hidden = false;
-      }
-    });
-  }
   if (follow && jump >= 0) root.scrollIntoView({ block: 'start', behavior: 'instant' });
   const resize = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => board.positionFlag()) : undefined;
   resize?.observe(get('grid'));
@@ -502,6 +499,8 @@ function play(root: HTMLElement, map?: BattleMap, options: BoardOptions = {}) {
     lifecycle.abort();
     clearTimeout(timer);
     resize?.disconnect();
+    other?.remove();
+    endTitle?.remove();
     instances.delete(root);
     if (map) delete root.dataset.map;
   }

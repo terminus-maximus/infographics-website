@@ -1,0 +1,12 @@
+---
+import type { Guide } from '../battle-tips/guides';
+import { tips } from '../skill-academy/courses';
+import { skillAcademy } from '../../data/skillAcademy';
+interface Props { guide: Guide; index: number; title:string }
+const {guide,index,title}=Astro.props;
+const key=tips[guide][index];
+---
+{key && <a class="tip-practice" href={skillAcademy.href+'#path-'+guide+'/'+key} aria-label={'Practise in Skill Academy — '+title}>Try this position →</a>}
+<style>
+  a.tip-practice { display:inline-flex; align-items:center; min-height:44px; color:#f6d386; font-size:.94rem; font-weight:600; text-underline-offset:4px }
+</style>

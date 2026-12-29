@@ -1,5 +1,7 @@
 # Author a Battle Tip
 
+See the [Academy expansion and research notes](academy-expansion.md) for campaign recommendations, mode paths, placement games and the build-time training library.
+
 One exercise keeps its ID, position, choices, explanations and practice record across the site. The [catalog](../src/components/skill-academy/catalog.ts) joins the existing Campaign and Beginner lessons to the [reviewed relationships](../src/components/skill-academy/originals.ts). New guide stories use [additions](../src/components/skill-academy/additions.ts). The browser fetches one board at `/practice/<id>.json`.
 
 ## A two-choice example
@@ -34,6 +36,18 @@ Here is the [Parasite of Mortrex exercise](../src/components/skill-academy/lesso
 4. List the IDs of **all** supporting heroes, including opponents. Add specific abilities and traits to `rules`. A supporting appearance is searchable under Featuring. Add an optional `replayGuide` only for a reviewed campaign stage. Keep existing source fragments and replay destinations. Assign `family` only to comparable positions.
 5. Preserve older IDs in [paths](../src/components/skill-academy/paths.ts) and [daily editions](../src/components/skill-academy/daily.ts). Keep daily lineups and first attempts stable for rounds in progress. Change the pool via a new edition with a future UTC boundary. Keep normal practice, mirrored replays and daily scoring separate. A changed solution needs a fresh identity and a migration plan for old links.
 
+## Finding and resuming games
+
+The [home page](../src/components/skill-academy/AcademyHome.astro) offers one immediate game and a search field. The [directory](../src/components/skill-academy/directory.ts) builds hero, skill and mode lists from a [text index](../src/components/skill-academy/gameIndex.ts). Keep positions out of the index. The picker shows six games or twelve heroes at a time. A result has a normal game URL, so opening it in another tab still works.
+
+The [navigation code](../src/components/skill-academy/navigation.ts) saves the selected control and scroll position in the current history entry. Each new board replaces the same entry. One **Back** returns to the original search, list or guide, even after a change of topic. Search text only lives in the open page. The local bookmark under `tm.academy.resume.v1` holds the practice route. Daily Challenge and Just for Fun leave that bookmark alone.
+
+The [play loop](../src/components/skill-academy/playLoop.ts) supplies both **Next** on the board and **Continue** on the home page. A numbered campaign follows the guide’s Normal, Elite or boss order. The stage suffix distinguishes two battles that share a board. Advancing to an already solved or revealed board starts a fresh attempt once the position loads. The previous clear still counts. An ordinary reload restores the current attempt.
+
+Heroes start with their featured games. Supporting appearances form a separate set. In a hero, mode, skill or filtered search, advance to the next unsolved game across the entire set, including later pages. At the end, offer two direct game links. Give earlier unsolved games priority when someone started partway through. Only claim a set is solved when the player has cleared it.
+
+After a solve, the player can read the next goal and advance in one tap. The player can also move on after **Show me why** without receiving a clear. The browser can preload the next board after a solve. It skips this on data saver, while offline or when a player has a choice of topics. Preloading never records an attempt.
+
 ## Review and test
 
 Use Node 22.12 or newer in a clean development copy with the repository dependencies. Use a fresh output directory for an isolated build. Keep the local preview bound to loopback.
@@ -43,7 +57,7 @@ npm run check
 npm run check:heroes
 npm run check:replays
 node --experimental-strip-types --test scripts/battle-tips.test.mjs scripts/bellator-summons.test.mjs scripts/campaign-measurement.test.mjs
-node --experimental-strip-types --test scripts/toth-finale.test.mjs scripts/academy-*.test.mjs
+node --experimental-strip-types --test scripts/academy-*.test.mjs
 OUT="$(mktemp -d)"
 npm run build -- --outDir "$OUT"
 TM_BUILD_DIR="$OUT" node scripts/check-heroes.mjs --built
@@ -51,7 +65,11 @@ npm run check:academy -- --strict --built "$OUT"
 node scripts/preview-academy.mjs "$OUT" 4370
 ```
 
-Try `/heroes/toth/#battle-tips`, `/heroes/toth/?practice=toth-finale#battle-tips` and `/beginner-guide/skill-academy/#arcade`. Check keyboard controls, readouts, narrow phones, motion reduction, retry and assist, the Stats shortcut, Back, reload, storage denial and the fallback text. Confirm the index requests no positions before play.
+Try `/heroes/toth/#battle-tips`, `/heroes/toth/?practice=toth-shot#battle-tips` and `/beginner-guide/skill-academy/#arcade`. Check keyboard controls, readouts, narrow phones, motion reduction, retry and assist, the Stats shortcut, Back, reload, storage denial and the fallback text. Confirm the index requests no positions before play.
+
+Open a game from the second page of a search, advance twice and use Back. The original result should have focus even when Continue links to the same game. Check that **Indomitus Elite 37** from a guide returns to its open battle card, **Wave 1** finds only the first wave, and Guild War links return to the original team.
+
+On a fresh profile, play **Indomitus 19** through **20** and continue through **26** and **27**, which share a puzzle. Confirm **75** leads directly to Elite or the bosses. Search for **Kariyan** and play through all 17 lead games. Both **Featuring Kariyan** and **Guild Raid · Laviscus** should start a game. Check the third featured game on his Hero Guide also leads straight to game four.
 
 ## Hero updates and patches
 
@@ -63,6 +81,6 @@ A private candidate has no publication authority. Reconcile intervening changes 
 
 ## Measurement
 
-The [v2 adapter](../src/scripts/academyMeasurement.ts) runs once per document on `https://terminusmaximus.com` when the rendered practice area matches the Hero Guide or Skill Academy path. Development and preview hosts stay silent. Campaign and Beginner Guide keep v1. Practice, Daily, Fun and Stats use the existing site tag with its consent and QA handling. Exclude `test / (none) / qa` sessions from reporting. No new storage, tag configuration, choice, typed text or clipboard contents are sent by the adapter.
+The [v2 adapter](../src/scripts/academyMeasurement.ts) runs once per document on `https://terminusmaximus.com` when the rendered practice area matches the Hero Guide or Skill Academy path. Development and preview hosts stay silent. Campaign and Beginner Guide keep v1. Machine exercises in the Academy send the machine slug in `machine_slug`. Hero exercises retain `hero_slug`. Practice, Daily, Fun and Stats use the existing site tag with its consent and QA handling. Exclude `test / (none) / qa` sessions from reporting. No new storage, tag configuration, choice, typed text or clipboard contents are sent by the adapter.
 
 Run `node --experimental-strip-types --test scripts/academy-measurement.test.mjs scripts/campaign-measurement.test.mjs` with recording tags. To disable v2 separately, restore the `academyMeasurement` export to `disabled` and verify practice and Stats with the sender disconnected.

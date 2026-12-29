@@ -1,5 +1,7 @@
 ---
 import StageHelp from "./StageHelp.astro";
+import StagePractice from "./StagePractice.astro";
+import StrategyPractice from "./StrategyPractice.astro";
 import CampaignBattleTips from "../battle-tips/CampaignBattleTips.astro";
 import type { CampaignMode, CampaignVideo, CharacterReference, RankReference } from "../../lib/campaigns";
 import {
@@ -153,10 +155,10 @@ const tocGroups = [
       <div>
         <h3>Strategy &amp; Tips</h3>
         <div class="tip-list">
-          {overviewContent.strategyTips.map(([title, copy]) => (
+          {overviewContent.strategyTips.map(([title, copy], i) => (
             <section class="tip-card">
               <h4>{title}</h4>
-              <p>{copy}</p>
+              <p>{copy}</p><StrategyPractice guide="fall-of-cadia" index={i} title={title} />
             </section>
           ))}
         </div>
@@ -221,6 +223,7 @@ const tocGroups = [
                 <h4>Strategy</h4>
                 <ul>{stage.strategy.map((item) => <li>{item}</li>)}</ul>
                 <p class="stage-takeaway">{stage.closing}</p>
+                <StagePractice guide="fall-of-cadia" mode={group.modeId} n={stage.number} />
                 <StageReplayPreview mode={findMode(group.modeId)} stageNumber={stage.number} videos={videos} characters={characters} ranks={ranks} />
               </div>
             </article>
@@ -238,7 +241,7 @@ const tocGroups = [
         {bossContent.map((boss) => {
           const character = characters[boss.characterId];
           return (
-            <article class="hero-card boss-card">
+            <article class="hero-card boss-card" id={'boss-'+boss.characterId}>
               <img src={character.portrait} alt={`${character.name} portrait`} width="64" height="64" loading="lazy" />
               <div>
                 <h3>{boss.heading}</h3>
@@ -246,6 +249,7 @@ const tocGroups = [
                   {boss.appearances.map((appearance) => <a href={"?mode="+appearance.split(" ")[0].toLowerCase()+"&stage="+appearance.toLowerCase().replace(" ","%3A")+"#stage-help"}>{appearance}</a>)}
                 </div>
                 <div class="copy-stack">{boss.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div>
+                <StagePractice guide="fall-of-cadia" boss={boss.characterId} />
               </div>
             </article>
           );

@@ -1,4 +1,5 @@
 ---
+import CourseLink from '../skill-academy/CourseLink.astro';
 import MachineOpening from "./MachineOpening.astro";
 import "../../styles/campaign-layout.css";
 import "../../styles/heroes.css";
@@ -47,6 +48,7 @@ const tocGroups = guide ? [
     {guide?.infographic && <div id="unlock-guide"><FeaturedInfographic title={`${machine.name} Unlock Guide`} asset={guide.infographic} /><InfographicUpdated imageSrc={guide.infographic.fullSizeSrc} /></div>}
 
     <MachineAbilities machine={machine} />
+    <CourseLink slug={machine.slug} />
 
     {guide && <>
     <nav class="table-of-contents guide-panel" aria-labelledby="table-of-contents-heading">

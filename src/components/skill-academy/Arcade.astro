@@ -28,19 +28,22 @@ const games = exercises.filter(map=>eligible(map,'fun'));
       </a>
     </li>)}
   </ol>
-  <a class="arcade-practice" href="#skills">← All skills</a>
 </section>
 <section data-round-result hidden aria-labelledby="round-title" class="arcade-marquee">
-  <div class="arcade-top"><a href="#arcade">← Arcade</a><span>Daily Challenge</span></div>
+  <div class="arcade-top"><span>Daily Challenge</span></div>
   <div class="round-panel">
     <span class="round-id" data-result-day></span>
     <h2 id="round-title" tabindex="-1"></h2>
     <div class="score-slots" data-final-score></div>
+    <nav class="daily-next" aria-label="Keep playing">
+      <a data-round-practice data-play-on></a>
+      <a data-round-fun data-play-on>Just for Fun →</a>
+    </nav>
     <label for="result-copy">Your spoiler-free result</label>
     <textarea id="result-copy" readonly rows="5" spellcheck="false"></textarea>
     <button type="button" class="arcade-start" data-copy>Copy result</button>
     <p role="status" data-copy-state></p>
-    <a href="#arcade" class="arcade-practice" data-back-arcade>More in Arcade →</a>
+    <a href="#daily" class="arcade-practice" data-back-arcade hidden>Play today’s five →</a>
     <p class="arcade-reset" data-reset>New maps at 00:00 UTC</p>
   </div>
 </section>

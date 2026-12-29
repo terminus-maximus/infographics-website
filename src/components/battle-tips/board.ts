@@ -14,7 +14,6 @@ type Point = { x: number; y: number };
 type Tile = { el: HTMLElement; contents: HTMLElement; centre: Point };
 const root3 = Math.sqrt(3);
 
-// Size in half-hex columns and quarter-hex rows, with pointy ends overlapping one row.
 export function buildBoard(root: HTMLElement, lesson: Lesson, mirrored: boolean) {
   const grid = root.querySelector<HTMLElement>('[data-grid]')!;
   const stage = grid.parentElement!;
@@ -23,21 +22,27 @@ export function buildBoard(root: HTMLElement, lesson: Lesson, mirrored: boolean)
   const options = root.querySelector<HTMLElement>('[data-choices]')!;
   const legend = root.querySelector<HTMLElement>('[data-legend]')!;
   const cells = boardCells(lesson);
-  const xs = cells.map(([q, r]) => 2 * q + r),
-    ys = cells.map((h) => h[1]);
+  // The deployment compass needs a true vertical neighbour. Use flat tops
+  // for these boards, leaving the existing row layout on the other maps.
+  const columns = !!lesson.deploymentReplay;
+  grid.toggleAttribute('data-deployment', columns);
+  const xs = cells.map(([q, r]) => columns ? 3 * q : 2 * q + r),
+    ys = cells.map(([q, r]) => columns ? 2 * r + q : 3 * r);
+  const spanX = columns ? 4 : 2, spanY = columns ? 2 : 4;
+  const unitX = columns ? 50 / root3 : 50, unitY = columns ? 50 : 50 / root3;
   const left = Math.min(...xs),
     right = Math.max(...xs),
     top = Math.min(...ys);
-  const width = right - left + 2,
-    rows = 3 * (Math.max(...ys) - top) + 4;
-  const ratio = (width * root3) / rows;
+  const width = right - left + spanX,
+    rows = Math.max(...ys) - top + spanY;
+  const ratio = (width * unitX) / (rows * unitY);
   stage.style.setProperty('--ratio', String(ratio));
   stage.style.setProperty('--columns', String(width));
   stage.style.setProperty('--rows', String(rows));
   grid.replaceChildren();
-  arrows.setAttribute('viewBox', `0 0 ${width * 50} ${(rows * 50) / root3}`);
+  arrows.setAttribute('viewBox', `0 0 ${width * unitX} ${rows * unitY}`);
   const lookup = new Map<string, Tile>();
-  const beginner = !!lesson.crop;
+  const beginner = !!lesson.crop && !columns;
   const choices = lesson.choices;
   function button(i: number, className: string) {
     const c = choices[i],
@@ -53,18 +58,18 @@ export function buildBoard(root: HTMLElement, lesson: Lesson, mirrored: boolean)
     return b;
   }
 
-  for (const h of cells) {
-    const [q, r] = h;
-    const x = mirrored ? right - (2 * q + r) : 2 * q + r - left;
-    const y = 3 * (r - top);
+  for (const [index, h] of cells.entries()) {
+    // Deployment replays already have their own reflected unit positions.
+    const x = mirrored && !columns ? right - xs[index] : xs[index] - left;
+    const y = ys[index] - top;
     const i = choices.findIndex((c) => id(c.at) === id(h));
     const el = i === -1 ? make('div', 'bt-hex') : button(i, 'bt-hex');
     if (i === -1) el.setAttribute('aria-hidden', 'true');
-    el.style.gridColumn = x + 1 + ' / span 2';
-    el.style.gridRow = y + 1 + ' / span 4';
+    el.style.gridColumn = x + 1 + ' / span ' + spanX;
+    el.style.gridRow = y + 1 + ' / span ' + spanY;
     const contents = make('span', 'bt-contents');
     el.prepend(contents);
-    lookup.set(id(h), { el, contents, centre: { x: (x + 1) * 50, y: ((y + 2) * 50) / root3 } });
+    lookup.set(id(h), { el, contents, centre: { x: (x + spanX / 2) * unitX, y: (y + spanY / 2) * unitY } });
     grid.append(el);
   }
   legend.replaceChildren(
@@ -209,12 +214,15 @@ export function buildBoard(root: HTMLElement, lesson: Lesson, mirrored: boolean)
       const i = Number(b.dataset.choice);
       b.setAttribute('aria-pressed', String(i === index));
       const badge = b.querySelector<HTMLElement>('.bt-letter')!;
-      badge.textContent = i === index ? grade[0] : letters[i];
+      badge.textContent = i === index && !columns ? grade[0] : letters[i];
+      if (columns) badge.dataset.mark = i === index ? grade[0] : '';
       const output = b.querySelector<HTMLElement>('.bt-outcome');
       if (output) output.textContent = i === index ? grade : (history.get(i) ?? '');
     }
     flag.textContent = grade ? letters[index] + ' · ' + grade : '';
-    flag.hidden = !grade;
+    // A floating verdict can hide one of the two direction labels. Keep it
+    // inside the tapped tile instead, with the full result in the report.
+    flag.hidden = !grade || columns;
   }
   return { draw, select, positionFlag };
 }

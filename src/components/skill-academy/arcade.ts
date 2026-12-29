@@ -1,10 +1,11 @@
+import type { Game, Group } from './directory';
 import { createDaily, dayUTC, nextReset, rank, shareText, type Round } from './daily';
 import { progress } from './progress';
 import { academyMeasurement } from '../../scripts/academyMeasurement';
 import type { player } from './player';
 
 // The URL opens the local round. It never carries choices, answers or a player identifier.
-export function arcade(root: HTMLElement, shell: ReturnType<typeof player>, rows: Map<string,HTMLAnchorElement>) {
+export function arcade(root: HTMLElement, shell: ReturnType<typeof player>, rows: Map<string,Game>, groups: Map<string, Group>) {
   const get = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
   const home = get('[data-arcade]');
   const article = get('[data-current]');
@@ -56,7 +57,7 @@ export function arcade(root: HTMLElement, shell: ReturnType<typeof player>, rows
       get('[data-round-reset]').textContent = old ?
         'The day changed at 00:00 UTC. Finish this round, then play today’s five.' : time;
       get('[data-round-result] [data-reset]').textContent = old ? 'Today’s round is ready.' : time;
-      get('[data-back-arcade]').textContent = old ? 'Play today’s five →' : 'More in Arcade →';
+      get('[data-back-arcade]').hidden = !old;
     }
     storage();
     timer = window.setTimeout(clock, Math.min(60000, nextReset(now)-now+30));
@@ -102,6 +103,18 @@ export function arcade(root: HTMLElement, shell: ReturnType<typeof player>, rows
     heading.textContent = round.score + '/5 · ' + rank(round.score);
     get('[data-result-day]').textContent = dayText(round);
     scores('[data-final-score]',round);
+    // After a miss, practise the same decision without changing the round.
+    // A perfect score leads to a fresh position for one of today's heroes.
+    const miss = round.results.indexOf(false);
+    const key = round.keys[miss < 0 ? 0 : miss];
+    const hero = groups.get('hero-' + rows.get(key)!.primary[0])!;
+    const fun = groups.get('fun')!;
+    const fresh = (k: string) => !round.keys.includes(k) && !progress.current(k).state?.solved;
+    const practice = get<HTMLAnchorElement>('[data-round-practice]');
+    const another = miss < 0 ? hero.keys.find(fresh) : undefined;
+    practice.href = '#' + hero.id + '/' + (another ?? key);
+    practice.textContent = (another ? 'Play as ' : 'Practise with ') + hero.label + ' →';
+    get<HTMLAnchorElement>('[data-round-fun]').href = '#fun/' + (fun.keys.find(fresh) ?? fun.keys[0]);
     const output = get<HTMLTextAreaElement>('#result-copy');
     const status = get('[data-copy-state]');
     const message = shareText(round);
@@ -138,17 +151,13 @@ export function arcade(root: HTMLElement, shell: ReturnType<typeof player>, rows
     article.hidden = bar.hidden = false;
     get('[data-again]').hidden = get('#timing').hidden = true;
     const heading = get('[data-current-title]');
-    heading.textContent = row.querySelector('.map-copy span')!.textContent;
+    heading.textContent = row.goal;
     get('[data-current-progress]').textContent = 'Map ' + (n+1) + ' / 5';
-    get('[data-fallback]').textContent = row.dataset.why!;
-    const back = document.createElement('a');
-    back.href = '#arcade';
-    back.textContent = '← Arcade';
-    get('[data-current-trail]').replaceChildren(back);
+    get('[data-fallback]').textContent = row.why ?? '';
     get('[data-guide-links]').replaceChildren();
     showScore(round);
     void shell.open({
-      key, hero:row.dataset.primary!.split(' ')[0], family:row.dataset.family, surface:'daily',
+      key, hero:row.primary[0], family:row.family, surface:'daily',
       day:round.day, position:n+1, focus, round:round.maps[key], nextLabel:n===4?'See result →':'Next map →',
       onAction(detail) {
         if (!ongoing || detail.action==='next') return;
@@ -161,7 +170,7 @@ export function arcade(root: HTMLElement, shell: ReturnType<typeof player>, rows
           try {
             academyMeasurement.record({...detail, state:saved,
               wasSolved:detail.wasSolved || !!previous?.solved}, {
-              surface:'daily', hero:row.dataset.primary!.split(' ')[0], family:row.dataset.family,
+              surface:'daily', hero:row.primary[0], family:row.family,
               day:round.day, position:n+1, run:1, variant:'original',
             });
           } catch { /* Optional. */ }
@@ -181,7 +190,7 @@ export function arcade(root: HTMLElement, shell: ReturnType<typeof player>, rows
         if (fresh.results[n]===null) return;
         const target = n<4 ? daily(true,n+1) : missing>=0 ? daily(true,missing) : results(engine.finish(round.day));
         target.heading.focus({preventScroll:true});
-        target.target.scrollIntoView({block:'start',behavior:'instant'});
+        get('[data-current-trail]').scrollIntoView({block:'start',behavior:'instant'});
       },
     });
     return {heading,target:article};

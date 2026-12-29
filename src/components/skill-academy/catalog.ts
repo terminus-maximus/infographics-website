@@ -1,6 +1,8 @@
 import { guides, replayTargets, type Guide } from '../battle-tips/guides.ts';
 import { heroes, heroHref, heroById } from '../../lib/heroes.mjs';
 import portraits from '../../data/heroes/round-portraits.json' with { type: 'json' };
+import { drills } from './training/index.ts';
+import { machineSubjects } from './training/machines.ts';
 import { originals } from './originals.ts';
 import { additions } from './additions.ts';
 import { skillNames, type Review, type Skill, type Placement } from './records.ts';
@@ -93,7 +95,7 @@ function register(lessons: Lesson[], guide?: Guide) {
 register(summonLessons);
 for (const key of Object.keys(guides) as Guide[]) register(guides[key], key);
 
-type Origin = { kind: 'hero' | 'campaign' | 'beginner'; name: string; path: string; context?: string };
+type Origin = { kind: 'machine' | 'hero' | 'campaign' | 'beginner'; name: string; path: string; context?: string };
 export interface Exercise extends Review {
   lesson: Lesson;
   skill: Skill;
@@ -101,6 +103,7 @@ export interface Exercise extends Review {
   portrait: string;
   goal: string;
   terms: string;
+  track?: string;
   origin: Origin;
   beginner: boolean;
   replayKey?: string;
@@ -109,6 +112,8 @@ export interface Exercise extends Review {
 }
 const portraitsById: Record<string, { src: string }> = portraits;
 export function identity(unitId: string) {
+  const machine=machineSubjects.get(unitId);
+  if(machine)return machine;
   const hero = heroById.get(unitId);
   if (!hero || !portraitsById[unitId]) throw new Error('Unknown lesson unit or portrait: ' + unitId);
   return { id: unitId, name: hero.name, aliases: [hero.full_name, ...hero.aliases].join(' '), slug: hero.slug, path: heroHref(hero), portrait: portraitsById[unitId].src };
@@ -116,15 +121,16 @@ export function identity(unitId: string) {
 
 const entries: Exercise[] = [];
 function add(review: Review, lesson: Lesson, skill: Skill, goal: string, origin: Origin,
-  aliases?: string, replayKey?: string, funTitle?: string, replayPath?: string) {
+  aliases?: string, replayKey?: string, funTitle?: string, replayPath?: string, track?:string) {
   const { primary, supporting } = review;
   const hero = primary.map(id => identity(id).name).join(' & ');
   const terms = [hero, goal, skillNames[skill], origin.name, lesson.ability, aliases, origin.context,
     ...[...primary,...supporting].flatMap(id => {
-      const unit = heroById.get(id)!;
+      const unit = heroById.get(id);
+      if(!unit)return [identity(id).aliases];
       return [unit.full_name, ...unit.aliases];
     })].filter(Boolean).join(' ');
-  entries.push({ ...review, lesson, skill, hero, goal, terms, origin, replayKey, funTitle, replayPath,
+  entries.push({ ...review, track, lesson, skill, hero, goal, terms, origin, replayKey, funTitle, replayPath,
     portrait: identity(primary[0]).portrait, beginner: origin.kind === 'beginner' });
 }
 
@@ -141,8 +147,9 @@ for (const section of sections) {
     const origin: Origin = guide
       ? { kind: 'campaign', name: campaignNames[guide], path: '/campaigns/' + guide + '/' }
       : { kind: 'beginner', name: 'Your first 7 days', path: '/beginner-guide/', context };
-    add({ ...meta, places: [...meta.places, origin.kind] }, lesson, section.slug, goal, origin,
-      aliases, guide && !replayOmissions.has(key) ? replayTargets[guide] : undefined);
+    add({ ...meta, places: [...meta.places, guide ? 'campaign' : 'beginner'] }, lesson, section.slug, goal, origin,
+      aliases, guide && !replayOmissions.has(key) ? replayTargets[guide] : undefined,
+      undefined, undefined, guide ? campaignNames[guide] : undefined);
   }
 }
 if (sources.size) throw new Error('Unlisted maps: ' + [...sources.keys()].join(', '));
@@ -154,6 +161,25 @@ for (const {lesson, skill, goal, aliases, originHero, replayGuide, funTitle, ...
       replayGuide ? '/campaigns/' + replayGuide + '/' : undefined);
 }
 
+// Keep the original ID order and the frozen daily pool independent of new practice.
+const ranks=new Map(heroes.map(h=>[h.unit_id,entries.filter(m=>m.feature[h.unit_id]).length]));
+// A second board from the same series belongs in the full Academy.
+const themes = new Map<string,Set<string>>();
+for(const {lesson,goal,skill,originHero,aliases,track,requirements: _requirements,...meta} of drills){
+  const owner=identity(originHero);
+  const machine=machineSubjects.has(originHero);
+  const n=ranks.get(originHero)??3;
+  const seen=themes.get(originHero)??new Set<string>();
+  if(n<3 && !seen.has(track)){
+    seen.add(track);
+    if (track==='Guild War')seen.add('Teamwork');
+    themes.set(originHero,seen);
+    ranks.set(originHero,n+1);
+    meta.feature={[originHero]:n+1};
+    meta.places=['academy','hero'];
+  }
+  add(meta,lesson,skill,goal,{kind:machine?'machine':'hero',name:owner.name+(machine?' Machine of War':' Hero Guide'),path:owner.path},aliases,undefined,undefined,undefined,track);
+}
 export const exercises = entries;
 export const byKey = new Map(entries.map(map => [map.lesson.key, map]));
 if (byKey.size !== entries.length) throw new Error('Duplicate exercise ID');
@@ -166,11 +192,21 @@ export const aboutHero = (id: string) => entries.filter(m => m.primary.includes(
 export const featuringHero = (id: string) => entries.filter(m => m.supporting.includes(id) && eligible(m, 'academy'));
 export const forGuide = (id: string) => entries.filter(m => eligible(m, 'hero') && m.feature[id])
   .sort((a,b) => a.feature[id] - b.feature[id]);
+// The short path can include an older guide game outside this track.
+// Count it once, just as the client does when it builds the complete list.
+export function collectionSize(path: {keys: string[]; track?: string}) {
+  if (!path.track) return path.keys.length;
+  const included = new Set(path.keys);
+  for (const m of entries) {
+    if (m.track === path.track && eligible(m, 'academy')) included.add(m.lesson.key);
+  }
+  return included.size;
+}
 export const availableHeroes = heroes.map(h => identity(h.unit_id))
   .filter(h => aboutHero(h.id).length || featuringHero(h.id).length);
 
 // This is the only part of an exercise fetched for actual play. The index carries no positions.
 export function boardData(map: Exercise) {
   const { lesson, beginner, origin, replayKey, portrait, replayPath } = map;
-  return { lesson, beginner, portrait, replayKey, replayPath, origin: origin.kind === 'hero' ? undefined : origin };
+  return { lesson, beginner, portrait, replayKey, replayPath, origin: origin.kind === 'hero' || origin.kind === 'machine' ? undefined : origin };
 }

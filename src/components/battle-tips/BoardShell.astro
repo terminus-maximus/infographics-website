@@ -46,7 +46,6 @@ const [mode, stage] = (replayKey ?? '').split(':');
         aria-label={`Map ${i+1}. ${lesson.ability}`} title={lesson.ability}>{i+1}</button>)}
     </div>}
   </div>
-  {dynamic && <div data-opening hidden />}
   <div class="bt-body">
     <div class="bt-intro">
       {(!beginner || origin) && <h3 id={titleId} tabindex="-1" data-question
@@ -75,6 +74,7 @@ const [mode, stage] = (replayKey ?? '').split(':');
         </span>}
       </div>
       <div class="bt-actions">
+        <slot name="continue" />
         <button type="button" data-next id={prefix+'-next'} hidden>Next map →</button>
         <button type="button" data-retry id={prefix+'-reset'} hidden>Try again</button>
         <button type="button" data-reveal hidden>Show me why</button>
@@ -99,7 +99,6 @@ const [mode, stage] = (replayKey ?? '').split(':');
     </div>
   </div>
   <div class="bt-sr" role="status" aria-live="polite" aria-atomic="true" data-status></div>
-  {dynamic && <div data-follow-up hidden />}
   {!dynamic && !origin && <a class="bt-academy" data-academy-link href={skillAcademy.href + '#' + (beginner ? 'skills' : first.key)}>
     {beginner ? 'Browse Skill Academy by skill' : 'More practice in Skill Academy'} →
   </a>}

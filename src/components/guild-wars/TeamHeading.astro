@@ -1,4 +1,7 @@
 ---
+import { warLessons } from '../skill-academy/courses';
+import { byKey } from '../skill-academy/catalog';
+import { skillAcademy } from '../../data/skillAcademy';
 import UnitPortrait from './UnitPortrait.astro';
 import { units, type GuideTeam } from '../../lib/guildWars';
 import { units as defenseUnits, type DefendTeam } from '../../lib/guildWarsDefend';
@@ -9,6 +12,9 @@ const isDefense = 'heroes' in team;
 const heroes = isDefense ? team.heroes : team.core;
 const registry = isDefense ? defenseUnits : units;
 const machine = isDefense && defenseUnits[team.mow];
+const side = isDefense ? 'defend' : 'attack';
+const key = warLessons[side][team.anchor];
+const game = key && byKey.get(key);
 ---
 <header class="team-header">
   <h2 id={`${team.anchor}-title`}><span class="team-number">{String(index + 1).padStart(2, '0')}</span>{team.title}</h2>
@@ -21,3 +27,8 @@ const machine = isDefense && defenseUnits[team.mow];
 <div class="core-lineup">
   {heroes.map(id => <UnitPortrait id={id} core registry={registry} linkToGuide />)}
 </div>
+
+{game && <a class="war-practice" href={skillAcademy.href+'#path-war-'+side+'/'+key}>Skill Academy · {game.goal} →</a>}
+<style>
+  a.war-practice { display:inline-flex; min-height:44px; align-items:center; color:#f6d386; font-weight:600; text-underline-offset:4px }
+</style>

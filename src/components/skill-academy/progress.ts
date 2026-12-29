@@ -8,6 +8,7 @@ export interface Practice {
 }
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
+export const practicePrefix = 'tm.practice.v1.';
 export const emptyPractice = (): Practice => ({ cleared: false, run: 1 });
 
 export function validBoard(value: unknown): value is BoardState {
@@ -52,7 +53,7 @@ export function makeStore(storage: Store | undefined) {
       try { storage!.setItem(key, raw); } catch { available = false; }
     }
   }
-  const practiceKey = (key: string) => 'tm.practice.v1.' + key;
+  const practiceKey = (key: string) => practicePrefix + key;
   const current = (key: string) => read(practiceKey(key), validPractice) ?? emptyPractice();
   function save(key: string, state: BoardState, run: number, answer = false) {
     const p = current(key);

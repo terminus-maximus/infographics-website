@@ -1,12 +1,15 @@
 ---
 import Player from '../skill-academy/Player.astro';
-import { forGuide, identity, aboutHero } from '../skill-academy/catalog';
+import { forGuide, identity } from '../skill-academy/catalog';
+import { games } from '../skill-academy/gameIndex';
+import { heroGames } from '../skill-academy/directory';
 import { skillAcademy } from '../../data/skillAcademy';
 interface Props { unit: string }
 const { unit } = Astro.props;
 const maps = forGuide(unit);
 const owner = identity(unit);
-const browse = aboutHero(unit).length ? '#hero-' + owner.slug : '#skills';
+const series = heroGames(games, owner.slug, maps.map(m => m.lesson.key));
+const browse = series.length ? '#hero-' + owner.slug : '#skills';
 ---
 {maps.length > 0 && (
   <section class="hero-section hero-practice" id="battle-tips" data-practice-area data-practice-hero={owner.slug}
@@ -32,7 +35,7 @@ const browse = aboutHero(unit).length ? '#hero-' + owner.slug : '#skills';
       </div>
     </Player>
     <div class="practice-bottom">
-      <a href={skillAcademy.href + browse} data-more>More practice with {owner.name} <span aria-hidden="true">→</span></a>
+      <a href={skillAcademy.href + browse} data-more data-series={series.join(' ')} data-name={owner.name}>More practice with {owner.name} <span aria-hidden="true">→</span></a>
       <a href="#reference">Hero stats <span aria-hidden="true">↓</span></a>
     </div>
     <p class="practice-storage" hidden data-storage-note>Storage is off. Progress lasts while this page stays open.</p>
@@ -50,6 +53,9 @@ const browse = aboutHero(unit).length ? '#hero-' + owner.slug : '#skills';
   .hero-switch button[data-solved=true]::after { content:"✓"; position:absolute; top:-4px; right:-4px; background:#85edc4; color:#071c18;
     border-radius:50%; box-shadow:0 0 0 2px var(--tm-bg); font-size:12px; width:17px; line-height:17px }
   .hero-practice .practice-bottom { justify-content:space-between; margin:8px 0 0; gap:0 12px }
+  .hero-practice .bt .bt-end { flex-basis:100%; font-size:.84rem; font-weight:550; color:#f6e6bd }
+  .hero-practice .bt .bt-actions:has(.bt-end:not([hidden])) { flex-wrap:wrap }
+  .hero-practice .bt .bt-actions .bt-other { flex-grow:1 }
   .hero-practice .practice-bottom a,.hero-practice .bt .origin { display:inline-flex; align-items:center; gap:.4em; font-size:.88rem; min-height:44px; text-decoration:none }
   .hero-practice .bt .origin { font-size:.82rem; color:#d1d0c8 }
   .hero-practice .bt .origin:hover,.hero-practice .practice-bottom a:hover { text-decoration:underline }

@@ -5,6 +5,8 @@ export function startGuide(area: HTMLElement) {
   const buttons = [...area.querySelectorAll<HTMLButtonElement>('[data-pick-map]')];
   const maps = buttons.map(b => b.dataset.pickMap!);
   const hero = area.dataset.practiceHero!;
+  const more = area.querySelector<HTMLAnchorElement>('[data-more]')!;
+  const series = more.dataset.series?.split(' ').filter(Boolean) ?? [];
   const screen = player(area.querySelector<HTMLElement>('[data-player]')!);
   const requested = new URLSearchParams(location.search).get('practice');
   const start = Math.max(0, maps.indexOf(requested ?? ''));
@@ -22,18 +24,28 @@ export function startGuide(area: HTMLElement) {
   function show(index: number, focus: boolean) {
     active = index;
     const b = buttons[index], key = maps[index];
-    const last = index === maps.length - 1;
     area.querySelector<HTMLElement>('[data-map-n]')!.textContent = String(index+1);
     area.querySelector<HTMLElement>('[data-practice-goal]')!.textContent = b.dataset.title!;
     update();
-    const again = last && maps.slice(0, -1).every(k => progress.current(k).state?.solved);
+    const pending = maps.findIndex((k, i) => i > index && !progress.current(k).state?.solved);
+    const earlier = maps.findIndex((k, i) => i < index && !progress.current(k).state?.solved);
+    const next = pending >= 0 ? pending : earlier;
+    const follow = next < 0 ? series.findIndex(k => !maps.includes(k) && !progress.current(k).state?.solved) : -1;
+    const replay = () => {
+      maps.forEach(k => progress.repeat(k));
+      show(0, true);
+    };
     void screen.open({
       key, hero, family:b.dataset.family, surface:'hero', focus, onAction:update,
-      nextLabel: again ? 'Play again ↻' : 'Next map →',
+      nextLabel: next >= 0 ? 'Next map →' : follow < 0 ? 'Play again ↻' :
+        'Next · ' + more.dataset.name + ' ' + (follow + 1) + ' of ' + series.length + ' →',
+      finish: follow < 0 ? undefined : {
+        title: 'Continue in Skill Academy', other: 'Play again ↻', onOther: replay,
+      },
       onNext: () => {
-        if (again) maps.forEach(k => progress.repeat(k));
-        const pending = maps.findIndex(k => !progress.current(k).state?.solved);
-        show(last ? Math.max(0, pending) : index+1, true);
+        if (next >= 0) return show(next, true);
+        if (follow >= 0) return location.assign(more.href + '/' + series[follow]);
+        replay();
       },
     }).then(() => {
       if (active !== index) return;

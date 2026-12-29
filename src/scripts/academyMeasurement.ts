@@ -4,6 +4,7 @@ import type { BattleAction } from '../components/battle-tips/play';
 export type AcademyContext = {
   surface: 'hero' | 'academy' | 'daily' | 'fun';
   hero: string;
+  machine?: boolean;
   day?: string;
   position?: number;
   run?: number;
@@ -61,6 +62,7 @@ export function createAcademyMeasurement(pathname: string, tag?: Tag): Measure {
     const attempt = state.attempts ?? 0;
     if (wasSolved || action === 'next' || !count(attempt) || !count(run) || !slug(hero) || !slug(key)) return;
     if (guide ? surface !== 'hero' || hero !== guide : !['academy','daily','fun'].includes(surface)) return;
+    if (context.machine && surface !== 'academy') return;
     if ((context.variant && context.variant !== variant) || (family && !slug(family))) return;
     if (surface === 'daily' && (!isDay(day) || !position || !count(position) || position > 5)) return;
 
@@ -69,7 +71,7 @@ export function createAcademyMeasurement(pathname: string, tag?: Tag): Measure {
     const scope = surface === 'daily' ? 'daily:' + day : 'practice';
     const id = [scope, key, run].join(':');
     const fields: Fields = {
-      surface, hero_slug: hero, lesson_id: key, run_number: run, variant, attempt,
+      surface, [context.machine ? 'machine_slug' : 'hero_slug']: hero, lesson_id: key, run_number: run, variant, attempt,
       assisted: Number(detail.assisted || state.assisted),
     };
     if (family) fields.lesson_family = family;

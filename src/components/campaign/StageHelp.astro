@@ -1,6 +1,7 @@
 ---
 import { heroById, heroHref } from '../../lib/heroes.mjs';
-import { battles, advice, nameOf } from '../../lib/battle-help';
+import StagePractice from './StagePractice.astro';
+import { battles, advice, nameOf, rankThreats } from '../../lib/battle-help';
 import {
   campaignsBySlug,
   characterReferences as characters,
@@ -258,6 +259,7 @@ const hring = slug === 'saim-hann-mirror' ? comparison('larlKsmcQ8Y') : undefine
       <p><strong>Main threat</strong> {threat}</p>
       <p><strong>First move</strong> {opening}</p>
       <p><strong>What goes wrong</strong> {retry}</p>
+      <StagePractice guide={slug} mode={mode} n={n} bossId={battle.boss} threat={rankThreats(slug,battle)[0]} />
       {followUp&&<p><strong>Then try</strong> {followUp}</p>}
       {extraSteps.length>0&&<details class="lineup"><summary>Finish the battle</summary>{extraSteps.map(t=><p>{t}</p>)}</details>}
       {battle.shards && <p class="farm">◆ {nameOf(battle.shards)} shards · {mode==='elite'?'guaranteed drop':'chance to drop'}</p>}
@@ -288,7 +290,7 @@ const hring = slug === 'saim-hann-mirror' ? comparison('larlKsmcQ8Y') : undefine
       </> : <>
         <p class="label">No suitable replay yet</p>
         <p>{needed.length===0?'Follow the tutorial prompts. Save your upgrades until the full team joins.':supports[slug][extra>0?0:1]}</p>
-        <a href="#battle-tips">Practise the technique →</a>
+        {needed.length===0&&<a href="#battle-tips">Battle tips →</a>}
       </>}
       {key==='elite:38'&&cpu&&hring&&<p class="fine trade-off">Two Gold I Abraxas clears use high ability levels. <a href={cpu.url} rel="noopener noreferrer" target="_blank" data-video-id={cpu.videoId} data-help-replay>{cpu.creator}</a> reports 38/38 and <a href={hring.url} rel="noopener noreferrer" target="_blank" data-video-id={hring.videoId} data-help-replay>{hring.creator}</a> reports 41/41. The guide targets Gold II with both at 35+. Test the swap before ranking up.</p>}
       {slug==='saim-hann-mirror'&&key==='elite:40'&&runs.some(r=>r.videoId==='BK-t21IXfOk')&&<p class="fine trade-off">Bigbob’s clip opens during the fight. Watch how Ahriman and Rotbone support the trio. You can leave a slot empty if the extra hero is at risk.</p>}
@@ -313,6 +315,7 @@ const hring = slug === 'saim-hann-mirror' ? comparison('larlKsmcQ8Y') : undefine
  </div>
  <p><strong>Support</strong> {lesson.substitute}</p>
  <p><strong>Next</strong> {lesson.next}</p>
+ <StagePractice guide={slug} mode={lesson.mode} n={lesson.stage} />
  <details class="unlock">
    <summary>Unlocks and rank targets</summary>
    {slug==='indomitus'?<p>Start with the tutorial. Varro, Certus and Bellator fight together from Normal 5. Vindicta joins them as a required hero on 9.</p>:<p>Unlock {unlock[0]}, {unlock[1]} and {unlock[2]} to start {rules.name}.</p>}

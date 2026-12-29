@@ -1,230 +1,407 @@
+import { battleFinder } from './battleFinder';
+import { beyondCampaign, currentPracticeHash, returnToBattle } from './courses';
 import { arcade } from './arcade';
-import { normalizeSearch } from '../../lib/guideSearch';
-import { paths } from './paths';
-import { progress } from './progress';
+import { directory, listId, nextOpen, sections, starter, warTeam, type Game, type Group } from './directory';
+import { link, loadPhotos, picker, text } from './picker';
+import { playLoop, type Target, type Selection } from './playLoop';
+import { practicePrefix, progress } from './progress';
 import { deferredPlayer, keepReminderCompact } from './practiceView';
 
-function link(href: string, title: string) {
-  const a = document.createElement('a');
-  a.href = href;
-  a.textContent = title;
-  return a;
-}
-function text(tag: string, value: string) {
-  const node = document.createElement(tag);
-  node.textContent = value;
-  return node;
-}
-type Group = { id: string; label: string; keys: string[]; intro?: string; guest?: string[]; guide?: string; };
-type Route = { selected?: HTMLAnchorElement; heading: HTMLElement; target: HTMLElement };
-export function library(root: HTMLElement) {
+const resumeKey = 'tm.academy.resume.v1';
+type Route = { heading: HTMLElement; target?: HTMLElement; back?: string; label?: string };
+type Move = (hash: string, switched: boolean) => void;
+type Session = { first?: string; switched?: boolean; advancing?: boolean };
+
+export function library(root: HTMLElement, nextPage: Move, setFinding: (active: boolean) => void) {
   const get = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
   const all = <T extends HTMLElement = HTMLElement>(s: string) => Array.from(root.querySelectorAll<T>(s));
-  const heroGrid = get('[data-heroes]'), playlists = get('[data-paths]');
-  const list = get('[data-list]'), cards = get('[data-choices-list]'), current = get('[data-current]');
-  const currentTitle = get('[data-current-title]'), listTitle = get('#list-title');
-  // Native lazy loading looks far below the fold and into hidden scroll regions.
-  // Load portraits only when a player can see them, including in the modal rail.
-  function showPhoto(img:HTMLImageElement) {
-    if (!img.dataset.src) return;
-    img.src = img.dataset.src;
-    delete img.dataset.src;
-  }
-  function observePhotos(selector:string, root:HTMLElement|null, margin:string) {
-    const items = all<HTMLImageElement>(selector);
-    if (!('IntersectionObserver' in window)) return items.forEach(showPhoto);
-    const observer = new IntersectionObserver(changes=>{
-      for (const entry of changes) {
-        if (!entry.isIntersecting) continue;
-        showPhoto(entry.target as HTMLImageElement);
-        observer.unobserve(entry.target);
-      }
-    },{root,rootMargin:margin});
-    items.forEach(img=>observer.observe(img));
-  }
-  observePhotos('[data-hero] img',null,'110px 0px');
-  observePhotos('.map-portrait',get('#collection'),'24px 0px');
-  keepReminderCompact(get('[data-practice-area]'));
+  const home = get('[data-home]'),
+    heroGrid = get('[data-heroes]'),
+    playlists = get('[data-paths]');
+  const skills = get('[data-skills]'),
+    list = get('[data-list]'),
+    current = get('[data-current]');
+  const currentTitle = get('[data-current-title]'),
+    listTitle = get('#list-title');
+  const trail = get('[data-current-trail]'),
+    back = get<HTMLAnchorElement>('[data-back]');
+  const gameInfo = get('[data-current-progress]');
+  const morePractice = get<HTMLAnchorElement>('[data-next-mode]');
   const shell = deferredPlayer(get('[data-player]'));
-  const rows = new Map(all<HTMLAnchorElement>('.map-row').map(a => [a.dataset.key!, a]));
-  const heroes = new Map(all<HTMLAnchorElement>('[data-hero]').map(a => [a.dataset.hero!, a]));
-  const title = (slug:string) => heroes.get(slug)!.querySelector('strong')!.textContent!;
+  keepReminderCompact(get('[data-practice-area]'));
+  const heroes = all<HTMLAnchorElement>('[data-hero]').map((a) => ({
+    name: a.querySelector('strong')!.textContent!,
+    slug: a.dataset.hero!,
+    aliases: a.dataset.aliases!,
+    portrait: a.querySelector('img')!.dataset.src!,
+    featured: a.dataset.feature?.split(' ') ?? [],
+  }));
+  const games: Game[] = JSON.parse(get('#academy-games').textContent!);
+  const referrer = document.referrer ? new URL(document.referrer) : undefined;
+  const entry = referrer?.origin === location.origin ? referrer.pathname : '';
+  const entryHash = location.hash.slice(1);
+  const fun = all<HTMLAnchorElement>('.fun-games a').map((a) => a.hash.split('/')[1]);
+  const { rows, groups, groupFor, resolve } = directory(games, heroes, fun);
+  const rounds = arcade(root, shell, rows, groups);
+  const { findBattle, order } = battleFinder(
+    root,
+    (key) => rows.get(key)!.goal,
+    (guide, key) => groups.get('path-' + guide)!.keys.includes(key),
+  );
+  const browse = picker(root, rows, groups, heroes, findBattle, setFinding);
+  const title = (slug: string) => groups.get('hero-' + slug)!.label;
   const guide = (slug: string) => link('/heroes/' + slug + '/', title(slug) + ' Hero Guide ↗');
-  const goal = (row: Element) => row.querySelector('.map-copy span')!.textContent!;
-  const subject = (row: Element) => row.querySelector('.map-copy strong')!.textContent!;
-  const games = arcade(root,shell,rows);
-  const groups = new Map<string, Group>();
-  groups.set('fun',{id:'fun',label:'Just for Fun',
-    keys:all<HTMLAnchorElement>('.fun-games a').map(a=>a.hash.split('/')[1])});
-  const matches = (role: 'primary' | 'support', slug: string) => [...rows].filter(([, a]) =>
-    a.dataset[role]?.split(' ').includes(slug)).map(([key])=>key);
-  for (const slug of heroes.keys()) {
-    const id = 'hero-' + slug;
-    const about = matches('primary',slug);
-    const ranked = heroes.get(slug)!.dataset.feature?.split(' ').filter(k=>about.includes(k)) ?? [];
-    groups.set(id, { id, label: title(slug), keys: [...new Set([...ranked,...about])], guest: matches('support',slug), guide: slug });
-  }
-  for (const shortcut of all<HTMLAnchorElement>('.shortcut')) {
-    const id = shortcut.hash.slice(1);
-    groups.set(id, { id, label: shortcut.querySelector('strong')!.textContent!,
-      keys: [...rows].filter(([,row]) => row.dataset.skill === id.slice(6)).map(([k])=>k) });
-  }
-  for (const path of paths) {
-    const id = 'path-' + path.slug;
-    groups.set(id, {id, keys: path.keys, label: path.title, intro: path.intro});
-  }
-  const find = get<HTMLInputElement>('#hero-find');
-  const aliases = new Map([...heroes].map(([slug]) => [slug,
-    normalizeSearch(title(slug) + ' ' + slug + ' ' + (heroes.get(slug)?.dataset.aliases ?? ''))]));
-  function filterHeroes() {
-    const query = normalizeSearch(find.value);
-    let count = 0;
-    for (const [slug, hero] of heroes) {
-      hero.hidden = !aliases.get(slug)!.includes(query);
-      if (!hero.hidden) count++;
-    }
-    get('#hero-results').textContent = query
-      ? count ? count + (count === 1 ? ' matching hero' : ' matching heroes') : 'No heroes found. Try a different name.'
-      : '';
-  }
-  find.oninput = filterHeroes;
-  find.onkeydown = e => {
-    if (e.key === 'Enter') heroGrid.querySelector<HTMLAnchorElement>('[data-hero]:not([hidden])')?.click();
-  };
-  const storage = get('[data-store]');
-  function updateProgress() {
-    const done = new Set<string>();
-    for (const [key,row] of rows) {
-      const cleared = progress.current(key).cleared;
-      if (cleared) done.add(key);
-      row.toggleAttribute('data-cleared',cleared);
-      row.querySelector('.map-marker')!.textContent = cleared ? '✓' : '›';
-    }
-    get('[data-progress]').textContent = done.size + ' / ' + rows.size + ' solved';
-    const completed = (group: Group) => group.keys.filter(key => done.has(key)).length;
-    for (const [slug,hero] of heroes) {
-      const g = groups.get('hero-' + slug)!;
-      if (g.keys.length) {
-        const n = completed(g);
-        hero.querySelector('span')!.textContent = n ? n + ' / ' + g.keys.length + ' solved' :
-          g.keys.length + (g.keys.length === 1 ? ' map' : ' maps');
-        const fresh = hero.querySelector('small');
-        if (fresh) fresh.hidden = !g.keys.some(k => rows.get(k)!.hasAttribute('data-new') && !done.has(k));
-        hero.toggleAttribute('data-complete',n === g.keys.length);
+  const names = new Map(
+    Object.entries({
+      ...sections,
+      heroes: 'Heroes',
+      skills: 'Battle skills',
+      arcade: 'Arcade',
+      daily: 'Daily result',
+      find: 'Search results',
+      home: 'Skill Academy',
+      paths: 'Skill Academy',
+    }),
+  );
+  const solved = (key: string) => !!progress.current(key).state?.solved;
+  const plan = playLoop(rows, groups, order, solved);
+  let lastSelection: { hash: string; selection: Selection } | undefined;
+  let resumeSelection: Selection | undefined;
+  const pathBookmark = (g: Group) =>
+    progress.read(
+      'tm.path.' + g.id,
+      (x: unknown): x is string => typeof x === 'string' && g.keys.includes(x),
+    );
+  const bookmark = () =>
+    progress.read(resumeKey, (x: unknown): x is string => typeof x === 'string' && x.length < 256);
+
+  // Use the same attempt records as the Hero Guides. Opening a category alone
+  // never starts a run, clears answers or changes the next game on the home page.
+  function quickPlay() {
+    const saved = bookmark();
+    const last = saved && resolve(currentPracticeHash(saved));
+    const start = groups.get(starter)!;
+    let key: string | undefined;
+    let dest: string | undefined;
+    resumeSelection = undefined;
+    if (last && last.group.id !== 'fun') {
+      key = last.key;
+      dest = currentPracticeHash(saved!);
+      resumeSelection = lastSelection?.hash === dest ? lastSelection.selection : undefined;
+      if (solved(key)) {
+        const { next, end } = plan(last.group, key, last.stage, resumeSelection);
+        if (end && !next.earlier) resumeSelection = undefined;
+        key = next.key;
+        dest = next.hash;
       }
     }
-    for (const a of all<HTMLAnchorElement>('.training-path')) {
-      const g = groups.get(a.hash.slice(1))!;
-      a.querySelector('small')!.textContent = completed(g) + ' / ' + g.keys.length + ' solved  →';
+    if (!key) {
+      key = nextOpen(start.keys, solved, pathBookmark(start));
+      if (key) dest = start.id + '/' + key;
     }
-    if (!progress.persistent()) storage.textContent = 'Storage is off. Progress lasts while this page stays open.';
+    if (!key) {
+      key = games.find((game) => !solved(game.key))?.key;
+      dest = key;
+    }
+    const quick = get<HTMLAnchorElement>('[data-quick-play]');
+    const row = rows.get(key ?? start.keys[0])!;
+    quick.href = '#' + (dest ?? start.id + '/' + row.key);
+    get('[data-quick-action]').textContent = !key
+      ? 'Play again'
+      : last || key !== start.keys[0]
+        ? 'Continue'
+        : 'Play now';
+    const resume = dest && resolve(dest);
+    const battle = resume && returnToBattle(resume.group.source, resume.stage);
+    get('[data-quick-subject]').textContent =
+      resume && battle
+        ? resume.group.label + ' · ' + battle.label.replace(/^Back to (the )?| ↗$/g, '')
+        : row.hero;
+    get('[data-quick-title]').textContent = row.goal;
   }
-  updateProgress();
-  window.addEventListener('storage', updateProgress);
-  const jump = (id:string) => { location.hash = id; };
-  function groupView(g: Group): Route {
+
+  function updateNote() {
+    if (!progress.persistent())
+      get('[data-store]').textContent = 'Storage is off. Progress lasts while this page stays open.';
+    // Only show the number solved, without a catalogue-wide target.
+    if (!home.hidden) {
+      const n = games.filter((game) => progress.current(game.key).cleared).length;
+      get('[data-progress]').textContent = n ? n + (n === 1 ? ' game solved. ' : ' games solved. ') : '';
+    } else get('[data-progress]').textContent = '';
+  }
+
+  const courseCards = all<HTMLAnchorElement>('[data-course]');
+  function recommendations() {
+    for (const a of courseCards) {
+      if (a.closest('[hidden]')) continue;
+      const g = groups.get(a.dataset.course!)!;
+      const key = nextOpen(g.keys, solved, pathBookmark(g));
+      const game = key && rows.get(key);
+      a.href = '#' + (key ? g.id + '/' + key : listId(g));
+      a.querySelector('small')!.textContent = game ? game.goal : 'All games solved · Review';
+      a.setAttribute('aria-label', game ? 'Play ' + g.label + ' · ' + game.goal : 'Review ' + g.label);
+    }
+  }
+  function coursePage(base: string): Route {
+    playlists.hidden = false;
+    const heading = get('#paths');
+    heading.textContent =
+      base === 'modes'
+        ? 'Battle modes'
+        : base === 'campaigns'
+          ? 'Campaign battles'
+          : base === 'foundations'
+            ? 'Short practice sets'
+            : names.get(base)!;
+    get('[data-battle-finder]').hidden = base !== 'campaigns';
+    for (const panel of all('[data-section]')) {
+      const id = panel.dataset.section!;
+      panel.hidden = id !== base && !(base === 'modes' && id === 'raids');
+      const subtitle = panel.querySelector('h3')!;
+      subtitle.hidden = base !== 'campaigns' && base !== 'modes';
+      subtitle.textContent =
+        base === 'campaigns'
+          ? 'Practise a campaign'
+          : id === 'modes'
+            ? 'Guild War and Survival'
+            : 'Guild Raid';
+    }
+    recommendations();
+    loadPhotos(playlists);
+    return { heading, back: base === 'foundations' ? 'skills' : 'home' };
+  }
+
+  function groupView(g: Group, from?: string): Route {
     list.hidden = false;
-    const isPath = g.id.startsWith('path-');
-    const trail = get('[data-trail]');
-    trail.replaceChildren(g.guide ? link('#heroes','← Heroes') : isPath ? link('#paths','← Learning paths') : link('#skills','← All skills'));
-    if (g.guide) trail.append(guide(g.guide));
     listTitle.textContent = g.label;
-    get('[data-summary]').textContent = g.intro ?? '';
-    cards.replaceChildren();
-    function append(keys: string[], label?: string) {
-      if (!keys.length) return;
-      if (label) cards.append(text('h3', label));
-      const ordered = document.createElement('ol');
-      for (const [i,key] of keys.entries()) {
-        const row = rows.get(key)!;
-        const a = link('#' + g.id + '/' + key, '');
-        const icon = row.querySelector('img')!.cloneNode() as HTMLImageElement;
-        showPhoto(icon);
-        const copy = text('span','');
-        const label = progress.current(key).cleared ? '✓ Solved' : row.dataset.level!;
-        copy.append(text('strong',goal(row)),text('small',subject(row) + ' · ' + label));
-        a.append(text('span',String(i+1)),icon,copy,text('b','→'));
-        const item = document.createElement('li');
-        item.append(a);
-        ordered.append(item);
+    if (g.guide || g.parent === 'machines') {
+      const portrait = document.createElement('img');
+      portrait.alt = '';
+      portrait.width = portrait.height = 48;
+      portrait.src = g.guide
+        ? heroes.find((h) => h.slug === g.guide)!.portrait
+        : rows.get(g.keys[0])!.portrait;
+      listTitle.prepend(portrait);
+    }
+    const full = g.id.startsWith('set-');
+    get('[data-summary]').textContent = g.intro ?? (full ? 'All games' : '');
+    for (const a of all<HTMLAnchorElement>('.set-link')) a.hidden = a.hash !== '#' + g.more;
+    const related = get<HTMLAnchorElement>('[data-related-guide]');
+    related.hidden = !g.guide && !g.source;
+    if (g.guide || g.source) {
+      related.href = g.source ?? '/heroes/' + g.guide + '/';
+      related.textContent = g.guide ? g.label + ' Hero Guide ↗' : 'Read the guide ↗';
+    }
+    browse.list(g);
+    // A guide may enter the Academy at a hero or set, skipping the directory.
+    // Only link back to known guide routes, never to a raw referrer URL.
+    if (!from && entry && entryHash === g.id) {
+      const campaign = Array.from(groups.values()).find(
+        (p) => p.parent === 'campaigns' && p.source?.split('#')[0] === entry,
+      );
+      if (g.guide && campaign)
+        return { heading: listTitle, back: entry + '#practice-' + g.guide, label: campaign.label + ' guide' };
+      if (g.guide && entry === '/heroes/' + g.guide + '/') {
+        related.hidden = true;
+        return { heading: listTitle, back: entry + '#battle-tips', label: g.label + ' Hero Guide' };
       }
-      cards.append(ordered);
+      if (g.source && entry === g.source.split('#')[0]) {
+        related.hidden = true;
+        return { heading: listTitle, back: g.source, label: g.label + ' guide' };
+      }
     }
-    if (isPath) {
-      const last = progress.read('tm.path.' + g.id, (x: unknown): x is string => typeof x === 'string' && g.keys.includes(x));
-      const open = g.keys.find(k => !progress.current(k).state?.solved);
-      const resume = last && !progress.current(last).state?.solved ? last : open;
-      const start = link('#' + g.id + '/' + (resume ?? g.keys[0]), !resume ? 'Practise again ↻' : last ? 'Resume path →' : 'Start path →');
-      start.className = 'path-start';
-      if (!resume) start.onclick = () => { for (const key of g.keys) progress.repeat(key); };
-      cards.append(start);
-    }
-    append(g.keys, g.guide ? 'About ' + g.label : undefined);
-    if (g.guest) append(g.guest, 'Featuring ' + g.label);
-    return { heading:listTitle, target:list };
+    return { heading: listTitle, back: g.parent, label: full ? g.label + ' practice set' : undefined };
   }
-  function practise(key:string, context:Group|undefined, focus:boolean): Route {
+
+  function suggestMode(g: Group, primary: string[], key: string) {
+    morePractice.hidden = true;
+    if (!g.source?.startsWith('/campaigns/') || !progress.current(key).cleared) return;
+    const slug = primary.find((id) => Object.hasOwn(beyondCampaign, id));
+    if (!slug) return;
+    const [path, other] = beyondCampaign[slug];
+    const row = rows.get(other)!;
+    const short = groups.get('path-' + path)!;
+    const group = short.keys.includes(other) ? short.id : 'set-' + path;
+    morePractice.href = '#' + group + '/' + other;
+    const name = row.machine ? row.hero : row.track;
+    morePractice.replaceChildren(text('small', title(slug) + ' · ' + name), text('strong', row.goal + ' →'));
+    morePractice.hidden = false;
+  }
+
+  function originOf(g: Group, key: string, stage?: string) {
+    if (g.guide && entry === '/heroes/' + g.guide + '/' && entryHash === g.id + '/' + key) {
+      return { source: entry + '#battle-tips', label: g.label + ' Hero Guide', backToGuide: true };
+    }
+    const battle = returnToBattle(g.source, stage);
+    const wave = g.id === 'path-last-stand' ? g.keys.indexOf(key) + 1 : undefined;
+    const team = warTeam(g, key);
+    const source = wave
+      ? g.source!.split('#')[0] + '#survival-wave-' + wave
+      : (battle?.href ?? team ?? g.source);
+    const label = wave
+      ? 'Wave ' + wave
+      : battle
+        ? g.label + ' · ' + battle.label.replace(/^Back to (the )?| ↗$/g, '')
+        : g.label + (team ? ' team' : ' guide');
+    const backToGuide = battle || wave || (g.id.startsWith('path-') && source && !rows.get(key)!.machine);
+    return { source, label, battle, backToGuide };
+  }
+
+  function practise(
+    key: string,
+    g: Group,
+    focus: boolean,
+    from?: string,
+    stage?: string,
+    session: Session = {},
+  ): Route {
     const row = rows.get(key)!;
-    const g = context ?? groups.get('skill-' + row.dataset.skill)!;
-    const keys = g.keys.includes(key) ? g.keys : g.guest!;
-    const index = keys.indexOf(key);
-    const path = g.id.startsWith('path-');
-    const prefix = context ? g.id + '/' : '';
     const fun = g.id === 'fun';
-    const back = fun ? '#arcade' : g.id.startsWith('skill-') ? '#maps-' + g.id.slice(6) : '#' + g.id;
-    if (path) progress.write('tm.path.' + g.id, key);
+    const collection = listId(g);
+    const { source, label: sourceName, battle } = originOf(g, key, stage);
+    const first = session.first && resolve(session.first);
+    const start = first || { group: g, key, stage };
+    const origin = originOf(start.group, start.key, start.stage);
+    const directGuide = !from && origin.backToGuide;
+    const destination = directGuide ? origin.source! : (from ?? listId(start.group));
+    const hash = g.id + '/' + key + (battle ? '/' + stage : '');
+    // A new battle can reuse the previous puzzle. Keep an unfinished reveal
+    // when resuming it, but never open the answer on the next battle.
+    const attempt = progress.current(key);
+    const repeat =
+      session.advancing && (attempt.state?.solved || (attempt.state?.shown && bookmark() !== hash));
+    const selection = session.switched
+      ? undefined
+      : from === 'home' && resumeSelection?.keys.includes(key)
+        ? resumeSelection
+        : browse.selection(g, key, from);
+    const { position, next, end } = plan(g, key, stage, selection);
+    if (g.id.startsWith('path-') || g.id.startsWith('skill-')) progress.write('tm.path.' + g.id, key);
+    if (!fun) {
+      progress.write(resumeKey, hash);
+      lastSelection = selection ? { hash, selection } : undefined;
+    }
     current.hidden = false;
-    currentTitle.textContent = fun ? row.dataset.fun! : goal(row);
-    get('[data-current-progress]').textContent = row.dataset.level + ' · ' + (index+1) + ' / ' + keys.length;
-    get('[data-current-trail]').replaceChildren(link(back, '← ' + (fun ? 'Arcade' : g.label)), link('#heroes','All heroes'));
-    get('[data-fallback]').textContent = row.dataset.why!;
-    const primary = row.dataset.primary!.split(' ');
-    const backTo = [...new Set([...(g.guide ? [g.guide] : []), ...primary])];
-    get('[data-guide-links]').replaceChildren(...backTo.map(guide));
+    currentTitle.textContent = fun ? row.fun! : row.goal;
+    gameInfo.replaceChildren();
+    if (!battle && !fun && !selection && collection !== destination) {
+      const choose = link('#' + collection, position + ' ›');
+      choose.setAttribute('aria-label', position + '. Choose a game');
+      gameInfo.append(choose);
+    } else gameInfo.textContent = position;
+    get('[data-fallback]').textContent = row.why ?? '';
+    if (!end) suggestMode(g, row.primary, key);
+    else morePractice.hidden = true;
+    const primary = [...new Set([...(g.guide ? [g.guide] : []), ...row.primary])];
+    const links = row.machine ? [link(row.machine, row.hero + ' Machine of War ↗')] : primary.map(guide);
+    if (source && source !== destination && source !== row.machine)
+      links.unshift(link(source, sourceName + ' ↗'));
+    get('[data-guide-links]').replaceChildren(
+      ...links.filter(
+        (a) =>
+          a.getAttribute('href') !== destination && a.getAttribute('href') + '#battle-tips' !== destination,
+      ),
+    );
     get('#timing').hidden = key !== 'bellator-3';
     const again = get<HTMLButtonElement>('[data-again]');
-    again.onclick = () => { progress.repeat(key); practise(key, context, true); };
-    const next = keys[index+1];
-    void shell.open({ key, hero:g.guide ?? primary[0], family:row.dataset.family,
-      surface:fun ? 'fun' : 'academy', focus, nextLabel: next ? 'Next map →' : fun ? 'Back to Arcade →' : path ? 'Review path →' : 'More practice →',
-      onAction:updateProgress, onNext:()=>jump(next ? prefix + next : back.slice(1)) });
-    return {selected:row, heading:currentTitle, target:current};
+    again.hidden = !!repeat || !attempt.state?.attempts;
+    again.onclick = () => {
+      progress.repeat(key);
+      practise(key, g, true, from, stage, session);
+    };
+    const advance = (target: Target) => nextPage(target.hash, !!end && !target.earlier);
+    const upcoming = rows.get(next.key)!;
+    const preview =
+      g.id === 'path-last-stand' && !selection ? upcoming.goal.replace(/^Wave \d+ · /, '') : upcoming.goal;
+    void shell.open({
+      key,
+      repeatRun: repeat ? attempt.run : undefined,
+      hero: row.machine ? row.primary[0] : (g.guide ?? row.primary[0]),
+      machine: !!row.machine,
+      family: row.family,
+      surface: fun ? 'fun' : 'academy',
+      focus,
+      nextLabel: (end ? '' : 'Next · ') + next.label + ' →',
+      nextPreview: end ? undefined : fun ? upcoming.fun : preview,
+      nextKey: end ? undefined : next.key,
+      finish: end && { title: end.title, other: end.other.label + ' →', onOther: () => advance(end.other) },
+      onAction: (detail) => {
+        if (detail.action === 'answer') again.hidden = false;
+        if (!end && morePractice.hidden) suggestMode(g, row.primary, key);
+        if (!progress.persistent()) updateNote();
+      },
+      onNext: () => advance(next),
+    });
+    return { heading: currentTitle, back: destination, label: directGuide ? origin.label : undefined };
   }
-  function show(hash:string, focus:boolean): Route {
+
+  const panels = [home, heroGrid, playlists, skills, list, current];
+  function render(hash: string, focus: boolean, from?: string, session?: Session): Route {
+    const base = hash.split('/')[0];
+    if (base === 'daily') return { ...rounds.daily(focus), back: 'arcade' };
+    const game = resolve(hash);
+    if (game) return practise(game.key, game.group, focus, from, game.stage, session);
+    if (base === 'arcade' || base === 'fun') return rounds.lobby();
+    const group = groupFor(base);
+    if (group) return groupView(group, from);
+    if (base === 'timing') {
+      const route = practise('bellator-3', groups.get('skill-summons')!, false, from);
+      get<HTMLDetailsElement>('#timing details').open = true;
+      return { ...route, heading: get('#timing summary'), target: get('#timing') };
+    }
+    if (Object.hasOwn(sections, base)) return coursePage(base);
+    if (base === 'skills') {
+      skills.hidden = false;
+      recommendations();
+      loadPhotos(skills);
+      return { heading: get('#skills') };
+    }
+    if (base === 'heroes') {
+      heroGrid.hidden = false;
+      browse.portraits();
+      return { heading: get('#heroes') };
+    }
+    home.hidden = false;
+    quickPlay();
+    browse.home(base === 'find');
+    return { heading: get('#academy-title'), target: home };
+  }
+
+  function show(hash: string, focus: boolean, origin?: string, session?: Session) {
     shell.close();
-    games.clear();
-    for (const panel of [heroGrid,playlists,list,current]) panel.hidden = true;
-    const [base, requested] = hash.split('/');
-    const group = groups.get(base.replace(/^maps-/,'skill-'));
-    const active = ['arcade','daily','fun'].includes(base) ? 'arcade' : base.startsWith('path') ? 'paths' : base.startsWith('hero') ? 'heroes' : 'skills';
-    for (const a of all<HTMLAnchorElement>('.academy-jumps a')) {
-      if (a.hash === '#' + active) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current');
-    }
-    if (base==='daily') return games.daily(focus);
-    if (base==='arcade' || (base==='fun' && !group?.keys.includes(requested))) return games.lobby();
-    if (group) {
-      if (requested && (group.keys.includes(requested) || group.guest?.includes(requested))) return practise(requested, group, focus);
-      if (base.startsWith('skill-')) return practise(group.keys[0], group, focus);
-      return groupView(group);
-    }
-    if (base==='timing') {
-      const route = practise('bellator-3',undefined,false);
-      const timing = get('#timing');
-      get<HTMLDetailsElement>('#timing details').open=true;
-      return { ...route, heading:get('#timing summary'), target:timing };
-    }
-    if (rows.has(base)) return practise(base, undefined, focus);
-    if (base === 'paths') {
-      playlists.hidden = false;
-      return {heading:get('#paths'),target:playlists};
-    }
-    heroGrid.hidden = false;
-    playlists.hidden = false;
-    const target = base === 'heroes' ? get('#heroes') : get('#skills');
-    return {heading:target,target};
+    rounds.clear();
+    morePractice.hidden = true;
+    for (const panel of panels) panel.hidden = true;
+    const from = origin === 'find' && !browse.hasSearch() ? undefined : origin;
+    const route = render(hash, focus, from, session);
+    trail.hidden = !home.hidden;
+    const parent = route.back ?? 'home';
+    const label = route.label ?? names.get(parent) ?? groupFor(parent)?.label ?? 'Skill Academy';
+    back.href = parent.startsWith('/') ? parent : '#' + parent;
+    back.textContent = '← ' + label;
+    get('[data-academy-home]').hidden = parent === 'home' || parent === 'paths';
+    updateNote();
+    return { heading: route.heading, target: hash === 'timing' ? route.target! : home.hidden ? trail : home };
   }
-  return {show, accepts: (hash:string) => {
-    const key = hash.split('/')[0];
-    return rows.has(key) || groups.has(key.replace(/^maps-/,'skill-')) || ['heroes','paths','skills','timing','arcade','daily'].includes(key);
-  }};
+
+  window.addEventListener('storage', ({ key }) => {
+    if (key && !key.startsWith(practicePrefix) && key !== resumeKey) return;
+    if (!home.hidden) {
+      quickPlay();
+      updateNote();
+    }
+    if (!heroGrid.hidden) browse.portraits();
+    if (!playlists.hidden || !skills.hidden) recommendations();
+    if (!list.hidden) {
+      const group = groupFor(location.hash.slice(1));
+      if (group) browse.list(group);
+    }
+  });
+  return {
+    show,
+    accepts: (hash: string) => {
+      const base = hash.split('/')[0];
+      return rows.has(base) || !!groupFor(base) || names.has(base) || ['daily', 'timing'].includes(base);
+    },
+  };
 }

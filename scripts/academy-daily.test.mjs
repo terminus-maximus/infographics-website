@@ -50,7 +50,7 @@ test('the daily selection embeds only the frozen original IDs and the reviewed l
   }
   assert.deepEqual(listed.sort(), originals.sort());
   assert.equal(listed.length, 22);
-  assert.ok(!listed.includes('toth-finale'));
+  assert.ok(!listed.includes('single-file'));
 });
 
 test('v1 rollout anchors stay stable through reordering, browser refreshes and subsequent editions', () => {
@@ -216,7 +216,7 @@ test('broken state, an invalid day, a stale tab, and a forged finish cannot infl
   const key = fresh.keys[0];
   const right = answer(key, true);
   for (const action of [
-    { ...right, key: 'toth-finale' }, { ...right, mirrored: true }, { ...right, choice: 3 },
+    { ...right, key: 'single-file' }, { ...right, mirrored: true }, { ...right, choice: 3 },
     { ...right, action: 'retry' }, { ...right, action: 'reveal' }, { ...right, action: 'next' },
     { ...right, state: null }, { ...right, correct: 'true' },
   ]) assert.deepEqual(d.record(day, action), fresh);

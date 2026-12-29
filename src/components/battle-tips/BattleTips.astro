@@ -12,10 +12,16 @@ interface Props {
 ---
 <BoardShell {...Astro.props}>
   <slot name="portrait" slot="portrait" />
+  <slot name="continue" slot="continue" />
 </BoardShell>
 <script>
   import { connect } from './play';
+  import { progress } from '../skill-academy/progress';
   const boards = document.querySelectorAll<HTMLElement>('[data-battle-tips]:not([data-board-shell])');
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-continue-guide]')) {
+    const key = link.dataset.continueGuide!.split(' ').find(k => !progress.current(k).state?.solved);
+    if (key) link.hash = link.hash.split('/')[0] + '/' + key;
+  }
   boards.forEach(connect);
   // Use a single observer for the collection so one board exiting cannot undo another's entry.
   const practice = document.querySelector('[data-practice-area]') ?? boards[0];

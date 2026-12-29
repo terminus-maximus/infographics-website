@@ -1,7 +1,5 @@
 /* Arcade shares the board. Give the surrounding round its own colours and score strip. */
 .academy [hidden] { display:none!important }
-.academy-jumps a.arcade-entry,.academy .intro-copy p a { color:#81f0cf }
-.academy .intro-copy p a { text-decoration:underline; text-underline-offset:.16em }
 .arcade-marquee,.round-bar {
   --mint:#91ffdb; --orchid:#e1bcff; --arcade-text:#d4e6ef;
   color:#fff; background:#111e28; border:1px solid #3a756e; border-radius:16px;
@@ -66,8 +64,6 @@
   .round-bar .score-row { font-size:.78rem }
   .round-bar .score-slots { gap:4px }
   .round-bar .score-slots span { width:22px; font-size:.75rem }
-  .academy-jumps a { font-size:clamp(.76rem,3.5vw,.9rem) }
-  .my-progress { width:100%; margin:0 0 8px }
   [data-round-result] textarea { min-height:11.25em }
 }
 
@@ -78,4 +74,35 @@
   .academy [data-round-result] .arcade-reset { max-width:calc(100% - 56px) }
   .academy [data-round-result] [data-back-arcade] { margin-right:56px }
   .academy [data-round-result] .round-panel { padding-bottom:52px }
+}
+
+.daily-next {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.daily-next a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  font-size: .92rem;
+  font-weight: 640;
+  line-height: 1.3;
+  text-align: center;
+  background: #ffd778;
+  color: #231b0d;
+  border: 1px solid #ffd778;
+}
+.daily-next a + a {
+  color: #eed3ff;
+  background: #2c1d37;
+  border-color: #ae8cc6;
+}
+.daily-next a:hover { border-color: #fff; text-decoration: underline; text-underline-offset: 3px }
+@media (max-width: 600px) {
+  .daily-next a { flex: 1 1 110px; padding: 9px; font-size: .84rem }
 }

@@ -1098,12 +1098,6 @@
   --surface: #7e362e;
   --border: max(2px, .6cqw);
 }
-.bt[data-map='toth-finale'] .bt-hex[data-choice]:not([data-occupied]) .bt-tag {
-  top: 13%;
-}
-.bt[data-map='toth-finale'] .bt-hex:has(.bt-survivor) .bt-tag {
-  top: 16%;
-}
 .bt .bt-choices[data-compact='true'] .bt-option[aria-pressed='true'] .bt-outcome {
   display: block;
   font-size: .75rem;
@@ -1149,4 +1143,41 @@
       font-size: .8rem;
     }
   }
+}
+
+/* Machines fill two neighbours of the tapped hex. Their direction is visible
+   only after a choice, so the original three taps are always unambiguous. */
+.bt .bt-grid[data-deployment] {
+  --hex: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+.bt .bt-grid[data-deployment] .bt-piece {
+  width: 74%;
+}
+.bt .bt-grid[data-deployment] .bt-letter {
+  width: 54%;
+  font-size: clamp(15px, 4.8cqw, 29px);
+}
+.bt .bt-grid[data-deployment] [aria-pressed='true'] .bt-letter::after {
+  content: attr(data-mark);
+  position: absolute;
+  right: -13%;
+  bottom: -8%;
+  display: grid;
+  place-items: center;
+  width: 50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #0a1721;
+  color: var(--verdict);
+  font-size: .64em;
+  box-shadow: 0 0 0 1px var(--verdict);
+}
+.bt .bt-grid[data-deployment] .bt-tag {
+  top: auto;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #e1f3ff;
+  font-size: clamp(13px, 4cqw, 22px);
+  letter-spacing: 0;
 }

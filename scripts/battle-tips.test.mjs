@@ -21,12 +21,13 @@ const final = (c) => c.frames.at(-1);
 const reference = JSON.parse(
   readFileSync(new URL('../src/data/heroes/reference.json', import.meta.url)),
 ).heroes;
+const machines = JSON.parse(readFileSync(new URL('../src/data/incursion/machine-reference.json',import.meta.url))).machines;
 const info = (key) => reference.find((h) => h.name === key);
 const publicFile = (path) => assert.ok(existsSync(new URL('../public' + path, import.meta.url)), path);
 
 test('Skill Academy lists each original position once, with its own link and source guide', () => {
   const maps = skills.flatMap(s => s.maps);
-  const originals = maps.filter(m => m.origin.kind !== 'hero');
+  const originals = maps.filter(m => ['campaign','beginner'].includes(m.origin.kind));
   assert.deepEqual(originals.map(m => m.lesson.key).sort(), all.map(l => l.key).sort());
   assert.equal(new Set(maps.map(m => m.lesson.key)).size, maps.length);
   assert.equal(new Set(skills.map(s => s.slug)).size, skills.length);
@@ -38,13 +39,13 @@ test('Skill Academy lists each original position once, with its own link and sou
     for (const map of skill.maps) {
       const key = map.lesson.key;
       assert.match(key, /^[a-z0-9-]+$/);
-      if (map.origin.kind !== 'hero') assert.equal(map.lesson, lesson(key), key + ' must use the original lesson object');
+      if (['campaign','beginner'].includes(map.origin.kind)) assert.equal(map.lesson, lesson(key), key + ' must use the original lesson object');
       assert.ok(map.goal && map.hero && map.portrait, key);
       publicFile(map.portrait);
       for (const term of [map.hero, map.origin.name, map.lesson.ability, skill.title]) {
         assert.ok(map.terms.includes(term), key + ' missing ' + term);
       }
-      if (map.origin.kind === 'hero') {
+      if (['hero','machine'].includes(map.origin.kind)) {
         assert.ok(map.primary.some(id => identity(id).path === map.origin.path));
         assert.equal(map.beginner, false);
         continue;
@@ -61,12 +62,22 @@ test('Skill Academy lists each original position once, with its own link and sou
 test('each face belongs to its recorded lead, even if a teammate supplies the ability', () => {
   for (const map of exercises) {
     assert.equal(map.portrait, identity(map.primary[0]).portrait, map.lesson.key);
-    assert.ok(reference.some(h => h.unit_id === map.primary[0]));
+    if(map.origin.kind==='machine'){
+      const m=machines.find(m=>m.unit_id===map.primary[0]);
+      assert.equal(m.round_portrait.src,map.portrait);
+      assert.ok(m.abilities.some(a=>a.id===map.lesson.icon && a.icon.src===map.lesson.iconSrc));
+    }else assert.ok(reference.some(h => h.unit_id === map.primary[0]));
     assert.ok(map.primary.every(id => map.hero.includes(identity(id).name)));
   }
-  assert.deepEqual(forGuide('thousTerminator').map(m => m.lesson.key), ['missiles', 'toth-shot', 'toth-finale']);
+  assert.deepEqual(forGuide('thousTerminator').map(m => m.lesson.key), ['missiles', 'toth-shot', 'hold-the-ghost']);
   assert.deepEqual(forGuide('thousInfernalMaster').slice(0,3).map(m => m.lesson.key), ['first-screamer','swap','toth-shot']);
   assert.ok(!forGuide('ultraEliminatorSgt').some(m => m.lesson.key === 'bellator-2'));
+});
+
+test('Toth can double a marked missile target and still practise the post-swap shot', () => {
+  const marked = lesson('missiles').start.tags.map(([h]) => id(h));
+  assert.ok(marked.includes(id(solution('missiles').at)));
+  assert.match(lesson('toth-shot').setup, /Maelstrom is active.*swapped.*Toth still has his normal shot/);
 });
 
 test('related puzzles stay together and each landing board has a distinct name', () => {

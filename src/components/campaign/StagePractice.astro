@@ -1,0 +1,39 @@
+---
+import type { Guide } from '../battle-tips/guides';
+import { bossPractice, stagePractice } from '../skill-academy/stages';
+type Props = { guide: Guide } & ({
+  mode: string;
+  n: number;
+  threat?: {name:string; count:number};
+  bossId?:string;
+} | { boss: string });
+const props=Astro.props;
+const game='boss' in props
+  ? bossPractice(props.guide,props.boss)
+  : stagePractice(props.guide,props.mode,props.n,props.threat,props.bossId);
+---
+{game && <a class="stage-practice" href={game.href}>
+  <span>Skill Academy</span>
+  {game.title}&nbsp;→
+</a>}
+<style>
+  a.stage-practice {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    width: fit-content;
+    min-height: 44px;
+    margin: .75rem 0;
+    padding: .35rem .8rem;
+    border-left: 2px solid #c99e48;
+    background: #dfb45b0a;
+    color: #f5d486;
+    font-size: .97rem;
+    line-height: 1.4;
+    font-weight: 620;
+    text-decoration: none;
+  }
+  a.stage-practice span { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: #c4cbd6 }
+  a.stage-practice:is(:hover,:focus-visible) { background: #dfb45b18; text-decoration: underline }
+</style>

@@ -1,5 +1,7 @@
 ---
 import StageHelp from "./StageHelp.astro";
+import StagePractice from "./StagePractice.astro";
+import StrategyPractice from "./StrategyPractice.astro";
 import CampaignBattleTips from "../battle-tips/CampaignBattleTips.astro";
 import type { CampaignMode, CampaignVideo, CharacterReference, RankReference } from "../../lib/campaigns";
 import {
@@ -78,7 +80,7 @@ const tocGroups = [
       </div>
     </article>
 
-    <article class="overview-card"><span class="section-icon" aria-hidden="true">✦</span><div><h3>Strategy &amp; Tips</h3><div class="tip-list">{overviewContent.strategyTips.map(([title, copy]) => <section class="tip-card"><h4>{title}</h4><p>{copy}</p></section>)}</div></div></article>
+    <article class="overview-card"><span class="section-icon" aria-hidden="true">✦</span><div><h3>Strategy &amp; Tips</h3><div class="tip-list">{overviewContent.strategyTips.map(([title, copy], i) => <section class="tip-card"><h4>{title}</h4><p>{copy}</p><StrategyPractice guide="saim-hann-mirror" index={i} title={title} /></section>)}</div></div></article>
   </div>
 </section>
 
@@ -108,9 +110,11 @@ const tocGroups = [
   <p class="section-intro">On Elite 38, check where Yazaghor finishes. A Gold I Abraxas clear may rely on higher abilities than yours.</p>
   <div class="disclosure-stack">
     {difficultStageGroups.map((group) => <details class="guide-disclosure" id={group.id}><summary>{group.title}</summary><div class="disclosure-content stage-grid">{group.stages.map((stage) => {
-      return <article class="stage-card" id={"strategy-"+group.modeId+"-"+stage.number}><span class="stage-number">{stage.number}</span><div><h3>{group.title} {stage.number} — {stage.title}</h3><h4>Watch for</h4><p>{stage.why}</p><h4>Strategy</h4><ul>{stage.strategy.map((item) => <li>{item}</li>)}</ul><p class="stage-takeaway">{stage.closing}</p><StageReplayPreview mode={findMode(group.modeId)} stageNumber={stage.number} videos={videos} characters={characters} ranks={ranks} /></div></article>;
+      return <article class="stage-card" id={"strategy-"+group.modeId+"-"+stage.number}><span class="stage-number">{stage.number}</span><div><h3>{group.title} {stage.number} — {stage.title}</h3><h4>Watch for</h4><p>{stage.why}</p><h4>Strategy</h4><ul>{stage.strategy.map((item) => <li>{item}</li>)}</ul><p class="stage-takeaway">{stage.closing}</p>
+                <StagePractice guide="saim-hann-mirror" mode={group.modeId} n={stage.number} /><StageReplayPreview mode={findMode(group.modeId)} stageNumber={stage.number} videos={videos} characters={characters} ranks={ranks} /></div></article>;
     })}</div></details>)}
-    <details class="guide-disclosure" id="campaign-bosses"><summary>Bosses</summary><div class="disclosure-content boss-content"><p class="boss-intro">Saim-Hann Mirror bosses appear at Normal 15, 30, 45, 60, and 75, with their Elite encounters at 8, 16, 24, 32, and 40.</p><div class="boss-grid">{bossContent.map((boss) => { const character = characters[boss.characterId]; return <article class="boss-card"><img src={character.portrait} alt={`${character.name} portrait`} width="64" height="64" loading="lazy" /><div><h3>{boss.heading}</h3><div class="appearance-list">{boss.appearances.map((appearance) => <a href={"?mode="+appearance.split(" ")[0].toLowerCase()+"&stage="+appearance.toLowerCase().replace(" ","%3A")+"#stage-help"}>{appearance}</a>)}</div><div class="copy-stack">{boss.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div></div></article>; })}</div></div></details>
+    <details class="guide-disclosure" id="campaign-bosses"><summary>Bosses</summary><div class="disclosure-content boss-content"><p class="boss-intro">Saim-Hann Mirror bosses appear at Normal 15, 30, 45, 60, and 75, with their Elite encounters at 8, 16, 24, 32, and 40.</p><div class="boss-grid">{bossContent.map((boss) => { const character = characters[boss.characterId]; return <article class="boss-card" id={'boss-'+boss.characterId}><img src={character.portrait} alt={`${character.name} portrait`} width="64" height="64" loading="lazy" /><div><h3>{boss.heading}</h3><div class="appearance-list">{boss.appearances.map((appearance) => <a href={"?mode="+appearance.split(" ")[0].toLowerCase()+"&stage="+appearance.toLowerCase().replace(" ","%3A")+"#stage-help"}>{appearance}</a>)}</div><div class="copy-stack">{boss.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div>
+                <StagePractice guide="saim-hann-mirror" boss={boss.characterId} /></div></article>; })}</div></div></details>
   </div>
 </section>
 

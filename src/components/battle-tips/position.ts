@@ -1,5 +1,4 @@
 // Axial coordinates. Positions and outcomes are built in Astro, one guide at a time.
-import type { TimeFlux } from './time-flux.ts';
 export type Hex = [number, number];
 export type Piece = [Hex, string];
 export type Tint = 'reach' | 'ring' | 'hit' | 'miss' | 'lane' | 'aura' | 'outline';
@@ -34,16 +33,20 @@ export interface Lesson {
   icon: string;
   iconSrc?: string;
   portraits?: Record<string, {name: string; src: string}>;
-  opening?: TimeFlux;
   when: string;
   question: string;
   setup: string;
   start: Position & { pieces: Piece[] };
   choices: Choice[];
-  // Only Bellator's hand-authored maps have impassable boundaries.
+  // Explicit playable boundary for the summon and deployment puzzles.
   crop?: Hex[];
+  // The units reflect, but a machine still prefers north and northeast.
+  // Its legal taps and results are solved separately for the second board.
+  deploymentReplay?: Pick<Lesson, 'start' | 'choices' | 'hint'>;
+  hint?: string;
   legend: string[];
   reading: string;
+  lettered?: boolean;
 }
 export const hex = (q: number, r: number): Hex => [q, r];
 export const id = ([q, r]: Hex) => q + ',' + r;
@@ -119,4 +122,14 @@ export function boardCells(lesson: Lesson): Hex[] {
     }
   }
   return cells;
+}
+
+/** Rotate labels with the options when replaying a lettered position. */
+export function replayLesson(lesson: Lesson): Lesson {
+  const position = lesson.deploymentReplay ?? lesson;
+  const choices = [...position.choices.slice(1), position.choices[0]];
+  const reading = lesson.lettered
+    ? choices.map((c, i) => 'ABC'[i] + '. ' + c.describe).join(' ')
+    : lesson.reading;
+  return { ...lesson, start: position.start, hint: position.hint, choices, reading };
 }

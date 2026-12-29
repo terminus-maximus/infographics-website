@@ -69,19 +69,19 @@ test('mirrors and repeats get separate attempts, only an answered distinct map c
   measure.record(action('missiles', 1, true), hero);
   measure.record(action('missiles', 1, true, { action: 'next', wasSolved: true }), hero);
   measure.record(action('missiles', 1, false, { mirrored: true }), { ...hero, variant: 'mirrored', run: 2 });
-  measure.record(action('toth-finale', 1, false), hero);
-  measure.record(action('toth-finale', 2, true), hero);
+  measure.record(action('toth-shot', 1, false), hero);
+  measure.record(action('toth-shot', 2, true), hero);
   measure.record(action('missiles', 2, true, { mirrored: true }), { ...hero, run: 2 });
   assert.deepEqual(events.filter(e => e.event === 'academy_start').map(e => [e.lesson_id, e.variant, e.run_number]),
-    [['missiles','original',1],['missiles','mirrored',2],['toth-finale','original',1]]);
+    [['missiles','original',1],['missiles','mirrored',2],['toth-shot','original',1]]);
   assert.deepEqual(events.filter(e => e.event === 'academy_next_lesson').map(e =>
-    [e.previous_lesson_id,e.lesson_id,e.distinct_lessons]), [['missiles','toth-finale',2]]);
+    [e.previous_lesson_id,e.lesson_id,e.distinct_lessons]), [['missiles','toth-shot',2]]);
 });
 
 test('resuming after refresh, including revealed and solved boards, never fabricates a new first answer', () => {
   const { measure, events } = collect(path);
   measure.record(action('missiles', 3, true, { assisted: true }), academy);
-  measure.record(action('toth-finale', 4, true, { wasSolved: true }), academy);
+  measure.record(action('toth-shot', 4, true, { wasSolved: true }), academy);
   assert.deepEqual(events.map(e => e.event), ['academy_answer','academy_solve']);
   assert.ok(events.every(e => e.first_answer === 0 && e.assisted === 1));
 });
@@ -91,7 +91,7 @@ test('shared practice progress differs from a daily run, and a new day starts a 
   const one = action('missiles', 1, true);
   measure.record(one, academy);
   measure.record(one, { ...academy, surface:'fun' });
-  measure.record(action('toth-finale'), { ...academy, surface: 'fun' });
+  measure.record(action('single-file'), { ...academy, surface: 'fun', hero: 'angrax' });
   for (const [i, key] of ['missiles', 'bellator-1', 'shock', 'bloodletter', 'doom'].entries()) {
     measure.record(action(key, 1, i > 0), { ...daily, position: i + 1 });
     if (i === 0) measure.record(action(key, 2, true), daily);
@@ -109,7 +109,7 @@ test('shared practice progress differs from a daily run, and a new day starts a 
   assert.deepEqual(scored.map(e => e.map_number), [1,2,3,4,5]);
   assert.deepEqual(events.filter(e => 'round_score' in e).map(e => [e.event,e.round_score,e.challenge_day]),
     [['academy_round_complete',4,today],['academy_result_copy',4,today]]);
-  assert.ok(events.some(e => e.surface === 'fun' && e.lesson_id === 'toth-finale'));
+  assert.ok(events.some(e => e.surface === 'fun' && e.lesson_id === 'single-file'));
   assert.ok(events.every(e => !('choice' in e) && !('state' in e) && !('text' in e)));
 });
 
@@ -266,4 +266,14 @@ test('missing, blocked or replaced site tags cannot block the player or replay s
     m.stats('toth');
     m.record(action('missiles'), hero);
   });
+});
+
+test('machine placement attempts stay separate from hero results', () => {
+  const { events, measure } = collect(path);
+  const context = { surface: 'academy', hero: 'zkar', machine: true };
+  measure.record(action('zkar-deploy-abraxas', 1, true), context);
+  assert.deepEqual(events.map(e => e.event), ['academy_start', 'academy_answer', 'academy_solve']);
+  assert.ok(events.every(e => e.machine_slug === 'zkar' && !('hero_slug' in e)));
+  measure.record(action('zkar-deploy-tigurius'), {...context, surface:'daily', day:today, position:1});
+  assert.equal(events.length, 3);
 });

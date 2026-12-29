@@ -2,6 +2,7 @@
 import type { CharacterReference, RankReference } from "../../lib/campaigns";
 import type { HeroGuide } from "../../data/campaigns/indomitusGuideContent";
 import type { EquipmentRecommendation } from "../../data/campaigns/equipmentRecommendations";
+import { skillAcademy } from "../../data/skillAcademy";
 import { heroById, heroHref } from "../../lib/heroes.mjs";
 import EquipmentBadge from "./EquipmentBadge.astro";
 
@@ -21,7 +22,7 @@ const abilityIcon = (ability: "Active" | "Passive") =>
   `/images/abilities/${guide.abilityTargets?.iconName}-${ability}.webp`;
 ---
 
-<article class:list={["hero-guide-card", { featured: guide.featured }]}>
+<article id={'practice-'+profile.slug} class:list={["hero-guide-card", { featured: guide.featured }]}>
   <header>
     <img src={character.portrait} alt={`${character.name} portrait`} width="72" height="72" loading="lazy" />
     <div>
@@ -93,7 +94,7 @@ const abilityIcon = (ability: "Active" | "Passive") =>
   </div>
 
   <div class="hero-profile-row">
-    <p>Explore stats, abilities, traits and ratings across game modes.</p>
+    <a href={skillAcademy.href+'#hero-'+profile.slug}>Practise with {profile.name} →</a>
     <a href={heroHref(profile)} data-hero-guide-link>
       <span>{guide.heroName || guide.heading} Hero Guide</span>
       <span aria-hidden="true">→</span>

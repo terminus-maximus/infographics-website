@@ -1,5 +1,7 @@
+import {courses} from './courses.ts';
 export interface Path {
   slug: string;
+  section?:string; source?:string; track?:string;
   title: string;
   intro: string;
   keys: string[];
@@ -12,8 +14,8 @@ export const paths: Path[] = [
     intro: 'Find room to land, earn another attack and turn one kill into a new ally.',
     keys:['bellator-1','bellator-2','bellator-3','shock','strategy','horror','bloodletter','waaagh','first-screamer'] },
   { slug: 'thousand-sons', title: 'Advanced Thousand Sons Combos',
-    intro: 'Start the chain, swap Abraxas out of a crowd and pick Toth’s final target.',
-    keys:['first-screamer','swap','toth-shot','missiles','toth-finale'] },
+    intro: 'Start the chain, swap Abraxas out of a crowd and set up a second missile with Psychic damage.',
+    keys:['first-screamer','swap','toth-shot','missiles','cannon-after-cast'] },
   { slug:'overwatch',title:'Crossing Overwatch',
     intro:'Hold a lane, draw out the first shot and get a fragile unit across safely.',
     keys:['overwatch','nightshroud','revas-break-overwatch','sy-gex-leave-overwatch','mataneo-slip-past-overwatch'] },
@@ -23,4 +25,5 @@ export const paths: Path[] = [
   { slug:'guild-war',title:'Guild War Counterplay',
     intro:'Spot a dangerous reaction, handle a delayed strike and stop a defender from coming back. Each board isolates one decision before terrain and building bonuses.',
     keys:['jaeger-avoid-the-intercept','ulf-before-the-active','revas-break-overwatch','shosyl-cancel-the-launch','deny-time-flux'] },
+  ...courses,
 ];

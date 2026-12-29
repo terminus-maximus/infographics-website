@@ -1,0 +1,20 @@
+---
+import { courses } from './courses';
+import { collectionSize } from './catalog';
+import { skillAcademy } from '../../data/skillAcademy';
+interface Props { slug: string }
+const path = courses.find(p => p.slug === Astro.props.slug);
+const count = path && collectionSize(path);
+---
+{path && <a class="academy-course" href={skillAcademy.href+'#path-'+path.slug}>
+  <span><small>Skill Academy · {count === path.keys.length ? count + ' games' : path.keys.length + '-game path · ' + count + ' available'}</small><strong>Practise {path.title}</strong>
+  <span>{path.intro}</span></span><b aria-hidden="true">→</b>
+</a>}
+<style>
+  a.academy-course { display:flex; justify-content:space-between; align-items:center; gap:16px; margin:16px 0; padding:14px 18px; background:linear-gradient(105deg,#17282e,#10161c); border:1px solid #385562; border-radius:12px; text-decoration:none; color:#f7f6f1; font-size:.95rem; text-align:left; line-height:1.45 }
+  .academy-course strong,.academy-course small { display:block }
+  .academy-course strong { font-size:1.12rem; margin:2px 0 }
+  .academy-course small { font-weight:650; color:#9eddeb; letter-spacing:.06em; text-transform:uppercase; font-size:.72rem }
+  .academy-course b { color:#ffdc8e; font-size:1.45rem }
+  a.academy-course:hover,a.academy-course:focus-visible { border-color:#ffdc8e }
+</style>
