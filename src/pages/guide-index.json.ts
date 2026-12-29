@@ -1,3 +1,6 @@
+import { teamNames, teamHref } from '../lib/raidTeams';
+import { raidMetaHref } from '../data/raidMetaGraphics';
+import { tactics } from '../data/raidTeamTactics';
 import { currentGuildRaidSeasonNumber } from '../data/guildRaid';
 import { bossSearchEntries, currentBossGuide } from '../lib/guideDestinations';
 import type { GuideEntry } from '../lib/guideSearch';
@@ -33,6 +36,8 @@ export function GET() {
   names.set('/news/spoils-of-grotmas/', ['Spoils of Grotmas', 'Stikkbombs Gobbo’s Sack T’au Aeldari shop Krates relics Squig Smash Da Red Gobbo']);
   names.set('/heroes/', ['Hero Guides', 'ratings rankings directory']);
   names.set('/guild-raid/', ['Guild Raid', 'bosses teams']);
+  names.set(raidMetaHref, ['Raid Meta', 'Overall Raid Meta Guild Raid teams core flex boss coverage viable average damage Custodes']);
+  for (const team of teamNames) names.set(teamHref(team), [team + ' Raid Team', 'Guild Raid best flex heroes build order rankings ' + tactics[team].search]);
   names.set('/lre/', ['LRE · Legendary Release Events', 'legendary events']);
   for (const event of lreEvents) {
     const name = event.slug === 'farsight' ? 'Philosophies of War' : '';

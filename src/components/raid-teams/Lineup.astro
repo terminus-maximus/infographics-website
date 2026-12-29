@@ -1,0 +1,77 @@
+---
+import Unit from './Unit.astro';
+import Runs from './Runs.astro';
+import { bossLabel, bossSlug, mapKey, mapNumber, viableRule } from '../../lib/raidTeams';
+import type { GuideRow } from '../../lib/raidTeams';
+import { compact, damage, hero, lineupName, libraryLink, showPercent } from '../../lib/raidGuideData';
+import { getReplayIconPath } from '../../lib/replayLibrary';
+interface Props { row: GuideRow }
+const { row } = Astro.props;
+const c = row.comparison;
+const title = bossLabel(row.boss);
+const role = row.role === 'ALTERNATE' ? 'Alternate' : row.role === 'VIABLE' ? 'Viable' : 'META';
+const mid = row.runs[Math.floor((row.runs.length - 1) / 2)];
+const sourceNote = (s: { label: string; n: number; names: number; median: number }) =>
+  s.label + ' · ' + s.n + (s.n === 1 ? ' run' : ' runs') + ' · ' + s.names + (s.names === 1 ? ' name' : ' names') + ' · ' + compact(s.median) + ' median';
+const example = 'Watch ' + mid.tier + (/_\d+$/.test(mapKey(mid.map)) ? '/' + mapNumber(mid.map) : '') + ' ↗';
+const mixed = c && c.candidate.sources.length > 1;
+const concentrated = c?.candidate.sources.find(s => s.names === 1 && s.n > 1);
+const smaller = c && c.candidate.n === 3;
+const heading = row.anchor + '-name';
+---
+<article class:list={['rt-lineup', { 'rt-scoped': !!c }]} id={row.anchor} data-role={row.role} aria-labelledby={heading} tabindex="-1">
+  <div class="rt-line">
+    <div class="rt-boss">
+      <img src={getReplayIconPath('bosses', row.boss)} alt="" width="52" height="52" loading="lazy"/>
+      <div>
+        <span class="rt-role">{role}{row.historical ? ' · ' + row.days + ' days' : ''}</span>
+        <h3 id={heading}><a href={'/guild-raid/boss-meta/#' + bossSlug(row.boss)}>{title}</a></h3>
+        {c && <strong>{c.tier} · map {mapNumber(c.map)} only</strong>}
+      </div>
+    </div>
+    <div class="rt-flex">
+      <span class="rt-mobile-label">{row.absent.length ? 'Full five' : 'Flex heroes'}</span>
+      {(row.absent.length ? row.heroes : row.flex).map(token => <Unit token={token} />)}
+    </div>
+    <div class="rt-machine">
+      <span class="rt-mobile-label">Machine of War</span>
+      <Unit token={row.machine} mow />
+    </div>
+    <div class="rt-fit">
+      <span>{row.runs.length} {row.runs.length === 1 ? 'run' : 'runs'}</span>
+      <a href={mid.videoUrl} target="_blank" rel="noopener noreferrer" class="rt-example">{example}</a>
+    </div>
+  </div>
+  {c && row.benchmark && (
+    <div class="rt-comparison">
+      <div class="rt-proof">
+        <img src={getReplayIconPath('maps', c.map)} width="100" height="72" alt={title + ' map ' + mapNumber(c.map)} loading="lazy" />
+        <div><span>Viable median</span><b>{damage(c.candidate.median)}</b>{c.candidate.n} runs · {c.candidate.names} names</div>
+        <div><span>META median</span><b>{damage(c.meta.median)}</b>{c.meta.n} runs · {c.meta.names} names</div>
+        <div><span>All lineups</span><b>{damage(c.field.median)}</b>{c.field.n} runs · median</div>
+        <div class="rt-rate"><span>Against the higher median</span><b>{showPercent(c.percent)}</b><a href="#viable-rule">{viableRule.percent}% to qualify</a></div>
+      </div>
+      <p><strong>Viable</strong> · {lineupName(row.heroes, row.machine)}</p>
+      <p><strong>META</strong> · {lineupName(row.benchmark.heroes, row.benchmark.mow)}</p>
+      <div class="rt-check">
+        {concentrated ? <p><strong>Results vary.</strong> One {concentrated.label} {concentrated.label === 'Raidman' ? 'player' : 'uploader'} accounts for all {concentrated.n} runs on that source. Check the setup before you copy it.</p>
+          : !mixed ? <p><strong>{c.candidate.sources[0].label} only.</strong> {smaller ? 'This lineup just meets the three-run minimum. One more result could move the median.' : 'The evidence for this lineup comes from a single source.'}</p>
+          : c.field.median > c.meta.median ? <p>The field sets the higher benchmark on this map. Compare the two sources before judging the swap.</p>
+          : <p>Check how the damage varies by source before you copy the setup.</p>}
+        <ul>{c.candidate.sources.map(s => <li>{sourceNote(s)}</li>)}</ul>
+        <details><summary>Compare the META sources</summary><ul>{c.meta.sources.map(s => <li>{sourceNote(s)}</li>)}</ul></details>
+      </div>
+    </div>
+  )}
+  <details class="rt-records">
+    <summary>{c ? 'Compare ' + c.candidate.n + ' Viable and ' + c.meta.n + ' META replays' : 'Full lineup · ' + row.runs.length + ' recordings across maps'}</summary>
+    <div>
+      {!c && <p>{lineupName(row.heroes, row.machine)} · {row.days} days</p>}
+      {row.absent.length > 0 && <p>This variation leaves out {row.absent.map(t => hero(t).name).join(' and ')}.</p>}
+      <Runs runs={row.runs} title={role + ' · ' + row.team} />
+      {c && row.benchmark && <Runs runs={c.metaRuns} title={'META · ' + row.benchmark.archetype} />}
+      <a class="rt-library" href={libraryLink(row)}>Browse these five in the Replay Library →</a>
+      <span>The library can include other machines and additional recordings.</span>
+    </div>
+  </details>
+</article>

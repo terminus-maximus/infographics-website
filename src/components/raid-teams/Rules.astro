@@ -1,0 +1,20 @@
+---
+import { viableRule } from '../../lib/raidTeams';
+import { days } from '../../lib/raidGuideData';
+---
+<section class="rt-rules" id="viable-rule" aria-labelledby="viable-title">
+  <h3 id="viable-title">What counts as Viable?</h3>
+  <p><strong>Viable</strong> means a specific five and Machine of War can compete on the listed boss, tier and map.
+    Use the same {days} days of L4–M3 replays as Boss Meta. Compare that lineup with the boss’s META team on that exact fight.
+    Each needs at least {viableRule.runs} recordings and {viableRule.credits} credited names.</p>
+  <p>Take the higher of two medians, the META team’s damage and the damage across all lineups on the fight.
+    The other lineup needs at least <strong>{viableRule.percent}%</strong> of that number. Each recording counts once in its group.
+    A different machine counts as a different lineup. We show a source split when results vary.</p>
+  <p>A YouTube credit identifies the uploader. Raidman credits the player. Names can repeat across sources and the same battle can appear twice.
+    A low sample or a missing badge leaves room for more evidence. Gear, positioning and boss movement can change your result.</p>
+</section>
+<style>
+  .rt-rules { border-left: 3px solid #73d9b6; padding: .45rem 1.2rem; margin: 1.4rem 0; line-height: 1.58; max-width: 88ch; }
+  .rt-rules h3 { color: #93e6c3; margin-bottom: .4rem; font-size: 1.1rem; }
+  .rt-rules p + p { margin-top: .65rem; }
+</style>

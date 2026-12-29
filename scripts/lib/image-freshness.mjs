@@ -29,6 +29,9 @@ export async function snapshotFamily(root, id) {
     [`/images/thumbnails/${id}-thumb.png`, 'thumbnail'],
     [`/images/thumbnails/${id}-thumb.preview.webp`, 'optimized-thumbnail'],
   ].map(async ([src, role]) => ({...await imageRecord(root,src), role, policy:'linked'})));
+  if (id.startsWith('raid-meta-')) {
+    derivatives.push({ ...await imageRecord(root, `/images/web/${id}-1600.webp`), role: 'large-display', policy: 'linked' });
+  }
   if (['guild-raid-s117', 'guild-raid-s118', 'farsight-lre'].includes(id)) {
     derivatives.push(
       { ...await imageRecord(root, `/images/web/${id}-1600.webp`), role: 'large-display', policy: 'linked' },

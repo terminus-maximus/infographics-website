@@ -2,6 +2,7 @@
 import GuideOpening from "../../components/art/GuideOpening.astro";
 import { raidArt } from "../../lib/raidArt";
 import { guildRaidCrumb } from "../../lib/coverBreadcrumbs";
+import { raidMetaHref } from "../../data/raidMetaGraphics";
 import { imageDimensions } from "../../lib/imageMetadata";
 import "../../styles/field-guides.css";
 import "../../styles/boss-meta.css";
@@ -11,6 +12,7 @@ import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import InfographicUpdated from "../../components/InfographicUpdated.astro";
 import Footer from "../../components/Footer.astro";
+import Rules from "../../components/raid-teams/Rules.astro";
 import BossMetaScoringFlow from "../../components/replay-library/BossMetaScoringFlow.astro";
 import BossMetaResults from "../../components/replay-library/BossMetaResults.astro";
 import RecommendationSections from "../../components/RecommendationSections.astro";
@@ -18,7 +20,7 @@ import policy from "../../data/boss-meta-policy.json";
 
 const title = "Guild Raid Boss Meta Guide";
 const description =
-  "Meta and alternate Guild Raid boss teams, built from researched replay data and creator examples.";
+  "Compare META and Alternate Guild Raid teams, find Viable lineups for specific tiers and maps, and check their replays.";
 const imageSrc = "/images/boss-meta.png";
 const webImageSrc = "/images/web/boss-meta.webp";
 const size = await imageDimensions(webImageSrc);
@@ -28,9 +30,10 @@ const size = await imageDimensions(webImageSrc);
   <Header />
   <main class="tm-guide tm-meta">
     <GuideOpening title="Boss Meta Guide" prefix="Tacticus" kicker={guildRaidCrumb} {...raidArt("Cawl")}
-      summary="Compare both teams, then find a replay on your map.">
+      summary="Pick a boss, compare teams and check for Viable options on your map.">
       <a slot="buttons" class="tm-button tm-primary" href="#boss-jump-nav"
         data-ga4-nav-location="boss_meta_shortcut" data-ga4-nav-section="boss_chooser">Boss teams <Arrow /></a>
+      <a slot="buttons" class="tm-button" href={raidMetaHref}>Raid Meta <Arrow /></a>
       <a slot="buttons" class="tm-button" href={imageSrc} target="_blank" rel="noopener noreferrer"
         data-tm-view data-ga4-infographic-open data-ga4-infographic-title={title}
         data-ga4-link-source="cover"><Arrow zoom />Infographic</a>
@@ -130,6 +133,7 @@ const size = await imageDimensions(webImageSrc);
             </p>
           </div>
         </details>
+        <Rules />
         <a class="boss-return" href="#boss-jump-nav">↑ Back to bosses</a>
       </section>
       <RecommendationSections />

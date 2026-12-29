@@ -7,6 +7,7 @@
     <button type="button" data-close>Close ×</button>
   </div>
   <div class="tm-frame" tabindex="0"><img alt="" /></div>
+  <div class="tm-pan-hint" hidden>← Swipe across to compare →</div>
 </dialog>
 <script>
   const viewer = document.querySelector<HTMLDialogElement>('[data-tm-zoom]');
@@ -14,10 +15,20 @@
     const image = viewer.querySelector('img')!;
     const frame = viewer.querySelector('.tm-frame')!;
     const size = viewer.querySelector<HTMLButtonElement>('[data-size]')!;
+    const hint = viewer.querySelector<HTMLElement>('.tm-pan-hint')!;
+    const phone = matchMedia('(max-width: 600px) and (orientation: portrait)');
+    let tableStart: number | undefined;
+    const positionTable = () => {
+      const start = frame.classList.contains('tm-across') ? tableStart : 0;
+      frame.scrollTo({ left: image.clientWidth * (start ?? 0), top: 0, behavior: 'instant' });
+    };
     const setZoom = (on:boolean) => {
+      const across = tableStart !== undefined && phone.matches;
       image.classList.toggle('tm-big',on);
-      size.textContent = on ? 'Fit to screen' : 'Full size';
-      frame.scrollTo(0,0);
+      frame.classList.toggle('tm-across',on && across);
+      hint.hidden = !(on && across);
+      size.textContent = on ? 'Fit to screen' : across ? 'Read across' : 'Full size';
+      positionTable();
     };
     document.addEventListener('click', event => {
       const a = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[data-tm-view]') : null;
@@ -26,12 +37,35 @@
       viewer.querySelector<HTMLAnchorElement>('[data-original]')!.href = a.href;
       image.alt = (a.dataset.ga4InfographicTitle || 'Guide') + ' infographic';
       image.src = a.href;
+      const start = a.closest<HTMLElement>('[data-tm-landscape]')?.dataset.tmLandscape;
+      tableStart = start === undefined ? undefined : Number(start);
+      viewer.classList.toggle('tm-landscape',tableStart !== undefined);
       viewer.showModal();
-      setZoom(false);
+      setZoom(tableStart !== undefined && phone.matches);
+    });
+    image.addEventListener('load',() => {
+      if (frame.classList.contains('tm-across')) positionTable();
+    });
+    phone.addEventListener('change',() => {
+      if (viewer.open && tableStart !== undefined) setZoom(phone.matches);
     });
     size.onclick = () => setZoom(!image.classList.contains('tm-big'));
     viewer.querySelector<HTMLButtonElement>('[data-close]')!.onclick = () => viewer.close();
     viewer.addEventListener('click',e => { if(e.target === viewer) viewer.close(); });
-    viewer.addEventListener('close',() => image.removeAttribute('src'));
+    viewer.addEventListener('close',() => {
+      if (!viewer.open) image.removeAttribute('src');
+    });
   }
 </script>
+
+<style>
+  .tm-viewer.tm-landscape img:not(.tm-big) {
+    max-height: min(76dvh, calc(91dvh - 74px));
+    object-fit: contain;
+  }
+  /* Opted-in 16:9 tables open three to four phone widths across. */
+  .tm-viewer:has(.tm-across) { max-height: calc(100dvh - 16px); }
+  .tm-frame.tm-across { max-height: min(84dvh, calc(100dvh - 112px)); }
+  .tm-frame.tm-across img.tm-big { width: clamp(min(300%, 1180px), 131dvh, min(390%, 1600px)); }
+  .tm-pan-hint { padding-top: 6px; text-align: center; color: var(--tm-copy); font-size: .82rem; }
+</style>

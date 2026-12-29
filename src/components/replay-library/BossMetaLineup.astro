@@ -52,5 +52,6 @@ const historicalNotice = summary.historical_fallback && !["Hive Tyrant", "Tervig
     {!summary.historical_fallback && summary.replay_count < 5 && (
       <p class="limited-evidence">Limited evidence</p>
     )}
+    <slot />
   </div>
 </section>

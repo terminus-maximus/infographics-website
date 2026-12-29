@@ -1,0 +1,116 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../Header.astro';
+import Footer from '../Footer.astro';
+import GuideOpening from '../art/GuideOpening.astro';
+import Arrow from '../art/Arrow.astro';
+import FlexRanking from './FlexRanking.astro';
+import RaidInfographic from './RaidInfographic.astro';
+import Lineup from './Lineup.astro';
+import Roster from './Roster.astro';
+import Rules from './Rules.astro';
+import { tactics } from '../../data/raidTeamTactics';
+import { guildRaidCrumb } from '../../lib/coverBreadcrumbs';
+import { raidMetaGraphic, raidMetaHref } from '../../data/raidMetaGraphics';
+import { hero, flexPicks, raidRows, guideCount, teamSummary } from '../../lib/raidGuideData';
+import { teamCores, teamHref, bossLabel } from '../../lib/raidTeams';
+import type { TeamName } from '../../lib/raidTeams';
+import '../../styles/raid-teams.css';
+
+interface Props { team: TeamName }
+const { team } = Astro.props;
+const core = teamCores[team];
+const copy = tactics[team];
+const primary = hero(team === 'Battlesuits' ? 'Revas' : core[0]);
+const graphic = raidMetaGraphic(team);
+const guide = guideCount(team);
+const rows = raidRows.filter(r => r.team === team);
+const general = rows.filter(r => !r.historical && !r.comparison);
+const scoped = rows.filter(r => r.comparison);
+const history = rows.filter(r => r.historical);
+const title = graphic.title;
+const picks = flexPicks(team);
+const [first, next, third] = picks.map(pick => hero(pick.token).name);
+const lead = first ? first + ' is the best ' + team + ' flex.' +
+  (next ? ' Build ' + next + ' second' + (third ? ' and ' + third + ' third.' : '.') : '') : copy.focus + '.';
+const description = 'Build your Tacticus ' + team + ' team with ' + core.map(h => hero(h).name).join(', ') + '. Compare flex heroes, machines, boss matchups and replays.';
+const second = teamSummary.filter(s => s.team !== team).map(s => ({
+  ...s, added: [...s.general].filter(b => !guide.general.has(b)).map(bossLabel)
+}));
+const showArchive = team === 'Laviscus' && !rows.some(r => r.boss === 'Avatar' && r.heroes.includes('Tarvakh') && !r.historical);
+---
+<Layout title={title + ' Guide | Terminus Maximus'} description={description} image={graphic.preview}>
+  <Header />
+  <main class="tm-guide tm-raid-teams" data-tm-landscape={graphic.tableStart}>
+    <GuideOpening title={title} hero={primary.id} prefix="Tacticus" kicker={[guildRaidCrumb, {label:'Raid Meta',href:raidMetaHref}]}
+      artwork={graphic.image} artworkTitle={graphic.title}
+      summary={lead} cta="Flex rankings" target="#flex">
+      <a slot="buttons" class="tm-button" href="#lineups">Boss lineups <Arrow /></a>
+    </GuideOpening>
+    <div class="tm-wrap tm-manual rt-body">
+      <FlexRanking team={team} picks={picks} rows={general} />
+      <RaidInfographic graphic={graphic} />
+
+      <section id="lineups" class="rt-block" aria-labelledby="rt-grid-title">
+        <div class="rt-section-title">
+          <h2 id="rt-grid-title">Boss lineups</h2>
+          <a href="/guild-raid/boss-meta/#methodology">How Boss Meta ranks teams →</a>
+        </div>
+        <p class="rt-intro">These picks update with new replays. META leads the overall score. Alternate is the top pick from a different type of team. Open a boss to compare both.</p>
+        <div>
+          <div class="rt-headings" aria-hidden="true"><span>Boss &amp; role</span><span>Flex heroes</span><span>Machine of War</span><span>Replays</span></div>
+          {general.map(row => <Lineup row={row} />)}
+        </div>
+        {scoped.length > 0 && (
+          <section id="viable" class="rt-block" aria-labelledby="rt-viable-title">
+            <div class="rt-section-title"><h2 id="rt-viable-title">Viable by map</h2><a href="#viable-rule">How to qualify ↓</a></div>
+            <p class="rt-intro">Check the tier and map before you use a swap. Each row compares the same fight with the boss’s overall META pick.</p>
+            {scoped.map(row => <Lineup row={row} />)}
+          </section>
+        )}
+      </section>
+      {showArchive && (
+        <aside class="rt-archive">
+          <h3>What about Tarvakh on Avatar?</h3>
+          <p>Mawg hit 1.99M with Tarvakh, Boss Gulgortz and Biovore on L5, map 05. That July 3, 2026 run shows what’s possible.
+            The two other summer recordings were L2. We need more recent L5 runs on that map before recommending the swap.</p>
+          <a href="https://www.youtube.com/watch?v=ks4lOM5-s3E" target="_blank" rel="noopener noreferrer">Watch the older L5 run ↗</a>
+        </aside>
+      )}
+      {history.length > 0 && (
+        <details class="rt-history">
+          <summary>Older Boss Meta picks · {history[0].days} days · {history.length} bosses</summary>
+          <p>These picks use a wider window. They stay out of the roster and build suggestions.</p>
+          {history.map(row => <Lineup row={row} />)}
+        </details>
+      )}
+      <section id="strategy" class="rt-block" aria-labelledby="rt-learn-title">
+        <h2 id="rt-learn-title">How to play {team}</h2>
+        <p class="rt-intro">{copy.focus}.</p>
+        <div class="rt-lessons">
+          {copy.lessons.map((lesson, i) => (
+            <article>
+              <span aria-hidden="true">{'0' + (i+1)}</span>
+              <h3>{lesson.title}</h3>
+              <p>{lesson.text}</p>
+              <a href={'https://www.youtube.com/watch?v=' + lesson.video} target="_blank" rel="noopener noreferrer">{lesson.link} ↗</a>
+            </article>
+          ))}
+        </div>
+      </section>
+      <Roster team={team} rows={rows} />
+
+      <section class="rt-block" aria-labelledby="rt-compare-title">
+        <h2 id="rt-compare-title">What would a second team add?</h2>
+        <p class="rt-intro">If you can field every current {team} META and Alternate lineup, these are the other bosses each complete team adds.
+          Map-specific options stay separate.</p>
+        <div class="rt-second">
+          {second.map(s => <a href={teamHref(s.team)}><strong>{s.team} →</strong><span>{s.added.length ? s.added.join(' · ') : 'No additional bosses'}</span></a>)}
+        </div>
+      </section>
+      <Rules />
+      <nav class="rt-bottom" aria-label="Guide shortcuts"><a href="#flex">↑ Flex rankings</a><a href="#lineups">↑ Boss lineups</a><a href={raidMetaHref}>Compare all four teams →</a></nav>
+    </div>
+  </main>
+  <Footer />
+</Layout>

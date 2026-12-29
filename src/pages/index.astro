@@ -99,13 +99,14 @@ const previews = new Map(await Promise.all(discoveryGraphics.map(async g =>
 )));
 
 // Match the selected grid width. Keep the approved thumbnail as the high-density source.
-function previewProps(src: string, count: number, news = false) {
+function previewProps(src: string, count: number, news = false, directory = '') {
   const props = previews.get(src);
   if (!props?.srcset) return {};
   // News pairs keep the preview above the story. Directory pairs put it beside the text.
   const desktop = news && (count === 2 || count === 4) ? "min(44vw, 550px)"
     : count === 1 ? "min(31vw, 370px)" : count === 2 ? "min(19vw, 240px)"
-    : count === 4 ? "min(21vw, 265px)" : "min(29vw, 360px)";
+    : count === 4 ? "min(21vw, 265px)"
+    : directory === 'guild_raid' && count === 5 ? "min(17vw, 196px)" : "min(29vw, 360px)";
   // For small phones, keep the 288px preview through 3x density instead of
   // fetching every 600px original. Enlarged cards still link to the full guide.
   const sizes = "(max-width: 480px) min(31vw, 96px), (max-width: 650px) 31vw, (max-width: 960px) " +
@@ -187,7 +188,7 @@ function previewProps(src: string, count: number, news = false) {
             {cards.map(graphic => (
               <a class="card" href={graphic.href}>
                 <div class="card-image-wrap">
-                  <img src={graphic.thumbnail} {...previewProps(graphic.thumbnail, cards.length)}
+                  <img src={graphic.thumbnail} {...previewProps(graphic.thumbnail, cards.length, false, key)}
                     alt="" width="600" height="337" loading="lazy" />
                 </div>
                 <div class="card-copy">
@@ -510,7 +511,18 @@ function previewProps(src: string, count: number, news = false) {
     .news-grid[data-count="1"] h3 { font-size: clamp(1.5rem, 2.45vw, 2.2rem); }
     .news-grid[data-count="1"] p { grid-column: 2; max-width: 60ch; font-size: 1rem; }
   }
+  @container reading (41rem <= width < 60rem) {
+    [data-home-directory="guild_raid"] .card-grid[data-count="5"] .card:last-child {
+      grid-column: 1 / -1;
+      grid-template-columns: 32% minmax(0, 1fr);
+      align-items: center;
+    }
+  }
   @container reading (width >= 60rem) {
+    [data-home-directory="guild_raid"] .card-grid[data-count="5"] {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    [data-home-directory="guild_raid"] .card-grid[data-count="5"] .card { padding: .75rem; }
     .card-grid[data-count="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .card-grid:is([data-count="1"], [data-count="2"]) .card {
       grid-template-columns: 40% minmax(0, 1fr);

@@ -1,0 +1,11 @@
+---
+import { hero, machine } from '../../lib/raidGuideData';
+import { getReplayIconPath } from '../../lib/replayLibrary';
+interface Props { token: string; mow?: boolean; portrait?: boolean }
+const { token, mow = false, portrait = false } = Astro.props;
+const unit = mow ? machine(token) : hero(token);
+---
+<a class:list={['rt-unit', { 'rt-portrait': portrait }]} href={unit.href}>
+  <img src={getReplayIconPath(mow ? 'mow' : 'heroes', token)} alt="" width={portrait ? 68 : 40} height={portrait ? 68 : 40} loading={portrait ? 'eager' : 'lazy'} />
+  <span>{unit.name}</span>
+</a>

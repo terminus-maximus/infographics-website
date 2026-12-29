@@ -3,6 +3,9 @@ import { bossDestination } from "../../lib/guideDestinations";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import Arrow from "../art/Arrow.astro";
+import BossOptions from "../raid-teams/BossOptions.astro";
+import { raidMetaHref } from "../../data/raidMetaGraphics";
+import { raidRows } from "../../lib/raidGuideData";
 import BossMetaLineup from "./BossMetaLineup.astro";
 import BossMetaExamples from "./BossMetaExamples.astro";
 import { formatInfographicDate } from "../../lib/infographicDates";
@@ -138,6 +141,7 @@ const bosses = bossOrder.map((boss) => {
   <div class="results-intro">
     <h2 id="teams-title">Teams &amp; replays</h2>
     <p>The <strong>Meta</strong> team has the highest score. The <strong>Alternate</strong> is the highest-scoring team from a different archetype.</p>
+    <p><a href="#viable-rule">Viable</a> options apply to one tier and map. Start with <a href={raidMetaHref}>Raid Meta</a> to compare bosses and find the next hero to build.</p>
     <p>Stats cover L4, L5, M1, M2 and M3. Maps and hero investment vary.
       Select a hero for stats and abilities, or browse <a href="/heroes/">all Hero Guides</a>.</p>
   </div>
@@ -153,12 +157,15 @@ const bosses = bossOrder.map((boss) => {
       <div class="boss-team-list">
         {boss.teams.map(({ choice, summary, replays }) => {
           const headingId = `${boss.id}-${choice.toLowerCase()}-team`;
+          const guide = raidRows.find(row => row.boss === boss.name && row.role === choice);
           const label = choice === "META" ? "Meta" : "Alternate";
           return (
             <div class="boss-team-section" data-boss-meta-boss={boss.id} data-boss-meta-team={choice.toLowerCase()}>
               {summary ? (
                 <>
-                  <BossMetaLineup summary={summary} headingId={headingId} label={label} />
+                  <BossMetaLineup summary={summary} headingId={headingId} label={label}>
+                    {guide && <a class="raid-guide-link" href={guide.href}>{guide.team} guide <Arrow /></a>}
+                  </BossMetaLineup>
                   <BossMetaExamples {replays} headingId={headingId} label={label} archetype={summary.team_archetype} />
                 </>
               ) : (
@@ -180,6 +187,7 @@ const bosses = bossOrder.map((boss) => {
           );
         })}
       </div>
+      <BossOptions boss={boss.name} id={boss.id} />
     </article>
   ))}
 </section>
@@ -247,3 +255,7 @@ const bosses = bossOrder.map((boss) => {
     });
   })();
 </script>
+<style>
+  :global(.tm-meta .team-summary .score-evidence) .raid-guide-link { display:inline-flex; flex-direction:row; align-items:center; justify-content:start; color:var(--tm-gold); text-decoration:underline; flex-basis:100%; min-height:44px; gap:.3rem; font-size:.84rem; font-weight:600; }
+  .raid-guide-link :global(svg) { flex:none; max-width:16px; }
+</style>

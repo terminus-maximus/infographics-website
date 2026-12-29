@@ -1,0 +1,48 @@
+---
+import { raidRows, hero, machine, compact } from '../../lib/raidGuideData';
+import { mapNumber } from '../../lib/raidTeams';
+import { getReplayIconPath } from '../../lib/replayLibrary';
+interface Props { boss: string; id: string }
+const { boss, id } = Astro.props;
+const options = raidRows.filter(r => r.boss === boss && r.comparison);
+---
+{options.length > 0 && (
+  <section class="viable-options" id={id + '-viable'} aria-label={'Viable lineups against ' + boss}>
+    <div class="viable-head"><h4>Viable on these maps</h4><a href="#viable-rule">How to qualify</a></div>
+    {options.map(r => {
+      const c = r.comparison!;
+      const single = c.candidate.sources.length === 1;
+      const concentrated = c.candidate.sources.find(s => s.names === 1 && s.n >= 3);
+      return (
+        <a class="viable-link" data-viable-link href={r.href}
+          aria-label={r.team + ' Viable against ' + boss + ' ' + c.tier + ' map ' + mapNumber(c.map) + ' with ' + r.flex.map(t => hero(t).name).join(' and ') + ' and ' + machine(r.machine).name + '. ' + compact(c.candidate.median) + ' median from ' + c.candidate.n + ' runs. Full team and evidence.'}>
+          <img src={getReplayIconPath('maps', c.map)} width="68" height="48" alt="" loading="lazy" />
+          <span class="viable-fight"><b>{c.tier} · map {mapNumber(c.map)}</b>{r.team}</span>
+          <span class="viable-pair"><b>{r.flex.map(t => hero(t).name).join(' + ')}</b>{machine(r.machine).name}</span>
+          <span class="viable-number"><b>{compact(c.candidate.median)} median</b>
+            {c.candidate.n} runs{single ? ' · ' + c.candidate.sources[0].label + ' only' : concentrated ? ' · results vary' : ' · ' + c.candidate.names + ' names'}
+          </span>
+          <span class="viable-open">Full team <span aria-hidden="true">→</span></span>
+        </a>
+      );
+    })}
+  </section>
+)}
+<style>
+  .viable-options { margin-top: 1.1rem; border-top: 1px solid #386454; }
+  .viable-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.15rem .75rem; padding:.45rem 0; }
+  .viable-head h4 { color:#93e6c3; font-size:1.04rem; }
+  .viable-head a { display:flex; align-items:center; min-height:44px; font-size:.86rem; }
+  .viable-options .viable-link { color:var(--tm-copy); text-decoration:none; display:grid; align-items:center; grid-template-columns:68px minmax(130px,.8fr) minmax(0,1.5fr) minmax(0,1.2fr) auto; gap:.65rem 1rem; padding:.8rem .6rem; border-top:1px solid var(--tm-edge); font-size:.875rem; }
+  .viable-link img { object-fit:contain; }
+  .viable-options .viable-link:hover { background:#15221e; }
+  .viable-options .viable-link b { display:block; font-size:.96rem; font-weight:600; color:var(--tm-fg); }
+  .viable-options .viable-link .viable-fight b { color:#93e6c3; }
+  .viable-open { color:var(--tm-gold); font-weight:600; }
+  @media (max-width:920px) {
+    .viable-options .viable-link { grid-template-columns:minmax(0,1fr) minmax(0,1.45fr); padding-inline:0; }
+    .viable-link img { display:none; }
+    .viable-number { grid-column:2; grid-row:2; font-size:.81rem; }
+    .viable-open { grid-column:1; grid-row:2; }
+  }
+</style>

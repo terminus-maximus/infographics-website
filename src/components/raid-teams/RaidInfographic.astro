@@ -1,0 +1,43 @@
+---
+import InfographicUpdated from '../InfographicUpdated.astro';
+import { raidMetaThrough, type raidMetaGraphic } from '../../data/raidMetaGraphics';
+import { imageDimensions } from '../../lib/imageMetadata';
+import { formatInfographicDate } from '../../lib/infographicDates';
+
+interface Props { graphic: ReturnType<typeof raidMetaGraphic> }
+const { graphic } = Astro.props;
+const { title, image, preview, large, alt } = graphic;
+const [small, wide] = await Promise.all([imageDimensions(preview), imageDimensions(large)]);
+---
+<figure class="rt-sheet" id="infographic" aria-labelledby="rt-sheet-title">
+  <div class="rt-section-title">
+    <h2 id="rt-sheet-title">{title} infographic</h2>
+    <small>Replays through {formatInfographicDate(raidMetaThrough)}</small>
+  </div>
+  <p class="rt-info">{graphic.readingNote}</p>
+  <a href={image} target="_blank" rel="noopener noreferrer" data-tm-view
+    data-ga4-infographic-open data-ga4-infographic-title={title} data-ga4-link-source="image">
+    <img src={preview} srcset={`${preview} ${small.width}w, ${large} ${wide.width}w`}
+      sizes="(max-width: 1311px) 90vw, 1180px"
+      width={wide.width} height={wide.height} alt={alt} decoding="async" />
+  </a>
+  <figcaption>
+    <a href={image} target="_blank" rel="noopener noreferrer" data-ga4-infographic-open
+      data-ga4-infographic-title={title} data-ga4-link-source="caption">Open full-size infographic ↗</a>
+    <InfographicUpdated imageSrc={image} />
+  </figcaption>
+</figure>
+
+<style>
+  .rt-sheet { padding-top: 2rem; }
+  .rt-sheet > a { display: block; margin-top: .9rem; border-radius: 9px; cursor: zoom-in; }
+  .rt-sheet img { display: block; width: 100%; height: auto; border-radius: inherit; }
+  .rt-sheet figcaption {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 0 1rem; font-size: .9rem;
+  }
+  .rt-sheet figcaption a { display: inline-flex; align-items: center; min-height: 44px; }
+  .rt-sheet :global(.last-updated) {
+    margin: 0 !important; font-size: .85rem !important; color: var(--tm-muted) !important;
+  }
+</style>

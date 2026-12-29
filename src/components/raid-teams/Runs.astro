@@ -1,0 +1,21 @@
+---
+import { damage } from '../../lib/raidGuideData';
+import { mapNumber, mapKey } from '../../lib/raidTeams';
+import type { Run } from '../../lib/raidTeams';
+interface Props { runs: Run[]; title: string }
+const { runs, title } = Astro.props;
+---
+<details class="rt-runs">
+  <summary>{title} · {runs.length} {runs.length === 1 ? 'replay' : 'replays'}</summary>
+  <ul>
+    {runs.map(r => (
+      <li>
+        <a href={r.videoUrl} target="_blank" rel="noopener noreferrer" data-guide-replay={r.id}>
+          <span><b>{r.tier}</b>{/_\d+$/.test(mapKey(r.map)) ? ' · map ' + mapNumber(r.map) : ' · map unknown'}</span>
+          <span>{r.creator} · {r.source === 'youtube' ? 'YouTube' : 'Raidman'}</span>
+          <span>{r.publishedAtLabel}</span><b>{damage(r.damage)} ↗</b>
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>

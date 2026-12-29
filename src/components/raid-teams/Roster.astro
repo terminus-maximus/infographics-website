@@ -1,0 +1,173 @@
+---
+import { getReplayIconPath } from '../../lib/replayLibrary';
+import { tactics } from '../../data/raidTeamTactics';
+import { rosterData, seasonChoices, unitName, flexPicks } from '../../lib/raidGuideData';
+import type { GuideRow, TeamName } from '../../lib/raidTeams';
+import { mapNumber } from '../../lib/raidTeams';
+interface Props { team: TeamName; rows: GuideRow[] }
+const { team, rows } = Astro.props;
+const data = rosterData(rows);
+const units = [...new Set(data.flatMap(r => r.needs))];
+const options = [...flexPicks(team).map(p => p.token), ...units.filter(k => k.startsWith('m:')).sort((a,b) => unitName(a).localeCompare(unitName(b)))];
+const starter = tactics[team].starter;
+const maps = Object.fromEntries(options.map(key => [key, unitName(key)]));
+const seasons = Object.fromEntries(seasonChoices.map(s => [s.number, s.href]));
+---
+<section id="roster" aria-labelledby="rt-roster-heading" class="rt-roster" data-roster={JSON.stringify({rows:data, labels:maps, seasons})} hidden>
+  <div class="rt-roster-top">
+    <div><h2 id="rt-roster-heading">Check your roster</h2>
+      <p>We’ve selected the starting lineup. Change the flex heroes and machines here to see what your roster adds.</p>
+    </div>
+    <div class="rt-presets">
+      <button type="button" data-preset="example">Example</button>
+      <button type="button" data-preset="core">Core only</button>
+      <button type="button" data-preset="all">Select all</button>
+    </div>
+  </div>
+  <div class="rt-plan">
+    <div class="rt-choices">
+      {[false,true].map(mow => (
+        <fieldset>
+          <legend>{mow ? 'Machines of War' : 'Flex heroes'}</legend>
+          <div>{options.filter(key => key.startsWith('m:') === mow).map(key => (
+            <label>
+              <input type="checkbox" value={key} checked={starter.includes(key)} />
+              <img src={getReplayIconPath(mow ? 'mow' : 'heroes', mow ? key.slice(2) : key)} width="32" height="32" alt="" />
+              <span>{maps[key]}</span>
+            </label>
+          ))}</div>
+        </fieldset>
+      ))}
+    </div>
+    <div class="rt-assessment">
+      <div class="rt-scope">
+        <label for="rt-scope">Bosses</label>
+        <select id="rt-scope">
+          <option value="">All current picks</option>
+          {seasonChoices.map(s => <option value={s.number}>{'Season ' + s.number + ' loop'}</option>)}
+        </select>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <h3 data-count></h3>
+        <p data-covered></p>
+        <p data-scoped></p>
+        <p data-exact></p>
+        <div class="rt-next" data-suggestion></div>
+      </div>
+      <a class="rt-grid-link" href="#lineups">↑ All boss lineups</a>
+    </div>
+  </div>
+  <p class="rt-info" data-season-note hidden></p>
+  <details class="rt-checklist" data-requirements>
+    <summary data-result-title>Lineup checklist</summary>
+    {data.map(r => {
+      const row = rows.find(x => x.anchor === r.id)!;
+      const name = row.comparison ? 'Viable ' + row.comparison.tier + '/' + mapNumber(row.comparison.map) : row.role === 'META' ? 'META' : 'Alternate';
+      return (
+        <div data-requirement={r.id}>
+          <a href={'#' + r.id}>{r.boss} · {name}</a>
+          <span data-needed></span>
+          <a data-slot hidden></a>
+          <a data-play target="_blank" rel="noopener noreferrer" hidden>Watch this fight ↗</a>
+        </div>
+      );
+    })}
+  </details>
+</section>
+<script>
+  import { matchRoster } from '../../lib/raidRoster';
+  import type { RosterRow } from '../../lib/raidRoster';
+
+  const roster = document.querySelector<HTMLElement>('[data-roster]');
+  if (roster) {
+    const data: { rows: RosterRow[]; labels: Record<string, string>; seasons: Record<string, string> } = JSON.parse(roster.dataset.roster!);
+    const boxes = [...roster.querySelectorAll<HTMLInputElement>('input[type=checkbox]')];
+    const scope = roster.querySelector<HTMLSelectElement>('select')!;
+    const entries = [...roster.querySelectorAll<HTMLElement>('[data-requirement]')];
+    const one = (name: string) => roster.querySelector<HTMLElement>('[data-' + name + ']')!;
+    const say = (el: HTMLElement, value: string) => { el.textContent = value; el.hidden = !value; };
+    function render() {
+      const chosen = new Set(boxes.filter(input => input.checked).map(input => input.value));
+      const season = scope.value;
+      const fit = matchRoster(data.rows, chosen, season, boxes.map(b => b.value));
+      const names = (units: string[]) => units.map(key => data.labels[key]).join(' + ');
+      const counted = fit.general.length;
+      say(one('count'), counted + (season ? (counted === 1 ? ' boss match' : ' boss matches') : (counted === 1 ? ' boss covered' : ' bosses covered')));
+      const supported = new Set(fit.requirements.filter(m => !m.missing.length && m.row.seasons[season]?.exact).map(m => m.row.boss));
+      say(one('exact'), season ? (supported.size ? 'Exact replay for your roster on ' + [...supported].join(', ') + '.' : 'No exact tier and map replay for your selected roster.') : '');
+      say(one('covered'), counted ? fit.general.join(' · ') : 'No complete META or Alternate lineup yet.');
+      say(one('scoped'), fit.limited.length ? 'Viable on a specific map only · ' + fit.limited.join(', ') : '');
+      const plans = one('suggestion');
+      plans.replaceChildren();
+      const title = document.createElement('strong');
+      title.textContent = fit.plans.length ? (fit.plans[0].add.length === 1 ? 'Next useful addition' : 'Build together') :
+        !fit.requirements.length ? 'No listed lineup for this loop.' : 'You have a lineup for every listed boss here.';
+      plans.append(title);
+      for (const plan of fit.plans.slice(0, 3)) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        const increase = plan.added.map(b => b + (plan.scoped.includes(b) ? ' (one map)' : ''));
+        const wider = plan.broader.map(b => 'wider coverage on ' + b);
+        button.textContent = '+ ' + names(plan.add) + ' → ' + [...increase, ...wider].join(', ');
+        button.addEventListener('click', () => {
+          for (const box of boxes) if (plan.add.includes(box.value)) box.checked = true;
+          render();
+          boxes.find(box => box.value === plan.add[0])?.focus({preventScroll: true});
+        });
+        plans.append(button);
+      }
+      const show = new Map(fit.requirements.map(m => [m.row.id, m]));
+      let exact = 0;
+      for (const entry of entries) {
+        const state = show.get(entry.dataset.requirement!);
+        entry.hidden = !state;
+        if (!state) continue;
+        entry.dataset.ready = String(!state.missing.length);
+        entry.querySelector<HTMLElement>('[data-needed]')!.textContent = state.missing.length ?
+          'Needs ' + names(state.missing) : state.row.limited ? 'Ready on this map' : 'Ready';
+        const fight = state.row.seasons[season];
+        const link = entry.querySelector<HTMLAnchorElement>('[data-slot]')!;
+        const play = entry.querySelector<HTMLAnchorElement>('[data-play]')!;
+        link.hidden = !fight;
+        play.hidden = !fight?.example;
+        if (fight) {
+          if (fight.exact) exact++;
+          link.href = fight.href;
+          link.textContent = 'S' + season + ' · ' + fight.fight + ' · ' +
+            (fight.exact ? fight.exact + (fight.exact === 1 ? ' matching replay' : ' matching replays') : 'No exact replay') + ' →';
+          if (fight.example) play.href = fight.example;
+        }
+      }
+      const hint = one('season-note');
+      hint.hidden = !season;
+      if (season) {
+        const seasonLink = document.createElement('a');
+        seasonLink.href = data.seasons[season];
+        seasonLink.textContent = 'Open Season ' + season + ' →';
+        hint.replaceChildren(document.createTextNode(!show.size ? 'Check other teams for this loop. ' : (exact ?
+          'Check the tier and map on each row. ' :
+          'These lineups match the boss. No current recording matches the exact tier and map. ') ), seasonLink);
+      }
+      one('requirements').hidden = show.size === 0;
+      one('result-title').textContent = 'Lineup checklist · ' + show.size;
+    }
+    roster.addEventListener('change', render);
+    roster.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach(button => {
+      button.addEventListener('click', () => {
+        for (const input of boxes) input.checked = button.dataset.preset === 'all' || (button.dataset.preset === 'example' && input.defaultChecked);
+        render();
+      });
+    });
+    const followLink = () => {
+      const target = document.getElementById(location.hash.slice(1));
+      const parent = target?.closest('details');
+      if (parent) parent.open = true;
+      if (target?.matches('.rt-lineup')) target.scrollIntoView({block:'start'});
+    };
+    roster.hidden = false;
+    render();
+    window.addEventListener('hashchange', followLink);
+    window.addEventListener('pageshow', () => { render(); followLink(); });
+    followLink();
+  }
+</script>

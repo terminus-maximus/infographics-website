@@ -1,4 +1,5 @@
 ---
+import TeamPicker from "../../components/raid-teams/TeamPicker.astro";
 import Cover from "../../components/art/Cover.astro";
 import Tile from "../../components/art/Tile.astro";
 import Sheet from "../../components/art/Sheet.astro";
@@ -10,12 +11,14 @@ import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import RecommendationSections from "../../components/RecommendationSections.astro";
 import { discoveryGraphics } from "../../data/graphics";
+import { raidMetaGraphic } from "../../data/raidMetaGraphics";
 import { currentGuildRaidSeason } from "../../data/guildRaid";
 import { nextGuildRaidSeason } from "../../data/nextGuildRaidSeason";
 
 const guildRaidArchive = discoveryGraphics.find(
   (graphic) => graphic.href === "/guild-raid/archive",
 )!;
+const overall = raidMetaGraphic('Overall');
 
 ---
 
@@ -31,6 +34,7 @@ const guildRaidArchive = discoveryGraphics.find(
       kicker={{ label: `Season ${currentGuildRaidSeason.seasonNumber}`, href: `${currentGuildRaidSeason.href}/` }}
       summary="Study the boss lineup, compare teams and watch recorded runs before committing a token."
       variant="raids" figure="magnus" scene="fire" target={currentGuildRaidSeason.href} cta={currentGuildRaidSeason.title}>
+      <a slot="buttons" class="tm-button" href={overall.href}>Raid Meta <Arrow /></a>
       <a slot="buttons" class="tm-button" href="/replay-library/">Replay Library <Arrow /></a>
     </Cover>
     <section class="tm-wrap tm-block">
@@ -44,14 +48,20 @@ const guildRaidArchive = discoveryGraphics.find(
       </div>
       {!nextGuildRaidSeason.fullGuideHref && <p class="pending">{nextGuildRaidSeason.description}</p>}
     </section>
-    <section class="tm-wrap tm-block">
-      <div class="tm-row"><h2>Boss Meta</h2><a href="/guild-raid/boss-meta/">Full guide <Arrow /></a></div>
-      <div class="tm-focus">
+    <section class="tm-wrap tm-block" id="raid-meta">
+      <div class="tm-row"><h2>Raid Meta</h2><a href={overall.href}>Compare teams <Arrow /></a></div>
+      <TeamPicker />
+    </section>
+    <section class="tm-wrap tm-block raid-graphics" aria-label="Guild Raid infographics">
+      <div data-tm-landscape={overall.tableStart}>
+        <div class="tm-row"><h2>Overall Raid Meta</h2><a href={overall.href}>Full guide <Arrow /></a></div>
+        <Sheet name={overall.title} preview={overall.preview} href={overall.image} />
+        <p>Compare average damage across ten bosses and see where each team earns a META or Alternate pick.</p>
+      </div>
+      <div>
+        <div class="tm-row"><h2>Boss Meta</h2><a href="/guild-raid/boss-meta/">Full guide <Arrow /></a></div>
         <Sheet name="Boss Meta Guide" preview="/images/web/boss-meta.webp" href="/images/boss-meta.png" />
-        <div><span class="tm-mini">Guild Raid</span><h3>Which team fits the boss?</h3>
-          <p>Compare the most common lineups with alternatives. Check the map, tier and character investment before comparing damage.</p>
-          <a class="tm-button tm-primary" href="/guild-raid/boss-meta/">View teams <Arrow /></a>
-        </div>
+        <p>Check the latest lineups and replays for each boss in the full guide, including Viable options for specific maps.</p>
       </div>
     </section>
     <div class="tm-wrap">
@@ -117,9 +127,8 @@ const guildRaidArchive = discoveryGraphics.find(
 
         <p>
           Use the <a href="/guild-raid/boss-meta/">Boss Meta Guide</a> to compare strong
-          teams across bosses, the <a href="/replay-library">Replay Library</a> to watch
-          those teams in action, and the Current Season guide to prepare for the bosses
-          and maps your guild is facing now.
+          teams across bosses. <a href={overall.href}>Raid Meta</a> ranks the flex heroes to build for each team.
+          Watch the lineups in the <a href="/replay-library/">Replay Library</a> and check this season’s maps before you attack.
         </p>
 
         <p>
@@ -139,6 +148,10 @@ const guildRaidArchive = discoveryGraphics.find(
 </Layout>
 
 <style>
+  .raid-graphics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem; }
+  .raid-graphics .tm-row { margin-bottom: 1rem; gap: .75rem; flex-wrap: wrap; }
+  .raid-graphics p { margin: .8rem 0 0; line-height: 1.5; color: var(--tm-copy); }
+  @media (max-width: 840px) { .raid-graphics { grid-template-columns: 1fr; } }
   .content-section {border-top:1px solid var(--tm-edge);padding:32px 0}
   .content-section h2 {font-size:clamp(24px,2.5vw,38px);letter-spacing:-.035em;margin:0 0 26px}
   .markdown-content {color:var(--tm-copy);line-height:1.7;max-width:78ch}

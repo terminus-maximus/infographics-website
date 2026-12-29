@@ -1,4 +1,6 @@
 import { thumbnailUrl } from '../lib/imageMetadata';
+import { raidMetaGraphic } from './raidMetaGraphics';
+import { teamNames } from '../lib/raidTeams';
 import { campaignEventCatalog } from "./campaign-events/catalog";
 import eventData from "./campaign-events/guides.json";
 import { currentGuildRaidSeason } from "./guildRaid";
@@ -206,6 +208,17 @@ const graphicDefinitions: GraphicDefinition[] = [
       thumbnail: "/images/thumbnails/boss-meta-thumb.png",
       category: "raid"
     },
+    {
+      ...raidMetaGraphic('Overall'),
+      title: "Raid Meta",
+      description: "Compare boss coverage, average damage and the best flex heroes for four Guild Raid teams.",
+      category: "raid",
+    },
+    ...teamNames.map(team => ({
+      ...raidMetaGraphic(team),
+      description: `Build the ${team} core, rank your flex heroes and see boss lineups with replays.`,
+      category: "raid-team",
+    })),
     {
       title: guildWars.title,
       href: "/guild-wars/attack/",
