@@ -49,7 +49,7 @@ const heading = row.anchor + '-name';
         <div><span>Viable median</span><b>{damage(c.candidate.median)}</b>{c.candidate.n} runs · {c.candidate.names} names</div>
         <div><span>META median</span><b>{damage(c.meta.median)}</b>{c.meta.n} runs · {c.meta.names} names</div>
         <div><span>All lineups</span><b>{damage(c.field.median)}</b>{c.field.n} runs · median</div>
-        <div class="rt-rate"><span>Against the higher median</span><b>{showPercent(c.percent)}</b><a href="#viable-rule">{viableRule.percent}% to qualify</a></div>
+        <div class="rt-rate"><span>Against the higher median</span><b>{showPercent(c.percent)}</b><a href={'/guild-raid/scoring/?fight=' + row.anchor + '#viable-rule'}>Try the {viableRule.percent}% rule</a></div>
       </div>
       <p><strong>Viable</strong> · {lineupName(row.heroes, row.machine)}</p>
       <p><strong>META</strong> · {lineupName(row.benchmark.heroes, row.benchmark.mow)}</p>

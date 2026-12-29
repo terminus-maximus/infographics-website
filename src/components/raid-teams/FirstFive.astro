@@ -1,0 +1,39 @@
+---
+import Unit from './Unit.astro';
+import { tactics } from '../../data/raidTeamTactics';
+import { bossLabel, teamCores } from '../../lib/raidTeams';
+import { machine } from '../../lib/raidGuideData';
+import type { FlexPick, GuideRow, TeamName } from '../../lib/raidTeams';
+interface Props { team: TeamName; picks: FlexPick[]; rows: GuideRow[] }
+const { team, picks, rows } = Astro.props;
+const copy = tactics[team];
+const core = teamCores[team];
+const ordered = picks.map(p => p.token);
+const starter = copy.starter.filter(k => !k.startsWith('m:'));
+const sameFive = (r: GuideRow) => !r.absent.length && r.flex.length === starter.length && r.flex.every(h => starter.includes(h));
+const standard = rows.filter(sameFive);
+const matches = standard.length ? standard : rows.filter(r => !r.absent.length).slice(0, 1);
+const partners = (standard.length ? starter : matches[0]?.flex ?? []).slice().sort((a,b) => ordered.indexOf(a) - ordered.indexOf(b));
+const machines = [...new Set(matches.map(r => r.machine))];
+const expected = copy.priority.every((h,i) => picks[i]?.token === h) && picks.length === copy.priority.length;
+---
+  <aside class="rt-first" id="first-five" aria-labelledby="rt-five-title">
+    <h2 id="rt-five-title">{matches.length ? 'Your first five' : team + ' core'}</h2>
+    <div class="rt-squad">
+      <div>
+        <p class="rt-kicker">Core heroes</p>
+        <div class="rt-portraits">{core.map(token => <Unit token={token} portrait />)}</div>
+      </div>
+      {partners.length > 0 && <div>
+        <p class="rt-kicker">First flex picks</p>
+        <div class="rt-portraits">{partners.map(token => <Unit token={token} portrait />)}</div>
+      </div>}
+    </div>
+    {machines.length > 0 && <div class="rt-start">
+      {machines.map(m => (
+        <p><strong>{machine(m).name}</strong>{' · '}{matches.filter(r => r.machine === m).map((r,i) => <>{i > 0 && ', '}<a href={'#' + r.anchor}>{bossLabel(r.boss)}</a></>)}</p>
+      ))}
+    </div>}
+    {expected && standard.length > 0 && <p class="rt-upgrade">{copy.upgrade}</p>}
+    <a class="rt-tactics-link" href="#strategy">How to play {team} ↓</a>
+  </aside>

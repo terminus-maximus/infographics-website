@@ -4,17 +4,17 @@
   --alternate: #96dbf2;
   --rule: #3d3b35;
 }
-.tm-meta :where(.meta-lead, .meta-results, #methodology) {
+.tm-meta :where(.meta-lead, .meta-results) {
   color: var(--tm-copy);
   line-height: 1.5;
 }
-.tm-meta :where(.meta-lead, .meta-results, #methodology) * { box-sizing: border-box; }
-.tm-meta :where(.meta-lead, .meta-results, #methodology) a { color: var(--tm-gold); text-underline-offset: .19em; }
-.tm-meta :where(.meta-lead, .meta-results, #methodology) :is(a, summary, button, select):focus-visible {
+.tm-meta :where(.meta-lead, .meta-results) * { box-sizing: border-box; }
+.tm-meta :where(.meta-lead, .meta-results) a { color: var(--tm-gold); text-underline-offset: .19em; }
+.tm-meta :where(.meta-lead, .meta-results) :is(a, summary, button, select):focus-visible {
   outline: 3px solid var(--meta);
   outline-offset: 2px;
 }
-.tm-meta :where(.meta-lead, .meta-results, #methodology) :is(h2, h3, h4, p, dl, dd, figure) { margin: 0; }
+.tm-meta :where(.meta-lead, .meta-results) :is(h2, h3, h4, p, dl, dd, figure) { margin: 0; }
 .tm-meta .sr-only {
   position: absolute;
   width: 1px;
@@ -420,18 +420,9 @@
   .tm-meta :is(.replay-examples-disclosure summary, .replay-library-cta a) > span:first-child { flex-basis: 100%; }
 }
 
-.tm-meta #methodology { margin: 3rem auto; max-width: 980px; }
-.tm-meta #methodology .boss-flow { margin: 1.1rem auto; }
-.tm-meta .scoring-rules { border-block: 1px solid var(--rule); }
-.tm-meta .scoring-rules summary { padding: 1rem 0; font-weight: 630; cursor: pointer; color: var(--meta); }
-.tm-meta .scoring-rules .markdown-content { max-width: 76ch; margin: 0 auto 2rem; line-height: 1.7; }
-.tm-meta .scoring-rules h3 { color: var(--tm-fg); font-size: 1.26rem; margin-block: 1.5rem .6rem; }
-.tm-meta .scoring-rules p + p { margin-top: .85rem; }
-.tm-meta .scoring-rules :is(strong, code) { color: var(--meta); }
-.tm-meta .scoring-rules .tier-weights { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: 1rem; }
-.tm-meta .tier-weights div { flex: 1; text-align: center; padding: .5rem; background: var(--tm-surface); border-radius: 6px; }
-.tm-meta .tier-weights dt { font-weight: 650; color: var(--meta); }
-.tm-meta #methodology .boss-return { margin-top: .7rem; }
+.tm-meta .score-handoff { margin-block:2.2rem; scroll-margin-top:6rem; }
+.tm-meta .score-handoff .boss-return { margin-top:.75rem; color:var(--tm-gold); }
+.tm-meta .score-handoff a:focus-visible { outline:3px solid var(--meta); outline-offset:2px; }
 
 /* Reserve space for the original Blackstone button on a return visit.
    Keep the full label whenever it fits beyond the guide's 1180px column. */
@@ -462,4 +453,9 @@
     margin-inline: clamp(10px, 3vw, 36px) calc(49px + env(safe-area-inset-right));
     width: auto;
   }
+}
+@container raid (width < 14rem) {
+  .tm-meta .example-tools { padding:.35rem; }
+  .tm-meta .example-tools > * { min-width:0; max-width:100%; }
+  .tm-meta .example-tools select { width:100%; box-sizing:border-box; }
 }

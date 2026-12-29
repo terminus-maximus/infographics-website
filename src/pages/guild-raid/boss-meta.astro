@@ -12,11 +12,9 @@ import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import InfographicUpdated from "../../components/InfographicUpdated.astro";
 import Footer from "../../components/Footer.astro";
-import Rules from "../../components/raid-teams/Rules.astro";
-import BossMetaScoringFlow from "../../components/replay-library/BossMetaScoringFlow.astro";
+import ScoringLink from "../../components/raid-teams/ScoringLink.astro";
 import BossMetaResults from "../../components/replay-library/BossMetaResults.astro";
 import RecommendationSections from "../../components/RecommendationSections.astro";
-import policy from "../../data/boss-meta-policy.json";
 
 const title = "Guild Raid Boss Meta Guide";
 const description =
@@ -56,90 +54,31 @@ const size = await imageDimensions(webImageSrc);
         </figure>
       </BossMetaResults>
 
-      <section id="methodology" aria-labelledby="scoring-title" tabindex="-1">
-        <h2 id="scoring-title">Scoring rules</h2>
-        <BossMetaScoringFlow />
-        <details class="scoring-rules">
-          <summary>Read the full scoring rules</summary>
-          <div class="markdown-content">
-            <h3>Which runs count?</h3>
-            <p>
-              The <a href="/replay-library/">Replay Library</a> combines reviewed YouTube videos and
-              source-reported Raidman battle records. We use the upload date for YouTube and the battle date for
-              Raidman. A recent upload can show an older battle. The newest complete qualifying record sets
-              the cutoff for every team.
-            </p>
-            <p>
-              To qualify, the same five distinct heroes and Machine of War need at least {policy.minimum_exact_team_replays} complete
-              runs against the same main boss in {policy.evidence_window_days} days. Only the looping tiers count
-              ({policy.eligible_stages.join(", ")}). The library also keeps older runs.
-            </p>
-
-            <h3>Compare damage within each tier</h3>
-            <p>
-              Divide each replay’s damage by the freshness-weighted median for the same boss and tier in the
-              same window. Even a lineup with a single run contributes to that median.
-              The weight of a recording halves every {policy.recency_half_life_days} days.
-              The team’s tier result is the weighted average of those relative damage values.
-            </p>
-
-            <h3>How much do repeat runs count?</h3>
-            <p>
-              Add the freshness weights for that exact team and tier to get its effective support. The support
-              factor is <code>effective support / (effective support + {policy.tier_support_prior})</code>.
-              Two fresh runs give about {Math.round(200 / (2 + policy.tier_support_prior))}% of a tier’s weight.
-              Five fresh runs give about {Math.round(500 / (5 + policy.tier_support_prior))}%. That small gap lets a team with fewer runs win on damage.
-            </p>
-            <h3>Compare tiers against M1</h3>
-            <p>M1 is the baseline. Each step adds 10% of M1’s weight, from 20% below M1 at L4 to 20% above it at M3.</p>
-            <dl class="tier-weights">
-              {Object.entries(policy.stage_importance).map(([tier, weight]) => (
-                <div><dt>{tier}</dt><dd>{weight.toFixed(2)}</dd></div>
-              ))}
-            </dl>
-            <p>
-              Multiply each tier’s relative damage by its support factor and the tier weight above.
-              Add the results and divide by the total weight of the tiers recorded for that boss in the
-              same window. A tier the team missed contributes zero. Multiply by 100 to get the ranking score.
-            </p>
-
-            <h3>Choose the two teams</h3>
-            <p>
-              The highest-scoring eligible lineup is the <strong>Meta</strong>. The highest-scoring eligible lineup
-              from a different archetype is the <strong>Alternate</strong>. Exact team identity breaks ties
-              alphabetically. Every boss follows these rules, including Magnus.
-            </p>
-            <p>
-              If either spot is empty, we run the same calculation over {policy.fallback_window_days} days.
-              An existing {policy.evidence_window_days}-day Meta keeps its spot. The Alternate must still use
-              a different archetype. If neither window supplies an eligible team, that spot stays empty.
-              Only compare scores for the same boss and time window.
-            </p>
-
-            <h3>Read the replay examples</h3>
-            <p>
-              Each list shows up to ten runs with those exact five heroes and Machine of War in the selected
-              window. L4–M3 examples come first, highest damage first. L1–L3 runs can fill the remaining
-              places to show positioning and execution. They never affect eligibility, rankings or statistics.
-            </p>
-            <p>
-              Replay counts, average damage and maximum damage cover all qualifying L4–M3 runs for that
-              lineup in its window. We don’t adjust damage for map or hero investment. The score
-              measures relative performance and support, so it doesn’t predict your damage or express a
-              confidence percentage.
-            </p>
-            <p>
-              Raidman supplies its own damage figures. We count matching hashes across Raidman libraries
-              once. The same battle may also appear on YouTube. Recordings can share a player or battle,
-              and new evidence can change the picks.
-            </p>
-          </div>
-        </details>
-        <Rules />
+      <aside class="score-handoff" id="methodology" aria-label="Guild Raid scoring">
+        <span id="scoring-title"></span><span id="boss-flow-title"></span>
+        <span id="score-detail-boss-damage"></span><span id="score-detail-boss-support"></span><span id="score-detail-boss-tiers"></span>
+        <span id="viable-title"></span><span id="viable-rule"></span>
+        <ScoringLink />
         <a class="boss-return" href="#boss-jump-nav">↑ Back to bosses</a>
-      </section>
+      </aside>
       <RecommendationSections />
     </div>
   </main>
   <Footer />
 </Layout>
+
+
+<script>
+  // Old bookmarks should reach the corresponding part of the shared guide.
+  const followScoring = () => {
+    const id = location.hash.slice(1);
+    const anchor = id && document.getElementById(id);
+    if (!anchor || !anchor.closest('.score-handoff')) return;
+    const link = document.querySelector<HTMLAnchorElement>('.score-handoff .scoring-link')!;
+    const url = new URL(link.href);
+    url.hash = id === 'viable-title' ? 'viable-rule' : id === 'scoring-title' ? 'labels' : id;
+    location.replace(url.href);
+  };
+  addEventListener('hashchange', followScoring);
+  followScoring();
+</script>

@@ -1,0 +1,39 @@
+/* The four team colors follow the Overall Raid Meta sheet. */
+:is(.raid-home, .tm-raid-teams) [data-team="Laviscus"], .tm-raid-teams[data-team="Laviscus"] { --team-ink:#ffd371; }
+:is(.raid-home, .tm-raid-teams) [data-team="Battlesuits"], .tm-raid-teams[data-team="Battlesuits"] { --team-ink:#72dafe; }
+:is(.raid-home, .tm-raid-teams) [data-team="Neuro"], .tm-raid-teams[data-team="Neuro"] { --team-ink:#ff96cf; }
+:is(.raid-home, .tm-raid-teams) [data-team="AdMech"], .tm-raid-teams[data-team="AdMech"] { --team-ink:#ff967e; }
+.raid-cards { display:grid; container:raid-cards / inline-size; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+.raid-cards.rt-others { grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media(max-width:990px) {
+  .raid-cards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+}
+@media(max-width:740px) {
+  .raid-cards.rt-others { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:380px) {
+  .raid-cards { gap:8px; }
+}
+@media(max-width:1700px) {
+  body:has(:is(.raid-home,.tm-raid-teams)) .floating-widgets:has([data-referral-reminder]:not([hidden])) {
+    right:env(safe-area-inset-right);
+  }
+  body:has(:is(.raid-home,.tm-raid-teams)) [data-referral-reminder] {
+    width:44px; min-height:48px; justify-content:center; padding:6px; box-sizing:border-box;
+    border-radius:12px 0 0 12px; box-shadow:none;
+  }
+  body:has(:is(.raid-home,.tm-raid-teams)) [data-referral-reminder] span {
+    position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden;
+  }
+}
+@media(max-width:1300px) {
+  body:has([data-referral-widget]:not([hidden])) :is(.tm-raid-teams .tm-manual.tm-wrap,.raid-home > .tm-wrap) {
+    margin-inline:clamp(10px,3vw,36px) calc(50px + env(safe-area-inset-right)); width:auto;
+  }
+}
+/* On short, landscape phones the support reminder can sit level with the cover controls. */
+@media(max-width:760px) and (max-height:540px) {
+  body:has([data-referral-widget]:not([hidden])) :is(.raid-home,.tm-raid-teams) .tm-cover .tm-copy .tm-buttons {
+    margin-right:calc(50px - 4.5vw + env(safe-area-inset-right));
+  }
+}

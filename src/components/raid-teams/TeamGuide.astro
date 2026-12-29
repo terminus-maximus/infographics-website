@@ -4,7 +4,10 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../Header.astro';
 import Footer from '../Footer.astro';
 import GuideOpening from '../art/GuideOpening.astro';
+import MapLinks from './MapLinks.astro';
 import Arrow from '../art/Arrow.astro';
+import FirstFive from './FirstFive.astro';
+import TeamPicker from './TeamPicker.astro';
 import FlexRanking from './FlexRanking.astro';
 import RaidInfographic from './RaidInfographic.astro';
 import Lineup from './Lineup.astro';
@@ -14,7 +17,7 @@ import { tactics } from '../../data/raidTeamTactics';
 import { guildRaidCrumb } from '../../lib/coverBreadcrumbs';
 import { raidMetaGraphic, raidMetaHref } from '../../data/raidMetaGraphics';
 import { hero, flexPicks, raidRows, guideCount, teamSummary } from '../../lib/raidGuideData';
-import { teamCores, teamHref, bossLabel } from '../../lib/raidTeams';
+import { teamCores, bossLabel } from '../../lib/raidTeams';
 import type { TeamName } from '../../lib/raidTeams';
 import '../../styles/raid-teams.css';
 
@@ -42,29 +45,43 @@ const showArchive = team === 'Laviscus' && !rows.some(r => r.boss === 'Avatar' &
 ---
 <Layout title={title + ' Guide | Terminus Maximus'} description={description} image={graphic.preview}>
   <Header />
-  <main class="tm-guide tm-raid-teams" data-tm-landscape={graphic.tableStart}>
+  <main class="tm-guide tm-raid-teams" data-team={team} data-tm-landscape={graphic.tableStart}>
     <GuideOpening title={title} hero={primary.id} prefix="Tacticus" kicker={[guildRaidCrumb, {label:'Raid Meta',href:raidMetaHref}]}
       artwork={graphic.image} artworkTitle={graphic.title}
       summary={lead} cta="Flex rankings" target="#flex">
       <a slot="buttons" class="tm-button" href="#lineups">Boss lineups <Arrow /></a>
+      <a slot="buttons" class="tm-button" href="#roster" data-roster-jump hidden>Check roster <Arrow /></a>
     </GuideOpening>
     <div class="tm-wrap tm-manual rt-body">
-      <FlexRanking team={team} picks={picks} rows={general} />
-      <RaidInfographic graphic={graphic} />
+      <div class="rt-lead">
+        <RaidInfographic graphic={graphic} />
+        <FirstFive team={team} picks={picks} rows={general} />
+      </div>
+      <nav class="rt-waypoints" aria-label={team + ' guide sections'}>
+        <a href="#flex">Flex heroes</a>
+        <a href="#lineups">Boss lineups</a>
+        {scoped.length > 0 && <a href="#viable">Viable by map</a>}
+        <a href="#strategy">How to play</a>
+        <a href="#roster" data-roster-jump hidden>Check roster</a>
+        <a href="#second">Second team</a>
+        <a href="/guild-raid/scoring/">Scoring rules</a>
+      </nav>
+      <FlexRanking team={team} picks={picks} rows={rows} />
 
       <section id="lineups" class="rt-block" aria-labelledby="rt-grid-title">
         <div class="rt-section-title">
           <h2 id="rt-grid-title">Boss lineups</h2>
-          <a href="/guild-raid/boss-meta/#methodology">How Boss Meta ranks teams →</a>
+          <a href="/guild-raid/scoring/">Guild Raid scoring →</a>
         </div>
         <p class="rt-intro">These picks update with new replays. META leads the overall score. Alternate is the top pick from a different type of team. Open a boss to compare both.</p>
+        <MapLinks team={team} />
         <div>
           <div class="rt-headings" aria-hidden="true"><span>Boss &amp; role</span><span>Flex heroes</span><span>Machine of War</span><span>Replays</span></div>
           {general.map(row => <Lineup row={row} />)}
         </div>
         {scoped.length > 0 && (
           <section id="viable" class="rt-block" aria-labelledby="rt-viable-title">
-            <div class="rt-section-title"><h2 id="rt-viable-title">Viable by map</h2><a href="#viable-rule">How to qualify ↓</a></div>
+            <div class="rt-section-title"><h2 id="rt-viable-title">Viable by map</h2><a href="#viable-rule">What does Viable mean? ↓</a></div>
             <p class="rt-intro">Check the tier and map before you use a swap. Each row compares the same fight with the boss’s overall META pick.</p>
             {scoped.map(row => <Lineup row={row} />)}
           </section>
@@ -88,7 +105,7 @@ const showArchive = team === 'Laviscus' && !rows.some(r => r.boss === 'Avatar' &
       <section id="strategy" class="rt-block" aria-labelledby="rt-learn-title">
         <h2 id="rt-learn-title">How to play {team}</h2>
         <p class="rt-intro">{copy.focus}.</p>
-    <CourseLink slug={team.toLowerCase()} />
+        <CourseLink slug={team.toLowerCase()} />
         <div class="rt-lessons">
           {copy.lessons.map((lesson, i) => (
             <article>
@@ -102,13 +119,15 @@ const showArchive = team === 'Laviscus' && !rows.some(r => r.boss === 'Avatar' &
       </section>
       <Roster team={team} rows={rows} />
 
-      <section class="rt-block" aria-labelledby="rt-compare-title">
+      <section class="rt-block" id="second" aria-labelledby="rt-compare-title">
         <h2 id="rt-compare-title">What would a second team add?</h2>
         <p class="rt-intro">If you can field every current {team} META and Alternate lineup, these are the other bosses each complete team adds.
           Map-specific options stay separate.</p>
+        <TeamPicker exclude={team} />
         <div class="rt-second">
-          {second.map(s => <a href={teamHref(s.team)}><strong>{s.team} →</strong><span>{s.added.length ? s.added.join(' · ') : 'No additional bosses'}</span></a>)}
+          {second.map(s => <p data-team={s.team}><a href={raidMetaHref + '?team=' + team + '&partner=' + s.team + '#compare'}><strong>{s.team} →</strong></a> · {s.added.length ? s.added.join(' · ') : 'No additional bosses'}</p>)}
         </div>
+        <a class="rt-tactics-link" href={raidMetaHref + '?team=' + team + '#compare'}>Compare {team} with a second team →</a>
       </section>
       <Rules />
       <nav class="rt-bottom" aria-label="Guide shortcuts"><a href="#flex">↑ Flex rankings</a><a href="#lineups">↑ Boss lineups</a><a href={raidMetaHref}>Compare all four teams →</a></nav>

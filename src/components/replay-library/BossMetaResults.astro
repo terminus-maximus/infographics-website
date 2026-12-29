@@ -115,7 +115,7 @@ const bosses = bossOrder.map((boss) => {
   <nav id="boss-jump-nav" tabindex="-1" aria-labelledby="chooser-title">
     <div class="picker-title">
       <h2 id="chooser-title">Choose a boss</h2>
-      <a href="#methodology">Scoring ↓</a>
+      <a href="/guild-raid/scoring/">Scoring →</a>
     </div>
     <p class="picks-date">Latest teams from replays through <time datetime={scoring.anchor}>{formatInfographicDate(scoring.anchor)}</time></p>
     <p class="picker-key"><strong>Meta</strong> / <strong>Alternate</strong></p>
@@ -141,7 +141,7 @@ const bosses = bossOrder.map((boss) => {
   <div class="results-intro">
     <h2 id="teams-title">Teams &amp; replays</h2>
     <p>The <strong>Meta</strong> team has the highest score. The <strong>Alternate</strong> is the highest-scoring team from a different archetype.</p>
-    <p><a href="#viable-rule">Viable</a> options apply to one tier and map. Start with <a href={raidMetaHref}>Raid Meta</a> to compare bosses and find the next hero to build.</p>
+    <p><a href="/guild-raid/scoring/#viable-rule">Viable</a> options apply to one tier and map. Start with <a href={raidMetaHref}>Raid Meta</a> to compare bosses and find the next hero to build.</p>
     <p>Stats cover L4, L5, M1, M2 and M3. Maps and hero investment vary.
       Select a hero for stats and abilities, or browse <a href="/heroes/">all Hero Guides</a>.</p>
   </div>

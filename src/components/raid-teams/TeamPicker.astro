@@ -1,50 +1,21 @@
 ---
-import { tactics } from '../../data/raidTeamTactics';
-import { teamSummary, hero } from '../../lib/raidGuideData';
-import { teamHref, bossLabel } from '../../lib/raidTeams';
+import RaidCard from './RaidCard.astro';
+import { hero, teamSummary } from '../../lib/raidGuideData';
+import { teamHref, type TeamName } from '../../lib/raidTeams';
 import { heroArt } from '../../lib/heroArt';
-import { getReplayIconPath } from '../../lib/replayLibrary';
-import Arrow from '../art/Arrow.astro';
+import '../../styles/raid-cards.css';
+interface Props { exclude?: TeamName }
+const { exclude } = Astro.props;
+const owned = teamSummary.find(s => s.team === exclude)?.general;
 ---
-<nav class="rt-picker" aria-label="Choose a raid team">
-  {teamSummary.map(s => {
-    const lead = hero(s.core[0]);
-    const art = heroArt(lead.id);
+<nav class:list={['raid-cards','rt-picker',{ 'rt-others': exclude }]} aria-label="Choose a raid team">
+  {teamSummary.filter(s => s.team !== exclude).map(s => {
+    const lead = hero(s.team === 'Battlesuits' ? 'Revas' : s.core[0]);
+    const n = [...s.general].filter(b => !owned?.has(b)).length;
+    const count = n + (exclude ? ' new' : '') + (n === 1 ? ' boss' : ' bosses');
     return (
-      <a class="rt-pick" href={teamHref(s.team)}>
-        <div class="rt-group" style={'background-image:linear-gradient(0deg,#131415 0%,#0a0b0c35 90%),url(/design/' + art.scene + '.webp)'}>
-          {s.core.map(t => <img src={getReplayIconPath('heroes',t)} width="52" height="52" alt="" loading="lazy" />)}
-        </div>
-        <strong>{s.team} <Arrow /></strong>
-        <span class="rt-pick-core">{s.core.map(h => hero(h).name).join(' · ')}</span>
-        {s.first && <span class="rt-pick-first">Best flex <b>{hero(s.first.token).name}</b></span>}
-        <span class="rt-pick-angle">{tactics[s.team].angle}</span>
-        <span class="rt-pick-count">{s.general.size} bosses{ s.scoped.size ? ' + ' + [...s.scoped].map(bossLabel).join(', ') + ' on specific maps' : ''} · View guide</span>
-      </a>
+      <RaidCard team={s.team} href={teamHref(s.team)} title={s.team} art={heroArt(lead.id)}
+        label={count} detail={s.first && 'Best flex · ' + hero(s.first.token).name} />
     );
   })}
 </nav>
-<style>
-  .rt-picker { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
-  .rt-picker > a.rt-pick { display:flex; flex-direction:column; text-decoration:none; overflow:hidden; background:#131415; border:1px solid var(--tm-edge); border-radius:9px; color:var(--tm-copy); padding:0 1rem .8rem; }
-  .rt-picker > a.rt-pick:hover { border-color:var(--tm-gold); }
-  .rt-group { margin:0 -1rem; padding:1.2rem 1rem .85rem; background-position:center; background-size:cover; display:flex; gap:6px; }
-  .rt-group img { width:clamp(38px,4.6vw,56px); height:auto; border-radius:50%; aspect-ratio:1; }
-  .rt-pick strong { display:flex; align-items:center; justify-content:space-between; font-size:1.22rem; font-weight:660; color:var(--tm-fg); }
-  .rt-pick strong svg { color:var(--tm-gold); }
-  .rt-pick span { line-height:1.5; font-size:.9rem; }
-  .rt-pick .rt-pick-core { margin-block:.3rem .75rem; font-size:.8rem; color:var(--tm-muted); min-height:2.5em; }
-  .rt-pick .rt-pick-first { grid-column:1/-1; font-size:.92rem; display:flex; align-items:baseline; gap:0 .4rem; flex-wrap:wrap; margin-block:0 .45rem; }
-  .rt-pick-first b { color:var(--tm-gold); font-weight:620; }
-  .rt-pick .rt-pick-count { color:var(--tm-gold); font-size:.86rem; padding-top:.8rem; margin-top:auto; }
-  @media(max-width:960px) { .rt-picker { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } .rt-pick .rt-pick-core { min-height:0; } }
-  @media(max-width:560px) {
-    .rt-picker { grid-template-columns:1fr; }
-    .rt-picker > a.rt-pick { display:grid; grid-template-columns:minmax(0,1fr) auto; padding:0 .9rem .75rem; }
-    .rt-group { grid-column:1/-1; padding:.7rem .9rem; }
-    .rt-pick strong {grid-column:1/-1;}
-    .rt-pick .rt-pick-core { grid-column:1/-1; margin-block:.1rem .35rem; }
-    .rt-pick .rt-pick-angle, .rt-pick .rt-pick-count { grid-column:1/-1; }
-    .rt-pick .rt-pick-count { padding-top:.5rem; }
-  }
-</style>

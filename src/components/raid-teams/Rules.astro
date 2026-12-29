@@ -2,19 +2,41 @@
 import { viableRule } from '../../lib/raidTeams';
 import { days } from '../../lib/raidGuideData';
 ---
-<section class="rt-rules" id="viable-rule" aria-labelledby="viable-title">
-  <h3 id="viable-title">What counts as Viable?</h3>
-  <p><strong>Viable</strong> means a specific five and Machine of War can compete on the listed boss, tier and map.
-    Use the same {days} days of L4–M3 replays as Boss Meta. Compare that lineup with the boss’s META team on that exact fight.
-    Each needs at least {viableRule.runs} recordings and {viableRule.credits} credited names.</p>
-  <p>Take the higher of two medians, the META team’s damage and the damage across all lineups on the fight.
-    The other lineup needs at least <strong>{viableRule.percent}%</strong> of that number. Each recording counts once in its group.
-    A different machine counts as a different lineup. We show a source split when results vary.</p>
-  <p>A YouTube credit identifies the uploader. Raidman credits the player. Names can repeat across sources and the same battle can appear twice.
-    A low sample or a missing badge leaves room for more evidence. Gear, positioning and boss movement can change your result.</p>
-</section>
+<details class="rt-rules" id="viable-rule">
+  <summary id="viable-title"><span>What do <b class="rt-meta">META</b>, <b class="rt-alt">Alternate</b> and <b class="rt-viable">Viable</b> mean?</span></summary>
+  <div class="rt-definitions">
+    <p><b class="rt-meta">META</b> is the highest-scoring eligible lineup against a boss.</p>
+    <p><b class="rt-alt">Alternate</b> is the highest-scoring eligible lineup from a different team type. It can rank below several versions of the META team.</p>
+    <p><b class="rt-viable">Viable</b> is an extra lineup for a specific boss, tier and map. In {days} days, both the swap and the META lineup need at least {viableRule.runs} runs and {viableRule.credits} credited names each. The swap’s median must reach {viableRule.percent}% of the higher median of the META lineup and the whole field.</p>
+    <a class="rt-tactics-link" href="/guild-raid/scoring/">Explore the scoring guide →</a>
+    <a class="rt-tactics-link" href="/guild-raid/scoring/#viable-rule">Try the {viableRule.percent}% rule →</a>
+  </div>
+</details>
+<script>
+  const rules = document.querySelector<HTMLDetailsElement>('.rt-rules');
+  if (rules) {
+    const openRules = () => {
+      if (location.hash === '#viable-rule' || location.hash === '#viable-title') {
+        rules.open = true;
+        rules.querySelector('summary')?.focus({preventScroll:true});
+        rules.scrollIntoView({block:'start'});
+      }
+    };
+    document.querySelectorAll('a[href="#viable-rule"]').forEach(a => a.addEventListener('click', () => {
+      if (location.hash === '#viable-rule') openRules();
+    }));
+    addEventListener('hashchange',openRules);
+    openRules();
+  }
+</script>
 <style>
-  .rt-rules { border-left: 3px solid #73d9b6; padding: .45rem 1.2rem; margin: 1.4rem 0; line-height: 1.58; max-width: 88ch; }
-  .rt-rules h3 { color: #93e6c3; margin-bottom: .4rem; font-size: 1.1rem; }
-  .rt-rules p + p { margin-top: .65rem; }
+  .rt-rules { margin:1.45rem 0 1rem; border:1px solid #3c4848; border-radius:10px; background:#131a19; }
+  .rt-rules summary { font-size:1rem; color:var(--tm-fg); padding:.95rem 1.1rem; line-height:1.5; }
+  .rt-rules summary::marker { color:var(--tm-gold); }
+  .rt-rules summary span { padding-left:.25em; }
+  .rt-rules[open] summary { border-bottom:1px solid #37423e; }
+  .rt-definitions { max-width:83ch; padding:1rem 1.15rem .55rem; font-size:.93rem; line-height:1.6; }
+  .rt-definitions p { margin:0 0 .55rem; }
+  .rt-definitions a { margin-right:1.4rem; }
+  @container rt (width < 34rem) { .rt-rules summary { font-size:.91rem; padding:.85rem; } .rt-definitions { padding:.9rem; } }
 </style>

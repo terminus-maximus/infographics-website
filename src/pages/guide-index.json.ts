@@ -36,6 +36,7 @@ export function GET() {
   names.set('/news/spoils-of-grotmas/', ['Spoils of Grotmas', 'Stikkbombs Gobbo’s Sack T’au Aeldari shop Krates relics Squig Smash Da Red Gobbo']);
   names.set('/heroes/', ['Hero Guides', 'ratings rankings directory']);
   names.set('/guild-raid/', ['Guild Raid', 'bosses teams']);
+  names.set('/guild-raid/scoring/', ['Guild Raid Scoring', 'scoring rules Boss Meta Alternate Viable lineup score formula median evidence tier weights replay ranking']);
   names.set(raidMetaHref, ['Raid Meta', 'Overall Raid Meta Guild Raid teams core flex boss coverage viable average damage Custodes']);
   for (const team of teamNames) names.set(teamHref(team), [team + ' Raid Team', 'Guild Raid best flex heroes build order rankings ' + tactics[team].search]);
   names.set('/lre/', ['LRE · Legendary Release Events', 'legendary events']);

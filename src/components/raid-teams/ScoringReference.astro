@@ -1,0 +1,155 @@
+---
+import policy from '../../data/boss-meta-policy.json';
+import { viableRule } from '../../lib/raidTeams';
+import { raidMetaHref } from '../../data/raidMetaGraphics';
+---
+<section class="gs-block gs-reference" id="rules" aria-labelledby="rules-title">
+  <div class="gs-heading"><h2 id="rules-title">Full scoring rules</h2><button type="button" data-open-rules hidden>Expand all</button></div>
+  <details>
+    <summary>Which runs count?</summary>
+    <div>
+      <p>
+      The <a href="/replay-library/">Replay Library</a> combines reviewed YouTube videos and
+      source-reported Raidman battle records. We use the upload date for YouTube and the battle date for
+      Raidman. A recent upload can show an older battle. The newest complete qualifying record before quality exclusions sets
+      the cutoff for every team.
+      </p>
+      <p>
+      A lineup needs a recognized team type. The same five distinct heroes and Machine of War need at least {policy.minimum_exact_team_replays} complete
+      runs against the same main boss in {policy.evidence_window_days} days. Only the looping tiers count
+      ({policy.eligible_stages.join(", ")}). The library also keeps older runs.
+      </p>
+    </div>
+  </details>
+  <details>
+    <summary>Compare damage within each tier</summary>
+    <div>
+      <p>
+      Divide each replay’s damage by the freshness-weighted median for the same boss and tier in the
+      same window. Even a lineup with a single run contributes to that median.
+      The weight of a recording halves every {policy.recency_half_life_days} days.
+      The team’s tier result is the weighted average of those relative damage values.
+      </p>
+    </div>
+  </details>
+  <details>
+    <summary>How much do repeat runs count?</summary>
+    <div>
+      <p>
+      Add the freshness weights for that exact team and tier to get its effective support. The support
+      factor is <code>effective support / (effective support + {policy.tier_support_prior})</code>.
+      Two fresh runs give about {Math.round(200 / (2 + policy.tier_support_prior))}% of a tier’s weight.
+      Five fresh runs give about {Math.round(500 / (5 + policy.tier_support_prior))}%. That small gap lets a team with fewer runs win on damage.
+      </p>
+    </div>
+  </details>
+  <details>
+    <summary>Compare tiers against M1</summary>
+    <div>
+      <p>M1 is the baseline. Each step adds 10% of M1’s weight, from 20% below M1 at L4 to 20% above it at M3.</p>
+      <dl class="tier-weights">
+      {Object.entries(policy.stage_importance).map(([tier, weight]) => (
+      <div><dt>{tier}</dt><dd>{weight.toFixed(2)}</dd></div>
+      ))}
+      </dl>
+      <p>
+      Multiply each tier’s relative damage by its support factor and the tier weight above.
+      Add the results and divide by the total weight of the tiers recorded for that boss in the
+      same window. A tier the team missed contributes zero. Multiply by 100 to get the ranking score.
+      </p>
+    </div>
+  </details>
+  <details>
+    <summary>Choose the two teams</summary>
+    <div>
+      <p>
+      The highest-scoring eligible lineup is the <strong>META</strong>. The highest-scoring eligible lineup
+      from a different archetype is the <strong>Alternate</strong>. Exact team identity breaks ties
+      alphabetically. Each boss follows the same rule.
+      </p>
+      <p>
+      If either spot is empty, we run the same calculation over {policy.fallback_window_days} days.
+      An existing {policy.evidence_window_days}-day META keeps its spot. The Alternate must still use
+      a different archetype. If neither window supplies an eligible team, that spot stays empty.
+      Only compare scores for the same boss and time window.
+      </p>
+    </div>
+  </details>
+  <details>
+    <summary>Read the replay examples</summary>
+    <div>
+      <p>
+      Each Boss Meta list shows up to ten runs with those exact five heroes and Machine of War in the selected
+      window. L4–M3 examples come first, highest damage first. L1–L3 runs can fill the remaining
+      places to show positioning and execution. They never affect eligibility, rankings or statistics.
+      </p>
+      <p>
+      Replay counts, average damage and maximum damage cover all qualifying L4–M3 runs for that
+      lineup in its window. We don’t adjust damage for map or hero investment. The score
+      measures relative performance and support, so it doesn’t predict your damage or express a
+      confidence percentage.
+      </p>
+      <p>
+      Raidman supplies its own damage figures. We count matching hashes across Raidman libraries
+      once. The same battle may also appear on YouTube. Recordings can share a player or battle,
+      and new evidence can change the picks.
+      </p>
+    </div>
+  </details>
+
+  <details id="map-qualification">
+    <summary>How does a Viable swap qualify?</summary>
+    <div>
+      <p>After selecting META and Alternate, compare additional exact lineups from the four team guides with the current META lineup on one boss, tier and known map. Changing a machine creates a new lineup. Changing the order of the same five heroes does not.</p>
+      <p>Each lineup needs {viableRule.runs} or more recordings and at least {viableRule.credits} distinct credited names within the {policy.evidence_window_days}-day window. The credited name is the uploader on YouTube and the player on Raidman. Unknown names do not count. A name can appear on both sites.</p>
+      <p>Use ordinary medians for this comparison. Find the higher of the META median and the median of all ranked runs for this fight, including single runs and unclassified lineups. The candidate median must reach at least {viableRule.percent}% of the higher number before rounding. Each run counts once within its group.</p>
+      <p>A single source can qualify. Check the source breakdown for differences, small samples and repeat contributors. A missing label can mean the sample is too small. Gear, boss movement and positioning can change your result.</p>
+      <a href="#viable-rule">Try a real map →</a>
+    </div>
+  </details>
+  <details id="coverage">
+    <summary>How do team coverage and flex rankings work?</summary>
+    <div>
+      <p><a href={raidMetaHref + '#compare'}>Raid Meta</a> compares recent boss-wide picks. A team card counts each boss once for either META or Alternate. For two teams, count gold when either owns META. If only the Alternate matches, show blue. Otherwise there’s a gap, even when a Viable swap works on a specific map.</p>
+      <p>In a team guide, a flex hero is a hero outside the team’s core. Count each boss once across all current roles, including Viable. Break ties by META coverage, then Alternate coverage, then the guide’s build priority and hero identifier. Several maps against one boss still count once.</p>
+      <p>The roster checker assumes the team’s core and tests your chosen flex heroes and machines. It shows map-only coverage separately. A guide can recommend a different flex order from the dated artwork, which orders portraits by replay frequency.</p>
+    </div>
+  </details>
+  <details id="seasons">
+    <summary>Does gold guarantee a replay on this season’s map?</summary>
+    <div>
+      <p>No. The season filter takes its L4–M3 bosses from the published guide and shows the same boss-wide rankings. Exact counts require the matching boss, tier, map, five heroes and machine. A season’s guide can recommend a different lineup for that fight.</p>
+      <p>Use the season guide to confirm your encounter. Open the matching team guide for replays and the <a href="/replay-library/">Replay Library</a> for a wider search. The statistics above use main bosses. Earlier tiers, older evidence and map-specific swaps have separate roles.</p>
+    </div>
+  </details>
+</section>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-open-rules]');
+  const entries = [...document.querySelectorAll<HTMLDetailsElement>('.gs-reference details')];
+  if (toggle) {
+    const all = () => entries.every(e => e.open);
+    const reflect = () => toggle.textContent = all() ? 'Collapse all' : 'Expand all';
+    entries.forEach(e => e.addEventListener('toggle',reflect));
+    toggle.hidden = false;
+    toggle.addEventListener('click',() => {
+      const open = !all();
+      entries.forEach(e => e.open = open);
+      reflect();
+    });
+    const jump = () => {
+      const id = location.hash.slice(1);
+      const rule = id && entries.find(e => e.id === id);
+      if (rule) rule.open = true;
+      if (id.startsWith('score-detail-boss-')) {
+        const el = document.getElementById(id);
+        const card = el?.closest<HTMLElement>('[data-score-flip]');
+        if (card && !card.classList.contains('is-flipped')) {
+          card.querySelector<HTMLButtonElement>('[data-flip-open]')?.click();
+          card.scrollIntoView({block:'center'});
+        }
+      }
+    };
+    addEventListener('hashchange',jump);
+    jump();
+  }
+</script>

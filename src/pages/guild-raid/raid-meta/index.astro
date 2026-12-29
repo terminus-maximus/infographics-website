@@ -5,68 +5,45 @@ import Footer from '../../../components/Footer.astro';
 import GuideOpening from '../../../components/art/GuideOpening.astro';
 import TeamPicker from '../../../components/raid-teams/TeamPicker.astro';
 import RaidInfographic from '../../../components/raid-teams/RaidInfographic.astro';
+import RaidComparison from '../../../components/raid-teams/RaidComparison.astro';
 import { raidMetaGraphic } from '../../../data/raidMetaGraphics';
 import Arrow from '../../../components/art/Arrow.astro';
 import { guildRaidCrumb } from '../../../lib/coverBreadcrumbs';
-import { raidRows, teamSummary, through, hero, days } from '../../../lib/raidGuideData';
-import { bossLabel, bossSlug, mapNumber } from '../../../lib/raidTeams';
-import { getReplayIconPath } from '../../../lib/replayLibrary';
+import { teamSummary, hero } from '../../../lib/raidGuideData';
 import '../../../styles/raid-teams.css';
 const graphic = raidMetaGraphic('Overall');
-const rows = raidRows.filter(r => !r.historical);
-const bosses = [...new Set(rows.map(r => r.boss))];
 const [widest, runnerUp] = [...teamSummary].sort((a,b) => b.general.size - a.general.size);
-const lead = widest.general.size > runnerUp.general.size ?
-  widest.team + ' covers the most bosses with ' + widest.nMeta + ' META and ' + widest.nAlt +
-    ' Alternate picks. See the best flex heroes for each team and where to use them.' :
-  'Compare the best flex heroes for each team and where to use them.';
 ---
 <Layout title="Raid Meta | Terminus Maximus" description="Compare Tacticus Guild Raid teams by boss coverage and average damage. See which flex heroes and Machines of War to build next." image={graphic.preview}>
   <Header />
   <main class="tm-guide tm-raid-teams" data-tm-landscape={graphic.tableStart}>
     <GuideOpening title="Raid Meta" prefix="Tacticus" kicker={guildRaidCrumb} hero={hero('Traj').id}
       artwork={graphic.image} artworkTitle={graphic.title}
-      summary={lead}
-      cta="Team guides" target="#choose-team">
-      <a slot="buttons" class="tm-button" href="/guild-raid/boss-meta/">Choose a boss <Arrow /></a>
+      summary="Choose two teams. How many bosses can you cover with a gold META pick?"
+      cta="Compare teams" target="#compare">
+      <a slot="buttons" class="tm-button" href="#choose-team">Team guides <Arrow /></a>
+      <a slot="buttons" class="tm-button" href="/guild-raid/boss-meta/">Boss Meta <Arrow /></a>
     </GuideOpening>
     <div class="tm-wrap tm-manual rt-body">
-      <section id="choose-team" aria-label="Raid team guides"><TeamPicker /></section>
-      <RaidInfographic graphic={graphic} />
-      <section class="rt-block" aria-labelledby="coverage-title">
-        <div class="rt-section-title">
-          <h2 id="coverage-title">Where can I attack?</h2>
-          <small>{days} days of replays through {through}</small>
-        </div>
-        <p class="rt-intro">Pick a role to open that lineup. The table updates with new replays.
-          <strong class="rt-meta"> META</strong> leads the boss ranking.
-          <strong class="rt-alt"> Alternate</strong> is the top pick from a different team type.
-          <strong class="rt-viable"> Viable</strong> applies only to the listed tier and map.</p>
-        <div class="rt-matrix" role="list" aria-label="Boss matchups">
-          <div class="rt-columns" aria-hidden="true"><span>Boss</span>{teamSummary.map(s => <span>{s.team}</span>)}</div>
-          {bosses.map(boss => (
-            <div class="rt-columns rt-entry" role="listitem">
-              <a class="rt-mboss" href={'/guild-raid/boss-meta/#' + bossSlug(boss)}><img src={getReplayIconPath('bosses',boss)} width="42" height="42" alt="" loading="lazy" />{bossLabel(boss)}</a>
-              {teamSummary.map(s => {
-                const choices = rows.filter(r => r.boss === boss && r.team === s.team);
-                return (
-                  <div class:list={['rt-cell',{'rt-none':!choices.length}]}>
-                    {choices.length ? choices.map(r => (
-                      <a href={r.href} class={'rt-' + (r.comparison ? 'viable' : r.role === 'META' ? 'meta' : 'alt')}>
-                        <span>{s.team}</span>
-                        <b>{r.comparison ? 'Viable · ' + r.comparison.tier + '/' + mapNumber(r.comparison.map) : r.role === 'META' ? 'META' : 'Alternate'}</b>
-                      </a>
-                    )) : <span aria-hidden="true">—</span>}
-                  </div>
-                );
-              })}
-            </div>
-          ))}
-        </div>
-        <p class="rt-info">A dash means there’s no current recommendation here. <a href="/guild-raid/boss-meta/">Boss Meta</a> also covers teams such as Custodes and keeps the older 365-day picks.</p>
-        <p class="rt-info"><a href="/guild-raid/boss-meta/#viable-rule">How the 80% Viable rule works →</a></p>
-      </section>
+      <div class="rt-lead">
+        <RaidInfographic graphic={graphic} />
+        <section id="choose-team" aria-labelledby="guides-title">
+          <h2 id="guides-title">Team guides</h2>
+          <p class="rt-intro">{widest.general.size > runnerUp.general.size ?
+            `${widest.team} covers the most bosses with ${widest.nMeta} META and ${widest.nAlt} Alternate picks.` :
+            'Compare META and Alternate picks across all bosses.'} Open a guide for flex heroes, machines and replays.</p>
+          <TeamPicker />
+        </section>
+      </div>
+      <RaidComparison />
     </div>
   </main>
   <Footer />
 </Layout>
+<style>
+  #choose-team :global(.raid-cards) { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  #choose-team .rt-intro { font-size:.945rem; }
+  @container rt (width < 390px) {
+    #choose-team :global(.raid-cards) { gap:9px; }
+  }
+</style>

@@ -1,0 +1,73 @@
+---
+import Arrow from '../art/Arrow.astro';
+import { displaySources, tileScene } from '../../lib/displayPreviews';
+
+interface Props {
+  title: string;
+  label: string;
+  href: string;
+  detail?: string;
+  art: { scene: string; figure?: string; framing?: string };
+  current?: boolean;
+  team?: string;
+}
+const { label, title, href, art, current, team, detail } = Astro.props;
+const scene = await tileScene('/design/' + art.scene + '.webp');
+const figure = art.figure && '/design/' + art.figure + '.webp';
+const sources = figure ? await displaySources('figure', figure) : {};
+---
+<a class:list={['raid-card', { current }]} href={href} data-team={team} data-art={art.figure}
+  style={art.framing} aria-label={[title, label, detail].filter(Boolean).join('. ')}>
+  <span class="raid-scene" style={{ backgroundImage: 'url(' + scene + ')' }}></span>
+  {figure && <img src={figure} {...sources} loading="lazy" decoding="async" alt="" />}
+  <span class="tm-mini">{label}</span>
+  <strong>{title}</strong>
+  <Arrow />
+</a>
+<style>
+  a.raid-card {
+    position:relative; isolation:isolate; display:flex; flex-direction:column; align-items:flex-start;
+    overflow:hidden; min-width:0; container-type:inline-size; box-sizing:border-box;
+    border-radius:12px; border:1px solid #ffffff32; padding:clamp(14px,1.55vw,23px);
+    min-height:clamp(152px,12vw,180px); color:var(--tm-fg); text-decoration:none;
+    background:#161716; line-height:1.2;
+  }
+  .raid-scene, .raid-card::after { position:absolute; inset:0; }
+  .raid-scene { z-index:-3; background:center / cover; opacity:.8; }
+  .raid-card img {
+    position:absolute; z-index:-2; pointer-events:none; filter:drop-shadow(-6px 8px 12px #05050694);
+    top:42%; left:78%; height:var(--art-h); width:auto; max-width:none;
+    transform:translate(calc(-1 * var(--art-x)),calc(-1 * var(--art-y)));
+  }
+  .raid-card::after {
+    content:''; z-index:-1;
+    background:linear-gradient(95deg,#0c0c0de8 5%,#0e0d0ed4 33%,transparent 78%),
+      linear-gradient(0deg,#070707bd,transparent 56%);
+  }
+  a.raid-card.current {
+    background:linear-gradient(#181815,#181815) padding-box,linear-gradient(124deg,#ffda7d,#aa823b 33%,#ffffff32 80%) border-box;
+    border-color:transparent;
+  }
+  .raid-card .tm-mini { color:var(--team-ink,var(--tm-gold)); font-size:.66rem; letter-spacing:.1em; }
+  .raid-card strong { color:var(--tm-fg); font-size:clamp(1.13rem,10cqi,1.7rem); letter-spacing:-.035em; max-width:75%; text-shadow:0 1px 10px #000; text-wrap:balance; margin:.5rem 0 .7rem; }
+  .raid-card :global(svg) { margin-top:auto; width:22px; height:22px; color:var(--tm-gold); }
+  a.raid-card:hover, a.raid-card:focus-visible { border-color:var(--tm-gold); text-decoration:none; }
+  @media(prefers-reduced-motion:no-preference) {
+    .raid-card :global(svg) { transition:transform .18s; }
+    .raid-card:hover :global(svg) { transform:translateX(4px); }
+  }
+  .raid-card[data-art="raids/avatar"] img { left:71%; }
+  @container raid-cards (width < 510px) {
+    a.raid-card { padding:14px; min-height:146px; }
+    .raid-card img { height:calc(var(--art-phone) * .85); top:65%; left:68%; }
+    .raid-card[data-art="raids/avatar"] img { left:56%; top:62%; }
+    .raid-card[data-art="heroes/exitor-rho"] img { top:60%; }
+    .raid-card::after { background:linear-gradient(158deg,#0d0d0eee 5%,#101012ad 32%,transparent 63%),linear-gradient(90deg,#09090a9e,transparent 70%); }
+    .raid-card strong { max-width:100%; margin-top:.32rem; }
+  }
+  @container raid-cards (width < 350px) {
+    a.raid-card { padding:10px; min-height:137px; }
+    .raid-card strong { font-size:1rem; }
+    .raid-card .tm-mini { font-size:.6rem; }
+  }
+</style>

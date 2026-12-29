@@ -19,7 +19,7 @@ export function raidMetaGraphic(subject: TeamName | 'Overall') {
     tableStart: 548 / 1920,
     readingNote: overall
       ? 'Each cell shows one lineup’s average damage. Rankings also weigh tier, run count and recency.'
-      : 'Flex portraits follow replay frequency. The build order above ranks heroes by how many bosses they cover.',
+      : 'Flex portraits follow replay frequency. The build order below counts how many bosses each hero covers.',
     alt: overall
       ? 'Average damage and Meta or Alternate coverage for Laviscus, Battlesuits, Neuro, AdMech and Custodes against ten Guild Raid bosses.'
       : subject + ' core heroes, flex choices, Machines of War, run counts and damage by boss. The lineup table below links to the recommended fights.',

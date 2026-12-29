@@ -1,0 +1,166 @@
+---
+import { raidRows, days, damage, lineupName, machine } from '../../lib/raidGuideData';
+import { viableRule, mapNumber, bossLabel } from '../../lib/raidTeams';
+import { getReplayIconPath } from '../../lib/replayLibrary';
+import Arrow from '../art/Arrow.astro';
+const cases = raidRows.flatMap(row => {
+  const proof = row.comparison;
+  if (!proof || !row.benchmark) return [];
+  const fight = bossLabel(row.boss) + ' ' + proof.tier + ' · map ' + mapNumber(proof.map);
+  const threshold = proof.reference * viableRule.percent / 100;
+  return [{ row, proof, fight, threshold, meta:row.benchmark.archetype,
+    label: row.boss + ' ' + proof.tier + ' · ' + mapNumber(proof.map) + ' · ' + row.team }];
+});
+const start = cases.find(c => c.row.boss === 'Dorn' && c.row.team === 'AdMech') ?? cases[0];
+---
+<section id="viable-rule" class="gs-block gs-test" aria-labelledby="viable-title" data-percent={viableRule.percent}>
+  <div class="gs-heading">
+    <h2 id="viable-title">Would this swap qualify?</h2>
+    {start && <label class="gs-case" data-sc-js hidden>Fight
+      <span class="gs-select"><span aria-hidden="true" data-selected-score-fight></span><select id="score-fight">{cases.map(c => <option value={c.row.anchor} selected={start === c}>{c.label}</option>)}</select></span>
+    </label>}
+  </div>
+  <p class="gs-intro">A <b>Viable</b> lineup must reach {viableRule.percent}% of the higher of two medians on the same boss, tier and map. Each lineup needs at least {viableRule.runs} runs and {viableRule.credits} credited names in {days} days.</p>
+  {start ? <div class="gs-lab">
+    <div class="gs-simulator" data-sc-js hidden>
+      <p class="gs-kicker" data-mode>Recorded result</p>
+      <div class="gs-answer"><strong data-percent-result></strong><b data-pass></b></div>
+      <p data-reason></p>
+      <label for="try-median">Try a different median <output for="try-median" data-result></output></label>
+      <div class="gs-range">
+        <input id="try-median" type="range" min="0" step=".1" aria-describedby="target-note" />
+        <span class="gs-cutoff" aria-hidden="true">{viableRule.percent}%</span>
+      </div>
+      <p id="target-note">The cutoff is <strong data-target></strong> damage. Your test leaves the recorded results unchanged.</p>
+      <div class="gs-presets">
+        <button type="button" data-try="low">Just below</button>
+        <button type="button" data-try="edge">At cutoff</button>
+        <button type="button" data-try="actual">Reset</button>
+      </div>
+      <label class="gs-short"><input type="checkbox" id="sample-short" />What if there were only {viableRule.runs - 1} swap replays?</label>
+      <span class="gs-sr" role="status" aria-atomic="true" data-verdict></span>
+    </div>
+    <div>
+      {cases.map(c => {
+        const {row,proof,threshold,meta} = c;
+        const {field,candidate,reference} = proof;
+        return (
+          <article data-fight={row.anchor} data-actual={candidate.median} data-reference={reference} hidden={c !== start}>
+            <header>
+              <img src={getReplayIconPath('maps',proof.map)} width="54" height="80" alt="" loading="lazy" />
+              <div><h3>{c.fight}</h3><p>{row.team} · {machine(row.machine).name}</p></div>
+            </header>
+            <dl class="gs-evidence">
+              <div class:list={{'gs-base':proof.meta.median === reference}}>
+                <dt>META · {meta}<small>{proof.meta.n} runs · {proof.meta.names} names</small></dt>
+                <dd>{damage(proof.meta.median)}</dd>
+              </div>
+              <div class:list={{'gs-base':field.median === reference}}>
+                <dt>All lineups<small>{field.n} runs on this fight</small></dt><dd>{damage(field.median)}</dd>
+              </div>
+              <div><dt>Minimum median<small>{viableRule.percent}% of {damage(reference)}</small></dt><dd>{damage(threshold)}</dd></div>
+              <div class="gs-actual"><dt>Recorded · {row.team}<small>{candidate.n} runs · {candidate.names} names</small></dt><dd>{damage(candidate.median)}</dd></div>
+            </dl>
+            <noscript><p>The swap clears the cutoff with {(candidate.median * 100 / reference).toFixed(1)}% of the benchmark.</p></noscript>
+            <details>
+              <summary>See both lineups</summary>
+              <p><b>Viable</b> · {lineupName(row.heroes,row.machine)}</p>
+              <p><strong>META</strong> · {lineupName(row.benchmark!.heroes,row.benchmark!.mow)}</p>
+            </details>
+            <a href={row.href}>Compare the replays <Arrow /></a>
+          </article>
+        );
+      })}
+    </div>
+  </div> : <p>No extra lineups currently meet the map rule. <a href="/guild-raid/boss-meta/">See the ranked teams →</a></p>}
+  <p class="gs-note">The field includes every qualifying lineup on that fight, even one seen only once. The gold number sets the benchmark. Each recording counts once in its group. Check source differences in the team guide.</p>
+</section>
+<script>
+  const section = document.querySelector<HTMLElement>('.gs-test');
+  const choose = document.querySelector<HTMLSelectElement>('#score-fight');
+  if (section && choose) {
+    const panel = section;
+    const fight = choose;
+    const q = (s:string) => panel.querySelector<HTMLElement>(s)!;
+    const input = panel.querySelector<HTMLInputElement>('#try-median')!;
+    const short = panel.querySelector<HTMLInputElement>('#sample-short')!;
+    const rows = [...panel.querySelectorAll<HTMLElement>('[data-fight]')];
+    const cutoff = Number(panel.dataset.percent);
+    const format = (n:number) => n.toLocaleString('en-US',{maximumFractionDigits:1});
+    let actual = 0, reference = 1, target = 0;
+    function display() {
+      const value = input.valueAsNumber;
+      const rate = 100 * value / reference;
+      const pass = !short.checked && value >= target;
+      const status = short.checked ? 'Too few runs' : pass ? 'Viable' : 'Below cutoff';
+      const pct = (rate < cutoff && rate > cutoff - .05 ? '<' + cutoff : rate.toFixed(1)) + '%';
+      q('[data-mode]').textContent = value === actual && !short.checked ? 'Recorded result' : 'What if?';
+      q('[data-result]').textContent = format(value);
+      q('[data-percent-result]').textContent = pct;
+      q('[data-pass]').textContent = status;
+      q('.gs-simulator').dataset.passes = String(pass);
+      q('[data-reason]').textContent = short.checked ? 'Both lineups need enough runs, even when the damage clears the cutoff.' :
+        value === target ? 'Exactly at the cutoff. Meeting it is enough.' :
+        format(Math.abs(value-target)) + (pass ? ' above the minimum median.' : ' more damage needed to qualify.');
+      q('[data-verdict]').textContent = fight.selectedOptions[0].text + '. ' + pct + '. ' + status + '. ' + q('[data-reason]').textContent;
+      input.setAttribute('aria-valuetext',format(value) + ' damage. ' + pct + ' of the benchmark.');
+      input.style.setProperty('--fill',100*value/Number(input.max)+'%');
+    }
+    function reset() {
+      fight.parentElement!.querySelector<HTMLElement>('[data-selected-score-fight]')!.textContent = fight.selectedOptions[0].text;
+      for (const row of rows) {
+        row.hidden = row.dataset.fight !== fight.value;
+        if (row.hidden) continue;
+        reference = Number(row.dataset.reference);
+        actual = Number(row.dataset.actual);
+      }
+      target = reference * cutoff / 100;
+      q('[data-target]').textContent = format(target);
+      input.max = String(Math.ceil(Math.max(reference * 1.55,actual * 1.12)));
+      q('.gs-range').style.setProperty('--cut',100*target/Number(input.max)+'%');
+      input.value = String(actual);
+      short.checked = false;
+      display();
+    }
+    function chooseFight() {
+      if (location.protocol !== 'file:') {
+        const url = new URL(location.href);
+        url.searchParams.set('fight',fight.value);
+        history.replaceState(history.state,'',url);
+      }
+      reset();
+    }
+    const match = new URLSearchParams(location.search).get('fight');
+    if (rows.some(row => row.dataset.fight === match)) fight.value = match!;
+    section.querySelectorAll<HTMLElement>('[data-sc-js]').forEach(el => el.hidden = false);
+    document.querySelectorAll<HTMLAnchorElement>('[data-test-fight]').forEach(a => {
+      a.addEventListener('click',event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        fight.value = a.dataset.testFight!;
+        chooseFight();
+        location.hash = 'viable-rule';
+        panel.scrollIntoView({block:'start'});
+        fight.focus({preventScroll:true});
+      });
+    });
+    fight.addEventListener('change',chooseFight);
+    input.addEventListener('keydown', event => {
+      const steps:Record<string,number> = { ArrowLeft:-1, ArrowDown:-1, ArrowRight:1, ArrowUp:1, PageDown:-10, PageUp:10 };
+      if (!Object.hasOwn(steps,event.key) || event.ctrlKey || event.altKey || event.metaKey) return;
+      event.preventDefault();
+      input.valueAsNumber += steps[event.key] * Math.max(1, Math.round(reference / 100));
+      display();
+    });
+    input.addEventListener('input',display);
+    short.addEventListener('change',display);
+    for (const button of panel.querySelectorAll<HTMLButtonElement>('[data-try]')) {
+      button.addEventListener('click', () => {
+        if (button.dataset.try === 'actual') return reset();
+        input.value = String(button.dataset.try === 'edge' ? target : target - 1);
+        display();
+      });
+    }
+    reset();
+  }
+</script>

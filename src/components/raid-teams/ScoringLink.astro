@@ -1,0 +1,59 @@
+---
+import Arrow from '../art/Arrow.astro';
+import { heroArt } from '../../lib/heroArt';
+import { displaySources, tileScene } from '../../lib/displayPreviews';
+
+const art = heroArt('votanMemnyr');
+const figure = '/design/' + art.figure + '.webp';
+const sources = await displaySources('figure',figure);
+const scene = await tileScene('/design/' + art.scene + '.webp');
+---
+<div class="scoring-banner">
+<a class="scoring-link" href="/guild-raid/scoring/" style={{'--place':'url(' + scene + ')'}}>
+  <img src={figure} {...sources} alt="" loading="lazy" decoding="async" />
+  <span>
+    <b>Guild Raid scoring</b>
+    <span class="scoring-labels"><em>META</em> <i>·</i> <em>Alternate</em> <i>·</i> <em>Viable</em></span>
+  </span>
+  <span class="scoring-read">See how the labels work</span><Arrow />
+</a>
+</div>
+<style>
+  .scoring-banner { container:scoring-banner / inline-size; }
+  .scoring-link {
+    position:relative; isolation:isolate; display:flex; align-items:center; gap:.7rem; overflow:hidden;
+    border-radius:11px; border:1px solid #425151; padding:.96rem 1.3rem .96rem 8.2rem; min-height:93px; box-sizing:border-box;
+    background:linear-gradient(100deg,#153c4050,#142327 9rem,#111717 70%), var(--place) left 43% / 70% auto no-repeat;
+    text-decoration:none; color:var(--tm-fg); line-height:1.35;
+  }
+  .scoring-link img { position:absolute; left:-.65rem; top:45%; transform:translateY(-33%); width:9.2rem; max-width:none; z-index:-1; }
+  .scoring-link b { display:block; font-size:1.22rem; letter-spacing:-.02em; font-weight:650; }
+  .scoring-labels { display:inline-flex; align-items:center; flex-wrap:wrap; gap:.35em; margin-top:.2rem; font-size:.92rem; font-weight:550; }
+  .scoring-labels i, .scoring-labels em { font-style:normal; }
+  .scoring-labels em:first-child {color:#ffda83}
+  .scoring-labels em:nth-of-type(2) {color:#96dbf2}
+  .scoring-labels em:last-child {color:#93e6c3}
+  .scoring-read { color:var(--tm-gold); margin-left:auto; font-size:.94rem; font-weight:550; }
+  .scoring-link :global(svg) { flex:none; width:21px; height:21px; color:var(--tm-gold); }
+  .scoring-link:is(:hover,:focus-visible) { border-color:var(--tm-gold); }
+  @media(max-width:48rem) {
+    .scoring-link { min-height:80px; padding:.9rem .75rem .9rem 5.4rem; gap:.25rem; }
+    .scoring-link img { width:6.5rem; left:-.8rem; }
+    .scoring-link b { font-size:1rem; }
+    .scoring-link .scoring-labels { font-size:.8rem; }
+    .scoring-read { display:none; }
+    .scoring-link :global(svg) { margin-left:auto; width:17px; }
+  }
+  @media(max-width:24rem) {
+    .scoring-link { padding-left:4.15rem; padding-right:.46rem; }
+    .scoring-link img { width:5.7rem; left:-1.35rem; }
+    .scoring-link .scoring-labels { gap:.26em; font-size:.75rem; }
+  }
+  @container scoring-banner (width < 16rem) {
+    .scoring-link { padding:.5rem .34rem .5rem min(26%,82px); gap:4px; background-size:cover,cover; }
+    .scoring-link img { width:min(35%,115px); left:-6%; }
+    .scoring-link .scoring-labels { display:flex; flex-direction:column; align-items:start; gap:0; }
+    .scoring-labels i { display:none; }
+    .scoring-link :global(svg) { width:15px; }
+  }
+</style>

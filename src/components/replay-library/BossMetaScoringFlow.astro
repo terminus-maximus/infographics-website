@@ -10,7 +10,7 @@ const maxWeight = Math.max(...tiers.map(([, weight]) => weight));
 const supportExample = Math.round(100 * 2 / (2 + policy.tier_support_prior));
 const exampleBoss = "Ghaz";
 const choices = [
-  { slot: "META", label: "Meta", rule: "Highest-scoring eligible lineup." },
+  { slot: "META", label: "META", rule: "Highest-scoring eligible lineup." },
   { slot: "ALTERNATE", label: "Alternate", rule: "Highest-scoring lineup from a different archetype." }
 ].map(choice => ({
   ...choice,
@@ -22,7 +22,7 @@ const choices = [
   <figcaption class="flow-heading">
     <div>
       <h3 id="boss-flow-title">How a boss team earns its spot</h3>
-      <p>Follow a lineup from the Replay Library to the Meta and Alternate picks. Flip a card for the math.</p>
+      <p>Follow a lineup from the Replay Library to the META and Alternate picks. Flip a card for the math.</p>
     </div>
     <ScoringFlowMotion />
   </figcaption>
@@ -93,7 +93,7 @@ const choices = [
           <strong>{label}</strong>
           <p>{rule}</p>
         </div>
-        {team && <a class="team-example" href={`#${exampleBoss.toLowerCase()}-${slot.toLowerCase()}-team`}>
+        {team && <a class="team-example" href={`/guild-raid/boss-meta/#${exampleBoss.toLowerCase()}-${slot.toLowerCase()}-team`}>
           <img src={getReplayIconPath("bosses", exampleBoss)} width="36" height="36" loading="lazy" alt="" />
           <span><b>{exampleBoss} · {team.team_archetype}</b><small>{team.replay_count} runs{team.evidence_window_days && ` · ${team.evidence_window_days} days`}</small></span>
           {Number.isFinite(team.score) && <span class="team-score"><b>{team.score.toFixed(2)}</b><small>score</small></span>}
@@ -101,7 +101,7 @@ const choices = [
       </div>
     ))}
   </div>
-  <p class="fallback"><strong>Missing a pick?</strong> Look back {policy.fallback_window_days} days for the open slot. Keep an existing {policy.evidence_window_days}-day Meta. The Alternate still needs a different archetype. If no lineup qualifies, the slot stays empty.</p>
+  <p class="fallback"><strong>Missing a pick?</strong> Look back {policy.fallback_window_days} days for the open slot. Keep an existing {policy.evidence_window_days}-day META. The Alternate still needs a different archetype. If no lineup qualifies, the slot stays empty.</p>
 </figure>
 
 <style>
@@ -161,7 +161,7 @@ const choices = [
   .split { display: grid; grid-template-columns: repeat(2, 1fr); gap: .85rem; height: 24px; }
   .picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
   .pick { --lane-color: var(--gold); display: grid; align-content: start; border: 1px solid #645b3f; border-top: 3px solid var(--lane-color); border-radius: 8px; background: #211f18; }
-  .pick.alternate { --lane-color: #bfccd5; background: #1b1f21; border-color: #535d64; border-top-color: var(--lane-color); }
+  .pick.alternate { --lane-color: #96dbf2; background: #1b1f21; border-color: #535d64; border-top-color: var(--lane-color); }
   .pick-rule { padding: .8rem 1rem; }
   .pick-rule strong { color: var(--lane-color); font-size: 1.12rem; }
   .pick-rule p { margin-top: .2rem; }
@@ -218,5 +218,14 @@ const choices = [
     .boss-flow .metric { font-size: 1.65rem; }
     .flow-heading h3 { font-size: 1.1rem; }
     .ranking strong { flex-shrink: 1; }
+  }
+  @container raid (width < 12rem) {
+    .boss-flow .tier-chart { gap:2px; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); }
+    .boss-flow .tier-chart span { font-size:.56rem; }
+    .boss-flow .tier-chart i { width:100%; }
+    .pick-rule, .team-example { padding:.25rem; }
+    .boss-flow .pick-rule strong { font-size:1rem; }
+    .boss-flow :global(.flip-back) { padding:.35rem; }
+    .boss-flow :global(.flip-close) { padding:.25rem; }
   }
 </style>

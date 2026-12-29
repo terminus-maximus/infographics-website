@@ -1,0 +1,29 @@
+---
+import { bossLabel, mapNumber, type TeamName } from '../../lib/raidTeams';
+import { guideCount, raidRows, rosterData } from '../../lib/raidGuideData';
+interface Props { team:TeamName; gapsOnly?:boolean }
+const { team, gapsOnly = false } = Astro.props;
+const { scoped } = guideCount(team);
+// A map swap on a boss that is already covered isn't an extra boss.
+const swaps = raidRows.filter(r => r.team === team && r.comparison && (!gapsOnly || scoped.has(r.boss)));
+const fights = rosterData(swaps);
+---
+{swaps.length > 0 && (
+  <nav class="rt-map-links" aria-label={team + ' map-specific lineups'}>
+    <b>{gapsOnly ? 'Viable only on' : 'Viable by map'}</b>
+    {swaps.map((r,i) => (
+      <a href={gapsOnly ? r.href : '#' + r.anchor}
+        data-map-seasons={gapsOnly ? Object.keys(fights[i].seasons).join(' ') : undefined}>
+        {bossLabel(r.boss) + " " + r.comparison!.tier + " · map " + mapNumber(r.comparison!.map) + " →"}
+      </a>
+    ))}
+  </nav>
+)}
+<style>
+  .rt-map-links { display:flex; align-items:center; flex-wrap:wrap; gap:0 .9rem; font-size:.87rem; }
+  .rt-map-links b { color:var(--rt-viable); font-weight:570; }
+  .rt-map-links a { display:inline-flex; align-items:center; min-height:44px; text-decoration:none; }
+  .rt-map-links a:hover { text-decoration:underline; }
+  :global(#lineups) .rt-map-links { border-top:1px solid var(--rt-line); padding:.4rem 0; margin-bottom:.45rem; }
+  :global(.rm-current) .rt-map-links { margin-top:-.5rem; margin-bottom:.25rem; gap:0 .6rem; font-size:.83rem; }
+</style>

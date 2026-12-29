@@ -1,27 +1,19 @@
 ---
+import { getReplayIconPath } from '../../lib/replayLibrary';
 import Unit from './Unit.astro';
 import { tactics } from '../../data/raidTeamTactics';
-import { bossLabel, describeFlexLead, teamCores } from '../../lib/raidTeams';
-import { hero, machine, days, through } from '../../lib/raidGuideData';
+import { bossLabel, describeFlexLead, mapNumber } from '../../lib/raidTeams';
+import { hero, days, through } from '../../lib/raidGuideData';
 import type { FlexPick, GuideRow, TeamName } from '../../lib/raidTeams';
 interface Props { team: TeamName; picks: FlexPick[]; rows: GuideRow[] }
 const { team, picks, rows } = Astro.props;
 const copy = tactics[team];
-const core = teamCores[team];
 const roles = [
   { key:'META', label:'META', style:'rt-meta' },
   { key:'VIABLE', label:'Viable', style:'rt-viable' },
   { key:'ALTERNATE', label:'Alternate', style:'rt-alt' },
 ] as const;
-const ordered = picks.map(p => p.token);
-const starter = copy.starter.filter(k => !k.startsWith('m:'));
-const sameFive = (r: GuideRow) => !r.absent.length && r.flex.length === starter.length && r.flex.every(h => starter.includes(h));
-const standard = rows.filter(sameFive);
-const matches = standard.length ? standard : rows.filter(r => !r.absent.length).slice(0, 1);
-const partners = (standard.length ? starter : matches[0]?.flex ?? []).slice().sort((a,b) => ordered.indexOf(a) - ordered.indexOf(b));
-const machines = [...new Set(matches.map(r => r.machine))];
-const expected = copy.priority.every((h,i) => picks[i]?.token === h) && picks.length === copy.priority.length;
-const sameLeaders = ordered[0] === copy.priority[0] && ordered[1] === copy.priority[1];
+const sameLeaders = picks[0]?.token === copy.priority[0] && picks[1]?.token === copy.priority[1];
 const reason = describeFlexLead(picks, token => hero(token).name, sameLeaders ? copy.reason : '');
 const intersection = picks.find(p => p.byRole.META.length + p.byRole.VIABLE.length + p.byRole.ALTERNATE.length > p.total);
 const overlap = intersection?.byRole.VIABLE.find(b => intersection.byRole.META.includes(b) || intersection.byRole.ALTERNATE.includes(b));
@@ -59,23 +51,40 @@ const example = overlap && intersection ? hero(intersection.token).name + ' appe
     )}
     <p class="rt-info" id="rt-counting">{example}We count each boss once. More bosses rank first, then more META picks, then more Alternate picks. We break any remaining ties by recommending who to build first.</p>
   </div>
-  <aside class="rt-first" aria-labelledby="rt-five-title">
-    <h3 id="rt-five-title">{matches.length ? 'Your first five' : team + ' core'}</h3>
-    <div class="rt-squad">
-      <div>
-        <p class="rt-kicker">Core heroes</p>
-        <div class="rt-portraits">{core.map(token => <Unit token={token} portrait />)}</div>
+  {picks.length > 0 && (
+    <aside class="rt-uses" aria-labelledby="uses-title" hidden>
+      <h3 id="uses-title">Where can I use this hero?</h3>
+      <label class="rt-sr" for="rt-flex-choice">Flex hero</label>
+      <select id="rt-flex-choice">
+        {picks.map(p => <option value={p.token}>{hero(p.token).name}</option>)}
+      </select>
+      <div aria-live="polite">
+        {picks.map(p => (
+          <div data-fights={p.token} hidden>
+            {rows.filter(r => !r.historical && r.flex.includes(p.token)).map(r => (
+              <a href={'#' + r.anchor} data-role={r.role}>
+                <img src={getReplayIconPath('bosses',r.boss)} width="35" height="35" loading="lazy" alt="" />
+                <span>{bossLabel(r.boss)}</span>
+                <span class="rt-role">{r.comparison ? 'Viable · ' + r.comparison.tier + ' map ' + mapNumber(r.comparison.map) : r.role === 'META' ? 'META' : 'Alternate'}</span>
+              </a>
+            ))}
+          </div>
+        ))}
       </div>
-      {partners.length > 0 && <div>
-        <p class="rt-kicker">First flex picks</p>
-        <div class="rt-portraits">{partners.map(token => <Unit token={token} portrait />)}</div>
-      </div>}
-    </div>
-    {machines.length > 0 && <div class="rt-start">
-      {machines.map(m => (
-        <p><strong>{machine(m).name}</strong>{' · '}{matches.filter(r => r.machine === m).map(r => bossLabel(r.boss)).join(', ')}</p>
-      ))}
-    </div>}
-    {expected && standard.length > 0 && <p class="rt-upgrade">{copy.upgrade}</p>}
-  </aside>
+    </aside>
+  )}
 </section>
+<script>
+  const chooser = document.querySelector<HTMLSelectElement>('#rt-flex-choice');
+  if (chooser) {
+    const update = () => {
+      for (const node of document.querySelectorAll<HTMLElement>('[data-fights]')) {
+        node.hidden = node.dataset.fights !== chooser.value;
+      }
+    };
+    chooser.closest('aside')!.hidden = false;
+    chooser.addEventListener('change',update);
+    window.addEventListener('pageshow',update);
+    update();
+  }
+</script>

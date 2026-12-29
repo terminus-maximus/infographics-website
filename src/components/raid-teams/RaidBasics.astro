@@ -1,0 +1,76 @@
+---
+import Arrow from '../art/Arrow.astro';
+import { currentGuildRaidSeason } from '../../data/guildRaid';
+import { raidMetaHref } from '../../data/raidMetaGraphics';
+---
+<section class="raid-basics" id="basics" aria-labelledby="basics-heading">
+  <div class="tm-row">
+    <h2 id="basics-heading">Guild Raid Basics</h2>
+    <a href={currentGuildRaidSeason.href}>Season {currentGuildRaidSeason.seasonNumber} maps <Arrow /></a>
+  </div>
+  <div class="basics-cards">
+    <article>
+      <img src="/images/campaign-events/basics/own-trio.webp" width="48" height="48" alt="" loading="lazy" />
+      <h3>Build around a core</h3>
+      <p>Your guild fights a rotation of bosses at harder tiers. Start with <strong>heroes who work together</strong>. Pair damage dealers with buffs and support, then change the last few slots for each boss.</p>
+      <a href="#raid-meta">Find your team <Arrow /></a>
+    </article>
+    <article>
+      <img src="/images/ranks/diamond-3.webp" width="48" height="48" alt="" loading="lazy" />
+      <h3>Make each upgrade count</h3>
+      <p>Build one team you can finish. Before spending on a second, check <strong>which bosses it adds</strong>. Give extra weight to heroes you can reuse across teams or other game modes.</p>
+      <a href={raidMetaHref + '#compare'}>Compare two teams <Arrow /></a>
+    </article>
+    <article>
+      <img src="/images/hero-profile/modes/raid.webp" width="48" height="48" alt="" loading="lazy" />
+      <h3>Watch the fight first</h3>
+      <p>Pick a lineup in <a href="/guild-raid/boss-meta/">Boss Meta</a>. Look for a replay on <strong>your tier and map</strong>. Watch the opening moves, where each hero stands and how the boss reacts before spending a token.</p>
+      <a href="/replay-library/">Open Replay Library <Arrow /></a>
+    </article>
+    <article>
+      <img src="/design/first-week/book-96970ee1f7.webp" width="48" height="48" alt="" loading="lazy" />
+      <h3>Read the three labels</h3>
+      <p><strong>META</strong> leads the boss ranking. <strong>Alternate</strong> is the best different team type. A <strong>Viable</strong> swap has evidence for one specific fight. Your roster and your guild’s progress decide which one fits.</p>
+      <a href="/guild-raid/scoring/">Try a scoring example <Arrow /></a>
+    </article>
+  </div>
+</section>
+<style>
+  .raid-basics { padding:2rem 0; border-top:1px solid var(--tm-edge); scroll-margin-top:5rem; container:basics / inline-size; }
+  .raid-basics .tm-row { margin:0 0 1rem; flex-wrap:wrap; gap:.25rem .75rem; }
+  .raid-basics .tm-row h2 { margin:0; font-size:clamp(1.45rem,2.55vw,1.94rem); }
+  .basics-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+  article {
+    --accent:#ffda83; display:grid; grid-template-columns:48px minmax(0,1fr); grid-template-rows:auto 1fr auto; gap:.42rem 1.1rem;
+    padding:1.25rem 1.5rem .75rem; border:1px solid #3d3b36; border-radius:12px;
+    background:radial-gradient(ellipse 12rem 10rem at 7% 28%,color-mix(in srgb,var(--accent) 12%,transparent),transparent),linear-gradient(115deg,#1c1c1e,#151515 84%);
+  }
+  article:nth-child(2) { --accent:#85e3ff; }
+  article:nth-child(3) { --accent:#ffad92; }
+  article:nth-child(4) { --accent:#93e6c3; }
+  article img { grid-row:1/4; width:48px; height:48px; object-fit:contain; filter:drop-shadow(0 3px 4px #0007); }
+  article h3 { color:var(--tm-fg); font-size:1.16rem; line-height:1.25; align-self:center; margin:0; letter-spacing:-.015em; }
+  article p { color:var(--tm-copy); margin:0; line-height:1.55; font-size:.935rem; }
+  strong { color:var(--accent); font-weight:600; }
+  article:last-child strong:first-child { color:#ffda83; }
+  article:last-child strong:nth-child(2) { color:#96dbf2; }
+  a { color:var(--tm-gold); }
+  p a { text-decoration:underline; text-underline-offset:.2em; }
+  article > a, .tm-row a { display:inline-flex; width:fit-content; align-items:center; gap:.45rem; font-size:.9rem; font-weight:550; min-height:44px; }
+  a :global(svg) { width:16px; height:16px; flex:none; }
+  @container basics (width < 57rem) {
+    article { padding:1rem 1.1rem .55rem; column-gap:.75rem; }
+    article img { grid-row:1; }
+    article p,article > a { grid-column:1/-1; }
+  }
+  @container basics (width < 42rem) {
+    .basics-cards { grid-template-columns:minmax(0,1fr); gap:.7rem; }
+    article h3 { font-size:1.06rem; }
+    article p { font-size:.9rem; }
+  }
+  @container basics (width < 14rem) {
+    article { padding:.5rem .42rem; grid-template-columns:36px 1fr; column-gap:.38rem; }
+    article img { width:36px; height:36px; }
+    article h3 { font-size:.93rem; }
+  }
+</style>
