@@ -2,7 +2,7 @@ import { teamHref, type TeamName } from '../lib/raidTeams.ts';
 
 // These are dated Keynote exports. Replay imports update the HTML independently.
 export const raidMetaHref = '/guild-raid/raid-meta/';
-export const raidMetaThrough = '2026-12-28';
+export const raidMetaThrough = '2026-12-29';
 
 export function raidMetaGraphic(subject: TeamName | 'Overall') {
   const id = 'raid-meta-' + subject.toLowerCase();

@@ -67,7 +67,7 @@ const choices = [
         <div class="tier-chart" aria-hidden="true">
           {tiers.map(([tier, weight]) => <span style={`--bar-height:${weight / maxWeight * 2.1}rem`}><i></i>{tier}</span>)}
         </div>
-        <p class="card-copy">Harder tiers carry more weight. M3 counts most.</p>
+        <p class="card-copy">M1 counts as 1.00. Each tier adds 0.10.</p>
         <Fragment slot="details">
           <p>{tiers.map(([tier, weight]) => `${tier} × ${weight.toFixed(2)}`).join(" · ")}</p>
           <p>If the boss has replays on a tier and this lineup has none, the lineup earns zero for that tier.</p>

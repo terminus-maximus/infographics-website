@@ -34,13 +34,13 @@ export const tactics: Record<TeamName, Plan> = {
     ],
   },
   Battlesuits: {
-    priority: ['Actus', 'Darkstrider'],
+    priority: ['Actus', 'Darkstrider', 'Aethana', 'Anu'],
     reason: 'Build Actus first for the extra attack he gives Re’vas, then Darkstrider to mark the boss.',
-    upgrade: 'Keep the same five. Bring Biovore for Szarekh and Reanimator for Magnus. Plagueburst Crawler also works on Magnus at M3, map 04.',
+    upgrade: 'Bring Biovore for Szarekh. For Rogal Dorn, swap Darkstrider for Aethana and take Plagueburst Crawler. On Magnus, pair Darkstrider with Anuphet and bring Reanimator.',
     starter: ['Actus', 'Darkstrider', 'm:PBC'],
     focus: 'Make the second attack count',
     angle: 'Keep Re’vas in position for a second attack. Check your machines first.',
-    search: 'Battlesuit Suits Farsight Revas Re’vas Lhykhis Actus Anuphet Darkstrider Tau T’au',
+    search: 'Battlesuit Suits Farsight Revas Re’vas Lhykhis Actus Anuphet Aethana Darkstrider Tau T’au',
     lessons: [
       {
         title: 'Leave Actus a way in',
@@ -54,7 +54,7 @@ export const tactics: Record<TeamName, Plan> = {
       },
       {
         title: 'Try a machine before a sixth hero',
-        text: 'Actus and Darkstrider can stay in the lineup against several bosses. Compare Plagueburst Crawler on Ghazghkull with Biovore on Szarekh. On Magnus, check the map before trading Reanimator for the Crawler.',
+        text: 'Actus and Darkstrider can stay in the lineup against several bosses. Compare Plagueburst Crawler on Ghazghkull with Biovore on Szarekh. On Magnus M3, you can keep Actus and Darkstrider on two maps. Take Reanimator on map 01 or Plagueburst Crawler on map 04.',
         video: 'IMOG3CFlzQE&t=21s', link: 'Watch Nandi on Szarekh via cpunerd',
       },
     ],
@@ -62,7 +62,7 @@ export const tactics: Record<TeamName, Plan> = {
   Neuro: {
     priority: ['Archi', 'Abaddon'],
     reason: 'Build Archimatos first for his psychic attacks and summons, then Abaddon to help the team survive.',
-    upgrade: 'Build Z’Kar alongside these five. The Riptide META team doubles as the Alternate for Avatar, Cawl and the Lion.',
+    upgrade: 'Build Z’Kar alongside these five. The same lineup is the Alternate for Avatar, Cawl, the Lion and Riptide.',
     starter: ['Archi', 'Abaddon', 'm:Zkar'],
     focus: 'Give your summons room to work',
     angle: 'Stack Neuroparasite. One complete lineup can cover several bosses.',
@@ -86,10 +86,10 @@ export const tactics: Record<TeamName, Plan> = {
     ],
   },
   AdMech: {
-    priority: ['Anu', 'Traj', 'Vit', 'Ammuk', 'Actus', 'Helb', 'Aleph'],
+    priority: ['Anu', 'Ammuk', 'Traj', 'Vit', 'Actus', 'Helb', 'Aleph'],
     reason: 'Build Anuphet first. He gives a nearby mechanical ally an extra attack that can trigger Exitor-Rho.',
-    upgrade: 'Swap Vitruvius for Âmmuk to add Riptide. Keep Reanimator. Mortarion needs a different trio, so build those three together.',
-    starter: ['Anu', 'Traj', 'Vit', 'm:Reanimator'],
+    upgrade: 'Start with Riptide. Swap Trajann for Vitruvius to add Screamer-Killer. Keep Reanimator for both.',
+    starter: ['Anu', 'Ammuk', 'Traj', 'm:Reanimator'],
     focus: 'Save a hex for Exitor-Rho',
     angle: 'Start with two core heroes. Match a full trio of partners to each boss.',
     search: 'Adeptus Mechanicus Exitor Rho Tan Gi’da Anuphet Actus Reanimator mechanical',
@@ -101,7 +101,7 @@ export const tactics: Record<TeamName, Plan> = {
       },
       {
         title: 'Change one partner at a time',
-        text: 'Try Anuphet, Trajann and Reanimator as the starting point. Vitruvius completes the Rogal Dorn lineup. Swap him for Âmmuk to take the same group to Riptide.',
+        text: 'Bring Anuphet, Âmmuk and Trajann with Reanimator for Riptide. Swap Âmmuk for Vitruvius on Rogal Dorn L4, map 06. That lineup qualifies as Viable on this map.',
         video: 'pWz67KNChKs&t=630s', link: 'Sorcerous explains the Anuphet setup',
       },
       {

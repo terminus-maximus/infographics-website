@@ -46,7 +46,7 @@ const size = await imageDimensions(webImageSrc);
           <a href={imageSrc} target="_blank" rel="noopener noreferrer" data-tm-view
             data-ga4-infographic-open data-ga4-infographic-title={title} data-ga4-link-source="image">
             <img src={webImageSrc} width={size.width} height={size.height} fetchpriority="high"
-              alt="November 2026 Guild Raid Boss Meta infographic with Meta and Alternate teams for all 12 bosses" />
+              alt="December 2026 Guild Raid Boss Meta infographic with Meta and Alternate teams for all 12 bosses" />
           </a>
           <figcaption>
             <a href={imageSrc} target="_blank" rel="noopener noreferrer" data-ga4-infographic-open
@@ -83,13 +83,15 @@ const size = await imageDimensions(webImageSrc);
               The team’s tier result is the weighted average of those relative damage values.
             </p>
 
-            <h3>Give repeated runs more weight</h3>
+            <h3>How much do repeat runs count?</h3>
             <p>
               Add the freshness weights for that exact team and tier to get its effective support. The support
               factor is <code>effective support / (effective support + {policy.tier_support_prior})</code>.
               Two fresh runs give about {Math.round(200 / (2 + policy.tier_support_prior))}% of a tier’s weight.
-              Additional runs increase that share gradually.
+              Five fresh runs give about {Math.round(500 / (5 + policy.tier_support_prior))}%. That small gap lets a team with fewer runs win on damage.
             </p>
+            <h3>Compare tiers against M1</h3>
+            <p>M1 is the baseline. Each step adds 10% of M1’s weight, from 20% below M1 at L4 to 20% above it at M3.</p>
             <dl class="tier-weights">
               {Object.entries(policy.stage_importance).map(([tier, weight]) => (
                 <div><dt>{tier}</dt><dd>{weight.toFixed(2)}</dd></div>

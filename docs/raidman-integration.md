@@ -70,6 +70,10 @@ Dan approved `2026-11-30-recent90-v2`, reducing the support prior from 2 to
 1.25 following his Ghaz review. The only selected
 team changes on the November 30 snapshot are Ghaz's META/ALTERNATE swap;
 the other 22 selections retain their exact heroes and Machines of War.
+
+Dan approved `2026-12-29-recent90-v3` on December 29. It uses a universal
+support prior of 0.15 and tier weights of 0.80, 0.90, 1.00, 1.10 and 1.20
+from L4 through M3. Replay eligibility, windows and Alternate rules stay the same.
 `src/data/boss-meta-policy.json` is authoritative. ReplayLibrary's
 `src/boss_meta.py` dispatches to `src/boss_meta_recent.py`; its legacy calculator
 remains available only to reproduce archived research policies.
@@ -79,10 +83,10 @@ remains available only to reproduce archived research policies.
 - Normalize damage against the freshness-weighted median of the same boss and
   stage within the same window. Freshness halves every 90 days.
 - Calculate the team's freshness-weighted average relative damage for each tier.
-  Its tier-support factor is `sum(freshness) / (sum(freshness) + 1.25)`.
+  Its tier-support factor is `sum(freshness) / (sum(freshness) + 0.15)`.
 - Score `100 * sum(tier importance * tier support * relative damage) / sum(tier
   importance for all boss tiers observed in the window)`. Missing team tiers
-  contribute zero. Keep the existing L4–M3 importance weights.
+  contribute zero. Read the five weights from the policy.
 - Select the highest score as META, then the highest score from a different
   classified archetype as ALTERNATE. Break ties by exact identity. Apply this
   rule to every boss with no named-team or boss-specific exceptions.
