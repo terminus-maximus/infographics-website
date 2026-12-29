@@ -8,6 +8,7 @@ import { battleShortcuts } from '../src/components/skill-academy/battleFinder.ts
 import { bossPractice, stagePractice, stages } from '../src/components/skill-academy/stages.ts';
 import { playLoop } from '../src/components/skill-academy/playLoop.ts';
 import { funMaps } from '../src/components/skill-academy/fun.ts';
+import { describeEntry, taggedRoute, validStep } from '../src/scripts/academyJourney.ts';
 
 const heroes = availableHeroes.map((h) => ({ ...h, featured: forGuide(h.id).map((m) => m.lesson.key) }));
 const { groups, rows, resolve } = directory(
@@ -79,7 +80,22 @@ test('every numbered battle and boss advances in guide order across short and fu
       const plan = run(done);
       for (const [i, step] of steps.entries()) {
         const { group, key, stage } = resolve(step.hash);
+        // A cached player from before journey tracking must still find the right battle.
+        const legacy = resolve(taggedRoute(step.hash, mode === 'boss' ? 'boss' : 'stage_help'));
+        assert.equal(legacy.stage, stage);
+        assert.equal(legacy.key, key);
+        assert.equal(legacy.group, group);
         const current = plan(group, key, stage);
+        assert.deepEqual(current.step, {
+          topic_id: 'campaign-' + slug,
+          step_mode: mode,
+          step_number: step.number,
+        });
+        assert.equal(validStep({ ...current.step, step_source: 'next' }), true, step.hash);
+        assert.equal(
+          describeEntry(slug, mode === 'boss' ? 'boss' : 'stage_help', step.hash).entry_target,
+          stage,
+        );
         done.add(key);
         total++;
         if (i === steps.length - 1) {
@@ -112,6 +128,7 @@ test('a Kariyan search plays his lead games first, then offers supporting games 
   assert.equal(hero.keys.length, 17);
   for (const [i, key] of hero.keys.entries()) {
     const p = plan(hero, key);
+    assert.deepEqual(p.step, { topic_id: 'hero-kariyan', step_mode: 'hero', step_number: i + 1 });
     if (i < 16) assert.equal(p.next.key, matches[i + 1]);
     else {
       checkEnd(p, key);
@@ -134,6 +151,12 @@ test('all heroes, guest sequences, sets, skills and arcade games reach two disti
       const plan = run(done);
       for (const [i, key] of keys.entries()) {
         const p = plan(g, key);
+        if (g.id !== 'fun') {
+          assert.equal(validStep({ ...p.step, step_source: 'manual' }), true, g.id);
+          assert.equal(p.step.step_number, i + 1);
+          assert.equal(p.step.topic_id, g.id);
+          if (keys === g.guest) assert.equal(p.step.step_mode, 'guest');
+        }
         assert.equal(p.position.includes(i + 1 + ' of ' + keys.length), true, g.id);
         if (i + 1 < keys.length) {
           assert.equal(p.next.hash, g.id + '/' + keys[i + 1]);

@@ -280,7 +280,12 @@ export function picker(
     if (!query) return;
     const keys = search(query, undefined, [...group.keys, ...(group.guest ?? [])]);
     if (keys.includes(key))
-      return { keys, label: group.label + ' matches', route: (id: string) => group.id + '/' + id };
+      return {
+        keys,
+        filtered: true,
+        label: group.label + ' matches',
+        route: (id: string) => group.id + '/' + id,
+      };
   }
   return { home, list, portraits, selection, hasSearch: () => !!result.query.trim() };
 }

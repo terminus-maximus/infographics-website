@@ -1,4 +1,6 @@
-import { battleFinder } from './battleFinder';
+import { battleFinder, type CampaignMode } from './battleFinder';
+import { academyMeasurement } from '../../scripts/academyMeasurement';
+import { splitArrival, type StepSource } from '../../scripts/academyJourney';
 import { beyondCampaign, currentPracticeHash, returnToBattle } from './courses';
 import { arcade } from './arcade';
 import { directory, listId, nextOpen, sections, starter, warTeam, type Game, type Group } from './directory';
@@ -9,10 +11,15 @@ import { deferredPlayer, keepReminderCompact } from './practiceView';
 
 const resumeKey = 'tm.academy.resume.v1';
 type Route = { heading: HTMLElement; target?: HTMLElement; back?: string; label?: string };
-type Move = (hash: string, switched: boolean) => void;
-type Session = { first?: string; switched?: boolean; advancing?: boolean };
+type Move = (hash: string, switched: boolean, source: StepSource) => void;
+type Session = { first?: string; switched?: boolean; advancing?: boolean; source?: StepSource };
 
-export function library(root: HTMLElement, nextPage: Move, setFinding: (active: boolean) => void) {
+export function library(
+  root: HTMLElement,
+  nextPage: Move,
+  setFinding: (active: boolean) => void,
+  fresh: boolean,
+) {
   const get = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
   const all = <T extends HTMLElement = HTMLElement>(s: string) => Array.from(root.querySelectorAll<T>(s));
   const home = get('[data-home]'),
@@ -39,7 +46,7 @@ export function library(root: HTMLElement, nextPage: Move, setFinding: (active: 
   const games: Game[] = JSON.parse(get('#academy-games').textContent!);
   const referrer = document.referrer ? new URL(document.referrer) : undefined;
   const entry = referrer?.origin === location.origin ? referrer.pathname : '';
-  const entryHash = location.hash.slice(1);
+  const entryHash = splitArrival(location.hash.slice(1)).route;
   const fun = all<HTMLAnchorElement>('.fun-games a').map((a) => a.hash.split('/')[1]);
   const { rows, groups, groupFor, resolve } = directory(games, heroes, fun);
   const rounds = arcade(root, shell, rows, groups);
@@ -48,6 +55,17 @@ export function library(root: HTMLElement, nextPage: Move, setFinding: (active: 
     (key) => rows.get(key)!.goal,
     (guide, key) => groups.get('path-' + guide)!.keys.includes(key),
   );
+  academyMeasurement.enter(document.referrer, location.hash.slice(1), fresh, (route) => {
+    if (rows.has(route) || groups.has(route)) return true;
+    const game = resolve(route);
+    if (!game) return false;
+    if (!game.stage) return route === game.group.id + '/' + game.key;
+    const mode = game.stage.split('-')[0] as CampaignMode;
+    return (
+      ['normal', 'elite', 'boss'].includes(mode) &&
+      order(game.group.id.slice(game.group.id.indexOf('-') + 1), mode).some((b) => b.hash === route)
+    );
+  });
   const browse = picker(root, rows, groups, heroes, findBattle, setFinding);
   const title = (slug: string) => groups.get('hero-' + slug)!.label;
   const guide = (slug: string) => link('/heroes/' + slug + '/', title(slug) + ' Hero Guide ↗');
@@ -275,7 +293,7 @@ export function library(root: HTMLElement, nextPage: Move, setFinding: (active: 
       : from === 'home' && resumeSelection?.keys.includes(key)
         ? resumeSelection
         : browse.selection(g, key, from);
-    const { position, next, end } = plan(g, key, stage, selection);
+    const { position, step, next, end } = plan(g, key, stage, selection);
     if (g.id.startsWith('path-') || g.id.startsWith('skill-')) progress.write('tm.path.' + g.id, key);
     if (!fun) {
       progress.write(resumeKey, hash);
@@ -307,9 +325,10 @@ export function library(root: HTMLElement, nextPage: Move, setFinding: (active: 
     again.hidden = !!repeat || !attempt.state?.attempts;
     again.onclick = () => {
       progress.repeat(key);
-      practise(key, g, true, from, stage, session);
+      practise(key, g, true, from, stage, { ...session, source: 'replay' });
     };
-    const advance = (target: Target) => nextPage(target.hash, !!end && !target.earlier);
+    const advance = (target: Target) =>
+      nextPage(target.hash, !!end && !target.earlier, end ? 'related' : 'next');
     const upcoming = rows.get(next.key)!;
     const preview =
       g.id === 'path-last-stand' && !selection ? upcoming.goal.replace(/^Wave \d+ · /, '') : upcoming.goal;
@@ -320,6 +339,7 @@ export function library(root: HTMLElement, nextPage: Move, setFinding: (active: 
       machine: !!row.machine,
       family: row.family,
       surface: fun ? 'fun' : 'academy',
+      step: { ...step, step_source: session.source ?? 'entry' },
       focus,
       nextLabel: (end ? '' : 'Next · ') + next.label + ' →',
       nextPreview: end ? undefined : fun ? upcoming.fun : preview,
@@ -345,7 +365,7 @@ export function library(root: HTMLElement, nextPage: Move, setFinding: (active: 
     const group = groupFor(base);
     if (group) return groupView(group, from);
     if (base === 'timing') {
-      const route = practise('bellator-3', groups.get('skill-summons')!, false, from);
+      const route = practise('bellator-3', groups.get('skill-summons')!, false, from, undefined, session);
       get<HTMLDetailsElement>('#timing details').open = true;
       return { ...route, heading: get('#timing summary'), target: get('#timing') };
     }

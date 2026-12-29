@@ -1,8 +1,9 @@
 import { library } from './library';
 import { currentPracticeHash } from './courses';
+import { splitArrival, type StepSource } from '../../scripts/academyJourney';
 
 const page = document.querySelector<HTMLElement>('.academy')!;
-const address = () => location.hash.slice(1) || 'home';
+const address = () => splitArrival(location.hash.slice(1)).route || 'home';
 type Visit = {
   hash: string;
   from?: string;
@@ -50,19 +51,35 @@ function setFinding(active: boolean) {
 }
 // One history entry per play session. Back after several games still goes
 // straight to the choice that started the session.
-function advance(hash: string, switched: boolean) {
+function advance(hash: string, switched: boolean, source: StepSource = 'related') {
   const v = visit();
   if (hash === v.from) {
     history.back();
     return;
   }
   save({ hash, from: v.from, first: v.first ?? v.hash, switched: switched || v.switched });
-  follow(true, true);
+  follow(true, true, source);
 }
-const browser = library(page, advance, setFinding);
+const navigation = performance.getEntriesByType?.('navigation')[0] as PerformanceNavigationTiming | undefined;
+const fresh = navigation?.type !== 'reload' && navigation?.type !== 'back_forward';
+const browser = library(page, advance, setFinding, fresh);
+// Consume the guide label exactly once without adding a Back entry. The
+// underlying route works even if the browser blocks URL replacement.
+const landing = splitArrival(location.hash.slice(1));
+if (landing.route !== location.hash.slice(1)) {
+  try {
+    history.replaceState(
+      history.state,
+      '',
+      location.pathname + location.search + (landing.route ? '#' + landing.route : ''),
+    );
+  } catch {
+    /* The player can still read the clean route through address(). */
+  }
+}
 
 history.scrollRestoration = 'manual';
-function follow(focus: boolean, advancing = false) {
+function follow(focus: boolean, advancing = false, source: StepSource = 'history') {
   const v = visit();
   const hash = currentPracticeHash(v.hash);
   if (hash !== v.hash) save({ ...v, hash });
@@ -74,6 +91,7 @@ function follow(focus: boolean, advancing = false) {
       first: v.first,
       switched: v.switched,
       advancing,
+      source,
     },
   );
   const selected =
@@ -128,7 +146,9 @@ page.addEventListener('click', (event) => {
     save({ ...v, scroll: scrollY, selected: control(a) });
     save({ hash, from: inGame ? undefined : v.hash }, true);
   }
-  follow(true, a.matches('[data-quick-play], [data-play-on]'));
+  const quick = a.hasAttribute('data-quick-play');
+  const related = a.hasAttribute('data-play-on');
+  follow(true, quick || related, quick ? 'quick' : related ? 'related' : 'manual');
 });
 window.addEventListener('hashchange', () => follow(true));
-follow(false);
+follow(false, false, fresh ? 'entry' : 'history');

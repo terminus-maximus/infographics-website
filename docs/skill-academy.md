@@ -83,4 +83,24 @@ A private candidate has no publication authority. Reconcile intervening changes 
 
 The [v2 adapter](../src/scripts/academyMeasurement.ts) runs once per document on `https://terminusmaximus.com` when the rendered practice area matches the Hero Guide or Skill Academy path. Development and preview hosts stay silent. Campaign and Beginner Guide keep v1. Machine exercises in the Academy send the machine slug in `machine_slug`. Hero exercises retain `hero_slug`. Practice, Daily, Fun and Stats use the existing site tag with its consent and QA handling. Exclude `test / (none) / qa` sessions from reporting. No new storage, tag configuration, choice, typed text or clipboard contents are sent by the adapter.
 
-Run `node --experimental-strip-types --test scripts/academy-measurement.test.mjs scripts/campaign-measurement.test.mjs` with recording tags. To disable v2 separately, restore the `academyMeasurement` export to `disabled` and verify practice and Stats with the sender disconnected.
+### From a Campaign Guide into practice
+
+The [journey fields](../src/scripts/academyJourney.ts) use `journey_version=1` alongside the existing campaign and Academy measurement versions.
+
+| Event | When it counts |
+| --- | --- |
+| `campaign_academy_click` | An Academy link was activated on an individual guide or the Campaigns directory. The event uses the same document ID as that guide's Battle Tips. Navigation clicks can also appear in `nav_click`. Count each activation once. |
+| `academy_entry` | One Academy document opened, including arrivals with no play. The Academy creates its own `guide_view_id` and reuses it on subsequent answers in that document. |
+| `academy_answer` with `surface=academy` | Someone submitted an answer, right or wrong. Only these answers carry both the entry fields and the step fields. Opening a board, warming the next map, following a link or restoring an answer cannot add a game. |
+
+`entry_campaign` identifies the referring campaign or `hub` for the directory. `entry_placement` distinguishes stage help, difficult stages, investment advice, bosses, strategy tips, hero cards, Battle Tips, the tip continuation button, courses, recommendations, the directory and site navigation. `entry_target` identifies the specific battle, hero, game, course or menu section. The guide adds only a controlled placement to the fragment on activation. The Academy validates the referrer and catalogue destination, then removes that label without adding a history entry. A guide referral without a usable label stays `unknown`. Other arrivals, including reloads, use `other` with no campaign. No cross-page visitor key, internal campaign parameter or new browser storage is required.
+
+### Following an answered game
+
+`step_source` identifies how the answered board opened. Use `next` for the in-game Next action, `manual` for a search result, finder or list, `related` for a suggested next topic, `quick` for Play now or Continue, `entry` for a direct board landing, `history` for history navigation or reload and `replay` for Practise again. Keep the first answer to each step when comparing continuation methods. Preserve retries for accuracy reporting.
+
+For a numbered campaign, group by `topic_id` (for example `campaign-indomitus`), `step_mode` (Normal or Elite) and `step_number` within the same Academy visit. The boss sequence has its own mode. Other games use the visible hero, supporting role, course, set, skill or search position. Search results use the constant topic `search` and filtered lists retain their group ID. Neither includes the player's text.
+
+Keep the original distinct `lesson_id` metric for historical comparison. Indomitus 26 and 27 share a lesson, so answering 26–29 gives four numbered stages and three distinct lessons. Replaying 27 adds neither a stage nor a new lesson. To measure solves, use the correct-answer flag separately. Exclude entire QA sessions, including `academy_release` and `academy_journey_qa`.
+
+Run `node --experimental-strip-types --test scripts/academy-journey.test.mjs scripts/academy-play-loop.test.mjs scripts/academy-measurement.test.mjs scripts/campaign-measurement.test.mjs` with recording tags. To disable the two new signals separately, disconnect `connectAcademyLinks` and `academyMeasurement.enter`. The existing v2 adapter and guide exercises still work independently.

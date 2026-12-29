@@ -2,7 +2,7 @@ import boardStyle from '../battle-tips/battle-tips.css?inline';
 import { mountLesson, type BattleAction, type BoardOptions } from '../battle-tips/play';
 import { progress, type Practice } from './progress.ts';
 import type { boardData } from './catalog.ts';
-import { academyMeasurement } from '../../scripts/academyMeasurement';
+import { academyMeasurement, type AcademyContext } from '../../scripts/academyMeasurement';
 
 type Data = ReturnType<typeof boardData>;
 type Options = {
@@ -12,6 +12,7 @@ type Options = {
   focus: boolean;
   round?: Practice;
   repeatRun?: number;
+  step?: AcademyContext['step'];
   onAction?: (detail: BattleAction) => void;
   onNext: () => void;
   nextLabel: string;
@@ -94,7 +95,7 @@ export function player(container: HTMLElement) {
             try {
               academyMeasurement.record({...detail, state:saved.state,
                 wasSolved:detail.wasSolved || !!before.state?.solved}, {surface, hero, machine:options.machine, family, run,
-                variant: mirrored ? 'mirrored' : 'original'});
+                variant: mirrored ? 'mirrored' : 'original', step:options.step});
             } catch { /* Measurement is optional. */ }
           }
         }

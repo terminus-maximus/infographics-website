@@ -54,6 +54,9 @@ const shortTitle = infographicSrc
 </style>
 
 <script>
+  import { connectAcademyLinks } from '../../scripts/campaignMeasurement';
+  connectAcademyLinks();
+
   // Protect the next tap without changing referral eligibility, dismissal or tracking.
   const dock = document.querySelector<HTMLElement>('.floating-widgets');
   const trigger = dock?.querySelector<HTMLElement>('[data-referral-reminder]');

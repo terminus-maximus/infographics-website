@@ -1,4 +1,13 @@
 // Page-local campaign and practice events. Nothing here persists data or loads a tracker.
+import {
+  campaignSource,
+  describeEntry,
+  linkPlacement,
+  siteOrigin,
+  splitArrival,
+  taggedRoute,
+} from './academyJourney.ts';
+
 type Value = string | number;
 type SelectionInput = {
   modeId: string;
@@ -8,11 +17,10 @@ type SelectionInput = {
   lessonId?: string;
 };
 type Selection = SelectionInput & { id: string; root: HTMLElement; heading: HTMLElement; viewed: boolean };
-const campaignPath = /^\/campaigns\/((?:indomitus|fall-of-cadia|octarius|saim-hann)(?:-mirror)?)\/?$/;
 const campaign =
   typeof location === 'undefined'
     ? ''
-    : (campaignPath.exec(location.pathname)?.[1] ??
+    : (campaignSource(location.pathname) ??
       (/^\/beginner-guide\/?$/.test(location.pathname) ? 'beginner' : ''));
 const randomKey = () => globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2);
 const guideViewId = randomKey();
@@ -36,6 +44,54 @@ function emit(event: string, fields: Record<string, Value>): boolean {
     // A blocked or broken analytics library must never change the exercise or the link.
     return false;
   }
+}
+
+let connected = false;
+// Attach only on Campaign Guides and their directory. The browser follows
+// the original anchor normally, including keyboard and new-tab activations.
+export function connectAcademyLinks() {
+  if (
+    connected ||
+    import.meta.env?.DEV ||
+    !campaign ||
+    campaign === 'beginner' ||
+    location.origin !== siteOrigin
+  )
+    return;
+  connected = true;
+  function activate(event: MouseEvent) {
+    if (
+      event.defaultPrevented ||
+      event.altKey ||
+      !(event.target instanceof Element) ||
+      event.button !== (event.type === 'auxclick' ? 1 : 0)
+    )
+      return;
+    const link = event.target.closest<HTMLAnchorElement>('a[href]');
+    if (
+      !link ||
+      link.origin !== siteOrigin ||
+      !/^\/beginner-guide\/skill-academy\/?$/.test(link.pathname) ||
+      link.hasAttribute('download')
+    )
+      return;
+    const marker = linkPlacement(link, campaign);
+    const { route } = splitArrival(link.hash.slice(1));
+    const entry = describeEntry(campaign, marker, route);
+    if (entry.entry_placement !== 'unknown') {
+      // Changing just the fragment leaves the request, campaign parameters and
+      // canonical URL alone. Restore the anchor for Back and copy-link actions.
+      const original = link.getAttribute('href')!;
+      link.hash = taggedRoute(route, marker);
+      const decorated = link.href;
+      setTimeout(() => {
+        if (link.href === decorated) link.setAttribute('href', original);
+      }, 0);
+    }
+    emit('campaign_academy_click', { journey_version: 1, ...entry });
+  }
+  document.addEventListener('click', activate);
+  document.addEventListener('auxclick', activate);
 }
 
 export function validStage(mode: string, key: string) {
@@ -186,7 +242,7 @@ function recordOpen(event: MouseEvent) {
   if (s.viewed) emit('campaign_replay_open', { ...context(s), video_id });
 }
 
-if (typeof document !== 'undefined' && campaign && campaign !== 'beginner') {
+if (typeof document !== 'undefined' && campaign && campaign !== 'beginner' && campaign !== 'hub') {
   document.addEventListener('visibilitychange', () => {
     if (active) recordView(active);
   });

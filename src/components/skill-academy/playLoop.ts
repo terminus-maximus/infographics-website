@@ -1,11 +1,13 @@
 import type { BattleOrder, CampaignMode } from './battleFinder.ts';
 import { beyondCampaign } from './courses.ts';
 import { starter, type Group, type Game } from './directory.ts';
+import type { Step } from '../../scripts/academyJourney.ts';
 
-export type Selection = { keys: string[]; label: string; route: (key: string) => string };
+export type Selection = { keys: string[]; label: string; route: (key: string) => string; filtered?: boolean };
 export type Target = { key: string; hash: string; label: string; earlier?: boolean };
 export type Plan = {
   position: string;
+  step: Step;
   next: Target;
   end?: { title: string; other: Target };
 };
@@ -39,6 +41,14 @@ function name(group: Group) {
   return group.parent === 'raids' ? 'Guild Raid · ' + group.label : group.label;
 }
 
+function groupMode(g: Group, guest: boolean, selection?: Selection): Step['step_mode'] {
+  if (selection) return selection.filtered ? 'filtered' : 'search';
+  if (guest) return 'guest';
+  if (g.guide) return 'hero';
+  if (g.id.startsWith('skill-')) return 'skill';
+  return g.id.startsWith('set-') ? 'set' : 'course';
+}
+
 export function playLoop(
   rows: Map<string, Game>,
   groups: Map<string, Group>,
@@ -58,6 +68,16 @@ export function playLoop(
     const guest = !g.keys.includes(key);
     const keys = selection?.keys ?? (guest ? g.guest! : g.keys);
     const index = keys.indexOf(key);
+    // Use exactly the sequence shown by the player. A campaign may switch
+    // between path and set, and neighbouring numbers can share a lesson ID.
+    const step: Step =
+      at >= 0
+        ? { topic_id: 'campaign-' + slug, step_mode: mode, step_number: battles[at].number }
+        : {
+            topic_id: selection && !selection.filtered ? 'search' : g.id,
+            step_mode: groupMode(g, guest, selection),
+            step_number: index + 1,
+          };
     const title = selection?.label ?? (guest ? 'Featuring ' + g.label : name(path));
     let position = title + ' · ' + (index + 1) + ' of ' + keys.length;
     let endTitle = 'Keep playing';
@@ -69,7 +89,11 @@ export function playLoop(
       const next = battles[at + 1];
       if (next) {
         const caption = mode === 'normal' ? g.label : mode === 'boss' ? 'Boss' : g.label + ' Elite';
-        return { position, next: { key: next.key, hash: next.hash, label: caption + ' ' + next.number } };
+        return {
+          position,
+          step,
+          next: { key: next.key, hash: next.hash, label: caption + ' ' + next.number },
+        };
       }
     } else {
       // Only the selected sequence determines the next game. Going back to a
@@ -82,7 +106,11 @@ export function playLoop(
           path.id === 'path-last-stand' && !selection
             ? 'Wave ' + (i + 1)
             : subject + ' ' + (i + 1) + ' of ' + keys.length;
-        return { position, next: { key: next, hash: selection?.route(next) ?? g.id + '/' + next, label } };
+        return {
+          position,
+          step,
+          next: { key: next, hash: selection?.route(next) ?? g.id + '/' + next, label },
+        };
       }
     }
 
@@ -173,7 +201,7 @@ export function playLoop(
       if (replay)
         choices.push({ key: replay, hash: other.id + '/' + replay, label: 'Replay ' + name(other) });
     }
-    return { position, next: choices[0], end: { title: endTitle, other: choices[1] } };
+    return { position, step, next: choices[0], end: { title: endTitle, other: choices[1] } };
   }
   return plan;
 }

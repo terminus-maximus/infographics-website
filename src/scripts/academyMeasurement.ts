@@ -1,5 +1,6 @@
 // New practice surfaces only. Campaign and Beginner Guide keep campaignMeasurement v1.
 import type { BattleAction } from '../components/battle-tips/play';
+import { arrival, siteOrigin, validStep, type Step, type StepSource } from './academyJourney.ts';
 
 export type AcademyContext = {
   surface: 'hero' | 'academy' | 'daily' | 'fun';
@@ -10,17 +11,19 @@ export type AcademyContext = {
   run?: number;
   variant?: 'original' | 'mirrored';
   family?: string;
+  step?: Step & { step_source: StepSource };
 };
 type Fields = Record<string, string | number>;
 type Tag = (action: 'event', name: string, fields: Fields) => void;
 type Measure = {
+  enter: (referrer: string, hash: string, fresh: boolean, known: (route: string) => boolean) => void;
   record: (detail: BattleAction, context: AcademyContext) => void;
   complete: (day: string, score: number) => void;
   copy: (day: string, score: number) => void;
   stats: (hero: string, placement?: 'ratings' | 'tips') => void;
 };
 
-const disabled: Measure = { record() {}, complete() {}, copy() {}, stats() {} };
+const disabled: Measure = { enter() {}, record() {}, complete() {}, copy() {}, stats() {} };
 
 const slug = (value: string) => typeof value === 'string' && /^[a-z0-9][a-z0-9-]{0,79}$/.test(value);
 const count = (n: number) => Number.isSafeInteger(n) && n > 0;
@@ -39,6 +42,7 @@ export function createAcademyMeasurement(pathname: string, tag?: Tag): Measure {
     return disabled;
 
   const seen = new Set<string>();
+  let entry: Fields | undefined;
   const journeys = new Map<string, Set<string>>();
   const viewId = globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2);
   function once(name: string, id: string, fields: Fields) {
@@ -53,6 +57,12 @@ export function createAcademyMeasurement(pathname: string, tag?: Tag): Measure {
     } catch {
       // Do not queue, resend or block practice if measurement is unavailable.
     }
+  }
+
+  function enter(referrer: string, hash: string, fresh: boolean, known: (route: string) => boolean) {
+    if (!academy || entry) return;
+    entry = { journey_version: 1, ...arrival(referrer, hash, fresh, known) };
+    once('academy_entry', 'document', entry);
   }
 
   function record(detail: BattleAction, context: AcademyContext) {
@@ -89,7 +99,14 @@ export function createAcademyMeasurement(pathname: string, tag?: Tag): Measure {
     if (seen.has('academy_answer:' + answerId)) return;
     const answer = { ...fields, first_answer: Number(attempt === 1), correct: Number(correct) };
     if (attempt === 1) once('academy_start', id, fields);
-    once('academy_answer', answerId, answer);
+    const step = context.step;
+    // Keep the original answer, run and distinct-lesson definitions. Only
+    // answers in the main player carry a journey, never preloads or Next taps.
+    const withStep = surface === 'academy' && entry && step && slug(step.topic_id) && validStep(step);
+    once('academy_answer', answerId, withStep ? {
+      ...answer, ...entry, topic_id: step.topic_id, step_mode: step.step_mode,
+      step_number: step.step_number, step_source: step.step_source,
+    } : answer);
     if (correct) once('academy_solve', id, answer);
 
     // Count a different map only when the player actually answers it. Tab changes,
@@ -112,6 +129,7 @@ export function createAcademyMeasurement(pathname: string, tag?: Tag): Measure {
       once(name, day, { surface: 'daily', challenge_day: day, round_score: score, round_size: 5 });
   }
   return {
+    enter,
     record,
     complete(day, score) { result('academy_round_complete', day, score); },
     copy(day, score) { result('academy_result_copy', day, score); },
@@ -128,7 +146,7 @@ export function createAcademyMeasurement(pathname: string, tag?: Tag): Measure {
 function productionMeasurement(): Measure {
   try {
     if (import.meta.env?.DEV || typeof window === 'undefined' ||
-        window.location.origin !== 'https://terminusmaximus.com') return disabled;
+        window.location.origin !== siteOrigin) return disabled;
     const area = document.querySelector<HTMLElement>('[data-practice-area]');
     if (!area) return disabled;
     const hero = area.dataset.practiceHero;
