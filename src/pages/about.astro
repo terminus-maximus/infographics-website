@@ -1,276 +1,657 @@
 ---
-import '../styles/utility-pages.css';
-import Layout from "../layouts/Layout.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import RecommendationSections from "../components/RecommendationSections.astro";
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Arrow from '../components/art/Arrow.astro';
+import RecommendationSections from '../components/RecommendationSections.astro';
+import Cover from '../components/art/Cover.astro';
+import Tile from '../components/art/Tile.astro';
+import { rankingDestination } from '../lib/guideDestinations';
+import { publication } from '../lib/heroes.mjs';
+import { topRows } from '../lib/hero-scoring.mjs';
+
+const scene = 'worlds/terminus';
+const portrait = '/design/about/terminus-face.jpg';
+const ranked = publication ? topRows(publication.heroes, publication.cutoff_count, publication.include_cutoff_ties) : [];
+
+const roster = 'https://tacticusplanner.app/sharedRoster?username=TerminusMaximus&shareToken=4a64af58-a7ed-4a67-be6f-31a49b2f4c1b';
+
+// Keep the face and the full breastplate clear of both actions.
+const framing = [
+  '--art-x:50%', '--art-y:13.5%', '--art-h:min(166%, 74vw, 856px)',
+  '--art-left:76%', '--art-top:24%', '--art-phone:min(133%, 113vw)',
+  '--art-mobile-left:74.5%', '--art-mobile-top:20.5%'
+].join(';');
+
+const discordMark = 'M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z';
+
+const games = [
+  ['1987', 'The Legend of Zelda', 'zelda'],
+  ['1996', 'Civilization II', 'civilization-ii'],
+  ['1999–2004', 'EverQuest', 'everquest'],
+  ['2004–2017', 'EverQuest II', 'everquest-ii'],
+  ['2016–2022', 'Pokémon GO', 'pokemon-go'],
+  ['Oct 2022–now', 'Tacticus', 'tacticus'],
+  ['Dec 2025–now', 'Space Marine 2', 'space-marine-2'],
+];
 ---
 
 <Layout
   title="About | Terminus Maximus Infographics"
-  description="More about Terminus Maximus, Tacticus creator and infographic maker."
+  description="I’m Terminus Maximus, an official Tacticus Creator and endgame raider with Bloody Rose. Explore my guides, see my roster or get in touch."
   image="/images/web/terminus-maximus.webp"
 >
+  <link slot="head" rel="preload" as="image" href={portrait} />
+  <link slot="head" rel="preload" as="image" href={`/design/${scene}.webp`} />
   <Header />
-
-  <main class="tm-utility tm-about">
-  <section class="content-section intro-section">
-    <img
-      src="/images/web/terminus-maximus.webp"
-      alt="Terminus Maximus"
-      class="profile-image" decoding="async"
-    />
-
-    <div class="intro-text">
-      <p class="tm-small-title">Behind the guides</p>
-      <h1>About Terminus Maximus</h1>
-
-      <p>
-        I'm Terminus Maximus, a long-time Tacticus player focused on creating
-        infographics and strategy resources for the community.
-      </p>
-
-      <p>
-        What started as Reddit posts to help my guild has evolved into an official
-        role as a Creator for Tacticus, working directly with Snowprint.
-      </p>
-    </div>
-  </section>
-
-  <section class="content-section">
-    <h2>My Tacticus Experience</h2>
-
-    <div class="entry">
-      <h3>Guild Experience</h3>
-      <ul>
-        <li>Member of Bloody Rose: Main</li>
-        <li>Guild Raid Rank: 1</li>
-        <li>Guild War Rank: 1</li>
-        <li>
-          Guild Discord:
-          <a href="https://discord.gg/bN269v34V" target="_blank" rel="noopener noreferrer">
-            Join our Discord
-          </a>
-        </li>
-      </ul>
-    </div>
-
-    <div class="divider"></div>
-
-    <div class="entry">
-      <h3>Roster Progress</h3>
-      <ul>
-        <li>Playing since October 2022</li>
-        <li>
-          View my roster:
-          <a
-            href="https://tacticusplanner.app/sharedRoster?username=TerminusMaximus&shareToken=4a64af58-a7ed-4a67-be6f-31a49b2f4c1b"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Public Roster
-          </a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="content-section">
-    <h2>My Gaming Experience</h2>
-
-    <div class="entry">
-      <h3>Warhammer 40,000: Tacticus</h3>
-      <p class="dates">October 2022 to Present</p>
-      <ul>
-        <li>Endgame Raider, playing in a Top 10 (or better) Guild since Feb 2024</li>
-        <li>Official Tacticus Creator, working directly with Snowprint since May 2025</li>
-        <li>Created over 100+ infographics, actively posting to Reddit and Discord</li>
-      </ul>
-    </div>
-
-    <div class="divider"></div>
-
-    <div class="entry">
-      <h3>Warhammer 40,000: Space Marine 2</h3>
-      <p class="dates">December 2025 to Present</p>
-      <ul>
-        <li>Casual player</li>
-        <li>Focus on Operations & Stratagems</li>
-      </ul>
-    </div>
-
-    <div class="divider"></div>
-
-    <div class="entry">
-      <h3>Gaming Background</h3>
-      <ul>
-        <li>Lifelong gamer</li>
-        <li>Legend of Zelda 1987</li>
-        <li>Civilization II 1996</li>
-        <li>EverQuest player from 1999 to 2004</li>
-        <li>EQ2 player from 2004 to 2017 (some breaks)</li>
-        <li>PokemonGo player from 2016 to 2022 (some breaks)</li>
-        <li> Tacticus 2022 to present</li>
-        <li>Other interests include Dungeons & Dragons, music, and reading sci fi</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="content-section" id="contact-me">
-    <h2>Contact Me</h2>
-
-    <p>
-      Discord is my preferred platform for messages.
-    </p>
-
-    <p class="contact-list">
-      Discord: terminus_maximus<br />
-      Reddit:
-      <a href="https://www.reddit.com/user/terminus_maximus/" target="_blank" rel="noopener noreferrer">
-        u/terminus_maximus
+  <main class="tm-about">
+    <Cover variant="mainstory" prefix="Tacticus" kicker="Behind the guides"
+      title="Terminus Maximus" anchor="author" scene={scene} framing={framing}
+      summary="I’ve played Tacticus since October 2022. I make guides to help you decide who to build next."
+      cta="Contact me" target="#contact-me">
+      <Fragment slot="cast">
+        <div class="embers">
+          {Array.from({ length: 15 }, (_, i) => <i style={`--x:${(i * 43 + 7) % 98}%;--y:${(i * 31 + 19) % 80}%;--delay:${(i * 71) % 1550}ms`} />)}
+        </div>
+        <div class="tm-person tm-terminus">
+          <img src="/design/terminus.webp"
+            srcset="/design/terminus-800.webp 800w, /design/terminus.webp 1254w"
+            sizes="(max-width: 760px) min(113vw, 500px), (max-width: 1156px) 74vw, 856px"
+            width="1254" height="854" alt="" fetchpriority="high" decoding="async" />
+          <!-- The unretouched JPEG is aligned to the eyes. Only the armour receives a colour treatment. -->
+          <svg class="portrait" viewBox="0 0 320 400" focusable="false">
+            <defs>
+              <clipPath id="terminus-face">
+                <path d="M60 146 C59 103 58 87 69 67 Q78 47 114 29 Q161 1 207 28
+                  C258 55 265 75 263 148 C280 144 290 149 285 178 L281 206
+                  Q276 226 273 239 Q270 249 260 248 L258 277 Q253 297 221 316
+                  L226 352 L207 334 Q193 344 184 350 Q182 375 165 389 L151 390
+                  Q140 383 133 347 L106 332 L81 351 L92 313 Q68 294 65 277 L63 246 Q53 248 50 237
+                  Q41 210 38 178 C35 152 38 142 60 146 Z" />
+              </clipPath>
+            </defs>
+            <image href={portrait} width="320" height="400" clip-path="url(#terminus-face)" />
+          </svg>
+        </div>
+      </Fragment>
+      <a slot="buttons" class="tm-button external" href={roster} target="_blank" rel="noopener noreferrer">
+        My roster <span class="sr-only">(opens in a new tab)</span><Arrow />
       </a>
-    </p>
-  </section>
-  <RecommendationSections />
-  </main>
+    </Cover>
 
+    <div class="tm-wrap">
+      <section class="tm-block work" aria-labelledby="work-title">
+        <div class="tm-row"><h2 id="work-title">My Tacticus guides</h2></div>
+        <p>My first guides were Reddit posts for my guild. I’ve since made <strong>over 100 infographics</strong>
+          and still share them on Reddit and Discord. Since May 2025, I’ve worked directly with Snowprint as an official Tacticus Creator.</p>
+        <div class="tm-tiles">
+          <Tile label="Guild Raid" title="Boss Meta Guide" href="/guild-raid/boss-meta/" figure="cawl" scene="worlds/perimeter" />
+          <Tile label="Who to build" title="Top 10 Heroes" href={rankingDestination(ranked)} figure="snot" scene="ork" />
+          <Tile label="Normal &amp; Elite" title="Indomitus" href="/campaigns/indomitus/" figure="bellator" scene="green" />
+        </div>
+      </section>
+
+      <section class="tm-block guild" aria-labelledby="guild-name">
+        <img class="crest" src="/design/about/bloody-rose.webp" width="160" height="160" loading="lazy" alt="" />
+        <div class="guild-name">
+          <h2 id="guild-name">My guild</h2>
+          <p>I’m an endgame raider in <strong>Bloody Rose: Main.</strong> I’ve played in a top 10 guild since February 2024.</p>
+        </div>
+        <dl class="ranks">
+          {['Raid', 'War'].map(mode => (
+            <div>
+              <dt><img width="52" height="56" src={`/images/hero-profile/modes/${mode.toLowerCase()}.webp`} alt="" /> Guild {mode}</dt>
+              <dd>Rank 1</dd>
+            </div>
+          ))}
+        </dl>
+        <a class="tm-button tm-primary external" href="https://discord.gg/bN269v34V" target="_blank" rel="noopener noreferrer">
+          <svg width="25" height="20" viewBox="0 0 127.14 96.36" fill="currentColor" aria-hidden="true">
+            <path d={discordMark} />
+          </svg>
+          <span>Join our guild Discord <span class="sr-only">(opens in a new tab)</span></span>
+          <Arrow />
+        </a>
+      </section>
+
+      <section class="tm-block history" aria-labelledby="history-title">
+        <div class="tm-row"><h2 id="history-title">From Zelda to Tacticus</h2></div>
+        <ol role="list">
+          {games.map(([when, game, icon]) => (
+            <li>
+              <span>{when}</span>
+              <img src={`/design/about/${icon}.webp`} width="80" height="80" loading="lazy" alt="" />
+              <strong>{game}</strong>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="tm-block interests" aria-labelledby="interests-title">
+        <h2 id="interests-title">Other interests</h2>
+        <figure class="book sci-fi">
+          <svg aria-hidden="true" viewBox="0 0 132 132" fill="none" stroke="currentColor">
+            <circle cx="66" cy="66" r="39" />
+            <circle cx="66" cy="66" r="52" stroke-dasharray="2 5" />
+            <ellipse cx="66" cy="66" rx="73" ry="14" transform="rotate(-32 66 66)" />
+            <circle cx="94" cy="22" r="3" fill="currentColor" />
+            <path d="M10 45h10m-5-5v10m81 57h16m-8-8v16M66 27q-41 43 0 78" />
+          </svg>
+          <img src="/design/about/leviathan-wakes.webp" width="233" height="360" alt="" loading="lazy" />
+          <figcaption>
+            <h3>Sci-fi books</h3>
+            <cite>Leviathan Wakes</cite>
+            <span>James S. A. Corey</span>
+          </figcaption>
+        </figure>
+        <figure class="book dnd">
+          <svg aria-hidden="true" viewBox="0 0 132 132" fill="none" stroke="currentColor" stroke-linejoin="round">
+            <path d="M66 6 120 36v60l-54 30-54-30V36z M66 6v25l-39 60-15 5m108 0-15-5-39-60
+              M12 36l54-5 54 5-15 55H27L12 36m15 55 39 35 39-35" />
+            <text x="66" y="80" font-size="25" text-anchor="middle" font-weight="700" stroke="none" fill="currentColor">20</text>
+          </svg>
+          <img src="/design/about/players-handbook-2024.webp" width="275" height="360" alt="" loading="lazy" />
+          <figcaption>
+            <h3>Dungeons &amp; Dragons</h3>
+            <cite>Player’s Handbook</cite>
+            <span>2024 edition</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="tm-block contact" id="contact-me" aria-labelledby="contact-title">
+        <div class="tm-row"><h2 id="contact-title">Contact me</h2></div>
+        <div class="handles">
+          <a class="handle" href="/feedback/">
+            <svg class="channel" aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
+              <path fill-rule="evenodd" d="M6 4h20q4 0 4 4v13q0 4-4 4H15l-8 5v-5H6q-4 0-4-4V8q0-4 4-4Zm2 7v2.5h16V11Zm0 5.5V19h11v-2.5Z" />
+            </svg>
+            <span><strong>Feedback form</strong>Send me a message</span>
+            <Arrow />
+          </a>
+          <div class="handle">
+            <svg class="channel" aria-hidden="true" viewBox="0 0 127.14 96.36" fill="currentColor">
+              <path d={discordMark} />
+            </svg>
+            <span>
+              <strong>Discord</strong>
+              <span class="copy-status" role="status"></span>
+              <span id="discord-name">terminus_<wbr />maximus</span>
+            </span>
+            <button type="button" id="copy-discord" title="Copy Discord username" aria-label="Copy Discord username" aria-describedby="discord-name" hidden>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="12" height="12" rx="2" /><path d="M15 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1" />
+              </svg>
+            </button>
+          </div>
+          <a class="handle" href="https://www.reddit.com/user/terminus_maximus/" target="_blank" rel="noopener noreferrer">
+            <svg class="channel" aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
+              <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m16 11 1.8-7 7 1.5" />
+              <circle cx="26" cy="5.7" r="2.8" /><circle cx="4.8" cy="15.2" r="4" /><circle cx="27.2" cy="15.2" r="4" />
+              <path fill-rule="evenodd" d="M16 9.4C-1.5 9.4-1.5 29 16 29S33.5 9.4 16 9.4ZM8.5 18a2.4 2.4 0 1 1 4.8 0 2.4 2.4 0 1 1-4.8 0Zm10.2 0a2.4 2.4 0 1 1 4.8 0 2.4 2.4 0 1 1-4.8 0ZM10.7 23.6q5.3 4.2 10.6 0l-1.1-1.3q-4.2 3.3-8.4 0Z" />
+            </svg>
+            <span><strong>Reddit</strong>u/terminus_<wbr />maximus<span class="sr-only"> (opens in a new tab)</span></span>
+            <Arrow />
+          </a>
+        </div>
+      </section>
+
+      <div class="discover">
+        <RecommendationSections />
+      </div>
+    </div>
+  </main>
   <Footer />
 </Layout>
 
+<script>
+  const copy = document.querySelector<HTMLButtonElement>('#copy-discord');
+  const handle = document.querySelector('#discord-name');
+  const status = document.querySelector('.copy-status');
+  if (copy && handle && status && navigator.clipboard?.writeText) {
+    copy.hidden = false;
+    let timeout = 0;
+    copy.addEventListener('click', async () => {
+      window.clearTimeout(timeout);
+      try {
+        await navigator.clipboard.writeText(handle.textContent!.trim());
+        delete copy.dataset.manual;
+        status.textContent = 'Copied!';
+      } catch {
+        copy.dataset.manual = '';
+        window.getSelection()?.selectAllChildren(handle);
+        status.textContent = 'Copy manually';
+      }
+      timeout = window.setTimeout(() => { status.textContent = ''; }, 4000);
+    });
+  }
+</script>
+
 <style>
-  :global(body) {
-    background-color: #121212;
-    color: #f5f5f5;
-    font-family: Lexend, sans-serif;
-    margin: 0;
+  .tm-about {
+    --line: linear-gradient(90deg, #e4bc5133, #e4bc51a6, #e4bc5133);
+    color: var(--tm-copy);
+    overflow-wrap: anywhere;
   }
-
-  main {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 2rem;
+  /* Measure the capped content column even on very wide screens with enlarged type. */
+  .tm-about > .tm-wrap { container: about / inline-size; }
+  :is(dl, dd, ol) { margin: 0; }
+  strong { font-weight: 610; color: var(--tm-fg); }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
-
-  .hero {
-    text-align: center;
-    margin-bottom: 3rem;
+  /* Use the city on its own. The homepage adds a second army scene over its backdrop. */
+  .tm-about :global(.tm-mainstory .tm-scene) {
+    left: 0;
+    background-position: 50% 24%;
+    filter: brightness(.76) saturate(.75);
   }
-
-  .hero h1 {
-    color: #d4af37;
-    font-size: clamp(2.5rem, 6vw, 4rem);
-    margin-bottom: 1rem;
+  .tm-about :global(.tm-mainstory .tm-scene::after) { content: none; }
+  .tm-about :global(.tm-mainstory::before) {
+    background: linear-gradient(90deg, #09090af7 4%, #0b0b0bb0 29%, transparent 52%);
   }
-
-  .hero p {
-    color: #cccccc;
-    font-size: 1.25rem;
-    line-height: 1.7;
-    max-width: 760px;
-    margin: 0 auto;
+  .tm-about :global(.tm-mainstory .tm-cast::after) {
+    background: linear-gradient(90deg, #0b0b0ba1 3%, #0b0b0b72 32%, transparent 54%);
   }
-
-  .content-section {
-    background: #1e1e1e;
-    border: 1px solid #333;
-    border-radius: 12px;
-    padding: 2rem;
-    margin-bottom: 2rem;
+  .tm-about :global(.tm-mainstory::after) {
+    background: linear-gradient(to top, #0b0b0b, #0b0b0b5c 6%, transparent 16%);
   }
-
-  .intro-section {
-    display: flex;
-    gap: 2rem;
+  .tm-about :global(.tm-mainstory .tm-copy) { text-shadow: 0 2px 8px #090909; }
+  .tm-about :global(.tm-mainstory h1) { max-width: 9ch; font-size: clamp(58px, 6.5vw, 90px); }
+  .tm-about :global(.tm-mainstory .tm-button) { text-shadow: none; }
+  .tm-about :global(.tm-mainstory .tm-stage) { padding-block: 36px 45px; }
+  .tm-terminus { aspect-ratio: 1; mask-image: linear-gradient(black 52%, transparent 68%); }
+  .tm-terminus img { display: block; width: 100%; height: auto; filter: brightness(.93) saturate(.89); }
+  /* The original head, at 92% scale in the 1254px armour artwork. */
+  .portrait { position: absolute; left: 38.08%; top: 1%; width: 23.48%; height: auto; }
+  .work :global(.tm-tile .tm-figure) { filter: brightness(.83) saturate(.81) drop-shadow(-8px 14px 18px #0505068c); }
+  .work :global(.tm-tile .tm-wash) { opacity: .6; }
+  .external :global(svg:last-child) { transform: rotate(-45deg); }
+  .tm-about .tm-block { font-size: 1rem; }
+  .work .tm-row { margin-bottom: .75rem; }
+  .work p { max-width: 95ch; margin-bottom: 1.35rem; text-wrap: balance; }
+  .tm-about :is(.guild, .history, .interests) {
+    padding: clamp(min(1rem, 6cqi), 2.6cqi, 2rem);
+    border: 1px solid var(--rim);
+    border-radius: 14px;
+    box-shadow: inset 0 1px #ffffff09;
+  }
+  .guild {
+    --rim: #75413a;
+    background:
+      radial-gradient(ellipse 24rem 17rem at 6% 42%, #9d162665, transparent 90%),
+      linear-gradient(112deg, #2e1014, #1f1012 38%, #150f10 71%, #352212);
+    display: grid;
+    grid-template: "crest bio ranks invite" auto / clamp(6rem, 11cqi, 8.5rem) 1fr auto auto;
+    gap: 1rem 2.1cqi;
     align-items: center;
   }
-
-  .profile-image {
-    width: 260px;
-    max-width: 100%;
+  .crest { grid-area: crest; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+  .guild-name { grid-area: bio; }
+  .guild-name strong { display: inline-block; max-width: 100%; }
+  .guild .guild-name p { margin-top: .45rem; max-width: 42ch; font-size: .96rem; text-wrap: balance; }
+  .guild a { grid-area: invite; justify-self: start; text-align: center; gap: .65rem; padding-inline: 1rem; }
+  .guild a:focus-visible { outline: 2px solid var(--tm-fg); outline-offset: 4px; }
+  .ranks { grid-area: ranks; display: flex; flex-wrap: wrap; gap: 1rem 2.4cqi; }
+  .ranks div { position: relative; padding-left: 4rem; }
+  .ranks dt { font-size: .87rem; }
+  .ranks dd { font-weight: 680; color: var(--tm-gold); font-size: 1.4rem; line-height: 1.3; letter-spacing: -.03em; }
+  .ranks img {
+    position: absolute;
+    width: 3.3rem;
+    height: 3.5rem;
+    object-fit: contain;
+    inset: 50% auto auto 0;
+    transform: translateY(-50%);
+  }
+  .history, .interests { margin-top: clamp(1rem, 1.8cqi, 1.4rem); }
+  .history {
+    --rim: #435065;
+    background:
+      radial-gradient(ellipse 36rem 20rem at 92% 0%, #41426f54, transparent 92%),
+      linear-gradient(120deg, #192d40, #101a29 39%, #10131d 72%, #1f1c28);
+  }
+  .history ol {
+    --bullet: clamp(3rem, 5.6cqi, 4.25rem);
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    padding: 0;
+    list-style: none;
+    margin-top: 2rem;
+  }
+  .history li {
+    position: relative;
+    display: grid;
+    grid-template-areas: "date" "icon" "game";
+    justify-items: center;
+    align-content: start;
+    gap: .72rem;
+    line-height: 1.35;
+    text-align: center;
+  }
+  .history li::before {
+    content: '';
+    grid-area: icon;
+    width: 100%;
+    height: 1px;
+    align-self: center;
+    background: var(--line);
+  }
+  @container about (width >= 44rem) {
+    .history ol { margin-inline: -.5rem; }
+    .history li span { font-size: clamp(.78rem, 1.68cqi, .89rem); }
+    .history li strong { font-size: clamp(.85rem, 1.32cqi, .975rem); letter-spacing: -.023em; }
+    .history li:first-child::before { width: 50%; justify-self: end; }
+    .history li:last-child::before { width: 50%; justify-self: start; }
+  }
+  .history img {
+    grid-area: icon;
+    z-index: 1;
+    width: var(--bullet);
+    height: var(--bullet);
+    object-fit: cover;
+    object-position: 50% 5%;
+    border-radius: 20%;
+    border: 1px solid #aa8a49;
+    box-shadow: 0 0 0 4px #0d121cee, 0 4px 12px #000a;
+    background: var(--tm-surface);
+  }
+  .history li span { grid-area: date; color: var(--tm-gold); font-weight: 575; }
+  .history li strong { grid-area: game; text-wrap: balance; }
+  .interests {
+    --rim: #594a36;
+    background: linear-gradient(115deg, #2b241b, #161513 43%, #1c1715);
+    display: grid;
+    grid-template-columns: auto repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 1rem;
+  }
+  .interests h2 { padding-right: 1cqi; }
+  .book {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    align-items: center;
+    align-self: stretch;
+    gap: 1.05rem;
+    margin: 0;
+    padding: 1rem;
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+  }
+  .sci-fi {
+    --edge: #375566;
+    --tilt: -5deg;
+    --accent: #91dafb;
+    background: radial-gradient(circle at 10% 90%, #23617c77, transparent 52%), linear-gradient(115deg, #0f1b26, #142837);
+  }
+  .dnd {
+    --edge: #774334;
+    --tilt: 4deg;
+    --accent: #ffc88e;
+    background: radial-gradient(circle at 14% 20%, #8d381f85, transparent 49%), linear-gradient(115deg, #200f0e, #34191c);
+  }
+  .book svg {
+    position: absolute;
+    z-index: -1;
+    right: -2.5rem;
+    bottom: -2.6rem;
+    width: min(9.5rem, 38%);
+    mask-image: linear-gradient(120deg, transparent 15%, black 55%);
+    color: var(--accent);
+    stroke-width: 1.6;
+    opacity: .16;
+    rotate: -14deg;
+  }
+  .book img {
+    height: 6.25rem;
+    width: auto;
+    justify-self: center;
+    rotate: var(--tilt);
+    border-radius: 2px 4px 4px 2px;
+    box-shadow: 0 0 0 1px #fff2, 0 6px 10px #0009;
+  }
+  .book h3 { font-size: clamp(1.1rem, 1.75cqi, 1.35rem); margin-bottom: .45rem; }
+  .book cite, .book span { display: block; line-height: 1.45; }
+  .book cite { color: var(--accent); font-weight: 570; font-style: normal; font-size: .96rem; }
+  .book span { color: var(--tm-copy); font-size: .875rem; }
+  .tm-about .contact { border-top: 0; }
+  .contact .handles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 1rem;
+  }
+  .contact .handle {
+    position: relative;
+    display: grid;
+    --inset: clamp(.9rem, 1.8cqi, 1.4rem);
+    grid-template-columns: auto minmax(0, 1fr) 20px;
+    align-items: center;
+    gap: .7rem;
+    padding: 1.25rem var(--inset);
+    border: 1px solid #8a795c9c;
     border-radius: 12px;
+    background: linear-gradient(100deg, #100f0deb, #100f0dc4),
+      url('/design/worlds/fleet.webp') center / calc(300% + 2rem) auto;
+    color: var(--tm-copy);
+    font-size: .91rem;
+    line-height: 1.45;
   }
-
-  .intro-text {
-    flex: 1;
+  .contact .handle:first-child { background-position: center, left center; }
+  .contact .handle:last-child { background-position: center, right center; }
+  .contact .handle .channel { width: 2rem; height: 2rem; }
+  .contact .handle strong, .copy-status:not(:empty) { display: block; font-size: 1.2rem; margin-bottom: .15rem; }
+  .contact .handle strong:has(+ .copy-status:not(:empty)) { display: none; }
+  .copy-status { color: var(--tm-gold); font-weight: 610; }
+  .contact .handle :global(svg) { color: var(--tm-gold); }
+  .handle[target="_blank"] :global(svg:last-child) { transform: rotate(-45deg); }
+  .contact :is(a, .handle:has(button:not([hidden]))):is(:hover, :focus-within) {
+    border-color: var(--tm-gold);
+    background-color: var(--tm-surface);
   }
-
-  h2 {
-    color: #d4af37;
-    font-size: 2rem;
-    margin-top: 0;
-    margin-bottom: 1.25rem;
+  #discord-name { user-select: all; }
+  #copy-discord:not([hidden]) {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    padding: 0 var(--inset) 0 0;
+    border: none;
+    border-radius: inherit;
+    background: transparent;
+    cursor: pointer;
   }
-
-  h3 {
-    color: #f5f5f5;
-    font-size: 1.45rem;
-    margin-bottom: 0.35rem;
+  /* Keep the username selectable if browser permissions block copying. */
+  #copy-discord[data-manual] { left: auto; width: max(44px, 20px + var(--inset) + .5rem); }
+  .discover { margin-top: 2rem; }
+  /* The shared guide byline would link this profile back to itself. */
+  .discover :global(.guide-byline) { display: none; }
+  .discover :global(.recommendation-section) {
+    background: transparent;
+    padding: 0;
+    border: none;
+    margin-top: 1.5rem;
   }
+  .discover :global(.recommendation-section h2) { border: none; color: var(--tm-fg); letter-spacing: -.04em; }
+  .discover :global(.recommendation-grid) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .discover :global(.recommendation-card) { padding: 1rem; border-color: var(--tm-edge); background: var(--tm-surface); }
+  .discover :global(.recommendation-card h3) { color: var(--tm-gold); }
+  .discover :global(.recommendation-section:not(:has(.recommendation-card:not([hidden])))) { display: none; }
 
-  p,
-  li {
-    color: #cccccc;
-    font-size: 1.1rem;
-    line-height: 1.7;
+  @container about (width < 69rem) {
+    .guild { grid-template: "crest bio ranks" "crest invite ranks" / 7rem 1fr auto; }
   }
-
-  ul {
-    margin-top: 0.75rem;
-    padding-left: 1.5rem;
+  @container about (width < 64rem) {
+    .interests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .interests h2 { grid-column: 1/-1; }
+    .discover :global(.recommendation-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-
-  .dates {
-    color: #d4af37;
-    font-size: 1rem;
-    margin-top: 0;
-    margin-bottom: 0.75rem;
+  @container about (width < 54rem) {
+    .contact .handle { --inset: .7rem; padding-block: .95rem; gap: .5rem; font-size: .84rem; }
+    .contact .handle .channel { width: 1.5rem; height: 1.5rem; }
+    .contact .handle strong, .copy-status:not(:empty) { font-size: 1rem; }
+    .guild { grid-template: "crest bio bio" "ranks ranks invite" / 7rem 1fr auto; gap: 1.35rem; }
+    .crest { width: 7rem; justify-self: center; }
+    .guild a { justify-self: end; }
   }
-
-  .divider {
-    border-top: 1px solid #333;
-    margin: 1.75rem 0;
-  }
-
-  a {
-    color: #f5f5f5;
-    text-decoration: underline;
-    text-decoration-color: #d4af37;
-    text-underline-offset: 4px;
-  }
-
-  a:hover {
-    color: #d4af37;
-  }
-
-  .contact-list {
-    line-height: 1.9;
-  }
-
-  @media (max-width: 700px) {
-    main {
-      padding: 1.25rem;
+  @container about (width < 44rem) {
+    .interests { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+    .book { grid-template-columns: 4.4rem minmax(0, 1fr); gap: .8rem; padding: .9rem .75rem; }
+    .book img { height: 5.5rem; }
+    .book svg { right: -2rem; bottom: -2rem; }
+    .history ol { --bullet: 3.25rem; grid-template-columns: 1fr; gap: 1.2rem; margin-top: 1.5rem; }
+    .history li {
+      grid-template: "icon date game" / var(--bullet) 8rem minmax(0, 1fr);
+      align-items: center;
+      justify-items: start;
+      text-align: left;
+      gap: 0 1rem;
     }
-
-    .intro-section {
-      flex-direction: column;
-      align-items: flex-start;
+    .history li:last-child::before { content: none; }
+    .history li:not(:last-child)::before {
+      position: absolute;
+      grid-area: auto;
+      left: calc(var(--bullet) / 2);
+      top: 50%;
+      width: 1px;
+      height: calc(100% + 1.2rem);
+      background: #795e30;
     }
-
-    .content-section {
-      padding: 1.5rem;
+    .history li span { font-size: .86rem; }
+    .contact .handles { grid-template-columns: 1fr; gap: .75rem; }
+    .contact .handle {
+      --inset: 1.2rem;
+      padding-block: .85rem;
+      gap: 1rem;
+      font-size: .91rem;
+      background-size: auto, auto calc(300% + 1.5rem);
     }
-
-    h2 {
-      font-size: 1.7rem;
+    .contact .handle .channel { width: 2rem; height: 2rem; }
+    .contact .handle strong, .copy-status:not(:empty) { font-size: 1.2rem; }
+    .contact .handle:first-child { background-position: center, center top; }
+    .contact .handle:last-child { background-position: center, center bottom; }
+  }
+  @media (max-width: 960px) {
+    .tm-about :global(.tm-mainstory .tm-scene) {
+      mask-image: linear-gradient(black 57%, #0005 83%, transparent);
     }
-
-    h3 {
-      font-size: 1.3rem;
+  }
+  @media (max-width: 760px) {
+    .tm-about :global(.tm-mainstory .tm-stage) { padding-block: 29px 38px; }
+    .tm-about :global(.tm-mainstory .tm-copy) { width: 100%; }
+    .tm-about :global(.tm-mainstory .tm-scene) { background-position: 46% 35%; }
+    .tm-about :global(.tm-mainstory h1) { font-size: clamp(32px, 9.4vw, 58px); }
+    .tm-about :global(.tm-mainstory .tm-cast::after) { background: linear-gradient(90deg, #0b0b0be6 0%, #0b0b0bba 43%, transparent 58%); }
+    .tm-about :global(.tm-mainstory .tm-copy p) { max-width: 50%; }
+    /* Pin the face within the short tile as its width changes. */
+    .work :global(.tm-tile:not(:first-child).tm-t-snot .tm-figure) {
+      top: 64%;
+      left: 74%;
+      width: min(120%, 300px);
+      transform: translate(-56%, -52%);
     }
+    .work .tm-row { margin-bottom: .6rem; }
+    .work p { margin-bottom: 1rem; font-size: .94rem; }
+  }
+  @container about (width < 41rem) {
+    .guild { grid-template: "crest bio" "ranks ranks" "invite invite" / 24% 1fr; gap: 1rem; }
+    .crest { width: min(100%, 7rem); }
+    .guild a { justify-self: stretch; }
+    .guild .guild-name p { max-width: none; }
+    .ranks { justify-content: space-between; gap: .75rem .5rem; }
+    .ranks div { padding-left: 3.1rem; }
+    .ranks img { width: 2.75rem; height: 3rem; }
+    .ranks dt { font-size: .82rem; }
+    .ranks dd { font-size: 1.18rem; }
+    .history li { grid-template: "icon date" "icon game" / var(--bullet) minmax(0, 1fr); }
+    .tm-about .tm-block h2 { font-size: clamp(1.375rem, 6.2vw, 1.75rem); }
+    .discover :global(.recommendation-grid) { grid-template-columns: minmax(0, 1fr); }
+  }
+  @container about (width < 22rem) {
+    .guild a { padding-inline: .65rem; gap: .45rem; font-size: .875rem; }
+    .contact .handle { --inset: .9rem; gap: .65rem; }
+    .contact .handle .channel { width: 1.75rem; height: 1.75rem; }
+  }
+  @container about (width < 17rem) {
+    .book { grid-template-columns: minmax(0, 1fr); text-align: center; }
+    .book svg { display: none; }
+    .guild { grid-template: "crest" "bio" "ranks" "invite" / 100%; }
+    .crest { justify-self: start; width: 4rem; }
+    .ranks { justify-content: start; }
+    .history li { grid-template: "icon" "date" "game" / minmax(0, 1fr); gap: .35rem; }
+    .history li:not(:last-child)::before { content: none; }
+    .contact .handle { grid-template-columns: 1fr 20px; }
+    #copy-discord:not([hidden]) { align-items: start; padding-top: 1.2rem; }
+    .handle > span:first-of-type { grid-column: 1 / -1; grid-row: 2; }
+  }
 
-    p,
-    li {
-      font-size: 1.05rem;
+  @media (prefers-reduced-motion: no-preference) {
+    .tm-terminus { animation: arrive 1.3s cubic-bezier(.18,.75,.25,1); }
+    /* A single reflection follows the gold relief as Terminus arrives. */
+    .tm-terminus::after {
+      content: '';
+      position: absolute;
+      inset: 35.1% 29.9% 48.6% 29.3%;
+      clip-path: polygon(0 0, 39% 0, 33% 21%, 35% 31%, 43% 29%, 39% 15%, 42% 6%, 49% 6%,
+        47% 12%, 51% 19%, 55% 12%, 53% 6%, 60% 6%, 64% 15%, 59% 27%, 66% 31%,
+        69% 20%, 63% 0, 100% 0, 96% 20%, 88% 45%, 76% 64%, 67% 63%, 58% 56%,
+        61% 76%, 66% 77%, 65% 100%, 59% 90%, 51% 100%, 43% 90%, 37% 100%,
+        36% 77%, 41% 76%, 44% 56%, 35% 63%, 26% 64%, 14% 45%, 5% 20%);
+      background: linear-gradient(110deg, transparent 42%, #ffdf854d 48%, #fff8cfb3 50%, #ffdc732b 52%, transparent 58%) 100% 0 / 300% 100%;
+      mix-blend-mode: screen;
+      animation: gild 1.25s 1.05s ease-in-out;
     }
+    .tm-about :global(.tm-mainstory .tm-scene) { animation: settle 4s ease-out; }
+    .embers { position: absolute; inset: 0 0 0 36%; pointer-events: none; }
+    .embers i {
+      position: absolute;
+      left: var(--x);
+      bottom: var(--y);
+      width: 3px;
+      height: 3px;
+      background: #ffd98b;
+      box-shadow: 0 0 5px #fb7a10, 0 0 11px 2px #ee4110;
+      border-radius: 50%;
+      opacity: 0;
+      animation: rise 3.1s var(--delay) ease-out;
+    }
+    .embers i:nth-child(even) { width: 1px; height: 2px; }
+    .tm-about :global(.tm-mainstory .tm-copy) { animation: lift .6s ease-out; }
+    .work :global(.tm-tile .tm-figure) { transition: scale .34s ease-out; }
+    .work :global(.tm-tile:is(:hover, :focus-within) .tm-figure) { scale: 1.05; }
+    .guild a :global(svg:first-child), .handle .channel { transition: scale .22s ease-out; }
+    .guild a:is(:hover, :focus-visible) :global(svg:first-child) { scale: 1.09; }
+    .handle:is(:hover, :focus-within) .channel { scale: 1.08; }
+    @media (hover: hover) {
+      .book img, .book svg { transition: rotate .35s ease, scale .35s ease; }
+      .book:hover img { rotate: 0deg; scale: 1.06; }
+      .book:hover svg { rotate: 4deg; }
+    }
+    @supports (animation-timeline: view()) {
+      .history li { view-timeline: --milestone; }
+      .history img { animation: spark linear both; animation-timeline: --milestone; animation-range: entry 0% entry 100%; }
+    }
+    @keyframes gild { to { background-position: 0 0; } }
+    @keyframes arrive { from { translate: min(1.4vw, 1.5rem) .45rem; opacity: .3; } }
+    @keyframes settle { from { scale: 1.045; } }
+    @keyframes rise {
+      0% { transform: translate(-7px, 28px); }
+      18%, 60% { opacity: .75; }
+      100% { opacity: 0; transform: translate(14px, -82px); }
+    }
+    @keyframes lift { from { translate: 0 18px; opacity: .45; } }
+    @keyframes spark { from { scale: .8; filter: brightness(.75); } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .discover :global(.recommendation-card) { transform: none; transition: none; }
   }
 </style>
