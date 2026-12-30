@@ -26,6 +26,8 @@ The date beside the graphic is the last replay included in the Keynote edition. 
 
 For a new edition, check that each printed URL matches the guide. Refresh its 700px and 1600px WebPs and full-frame thumbnail from the same PNG. Use the normal thumbnail, artwork verification and sharing-image workflow. Check the first visible column on a phone. The viewer uses the table offset in the artwork definition to start on the boss names, with the illustration available by swiping back.
 
+Run `node --experimental-strip-types scripts/raid-labels.mjs` for the current Overall slide. Each populated cell lists the snapshot date, boss, team, label, average, run count and exact lineup. Keep Meta and Alternate colors. Use pale yellow above neutral averages, with “1 run” taking priority. When the boss has multiple tiers but the lineup has only one, print the tier with “only”. When the lineup covers multiple Legendary tiers and the boss also has Mythic evidence, print “Legendary only”. Leave other neutral averages unlabelled. Verify the dated alt text against the new slide.
+
 The Guild Raids directory has one Raid Meta entry. The four team guides also appear in search, the Guild Raid team picker and relevant Boss Meta lineups. Keep the Boss Meta infographic independent and Viable comparisons on the web.
 
 ## Comparing teams
@@ -47,6 +49,8 @@ These numbers describe how many recommended lineups use a hero across different 
 ## Evidence
 
 Use the current scoring window and the exact replay IDs in the scoring audit. The replay examples on existing cards are capped and can include supplemental tiers. Do not calculate medians from those examples. Keep older fallback selections in a separate disclosure. The roster tool counts only the current selections.
+
+Under Compare lineups, show the rolling arithmetic mean and count for each exact tier and map. Use `src/lib/raidDamage.ts` for both this comparison and the slide inventory. Keep each published pick intact. For other teams, use the highest-scoring eligible lineup containing the team core, falling back to a single recorded run if necessary. A dash means no matching replay. Keep map averages separate from the Viable medians and from the score. The L4 map 06 AdMech note on Dorn explains the Skitarii interaction.
 
 Group the scoring records by boss, eligible tier and known map. Use the scorer’s exact five-hero and machine identity. Reordering the five does not create another team. Changing the machine does. Compare an additional lineup from a supported archetype to the exact current META on that fight. Exclude the two selected identities. A different archetype can qualify for Viable even when the Alternate remains a different lineup.
 

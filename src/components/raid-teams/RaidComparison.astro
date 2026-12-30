@@ -1,6 +1,7 @@
 ---
 import { initialPair, rankPairs } from './coverage';
 import Unit from './Unit.astro';
+import FightDamage from './FightDamage.astro';
 import MapLinks from './MapLinks.astro';
 import Arrow from '../art/Arrow.astro';
 import { hero, teamSummary, seasonChoices, through, days, raidRows } from '../../lib/raidGuideData';
@@ -143,7 +144,7 @@ const { first, second } = initialPair(pairs,teams);
     <a href="/guild-raid/boss-meta/">Boss Meta <Arrow /></a>
   </div>
   <p class="rt-intro">Select a boss portrait above to jump here. Open a team for its lineup and replays. <b class="rt-meta">META</b> leads the boss ranking.
-    <b class="rt-alt">Alternate</b> is the highest-ranked different team type. Damage is the lineup’s average across tiers and maps.</p>
+    <b class="rt-alt">Alternate</b> is the highest-ranked different team type. Damage is the lineup’s average across recorded tiers and maps. Open Compare lineups to see each fight separately.</p>
   <div class="rm-filter" role="group" aria-label="Show matchups" hidden>
     <button type="button" data-filter="all" aria-pressed="true">All</button>
     <button type="button" data-filter="gold" aria-pressed="false">META</button>
@@ -187,6 +188,7 @@ const { first, second } = initialPair(pairs,teams);
           {opponent && (
             <details class="rm-duel">
               <summary>Compare lineups<span class="rt-sr"> for {bossLabel(boss)}</span></summary>
+              <FightDamage boss={boss} />
               <div class="rm-pair">
                 {opponent.picks.map((pick,i) => pick && (
                   <div data-team={pick.team}>

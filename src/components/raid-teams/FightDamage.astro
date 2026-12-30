@@ -1,0 +1,55 @@
+---
+import { bossLabel } from '../../lib/raidTeams';
+import { damageByFight } from '../../lib/raidDamage';
+import { replayLibraryData } from '../../lib/replayLibraryData';
+import scoring from '../../data/BossMeta_Scoring.json';
+import { days, through } from '../../lib/raidGuideData';
+
+interface Props { boss: string }
+const { boss } = Astro.props;
+const { columns, rows } = damageByFight(scoring, boss, new Map(replayLibraryData.replays.map(r => [r.id,r])));
+const average = (value: number) => (Math.round(value / 10000) / 100).toFixed(2) + 'M';
+---
+<section class="fight-damage" aria-label={bossLabel(boss) + ' damage by tier and map'}>
+  <h3>Average damage by tier and map</h3>
+  <p>One lineup per team over {days} days through {through}. A dash means no replay for that lineup on that fight.</p>
+  <div class="fight-scroll" role="region" aria-label="Damage comparison" tabindex="0">
+    <table>
+      <caption class="rt-sr">{bossLabel(boss)} average damage and replay counts</caption>
+      <thead><tr>
+        <th scope="col">Team</th>
+        {columns.map(c => <th scope="col">{c.tier}<small>{c.map}</small></th>)}
+      </tr></thead>
+      <tbody>
+        {rows.map(row => (
+          <tr>
+            <th scope="row">{row.team}
+              {row.role ? <small class={row.role === 'META' ? 'rt-meta' : 'rt-alt'}>{row.role === 'META' ? 'META' : 'Alternate'}</small>
+                : row.label && <small class="scope">{row.label}</small>}
+            </th>
+            {row.cells.map(cell => <td>{cell ? <>{average(cell.average)}<small>{cell.n} {cell.n === 1 ? 'run' : 'runs'}</small></>
+              : <span aria-label="No replay">—</span>}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+<style>
+  .fight-damage { margin:.8rem 0 1rem; }
+  .fight-damage h3 { font-size:1.05rem; }
+  .fight-damage p { margin:.35rem 0 .65rem; font-size:.875rem; color:var(--tm-copy); }
+  .fight-scroll { overflow-x:auto; border-radius:8px; background:#181919; }
+  .fight-scroll table { width:100%; border-spacing:0; font-size:.93rem; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .fight-scroll :is(th,td) { padding:.55rem .8rem; text-align:center; line-height:1.35; font-weight:550; }
+  .fight-scroll tbody :is(th,td) { border-top:1px solid var(--rt-line); }
+  .fight-scroll th:first-child { text-align:left; position:sticky; left:0; background:#181919; box-shadow:1px 0 var(--rt-line); }
+  .fight-scroll thead th { color:var(--tm-gold); }
+  small { display:block; font-size:.8rem; font-weight:450; }
+  td small, td span, thead small { color:var(--tm-muted); }
+  .scope { color:#ffe5a6; }
+  @container rt (width < 35rem) {
+    .fight-scroll :is(th,td) { padding:.5rem .4rem; font-size:.84rem; }
+    small { font-size:.75rem; }
+  }
+</style>
