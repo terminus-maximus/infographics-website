@@ -21,13 +21,13 @@ import { discoveryGraphics } from "../data/graphics";
 const ranked = publication ? topRows(publication.heroes, publication.cutoff_count, publication.include_cutoff_ties) : [];
 const featuredContent = [
   {
-    id: "reszan-hre", href: "/hre/reszan/", title: "Reszan HRE Missions",
-    description: "Unlock him with the reworked mode on Dec 27",
-    cta: "Mission Guides", image: "/images/web/hre-reszan.webp", figure: "heroes/reszan",
+    id: "guild-wars", href: "/guild-wars/", title: "Guild War",
+    description: "Pick your defense and check its counters.",
+    cta: "Compare Top 10 teams", image: "/design/heroes/celestine.webp", figure: "heroes/celestine",
   },
   {
     id: "spoils-of-grotmas", href: spoilsOfGrotmas.href, title: spoilsOfGrotmas.title,
-    description: "Mythic Shop event featuring Xenos.",
+    description: "Save Stikkbombs for Eldryon shards on Jan 6 and 7.",
     cta: "Shop Details", image: spoilsOfGrotmas.webImage, figure: "heroes/red-gobbo",
   },
   {
@@ -36,17 +36,17 @@ const featuredContent = [
     image: "/images/web/guild-raid-s117.webp", figure: "raids/king",
   },
   {
-    id: "farsight-lre", href: "/lre/farsight/", title: "Farsight LRE 3",
-    description: "Pick your teams for his final event on Jan 17.",
-    image: "/images/web/farsight-lre.webp", figure: "heroes/farsight",
+    id: "reszan-hre", href: "/hre/reszan/", title: "Reszan HRE Missions",
+    description: "Check today’s Battle Pass missions and your weekly rewards.",
+    cta: "Mission Guides", image: "/images/web/hre-reszan.webp", figure: "heroes/reszan",
   },
 ];
 const [lead, ...more] = featuredContent;
 const art: Record<string, {scene: string; label: string}> = {
-  "guild-raid-s117": { scene:"green", label:"Dec 30" },
-  "spoils-of-grotmas": { scene:"march", label:"Shop · Dec 25" },
-  "reszan-hre": { scene:"worlds/chapel", label:"Know No Fear" },
-  "farsight-lre": { scene:"worlds/fleet", label:"Final event · Jan 17" },
+  "guild-wars": { scene:"worlds/eye", label:"Season 30" },
+  "spoils-of-grotmas": { scene:"march", label:"Aeldari · Jan 1–7" },
+  "guild-raid-s117": { scene:"green", label:"Maps & replays" },
+  "reszan-hre": { scene:"worlds/chapel", label:"Through Jan 9" },
 };
 const leadArt = lead && art[lead.id];
 // Changes in content, order or artwork produce a new measurable feature set.
@@ -122,7 +122,8 @@ function previewProps(src: string, count: number, news = false, directory = '') 
     <Cover variant="mainstory" prefix="Tacticus" kicker={leadArt.label}
       title={lead.title} summary={lead.description}
       figure={lead.figure} scene={leadArt.scene} feature={lead.id}
-      framing={lead.id === "reszan-hre" ? "--art-x:61%;--art-y:35%;--art-h:180%;--art-top:60%;--art-phone:137%;--art-mobile-left:81%"
+      framing={lead.id === "guild-wars" ? "--art-x:44%;--art-y:35%;--art-h:112%;--art-top:40%;--art-left:clamp(70%,calc(60% + 120px),75%);--art-phone:110%;--art-mobile-left:clamp(78%,calc(55% + 117px),91%);--art-mobile-top:41%;"
+        : lead.id === "reszan-hre" ? "--art-x:61%;--art-y:35%;--art-h:180%;--art-top:60%;--art-phone:137%;--art-mobile-left:81%"
         : lead.id === "spoils-of-grotmas" ? "--art-x:46%;--art-y:54%;--art-h:119%;--art-top:58%;--art-left:71%;--art-phone:88%;--art-mobile-top:47%;--art-mobile-left:66%" : undefined}
       target={lead.href} cta={lead.cta} />
     <section class="tm-block tm-wrap featured-guides">
