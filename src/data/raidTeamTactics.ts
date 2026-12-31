@@ -70,7 +70,7 @@ export const tactics: Record<TeamName, Plan> = {
     lessons: [
       {
         title: 'Set up the first stacks',
-        text: 'Hit the boss with Neurothrope first to apply Neuroparasite. Psychic damage and attacks that would suppress the boss build up to 15 stacks. Leave hexes open next to Abraxas. His summons can attack immediately but can’t move on arrival.',
+        text: 'Infect the boss with Neurothrope first. Psychic damage and attacks that would suppress the boss build up to 15 stacks at passive 36, or 16 with Norn Crown. Leave room beside Abraxas for Z’Kar.',
         video: 'qc5Dv41Nses&t=720s', link: 'Sorcerous walks through the opening',
       },
       {
@@ -87,21 +87,21 @@ export const tactics: Record<TeamName, Plan> = {
   },
   AdMech: {
     priority: ['Anu', 'Ammuk', 'Traj', 'Vit', 'Actus', 'Helb', 'Aleph'],
-    reason: 'Build Anuphet first. He gives a nearby mechanical ally an extra attack that can trigger Exitor-Rho.',
-    upgrade: 'Start with Riptide. Swap Trajann for Vitruvius to add Screamer-Killer. Keep Reanimator for both.',
+    reason: 'Start with Exitor-Rho and Tan Gi’da. Add Anuphet to give Tan an extra attack that can trigger Rho again.',
+    upgrade: 'Bring Anuphet, Âmmuk and Trajann with Reanimator for Riptide. For Mortarion, check whether you already have Actus, Helbrecht and Aleph-Null built.',
     starter: ['Anu', 'Ammuk', 'Traj', 'm:Reanimator'],
     focus: 'Save a hex for Exitor-Rho',
-    angle: 'Start with two core heroes. Match a full trio of partners to each boss.',
+    angle: 'Build Rho and Tan Gi’da first. Add Anuphet for Riptide or bring Actus for Mortarion.',
     search: 'Adeptus Mechanicus Exitor Rho Tan Gi’da Anuphet Actus Reanimator mechanical',
     lessons: [
       {
         title: 'Put Rho in place first',
         text: 'Exitor-Rho needs to be next to the target when another mechanical ally attacks it. Claim that hex before the summons crowd in. If the boss moves, get Rho back alongside it before you spend the next attacks.',
-        video: '0bxQdHxr-bc&t=240s', link: 'Sorcerous shows how to follow Rogal Dorn',
+        video: 'pWz67KNChKs&t=1350s', link: 'Watch Rho get into position on Riptide',
       },
       {
-        title: 'Change one partner at a time',
-        text: 'Bring Anuphet, Âmmuk and Trajann with Reanimator for Riptide. Swap Âmmuk for Vitruvius on Rogal Dorn L4, map 06. That lineup qualifies as Situational on this map.',
+        title: 'Give Tan Gi’da the extra attack',
+        text: 'Bring Anuphet, Âmmuk and Trajann with Reanimator for Riptide. End Anuphet’s turn beside Tan Gi’da so the Skitarii can attack again in Conqueror.',
         video: 'pWz67KNChKs&t=630s', link: 'Sorcerous explains the Anuphet setup',
       },
       {

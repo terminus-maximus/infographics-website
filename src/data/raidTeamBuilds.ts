@@ -13,15 +13,17 @@ export type TeamBuild = {
   lead: string;
   description: string;
   advice: Record<string, HeroAdvice>;
+  upgrades?: {
+    steps: { label: string; text: string }[];
+    relics: { ability: string; wearers: [string, ...string[]]; tip: string }[];
+  };
   machine?: { token: 'Reanimator' | 'Zkar'; role: string; tip: string };
   intro: string;
   example: string;
   sequence: { name: string; action: string; icon: string }[];
   summary: string;
   notes: { label?: string; text: string }[];
-  video: string;
-  watch: string;
-};
+} & ({ video: string; watch: string } | { video?: never; watch?: never });
 
 export const teamBuilds: Record<TeamName, TeamBuild> = {
   Laviscus: {
@@ -98,8 +100,6 @@ export const teamBuilds: Record<TeamName, TeamBuild> = {
       { label: 'Turn 6.', text: 'Open with Martial Inspiration so Trajann’s extra hits go to Kariyan’s Piercing follow-up. Another active first can give them to the weaker opening strikes.' },
       { text: 'Use Euphoric Strikes just before Waaagh! to give Boss a better chance to crit. Laviscus can still attack. Let the others build up his Outrage, then take the final swing.' },
     ],
-    video: 'PT1jMTxm814&t=890s',
-    watch: 'Watch turns 5 and 6',
   },
   Battlesuits: {
     lead: 'Get Re’vas into melee. Farsight gives her a follow-up shot, and Actus lets her do it all again.',
@@ -171,6 +171,20 @@ export const teamBuilds: Record<TeamName, TeamBuild> = {
   AdMech: {
     lead: 'Get Exitor-Rho next to the boss. Every Mechanical ally that attacks it gives Rho another chance to strike.',
     description: 'Build your Tacticus AdMech raid team around Exitor-Rho and Tan Gi’da. Choose three partners, keep the Skitarii alive and learn when to switch to Conqueror.',
+    upgrades: {
+      steps: [
+        { label: 'Start with Exitor-Rho.', text: 'Raise Optimised Gait first, then Chordclaw. For Riptide, add Anuphet to Rho and Tan Gi’da.' },
+        { label: 'Take both support passives to 36.', text: 'Control Edict lets Tan field a fifth Skitarius. My Will Be Done lets Tan use 100% of his Damage on the extra attack, up to Anuphet’s ability cap.' },
+        { label: 'Check which summons survive.', text: 'If they die before Tan can order another attack, raise Control Edict for the Skitarii, Resurrection Orb for the Warriors it summons or Ironkin Steeljack for Âmmuk’s summon.' },
+        { label: 'Then boost Rho’s damage.', text: 'Raise the passives of the partners you use most. Start with Âmmuk and Trajann for Riptide. Invest in Vitruvius’s passive if you use him to mark the boss.' },
+      ],
+      relics: [
+        {
+          ability: 'PhasalSubjugator', wearers: ['Anu'],
+          tip: 'Leave a hex free beside Anuphet. If you have no Necron Warriors, he summons one after moving or at the end of his turn if he stays put. Upgrade the relic to strengthen this Warrior. After My Will Be Done triggers, an adjacent Warrior that missed the first order can attack too. Keep the boss in range for another hit from Rho.',
+        },
+      ],
+    },
     advice: {
       Rho: {
         role: 'Strikes when another Mechanical ally hits the boss beside him.',
@@ -187,13 +201,19 @@ export const teamBuilds: Record<TeamName, TeamBuild> = {
       },
       Anu: {
         role: 'Gives Tan Gi’da another attack and another round of orders.',
-        abilities: [{ icon: skill.MyWillBeDoneOverlord, name: 'My Will Be Done', target: 'Passive 36' }],
-        tip: 'At 36, My Will Be Done uses 100% of the ally’s Damage, up to the ability cap. End Anuphet’s turn beside Tan Gi’da. Keep Rho and other Mechanical heroes out of the adjacent hexes so Tan gets the extra attack.',
+        abilities: [
+          { icon: skill.MyWillBeDoneOverlord, name: 'My Will Be Done', target: 'Passive 36' },
+          { icon: skill.ResurrectionOrb, name: 'Resurrection Orb' },
+        ],
+        tip: 'End Anuphet’s turn beside Tan Gi’da. Keep Rho and other Mechanical heroes out of the adjacent hexes so they don’t take Tan’s extra attack. Raise Resurrection Orb to keep the Warriors from his active alive longer.',
       },
       Ammuk: {
         role: 'Boosts Rho’s melee hits when the boss stands still.',
-        abilities: [{ icon: skill.PredictiveGuidance, name: 'Predictive Guidance', target: 'Passive 60' }],
-        tip: 'Keep Âmmuk within two hexes of the boss. Predictive Guidance boosts Mechanical melee attacks if the boss stayed put last turn. If it moved, the bonus shifts to ranged attacks. Save room next to Âmmuk for the Steeljack.',
+        abilities: [
+          { icon: skill.PredictiveGuidance, name: 'Predictive Guidance', target: 'Passive 60' },
+          { icon: skill.IronkinSteeljack, name: 'Ironkin Steeljack' },
+        ],
+        tip: 'Keep Âmmuk within two hexes of the boss. If it moved last turn, his buff shifts from melee to ranged attacks. Raise his active to keep the Steeljack alive on Mythic. Leave it a hex beside Âmmuk where it can attack without moving.',
       },
       Traj: {
         role: 'Gives Rho extra hits on his first follow-up.',
@@ -201,9 +221,9 @@ export const teamBuilds: Record<TeamName, TeamBuild> = {
         tip: 'Stand Trajann next to the boss. Use an active beside it before a Mechanical ally triggers Optimised Gait. Legendary Commander gives two extra hits at level 27. Keep upgrading for the damage bonus.',
       },
       Vit: {
-        role: 'Marks the boss for extra hits on Screamer-Killer and Rogal Dorn.',
+        role: 'Marks the boss so Rho gets an extra hit on each follow-up.',
         abilities: [{ icon: skill.MasterAnnihilator, name: 'Master Annihilator' }],
-        tip: 'Use a normal attack to mark the boss before Rho starts his follow-ups. Master Annihilator adds a hit to each non-Psychic attack. On Dorn, use the L4 map 06 lineup with care. On Mythic, losing Skitarii early costs Rho the attacks he needs.',
+        tip: 'Use a normal attack before Rho starts his follow-ups. Master Annihilator adds a hit to each non-Psychic attack. The Rogal Dorn lineup here is specific to L4 map 06. On Mythic, losing Skitarii early costs Rho those follow-ups.',
       },
       Actus: {
         role: 'Repairs Tan Gi’da to repeat his orders on Mortarion.',
@@ -245,13 +265,29 @@ export const teamBuilds: Record<TeamName, TeamBuild> = {
     watch: 'Watch the Riptide positioning',
   },
   Neuro: {
-    lead: 'Start with Neuroparasite, build to 15 stacks and give Neurothrope the last shot.',
+    lead: 'Infect the boss with Neurothrope. Build to 15 stacks, or 16 with Norn Crown, then give Neurothrope the last shot.',
     description: 'Build the five-hero Tacticus Neuro raid team. Learn how to stack Neuroparasite, position Z’Kar and use the same lineup against Avatar, Cawl, the Lion and Riptide.',
+    upgrades: {
+      steps: [
+        { label: 'Take Neuroparasite to 36 first.', text: 'The cap goes from 14 stacks to 15. Keep raising it for more damage per stack.' },
+        { label: 'Build Abaddon as your fifth hero.', text: 'His passive boosts Abraxas, Ahriman, Archimatos and Z’Kar within two hexes. Invest in the core five and Z’Kar before you build a substitute for one fight.' },
+      ],
+      relics: [
+        {
+          ability: 'NornCrown', wearers: ['Neuro'],
+          tip: 'Norn Crown adds one stack to the cap, taking it to 16 at passive 36. Your other Psykers and summons in Synapse range deal extra damage to infected targets, even before you reach the cap.',
+        },
+        {
+          ability: 'BookOfFate', wearers: ['Abrax', 'Archi'],
+          tip: 'The holder’s normal attack lets an adjacent summon attack. With a book on each hero, land Z’Kar beside both of them with the boss in range. Shoot with Abraxas and Archimatos before summoning anything else. That gives Z’Kar two extra shots.',
+        },
+      ],
+    },
     advice: {
       Neuro: {
         role: 'Hits harder with each stack of Neuroparasite.',
         abilities: [{ icon: skill.Neuroparasite, name: 'Neuroparasite', target: 'Passive 60' }],
-        tip: 'Hit the boss first to infect it. At level 36 you can reach 15 stacks. Keep raising the passive to increase the damage per stack. Once the boss is infected, let your allies build stacks before Neurothrope shoots. A heal on the boss clears the infection.',
+        tip: 'Hit the boss first to infect it. At level 36 you can reach 15 stacks, or 16 with Norn Crown. On later turns, let the others build stacks before Neurothrope shoots. If the boss heals, you’ll need to infect it again.',
       },
       Abrax: {
         role: 'Adds Psychic hits to adjacent Chaos allies’ shots.',
@@ -291,7 +327,7 @@ export const teamBuilds: Record<TeamName, TeamBuild> = {
     summary: 'How to survive the opening and make room for Z’Kar',
     notes: [
       { label: 'Turn 1.', text: 'Let Abaddon take the first Overwatch shot. Hit Riptide with Neurothrope, then use Ahriman’s normal ranged attack. Clear the enemies threatening your Psykers before they can break up the formation.' },
-      { label: 'Turn 2.', text: 'Check where Riptide can move. Bring Z’Kar in beside a Psyker before summoning Bloodletters or Screamers. Keep the Chaos shooters beside Abraxas and within two hexes of Abaddon.' },
+      { label: 'Turn 2.', text: 'Check where Riptide can move. Leave three hexes for Z’Kar beside Abraxas or Archimatos. If either has Book of Fate, use their normal attack after Z’Kar lands. Save Bloodletters and Screamers until he’s in place.' },
       { label: 'Once the stacks are up.', text: 'Keep Riptide on a burning hex. Take the high ground with Neurothrope and use a normal ranged attack. Spirit Leech ignores elevation and can’t crit.' },
     ],
     video: 'dbnGdlMgY0U&t=60s',

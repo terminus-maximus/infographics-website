@@ -1,0 +1,56 @@
+---
+import type { TeamBuild } from '../../data/raidTeamBuilds';
+import { hero } from '../../lib/raidGuideData';
+import { relicsForHero } from '../../lib/game-update-profiles.mjs';
+
+interface Props { plan: NonNullable<TeamBuild['upgrades']> }
+const { plan } = Astro.props;
+const items = plan.relics.map(({ ability, wearers, tip }) => {
+  const units = wearers.map(hero);
+  const [relic] = units.map(unit => {
+    const match = relicsForHero(unit.id).find(r => r.ability_id === ability);
+    if (!match) throw new Error(`Check raid relic ${ability} for ${unit.name}`);
+    return match;
+  });
+  return { relic, units, tip };
+});
+---
+<section id="upgrades" aria-labelledby="upgrades-heading">
+  <h2 id="upgrades-heading">Abilities and Relics</h2>
+  {plan.steps.map(({ label, text }) => <p class="priority"><strong>{label}</strong> {text}</p>)}
+  <div class="relics">
+    {items.map(({ relic, units, tip }) => (
+      <article>
+        <img src={relic.icon.src} alt="" width="64" height="64" loading="lazy" />
+        <div>
+          <h3>{relic.name}</h3>
+          <div class="holders">
+            {units.map(unit => <a href={unit.href + '#relics-heading'}>{unit.name} →</a>)}
+          </div>
+        </div>
+        <p>{tip}</p>
+      </article>
+    ))}
+  </div>
+</section>
+<style>
+  #upgrades { padding-top:2.25rem; }
+  .priority { padding-top:.5rem; max-width:88ch; }
+  .relics { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:1rem; margin-top:1rem; }
+  article { display:grid; grid-template-columns:auto 1fr; align-content:start; align-items:center; gap:.4rem 1rem;
+    background:var(--rt-bg); border:1px solid var(--rt-line); border-radius:12px; padding:1rem 1.2rem; }
+  img { object-fit:contain; }
+  .holders { display:flex; flex-wrap:wrap; gap:0 1rem; }
+  a { display:inline-flex; align-items:center; min-height:44px; font-size:.9rem; }
+  article p { grid-column:1/-1; font-size:.94rem; }
+  @container rt (width >= 49rem) {
+    article:only-child { grid-template-columns:auto minmax(13rem,auto) 1fr; }
+    article:only-child p { grid-column:3; padding-left:1.2rem; border-left:1px solid var(--rt-line); }
+  }
+  @container rt (width < 49rem) {
+    #upgrades { padding-top:1.7rem; }
+    .relics { grid-auto-flow:row; gap:.8rem; }
+    article { padding:1rem; column-gap:.75rem; }
+    img { width:50px; height:50px; }
+  }
+</style>

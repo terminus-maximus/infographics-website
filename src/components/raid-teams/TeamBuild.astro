@@ -1,5 +1,7 @@
 ---
 import TeamHero from './TeamHero.astro';
+import TeamUpgrades from './TeamUpgrades.astro';
+import MortarionExample from './MortarionExample.astro';
 import TeamRecommendations from './TeamRecommendations.astro';
 import TeamBossTable from './TeamBossTable.astro';
 import Lineup from './Lineup.astro';
@@ -95,6 +97,8 @@ const fixedFights = !slots && mow ? current.filter(r => r.machine === mow.token 
   <a class="return" href={slots ? '#flex' : '#core'}>Back to {slots ? 'flex' : 'core'} heroes ↑</a>
 </div>
 
+{build.upgrades && <TeamUpgrades plan={build.upgrades} />}
+
 <section id="strategy" class="part" aria-labelledby="rt-learn-title">
   <h2 id="rt-learn-title">How to Play the Team</h2>
   <p class="intro">{build.intro}</p>
@@ -115,10 +119,13 @@ const fixedFights = !slots && mow ? current.filter(r => r.machine === mow.token 
       ))}
     </details>
     <div class="actions">
-      <a href={'https://www.youtube.com/watch?v=' + build.video} target="_blank" rel="noopener noreferrer">{build.watch} ↗</a>
+      {build.video && (
+        <a href={'https://www.youtube.com/watch?v=' + build.video} target="_blank" rel="noopener noreferrer">{build.watch} ↗</a>
+      )}
       <a href={skillAcademy.href + '#path-' + team.toLowerCase()}>Practise in Skill Academy →</a>
     </div>
   </div>
+  {team === 'Laviscus' && <MortarionExample />}
 </section>
 
 <TeamBossTable team={team} />

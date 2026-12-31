@@ -1,0 +1,65 @@
+---
+import { getReplayIconPath } from '../../lib/replayLibrary';
+import BossPortrait from './BossPortrait.astro';
+import icons from '../../data/heroes/profile-icons.json';
+const steps = [
+  { label: 'Outrage', amount: '122.4K', icon: icons.abilities.RefusalToBeOutdone.src },
+  { label: 'One hit', amount: '475.9K', icon: getReplayIconPath('heroes', 'Lav') },
+  { label: 'With Waaagh!', amount: '951.8K', icon: icons.abilities.Waaagh.src },
+];
+---
+<article id="mortarion-example" aria-labelledby="mortarion-title">
+  <header>
+    <BossPortrait boss="Mortarion" />
+    <div>
+      <h3 id="mortarion-title">Turn 6 on Mortarion</h3>
+      <p>End turn 5 on high ground beside Mortarion. Moving Laviscus on turn 6 costs him Crushing Strike.</p>
+    </div>
+  </header>
+  <ol aria-label="Mawg’s estimated finishing damage">
+    {steps.map(step => (
+      <li>
+        <img src={step.icon} width="44" height="44" alt="" loading="lazy" />
+        <span><small>{step.label}</small><strong>{step.amount}</strong></span>
+      </li>
+    ))}
+  </ol>
+  <details>
+    <summary>How Mawg estimated the 951.8K finish</summary>
+    <p><strong>Set up the hit.</strong> Stand Trajann beside Mortarion and Atlacoya within two hexes of the boss. Damage Mortarion with a Biovore Spore Mine. Open with Kariyan’s active, use Euphoric Strikes, then call Waaagh! with Boss Gulgortz beside Laviscus.</p>
+    <p><strong>Let everyone else attack.</strong> Euphoric Strikes leaves Laviscus free to swing again. Count each character’s biggest non-Psychic hit against an enemy beside Laviscus. Those hits add up to 122.4K Outrage in Mawg’s example, including Laviscus’s own active.</p>
+    <p><strong>Swing last.</strong> At level 36, Refusal to be Outdone adds 120% of Outrage to Laviscus’s Damage. Atlacoya adds 20% because Mortarion is a Psyker. With Hyper Corrosive Acid at its maximum, Biovore adds another 20% for a Mythic Laviscus. High ground and Crushing Strike each add 50%. Waaagh! gives his normal melee attack a second hit.</p>
+    <p class="math">122.4K × 1.2 × 1.2 × 1.2 × 1.5 × 1.5 × 2 ≈ 951.8K</p>
+    <p>Move on turn 6 and the same estimate drops to about 635K, even if you keep high ground.</p>
+    <p>Mawg used one replay to show the setup and a separate damage log for the numbers. In the log, Laviscus dealt 71.8% of the team’s 1.47M damage that turn.</p>
+  </details>
+  <a href="https://www.youtube.com/watch?v=anDFvIqoXkw&t=260s" target="_blank" rel="noopener noreferrer">Watch Mawg break down the final hit ↗</a>
+</article>
+<style>
+  article { margin-top:1.15rem; border:1px solid var(--rt-line); background:var(--rt-bg); border-radius:12px; padding:1.15rem 1.35rem .55rem; }
+  header { display:flex; align-items:center; gap:1rem; --boss-portrait-width:50px; }
+  p { max-width:86ch; font-size:.93rem; }
+  header p { padding-top:.3rem; }
+  ol { display:grid; grid-template-columns:repeat(3,1fr); list-style:none; padding:1rem 0; }
+  li { display:flex; align-items:center; justify-content:center; gap:.7rem; position:relative; }
+  li+li::before { content:'→'; position:absolute; left:0; transform:translateX(-50%); color:var(--tm-gold); }
+  img { object-fit:contain; }
+  li strong { display:block; font-size:1.4rem; color:var(--tm-fg); font-variant-numeric:tabular-nums; }
+  li:last-child strong,.math { color:var(--tm-gold); }
+  details { border-block:1px solid var(--rt-line); }
+  summary { display:flex; align-items:center; justify-content:space-between; gap:.6rem; list-style:none; font-size:.93rem; font-weight:520; }
+  summary::-webkit-details-marker { display:none; }
+  details[open] summary { margin-bottom:.55rem; }
+  summary::after { content:'+'; font-size:1.35rem; line-height:1; }
+  details[open] summary::after { content:'−'; }
+  details p { padding-bottom:.85rem; }
+  a { display:inline-flex; align-items:center; min-height:44px; margin-top:.45rem; font-size:.9rem; }
+  @container rt (width < 40rem) {
+    article { padding:1rem 0 0; background:none; border:0; border-top:1px solid var(--rt-line); border-radius:0; }
+    li { flex-direction:column; text-align:center; gap:.3rem; }
+    li strong { font-size:1.08rem; }
+    li small { font-size:.72rem; }
+    li+li::before { top:.5rem; }
+    header { gap:.75rem; }
+  }
+</style>

@@ -10,7 +10,11 @@ The covers on Raid Meta and the four team guides have two actions. Raid Meta lin
 
 On Raid Meta, show the full-width infographic, Team Guides, Boss Matchups, What Does a Second Team Add? and Related Guides in that order. Use the four team cards, Boss Meta and Scoring for the six closing links. Scoring uses Âmmuk. Keep the artwork date with the graphic and the replay window beside Boss Matchups.
 
-In each team guide show the infographic, Core Heroes, any flex groups, How to Play the Team, Lineups by Boss, Related Guides and More to Explore. Keep the short role and ability targets visible. Put details, exceptions and replay links inside the expandable cards.
+In each team guide show the infographic, Core Heroes, any flex groups, Abilities and Relics where available, How to Play the Team, Lineups by Boss, Related Guides and More to Explore. Keep the short role and ability targets visible. Put details, exceptions and replay links inside the expandable cards.
+
+Neuro and AdMech use the optional `upgrades` section in `raidTeamBuilds.ts`. Supply the relic ability ID and every recommended wearer. `TeamUpgrades.astro` checks each wearer against the hero catalogue and links to that hero’s relics. Investment advice is separate from team selection.
+
+For Laviscus, keep the Szarekh walkthrough and its Skill Academy link together. Link to Mawg only in the Mortarion example at `#mortarion-example`. His turn-six damage log and the replay illustrating the setup come from different runs.
 
 | Team | Core | Partners |
 | --- | --- | --- |
