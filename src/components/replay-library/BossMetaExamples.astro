@@ -1,23 +1,32 @@
 ---
 import type { ReplayLibraryReplay } from "../../lib/replayLibrary";
 import { getReplayIconPath } from "../../lib/replayLibrary";
+import { raidExampleTimestamp } from "../../lib/raidReplayExamples";
 import { formatInfographicDate } from "../../lib/infographicDates";
+import { bossLabel, raidRoleNames, type Role } from "../../lib/raidTeams";
+import "../../styles/raid-replay-examples.css";
 
 interface Props {
   replays: (ReplayLibraryReplay & { supplemental: boolean })[];
   headingId: string;
-  label: string;
+  role: Role | "GAP";
   archetype: string;
+  scope?: string;
 }
 
-const { replays, headingId, label, archetype } = Astro.props;
+const { replays, headingId, role, archetype, scope } = Astro.props;
+const label = role === "GAP" ? "Gap" : raidRoleNames[role];
+const boss = replays.length ? bossLabel(replays[0].boss) : "";
 const id = `${headingId}-replays`;
 const hasRaidman = replays.some(r => r.source === "raidman");
 ---
 
-<details class="replay-examples-disclosure">
+<details class="replay-examples-disclosure" data-replay-role={role}>
   <summary id={id}>
-    <span class="replay-examples-title"><span class="replay-role">{label} · </span>{archetype} replays</span>
+    <span class="replay-examples-title">
+      <span class="replay-role">{label}<span> · </span></span><span class="replay-name">{archetype} replays</span>{scope && <span class="replay-scope"><span> · </span>{scope}</span>}
+      <span class="sr-only"> on {boss}</span>
+    </span>
     <span class="replay-sources" aria-hidden="true">
       {replays.some(r => r.source === "youtube") && <img src="/images/replay-library/YTLogo.webp" width="22" height="16" alt="" loading="lazy" />}
       {hasRaidman && <img src="/images/replay-library/RaidmanLogo.svg" width="22" height="19" alt="" loading="lazy" />}
@@ -28,11 +37,12 @@ const hasRaidman = replays.some(r => r.source === "raidman");
     <p class="empty-state">No replay examples are available for this lineup yet.</p>
   ) : (
     <div class="replay-examples-content">
+      <slot />
       <div class="example-tools">
         <p>{hasRaidman ? "Raidman may ask you to sign in." : "Each run uses this exact lineup."}</p>
         {replays.length > 1 && (
           <label hidden>Sort by
-            <select aria-label={`Sort ${label} team examples`}>
+            <select aria-label={`Sort ${label} ${archetype} replays on ${boss}${scope ? ' · ' + scope : ''}`}>
               <option value="original">Guide order</option>
               <option value="damage-desc">Highest damage</option>
               <option value="damage-asc">Lowest damage</option>
@@ -50,13 +60,14 @@ const hasRaidman = replays.some(r => r.source === "raidman");
       </div>
       <ul class="meta-runs" aria-labelledby={id}>
         {replays.map(run => {
-          const date = run.publishedAtTimestamp ? new Date(run.publishedAtTimestamp).toISOString().slice(0, 10) : null;
+          const timestamp = raidExampleTimestamp(run);
+          const date = timestamp ? new Date(timestamp).toISOString().slice(0, 10) : null;
           const mapLabel = run.map.replace(/^.*?_([0-9_]+)$/, "Map $1");
           const raidman = run.source === "raidman";
           return (
             <li class="replay-row" data-replay-url={run.videoUrl} data-damage={run.damage} data-creator={run.creator}
-              data-tier={run.tier} data-map={mapLabel} data-date={run.publishedAtTimestamp}>
-              <a class="replay-cell-link" href={run.videoUrl} target="_blank" rel="noopener noreferrer">
+              data-tier={run.tier} data-map={mapLabel} data-date={timestamp}>
+              <a class="replay-cell-link" href={run.videoUrl} data-guide-replay={run.id} target="_blank" rel="noopener noreferrer">
                 <span class="run-map" title={run.map}>
                   <img src={getReplayIconPath("maps", run.map)} width="36" height="48" alt="" loading="lazy" />
                   <span>{mapLabel}</span>
@@ -86,7 +97,7 @@ const hasRaidman = replays.some(r => r.source === "raidman");
 
 <script>
   const compare = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
-  document.querySelectorAll<HTMLElement>(".tm-meta .replay-examples-content").forEach(group => {
+  document.querySelectorAll<HTMLElement>(".replay-examples-disclosure .replay-examples-content").forEach(group => {
     const details = group.closest("details")!;
     const summary = details.querySelector("summary")!;
     const list = group.querySelector("ul");

@@ -1,18 +1,19 @@
 ---
 import { bossDestination } from '../../lib/guideDestinations';
 import { days, through, lineupName } from '../../lib/raidGuideData';
-import { bossLabel, bossSlug, hasGuide, raidRoleNames, type Role, type Run } from '../../lib/raidTeams';
+import { bossLabel, bossSlug, hasGuide, raidRoleNames, type Comparison, type Role, type Run } from '../../lib/raidTeams';
 import BossPortrait from './BossPortrait.astro';
 import FightDamage from './FightDamage.astro';
 import LineupCells from './LineupCells.astro';
 import Runs from './Runs.astro';
+import ReplayLibraryLink from '../replay-library/ReplayLibraryLink.astro';
 import { fields } from './lineupStats';
 import '../../styles/raid-lineups.css';
 
 type Visit = { season:string; position:number; tier:string; label:string; href:string };
 type Pick = {
   key:string; team:string; role:Role; heroes:string[]; machine:string; runs:Run[];
-  scope?:string; stats:(string | number)[]; href:string; loops:(Visit & { exact:number })[];
+  scope?:string; fight?:Comparison; stats:(string | number)[]; href:string; loops:(Visit & { exact:number })[];
 };
 interface Props {
   seasons: { number:string }[];
@@ -108,17 +109,17 @@ const forSeasons = (p:Pick) => p.role === 'VIABLE' ? p.loops.map(v => v.season).
                 <a href={metaHref}>{name} in Boss Meta →</a>
                 <a href="#compare">Compare teams ↓</a>
               </div>
-              {lineups.map(p => (
-                <div class="evidence" data-evidence={p.key} data-maps={forSeasons(p)}>
-                  <p class="full-five">{lineupName(p.heroes,p.machine)}</p>
-                  <a class="guide" href={p.href}>
-                    <b class={p.role === 'META' ? 'rt-meta' : p.role === 'VIABLE' ? 'rt-viable' : 'rt-alt'}>{raidRoleNames[p.role]}</b>
-                    {p.team}{p.scope && ' · ' + p.scope}{!hasGuide(p.team) && ' in Boss Meta'} →
-                  </a>
-                  <span class="numbers">{p.stats[1]} {p.scope ? 'median' : 'score'} · {p.stats[2]} avg · {p.stats[3]} max</span>
-                  <Runs runs={p.runs} title={[name,raidRoleNames[p.role],p.scope,p.team].filter(Boolean).join(' · ')} compact />
-                </div>
-              ))}
+              <div class="match-replays">
+                {lineups.map(p => (
+                  <div class="evidence" data-evidence={p.key} data-maps={forSeasons(p)}>
+                    <p class="full-five">{lineupName(p.heroes,p.machine)}</p>
+                    <Runs runs={p.runs} headingId={p.key} role={p.role} fight={p.fight} stats={p.stats}>
+                      <a class="guide" href={p.href}>{p.team}{hasGuide(p.team) ? ' guide' : ' in Boss Meta'} →</a>
+                    </Runs>
+                  </div>
+                ))}
+              </div>
+              <ReplayLibraryLink {boss} />
               {!!lineups.length && <details class="map-damage">
                 <summary>Average damage by tier and map<span class="rt-sr"> for {name}</span></summary>
                 <FightDamage boss={boss} />
@@ -156,11 +157,8 @@ const forSeasons = (p:Pick) => p.role === 'VIABLE' ? p.loops.map(v => v.season).
   .pick:not([hidden]) ~ .pick { border-top:1px solid var(--rt-line); }
   .matchups .more > td { padding-block:.25rem; }
   .match-links a,.guide { display:inline-flex; min-height:44px; gap:.6rem; align-items:center; text-decoration:none; }
-  .evidence,.map-damage { border-top:1px solid var(--rt-line); }
+  .map-damage { margin-top:.3rem; }
   .map-damage > summary { font-weight:550; }
-  .matchups .guide { color:var(--tm-fg); }
-  .matchups .guide b { font-size:.8rem; font-weight:600; }
-  .matchups .numbers { font-variant-numeric:tabular-nums; }
   .matchups tbody:target { box-shadow:inset 3px 0 var(--tm-gold); }
   @container rt (width >= 49rem) {
     .matchups .team { margin-block:-.7rem; }
@@ -203,8 +201,6 @@ const forSeasons = (p:Pick) => p.role === 'VIABLE' ? p.loops.map(v => v.season).
     .matchups .controls [role="group"] { display:grid; grid-template-columns:repeat(4,auto); width:100%; }
     .tools { width:100%; }
     .matchups .legend { padding-top:.55rem; }
-    .evidence { column-gap:.55rem; }
-    .numbers { order:1; width:100%; padding-bottom:.5rem; }
   }
   @container rt (width < 32rem) {
     .tools { margin-top:.55rem; gap:.5rem; }
@@ -214,8 +210,6 @@ const forSeasons = (p:Pick) => p.role === 'VIABLE' ? p.loops.map(v => v.season).
     .matchups .row .status { grid-column:5/8; }
     .matchups .row .team { grid-column:8/-1; }
     .matchups .status small { font-size:.67rem; }
-    .matchups .guide { min-height:36px; font-size:.88rem; }
-    .matchups .evidence { gap:0 .4rem; }
     .matchups .full-five { padding-top:.55rem; }
     .match-links { column-gap:.75rem; row-gap:0; font-size:.82rem; }
   }

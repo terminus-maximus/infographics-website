@@ -31,6 +31,8 @@ Start with one row per current boss. Show all five heroes and the machine for th
 
 The Situational filter counts swaps. It includes additional lineups on bosses that already have a Meta or Secondary choice. Each filtered row shows the exact tier and map, machine, recordings, median, mean and maximum. For example, the December Battlesuits sheet gives Magnus one Secondary row and has two additional Situational swaps.
 
+Use the shared Boss Meta replay panel for up to ten examples per lineup. Meta and Secondary follow the published Boss Meta order, including any marked lower-tier examples. For a specific tier and map, take the ten highest damage runs on that fight for each side. Other recorded lineups use their own top ten. Sorting changes only the displayed examples. Keep counts and damage statistics based on the full qualifying sample. Link to all replays for the boss below the panels and retain the filtered Replay Library link on detailed lineup comparisons.
+
 Direct links to the roster, historical fights and map comparisons open the requested section. Related Guides links to Raid Meta, Boss Meta and the other three teams. More to Explore excludes these five destinations and the guide itself.
 
 ## Two teams and the scoring guide

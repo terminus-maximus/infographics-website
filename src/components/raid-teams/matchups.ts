@@ -57,7 +57,7 @@ export function setupMatchups(sheet: HTMLElement, rows: HTMLElement[]) {
     for (const pick of [...group.picks].sort((a,b) => priority(b) - priority(a))) {
       group.row.insertBefore(pick, group.panel);
       const source = group.sources.get(pick.dataset.lineup!)!;
-      source.parentElement!.insertBefore(source,group.panel.querySelector('.map-damage'));
+      source.parentElement!.append(source);
     }
   }
   function select(next:View) {

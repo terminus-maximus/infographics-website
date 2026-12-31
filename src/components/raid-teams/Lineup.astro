@@ -3,6 +3,7 @@ import { raidRoleNames as roles } from '../../lib/raidTeams';
 import BossPortrait from './BossPortrait.astro';
 import Unit from './Unit.astro';
 import Runs from './Runs.astro';
+import ReplayLibraryLink from '../replay-library/ReplayLibraryLink.astro';
 import { bossLabel, bossSlug, mapKey, mapNumber, viableRule } from '../../lib/raidTeams';
 import type { GuideRow } from '../../lib/raidTeams';
 import { compact, damage, hero, lineupName, libraryLink, showPercent } from '../../lib/raidGuideData';
@@ -70,15 +71,12 @@ const heading = row.anchor + '-name';
       </div>
     </div>
   )}
-  <details class="rt-records">
-    <summary>{c ? 'Compare ' + c.candidate.n + ' ' + role + ' and ' + c.meta.n + ' ' + roles.META + ' replays' : 'Full lineup · ' + row.runs.length + ' recordings across maps'}</summary>
-    <div>
-      {!c && <p>{lineupName(row.heroes, row.machine)} · {row.days} days</p>}
-      {row.absent.length > 0 && <p>This variation leaves out {row.absent.map(t => hero(t).name).join(' and ')}.</p>}
-      <Runs runs={row.runs} title={role + ' · ' + row.team} />
-      {c && row.benchmark && <Runs runs={c.metaRuns} title={roles.META + ' · ' + row.benchmark.archetype} />}
-      <a class="rt-library" href={libraryLink(row)}>Browse these five in the Replay Library →</a>
-      <span>The library can include other machines and additional recordings.</span>
-    </div>
-  </details>
+  <div class="rt-records">
+    {!c && <p>{lineupName(row.heroes, row.machine)} · {row.days} days</p>}
+    {row.absent.length > 0 && <p>This variation leaves out {row.absent.map(t => hero(t).name).join(' and ')}.</p>}
+    <Runs runs={row.runs} headingId={row.anchor} role={row.role} fight={c} />
+    {c && row.benchmark && <Runs runs={c.metaRuns} headingId={row.anchor + '-meta'} role="META" fight={c} />}
+    <ReplayLibraryLink boss={row.boss} href={libraryLink(row)} label={'Browse these five on ' + title} />
+    <small>The library can include other machines and additional recordings.</small>
+  </div>
 </article>

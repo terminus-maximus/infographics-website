@@ -10,6 +10,7 @@ import { bossDestination } from '../../lib/guideDestinations';
 import scoring from '../../data/BossMeta_Scoring.json';
 import BossPortrait from './BossPortrait.astro';
 import Runs from './Runs.astro';
+import ReplayLibraryLink from '../replay-library/ReplayLibraryLink.astro';
 
 interface Props { team: TeamName }
 const { team } = Astro.props;
@@ -114,10 +115,11 @@ const swaps = opponents.flatMap(opponent => opponent.maps.map(row => {
             ))}
             {lineup && (
               <div class="evidence">
-                <span class="numbers">{broaderStats && 'All maps · '}{stats[1]} {byMap ? 'median' : 'score'} · {stats[2]} average · {stats[3]} max{label && ' · ' + label}</span>
-                <Runs runs={runs} title={team + ' on ' + bossLabel(boss)} />
+                <Runs {runs} headingId={id} role={status} fight={byMap ? limits[0] : undefined}
+                  allMaps={broaderStats} {stats} {label} />
               </div>
             )}
+            <ReplayLibraryLink {boss} />
           </td>
         </tr>
       </tbody>

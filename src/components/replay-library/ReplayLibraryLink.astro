@@ -1,0 +1,21 @@
+---
+import Arrow from '../art/Arrow.astro';
+import { bossDestination } from '../../lib/guideDestinations';
+import { bossLabel } from '../../lib/raidTeams';
+import '../../styles/raid-replay-examples.css';
+
+interface Props {
+  boss: string;
+  label?: string;
+  href?: string;
+  bossMeta?: boolean;
+}
+const { boss, label = 'All ' + bossLabel(boss) + ' replays', href = bossDestination(boss).replayHref, bossMeta } = Astro.props;
+---
+<div class="replay-library-cta">
+  <a href={href} data-boss-meta-library={bossMeta || undefined}>
+    <span>{label}</span>
+    <span class="replay-count-hint">Library</span>
+    <Arrow />
+  </a>
+</div>

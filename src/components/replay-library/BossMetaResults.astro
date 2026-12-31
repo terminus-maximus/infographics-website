@@ -7,20 +7,19 @@ import { resolve } from "node:path";
 import Arrow from "../art/Arrow.astro";
 import BossOptions from "../raid-teams/BossOptions.astro";
 import { raidMetaHref } from "../../data/raidMetaGraphics";
-import { raidRows } from "../../lib/raidGuideData";
+import { raidExamples, raidRows } from "../../lib/raidGuideData";
 import BossMetaLineup from "./BossMetaLineup.astro";
 import BossMetaExamples from "./BossMetaExamples.astro";
+import ReplayLibraryLink from "./ReplayLibraryLink.astro";
 import { formatInfographicDate } from "../../lib/infographicDates";
 import teamSummaryRows from "../../data/BossMeta_TeamSummary.json";
 import scoring from "../../data/BossMeta_Scoring.json";
-import replayMapRows from "../../data/BossMeta_WebsiteReplayMap.json";
 import { replayLibraryData, orderReplayHeroes } from "../../lib/replayLibraryData";
 import { replayHeroSlots } from "../../lib/replayHeroOrder";
 import bossRows from "../../data/replay-library/bosses.json";
 import { getReplayIconPath } from "../../lib/replayLibrary";
 
 type TeamSummary = (typeof teamSummaryRows)[number];
-type ReplayReference = (typeof replayMapRows)[number];
 
 const choices = ["META", "ALTERNATE"] as const;
 const knownBosses = new Set(bossRows.map((boss) => boss.Boss));
@@ -45,25 +44,8 @@ for (const summary of teamSummaryRows) {
   summaryByKey.set(key, { ...summary, hero_1, hero_2, hero_3, hero_4, hero_5 });
 }
 
-const replayById = new Map(replayLibraryData.replays.map((replay) => [replay.id, replay]));
-const replayRefsByKey = new Map<string, ReplayReference[]>();
-
-const replayId = (ref: ReplayReference) => ref.replay_id || `youtube:${ref.video_id}`;
-
-for (const ref of replayMapRows) {
-  const key = `${ref.boss_clean}|${ref.meta_choice}`;
-  const refs = replayRefsByKey.get(key) || [];
-  if (refs.some((existing) => replayId(existing) === replayId(ref))) {
-    console.warn(`Boss Meta: duplicate replay "${replayId(ref)}" in ${key}; the duplicate will be skipped.`);
-    continue;
-  }
-  refs.push(ref);
-  replayRefsByKey.set(key, refs);
-}
-
-for (const [key, refs] of replayRefsByKey) {
+for (const key of raidExamples.keys) {
   if (!summaryByKey.has(key)) console.warn(`Boss Meta: replay group ${key} has no matching team summary.`);
-  if (refs.length > 10) console.warn(`Boss Meta: ${key} has ${refs.length} replay rows; only the first 10 will render.`);
 }
 
 function assetExists(type: Parameters<typeof getReplayIconPath>[0], value: string) {
@@ -89,16 +71,7 @@ const bosses = bossOrder.map((boss) => {
     });
     if (!assetExists("mow", summary.mow)) console.warn(`Boss Meta: no Machine of War icon was found for "${summary.mow}" (${key}).`);
 
-    const replays = (replayRefsByKey.get(key) || []).slice(0, 10).flatMap((ref) => {
-      const replay = replayById.get(replayId(ref));
-      if (!replay) {
-        console.warn(`Boss Meta: replay "${replayId(ref)}" in ${key} was not found in the public Replay Library model.`);
-        return [];
-      }
-      return [{ ...replay, supplemental: ref.evidence_role === "supplemental" }];
-    });
-
-    return { choice, summary, replays };
+    return { choice, summary, replays: raidExamples.forBoss(boss, choice) };
   });
 
   return {
@@ -168,7 +141,7 @@ const bosses = bossOrder.map((boss) => {
                   <BossMetaLineup summary={summary} headingId={headingId} label={label}>
                     {guide && <a class="raid-guide-link" href={guide.href}>{guide.team} guide <Arrow /></a>}
                   </BossMetaLineup>
-                  <BossMetaExamples {replays} headingId={headingId} label={label} archetype={summary.team_archetype} />
+                  <BossMetaExamples {replays} headingId={headingId} role={choice} archetype={summary.team_archetype} />
                 </>
               ) : (
                 <section class="team-summary empty-state">
@@ -177,13 +150,7 @@ const bosses = bossOrder.map((boss) => {
                 </section>
               )}
               {choice === "ALTERNATE" && (
-                <div class="replay-library-cta">
-                  <a href={boss.replayHref} data-boss-meta-library>
-                    <span>All {boss.label} replays</span>
-                    <span class="replay-count-hint">Library</span>
-                    <Arrow />
-                  </a>
-                </div>
+                <ReplayLibraryLink boss={boss.name} href={boss.replayHref} label={`All ${boss.label} replays`} bossMeta />
               )}
             </div>
           );

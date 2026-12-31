@@ -1,21 +1,36 @@
 ---
-import { damage } from '../../lib/raidGuideData';
-import { mapNumber, mapKey } from '../../lib/raidTeams';
-import type { Run } from '../../lib/raidTeams';
-interface Props { runs: Run[]; title: string; compact?: boolean }
-const { runs, title, compact = false } = Astro.props;
+import { raidExamples } from '../../lib/raidGuideData';
+import { mapNumber, type Comparison, type Role, type Run } from '../../lib/raidTeams';
+import BossMetaExamples from '../replay-library/BossMetaExamples.astro';
+
+interface Props {
+  runs: Run[];
+  headingId: string;
+  role: Role | 'GAP';
+  fight?: Pick<Comparison, 'tier' | 'map'>;
+  allMaps?: boolean;
+  stats?: (string | number)[];
+  label?: string;
+}
+const { runs, headingId, role, fight, allMaps, stats, label } = Astro.props;
+const first = runs[0];
+const scope = fight ? fight.tier + ' · map ' + mapNumber(fight.map) : allMaps ? 'All maps' : undefined;
+// Even the Meta side of a tier/map comparison must stay on that fight.
+const ranked = !fight && (role === 'META' || role === 'ALTERNATE');
+const examples = first && ranked
+  ? raidExamples.forBoss(first.boss, role)
+  : raidExamples.forLineup(runs);
+const count = runs.length + (ranked ? ' scored' : '') + (runs.length === 1 ? ' run' : ' runs');
 ---
-<details class="rt-runs">
-  <summary><span class:list={{ 'rt-sr':compact }}>{title} · </span>{runs.length} {runs.length === 1 ? 'replay' : 'replays'}</summary>
-  <ul>
-    {runs.map(r => (
-      <li>
-        <a href={r.videoUrl} target="_blank" rel="noopener noreferrer" data-guide-replay={r.id}>
-          <span><b>{r.tier}</b>{/_\d+$/.test(mapKey(r.map)) ? ' · map ' + mapNumber(r.map) : ' · map unknown'}</span>
-          <span>{r.creator} · {r.source === 'youtube' ? 'YouTube' : 'Raidman'}</span>
-          <span>{r.publishedAtLabel}</span><b>{damage(r.damage)} ↗</b>
-        </a>
-      </li>
-    ))}
-  </ul>
-</details>
+{first && (
+  <BossMetaExamples replays={examples} {headingId} {role} archetype={first.team} {scope}>
+    {stats && <div class="replay-context">
+      <slot />
+      <span class="numbers">
+        <span>{count} · {stats[1] + (fight ? ' median' : ' score')}</span>
+        <span>{stats[2]} avg · {stats[3]} max</span>
+        {label && label !== count && <span>{label}</span>}
+      </span>
+    </div>}
+  </BossMetaExamples>
+)}

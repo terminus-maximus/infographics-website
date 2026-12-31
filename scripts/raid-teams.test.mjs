@@ -6,6 +6,7 @@ import { buildGuides, compareFight, describeFlexLead, rankFlex, teamCores, teamN
 import { coverage, initialPair, rankPairs } from '../src/components/raid-teams/coverage.ts';
 import { matchRoster } from '../src/lib/raidRoster.ts';
 import { createReplayLibraryData } from '../src/lib/replayLibrary.ts';
+import { createRaidReplayExamples, raidExampleTimestamp } from '../src/lib/raidReplayExamples.ts';
 import { createReplayHeroOrder } from '../src/lib/replayHeroOrder.ts';
 
 function fixture() {
@@ -100,6 +101,30 @@ test('a duplicate ID, a different machine or a lost recording stops build',()=>{
   f.replays.pop();f.replays[0].mow='PBC'; assert.throws(f.view,/does not match/);
   f.replays[0].mow='Biovore';f.replays.pop();assert.throws(f.view,/does not match/);
 });
+test('replay lists preserve guide order and cap each exact fight independently of the scored runs',()=>{
+  const runs = Array.from({length: 13}, (_,i) => ({
+    id: 'youtube:' + i, boss: 'Avatar', damage: i * 100, map: i === 12 ? 'Avatar_02' : 'Avatar_01',
+  }));
+  const examples = createRaidReplayExamples(runs, [
+    {boss_clean:'Avatar', meta_choice:'META', replay_id:runs[4].id, evidence_role:'ranking'},
+    {boss_clean:'Avatar', meta_choice:'META', video_id:'12', evidence_role:'supplemental'},
+  ]);
+  assert.deepEqual(examples.forBoss('Avatar','META').map(r=>[r.id,r.supplemental]), [['youtube:4',false],['youtube:12',true]]);
+  assert.deepEqual(examples.forBoss('Avatar','ALTERNATE'), []);
+  const exact = runs.filter(r=>r.map==='Avatar_01');
+  const snapshot = structuredClone(exact);
+  assert.deepEqual(examples.forLineup(exact).map(r=>r.id),exact.slice(-10).reverse().map(r=>r.id));
+  assert.deepEqual(exact,snapshot);
+  assert.throws(()=>examples.forLineup([{id:'missing'}]),/Missing lineup replay/);
+});
+test('example dates preserve unzoned upload days and respect Raidman timestamps',()=>{
+  const late = '12/27/2026 11:45 PM';
+  const upload = {source:'youtube',publishedAt:late,publishedAtTimestamp:Date.parse(late)};
+  assert.equal(raidExampleTimestamp(upload), Date.UTC(2026,11,27,23,45));
+  const battle = '2026-12-27T23:45:00-08:00';
+  assert.equal(raidExampleTimestamp({source:'raidman',publishedAt:battle,publishedAtTimestamp:Date.parse(battle)}),
+    Date.UTC(2026,11,28,7,45));
+});
 test('all published picks map to exact five-hero combinations and preserve the source',()=>{
   const read=path=>JSON.parse(readFileSync('src/data/'+path+'.json','utf8'));
   const scores=read('BossMeta_Scoring'), original=JSON.stringify(scores);
@@ -108,9 +133,22 @@ test('all published picks map to exact five-hero combinations and preserve the s
   const ytRows=lib(yt.replace(/\.json$/,''));
   const full=createReplayLibraryData([...ytRows,...lib('raidman-replays')],lib('bosses'),lib('characters'),lib('maps_directory'),lib('team_templates'),createReplayHeroOrder(ytRows));
   const rows=buildGuides(scores,full.replays);
+  const refs=read('BossMeta_WebsiteReplayMap');
+  const panels=createRaidReplayExamples(full.replays,refs);
   assert.equal(JSON.stringify(scores),original);
   for(const [boss,pairs] of Object.entries(scores.picks))for(const [role,t] of Object.entries(pairs)){
-    if(!t||!teamNames.includes(t.archetype))continue;
+    if(!t)continue;
+    const examples=panels.forBoss(boss,role);
+    const ordered=refs.filter(r=>r.boss_clean===boss && r.meta_choice===role).slice(0,10);
+    assert.deepEqual(examples.map(r=>r.id), ordered.map(r=>r.replay_id || 'youtube:'+r.video_id));
+    for(const replay of examples) {
+      assert.equal(replay.boss,boss);
+      assert.equal(replay.team,t.archetype);
+      assert.equal(replay.mow,t.mow);
+      assert.deepEqual([...replay.heroes].sort(),[...t.heroes].sort());
+      assert.equal(t.replay_ids.includes(replay.id),!replay.supplemental);
+    }
+    if(!teamNames.includes(t.archetype))continue;
     const row=rows.find(r=>r.boss===boss&&r.role===role);
     assert.equal(row.team,t.archetype);
     assert.deepEqual([...row.runs.map(r=>r.id)].sort(),[...t.replay_ids].sort());

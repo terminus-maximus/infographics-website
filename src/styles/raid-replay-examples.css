@@ -1,0 +1,157 @@
+/* Boss Meta, Raid Meta and the four team guides use the same replay panels. */
+.rt-body :is(.replay-examples-disclosure, .replay-library-cta) {
+  --rule: #3d3b35;
+  --meta: var(--rt-meta);
+  --role: var(--rt-meta);
+  --shade: #302716;
+  line-height: 1.5;
+}
+.rt-body [data-replay-role="ALTERNATE"] { --role: var(--rt-alt); --shade: #2b2c32; }
+.rt-body [data-replay-role="VIABLE"] { --role: var(--rt-viable); --shade: #2c2338; }
+.rt-body [data-replay-role="GAP"] { --role: var(--tm-copy); --shade: #272829; }
+.rt-body .replay-examples-disclosure .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.rt-body .replay-scope { font-weight: 460; }
+.rt-body .replay-examples-title { overflow-wrap: anywhere; }
+.rt-body .replay-examples-disclosure a:hover { text-decoration: none; }
+
+/* Both example lists and the link to the filtered library share one row style. */
+:is(.tm-meta, .rt-body) :is(.replay-examples-disclosure, .replay-library-cta) {
+  grid-column: 1 / -1;
+  align-self: start;
+  margin-top: .5rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: #151514;
+}
+:is(.tm-meta, .rt-body) :is(.replay-examples-disclosure summary, .replay-library-cta a) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .3rem .6rem;
+  min-height: 48px;
+  padding: .5rem .9rem;
+  cursor: pointer;
+  color: var(--role);
+  font-size: .9rem;
+  font-weight: 650;
+  border-radius: inherit;
+  text-decoration: none;
+}
+:is(.tm-meta, .rt-body) .replay-library-cta { --role: var(--tm-gold); --shade: #302716; }
+:is(.tm-meta, .rt-body) .replay-library-cta svg { flex: none; width: 1.125rem; height: 1.125rem; }
+:is(.tm-meta, .rt-body) .replay-examples-disclosure summary::-webkit-details-marker { display: none; }
+:is(.tm-meta, .rt-body) .replay-examples-disclosure summary::after {
+  content: "";
+  box-sizing: border-box;
+  width: .625rem;
+  height: .625rem;
+  margin-inline: .25rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-20%) rotate(45deg);
+  flex: none;
+}
+:is(.tm-meta, .rt-body) .replay-examples-disclosure[open] summary::after { transform: translateY(20%) rotate(225deg); }
+:is(.tm-meta, .rt-body) .replay-examples-disclosure:is(:hover, [open]) summary,
+:is(.tm-meta, .rt-body) .replay-library-cta a:hover { background: var(--shade); }
+:is(.tm-meta, .rt-body) .replay-sources { display: flex; align-items: center; gap: .4rem; }
+:is(.tm-meta, .rt-body) .replay-sources img { object-fit: contain; }
+:is(.tm-meta, .rt-body) .replay-count-hint { color: var(--tm-copy); margin-left: auto; font-size: .84rem; font-weight: 470; white-space: nowrap; }
+:is(.tm-meta, .rt-body) .example-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: .45rem .8rem;
+  font-size: .82rem;
+  gap: .3rem;
+}
+:is(.tm-meta, .rt-body) .example-tools select {
+  border: 1px solid #625e54;
+  color: var(--tm-fg);
+  background: var(--tm-surface);
+  min-height: 44px;
+  border-radius: 6px;
+  margin-left: .38rem;
+  padding: .25rem .5rem;
+}
+:is(.tm-meta, .rt-body) .meta-runs { list-style: none; margin: 0; padding: 0; }
+:is(.tm-meta, .rt-body) .meta-runs a {
+  display: grid;
+  grid-template-columns: 1fr .75fr 1.5fr auto;
+  align-items: center;
+  gap: .4rem 1rem;
+  padding: .6rem 1rem;
+  border-top: 1px solid var(--rule);
+  text-decoration: none;
+  color: var(--tm-fg);
+  font-size: .94rem;
+  overflow-wrap: anywhere;
+}
+:is(.tm-meta, .rt-body) .meta-runs a:hover { background: #ffffff08; }
+:is(.tm-meta, .rt-body) :is(.run-map, .run-result, .run-watch) { display: flex; gap: .5rem; align-items: center; }
+:is(.tm-meta, .rt-body) .run-map img {
+  object-fit: contain;
+  border-radius: .21rem;
+  transition: transform .15s;
+  transform-origin: left center;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.tm-meta, .rt-body) .run-map img { transition: none; }
+}
+@media (hover: hover) {
+  :is(.tm-meta, .rt-body) .run-map img:is(:hover, :focus-visible) { transform: scale(4); z-index: 2; position: relative; background: #171714; }
+}
+:is(.tm-meta, .rt-body) .run-map { color: var(--tm-copy); font-size: .84rem; }
+:is(.tm-meta, .rt-body) .run-result { font-variant-numeric: tabular-nums; }
+:is(.tm-meta, .rt-body) .run-result strong { color: var(--role); }
+:is(.tm-meta, .rt-body) .run-byline time { display: block; color: var(--tm-muted); font-size: .8rem; }
+:is(.tm-meta, .rt-body) .run-watch { font-weight: 600; color: var(--tm-gold); }
+:is(.tm-meta, .rt-body) .run-watch img { object-fit: contain; }
+:is(.tm-meta, .rt-body) .run-note { color: var(--meta); grid-column: 1 / -1; }
+@container (width < 47rem) {
+  :is(.tm-meta, .rt-body) .meta-runs a {
+    grid-template-columns: minmax(0,1fr) auto;
+    padding: .5rem .7rem;
+    gap: .1rem .4rem;
+    font-size: .84rem;
+  }
+  :is(.tm-meta, .rt-body) .run-map img { width: 30px; height: 40px; }
+  :is(.tm-meta, .rt-body) .run-map, :is(.tm-meta, .rt-body) .run-byline time { font-size: .77rem; }
+  :is(.tm-meta, .rt-body) .run-watch { font-size: .79rem; }
+  :is(.tm-meta, .rt-body) .run-result { justify-content: end; }
+  :is(.tm-meta, .rt-body) :is(.replay-examples-disclosure summary, .replay-library-cta a) { font-size: .82rem; padding: .5rem .65rem; }
+  :is(.tm-meta, .rt-body) .replay-count-hint { font-size: .79rem; }
+  :is(.tm-meta, .rt-body) .replay-sources { display: none; }
+  .tm-meta .replay-role { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@container (width < 30rem) {
+  /* The same team can be both picks on a single map. Keep the role visible. */
+  .rt-body .replay-examples-title { display: flex; flex-wrap: wrap; column-gap: .5rem; }
+  .rt-body .replay-name { order: -1; flex-basis: 100%; }
+  .rt-body :is(.replay-role, .replay-scope) { font-size: .76rem; font-weight: 470; }
+  .rt-body :is(.replay-role, .replay-scope) > span { display: none; }
+}
+@container (width < 19rem) {
+  :is(.tm-meta, .rt-body) .meta-runs a { grid-template-columns: minmax(0,1fr); gap: .35rem; }
+  :is(.tm-meta, .rt-body) .example-tools select { max-width: 100%; margin: 0; }
+  :is(.tm-meta, .rt-body) .run-result { justify-content: start; }
+  :is(.tm-meta, .rt-body) :is(.replay-examples-disclosure summary, .replay-library-cta a) { column-gap: .35rem; }
+}
+@container (width < 16.25rem) {
+  :is(.tm-meta, .rt-body) :is(.replay-examples-disclosure summary, .replay-library-cta a) { flex-wrap: wrap; }
+  :is(.tm-meta, .rt-body) :is(.replay-examples-disclosure summary, .replay-library-cta a) > span:first-child { flex-basis: 100%; }
+}
+
+@container (width < 14rem) {
+  :is(.tm-meta, .rt-body) .example-tools { padding:.35rem; }
+  :is(.tm-meta, .rt-body) .example-tools > * { min-width:0; max-width:100%; }
+  :is(.tm-meta, .rt-body) .example-tools select { width:100%; box-sizing:border-box; }
+}

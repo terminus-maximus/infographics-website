@@ -3,6 +3,8 @@ import scoring from '../data/BossMeta_Scoring.json';
 import { currentGuildRaidSeasonNumber } from '../data/guildRaid';
 import { nextGuildRaidSeason } from '../data/nextGuildRaidSeason';
 import { replayLibraryData } from './replayLibraryData';
+import replayMap from '../data/BossMeta_WebsiteReplayMap.json';
+import { createRaidReplayExamples } from './raidReplayExamples';
 import { replayHeroGuide, replayMachineGuide } from './replayUnitLabels';
 import { formatInfographicDate } from './infographicDates';
 import { tactics } from '../data/raidTeamTactics';
@@ -10,6 +12,7 @@ import { buildGuides, rankFlex, teamCores, teamNames, mapKey, mapNumber, fightKe
 import type { GuideRow, SeasonSlot, TeamName } from './raidTeams';
 import type { RosterRow } from './raidRoster';
 
+export const raidExamples = createRaidReplayExamples(replayLibraryData.replays, replayMap);
 export const raidRows = buildGuides(scoring, replayLibraryData.replays.map(r => {
   if (!r.source) throw new Error('Missing replay attribution ' + r.id);
   return { ...r, source: r.source };
