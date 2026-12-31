@@ -181,10 +181,8 @@ details[open] > summary .open-mark::before { content: '−'; }
 .grotmas-page .budget-table tfoot tr > * { border-block: 1px solid #54504b; }
 .grotmas-page .budget-table tfoot td { font-weight: 700; color: var(--winter-gold); }
 #shipment-math th { overflow-wrap: normal; }
-.grotmas-alert { margin: 1.4rem 0 1.9rem; padding: 1.35rem 1.6rem; background: linear-gradient(115deg, #2e251a, #1b1a18); border-left: 3px solid var(--winter-gold); }
-.grotmas-page .grotmas-alert h3 { color: var(--winter-gold); margin-top: 0; font-size: 1.25rem; }
-.grotmas-page .grotmas-alert p:last-child, .grotmas-page .home-events ul { margin-bottom: 0; }
-.grotmas-page #budget h3:not(.grotmas-alert h3) { margin-top: 1.75rem; }
+.grotmas-page .home-events ul { margin-bottom: 0; }
+.grotmas-page #budget h3 { margin-top: 1.75rem; }
 .grotmas-page .home-events h4 { font-size: 1.35rem; }
 .grotmas-page .home-events .event-label { color: var(--faction); }
 .grotmas-page .home-events ul { padding-left: 1.1rem; }
@@ -285,7 +283,7 @@ details[open] > summary .open-mark::before { content: '−'; }
   .grotmas-page .compact-table :is(td,th) { font-size: .82rem; padding: .55rem .4rem; }
   .grotmas-page .compact-table small { font-size: .74rem; }
   .grotmas-page .stock-name .skull-shop-icon { display: none; }
-  .grotmas-alert, .grotmas-page .krate-planner { padding: 1rem; }
+  .grotmas-page .krate-planner { padding: 1rem; }
   .krate-note { align-items: start; }
   .krate-note img { width: 55px; height: 55px; }
   .grotmas-page .krate-inputs label { display: grid; align-items: center; grid-template-columns: 1fr 36%; gap: .3rem; }

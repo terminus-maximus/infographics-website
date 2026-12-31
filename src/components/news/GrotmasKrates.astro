@@ -1,16 +1,21 @@
 ---
-import { format } from '../../data/news/grotmas';
+import { budgets, format } from '../../data/news/grotmas';
 import { krates } from '../../data/news/grotmas-shop.json';
 import { factionIcon } from '../../data/news/icons';
+const earned = budgets[0].total;
+const spent = krates[11].spend;
+const second = budgets[1].total;
+const saved = earned - spent;
+const available = second + saved;
 const fields = [
-  ['earn', 'Week 1 earned', 750],
-  ['spend', 'Week 1 spending', 690],
-  ['second', 'Week 2 earned', 725],
+  ['earn', 'Week 1 earned', earned],
+  ['spend', 'Week 1 spending', spent],
+  ['second', 'Week 2 earned', second],
 ] as const;
 ---
 <section id="krates" aria-labelledby="krate-heading">
   <h2 id="krate-heading">How much should you carry over?</h2>
-  <p>Say you earn <strong>750 Stikkbombs</strong> in week one. Spending 690 gets you Krate 12. The remaining 60 won’t get you to Krate 13, which takes 780. Save that 60 and a week two budget of 725 becomes <strong>785</strong>. That gets you an extra Aeldari Krate.</p>
+  <p>Say you earned {earned} Stikkbombs in week one and spent {spent} on T’au to open Krate 12. That leaves <strong>{saved} to carry over</strong>. Add the {second} you can earn in week two and you’ll have <strong>{available} for Aeldari</strong>. That’s enough for Krate 13. You’ll need {krates[13].spend - available} more for Krate 14 at {krates[13].spend}.</p>
   <form class="krate-planner" data-krates={JSON.stringify(krates)} hidden>
     <fieldset>
       <legend>Try your own Stikkbomb totals</legend>

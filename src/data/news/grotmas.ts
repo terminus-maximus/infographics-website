@@ -1,4 +1,5 @@
 import shop from './grotmas-shop.json';
+import { milestoneCurrency } from '../../lib/grotmas';
 import { heroById, heroHref } from '../../lib/heroes.mjs';
 import { machines } from '../../lib/machines.mjs';
 import { heroIcon, tsonjiIcon } from './icons';
@@ -121,4 +122,14 @@ export const weeks = shop.weeks.map((week, index) => {
       weekday: new Date(day.date).toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }),
     })),
   };
+});
+
+export const missionPoints = 20 * 90 + 6 * 100;
+export const freeOffers = 60;
+// Use the same free examples in the table and calculator. Week 1 stops before Gobbo’s last 50.
+export const budgets = weeks.map((week, i) => {
+  const points = missionPoints + week.battlePassPoints;
+  const currency = milestoneCurrency(shop.milestones, points);
+  const home = i === 0 ? 240 : 290;
+  return { ...week, points, currency, home, total: currency + home + freeOffers };
 });

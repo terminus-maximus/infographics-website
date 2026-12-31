@@ -12,7 +12,7 @@ import GrotmasPicks from '../../components/news/GrotmasPicks.astro';
 import GrotmasBudget from '../../components/news/GrotmasBudget.astro';
 import GrotmasKrates from '../../components/news/GrotmasKrates.astro';
 import { spoilsOfGrotmas as article } from '../../data/news';
-import { weeks, currency } from '../../data/news/grotmas';
+import { budgets, weeks, currency } from '../../data/news/grotmas';
 import '../../styles/field-guides.css';
 import '../../styles/news.css';
 import '../../styles/grotmas-cover.css';
@@ -60,9 +60,9 @@ const links = [
                   {i ? 'Eldryon shards. Set aside 225 Stikkbombs for 125 regular shards or 450 for all 250.' : 'Your only chances at Re’vas shards. Her relic returns Dec 28 and 31.'}</span>
               </a>
             ))}
-            <a href="#week-two-points">
+            <a href="#budget">
               <img src={currency} width="46" height="46" alt="" />
-              <span><b>Check week two</b>Free missions may fall 30 points short of the last 75 Stikkbombs. See the math ↓</span>
+              <span><b>Jan 4–6</b>Collect 335 Teef in Squig Smash for 290 Stikkbombs. That brings week two to {budgets[1].total} for free.</span>
             </a>
           </div>
         </section>

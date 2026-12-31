@@ -1,22 +1,14 @@
 ---
-import { dayLabel, format, weeks } from '../../data/news/grotmas';
-import { source, milestones, krates } from '../../data/news/grotmas-shop.json';
+import { budgets, format, freeOffers, missionPoints, weeks } from '../../data/news/grotmas';
+import { milestones, krates } from '../../data/news/grotmas-shop.json';
 import { milestoneCurrency, shipmentExample } from '../../lib/grotmas';
 import UpdateDate from './UpdateDate.astro';
-const missionPoints = 20 * 90 + 6 * 100;
 const example = shipmentExample(milestones, weeks[0].days.length, weeks[0].calendarClaims.length);
 const target = krates[19].spend;
-const freeOffers = 60;
-const budgets = weeks.map((week, i) => {
-  const points = missionPoints + week.battlePassPoints;
-  const currency = milestoneCurrency(milestones, points);
-  const home = i === 0 ? 240 : 290;
-  return { ...week, points, currency, home, total: currency + home + freeOffers };
-});
 ---
 <section id="budget" aria-labelledby="budget-heading">
   <h2 id="budget-heading">How many Stikkbombs can you earn?</h2>
-  <p>Here’s what I’d plan for without a purchase. The two examples assume you complete all the listed free missions, get all 60 Stikkbombs from free offers each week and reach the Home Screen Event targets below.</p>
+  <p>You can earn up to <strong>{budgets[1].total} free Stikkbombs in week two</strong> before carryover. Finish the free missions, claim all 60 from free offers and collect <strong>335 Teef</strong> in Squig Smash.</p>
   <table class="compact-table budget-table">
     <thead>
       <tr><th scope="col">Source</th><th scope="col" class="tau">Week 1 · T’au</th><th scope="col" class="aeldari">Week 2 · Aeldari</th></tr>
@@ -28,18 +20,11 @@ const budgets = weeks.map((week, i) => {
     </tbody>
     <tfoot><tr><th scope="row">Stikkbombs earned</th>{budgets.map(w => <td>{w.total}</td>)}</tr></tfoot>
   </table>
-  <p>Da Red Gobbo’s last payout would take week one to <strong>800</strong>. Week two reaches <strong>800</strong> if you get the last 75 from milestones. Add any Stikkbombs you carried over separately.</p>
+  <p>The week one example stops at 1,435 points in Da Red Gobbo. His last payout at 2,185 points brings that week to 800 too.</p>
 
-  <div class="grotmas-alert" id="week-two-points">
-    <h3>Week two could leave free players 30 points short</h3>
-    <p>The event overview lists 1,200 Battle Pass points for both weeks. I count 18 missions in week one and 17 in week two. The difference is one 50-point mission.</p>
-    <p>That puts week two at <strong>2,400 + 1,150 = 3,550 points</strong>. You need 3,580 for the final 75 Stikkbombs. <a href="https://www.youtube.com/watch?v=BF62FljTHgk&amp;t=314s" target="_blank" rel="noopener noreferrer">cpunerd flagged this gap in his preview</a>. His <a href="#bonus-shipment">Krate 20 update</a> doesn’t say whether the free missions changed.</p>
-    <p>If your Aeldari plans need all 450 milestone Stikkbombs, <strong>save 75 from week one</strong>. Budget for 375 from milestones until you see a way to reach 3,580 in the game.</p>
-    <p class="note">The live game files for Tacticus {source.appVersion} still showed 17 Battle Pass missions on <time datetime={source.reviewed}>{dayLabel(source.reviewed)}</time>. Check the list when week two opens Jan 1.</p>
-  </div>
-
-  <h3>Where the points come from</h3>
+  <h3 id="week-two-points">Where the points come from</h3>
   <p>The 20 ability damage missions pay 90 points each. The first asks for 7,500 damage and the last asks for 105,000. Six daily missions at 100 points each bring you to <strong>{format(missionPoints)} points</strong> before the Battle Pass.</p>
+  <p>Battle Pass dailies add 200 points a day for six days each week. In week two, <strong>spend 90 Energy on Jan 2 and again on Jan 4</strong> for 50 points each time. Those two missions count toward the 1,200 Battle Pass points. That gives you <strong>3,600 points</strong> in total, enough for all 450 Stikkbombs. The last 75 unlock at 3,580.</p>
   <details>
     <summary>Mission counts and all 16 Stikkbomb milestones</summary>
     <p>The daily objectives each week are to move 150 hexes, get 50 melee kills, score 25 Overkills, play 10 Campaign battles, summon 25 units and score 20 crits.</p>
@@ -62,7 +47,7 @@ const budgets = weeks.map((week, i) => {
         <tr><th scope="row">{format(row.points)}</th><td>+{row.stikkbombs}</td><td>{milestoneCurrency(milestones, row.points)}</td></tr>
       ))}</tbody>
     </table>
-    <p>The last two milestones give a Blessed Requisition Order at 4,020 points and 100 Energy at 4,500. If the week two list stays as it is, premium missions get you to 4,450, still 50 short of the Energy.</p>
+    <p>Finish all ten premium missions for another 900 points. With all the free missions, you’ll reach the Blessed Requisition Order at 4,020 and the 100 Energy at 4,500 in either week.</p>
   </details>
 
   <h3>Free claims</h3>
@@ -94,7 +79,7 @@ const budgets = weeks.map((week, i) => {
   <div id="shipment-math">
     <h3>How to reach Krate 20 with the Bonus Shipment</h3>
     <p>Aim for <strong>1,435 points in Da Red Gobbo</strong> or <strong>215 Teef in Squig Smash</strong>. Either gets you 240 Stikkbombs in 15 payouts. You can skip the last 50 if all seven daily claims and both calendar offers get the +8.</p>
-    <p>Finish all ten premium missions and reach 3,580 event points. In week two, the 900 premium points take you past the gap above. The 450 Stikkbombs below already include the last 75.</p>
+    <p>Finish all ten premium missions and reach 3,580 event points. The 450 Stikkbombs from milestones already include the last 75.</p>
     <table class="compact-table budget-table">
       <thead><tr><th scope="col">One week</th><th scope="col">Stikkbombs</th><th scope="col">+8 bonuses counted</th></tr></thead>
       <tbody>

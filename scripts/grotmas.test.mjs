@@ -60,15 +60,18 @@ test('relic owners, fallback items and materials follow the two different rotati
   }
 });
 
-test('mission totals keep the week two discrepancy separate from the advertised overview', () => {
+test('six Battle Pass sets in each week unlock all 450 milestone Stikkbombs for free', () => {
   for (const week of weeks) {
+    // Count scheduled dailies. Week 2 awards 50 for spending 90 Energy on both Jan 2 and Jan 4.
+    assert.deepEqual(week.battlePassCounts, [6, 6, 6]);
     assert.equal(week.battlePassCounts.reduce((points, count, i) => points + [50,65,85][i] * count, 0), week.battlePassPoints);
+    const free = 20 * 90 + 6 * 100 + week.battlePassPoints;
+    assert.equal(free, 3600);
+    assert.equal(free + 900, 4500);
+    assert.equal(milestoneCurrency(milestones, free), 450);
   }
-  const free = weeks.map(w => 20 * 90 + 6 * 100 + w.battlePassPoints);
-  assert.deepEqual(free, [3600, 3550]);
-  assert.equal(milestones.at(-1).points - free[1], 30);
-  assert.deepEqual([3170,3550,3579,3580,3600,4450].map(n => milestoneCurrency(milestones, n)), [375,375,375,450,450,450]);
-  assert.equal(free[1] + 900, 4450);
+  assert.deepEqual(milestones.at(-1), { points: 3580, stikkbombs: 75 });
+  assert.deepEqual([3170,3579,3580,3600,4500].map(n => milestoneCurrency(milestones, n)), [375,375,450,450,450]);
 });
 
 test('spending, not earnings, determines Krates on both sides of every boundary', () => {
@@ -78,11 +81,12 @@ test('spending, not earnings, determines Krates on both sides of every boundary'
     assert.equal(krateProgress(krates, krate.spend - 1).toNext, 1);
     assert.equal(krateProgress(krates, krate.spend).number, i + 1);
   }
-  const example = planGrotmas(krates, 750, 690, 725);
-  assert.deepEqual([example.tau.number, example.saved, example.available, example.aeldari.number], [12,60,785,13]);
-  assert.equal(planGrotmas(krates, 750, 750, 725).aeldari.number, 12);
-  assert.equal(planGrotmas(krates, 750, 0, 725).tau.number, 0);
-  assert.equal(planGrotmas(krates, 750, 0, 725).available, 1475);
+  const example = planGrotmas(krates, 750, 690, 800);
+  assert.deepEqual([example.tau.number, example.saved, example.available, example.aeldari.number, example.aeldari.toNext], [12,60,860,13,15]);
+  assert.equal(planGrotmas(krates, 750, 675, 800).aeldari.number, 14);
+  assert.equal(planGrotmas(krates, 750, 750, 800).aeldari.number, 13);
+  assert.equal(planGrotmas(krates, 750, 0, 800).tau.number, 0);
+  assert.equal(planGrotmas(krates, 750, 0, 800).available, 1550);
   for (const bad of [[100,101,50],[9,-1,10],[100,0,NaN],[1,0,0.5]]) assert.equal(planGrotmas(krates, ...bad), null);
 });
 
