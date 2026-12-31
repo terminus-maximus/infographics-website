@@ -1,8 +1,6 @@
-/* The same roles and evidence links appear in both directions. */
+@import './raid-roles.css';
+
 .tm-raid-teams {
-  --rt-meta:#ffda83;
-  --rt-alt:#96dbf2;
-  --rt-viable:#93e6c3;
   --rt-line:#373a3a;
   --rt-bg:#141515;
   --rt-columns:minmax(0,1.04fr) minmax(0,1.62fr) minmax(0,1fr) minmax(0,.95fr);
@@ -81,7 +79,7 @@
 .rt-fit > span { display:block; }
 .rt-body .rt-example { display:inline-flex; align-items:center; min-height:44px; font-size:.89rem; }
 .rt-mobile-label { display:none; }
-.rt-scoped { border-left:3px solid #72cdad; }
+.rt-scoped { border-left:3px solid var(--rt-viable); }
 .rt-comparison { margin:.5rem 1rem .65rem; border-top:1px solid var(--rt-line); font-size:.91rem; }
 .rt-comparison p { margin:.32rem 0; }
 .rt-comparison .rt-dorn-tip { margin-top:.85rem; padding:.25rem .85rem; border-left:3px solid var(--rt-viable); line-height:1.5; }
@@ -91,7 +89,7 @@
 .rt-proof span, .rt-proof b { display:block; }
 .rt-proof b { font-size:1.24rem; color:var(--tm-fg); font-weight:630; }
 .rt-proof .rt-rate b { color:var(--rt-viable); }
-.rt-check { margin-top:1rem; padding:.75rem 1rem .1rem; background:#13211e; border-radius:7px; }
+.rt-check { margin-top:1rem; padding:.75rem 1rem .1rem; background:#1e1926; border-radius:7px; }
 .rt-body .rt-check p { margin:0 0 .35rem; }
 .rt-body .rt-check ul { list-style:none; padding:0; font-size:.86rem; color:#bcdece; display:flex; flex-wrap:wrap; gap:.3rem 1.5rem; }
 .rt-check details[open] { padding-bottom:.8rem; }

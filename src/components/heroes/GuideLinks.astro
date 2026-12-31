@@ -1,4 +1,6 @@
 ---
+import { raidRoleNames } from '../../lib/raidTeams';
+import '../../styles/raid-roles.css';
 import type { Hero, GuideRelationship } from '../../lib/hero-types';
 import thumbnailSource from '../../data/heroes/guide-thumbnails.json';
 import roundPortraitSource from '../../lib/hero-round-portraits.mjs';
@@ -32,7 +34,11 @@ const links = [...new Map([...hero.guides, ...supportLinks].map(g => [`${g.url}:
   .map(g => g.category === 'lre' ? { ...g, title: lreGuide(g)?.title ?? g.title } : g)
   .sort((a,b)=>(categoryOrder[a.category] ?? 6)-(categoryOrder[b.category] ?? 6)
     || (a.category === 'lre' && b.category === 'lre' ? lrePosition(a)-lrePosition(b) : 0));
-const orderedAppearances = (guide:GuideRelationship) => [...(guide.appearances || [])]
+// Preserve the published relationship export and its existing boss anchors.
+const orderedAppearances = (guide:GuideRelationship) => (guide.appearances ?? [])
+  .map(item => guide.category === 'raid' && item.url.endsWith('-alternate-team')
+    ? { ...item, label: item.label.replace(/^Alternate on /, raidRoleNames.ALTERNATE + ' on ') }
+    : item)
   .sort((a,b)=>guide.category==='raid' ? Number(!a.url.endsWith('-meta-team'))-Number(!b.url.endsWith('-meta-team')) : 0);
 const thumbnails: Record<string,{src:string;alt:string;width:number;height:number}> = thumbnailSource;
 ---
@@ -45,3 +51,7 @@ const thumbnails: Record<string,{src:string;alt:string;width:number;height:numbe
 </li>)}</ul>
 {!links.length && <p>No structured guide relationships recorded yet.</p>}
 </section>
+<style>
+  .guide-appearances a[href$="-meta-team"] span { color:var(--rt-meta); }
+  .guide-appearances a[href$="-alternate-team"] span { color:var(--rt-alt); }
+</style>

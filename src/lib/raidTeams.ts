@@ -1,8 +1,8 @@
 /** One set of ranked replay IDs feeds the two guide views. The Boss Meta export owns both picks. */
 export const teamCores = {
   Laviscus: ['Lav', 'Kari', 'Traj'],
-  Battlesuits: ['Farsight', 'Revas', 'Lhykis'],
-  Neuro: ['Neuro', 'Abrax', 'Ahri'],
+  Battlesuits: ['Revas', 'Farsight', 'Lhykis'],
+  Neuro: ['Neuro', 'Abrax', 'Ahri', 'Archi', 'Abaddon'],
   AdMech: ['Rho', 'Tan'],
 };
 export type TeamName = keyof typeof teamCores;
@@ -11,6 +11,10 @@ export const hasGuide = (value: string): value is TeamName => Object.hasOwn(team
 export const teamHref = (team: TeamName) => '/guild-raid/' + team.toLowerCase() + '/';
 export const viableRule = { percent: 80, runs: 3, credits: 2 } as const;
 export type Role = 'META' | 'ALTERNATE' | 'VIABLE';
+// Public wording is independent of stored scorer keys, URL fragments and replay exports.
+export const raidRoleNames = {
+  META: 'Meta', ALTERNATE: 'Secondary', VIABLE: 'Situational',
+} as const satisfies Record<Role, string>;
 export type Run = {
   id: string; boss: string; tier: string; map: string; team: string; heroes: string[]; mow: string;
   creator: string; damage: number; source: 'youtube' | 'raidman'; videoUrl: string; publishedAtLabel: string;
@@ -168,6 +172,7 @@ export type FlexPick = {
 };
 /** Count bosses, never recordings, maps or swaps. Keep overlap between columns visible. */
 export function rankFlex(team: TeamName, rows: GuideRow[], priority: readonly string[]): FlexPick[] {
+  if (teamCores[team].length === 5) return [];
   const byHero = new Map<string, Record<Role, Set<string>>>();
   for (const row of rows) {
     if (row.team !== team || row.historical) continue;
@@ -209,7 +214,7 @@ export function describeFlexLead(picks: FlexPick[], label: (token: string) => st
   for (const role of ['META','ALTERNATE'] as const) {
     const left = first.byRole[role].length, right = next.byRole[role].length;
     if (left !== right) return shared + (first.token === 'Boss' ? 'Boss' : name) + ' leads ' +
-      left + ' to ' + right + ' on ' + (role === 'META' ? 'META' : 'Alternate') + ' picks.';
+      left + ' to ' + right + ' on ' + (role === 'META' ? 'META' : raidRoleNames[role]) + ' picks.';
   }
   if (!tieAdvice) return shared + 'Build ' + name + ' first.';
   return (extra.length ? shared : 'Both cover the same ' + count(first.total) + '. ') + tieAdvice;

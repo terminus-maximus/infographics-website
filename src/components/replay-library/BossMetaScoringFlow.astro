@@ -1,4 +1,5 @@
 ---
+import { raidRoleNames } from '../../lib/raidTeams';
 import ScoringFlipCard from "../heroes/ScoringFlipCard.astro";
 import ScoringFlowMotion from "../ScoringFlowMotion.astro";
 import policy from "../../data/boss-meta-policy.json";
@@ -10,8 +11,8 @@ const maxWeight = Math.max(...tiers.map(([, weight]) => weight));
 const supportExample = Math.round(100 * 2 / (2 + policy.tier_support_prior));
 const exampleBoss = "Ghaz";
 const choices = [
-  { slot: "META", label: "META", rule: "Highest-scoring eligible lineup." },
-  { slot: "ALTERNATE", label: "Alternate", rule: "Highest-scoring lineup from a different archetype." }
+  { slot: "META", label: raidRoleNames.META, rule: "Highest-scoring eligible lineup." },
+  { slot: "ALTERNATE", label: raidRoleNames.ALTERNATE, rule: "Highest-scoring lineup from a different archetype." }
 ].map(choice => ({
   ...choice,
   team: summaries.find(row => row.boss_clean === exampleBoss && row.meta_choice === choice.slot)
@@ -22,7 +23,7 @@ const choices = [
   <figcaption class="flow-heading">
     <div>
       <h3 id="boss-flow-title">How a boss team earns its spot</h3>
-      <p>Follow a lineup from the Replay Library to the META and Alternate picks. Flip a card for the math.</p>
+      <p>Follow a lineup from the Replay Library to the META and Secondary picks. Flip a card for the math.</p>
     </div>
     <ScoringFlowMotion />
   </figcaption>
@@ -101,7 +102,7 @@ const choices = [
       </div>
     ))}
   </div>
-  <p class="fallback"><strong>Missing a pick?</strong> Look back {policy.fallback_window_days} days for the open slot. Keep an existing {policy.evidence_window_days}-day META. The Alternate still needs a different archetype. If no lineup qualifies, the slot stays empty.</p>
+  <p class="fallback"><strong>Missing a pick?</strong> Look back {policy.fallback_window_days} days for the open slot. Keep an existing {policy.evidence_window_days}-day META. The Secondary still needs a different archetype. If no lineup qualifies, the slot stays empty.</p>
 </figure>
 
 <style>
@@ -161,7 +162,7 @@ const choices = [
   .split { display: grid; grid-template-columns: repeat(2, 1fr); gap: .85rem; height: 24px; }
   .picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
   .pick { --lane-color: var(--gold); display: grid; align-content: start; border: 1px solid #645b3f; border-top: 3px solid var(--lane-color); border-radius: 8px; background: #211f18; }
-  .pick.alternate { --lane-color: #96dbf2; background: #1b1f21; border-color: #535d64; border-top-color: var(--lane-color); }
+  .pick.alternate { --lane-color: var(--rt-alt); background: #1e2025; border-color: #565962; border-top-color: var(--lane-color); }
   .pick-rule { padding: .8rem 1rem; }
   .pick-rule strong { color: var(--lane-color); font-size: 1.12rem; }
   .pick-rule p { margin-top: .2rem; }

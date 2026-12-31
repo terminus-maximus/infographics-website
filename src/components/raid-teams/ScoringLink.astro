@@ -1,4 +1,6 @@
 ---
+import { raidRoleNames } from '../../lib/raidTeams';
+import '../../styles/raid-roles.css';
 import Arrow from '../art/Arrow.astro';
 import { heroArt } from '../../lib/heroArt';
 import { displaySources, tileScene } from '../../lib/displayPreviews';
@@ -13,7 +15,7 @@ const scene = await tileScene('/design/' + art.scene + '.webp');
   <img src={figure} {...sources} alt="" loading="lazy" decoding="async" />
   <span>
     <b>Guild Raid scoring</b>
-    <span class="scoring-labels"><em>META</em> <i>·</i> <em>Alternate</em> <i>·</i> <em>Viable</em></span>
+    <span class="scoring-labels"><em>{raidRoleNames.META}</em> <i>·</i> <em>{raidRoleNames.ALTERNATE}</em> <i>·</i> <em>{raidRoleNames.VIABLE}</em></span>
   </span>
   <span class="scoring-read">See how the labels work</span><Arrow />
 </a>
@@ -30,9 +32,9 @@ const scene = await tileScene('/design/' + art.scene + '.webp');
   .scoring-link b { display:block; font-size:1.22rem; letter-spacing:-.02em; font-weight:650; }
   .scoring-labels { display:inline-flex; align-items:center; flex-wrap:wrap; gap:.35em; margin-top:.2rem; font-size:.92rem; font-weight:550; }
   .scoring-labels i, .scoring-labels em { font-style:normal; }
-  .scoring-labels em:first-child {color:#ffda83}
-  .scoring-labels em:nth-of-type(2) {color:#96dbf2}
-  .scoring-labels em:last-child {color:#93e6c3}
+  .scoring-labels em:first-child {color:var(--rt-meta)}
+  .scoring-labels em:nth-of-type(2) {color:var(--rt-alt)}
+  .scoring-labels em:last-child {color:var(--rt-viable)}
   .scoring-read { color:var(--tm-gold); margin-left:auto; font-size:.94rem; font-weight:550; }
   .scoring-link :global(svg) { flex:none; width:21px; height:21px; color:var(--tm-gold); }
   .scoring-link:is(:hover,:focus-visible) { border-color:var(--tm-gold); }

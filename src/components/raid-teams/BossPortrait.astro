@@ -1,0 +1,25 @@
+---
+import { existsSync } from 'node:fs';
+import { getReplayIconPath } from '../../lib/replayLibrary';
+import { bossSlug } from '../../lib/raidTeams';
+
+interface Props { boss: string; alt?: string }
+const { boss, alt = '' } = Astro.props;
+const portrait = '/images/raid-boss-portraits/' + bossSlug(boss) + '.webp';
+// A new boss can reach the replay feed before the next infographic edition.
+const available = existsSync('public' + portrait);
+---
+<img src={available ? portrait : getReplayIconPath('bosses',boss)} class:list={{fallback:!available}}
+  width="48" height={available ? 60 : 48} alt={alt} loading="lazy" decoding="async" />
+<style>
+  img {
+    flex:none;
+    display:block;
+    width:var(--boss-portrait-width,48px);
+    height:auto;
+    aspect-ratio:4/5;
+    object-fit:cover;
+    border-radius:5px;
+  }
+  img.fallback { aspect-ratio:1; }
+</style>

@@ -10,12 +10,12 @@ const owned = teamSummary.find(s => s.team === exclude)?.general;
 ---
 <nav class:list={['raid-cards','rt-picker',{ 'rt-others': exclude }]} aria-label="Choose a raid team">
   {teamSummary.filter(s => s.team !== exclude).map(s => {
-    const lead = hero(s.team === 'Battlesuits' ? 'Revas' : s.core[0]);
+    const lead = hero(s.core[0]);
     const n = [...s.general].filter(b => !owned?.has(b)).length;
     const count = n + (exclude ? ' new' : '') + (n === 1 ? ' boss' : ' bosses');
     return (
       <RaidCard team={s.team} href={teamHref(s.team)} title={s.team} art={heroArt(lead.id)}
-        label={count} detail={s.first && 'Best flex · ' + hero(s.first.token).name} />
+        label={count} detail={s.core.length === 5 ? 'Five core heroes' : s.first && 'Best flex · ' + hero(s.first.token).name} />
     );
   })}
 </nav>

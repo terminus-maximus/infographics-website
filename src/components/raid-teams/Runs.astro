@@ -2,11 +2,11 @@
 import { damage } from '../../lib/raidGuideData';
 import { mapNumber, mapKey } from '../../lib/raidTeams';
 import type { Run } from '../../lib/raidTeams';
-interface Props { runs: Run[]; title: string }
-const { runs, title } = Astro.props;
+interface Props { runs: Run[]; title: string; compact?: boolean }
+const { runs, title, compact = false } = Astro.props;
 ---
 <details class="rt-runs">
-  <summary>{title} · {runs.length} {runs.length === 1 ? 'replay' : 'replays'}</summary>
+  <summary><span class:list={{ 'rt-sr':compact }}>{title} · </span>{runs.length} {runs.length === 1 ? 'replay' : 'replays'}</summary>
   <ul>
     {runs.map(r => (
       <li>

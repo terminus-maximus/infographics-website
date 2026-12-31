@@ -66,7 +66,7 @@ const current = seasonChoices.find(s => s.number === currentGuildRaidSeason.seas
     <section class="tm-wrap tm-block" id="raid-meta">
       <div class="tm-row"><h2>Team guides</h2><a href={overall.href + '#compare'}>Compare teams <Arrow /></a></div>
       <TeamPicker />
-      <p class="scope-note">Team cards count both META and Alternate picks. <a href={overall.href + '#matchups'}>See map-specific options →</a></p>
+      <p class="scope-note">Team cards count both META and Secondary picks. <a href={overall.href + '#matchups'}>See map-specific options →</a></p>
       <ScoringLink />
     </section>
     {current && (
@@ -88,13 +88,13 @@ const current = seasonChoices.find(s => s.number === currentGuildRaidSeason.seas
         <div class="tm-row"><h2>Overall Raid Meta</h2><a href={overall.href}>Full guide <Arrow /></a></div>
         <Sheet name={overall.title} preview={overall.preview} href={overall.image} />
         <InfographicUpdated imageSrc={overall.image} />
-        <p>Compare average damage across ten bosses and see where each team earns a META or Alternate pick.</p>
+        <p>Compare average damage across ten bosses and see where each team earns a META or Secondary pick.</p>
       </div>
       <div>
         <div class="tm-row"><h2>Boss Meta</h2><a href="/guild-raid/boss-meta/">Full guide <Arrow /></a></div>
         <Sheet name="Boss Meta Guide" preview="/images/web/boss-meta.webp" href="/images/boss-meta.png" />
         <InfographicUpdated imageSrc="/images/boss-meta.png" />
-        <p>Check the latest lineups and replays for each boss in the full guide, including Viable options for specific maps.</p>
+        <p>Check the latest lineups and replays for each boss in the full guide, including Situational options for specific maps.</p>
       </div>
     </section>
     <div class="tm-wrap">

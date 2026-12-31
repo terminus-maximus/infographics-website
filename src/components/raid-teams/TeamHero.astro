@@ -1,0 +1,165 @@
+---
+import BossPortrait from './BossPortrait.astro';
+import { hero, machine } from '../../lib/raidGuideData';
+import { bossLabel, mapNumber, type GuideRow } from '../../lib/raidTeams';
+import { heroArt } from '../../lib/heroArt';
+import { getReplayIconPath } from '../../lib/replayLibrary';
+import type { HeroAdvice } from '../../data/raidTeamBuilds';
+
+interface Props {
+  token: string;
+  plan?: HeroAdvice;
+  group: 'core' | 'best' | 'other';
+  fights?: GuideRow[];
+}
+const { token, plan, group, fights = [] } = Astro.props;
+const unit = hero(token);
+const art = heroArt(unit.id);
+const compact = group === 'other';
+const matchups = [...new Set(fights.map(r => r.boss))];
+const fightName = (r: GuideRow) => bossLabel(r.boss) + (r.comparison ? ' ' + r.comparison.tier + ' · map ' + mapNumber(r.comparison.map) : '');
+---
+<details class:list={['member', { compact, featured: group === 'best' }]} data-member={token} data-core={group === 'core' ? token : undefined}>
+  <summary>
+    {!compact && art.figure ? (
+      <span class="portrait" style={art.framing}>
+        <img src={'/design/' + art.figure + '.webp'} alt="" decoding="async" />
+      </span>
+    ) : <img class="face" src={getReplayIconPath('heroes',token)} width="48" height="48" alt="" loading="lazy" />}
+    <span class="identity">
+      <strong>{unit.name}</strong>
+      {plan && <span class="role">{plan.role}</span>}
+      {!compact && plan && (
+        <span class="skills">
+          {plan.abilities.map(a => (
+            <span title={a.name}>
+              <img src={a.icon.src} alt="" width="30" height="30" />{a.target ?? a.name}
+            </span>
+          ))}
+        </span>
+      )}
+    </span>
+    {matchups.length > 0 && (
+      <span class="matchups">
+        {matchups.map(boss => (
+          <span class="opponent" title={bossLabel(boss)}>
+            <BossPortrait boss={boss} alt={bossLabel(boss)} />
+            <span class="boss-name" aria-hidden="true">{bossLabel(boss)}</span>
+          </span>
+        ))}
+      </span>
+    )}
+  </summary>
+  <div class="explanation">
+    {plan && <p>{plan.tip}</p>}
+    <div class="links">
+      <a href={unit.href + '#reference'}>{unit.name} abilities →</a>
+      {fights.map(r => (
+        <a href={'#' + r.anchor}>
+          {fightName(r)}{r.flex.length === 2 && <> with {hero(r.flex.find(t => t !== token)!).name}</>} · {machine(r.machine).name} →
+        </a>
+      ))}
+    </div>
+  </div>
+</details>
+<style>
+  .member { container:member / inline-size; border:1px solid var(--rt-line); border-radius:12px; background:#161617; overflow:hidden; }
+  .member summary { display:grid; grid-template-columns:31% 1fr auto; align-items:center; padding:0; list-style:none; gap:.75rem; }
+  .member summary::-webkit-details-marker { display:none; }
+  .member summary::after { content:'+'; margin-right:.85rem; font-size:1.35rem; line-height:1; font-weight:400; }
+  .member[open] summary::after { content:'−'; }
+  .member summary:hover,.member[open] summary { background:#201e1a; }
+  .member summary:focus-visible { outline-offset:-3px; border-radius:10px; }
+  .portrait { position:relative; overflow:hidden; isolation:isolate; align-self:stretch; min-height:126px; background:#4c3824 url('/design/hall.webp') center/cover; }
+  [data-member="Lav"] .portrait { background-image:url('/design/worlds/rift.webp'); }
+  :is([data-member="Revas"],[data-member="Farsight"],[data-member="Darkstrider"]) .portrait {
+    background:radial-gradient(ellipse at 45% 35%,#43697d,#203543 70%,#141f27);
+  }
+  [data-member="Lhykis"] .portrait {
+    background:radial-gradient(ellipse at 45% 38%,#517675,#213d3e 65%,#182125);
+  }
+  [data-member="Actus"] .portrait {
+    background:radial-gradient(ellipse at 45% 38%,#845249,#482824 65%,#1b1817);
+  }
+  [data-member="Boss"] .portrait {
+    background:radial-gradient(ellipse at 43% 38%,#716a46,#383527 62%,#191a17);
+  }
+  :is([data-member="Rho"],[data-member="Tan"],[data-member="Ammuk"]) .portrait {
+    background:radial-gradient(ellipse at 45% 38%,#805444,#422924 65%,#211818);
+  }
+  [data-member="Anu"] .portrait {
+    background:radial-gradient(ellipse at 45% 38%,#5c785c,#263f35 65%,#16251d);
+  }
+  :is([data-member="Neuro"],[data-member="Abrax"],[data-member="Ahri"],[data-member="Abaddon"],[data-member="Archi"]) .portrait {
+    min-height:102px;
+    background:radial-gradient(ellipse at 45% 38%,#62567d,#392e50 65%,#211a28);
+  }
+  .portrait::after { position:absolute; inset:0; content:''; background:linear-gradient(90deg, transparent 76%, #161617ad); }
+  .portrait img { position:absolute; height:var(--art-h); width:auto; max-width:none; left:50%; top:37%; transform:translate(calc(-1 * var(--art-x)),calc(-1 * var(--art-y))); }
+  .identity { display:grid; gap:.25rem; min-width:0; padding-block:.7rem; }
+  :global(.fixed) .identity { padding-block:.5rem; gap:.17rem; }
+  :global(.fixed) .skills { margin-top:.08rem; }
+  :global(.fixed) .skills img { width:24px; height:24px; }
+  :global(.fixed) .member .role { font-size:.865rem; }
+  :global(.fixed) .portrait { min-height:102px; }
+  [data-member="Neuro"] .portrait img { top:36%; height:124%; }
+  .identity strong { font-size:1.24rem; line-height:1.22; color:var(--tm-fg); font-weight:660; letter-spacing:-.015em; }
+  .role { color:var(--tm-copy); font-size:.895rem; line-height:1.4; }
+  .skills { display:flex; flex-wrap:wrap; gap:.2rem .8rem; margin-top:.2rem; }
+  .skills > span { display:flex; align-items:center; gap:.35rem; font-size:.835rem; font-weight:560; }
+  .explanation { padding:1rem 1rem .5rem; font-size:.925rem; border-top:1px solid var(--rt-line); }
+  .links { display:flex; align-items:center; flex-wrap:wrap; column-gap:1.2rem; margin-top:.3rem; }
+  .links a { display:block; padding-block:.65rem; align-items:center; min-height:44px; font-size:.86rem; }
+  .compact { background:transparent; border:0; border-radius:0; border-bottom:1px solid var(--rt-line); }
+  .compact summary { grid-template-columns:auto 1fr auto auto; padding:.45rem 0; gap:.95rem; }
+  .compact .identity { grid-template-columns:9rem 1fr; align-items:center; }
+  .compact strong { font-size:1.03rem; font-weight:590; }
+  .compact .explanation { padding-left:4rem; border-top:none; max-width:90ch; }
+  .matchups,.opponent { display:flex; align-items:center; gap:.4rem; }
+  .matchups { flex-wrap:wrap; }
+  .opponent { color:var(--tm-copy); font-size:.85rem; line-height:1.3; }
+  .compact .matchups { justify-content:end; gap:.55rem 1rem; }
+  .featured summary { row-gap:0; }
+  .featured .portrait,.featured .face { grid-row:1/3; }
+  .featured summary::after { grid-column:3; grid-row:1/3; }
+  .featured .matchups { grid-column:2; padding-bottom:.8rem; gap:.5rem; }
+  .featured .boss-name { display:none; }
+  .featured .opponent { gap:0; }
+  @container member (width < 59rem) {
+    .compact .matchups { gap:.5rem; }
+    .compact .boss-name { display:none; }
+    .opponent { gap:0; }
+  }
+  @container member (width < 50rem) {
+    .compact .identity { grid-template-columns:1fr; padding-block:.2rem; }
+  }
+  @container member (width < 36rem) {
+    .compact summary { grid-template-columns:auto 1fr auto; gap:0 .75rem; padding-block:.7rem; }
+    .compact summary::after { grid-column:3; grid-row:1/3; }
+    .compact .face { grid-row:1/3; }
+    .compact .matchups { grid-column:2; justify-content:start; padding-top:.2rem; }
+    .matchups { --boss-portrait-width:44px; }
+    .compact .explanation { padding:.5rem .2rem; }
+  }
+  @container member (width < 31rem) {
+    .featured .portrait,.featured .face,.featured summary::after { grid-row:1; }
+    .featured .matchups { grid-column:1/-1; grid-row:2; justify-content:center; gap:.6rem; padding:.65rem; }
+    .featured .portrait { min-height:116px; }
+  }
+  @container member (width < 26rem) {
+    .member:not(.compact) summary { grid-template-columns:28% 1fr auto; column-gap:.6rem; }
+    .member summary::after { margin-right:.55rem; }
+    .skills { gap:.2rem .55rem; }
+    .skills > span { font-size:.78rem; gap:.25rem; }
+    .skills img { width:25px; height:25px; }
+  }
+  @container member (width < 22rem) {
+    .member:not(.compact) summary { grid-template-columns:26% 1fr auto; column-gap:.45rem; }
+    .featured .matchups { gap:.45rem; }
+    .matchups { --boss-portrait-width:42px; }
+    .member:not(.compact) strong { font-size:1.04rem; }
+    .role { font-size:.835rem; }
+    .skills img { width:21px; height:21px; }
+    .skills > span { font-size:.72rem; }
+  }
+</style>

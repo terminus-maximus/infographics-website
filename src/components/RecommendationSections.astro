@@ -12,23 +12,29 @@ import {
 interface Props {
   pathname?: string;
   showMoreToExplore?: boolean;
+  customRelated?: readonly Pick<Graphic, 'href'>[];
 }
 
 const pathname = Astro.props.pathname || Astro.url.pathname;
-const { showMoreToExplore = true } = Astro.props;
+const { showMoreToExplore = true, customRelated } = Astro.props;
 const withPreviewSize = async (graphic: Graphic) => ({
   ...graphic,
   previewSize: await imageDimensions(graphic.recommendationImage),
 });
-const relatedGuides = await Promise.all(getRelatedGuides(pathname).map(withPreviewSize));
+const relatedGuides = customRelated ? [] : await Promise.all(getRelatedGuides(pathname).map(withPreviewSize));
+const relatedLinks = customRelated ?? relatedGuides;
 const moreToExplore = showMoreToExplore
-  ? await Promise.all(getMoreToExploreCandidates(pathname, relatedGuides).map(withPreviewSize))
+  ? await Promise.all(getMoreToExploreCandidates(pathname, relatedLinks).map(withPreviewSize))
   : [];
-const moreToExploreCount = relatedGuides.length ? 3 : 6;
+const moreToExploreCount = relatedLinks.length ? 3 : 6;
 ---
 
-<GuideByline />
-<RelatedDiscussions pathname={pathname} />
+{customRelated ? <slot name="related" /> : (
+  <>
+    <GuideByline />
+    <RelatedDiscussions pathname={pathname} />
+  </>
+)}
 
 {relatedGuides.length > 0 && (
   <section id="related-guides" class="recommendation-section" data-recommendation-section="related-guides">

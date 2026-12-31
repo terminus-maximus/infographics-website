@@ -1,5 +1,7 @@
+@import './raid-roles.css';
+
 /* Guild Raid scoring uses the same named container as the animated flow. */
-.guild-scoring { --gold:#ffda83; --alt:#96dbf2; --green:#93e6c3; --rule:#383b39; }
+.guild-scoring { --gold:var(--rt-meta); --alt:var(--rt-alt); --rule:#383b39; }
 .guild-scoring .tm-cover .tm-copy > p { max-width:32rem; }
 .guild-scoring .gs-body { container:raid / inline-size; color:var(--tm-copy); font-size:1rem; line-height:1.55; }
 .guild-scoring .gs-body * { box-sizing:border-box; }
@@ -22,7 +24,7 @@
 .gs-body :is(button:not(.flip-open),select):hover { border-color:var(--tm-gold); }
 .gs-gold { --ink:var(--gold); }
 .gs-alt { --ink:var(--alt); }
-.gs-green { --ink:var(--green); }
+.gs-situational { --ink:var(--rt-viable); }
 .gs-labels { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-top:1.12rem; }
 .gs-labels a {
   display:grid; grid-template-columns:2.7rem minmax(0,1fr); grid-template-rows:auto 1fr auto; align-items:start;
@@ -96,10 +98,10 @@
   .gs-tiers small[data-weight] {display:none;}
 }
 .gs-map-picks { border-top:1px solid var(--rule); grid-column:1/-1; gap:.25rem 1.3rem; padding-top:.5rem; font-size:.9rem; min-height:50px; }
-.gs-map-picks > span:first-child { color:var(--green); font-weight:570; }
+.gs-map-picks > span:first-child { color:var(--rt-viable); font-weight:570; }
 .gs-map-picks a { color:var(--tm-fg); }
-.gs-map-picks a svg {color:var(--green);}
-.gs-test .gs-intro b,.gs-lab details b {color:var(--green);}
+.gs-map-picks a svg {color:var(--rt-viable);}
+.gs-test .gs-intro b,.gs-lab details b {color:var(--rt-viable);}
 .gs-lab { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:1.4rem; margin-top:1.3rem; }
 .gs-lab article,.gs-simulator { padding:1.35rem 1.5rem .9rem; background:#151716; border-radius:12px; border:1px solid #404642; }
 .gs-lab article header { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; }
@@ -114,9 +116,9 @@
 .gs-evidence dt small { display:block; color:var(--tm-muted); font-size:.78rem; }
 .gs-evidence dd { font-size:1.2rem; font-variant-numeric:tabular-nums; color:var(--tm-fg); font-weight:610; }
 .gs-evidence .gs-base dd { color:var(--gold); }
-.gs-evidence .gs-actual dd { color:var(--green); }
+.gs-evidence .gs-actual dd { color:var(--rt-viable); }
 .gs-lab article summary { border-top:1px solid var(--rule); color:var(--tm-copy); font-size:.91rem; }
-.gs-simulator { --status:var(--green); background:radial-gradient(ellipse at 0 0,#19504450,transparent 75%),#131817; border-color:#325046; padding:1.65rem 1.7rem 1rem; }
+.gs-simulator { --status:var(--rt-viable); background:radial-gradient(ellipse at 0 0,#63458750,transparent 75%),#18151d; border-color:#4b405b; padding:1.65rem 1.7rem 1rem; }
 .gs-simulator[data-passes=false] { --status:#ffb794; }
 .gs-simulator .gs-kicker { font-size:.76rem; letter-spacing:.12em; text-transform:uppercase; color:var(--tm-muted); font-weight:590; }
 .gs-answer { display:flex; align-items:baseline; gap:.55rem 1.1rem; flex-wrap:wrap; color:var(--status); margin:.55rem 0; line-height:1.12; }
@@ -126,16 +128,16 @@
 .gs-simulator output { font-weight:620; font-size:1.3rem; color:var(--tm-fg); font-variant-numeric:tabular-nums; }
 .gs-range { position:relative; margin-bottom:1.5rem; }
 .gs-range input { width:100%; display:block; height:44px; appearance:none; background:transparent; margin:0; accent-color:var(--status); }
-.gs-range input::-webkit-slider-runnable-track { height:9px; border-radius:5px; background:linear-gradient(to right,var(--status) var(--fill),#424a47 var(--fill)); }
-.gs-range input::-moz-range-track { height:9px; border-radius:5px; background:linear-gradient(to right,var(--status) var(--fill),#424a47 var(--fill)); }
-.gs-range input::-webkit-slider-thumb { margin-top:-7px; width:23px; height:23px; border-radius:50%; border:3px solid #132520; background:var(--status); appearance:none; box-shadow:0 0 0 1px var(--status); }
+.gs-range input::-webkit-slider-runnable-track { height:9px; border-radius:5px; background:linear-gradient(to right,var(--status) var(--fill),#4c4550 var(--fill)); }
+.gs-range input::-moz-range-track { height:9px; border-radius:5px; background:linear-gradient(to right,var(--status) var(--fill),#4c4550 var(--fill)); }
+.gs-range input::-webkit-slider-thumb { margin-top:-7px; width:23px; height:23px; border-radius:50%; border:3px solid #241c30; background:var(--status); appearance:none; box-shadow:0 0 0 1px var(--status); }
 .gs-cutoff { position:absolute; left:var(--cut); top:calc(100% - 2px); transform:translateX(-50%); font-size:.8rem; font-weight:630; color:var(--gold); pointer-events:none; }
 .gs-cutoff::before { content:''; position:absolute; width:2px; left:50%; height:12px; background:var(--gold); bottom:100%; }
 .gs-simulator #target-note { color:var(--tm-muted); font-size:.84rem; }
 .gs-presets { display:flex; gap:.55rem; flex-wrap:wrap; margin:.9rem 0 .6rem; }
-.gs-presets button:last-child { color:var(--green); }
+.gs-presets button:last-child { color:var(--rt-viable); }
 .gs-short { display:flex; align-items:center; gap:.6rem; font-size:.9rem; min-height:44px; cursor:pointer; }
-.gs-short input { accent-color:var(--green); width:19px; height:19px; margin:0; flex:none; }
+.gs-short input { accent-color:var(--rt-viable); width:19px; height:19px; margin:0; flex:none; }
 
 .gs-body #methodology,.gs-body #rules { max-width:980px; margin-inline:auto; }
 .gs-reference .gs-heading { margin-bottom:1rem; }

@@ -1,4 +1,5 @@
 ---
+import { raidRoleNames as roles } from '../../lib/raidTeams';
 import { getReplayIconPath } from '../../lib/replayLibrary';
 import { tactics } from '../../data/raidTeamTactics';
 import { rosterData, seasonChoices, unitName, flexPicks } from '../../lib/raidGuideData';
@@ -10,23 +11,25 @@ const data = rosterData(rows);
 const units = [...new Set(data.flatMap(r => r.needs))];
 const options = [...flexPicks(team).map(p => p.token), ...units.filter(k => k.startsWith('m:')).sort((a,b) => unitName(a).localeCompare(unitName(b)))];
 const starter = tactics[team].starter;
+const hasFlex = options.some(k => !k.startsWith('m:'));
 const maps = Object.fromEntries(options.map(key => [key, unitName(key)]));
 const seasons = Object.fromEntries(seasonChoices.map(s => [s.number, s.href]));
 ---
-<section id="roster" aria-labelledby="rt-roster-heading" class="rt-roster" data-roster={JSON.stringify({rows:data, labels:maps, seasons})} hidden>
+<section id="roster" aria-labelledby="rt-roster-heading" class="rt-roster" data-roster={JSON.stringify({rows:data, labels:maps, seasons, roles})} hidden>
   <div class="rt-roster-top">
     <div><h2 id="rt-roster-heading">Check your roster</h2>
-      <p>We’ve selected the starting lineup. Change the flex heroes and machines here to see what your roster adds.</p>
+      <p>{hasFlex ? 'Change the flex heroes and machines to see what your roster adds.' :
+        'Keep the five core heroes together. Choose your Machine of War to check which bosses they cover.'}</p>
     </div>
-    <div class="rt-presets">
+    {hasFlex && <div class="rt-presets">
       <button type="button" data-preset="example">Example</button>
       <button type="button" data-preset="core">Core only</button>
       <button type="button" data-preset="all">Select all</button>
-    </div>
+    </div>}
   </div>
   <div class="rt-plan">
     <div class="rt-choices">
-      {[false,true].map(mow => (
+      {(hasFlex ? [false,true] : [true]).map(mow => (
         <fieldset>
           <legend>{mow ? 'Machines of War' : 'Flex heroes'}</legend>
           <div>{options.filter(key => key.startsWith('m:') === mow).map(key => (
@@ -62,7 +65,7 @@ const seasons = Object.fromEntries(seasonChoices.map(s => [s.number, s.href]));
     <summary data-result-title>Lineup checklist</summary>
     {data.map(r => {
       const row = rows.find(x => x.anchor === r.id)!;
-      const name = row.comparison ? 'Viable ' + row.comparison.tier + '/' + mapNumber(row.comparison.map) : row.role === 'META' ? 'META' : 'Alternate';
+      const name = roles[row.role] + (row.comparison ? ' ' + row.comparison.tier + '/' + mapNumber(row.comparison.map) : '');
       return (
         <div data-requirement={r.id}>
           <a href={'#' + r.id}>{r.boss} · {name}</a>
@@ -77,10 +80,11 @@ const seasons = Object.fromEntries(seasonChoices.map(s => [s.number, s.href]));
 <script>
   import { matchRoster } from '../../lib/raidRoster';
   import type { RosterRow } from '../../lib/raidRoster';
+  import type { Role } from '../../lib/raidTeams';
 
   const roster = document.querySelector<HTMLElement>('[data-roster]');
   if (roster) {
-    const data: { rows: RosterRow[]; labels: Record<string, string>; seasons: Record<string, string> } = JSON.parse(roster.dataset.roster!);
+    const data: { roles: Record<Role, string>; rows: RosterRow[]; labels: Record<string, string>; seasons: Record<string, string> } = JSON.parse(roster.dataset.roster!);
     const boxes = [...roster.querySelectorAll<HTMLInputElement>('input[type=checkbox]')];
     const scope = roster.querySelector<HTMLSelectElement>('select')!;
     const entries = [...roster.querySelectorAll<HTMLElement>('[data-requirement]')];
@@ -95,8 +99,8 @@ const seasons = Object.fromEntries(seasonChoices.map(s => [s.number, s.href]));
       say(one('count'), counted + (season ? (counted === 1 ? ' boss match' : ' boss matches') : (counted === 1 ? ' boss covered' : ' bosses covered')));
       const supported = new Set(fit.requirements.filter(m => !m.missing.length && m.row.seasons[season]?.exact).map(m => m.row.boss));
       say(one('exact'), season ? (supported.size ? 'Exact replay for your roster on ' + [...supported].join(', ') + '.' : 'No exact tier and map replay for your selected roster.') : '');
-      say(one('covered'), counted ? fit.general.join(' · ') : 'No complete META or Alternate lineup yet.');
-      say(one('scoped'), fit.limited.length ? 'Viable on a specific map only · ' + fit.limited.join(', ') : '');
+      say(one('covered'), counted ? fit.general.join(' · ') : 'No complete ' + data.roles.META + ' or ' + data.roles.ALTERNATE + ' lineup yet.');
+      say(one('scoped'), fit.limited.length ? data.roles.VIABLE + ' on a specific map only · ' + fit.limited.join(', ') : '');
       const plans = one('suggestion');
       plans.replaceChildren();
       const title = document.createElement('strong');

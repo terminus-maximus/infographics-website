@@ -1,4 +1,6 @@
 ---
+import BossPortrait from '../raid-teams/BossPortrait.astro';
+import { raidRoleNames } from '../../lib/raidTeams';
 import { bossDestination } from "../../lib/guideDestinations";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
@@ -20,7 +22,7 @@ import { getReplayIconPath } from "../../lib/replayLibrary";
 type TeamSummary = (typeof teamSummaryRows)[number];
 type ReplayReference = (typeof replayMapRows)[number];
 
-const choices = ["META", "ALTERNATE"];
+const choices = ["META", "ALTERNATE"] as const;
 const knownBosses = new Set(bossRows.map((boss) => boss.Boss));
 const bossLongNames = Object.fromEntries(bossRows.map((boss) => [boss.Boss, boss["Long Name"] || boss.Boss]));
 const bossOrder = Object.keys(scoring.picks);
@@ -118,17 +120,17 @@ const bosses = bossOrder.map((boss) => {
       <a href="/guild-raid/scoring/">Scoring →</a>
     </div>
     <p class="picks-date">Latest teams from replays through <time datetime={scoring.anchor}>{formatInfographicDate(scoring.anchor)}</time></p>
-    <p class="picker-key"><strong>Meta</strong> / <strong>Alternate</strong></p>
+    <p class="picker-key"><strong>{raidRoleNames.META}</strong> / <strong>{raidRoleNames.ALTERNATE}</strong></p>
     <div class="boss-jump-bar">
       {bosses.map(({id, name, label, longName, teams}) => (
         <a href={`#${id}`} data-boss-meta-choice={id} title={longName}>
-          <img src={getReplayIconPath("bosses", name)} width="50" height="50" alt="" />
+          <BossPortrait boss={name} />
           <span>
             <b>{label}</b>
             <span class="pick-pair">
               <span><span class="sr-only">Meta </span>{teams[0].summary?.team_archetype ?? "No pick"}</span>
               <span aria-hidden="true"> / </span>
-              <span><span class="sr-only">Alternate </span>{teams[1].summary?.team_archetype ?? "No pick"}</span>
+              <span><span class="sr-only">Secondary </span>{teams[1].summary?.team_archetype ?? "No pick"}</span>
             </span>
           </span>
         </a>
@@ -140,8 +142,8 @@ const bosses = bossOrder.map((boss) => {
 <section class="meta-results" aria-labelledby="teams-title">
   <div class="results-intro">
     <h2 id="teams-title">Teams &amp; replays</h2>
-    <p>The <strong>Meta</strong> team has the highest score. The <strong>Alternate</strong> is the highest-scoring team from a different archetype.</p>
-    <p><a href="/guild-raid/scoring/#viable-rule">Viable</a> options apply to one tier and map. Start with <a href={raidMetaHref}>Raid Meta</a> to compare bosses and find the next hero to build.</p>
+    <p>The <strong>Meta</strong> team has the highest score. The <strong>Secondary</strong> is the highest-scoring team from a different archetype.</p>
+    <p><a class="boss-situational" href="/guild-raid/scoring/#viable-rule">{raidRoleNames.VIABLE}</a> options apply to one tier and map. Start with <a href={raidMetaHref}>Raid Meta</a> to compare bosses and find the next hero to build.</p>
     <p>Stats cover L4, L5, M1, M2 and M3. Maps and hero investment vary.
       Select a hero for stats and abilities, or browse <a href="/heroes/">all Hero Guides</a>.</p>
   </div>
@@ -149,7 +151,7 @@ const bosses = bossOrder.map((boss) => {
   {bosses.map((boss) => (
     <article class="boss-meta-section" id={boss.id} aria-labelledby={`${boss.id}-name`} tabindex="-1">
       <header class="boss-heading">
-        <img src={getReplayIconPath("bosses", boss.name)} width="64" height="64" alt="" loading="lazy" />
+        <BossPortrait boss={boss.name} />
         <h3 id={`${boss.id}-name`}>{boss.longName}</h3>
         <a class="boss-return" href="#boss-jump-nav">↑ Bosses</a>
       </header>
@@ -158,7 +160,7 @@ const bosses = bossOrder.map((boss) => {
         {boss.teams.map(({ choice, summary, replays }) => {
           const headingId = `${boss.id}-${choice.toLowerCase()}-team`;
           const guide = raidRows.find(row => row.boss === boss.name && row.role === choice);
-          const label = choice === "META" ? "Meta" : "Alternate";
+          const label = raidRoleNames[choice];
           return (
             <div class="boss-team-section" data-boss-meta-boss={boss.id} data-boss-meta-team={choice.toLowerCase()}>
               {summary ? (

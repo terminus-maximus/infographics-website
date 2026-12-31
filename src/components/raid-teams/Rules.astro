@@ -1,13 +1,13 @@
 ---
-import { viableRule } from '../../lib/raidTeams';
+import { raidRoleNames, viableRule } from '../../lib/raidTeams';
 import { days } from '../../lib/raidGuideData';
 ---
 <details class="rt-rules" id="viable-rule">
-  <summary id="viable-title"><span>What do <b class="rt-meta">META</b>, <b class="rt-alt">Alternate</b> and <b class="rt-viable">Viable</b> mean?</span></summary>
+  <summary id="viable-title"><span>What do <b class="rt-meta">{raidRoleNames.META}</b>, <b class="rt-alt">{raidRoleNames.ALTERNATE}</b> and <b class="rt-viable">{raidRoleNames.VIABLE}</b> mean?</span></summary>
   <div class="rt-definitions">
-    <p><b class="rt-meta">META</b> is the highest-scoring eligible lineup against a boss.</p>
-    <p><b class="rt-alt">Alternate</b> is the highest-scoring eligible lineup from a different team type. It can rank below several versions of the META team.</p>
-    <p><b class="rt-viable">Viable</b> is an extra lineup for a specific boss, tier and map. In {days} days, both the swap and the META lineup need at least {viableRule.runs} runs and {viableRule.credits} credited names each. The swap’s median must reach {viableRule.percent}% of the higher median of the META lineup and the whole field.</p>
+    <p><b class="rt-meta">{raidRoleNames.META}</b> is the highest-scoring eligible lineup against a boss.</p>
+    <p><b class="rt-alt">{raidRoleNames.ALTERNATE}</b> is the highest-scoring eligible lineup from a different team type. It can rank below several versions of the META team.</p>
+    <p><b class="rt-viable">{raidRoleNames.VIABLE}</b> is an extra lineup for a specific boss, tier and map. In {days} days, both the swap and the META lineup need at least {viableRule.runs} runs and {viableRule.credits} credited names each. The swap’s median must reach {viableRule.percent}% of the higher median of the META lineup and the whole field.</p>
     <a class="rt-tactics-link" href="/guild-raid/scoring/">Explore the scoring guide →</a>
     <a class="rt-tactics-link" href="/guild-raid/scoring/#viable-rule">Try the {viableRule.percent}% rule →</a>
   </div>

@@ -1,4 +1,5 @@
 ---
+import { raidRoleNames } from '../../lib/raidTeams';
 import ReplayIcon from "./ReplayIcon.astro";
 import { formatReplayDamage } from "../../lib/replayLibrary";
 import { replayHeroGuide, replayMachineGuide } from "../../lib/replayUnitLabels";
@@ -35,7 +36,7 @@ interface Props {
 }
 
 const { summary, headingId, label, archetypeIcon, sourceLabel, compactNames = false, showHistoricalNotice = true } = Astro.props;
-const teamLabel = label || (summary.meta_choice === "META" ? "Meta Team" : "Alternate Team");
+const teamLabel = label || raidRoleNames[summary.meta_choice] + " Team";
 const heroes = [summary.hero_1, summary.hero_2, summary.hero_3, summary.hero_4, summary.hero_5]
   .map(token => replayHeroGuide(token, compactNames));
 const mow = compactNames ? replayMachineGuide(summary.mow) : null;

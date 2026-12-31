@@ -1,0 +1,208 @@
+---
+import TeamHero from './TeamHero.astro';
+import TeamRecommendations from './TeamRecommendations.astro';
+import TeamBossTable from './TeamBossTable.astro';
+import Lineup from './Lineup.astro';
+import Roster from './Roster.astro';
+import Rules from './Rules.astro';
+import { bossLabel, mapNumber, teamCores, type TeamName, type FlexPick, type GuideRow } from '../../lib/raidTeams';
+import BossPortrait from './BossPortrait.astro';
+import type { TeamBuild } from '../../data/raidTeamBuilds';
+import { machine } from '../../lib/raidGuideData';
+import { skillAcademy } from '../../data/skillAcademy';
+
+interface Props { team: TeamName; build: TeamBuild; rows: GuideRow[]; picks: FlexPick[] }
+const { team, build, rows, picks } = Astro.props;
+const core = teamCores[team];
+const slots = 5 - core.length;
+const best = picks.slice(0,slots);
+const others = slots ? picks.slice(slots) : [];
+const mow = build.machine && { ...build.machine, ...machine(build.machine.token) };
+const current = rows.filter(r => !r.historical);
+const together = current.filter(r => !r.absent.length && !r.comparison && best.length === slots && best.every(p => r.flex.includes(p.token)));
+const fightsFor = (token:string) => current.filter(r => r.flex.includes(token));
+const maps = current.filter(r => r.comparison);
+const fixedFights = !slots && mow ? current.filter(r => r.machine === mow.token && !r.absent.length && !r.comparison) : [];
+---
+<div class:list={['rt-lead', { fixed: !slots, duo: slots === 3 }]}>
+  <slot />
+  <section id="core" aria-labelledby="core-heading">
+    {!slots && <span id="first-five"><span id="flex"></span></span>}
+    <h2 id="core-heading">Core Heroes</h2>
+    <div class="trio">
+      {core.map(token => <TeamHero token={token} plan={build.advice[token]} group="core" />)}
+    </div>
+  </section>
+  {mow && (
+    <details class="mow-card" id="machine">
+      <summary>
+        <img src={'/design/machines/' + mow.token.toLowerCase() + '.webp'} alt="" width="128" height="110" />
+        <span>
+          <small>Machine of War</small>
+          <strong>{mow.name}</strong>
+          {mow.role}
+          {fixedFights.length > 0 && (
+            <span class="fixed-fights">
+              {fixedFights.map(row => <BossPortrait boss={row.boss} alt={bossLabel(row.boss)} />)}
+            </span>
+          )}
+        </span>
+      </summary>
+      <p>{mow.tip} <a href={mow.href}>{mow.name} guide →</a></p>
+    </details>
+  )}
+</div>
+
+{best.length > 0 && (
+<section id="flex" class="part" aria-labelledby="rt-five-title">
+  <h2 id="rt-five-title">{best.length === slots ? 'Best ' + slots + ' Flex Heroes' : 'Best Flex Heroes'}</h2>
+  <div class:list={['pair', { three: slots === 3 }]} id="first-five">
+    {best.map(({token}) => <TeamHero token={token} plan={build.advice[token]} group="best" fights={fightsFor(token)} />)}
+  </div>
+  {together.length > 0 && (
+    <div class="pair-fights">
+      <span>{slots === 3 ? 'Bring all three against' : 'Bring both against'}</span>
+      {together.map(r => (
+        <a href={'#' + r.anchor}>
+          <BossPortrait boss={r.boss} />
+          {bossLabel(r.boss)} →
+        </a>
+      ))}
+    </div>
+  )}
+</section>
+)}
+
+{others.length > 0 && (
+  <section id="other-flex" class="part" aria-labelledby="other-heading">
+    <h2 id="other-heading">Other Flex Heroes</h2>
+    <div class="options">
+      {others.map(({token}) => <TeamHero token={token} plan={build.advice[token]} group="other" fights={fightsFor(token)} />)}
+    </div>
+  </section>
+)}
+
+{/* A link from Raid Meta, Scoring or a hero opens just the requested roster or fight. */}
+<div class="rt-lookup">
+  <Roster team={team} rows={rows} />
+  <Rules />
+  <div id="viable">
+    <h3>Map-specific lineups</h3>
+    {!maps.length && <p>No Situational lineups currently qualify for {team}.</p>}
+    {maps.map(r => <a href={'#' + r.anchor}>{bossLabel(r.boss)} · {r.comparison!.tier} · map {mapNumber(r.comparison!.map)} →</a>)}
+  </div>
+  {rows.filter(r => r.historical || r.comparison).map(row => <Lineup row={row} />)}
+  <a class="return" href={slots ? '#flex' : '#core'}>Back to {slots ? 'flex' : 'core'} heroes ↑</a>
+</div>
+
+<section id="strategy" class="part" aria-labelledby="rt-learn-title">
+  <h2 id="rt-learn-title">How to Play the Team</h2>
+  <p class="intro">{build.intro}</p>
+  <div class="example">
+    <h3>{build.example}</h3>
+    <ol class="sequence">
+      {build.sequence.map(s => (
+        <li>
+          <img src={s.icon} alt="" width="50" height="50" />
+          <strong>{s.name}</strong><small>{s.action}</small>
+        </li>
+      ))}
+    </ol>
+    <details>
+      <summary>{build.summary}</summary>
+      {build.notes.map(({label, text}) => (
+        <p>{label && <strong>{label} </strong>}{text}</p>
+      ))}
+    </details>
+    <div class="actions">
+      <a href={'https://www.youtube.com/watch?v=' + build.video} target="_blank" rel="noopener noreferrer">{build.watch} ↗</a>
+      <a href={skillAcademy.href + '#path-' + team.toLowerCase()}>Practise in Skill Academy →</a>
+    </div>
+  </div>
+</section>
+
+<TeamBossTable team={team} />
+<TeamRecommendations team={team} />
+
+<style>
+  .part { padding-top:2.25rem; }
+  @container rt (width < 23rem) {
+    .fixed .mow-card summary { grid-template-columns:22% 1fr auto; gap:.5rem; }
+    .fixed-fights { gap:.4rem; }
+  }
+  .mow-card { border:1px solid #3f444b; background:linear-gradient(112deg,#29323e,#161819 54%); border-radius:12px; overflow:hidden; }
+  .mow-card summary { display:grid; grid-template-columns:30% 1fr auto; align-items:center; padding:0; gap:.8rem; list-style:none; }
+  .mow-card summary::-webkit-details-marker { display:none; }
+  .mow-card summary::after { content:'+'; margin-right:.85rem; font-size:1.35rem; font-weight:400; }
+  .mow-card[open] summary::after { content:'−'; }
+  .mow-card summary:focus-visible { outline-offset:-3px; }
+  .mow-card summary:hover { background:#ffffff08; }
+  .mow-card img { width:100%; height:120px; object-fit:contain; transform:scale(1.1); }
+  .mow-card summary > span { display:grid; gap:.25rem; font-size:.89rem; font-weight:400; color:var(--tm-copy); line-height:1.4; padding:.7rem 0; }
+  .mow-card small { color:var(--tm-gold); font-size:.73rem; font-weight:600; }
+  .mow-card strong { color:var(--tm-fg); font-size:1.2rem; font-weight:650; line-height:1.22; }
+  .fixed-fights { display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.4rem; --boss-portrait-width:clamp(32px,4cqi,44px); }
+  .fixed .mow-card summary > img { height:auto; max-height:165px; transform:none; }
+  .mow-card p { border-top:1px solid var(--rt-line); padding:1rem; font-size:.93rem; }
+  .mow-card a { display:inline-block; }
+  .fixed,.duo { row-gap:.8rem; }
+  .fixed .trio { gap:.6rem; }
+  @container rt (width >= 57rem) {
+    .fixed { grid-template-columns:minmax(0,1.35fr) minmax(26rem,1fr); grid-template-rows:auto 1fr; }
+    .fixed #core { grid-row:1/3; grid-column:2; }
+    .duo { grid-template-rows:auto 1fr; }
+    .duo :global(.rt-sheet) { grid-row:1/3; }
+  }
+  .intro { color:var(--tm-copy); max-width:85ch; font-size:.97rem; padding-top:.45rem; }
+  .trio,.pair { display:grid; align-items:start; gap:.8rem; padding-top:.95rem; }
+  .pair { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.2rem; }
+  .three { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; }
+  @container rt (width < 64rem) {
+    .three { grid-template-columns:1fr; }
+  }
+  .pair-fights,.actions { display:flex; flex-wrap:wrap; align-items:center; gap:0 1.25rem; font-size:.9rem; padding-top:.45rem; }
+  .pair-fights a,.actions a,.rt-lookup > div a,.return { display:inline-flex; align-items:center; gap:.45rem; min-height:44px; }
+  .pair-fights a { text-decoration:none; --boss-portrait-width:34px; }
+  .options { border-top:1px solid var(--rt-line); margin-top:1rem; }
+  .rt-lookup > div a { margin-right:1.15rem; }
+  .example { margin-top:1.15rem; border:1px solid var(--rt-line); background:#141515; border-radius:12px; padding:1.15rem 1.35rem .55rem; }
+  .sequence { display:grid; grid-template-columns:repeat(5,1fr); padding:1rem 0; list-style:none; }
+  .sequence li { text-align:center; position:relative; }
+  .sequence li+li::before { position:absolute; content:'→'; top:10px; left:0; transform:translateX(-50%); color:var(--tm-gold); font-size:1.25rem; }
+  .sequence img { display:block; margin:0 auto .35rem; }
+  .sequence strong { display:block; color:var(--tm-fg); font-size:.95rem; font-weight:600; }
+  .sequence small { display:block; }
+  .example details { border-block:1px solid var(--rt-line); font-size:.93rem; }
+  .example summary { display:flex; align-items:center; justify-content:space-between; gap:.6rem; list-style:none; font-weight:520; }
+  .example summary::-webkit-details-marker { display:none; }
+  .example summary::after { content:'+'; font-size:1.35rem; line-height:1; font-weight:400; }
+  .example details[open] summary::after { content:'−'; }
+  .example details p { padding-bottom:.85rem; max-width:85ch; }
+  @container rt (width < 49rem) {
+    .pair { grid-template-columns:1fr; gap:.8rem; }
+    .part { padding-top:1.7rem; }
+  }
+  @container rt (width < 36rem) {
+    .pair-fights span { flex-basis:100%; padding-top:.45rem; }
+    .pair-fights,.actions { column-gap:.8rem; font-size:.82rem; }
+    .pair-fights a { --boss-portrait-width:32px; }
+    .example { padding:1rem 0 0; background:none; border:0; }
+    .sequence { grid-template-columns:1fr 1fr 1.2fr 1fr 1fr; }
+    .sequence img { width:36px; height:36px; }
+    .sequence strong,.sequence small { font-size:.74rem; }
+    .sequence li+li::before { top:7px; font-size:.85rem; }
+  }
+  @container rt (width < 21rem) {
+    .sequence small { font-size:.66rem; }
+    .sequence strong { font-size:.69rem; }
+    .sequence li+li::before { font-size:.7rem; }
+  }
+</style>
+
+<style is:global>
+  /* Keep existing fight and roster URLs useful without adding a tools menu. */
+  .rt-body .rt-lookup > * { display:none; }
+  .rt-body .rt-lookup > .rt-rules:has(:target),
+  .rt-body .rt-lookup > :target { display:block; margin-top:1.5rem; }
+  .rt-body .rt-lookup > :target ~ .return { display:inline-flex; }
+</style>

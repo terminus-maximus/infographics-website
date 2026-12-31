@@ -10,7 +10,7 @@ const fights = rosterData(swaps);
 ---
 {swaps.length > 0 && (
   <nav class="rt-map-links" aria-label={team + ' map-specific lineups'}>
-    <b>{gapsOnly ? 'Viable only on' : 'Viable by map'}</b>
+    <b>{gapsOnly ? 'Situational only on' : 'Situational by map'}</b>
     {swaps.map((r,i) => (
       <a href={gapsOnly ? r.href : '#' + r.anchor}
         data-map-seasons={gapsOnly ? Object.keys(fights[i].seasons).join(' ') : undefined}>

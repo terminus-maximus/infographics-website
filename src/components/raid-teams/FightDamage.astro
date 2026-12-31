@@ -1,18 +1,17 @@
 ---
-import { bossLabel } from '../../lib/raidTeams';
+import { raidRoleNames, bossLabel } from '../../lib/raidTeams';
 import { damageByFight } from '../../lib/raidDamage';
 import { replayLibraryData } from '../../lib/replayLibraryData';
 import scoring from '../../data/BossMeta_Scoring.json';
-import { days, through } from '../../lib/raidGuideData';
+import { raidRows } from '../../lib/raidGuideData';
 
 interface Props { boss: string }
 const { boss } = Astro.props;
-const { columns, rows } = damageByFight(scoring, boss, new Map(replayLibraryData.replays.map(r => [r.id,r])));
+const { columns, rows } = damageByFight(scoring, boss, new Map(replayLibraryData.replays.map(r => [r.id,r])), raidRows);
 const average = (value: number) => (Math.round(value / 10000) / 100).toFixed(2) + 'M';
 ---
 <section class="fight-damage" aria-label={bossLabel(boss) + ' damage by tier and map'}>
-  <h3>Average damage by tier and map</h3>
-  <p>One lineup per team over {days} days through {through}. A dash means no replay for that lineup on that fight.</p>
+  <p>One lineup per team. A dash means no replays for those five heroes and their machine on that fight.</p>
   <div class="fight-scroll" role="region" aria-label="Damage comparison" tabindex="0">
     <table>
       <caption class="rt-sr">{bossLabel(boss)} average damage and replay counts</caption>
@@ -24,10 +23,12 @@ const average = (value: number) => (Math.round(value / 10000) / 100).toFixed(2) 
         {rows.map(row => (
           <tr>
             <th scope="row">{row.team}
-              {row.role ? <small class={row.role === 'META' ? 'rt-meta' : 'rt-alt'}>{row.role === 'META' ? 'META' : 'Alternate'}</small>
+              {row.role ? <small class={row.role === 'META' ? 'rt-meta' : 'rt-alt'}>{raidRoleNames[row.role]}</small>
                 : row.label && <small class="scope">{row.label}</small>}
             </th>
-            {row.cells.map(cell => <td>{cell ? <>{average(cell.average)}<small>{cell.n} {cell.n === 1 ? 'run' : 'runs'}</small></>
+            {row.cells.map(cell => <td class:list={{ scoped:cell?.situational }}>{cell ? <>
+              {cell.situational && <small>{raidRoleNames.VIABLE}</small>}
+              {average(cell.average)}<small>{cell.n} {cell.n === 1 ? 'run' : 'runs'}</small></>
               : <span aria-label="No replay">—</span>}</td>)}
           </tr>
         ))}
@@ -36,9 +37,8 @@ const average = (value: number) => (Math.round(value / 10000) / 100).toFixed(2) 
   </div>
 </section>
 <style>
-  .fight-damage { margin:.8rem 0 1rem; }
-  .fight-damage h3 { font-size:1.05rem; }
-  .fight-damage p { margin:.35rem 0 .65rem; font-size:.875rem; color:var(--tm-copy); }
+  .fight-damage { margin:0 0 1rem; }
+  .fight-damage p { margin:0 0 .65rem; font-size:.875rem; color:var(--tm-copy); }
   .fight-scroll { overflow-x:auto; border-radius:8px; background:#181919; }
   .fight-scroll table { width:100%; border-spacing:0; font-size:.93rem; font-variant-numeric:tabular-nums; white-space:nowrap; }
   .fight-scroll :is(th,td) { padding:.55rem .8rem; text-align:center; line-height:1.35; font-weight:550; }
@@ -48,6 +48,8 @@ const average = (value: number) => (Math.round(value / 10000) / 100).toFixed(2) 
   small { display:block; font-size:.8rem; font-weight:450; }
   td small, td span, thead small { color:var(--tm-muted); }
   .scope { color:#ffe5a6; }
+  .scoped { background:#cbb4f513; }
+  .scoped small:first-child { background:var(--rt-viable-fill); color:#090909; font-weight:750; padding:.14rem .32rem; margin-bottom:.15rem; border-radius:3px; }
   @container rt (width < 35rem) {
     .fight-scroll :is(th,td) { padding:.5rem .4rem; font-size:.84rem; }
     small { font-size:.75rem; }

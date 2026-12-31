@@ -1,0 +1,239 @@
+---
+import { bossDestination } from '../../lib/guideDestinations';
+import { days, through, lineupName } from '../../lib/raidGuideData';
+import { bossLabel, bossSlug, hasGuide, raidRoleNames, type Role, type Run } from '../../lib/raidTeams';
+import BossPortrait from './BossPortrait.astro';
+import FightDamage from './FightDamage.astro';
+import LineupCells from './LineupCells.astro';
+import Runs from './Runs.astro';
+import { fields } from './lineupStats';
+import '../../styles/raid-lineups.css';
+
+type Visit = { season:string; position:number; tier:string; label:string; href:string };
+type Pick = {
+  key:string; team:string; role:Role; heroes:string[]; machine:string; runs:Run[];
+  scope?:string; stats:(string | number)[]; href:string; loops:(Visit & { exact:number })[];
+};
+interface Props {
+  seasons: { number:string }[];
+  matchups: { boss:string; visits:Visit[]; lineups:Pick[] }[];
+}
+const { matchups, seasons } = Astro.props;
+const views = ['META','ALTERNATE','VIABLE','ALL'] as const;
+const picks = matchups.flatMap(m => m.lineups);
+const forSeasons = (p:Pick) => p.role === 'VIABLE' ? p.loops.map(v => v.season).join(' ') : undefined;
+---
+<section class="boss-sheet matchups" id="matchups" data-sheet aria-labelledby="sheet-title">
+  <div class="rt-section-title">
+    <h2 id="sheet-title">Boss Matchups</h2>
+    <small>{days} days through {through}</small>
+  </div>
+  <p class="key">Open a boss to compare lineups and replays.<span class="season-key"> Meta and Secondary stats cover all maps.</span></p>
+  <div class="controls" hidden>
+    <div role="group" aria-label="Show lineups">
+      {views.map(key => {
+        const n = picks.filter(p => key === 'ALL' || p.role === key).length;
+        return <button type="button" data-scope={key} aria-pressed={key === 'META' ? 'true' : 'false'} disabled={!n}>
+          {key === 'ALL' ? 'All' : raidRoleNames[key]} <b>{n}{key === 'VIABLE' && (n === 1 ? ' swap' : ' swaps')}</b>
+        </button>;
+      })}
+    </div>
+    <div class="tools">
+      {seasons.length > 0 && <select data-match-season aria-label="Raid season">
+        <option value="">All bosses</option>
+        {seasons.map(s => <option value={s.number}>Season {s.number}</option>)}
+      </select>}
+      <label><input type="checkbox" data-stats /> Show stats</label>
+    </div>
+    <span class="rt-sr" aria-live="polite" data-total></span>
+  </div>
+  <div class="legend" id="sheet-key">
+    <span><b>{raidRoleNames.META}</b> Top pick</span>
+    <span><b class="silver">{raidRoleNames.ALTERNATE}</b> Best other team type</span>
+    <span><b class="pin">{raidRoleNames.VIABLE}</b> Listed tier and map only</span>
+  </div>
+  <table aria-describedby="sheet-key" class="rm-matrix">
+    <caption class="rt-sr">Guild Raid teams, five heroes and Machine of War by boss</caption>
+    <thead>
+      <tr class="row">
+        <th scope="col">Raid boss</th>
+        <th scope="col">Status</th>
+        <th scope="col">Team</th>
+        <th scope="col">Five heroes</th>
+        <th scope="col"><abbr title="Machine of War">MoW</abbr></th>
+        {fields.map(f => <th scope="col" class="stat">{f === 'Score' ? <span data-metric>Score</span> : f}</th>)}
+        <th scope="col"><span class="rt-sr">Details</span></th>
+      </tr>
+    </thead>
+    {matchups.map(({boss,visits,lineups}) => {
+      const id = 'fight-' + bossSlug(boss);
+      const name = bossLabel(boss);
+      const metaHref = bossDestination(boss).teamsHref;
+      return (
+        <tbody id={id} data-boss={boss} data-recent={String(!!lineups.length)} tabindex="-1" hidden={!lineups.length}>
+          {lineups.map(p => (
+            <tr class="row pick" data-match={p.role} data-pick={p.role} data-lineup={p.key} data-team={p.team} data-maps={forSeasons(p)}>
+              <th scope="row" class="boss">
+                <BossPortrait boss={boss} />
+                <span>{name}
+                  {p.loops.map(v => (
+                    <small data-loop={v.season} data-exact-runs={v.exact} hidden>
+                      {v.label}<br />{v.exact ? v.exact + ' exact ' + (v.exact === 1 ? 'run' : 'runs') : 'No exact runs'}
+                    </small>
+                  ))}
+                  {!p.scope && <small class="rt-viable" data-swaps hidden></small>}
+                </span>
+              </th>
+              <td class="status">
+                <b class="badge">{raidRoleNames[p.role]}</b>
+                {p.scope && <small>{p.scope}</small>}
+              </td>
+              <td class="team"><strong>{p.team}</strong></td>
+              <LineupCells units={p.heroes} mow={p.machine} stats={p.stats} byMap={!!p.scope} />
+              <td class="expand">
+                <button type="button" aria-controls={id + '-details'} aria-expanded="false" hidden
+                  aria-label={[name,raidRoleNames[p.role],p.scope,p.team,'lineups and replays'].filter(Boolean).join(' · ')}>
+                  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg>
+                </button>
+              </td>
+            </tr>
+          ))}
+          <tr class="more" id={id + '-details'}>
+            <td colspan="10">
+              <div class="match-links">
+                {!lineups.length && <span class="boss"><BossPortrait boss={boss} />{name} · No current pick</span>}
+                {visits.map(v => <a data-visit={v.season} data-loop={v.season} data-position={v.position} data-tier={v.tier} href={v.href} hidden>
+                  Season {v.season} · {v.label} →
+                </a>)}
+                <a href={metaHref}>{name} in Boss Meta →</a>
+                <a href="#compare">Compare teams ↓</a>
+              </div>
+              {lineups.map(p => (
+                <div class="evidence" data-evidence={p.key} data-maps={forSeasons(p)}>
+                  <p class="full-five">{lineupName(p.heroes,p.machine)}</p>
+                  <a class="guide" href={p.href}>
+                    <b class={p.role === 'META' ? 'rt-meta' : p.role === 'VIABLE' ? 'rt-viable' : 'rt-alt'}>{raidRoleNames[p.role]}</b>
+                    {p.team}{p.scope && ' · ' + p.scope}{!hasGuide(p.team) && ' in Boss Meta'} →
+                  </a>
+                  <span class="numbers">{p.stats[1]} {p.scope ? 'median' : 'score'} · {p.stats[2]} avg · {p.stats[3]} max</span>
+                  <Runs runs={p.runs} title={[name,raidRoleNames[p.role],p.scope,p.team].filter(Boolean).join(' · ')} compact />
+                </div>
+              ))}
+              {!!lineups.length && <details class="map-damage">
+                <summary>Average damage by tier and map<span class="rt-sr"> for {name}</span></summary>
+                <FightDamage boss={boss} />
+              </details>}
+            </td>
+          </tr>
+        </tbody>
+      );
+    })}
+  </table>
+</section>
+<style>
+  .tools, .match-links { display:flex; gap:.5rem 1.25rem; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  .tools select { padding:.35rem .6rem; font-size:.9rem; }
+  .matchups:not(.season.stats) .season-key { display:none; }
+  /* Status keeps the infographic's gold, silver and lilac. Team colors stay
+     constant when the same lineup moves between views. */
+  .matchups { --columns:1.9fr minmax(6rem,1.24fr) minmax(6.4rem,1.35fr) 5fr 1.15fr 44px; }
+  .matchups .team {
+    display:grid;
+    align-self:stretch;
+    place-items:center;
+    background:var(--rm-fill);
+    color:#fff;
+    font-size:clamp(.83rem,1.38cqi,1.02rem);
+    line-height:1.2;
+  }
+  .team strong { font-weight:710; }
+  .matchups .status .badge { font-size:clamp(.72rem,1.19cqi,.9rem); letter-spacing:.015em; white-space:nowrap; }
+  .matchups .status small { margin-top:.2rem; }
+  /* Let a long name borrow space from shorter neighbors. */
+  .matchups .row > :global(.five) { grid-template-columns:repeat(5,1fr); column-gap:.14rem; white-space:nowrap; }
+  .boss small { display:block; margin-top:.24rem; font-weight:440; font-size:.74rem; }
+  .boss [data-exact-runs="0"] { color:#ffe3a6; }
+  .pick:not([hidden]) ~ .pick { border-top:1px solid var(--rt-line); }
+  .matchups .more > td { padding-block:.25rem; }
+  .match-links a,.guide { display:inline-flex; min-height:44px; gap:.6rem; align-items:center; text-decoration:none; }
+  .evidence,.map-damage { border-top:1px solid var(--rt-line); }
+  .map-damage > summary { font-weight:550; }
+  .matchups .guide { color:var(--tm-fg); }
+  .matchups .guide b { font-size:.8rem; font-weight:600; }
+  .matchups .numbers { font-variant-numeric:tabular-nums; }
+  .matchups tbody:target { box-shadow:inset 3px 0 var(--tm-gold); }
+  @container rt (width >= 49rem) {
+    .matchups .team { margin-block:-.7rem; }
+  }
+  @container rt (width >= 67rem) {
+    .matchups.stats {
+      --columns:minmax(8.7rem,1.94fr) minmax(6.67rem,1.3fr) minmax(6.5rem,1.28fr) 5fr 1.16fr .58fr .83fr .84fr .84fr 44px;
+    }
+    .matchups.stats .boss { --boss-portrait-width:42px; font-size:.875rem; gap:.4rem; }
+    .matchups.stats .team { font-size:.89rem; }
+    .matchups.stats .status .badge { font-size:.75rem; }
+    .matchups.mixed :global(.metric > span) { display:block; font-size:.73rem; color:var(--tm-muted); }
+  }
+  @container rt (49rem <= width < 67rem) {
+    .matchups.stats .row { grid-template-columns:repeat(24,minmax(0,1fr)) 44px; }
+    .matchups.stats .row > :global(:nth-child(3)) { grid-column:span 3; }
+    .matchups.stats .row > :global(:nth-child(4):not(.stat)) { grid-column:span 11; }
+    .matchups.stats .row > :global(:nth-child(5)) { grid-column:span 3; }
+    .matchups.stats .row :global(.stat) { grid-column:span 6; }
+    .matchups.stats .team { margin-left:.22rem; }
+    .matchups.stats .status .badge { font-size:clamp(.67rem,1.28cqi,.77rem); }
+  }
+  @container rt (49rem <= width < 57rem) {
+    .matchups .boss { --boss-portrait-width:36px; font-size:.8rem; gap:.35rem; }
+    .matchups .row :global(.unit) { font-size:.69rem; }
+  }
+  @container rt (width < 49rem) {
+    .matchups .row .boss { grid-column:1/6; }
+    .matchups .row .status {
+      grid-column:6/9;
+      width:auto;
+      justify-self:stretch;
+      margin-right:.25rem;
+      padding-block:.35rem;
+    }
+    .matchups .row .team { grid-column:9/-1; grid-row:1; margin-right:44px; }
+    .matchups.stats .row > :global(.five) { grid-column:1/11; }
+    .matchups .status .badge { font-size:clamp(.65rem,2.35cqi,.89rem); }
+    .matchups .team { font-size:clamp(.77rem,2.7cqi,1.02rem); }
+    .matchups .controls [role="group"] { display:grid; grid-template-columns:repeat(4,auto); width:100%; }
+    .tools { width:100%; }
+    .matchups .legend { padding-top:.55rem; }
+    .evidence { column-gap:.55rem; }
+    .numbers { order:1; width:100%; padding-bottom:.5rem; }
+  }
+  @container rt (width < 32rem) {
+    .tools { margin-top:.55rem; gap:.5rem; }
+    .tools select,.tools label { font-size:.83rem; }
+    .matchups .row .boss { grid-column:1/5; }
+    .matchups .boss { --boss-portrait-width:36px; font-size:.84rem; }
+    .matchups .row .status { grid-column:5/8; }
+    .matchups .row .team { grid-column:8/-1; }
+    .matchups .status small { font-size:.67rem; }
+    .matchups .guide { min-height:36px; font-size:.88rem; }
+    .matchups .evidence { gap:0 .4rem; }
+    .matchups .full-five { padding-top:.55rem; }
+    .match-links { column-gap:.75rem; row-gap:0; font-size:.82rem; }
+  }
+  /* Keep both labels legible on phones. The two boxes share the portrait's height. */
+  @container rt (width < 25rem) {
+    .matchups .row.pick { row-gap:.2rem; }
+    .matchups .row .boss { grid-column:1/7; grid-row:1/3; font-size:.9rem; --boss-portrait-width:42px; }
+    .matchups .row .status,.matchups .row .team { grid-column:7/-1; margin-right:44px; padding-block:.26rem; }
+    .matchups .row .team { grid-row:2; font-size:.82rem; }
+    .matchups .status .badge { font-size:.68rem; }
+    .matchups .status small { margin-top:.08rem; }
+    .matchups .row .expand { grid-row:1/3; }
+    .matchups .row > :global(:is(.five,.machine)) { grid-row:3; margin-top:.49rem; }
+    .matchups.stats .row > :global(.stat) { grid-row:4; }
+  }
+  @container rt (width < 22rem) {
+    .matchups .row .boss { --boss-portrait-width:36px; font-size:.81rem; }
+    .boss small { font-size:.68rem; }
+    .match-links { font-size:.78rem; }
+  }
+</style>

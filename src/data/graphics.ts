@@ -202,7 +202,7 @@ const graphicDefinitions: GraphicDefinition[] = [
     },
     {
       title: "Boss Meta Guide",
-      description: "Meta and alternate teams for every Guild Raid boss, backed by replay research.",
+      description: "Compare Meta and Secondary teams for every Guild Raid boss and check Situational picks by map.",
       href: "/guild-raid/boss-meta/",
       image: "/images/boss-meta.png",
       thumbnail: "/images/thumbnails/boss-meta-thumb.png",

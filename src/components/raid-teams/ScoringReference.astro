@@ -64,12 +64,12 @@ import { raidMetaHref } from '../../data/raidMetaGraphics';
     <div>
       <p>
       The highest-scoring eligible lineup is the <strong>META</strong>. The highest-scoring eligible lineup
-      from a different archetype is the <strong>Alternate</strong>. Exact team identity breaks ties
+      from a different archetype is the <strong>Secondary</strong>. Exact team identity breaks ties
       alphabetically. Each boss follows the same rule.
       </p>
       <p>
       If either spot is empty, we run the same calculation over {policy.fallback_window_days} days.
-      An existing {policy.evidence_window_days}-day META keeps its spot. The Alternate must still use
+      An existing {policy.evidence_window_days}-day META keeps its spot. The Secondary must still use
       a different archetype. If neither window supplies an eligible team, that spot stays empty.
       Only compare scores for the same boss and time window.
       </p>
@@ -98,9 +98,9 @@ import { raidMetaHref } from '../../data/raidMetaGraphics';
   </details>
 
   <details id="map-qualification">
-    <summary>How does a Viable swap qualify?</summary>
+    <summary>How does a Situational swap qualify?</summary>
     <div>
-      <p>After selecting META and Alternate, compare additional exact lineups from the four team guides with the current META lineup on one boss, tier and known map. Changing a machine creates a new lineup. Changing the order of the same five heroes does not.</p>
+      <p>After selecting META and Secondary, compare additional exact lineups from the four team guides with the current META lineup on one boss, tier and known map. Changing a machine creates a new lineup. Changing the order of the same five heroes does not.</p>
       <p>Each lineup needs {viableRule.runs} or more recordings and at least {viableRule.credits} distinct credited names within the {policy.evidence_window_days}-day window. The credited name is the uploader on YouTube and the player on Raidman. Unknown names do not count. A name can appear on both sites.</p>
       <p>Use ordinary medians for this comparison. Find the higher of the META median and the median of all ranked runs for this fight, including single runs and unclassified lineups. The candidate median must reach at least {viableRule.percent}% of the higher number before rounding. Each run counts once within its group.</p>
       <p>A single source can qualify. Check the source breakdown for differences, small samples and repeat contributors. A missing label can mean the sample is too small. Gear, boss movement and positioning can change your result.</p>
@@ -110,9 +110,9 @@ import { raidMetaHref } from '../../data/raidMetaGraphics';
   <details id="coverage">
     <summary>How do team coverage and flex rankings work?</summary>
     <div>
-      <p><a href={raidMetaHref + '#compare'}>Raid Meta</a> compares recent boss-wide picks. A team card counts each boss once for either META or Alternate. For two teams, count gold when either owns META. If only the Alternate matches, show blue. Otherwise there’s a gap, even when a Viable swap works on a specific map.</p>
-      <p>In a team guide, a flex hero is a hero outside the team’s core. Count each boss once across all current roles, including Viable. Break ties by META coverage, then Alternate coverage, then the guide’s build priority and hero identifier. Several maps against one boss still count once.</p>
-      <p>The roster checker assumes the team’s core and tests your chosen flex heroes and machines. It shows map-only coverage separately. A guide can recommend a different flex order from the dated artwork, which orders portraits by replay frequency.</p>
+      <p><a href={raidMetaHref + '#compare'}>Raid Meta</a> compares recent boss-wide picks. A team card counts each boss once for either META or Secondary. For two teams, count gold when either owns META. If only the Secondary matches, show silver. A purple Situational result applies to the listed tier and map. It doesn’t increase the pair’s overall ranking.</p>
+      <p>In a team guide, a flex hero is a hero outside the team’s core. Count each boss once across all current roles, including Situational. Break ties by META coverage, then Secondary coverage, then the guide’s build priority and hero identifier. Several maps against one boss still count once.</p>
+      <p>The roster checker assumes the team’s core and tests your chosen flex heroes and machines. It shows map-only coverage separately. Neuro uses all five heroes as its core. Its table counts only runs with those five.</p>
     </div>
   </details>
   <details id="seasons">

@@ -4,7 +4,7 @@ import ModeLabel from './ModeLabel.astro';
 import ScoringFlipCard from './ScoringFlipCard.astro';
 const modes = [
   { id: 'raid', label: 'Guild Raid', evidence: 'Boss teams & replays', detail: 'Coverage across bosses', color: '#e6b971',
-    explanation: 'Selected Meta and Alternate teams earn coverage across distinct bosses. Meta takes priority; wider coverage can add a bonus. Replays support the assessment, but team damage isn’t an individual hero’s damage.',
+    explanation: 'Each boss counts once across Meta and Secondary teams. Meta takes priority. Covering more bosses can earn a bonus. Replays show how the team performs, including support from heroes who do little damage themselves.',
     links: [{ label: 'Boss Meta Guide', href: '/guild-raid/boss-meta/' }, { label: 'Replay Library', href: '/replay-library/' }] },
   { id: 'war', label: 'Guild War', evidence: 'Attack wins & defensive holds', detail: 'Strongest supported role', color: '#e5998e',
     explanation: 'Meds Up attack wins and defensive holds across five seasons inform the score, with BF3–5 weighted equally. The stronger supported role sets the base. Top 10 attack and defense membership each add 0.5 (maximum +1). Round to a half-point, capped at 10.',

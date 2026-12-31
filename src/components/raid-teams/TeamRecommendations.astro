@@ -1,0 +1,67 @@
+---
+import RecommendationSections from '../RecommendationSections.astro';
+import RaidCard from './RaidCard.astro';
+import { raidMetaHref } from '../../data/raidMetaGraphics';
+import { heroArt } from '../../lib/heroArt';
+import { raidArt } from '../../lib/raidArt';
+import { hero } from '../../lib/raidGuideData';
+import { teamCores, teamHref, teamNames, type TeamName } from '../../lib/raidTeams';
+
+interface Props { team?: TeamName }
+const { team } = Astro.props;
+const teams = teamNames.filter(t => t !== team).map(t => ({
+  title:t, href:teamHref(t), label:'Team guide', team:t,
+  art:heroArt(hero(teamCores[t][0]).id),
+}));
+const bosses = { title:'Boss Meta', href:'/guild-raid/boss-meta/', label:'Pick a boss', art:raidArt('Cawl') };
+const guides = team
+  ? [{ title:'Raid Meta', href:raidMetaHref, label:'Compare teams', art:heroArt(hero('Traj').id) }, bosses, ...teams]
+  : [...teams, bosses, { title:'Scoring', href:'/guild-raid/scoring/', label:'How it works', art:heroArt(hero('Ammuk').id) }];
+---
+<div class:list={['team-recommendations', { overall: !team }]}>
+  <RecommendationSections customRelated={guides} showMoreToExplore={!!team}>
+    <section id="related-guides" slot="related" data-recommendation-section="related-guides" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related Guides</h2>
+      <nav class="raid-cards" aria-labelledby="related-heading">
+        {guides.map(guide => <RaidCard {...guide} />)}
+      </nav>
+    </section>
+  </RecommendationSections>
+</div>
+<style>
+  .team-recommendations { margin-top:2.5rem; }
+  .team-recommendations .raid-cards { grid-template-columns:repeat(5,minmax(0,1fr)); gap:.85rem; margin-top:1rem; }
+  .overall .raid-cards { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  .team-recommendations :global(.raid-card) { min-height:144px; padding:1rem; }
+  .team-recommendations :global(.raid-card strong) { max-width:100%; }
+  .team-recommendations :global(.recommendation-section) {
+    background:none;
+    padding:0;
+    border:0;
+    margin:2.5rem 0 0;
+  }
+  .team-recommendations :global(.recommendation-section[data-recommendation-section] h2) { color:var(--tm-fg); border:0; padding:0; margin:0 0 1rem; }
+  .team-recommendations :global(.recommendation-grid) { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+  .team-recommendations :global(.recommendation-card) { padding:1rem; --hero-portrait-size:clamp(34px,5.6cqi,58px); }
+  @container rt (width < 62rem) {
+    .team-recommendations .raid-cards { grid-template-columns:repeat(6,minmax(0,1fr)); }
+    .raid-cards :global(a) { grid-column:span 2; }
+    .team-recommendations:not(.overall) .raid-cards :global(a:nth-child(-n+2)) { grid-column:span 3; }
+  }
+  @container rt (width < 40rem) {
+    .team-recommendations .raid-cards { gap:.6rem; }
+    .overall .raid-cards :global(a) { grid-column:span 3; }
+    .team-recommendations :global(.raid-card) { min-height:118px; padding:.8rem; }
+    .team-recommendations :global(.recommendation-grid) { grid-template-columns:minmax(0,1fr); }
+    .team-recommendations :global(.recommendation-card) { display:grid; grid-template-columns:34% 1fr; align-items:center; gap:.25rem .85rem; padding:.75rem; }
+    .team-recommendations :global(.recommendation-card[hidden]) { display:none; }
+    .team-recommendations :global(.recommendation-image-wrap) { margin:0; }
+    .team-recommendations :global(.recommendation-image-wrap img) { width:100%; height:auto; vertical-align:middle; }
+    .team-recommendations :global(.recommendation-card h3) { font-size:.96rem; margin:0; }
+    .team-recommendations :global(.recommendation-card :is(p,.required-heroes)) { display:none; }
+  }
+  @container rt (width < 30rem) {
+    .team-recommendations:not(.overall) .raid-cards :global(a:nth-child(n+3)) { grid-column:1/-1; min-height:86px; }
+    .team-recommendations:not(.overall) .raid-cards :global(a:nth-child(n+3) strong) { margin:0; }
+  }
+</style>

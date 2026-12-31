@@ -1,12 +1,14 @@
-// Only the export's recent, boss-wide slots enter the coverage calculation.
-export type Matchup = { boss: string; meta?: string; alternate?: string };
+// Map swaps describe a boss when no overall pick matches. Only Meta and
+// Secondary affect pair order, added bosses and upgrades.
+export type Matchup = { boss: string; meta?: string; alternate?: string; situational?: string[] };
 export function coverage(rows: Matchup[], first: string, second = '') {
   const chosen = new Set([first,second].filter(Boolean));
-  const gold: string[] = [], blue: string[] = [], gaps: string[] = [];
+  const gold: string[] = [], secondary: string[] = [], situational: string[] = [], gaps: string[] = [];
   const upgrades: string[] = [], added: string[] = [], newGold: string[] = [];
-  for (const {boss,meta,alternate} of rows) {
+  for (const {boss,meta,alternate,situational: options} of rows) {
     if (meta && chosen.has(meta)) gold.push(boss);
-    else if (alternate && chosen.has(alternate)) blue.push(boss);
+    else if (alternate && chosen.has(alternate)) secondary.push(boss);
+    else if (options?.some(team => chosen.has(team))) situational.push(boss);
     else gaps.push(boss);
     if (!second || first === second) continue;
     if (second === meta) {
@@ -15,12 +17,12 @@ export function coverage(rows: Matchup[], first: string, second = '') {
     }
     if (first !== meta && first !== alternate && (second === meta || second === alternate)) added.push(boss);
   }
-  return { first,second,gold,blue,gaps,upgrades,added,newGold,total:rows.length };
+  return { first,second,gold,secondary,situational,gaps,upgrades,added,newGold,total:rows.length };
 }
 export function rankPairs(rows: Matchup[], teams: string[]) {
   const pairs = teams.flatMap((team,i) => teams.slice(i+1).map(other => coverage(rows,team,other)));
-  // Tie on gold first, then prefer more Alternate picks. Keep guide order for a full tie.
-  return pairs.sort((a,b) => b.gold.length - a.gold.length || b.blue.length - a.blue.length);
+  // Tie on gold first, then prefer more Secondary picks. Keep guide order for a full tie.
+  return pairs.sort((a,b) => b.gold.length - a.gold.length || b.secondary.length - a.secondary.length);
 }
 
 // Use the same ranked list for the initial HTML, season links and team-specific links.

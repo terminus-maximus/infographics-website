@@ -1,0 +1,44 @@
+---
+import { hero, machine } from '../../lib/raidGuideData';
+import { getReplayIconPath } from '../../lib/replayLibrary';
+import { fields } from './lineupStats';
+interface Props {
+  units: string[];
+  mow?: string;
+  stats: (number | string)[];
+  byMap: boolean;
+  broaderStats?: boolean;
+  label?: string;
+}
+const { units, mow, stats, byMap, broaderStats, label } = Astro.props;
+const portraits = units.map(token => {
+  const name = hero(token).name;
+  return { name, short: token === 'Boss' ? 'Boss' : name, src: getReplayIconPath('heroes',token) };
+});
+---
+{mow ? (
+  <>
+    <td class="five">
+      {portraits.map(u => (
+        <span class="unit" title={u.name}>
+          <img src={u.src} alt={u.name} width="42" height="42" loading="lazy" />
+          <span aria-hidden="true">{u.short}</span>
+        </span>
+      ))}
+    </td>
+    <td class="machine">
+      <span class="unit" title={machine(mow).name}>
+        <img src={getReplayIconPath('mow',mow)} alt={machine(mow).name} width="42" height="42" loading="lazy" />
+        <span aria-hidden="true" class="mow-full">{mow === 'Zkar' ? 'Z’Kar' : mow}</span>
+        <span aria-hidden="true" class="mow-short">{mow === 'Reanimator' ? 'Rean.' : mow === 'Zkar' ? 'Z’Kar' : mow}</span>
+      </span>
+    </td>
+  </>
+) : <td colspan="2" class="empty">No recent runs with this core</td>}
+{stats.map((value,i) => (
+  <td class:list={['stat', { metric: i === 1 }]}>
+    <span>{byMap && i === 1 ? 'Median' : fields[i]}</span>{value}
+    {i === 0 && broaderStats && <small>All maps</small>}
+    {i === 2 && label && <small>{label}</small>}
+  </td>
+))}

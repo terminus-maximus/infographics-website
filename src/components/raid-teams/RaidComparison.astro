@@ -1,64 +1,85 @@
 ---
+import BossPortrait from './BossPortrait.astro';
 import { initialPair, rankPairs } from './coverage';
-import Unit from './Unit.astro';
-import FightDamage from './FightDamage.astro';
+import BossMatchups from './BossMatchups.astro';
 import MapLinks from './MapLinks.astro';
 import Arrow from '../art/Arrow.astro';
-import { hero, teamSummary, seasonChoices, through, days, raidRows } from '../../lib/raidGuideData';
-import { teamHref, bossLabel, bossSlug, mapNumber, mapKey, fightKey, viableRule } from '../../lib/raidTeams';
+import { hero, teamSummary, seasonChoices, days, raidRows } from '../../lib/raidGuideData';
+import { teamHref, bossLabel, bossSlug, fightKey, mapNumber } from '../../lib/raidTeams';
 import { getReplayIconPath } from '../../lib/replayLibrary';
 import { bossDestination } from '../../lib/guideDestinations';
 import { tactics } from '../../data/raidTeamTactics';
 import scoring from '../../data/BossMeta_Scoring.json';
 import { replayLibraryData } from '../../lib/replayLibraryData';
+import { bossStats, swapStats } from './lineupStats';
 import '../../styles/raid-comparison.css';
 
 const rows = raidRows.filter(r => !r.historical);
 const runs = new Map(replayLibraryData.replays.map(r => [r.id, r]));
 const roles = ['META', 'ALTERNATE'] as const;
 const opponents = Object.entries(scoring.picks).flatMap(([boss, pair]) => {
-  const picks = roles.map(role => {
-    const p = pair[role];
-    if (!p || p.window_days !== days) return null;
+  const picks = roles.flatMap(role => {
+    const pick = pair[role];
+    if (!pick || pick.window_days !== days) return [];
     const row = rows.find(r => r.boss === boss && r.role === role);
-    return { role, team:p.archetype, n:p.n, avg:p.average_damage,
-      heroes:row?.heroes ?? p.heroes, machine:p.mow, href:row?.href ?? bossDestination(boss).teamsHref,
-      fights:p.replay_ids.map(id => fightKey(runs.get(id)!)) };
+    // A ranked team without a guide (e.g. Custodes) still has a full lineup and replays.
+    const recordings = row?.runs ?? pick.replay_ids.map(id => {
+      const run = runs.get(id);
+      if (!run?.source || run.boss !== boss || run.team !== pick.archetype) throw new Error('Missing lineup replay ' + id);
+      return { ...run, source: run.source };
+    }).sort((a,b) => b.damage - a.damage || a.id.localeCompare(b.id));
+    return [{ role, team:pick.archetype, heroes:row?.heroes ?? pick.heroes, machine:pick.mow,
+      href:row?.href ?? bossDestination(boss).teamsHref, runs:recordings, stats:bossStats(pick) }];
   });
-  return picks.some(Boolean) ? [{ boss, picks, options:rows.filter(r => r.boss === boss && !!r.comparison) }] : [];
+  const swaps = rows.filter(r => r.boss === boss && r.comparison).map(row => ({
+    ...row, stats:swapStats(row), fight:row.comparison!,
+  }));
+  return picks.length ? [{ boss, picks, swaps }] : [];
 });
 // An older fallback can still be a season encounter. Never count it as a current pick.
 const allBosses = [...new Set([...opponents.map(o => o.boss), ...seasonChoices.flatMap(s => s.slots.map(slot => slot.boss))])];
 const seasons = seasonChoices.map(s => ({...s, slots:s.slots.map((slot, position) => ({
   ...slot, position, key:fightKey(slot), label:slot.tier + ' · Map ' + mapNumber(slot.map), href:s.href + '#boss-' + slot.tier.toLowerCase()
 }))}));
-// Round positive damage to the nearest 10,000 before converting to millions, as on the sheet.
-const average = (damage: number) => (Math.round(damage / 10000) / 100).toFixed(2) + 'M';
-const bossIcon = (boss: string) => getReplayIconPath('bosses',boss);
+const matchups = allBosses.map(boss => {
+  const opponent = opponents.find(o => o.boss === boss);
+  const visits = seasons.flatMap(s => s.slots.filter(v => v.boss === boss).map(v => ({ ...v, season:s.number })));
+  const lineups = [...(opponent?.picks ?? []), ...(opponent?.swaps ?? [])].map(pick => {
+    const fight = 'fight' in pick ? pick.fight : undefined;
+    const scope = fight ? fight.tier + ' · map ' + mapNumber(fight.map) : undefined;
+    const key = 'anchor' in pick ? pick.team + '-' + pick.anchor : bossSlug(boss) + '-' + pick.role.toLowerCase();
+    const loops = visits.filter(v => !fight || v.key === fightKey({boss, ...fight})).map(v =>
+      ({ ...v, exact:pick.runs.filter(r => fightKey(r) === v.key).length }));
+    return { ...pick, scope, key, loops };
+  });
+  return { boss, visits, lineups };
+});
 const choices: {team:string; token:string; href:string}[] = teamSummary.map(({team,core}) =>
-  ({team,token:team === 'Battlesuits' ? 'Revas' : core[0],href:teamHref(team)}));
+  ({team,token:core[0],href:teamHref(team)}));
 for (const {boss,picks} of opponents) {
   for (const pick of picks) {
-    if (pick && !choices.some(c => c.team === pick.team)) {
+    if (!choices.some(c => c.team === pick.team)) {
       choices.push({team:pick.team,token:pick.heroes[0],href:bossDestination(boss).teamsHref});
     }
   }
 }
 const teams = choices.map(c => c.team);
 const pairs = rankPairs(opponents.map(({boss,picks}) =>
-  ({boss,meta:picks[0]?.team,alternate:picks[1]?.team})),teams);
+  ({boss,meta:picks.find(p => p.role === 'META')?.team,alternate:picks.find(p => p.role === 'ALTERNATE')?.team})),teams);
 const { first, second } = initialPair(pairs,teams);
 ---
+<div data-raid-comparison>
+<BossMatchups {matchups} {seasons} />
 <section class="rm-compare rt-block" id="compare" aria-labelledby="coverage-title" tabindex="-1">
   <div class="rt-section-title">
-    <h2 id="coverage-title">What does a second team add?</h2>
-    <small>{days} days of replays through {through}</small>
+    <h2 id="coverage-title">What Does a Second Team Add?</h2>
+    <a href="#matchups">Boss Matchups ↑</a>
   </div>
   <noscript>
     {pairs[0] && <p>{pairs[0].first} and {pairs[0].second} lead with {pairs[0].gold.length} of {opponents.length} META picks.
-      Compare each boss below, or turn on JavaScript to choose two teams and a season.</p>}
+      Compare each boss above, or turn on JavaScript to choose two teams and a season.</p>}
   </noscript>
-<div data-planner hidden>
+  <div data-planner hidden>
     <div class="rm-controls">
       <div class="rm-selects">
         {['First team','Second team'].map((label, i) => (
@@ -68,7 +89,7 @@ const { first, second } = initialPair(pairs,teams);
               {choices.map(entry => <img data-portrait={entry.team} src={getReplayIconPath('heroes',entry.token)} width="42" height="42" alt="" loading="lazy" hidden />)}
               <select data-position-team={i} aria-label={label}>
                 {i === 1 && <option value="">Solo</option>}
-                {choices.map(entry => <option value={entry.team} selected={entry.team === (i ? second : first)}>{entry.team}</option>)}
+                {choices.map(entry => <option value={entry.team} data-team={entry.team} selected={entry.team === (i ? second : first)}>{entry.team}</option>)}
               </select>
             </span>
           </label>
@@ -82,15 +103,16 @@ const { first, second } = initialPair(pairs,teams);
     <section class="rm-result" aria-label="Combined coverage">
       <div class="rm-total">
         <h3 data-tally></h3>
-        <p class="rm-split"><span class="rt-alt" data-alt></span><span data-missing></span></p>
+        <p class="rm-split"><span class="rt-alt" data-alt></span><span class="rt-viable" data-situational></span><span data-missing></span></p>
         <p data-ceiling></p>
       </div>
       <nav class="rm-meter" aria-label="Your strongest pick for each boss">
         {allBosses.map(boss => (
           <a data-marker={boss} data-name={bossLabel(boss)} href={'#fight-' + bossSlug(boss)}>
-            <img src={bossIcon(boss)} width="44" height="44" loading="lazy" alt="" />
+            <BossPortrait boss={boss} />
             <span class="rm-short">{boss}</span>
             <b data-role-name></b>
+            <span class="rm-picks"></span>
           </a>
         ))}
       </nav>
@@ -110,7 +132,7 @@ const { first, second } = initialPair(pairs,teams);
     <p class="rm-caption"><span data-context></span> <a href="/guild-raid/scoring/">How scoring works →</a></p>
     <details class="rm-family">
       <summary>Compare every pair <span data-best></span></summary>
-      <p>Choose a pair to see its matchups. Each boss counts once, with META taking priority.</p>
+      <p>Each boss counts once. Pairs rank by Meta picks, then by Secondary picks.</p>
       <div class="rm-pairs"></div>
     </details>
     <div class="rm-builds">
@@ -122,7 +144,7 @@ const { first, second } = initialPair(pairs,teams);
           </div>
           <MapLinks team={team} gapsOnly />
           <details>
-            <summary>Core and flex heroes</summary>
+            <summary>{core.length === 5 ? 'Core heroes' : 'Core and flex heroes'}</summary>
             <p class="rm-core">{core.map(t => hero(t).name).join(' · ')}</p>
             <p>{tactics[team].angle}</p>
             {first && <a class="rm-flex" href={teamHref(team) + '#flex'}>Best flex · {hero(first.token).name} <Arrow /></a>}
@@ -138,93 +160,10 @@ const { first, second } = initialPair(pairs,teams);
     </div>
     <span role="status" aria-atomic="true" class="rt-sr" data-announce></span>
   </div>
-
-  <div class="rt-section-title rm-match-head" id="matchups">
-    <h2>Boss matchups</h2>
-    <a href="/guild-raid/boss-meta/">Boss Meta <Arrow /></a>
-  </div>
-  <p class="rt-intro">Select a boss portrait above to jump here. Open a team for its lineup and replays. <b class="rt-meta">META</b> leads the boss ranking.
-    <b class="rt-alt">Alternate</b> is the highest-ranked different team type. Damage is the lineup’s average across recorded tiers and maps. Open Compare lineups to see each fight separately.</p>
-  <div class="rm-filter" role="group" aria-label="Show matchups" hidden>
-    <button type="button" data-filter="all" aria-pressed="true">All</button>
-    <button type="button" data-filter="gold" aria-pressed="false">META</button>
-    <button type="button" data-filter="blue" aria-pressed="false">Alternate only</button>
-    <button type="button" data-filter="gaps" aria-pressed="false">Gaps</button>
-    <a href="#compare">↑ Change teams</a>
-  </div>
-  <div class="rm-matrix" role="list" aria-label="Boss matchups">
-    {allBosses.map(boss => {
-      const opponent = opponents.find(o => o.boss === boss);
-      const visits = seasons.flatMap(s => s.slots.filter(slot => slot.boss === boss).map(slot => ({...slot, season:s.number})));
-      return (
-        <article class="rm-row" role="listitem" data-boss={boss} data-recent={String(!!opponent)}
-          id={'fight-' + bossSlug(boss)} tabindex="-1" aria-label={bossLabel(boss)} hidden={!opponent}>
-          <div class="rm-opponent">
-            <a href={bossDestination(boss).teamsHref}>
-              <img src={bossIcon(boss)} width="48" height="48" loading="lazy" alt="" />
-              {bossLabel(boss)}
-            </a>
-            {visits.map(v => <a data-loop={v.season} data-position={v.position} data-tier={v.tier} href={v.href} hidden>{v.label} <Arrow /></a>)}
-          </div>
-          {roles.map((role,i) => {
-            const pick = opponent?.picks[i];
-            return pick ? (
-              <a href={pick.href} class="rm-pick" data-team={pick.team} data-pick={pick.role}>
-                <div>
-                  <span class={i === 0 ? 'rt-meta' : 'rt-alt'}>{i === 0 ? 'META' : 'Alternate'}</span>
-                  <strong>{pick.team} <Arrow /></strong>
-                </div>
-                <div class="rm-damage">
-                  <b>{average(pick.avg)} avg</b>
-                  <span>{pick.n} {pick.n === 1 ? 'run' : 'runs'}</span>
-                </div>
-                {visits.map(v => {
-                  const n = pick.fights.filter(k => k === v.key).length;
-                  return <small data-loop={v.season} data-exact-runs={n} hidden>{n ? n + ' exact ' + (n === 1 ? 'replay' : 'replays') : 'No exact replay'}</small>;
-                })}
-              </a>
-            ) : <span class="rm-empty">No current {role === 'META' ? role : 'Alternate'} pick</span>;
-          })}
-          {opponent && (
-            <details class="rm-duel">
-              <summary>Compare lineups<span class="rt-sr"> for {bossLabel(boss)}</span></summary>
-              <FightDamage boss={boss} />
-              <div class="rm-pair">
-                {opponent.picks.map((pick,i) => pick && (
-                  <div data-team={pick.team}>
-                    <h3><span class={i === 0 ? 'rt-meta' : 'rt-alt'}>{i === 0 ? 'META' : 'Alternate'}</span> {pick.team}</h3>
-                    <div class="rm-five">
-                      {pick.heroes.map(token => <Unit token={token} />)}
-                      <Unit token={pick.machine} mow />
-                    </div>
-                    <a class="rm-link" href={pick.href} aria-label={pick.team + ' lineup and replays against ' + bossLabel(boss)}>Lineup &amp; replays <Arrow /></a>
-                  </div>
-                ))}
-              </div>
-            </details>
-          )}
-          {opponent?.options.length ? (
-            <div class="rm-limited">
-              <strong class="rt-viable">Viable by map</strong>
-              {opponent.options.map(row => {
-                const c = row.comparison!;
-                const matches = visits.filter(v => v.tier === c.tier && mapKey(v.map) === c.map);
-                return <a data-maps={matches.map(v => v.season).join(' ')} href={row.href}>
-                  {row.team} · {c.tier} map {mapNumber(c.map)} <Arrow />
-                </a>;
-              })}
-            </div>
-          ) : null}
-        </article>
-      );
-    })}
-  </div>
-  <p class="rt-info"><a href="/guild-raid/scoring/#viable-rule">Viable lineups meet the {viableRule.percent}% rule</a> on the listed tier and map only. These swaps stay outside the boss totals.</p>
-  <p class="rt-info"><a href="/guild-raid/scoring/#methodology">How scoring works</a> · <a href="/guild-raid/boss-meta/">Other teams and older picks</a></p>
-  <nav class="rt-bottom" aria-label="Raid Meta shortcuts"><a href="#choose-team">↑ Team guides</a><a href="#compare">↑ Compare teams</a><a href="/guild-raid/">Guild Raid <Arrow /></a></nav>
 </section>
+</div>
 <script>
   import { setupComparison } from './comparison';
-  const panel = document.querySelector<HTMLElement>('.rm-compare');
+  const panel = document.querySelector<HTMLElement>('[data-raid-comparison]');
   if (panel) setupComparison(panel);
 </script>

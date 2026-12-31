@@ -1,20 +1,19 @@
 ---
 import InfographicUpdated from '../InfographicUpdated.astro';
-import { raidMetaThrough, type raidMetaGraphic } from '../../data/raidMetaGraphics';
+import type { raidMetaGraphic } from '../../data/raidMetaGraphics';
 import { imageDimensions } from '../../lib/imageMetadata';
-import { formatInfographicDate } from '../../lib/infographicDates';
 
-interface Props { graphic: ReturnType<typeof raidMetaGraphic> }
-const { graphic } = Astro.props;
+interface Props { graphic: ReturnType<typeof raidMetaGraphic>; wide?: boolean }
+const { graphic, wide: fullWidth = false } = Astro.props;
 const { title, image, preview, large, alt } = graphic;
 const [small, wide] = await Promise.all([imageDimensions(preview), imageDimensions(large)]);
 ---
-<figure class="rt-sheet" id="infographic" aria-labelledby="rt-sheet-title">
+<figure class:list={['rt-sheet', { 'full-width': fullWidth }]} id="infographic" aria-labelledby="rt-sheet-title">
   <h2 class="rt-sr" id="rt-sheet-title">{title} infographic</h2>
   <a href={image} target="_blank" rel="noopener noreferrer" data-tm-view
     data-ga4-infographic-open data-ga4-infographic-title={title} data-ga4-link-source="image">
     <img src={preview} srcset={`${preview} ${small.width}w, ${large} ${wide.width}w`}
-      sizes="(max-width: 800px) 90vw, (max-width: 1030px) 700px, (max-width: 1310px) 54vw, 700px"
+      sizes={fullWidth ? 'min(90vw, 1180px)' : '(max-width: 800px) 90vw, (max-width: 1030px) 700px, (max-width: 1310px) 54vw, 700px'}
       width={wide.width} height={wide.height} alt={alt} fetchpriority="high" decoding="async" />
   </a>
   <figcaption>
@@ -22,14 +21,13 @@ const [small, wide] = await Promise.all([imageDimensions(preview), imageDimensio
       data-ga4-infographic-title={title} data-ga4-link-source="caption">Open full-size infographic ↗</a>
     <InfographicUpdated imageSrc={image} />
   </figcaption>
-  <p class="rt-info">{graphic.readingNote} Replays through {formatInfographicDate(raidMetaThrough)}.</p>
 </figure>
 
 <style>
   .rt-sheet { width:min(100%,700px); justify-self:center; }
   .rt-sheet > a { display: block; border-radius: 9px; cursor: zoom-in; }
   .rt-sheet img { display: block; width: 100%; height: auto; border-radius: inherit; }
-  .rt-sheet .rt-info { margin-top:.35rem; font-size:.825rem; }
+  .rt-sheet.full-width { width:100%; }
   .rt-sheet figcaption {
     display: flex; align-items: center; justify-content: space-between;
     flex-wrap: wrap; gap: 0 1rem; font-size: .9rem;
@@ -40,6 +38,5 @@ const [small, wide] = await Promise.all([imageDimensions(preview), imageDimensio
   }
   @media(max-width:650px) {
     .rt-sheet figcaption { justify-content:center; }
-    .rt-sheet .rt-info { margin-top:.65rem; }
   }
 </style>

@@ -18,7 +18,7 @@ import RecommendationSections from "../../components/RecommendationSections.astr
 
 const title = "Guild Raid Boss Meta Guide";
 const description =
-  "Compare META and Alternate Guild Raid teams, find Viable lineups for specific tiers and maps, and check their replays.";
+  "Compare META and Secondary Guild Raid teams, find Situational lineups for specific tiers and maps, and check their replays.";
 const imageSrc = "/images/boss-meta.png";
 const webImageSrc = "/images/web/boss-meta.webp";
 const size = await imageDimensions(webImageSrc);
@@ -28,7 +28,7 @@ const size = await imageDimensions(webImageSrc);
   <Header />
   <main class="tm-guide tm-meta">
     <GuideOpening title="Boss Meta Guide" prefix="Tacticus" kicker={guildRaidCrumb} {...raidArt("Cawl")}
-      summary="Pick a boss, compare teams and check for Viable options on your map.">
+      summary="Pick a boss, compare teams and check for Situational options on your map.">
       <a slot="buttons" class="tm-button tm-primary" href="#boss-jump-nav"
         data-ga4-nav-location="boss_meta_shortcut" data-ga4-nav-section="boss_chooser">Boss teams <Arrow /></a>
       <a slot="buttons" class="tm-button" href={raidMetaHref}>Raid Meta <Arrow /></a>
@@ -44,7 +44,7 @@ const size = await imageDimensions(webImageSrc);
           <a href={imageSrc} target="_blank" rel="noopener noreferrer" data-tm-view
             data-ga4-infographic-open data-ga4-infographic-title={title} data-ga4-link-source="image">
             <img src={webImageSrc} width={size.width} height={size.height} fetchpriority="high"
-              alt="December 2026 Guild Raid Boss Meta infographic with Meta and Alternate teams for all 12 bosses" />
+              alt="December 2026 Guild Raid Boss Meta infographic with Meta and Secondary teams for all 12 bosses" />
           </a>
           <figcaption>
             <a href={imageSrc} target="_blank" rel="noopener noreferrer" data-ga4-infographic-open

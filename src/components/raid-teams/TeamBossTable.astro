@@ -1,0 +1,178 @@
+---
+import { teamMatchups } from '../../lib/raidDamage';
+import { bossLabel, bossSlug, mapNumber, raidRoleNames as roles, type TeamName } from '../../lib/raidTeams';
+import { days, through, hero, machine, lineupName, raidRows } from '../../lib/raidGuideData';
+import LineupCells from './LineupCells.astro';
+import { fields, bossStats, swapStats } from './lineupStats';
+import '../../styles/raid-lineups.css';
+import { replayLibraryData } from '../../lib/replayLibraryData';
+import { bossDestination } from '../../lib/guideDestinations';
+import scoring from '../../data/BossMeta_Scoring.json';
+import BossPortrait from './BossPortrait.astro';
+import Runs from './Runs.astro';
+
+interface Props { team: TeamName }
+const { team } = Astro.props;
+const matches = teamMatchups(scoring,team,raidRows);
+const byId = new Map(replayLibraryData.replays.map(r => [r.id,r]));
+const filters = [['ALL','All'],['META',roles.META],['ALTERNATE',roles.ALTERNATE],['VIABLE',roles.VIABLE],['GAP','Gaps']];
+const opponents = matches.map(({boss,status,core,flex,lineup,meta,maps,limits,label}) => {
+  const id = bossSlug(boss) + '-' + (status === 'VIABLE' ? 'situational' : status.toLowerCase());
+  const runs = (lineup?.replay_ids ?? []).map(key => {
+    const run = byId.get(key);
+    if (!run?.source || run.boss !== boss || run.team !== team) throw new Error('Missing lineup replay ' + key);
+    return {...run,source:run.source};
+  }).sort((a,b) => b.damage-a.damage || a.id.localeCompare(b.id));
+  const units = [...core,...flex];
+  const broaderStats = limits.length > 0 && limits.reduce((n,fight) => n + fight.candidate.n,0) < runs.length;
+  const stats = lineup ? bossStats(lineup) : [0,'—','—','—'];
+  const top = meta && meta.archetype !== team ? meta : undefined;
+  const destination = raidRows.find(r => r.boss === boss && r.role === 'META')?.href ?? bossDestination(boss).teamsHref;
+  return { boss, id, status, units, runs, lineup, maps, limits, stats, broaderStats, label, top, destination, byMap: false };
+});
+// One row per boss in the main view. The map filter can also surface a swap
+// on a boss that already has a Meta or Secondary pick for this team.
+const swaps = opponents.flatMap(opponent => opponent.maps.map(row => {
+  const fight = row.comparison!;
+  return {
+    ...opponent, byMap: true, id: 'fight-' + row.anchor, status: row.role,
+    units: row.heroes, lineup: { mow: row.machine }, runs: row.runs,
+    maps: [row], limits: [fight], label: '', broaderStats: false,
+    stats: swapStats(row),
+  };
+}));
+---
+<section class="boss-sheet" id="lineups" data-sheet aria-labelledby="sheet-title">
+  <div class="rt-section-title">
+    <h2 id="sheet-title">Lineups by Boss</h2>
+    <small>{days} days through {through}</small>
+  </div>
+  <p class="key">Open a boss for replays and alternatives. <span class="by-map">Stats cover the listed tier and map only.</span></p>
+  <div class="controls" hidden>
+    <div role="group" aria-label="Filter bosses">
+      {filters.map(([key,name]) => {
+        const count = key === 'VIABLE' ? swaps.length : matches.filter(m => key === 'ALL' || key === m.status).length;
+        return <button type="button" data-scope={key} aria-pressed={key === 'ALL' ? 'true' : 'false'} disabled={!count}>{name} <b>{count}{key === 'VIABLE' && (count === 1 ? ' swap' : ' swaps')}</b></button>;
+      })}
+    </div>
+    <label><input type="checkbox" data-stats /> Show stats</label>
+    <span class="rt-sr" aria-live="polite" data-total></span>
+  </div>
+  <div class="legend" id="sheet-key">
+    <span><b>{roles.META}</b> Top pick</span>
+    <span><b class="silver">{roles.ALTERNATE}</b> Best other team type</span>
+    <span><b class="pin">{roles.VIABLE}</b> Listed tier and map only</span>
+    <span><b class="gap">Gap</b> No qualifying lineup</span>
+  </div>
+  <table aria-describedby="sheet-key">
+    <caption class="rt-sr">{team} heroes, Machine of War and coverage for each raid boss</caption>
+    <thead>
+      <tr class="row">
+        <th scope="col">Raid boss</th>
+        <th scope="col">Status</th>
+        <th scope="col">Five heroes</th>
+        <th scope="col"><abbr title="Machine of War">MoW</abbr></th>
+        {fields.map(f => <th scope="col" class="stat">{f === 'Score' ?
+          <><span class="by-boss">{f}</span><span class="by-map">Median</span></> : f}</th>)}
+        <th scope="col"><span class="rt-sr">Details</span></th>
+      </tr>
+    </thead>
+    {[...opponents, ...swaps].map(({boss,id,status,units,runs,lineup,maps,limits,stats,broaderStats,label,top,destination,byMap}) => (
+      <tbody id={id} data-match={status} data-map-view={byMap || undefined} hidden={byMap}>
+        <tr class="row pick">
+          <th scope="row" class="boss">
+            <BossPortrait boss={boss} />
+            {bossLabel(boss)}
+          </th>
+          <td class="status">
+            <b class="badge">{status === 'GAP' ? 'Gap' : roles[status]}</b>
+            {limits.map(fight => <small>{fight.tier} · map {mapNumber(fight.map)}</small>)}
+            {!byMap && status !== 'VIABLE' && maps.length > 0 && <small>+ {maps.length} {maps.length === 1 ? 'swap' : 'swaps'}</small>}
+            {status === 'GAP' && top && <small>{top.archetype} leads</small>}
+          </td>
+          <LineupCells units={units} mow={lineup?.mow} {stats} {byMap} {broaderStats} {label} />
+          <td class="expand">
+            <button type="button" aria-expanded="false" aria-label={bossLabel(boss) + (byMap ? ' ' + limits[0].tier + ' map ' + mapNumber(limits[0].map) : '') + ' lineup details'} aria-controls={id + '-details'} hidden>
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg>
+            </button>
+          </td>
+        </tr>
+        <tr id={id + '-details'} class="more">
+          <td colspan="9">
+            {lineup && <p class="full-five">{lineupName(units,lineup.mow)}</p>}
+            {top && (
+              <div class="winner">
+                <a href={destination}>{roles.META} · {top.archetype} →</a>
+                <span>{lineupName(top.heroes,top.mow)}</span>
+              </div>
+            )}
+            {maps.map(r => (
+              <a class="map-choice" href={'#' + r.anchor}>
+                {byMap ? <>Compare with {roles.META} on this map →</> :
+                  <><span class="pin">{roles.VIABLE}</span> {r.comparison!.tier} · map {mapNumber(r.comparison!.map)} only · {r.flex.map(t => hero(t).name).join(' + ')} with {machine(r.machine).name} · {r.runs.length} replays →</>}
+              </a>
+            ))}
+            {lineup && (
+              <div class="evidence">
+                <span class="numbers">{broaderStats && 'All maps · '}{stats[1]} {byMap ? 'median' : 'score'} · {stats[2]} average · {stats[3]} max{label && ' · ' + label}</span>
+                <Runs runs={runs} title={team + ' on ' + bossLabel(boss)} />
+              </div>
+            )}
+          </td>
+        </tr>
+      </tbody>
+    ))}
+  </table>
+</section>
+<script>
+  const sheet = document.querySelector<HTMLElement>('[data-sheet]');
+  if (sheet) {
+    const filters = sheet.querySelectorAll<HTMLButtonElement>('[data-scope]');
+    const statToggle = sheet.querySelector<HTMLInputElement>('[data-stats]')!;
+    const total = sheet.querySelector<HTMLElement>('[data-total]')!;
+    const entries = [...sheet.querySelectorAll<HTMLElement>('[data-match]')].map(row => {
+      const button = row.querySelector<HTMLButtonElement>('.expand button')!;
+      const panel = row.querySelector<HTMLElement>('.more')!;
+      const setOpen = (open:boolean) => {
+        panel.hidden = !open;
+        button.setAttribute('aria-expanded', String(open));
+        row.classList.toggle('expanded',open);
+      };
+      button.hidden = false;
+      setOpen(false);
+      row.querySelector('.pick')!.addEventListener('click', () => setOpen(panel.hidden === true));
+      return { row, setOpen };
+    });
+    const select = (scope:string) => {
+      filters.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.scope === scope)));
+      const byMap = scope === 'VIABLE';
+      sheet.classList.toggle('map-view',byMap);
+      for (const {row} of entries) {
+        row.hidden = row.hasAttribute('data-map-view') !== byMap || (scope !== 'ALL' && row.dataset.match !== scope);
+      }
+      const shown = entries.filter(({row}) => !row.hidden).length;
+      const noun = byMap ? (shown === 1 ? 'swap' : 'swaps') : (shown === 1 ? 'boss' : 'bosses');
+      total.textContent = shown + ' ' + noun + ' shown';
+    };
+    filters.forEach(button => button.addEventListener('click', () => select(button.dataset.scope!)));
+    const updateStats = () => sheet.classList.toggle('stats',statToggle.checked);
+    statToggle.addEventListener('change',updateStats);
+    sheet.querySelector<HTMLElement>('.controls')!.hidden = false;
+    sheet.classList.add('ready');
+    const follow = () => {
+      const target = entries.find(({row}) => '#' + row.id === location.hash);
+      if (!target) return;
+      if (target.row.hidden) select(target.row.hasAttribute('data-map-view') ? 'VIABLE' : 'ALL');
+      target.setOpen(true);
+      target.row.scrollIntoView({block:'start'});
+    };
+    document.addEventListener('click', event => {
+      const link = event.target instanceof Element && event.target.closest('a[href^="#"]');
+      if (link && link.getAttribute('href') === location.hash) follow();
+    });
+    window.addEventListener('hashchange',follow);
+    window.addEventListener('pageshow',() => { updateStats(); follow(); });
+    updateStats();
+    follow();
+  }
+</script>

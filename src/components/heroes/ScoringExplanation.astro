@@ -1,4 +1,5 @@
 ---
+import { raidRoleNames } from '../../lib/raidTeams';
 import { publicationGraphic } from '../../lib/heroes.mjs';
 import ModeLabel from './ModeLabel.astro';
 import ScoringFlow from './ScoringFlow.astro';
@@ -22,12 +23,12 @@ import TopHeroesPromo from './TopHeroesPromo.astro';
     <p>Ratings use a hero’s distinct boss matchups in the <a href="/guild-raid/boss-meta/">Boss Meta Guide</a>, supported by evidence in the <a href="/replay-library/">Replay Library</a>.</p>
     <div class="methodology-formula">
       <p><strong>Raid = coverage score + breadth bonus</strong></p>
-      <p>Meta bosses → coverage score:</p>
+      <p>Coverage score by number of {raidRoleNames.META} bosses</p>
       <p class="coverage-bands"><span>1 → 7</span><span>2 → 8</span><span>3 → 8.5</span><span>4–5 → 9</span><span>6–7 → 9.5</span><span>8+ → 10</span></p>
-      <p>Alternate-only coverage: 1 boss → 6.5; 2+ bosses → 7</p>
-      <p>Breadth bonus = +0.5 for 1–2 Meta bosses and at least 5 selected bosses in total; otherwise 0</p>
+      <p>With only {raidRoleNames.ALTERNATE} picks, one boss earns 6.5 and two or more earn 7.</p>
+      <p>Add a 0.5 breadth bonus for 1–2 Meta bosses and at least 5 selected bosses in total.</p>
     </div>
-    <p>Count each boss once across Meta and Alternate teams, with Meta taking precedence. Heroes outside the selected teams retain their assessed raid and prime value. These are editorial bands; team results do not isolate individual damage.</p>
+    <p>Count each boss once across {raidRoleNames.META} and {raidRoleNames.ALTERNATE} teams. Meta takes precedence. <a href="/guild-raid/scoring/#viable-rule">{raidRoleNames.VIABLE} swaps</a> add no bosses to this count. Heroes outside the selected teams retain their assessed raid and prime value. Team damage alone cannot tell us how much one hero contributed.</p>
 
     <h3 id="war-details"><ModeLabel mode="war" label="Guild War Details" /></h3>
     <p>Meds Up attack wins and defensive holds across five seasons, with BF3, BF4 and BF5 weighted equally. Each role’s average hero rate maps to 5, and the stronger supported role sets the base. The lower range is calibrated so the weakest combined performer receives 1.</p>

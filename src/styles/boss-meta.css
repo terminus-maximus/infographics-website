@@ -1,7 +1,9 @@
+@import './raid-roles.css';
+
 /* The artwork is a dated snapshot. The adjacent picker always uses the latest scoring export. */
 .tm-meta {
-  --meta: #ffda83;
-  --alternate: #96dbf2;
+  --meta: var(--rt-meta);
+  --alternate: var(--rt-alt);
   --rule: #3d3b35;
 }
 .tm-meta :where(.meta-lead, .meta-results) {
@@ -118,7 +120,7 @@
   .tm-meta .boss-jump-bar { grid-template-columns: 100%; }
 }
 
-/* Tint each encounter to match its portrait. Gold and blue identify the two lineup roles. */
+/* Tint each encounter to match its portrait. Gold and silver identify the two lineup roles. */
 .tm-meta .boss-meta-section { --boss: #e2ba6a; margin-block: 2.25rem; }
 .tm-meta #avatar { --boss: #ff9477; }
 .tm-meta #cawl { --boss: #75d6db; }
@@ -159,7 +161,7 @@
   --rows: 5;
 }
 .tm-meta .boss-team-section { display: contents; --role: var(--meta); --shade: #302716; }
-.tm-meta [data-boss-meta-team="alternate"] { --role: var(--alternate); --shade: #152931; }
+.tm-meta [data-boss-meta-team="alternate"] { --role: var(--alternate); --shade: #2b2c32; }
 .tm-meta .team-summary {
   grid-row: 1 / span var(--rows);
   display: grid;
@@ -459,3 +461,13 @@
   .tm-meta .example-tools > * { min-width:0; max-width:100%; }
   .tm-meta .example-tools select { width:100%; box-sizing:border-box; }
 }
+
+.tm-meta .results-intro .boss-situational { color:var(--rt-viable); }
+.tm-meta .team-choice .team-choice-label {
+  color:#090909;
+  background:var(--rt-meta-fill);
+  padding:.3em .55em;
+  border-radius:3px;
+  letter-spacing:.04em;
+}
+.tm-meta [data-boss-meta-team="alternate"] .team-choice-label { background:var(--rt-alt-fill); }

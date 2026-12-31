@@ -1,7 +1,8 @@
 ---
+import BossPortrait from './BossPortrait.astro';
 import scoring from '../../data/BossMeta_Scoring.json';
 import { getReplayIconPath } from '../../lib/replayLibrary';
-import { bossLabel, bossSlug, mapNumber } from '../../lib/raidTeams';
+import { raidRoleNames, bossLabel, bossSlug, mapNumber } from '../../lib/raidTeams';
 import { days, through, raidRows, damage, hero, machine } from '../../lib/raidGuideData';
 import Arrow from '../art/Arrow.astro';
 const examples = Object.entries(scoring.picks).flatMap(([boss,row]) => {
@@ -11,7 +12,7 @@ const examples = Object.entries(scoring.picks).flatMap(([boss,row]) => {
   const sameTier = a.stages.length === 1 && b.stages.length === 1 && a.stages[0].tier === b.stages[0].tier;
   const full = '/guild-raid/boss-meta/#' + bossSlug(boss);
   const swaps = raidRows.filter(r => r.boss === boss && r.comparison);
-// Use the exported stage results, including the baseline tiers where neither
+  // Use the exported stage results, including the baseline tiers where neither
   // of these two exact lineups has a run. The ranking still belongs to the export.
   const stages = scoring.baselines.filter(row => row.boss === boss && row.window_days === days);
   const weights = scoring.policy.stage_importance;
@@ -65,7 +66,7 @@ const start = examples.find(e => e.boss === 'Magnus') ?? examples[0];
           <article class="gs-story" data-encounter={boss} data-alt-rank={alt.rank} hidden={example !== start}>
             <div class="gs-bars">
               {both.map((pick,index) => {
-                const name = index === 0 ? 'META' : 'Alternate';
+                const name = index === 0 ? raidRoleNames.META : raidRoleNames.ALTERNATE;
                 const value = pick.score.toFixed(2);
                 const mean = damage(Math.round(pick.average_damage));
                 return (
@@ -90,7 +91,7 @@ const start = examples.find(e => e.boss === 'Magnus') ?? examples[0];
               })}
             </div>
             <div class="gs-reading">
-              <h3><img src={getReplayIconPath('bosses',boss)} width="52" height="52" alt="" loading="lazy" />{bossLabel(boss)}</h3>
+              <h3><BossPortrait boss={boss} />{bossLabel(boss)}</h3>
               {difference > 0 ?
                 <p><strong>{alt.archetype} averages {damage(difference)} more damage.</strong>{' '}{meta.archetype} wins by {(meta.score-alt.score).toFixed(2)} points.
                 {sameTier && meta.stages[0].tier_support > alt.stages[0].tier_support ?
@@ -98,8 +99,8 @@ const start = examples.find(e => e.boss === 'Magnus') ?? examples[0];
                   ' The score also counts relative damage, tier coverage, repeat runs and recency.'}</p>
                 : <p><strong>{meta.archetype} leads on score{difference < 0 && ' and average damage'}.</strong>{' '}{lead}</p>}
               {alt.rank > 2 ?
-                <p>{alt.archetype} ranks <b>#{alt.rank}</b>. The first {alt.rank - 1} lineups all use {meta.archetype}. Alternate goes to the best different team type.</p>
-                : <p>{alt.archetype} takes Alternate as the strongest different team type.</p>}
+                <p>{alt.archetype} ranks <b>#{alt.rank}</b>. The first {alt.rank - 1} lineups all use {meta.archetype}. Secondary goes to the best different team type.</p>
+                : <p>{alt.archetype} takes Secondary as the strongest different team type.</p>}
               <a href={full}>Compare these replays <Arrow /></a>
             </div>
 {points.length > 0 && (
@@ -109,7 +110,7 @@ const start = examples.find(e => e.boss === 'Magnus') ?? examples[0];
                   <thead>
                     <tr>
                       <th scope="col">Tier</th>
-                      {both.map((pick,i) => <th scope="col" class={i ? 'gs-alt' : 'gs-gold'}><span>{pick.archetype}</span><span aria-hidden="true" class="gs-short-role">{i ? 'Alt' : 'META'}</span></th>)}
+                      {both.map((pick,i) => <th scope="col" class={i ? 'gs-alt' : 'gs-gold'}><span>{pick.archetype}</span><span aria-hidden="true" class="gs-short-role">{i ? raidRoleNames.ALTERNATE : raidRoleNames.META}</span></th>)}
                     </tr>
                   </thead>
                   <tbody>
@@ -134,7 +135,7 @@ const start = examples.find(e => e.boss === 'Magnus') ?? examples[0];
               </details>
             )}
             <div class="gs-map-picks">
-              <span>Viable on this boss</span>
+              <span>Situational on this boss</span>
               {swaps.length ? swaps.map(r => (
                 <a href={'?fight=' + r.anchor + '#viable-rule'} data-test-fight={r.anchor}>{r.team} · {r.comparison!.tier} · map {mapNumber(r.comparison!.map)} <Arrow /></a>
               )) : <span>No extra lineup meets the map rule in this window.</span>}

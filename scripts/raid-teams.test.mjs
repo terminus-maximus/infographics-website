@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { raidMetaGraphic, raidMetaHref } from '../src/data/raidMetaGraphics.ts';
-import { buildGuides, compareFight, describeFlexLead, rankFlex, teamCores, teamNames, teamHref, viableRule } from '../src/lib/raidTeams.ts';
+import { buildGuides, compareFight, describeFlexLead, rankFlex, teamCores, teamNames, teamHref, viableRule, raidRoleNames } from '../src/lib/raidTeams.ts';
 import { coverage, initialPair, rankPairs } from '../src/components/raid-teams/coverage.ts';
 import { matchRoster } from '../src/lib/raidRoster.ts';
 import { createReplayLibraryData } from '../src/lib/replayLibrary.ts';
@@ -12,7 +12,7 @@ function fixture() {
   const replays = [];
   const audit = { policy: { evidence_window_days: 90, eligible_stages: ['L4','L5','M1','M2','M3'] }, primary_replays: 0, teams: [], picks: { Avatar: {} } };
   function lineup(archetype, flex, damages, mow = 'Biovore', map = 'Avatar_05', days = 90, tier = 'L5') {
-    const heroes = [...teamCores[archetype], ...flex];
+    const heroes = [...teamCores[archetype].slice(0,5-flex.length), ...flex];
     const identity = [...heroes].sort().join('|') + '||MOW:' + mow.toLowerCase();
     const replay_ids = damages.map((damage,i) => {
       const id = 'youtube:' + replays.length;
@@ -31,8 +31,13 @@ function fixture() {
   return { audit, replays, lineup, swap, view, viable };
 }
 test('the four confirmed cores include a two-member AdMech core',()=>{
-  assert.deepEqual(teamCores, { Laviscus:['Lav','Kari','Traj'], Battlesuits:['Farsight','Revas','Lhykis'], Neuro:['Neuro','Abrax','Ahri'], AdMech:['Rho','Tan'] });
+  assert.deepEqual(teamCores, { Laviscus:['Lav','Kari','Traj'], Battlesuits:['Revas','Farsight','Lhykis'], Neuro:['Neuro','Abrax','Ahri','Archi','Abaddon'], AdMech:['Rho','Tan'] });
   assert.deepEqual(viableRule, { percent:80, runs:3, credits:2 });
+});
+test('public raid labels preserve stored role keys and Neuro has no flex ranking',()=>{
+  assert.deepEqual(raidRoleNames,{META:'Meta',ALTERNATE:'Secondary',VIABLE:'Situational'});
+  const variants=[{team:'Neuro',role:'ALTERNATE',boss:'Cawl',flex:['other'],historical:false}];
+  assert.deepEqual(rankFlex('Neuro',variants,[]),[]);
 });
 test('an exact 80 percent qualifies and subthreshold damage never rounds up',()=>{
   const f=fixture(); f.swap([1,80,2500]); assert.equal(f.viable()[0].comparison.percent,80);
@@ -203,7 +208,7 @@ test('flex counts deduplicate the same boss across maps and roles and skip core 
   assert.deepEqual(ranked[0],{token:'Boss',total:2,byRole:{META:['Avatar','Dorn'],VIABLE:['Avatar'],ALTERNATE:[]}});
   assert.deepEqual(rows,old);
 });
-test('distinct bosses, then META, then Alternate, then editorial tie order', () => {
+test('distinct bosses, then META, then Secondary, then editorial tie order', () => {
   const row=(boss,role,...flex)=>({team:'Laviscus',boss,role,flex,historical:false});
   const rows=[row('Avatar','META','Boss','Aesoth'),row('Dorn','META','Boss','Vit'),
     row('Ghaz','ALTERNATE','Aesoth','Vit'),row('Avatar','VIABLE','Boss','Kharn'),
@@ -214,7 +219,7 @@ test('distinct bosses, then META, then Alternate, then editorial tie order', () 
   assert.deepEqual(rankFlex('Laviscus',[...rows].reverse(),priority),ranked);
   assert.deepEqual(rankFlex('Neuro',rows,priority),[]);
 });
-test('a hero whose only lineup is Viable gets the exact boss once', () => {
+test('a hero whose only lineup is Situational gets the exact boss once', () => {
   const f=fixture();
   f.swap();
   const rank=rankFlex('Laviscus',f.view(),[]);
@@ -228,7 +233,7 @@ test('when two upgrades add equal coverage the roster follows the published buil
   assert.deepEqual(matchRoster(r,new Set(),'', ['Dante','Atla']).plans[0].add, ['Atla']);
 });
 
-test('the explanation updates when a new Alternate breaks an AdMech tie', () => {
+test('the explanation updates when a new Secondary breaks an AdMech tie', () => {
   const row=(boss,flex)=>({team:'AdMech',role:'ALTERNATE',historical:false,boss,flex});
   const rows=[row('Dorn',['Anu','Traj','Vit']),row('Riptide',['Anu','Traj','Ammuk'])];
   const label=k=>({Anu:'Anuphet',Traj:'Trajann',Vit:'Vitruvius',Ammuk:'Âmmuk'})[k];
@@ -249,7 +254,7 @@ test('equal boss totals with different roles name the actual reason for the firs
     'Boss and Aesoth both cover 2 bosses. Boss leads 2 to 1 on META picks.');
 });
 
-test('one boss earns one color, with META ahead of Alternate and map-only swaps excluded', () => {
+test('one boss earns one color, with META ahead of Secondary and map-only swaps excluded', () => {
   const rows = [
     {boss:'A',meta:'One',alternate:'Two'},
     {boss:'B',meta:'Two',alternate:'One'},
@@ -259,26 +264,26 @@ test('one boss earns one color, with META ahead of Alternate and map-only swaps 
   ];
   const pair = coverage(rows,'One','Two');
   assert.deepEqual(pair.gold,['A','B']);
-  assert.deepEqual(pair.blue,['C']);
+  assert.deepEqual(pair.secondary,['C']);
   assert.deepEqual(pair.gaps,['D','E']);
   assert.deepEqual(pair.upgrades,['B']);
   assert.deepEqual(pair.newGold,['B']);
   assert.deepEqual(pair.added,['C']);
   const reverse = coverage(rows,'Two','One');
-  for (const key of ['gold','blue','gaps']) assert.deepEqual(pair[key],reverse[key]);
+  for (const key of ['gold','secondary','gaps']) assert.deepEqual(pair[key],reverse[key]);
   assert.deepEqual(reverse.newGold,['A']);
   assert.deepEqual(reverse.added,[]);
   assert.deepEqual(coverage(rows,'Two','Two').newGold,[]);
   assert.deepEqual(coverage(rows,'Two').gold,['B']);
 });
 
-test('pair ranking sorts on gold, then Alternate coverage, then guide order', () => {
+test('pair ranking sorts on gold, then Secondary coverage, then guide order', () => {
   const fights = [{boss:'A',meta:'A',alternate:'C'},{boss:'B',meta:'B',alternate:'D'},{boss:'C',meta:'B',alternate:'A'}];
   const pairs = rankPairs(fights,['D','A','B','C']);
   assert.deepEqual(pairs.map(p=>p.first+p.second),['AB','BC','DB','DA','AC','DC']);
   assert.equal(pairs[0].gold.length,3);
-  assert.equal(pairs[1].blue.length,1);
-  assert.equal(pairs[2].blue.length,0);
+  assert.equal(pairs[1].secondary.length,1);
+  assert.equal(pairs[2].secondary.length,0);
   assert.deepEqual(rankPairs(fights,['A']),[]);
   assert.equal(coverage([],'A').total,0);
 });
@@ -295,14 +300,14 @@ test('the latest comparison covers the distinct recent boss picks for every pair
   const { first, second } = initialPair(pairs,teams);
   const lead = coverage(rows,first,second);
   assert(pairs.every(p => p.gold.length < lead.gold.length ||
-    (p.gold.length === lead.gold.length && p.blue.length <= lead.blue.length)));
+    (p.gold.length === lead.gold.length && p.secondary.length <= lead.secondary.length)));
   for (const pair of pairs) {
     const selected = [pair.first,pair.second];
     const match = p => selected.includes(recent(p));
     const gold = rows.filter(r=>match(picks[r.boss].META)).map(r=>r.boss);
     const alternate = rows.filter(r=>!gold.includes(r.boss) && match(picks[r.boss].ALTERNATE)).map(r=>r.boss);
     assert.deepEqual(pair.gold,gold);
-    assert.deepEqual(pair.blue,alternate);
+    assert.deepEqual(pair.secondary,alternate);
     assert.equal(new Set([...gold,...alternate,...pair.gaps]).size, rows.length);
     assert.equal(pair.total,rows.length);
   }
@@ -321,8 +326,8 @@ test('the default follows the most META wins even when a different team has the 
   assert.deepEqual(open(original),{first:'Blue',second:'West'});
   const changed = original.map(row => row.meta === 'Blue'
     ? {...row,meta:'East',alternate:'Blue'} : row);
-  // Blue now has an Alternate for all five bosses but no META picks.
-  assert.equal(coverage(changed,'Blue').blue.length,5);
+  // Blue now has a Secondary for all five bosses but no META picks.
+  assert.equal(coverage(changed,'Blue').secondary.length,5);
   assert.deepEqual(open(changed),{first:'West',second:'East'});
   assert.deepEqual(open(changed.slice(2)),{first:'West',second:'Extra'});
   assert.deepEqual(open(original),{first:'Blue',second:'West'});
@@ -338,7 +343,7 @@ test('shared teams, solo, stale parameters, and gold ties resolve consistently',
   ];
   const pairs = rankPairs(fights,teams);
   const resolve = (team,partner) => initialPair(pairs,teams,team,partner);
-  // B and C have more Alternate coverage than B and D at the same gold count.
+  // B and C have more Secondary coverage than B and D at the same gold count.
   assert.deepEqual(resolve(),{first:'B',second:'C'});
   assert.deepEqual(resolve('retired','unknown'),resolve());
   assert.deepEqual(resolve('D'),{first:'D',second:'B'});
@@ -348,4 +353,22 @@ test('shared teams, solo, stale parameters, and gold ties resolve consistently',
   assert.deepEqual(resolve('A','none'),{first:'A',second:''});
   assert.deepEqual(initialPair([],['A']),{first:'A',second:''});
   assert.deepEqual(initialPair([],[]),{first:'',second:''});
+});
+
+test('a map swap can explain a gap but cannot raise a pair’s ranking', () => {
+  const fights = [
+    {boss:'Magnus',meta:'A',alternate:'B',situational:['B','C','C']},
+    {boss:'Dorn',meta:'A',alternate:'D',situational:['C']},
+    {boss:'Riptide',meta:'C',alternate:'B',situational:['C']},
+    {boss:'Lion',meta:'B',alternate:'D'}
+  ];
+  const solo = coverage(fights,'C');
+  assert.deepEqual(solo.gold,['Riptide']);
+  assert.deepEqual(solo.situational,['Magnus','Dorn']);
+  assert.deepEqual(solo.gaps,['Lion']);
+  const pair = coverage(fights,'B','C');
+  assert.deepEqual(pair.secondary,['Magnus']);
+  assert.deepEqual(pair.situational,['Dorn']);
+  const order = rows => rankPairs(rows,['A','B','C','D']).map(p=>[p.first,p.second]);
+  assert.deepEqual(order(fights),order(fights.map(({situational,...fight})=>fight)));
 });

@@ -20,7 +20,7 @@ const start = cases.find(c => c.row.boss === 'Dorn' && c.row.team === 'AdMech') 
       <span class="gs-select"><span aria-hidden="true" data-selected-score-fight></span><select id="score-fight">{cases.map(c => <option value={c.row.anchor} selected={start === c}>{c.label}</option>)}</select></span>
     </label>}
   </div>
-  <p class="gs-intro">A <b>Viable</b> lineup must reach {viableRule.percent}% of the higher of two medians on the same boss, tier and map. Each lineup needs at least {viableRule.runs} runs and {viableRule.credits} credited names in {days} days.</p>
+  <p class="gs-intro">A <b>Situational</b> lineup must reach {viableRule.percent}% of the higher of two medians on the same boss, tier and map. Each lineup needs at least {viableRule.runs} runs and {viableRule.credits} credited names in {days} days.</p>
   {start ? <div class="gs-lab">
     <div class="gs-simulator" data-sc-js hidden>
       <p class="gs-kicker" data-mode>Recorded result</p>
@@ -64,7 +64,7 @@ const start = cases.find(c => c.row.boss === 'Dorn' && c.row.team === 'AdMech') 
             <noscript><p>The swap clears the cutoff with {(candidate.median * 100 / reference).toFixed(1)}% of the benchmark.</p></noscript>
             <details>
               <summary>See both lineups</summary>
-              <p><b>Viable</b> · {lineupName(row.heroes,row.machine)}</p>
+              <p><b>Situational</b> · {lineupName(row.heroes,row.machine)}</p>
               <p><strong>META</strong> · {lineupName(row.benchmark!.heroes,row.benchmark!.mow)}</p>
             </details>
             <a href={row.href}>Compare the replays <Arrow /></a>
@@ -76,6 +76,7 @@ const start = cases.find(c => c.row.boss === 'Dorn' && c.row.team === 'AdMech') 
   <p class="gs-note">The field includes every qualifying lineup on that fight, even one seen only once. The gold number sets the benchmark. Each recording counts once in its group. Check source differences in the team guide.</p>
 </section>
 <script>
+  import { raidRoleNames } from '../../lib/raidTeams';
   const section = document.querySelector<HTMLElement>('.gs-test');
   const choose = document.querySelector<HTMLSelectElement>('#score-fight');
   if (section && choose) {
@@ -92,7 +93,7 @@ const start = cases.find(c => c.row.boss === 'Dorn' && c.row.team === 'AdMech') 
       const value = input.valueAsNumber;
       const rate = 100 * value / reference;
       const pass = !short.checked && value >= target;
-      const status = short.checked ? 'Too few runs' : pass ? 'Viable' : 'Below cutoff';
+      const status = short.checked ? 'Too few runs' : pass ? raidRoleNames.VIABLE : 'Below cutoff';
       const pct = (rate < cutoff && rate > cutoff - .05 ? '<' + cutoff : rate.toFixed(1)) + '%';
       q('[data-mode]').textContent = value === actual && !short.checked ? 'Recorded result' : 'What if?';
       q('[data-result]').textContent = format(value);

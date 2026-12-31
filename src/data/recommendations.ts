@@ -64,7 +64,7 @@ export const getRelatedGuides = (pathname: string): Graphic[] => {
 
 export const getMoreToExploreCandidates = (
   pathname: string,
-  relatedGuides: Graphic[],
+  relatedGuides: readonly Pick<Graphic, 'href'>[],
 ): Graphic[] => {
   const excludedRoutes = new Set([
     normalizeRecommendationPath(pathname),

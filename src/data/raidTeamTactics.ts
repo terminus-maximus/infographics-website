@@ -34,10 +34,10 @@ export const tactics: Record<TeamName, Plan> = {
     ],
   },
   Battlesuits: {
-    priority: ['Actus', 'Darkstrider', 'Aethana', 'Anu'],
-    reason: 'Build Actus first for the extra attack he gives Re’vas, then Darkstrider to mark the boss.',
+    priority: ['Darkstrider', 'Actus', 'Anu', 'Aethana'],
+    reason: 'Build Darkstrider to mark the boss and Actus to give Re’vas another attack.',
     upgrade: 'Bring Biovore for Szarekh. For Rogal Dorn, swap Darkstrider for Aethana and take Plagueburst Crawler. On Magnus, pair Darkstrider with Anuphet and bring Reanimator.',
-    starter: ['Actus', 'Darkstrider', 'm:PBC'],
+    starter: ['Darkstrider', 'Actus', 'm:PBC'],
     focus: 'Make the second attack count',
     angle: 'Keep Re’vas in position for a second attack. Check your machines first.',
     search: 'Battlesuit Suits Farsight Revas Re’vas Lhykhis Actus Anuphet Aethana Darkstrider Tau T’au',
@@ -60,12 +60,12 @@ export const tactics: Record<TeamName, Plan> = {
     ],
   },
   Neuro: {
-    priority: ['Archi', 'Abaddon'],
-    reason: 'Build Archimatos first for his psychic attacks and summons, then Abaddon to help the team survive.',
-    upgrade: 'Build Z’Kar alongside these five. The same lineup is the Alternate for Avatar, Cawl, the Lion and Riptide.',
-    starter: ['Archi', 'Abaddon', 'm:Zkar'],
-    focus: 'Give your summons room to work',
-    angle: 'Stack Neuroparasite. One complete lineup can cover several bosses.',
+    priority: [],
+    reason: 'Use all five heroes together with Z’Kar.',
+    upgrade: 'Level Neuroparasite first.',
+    starter: ['m:Zkar'],
+    focus: 'Stack Neuroparasite before the next shot',
+    angle: 'Bring Z’Kar with the same five heroes for every recommended fight.',
     search: 'Neurothrope Ahriman Abraxas Archimatos Abaddon Zkar psykers neuroparasite',
     lessons: [
       {
@@ -101,7 +101,7 @@ export const tactics: Record<TeamName, Plan> = {
       },
       {
         title: 'Change one partner at a time',
-        text: 'Bring Anuphet, Âmmuk and Trajann with Reanimator for Riptide. Swap Âmmuk for Vitruvius on Rogal Dorn L4, map 06. That lineup qualifies as Viable on this map.',
+        text: 'Bring Anuphet, Âmmuk and Trajann with Reanimator for Riptide. Swap Âmmuk for Vitruvius on Rogal Dorn L4, map 06. That lineup qualifies as Situational on this map.',
         video: 'pWz67KNChKs&t=630s', link: 'Sorcerous explains the Anuphet setup',
       },
       {
