@@ -11,7 +11,7 @@ import '../../styles/grotmas-cover.css';
 const grotmas = newsArticles[0] === spoilsOfGrotmas;
 ---
 
-<Layout title="News | Terminus Maximus" description="Browse Tacticus game updates and past event guides, including team recommendations, rewards and shop priorities." image={newsArticles[0].webImage} url="/news/">
+<Layout title="News | Terminus Maximus" description="Browse Tacticus game updates and past event guides, including team recommendations, rewards and shop priorities." url="/news/">
   <Header />
   <main class:list={['tm-guide', 'tm-press', { 'grotmas-cover': grotmas }]}>
     <GuideOpening title="News" kicker="Updates and event guides" prefix="Tacticus" variant="feature"
