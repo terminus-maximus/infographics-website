@@ -1,270 +1,351 @@
 ---
 import GuideOpening from '../../components/art/GuideOpening.astro';
-import { thumbnailUrl } from '../../lib/imageMetadata';
-import EventGuideGrid from "../../components/campaign-events/EventGuideGrid.astro";
-import Layout from "../../layouts/Layout.astro";
-import Header from "../../components/Header.astro";
-import Footer from "../../components/Footer.astro";
-import RecommendationSections from "../../components/RecommendationSections.astro";
-import { discoveryGraphics } from "../../data/graphics";
+import EventGuideGrid from '../../components/campaign-events/EventGuideGrid.astro';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Arrow from '../../components/art/Arrow.astro';
+import Viewer from '../../components/art/Viewer.astro';
+import InfographicUpdated from '../../components/InfographicUpdated.astro';
+import RecommendationSections from '../../components/RecommendationSections.astro';
+import { discoveryGraphics } from '../../data/graphics';
+import reszan from '../../data/hre/reszan.json';
+import { incursionGuides } from '../../data/incursion';
+import { lreEvents } from '../../data/lreSchedule';
+import { campaignEvents } from '../../lib/campaign-events';
+import { displaySources } from '../../lib/displayPreviews';
+import { heroArt } from '../../lib/heroArt';
+import { imageDimensions } from '../../lib/imageMetadata';
+import { machines, machineHref } from '../../lib/machines.mjs';
+import '../../styles/event-directory.css';
 
-const eventGuides = discoveryGraphics.filter((graphic) => graphic.category === "event");
+// Only machines with a published unlock guide belong in this list.
+const unlocks = machines.flatMap(machine => {
+  const guide = incursionGuides.find(entry => entry.slug === machine.slug);
+  if (!guide?.infographic || guide.draft) return [];
+  return [{ guide, href: machineHref(machine), portrait: `/images/machines/round_portraits/${machine.unit_id}.webp` }];
+});
 
-const basics = [
+const featured = lreEvents[0];
+const start = new Date(featured.start).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const edition = featured.run === 3 ? 'Final' : `Run ${featured.run}`;
+const missions = reszan.chains.flatMap(chain => chain.missions).length;
+
+// Each illustration opens the mode. The second link goes straight to one lookup.
+const modes = [
   {
-    title: "Game Event Basics",
-    description:
-      "Recurring events are limited-time modes that reward preparation, daily participation, and careful resource planning. They do not all work the same way, but each one asks the same basic question: which rewards matter most to your account right now, and how much roster investment is worth spending to reach them?",
+    key: 'campaign', label: 'Campaign Events', href: '/campaign-event/',
+    figure: heroArt('worldExecutions').figure, detail: `${campaignEvents.length} paths`,
+    action: 'Required heroes', target: '#ce-events',
+    sheet: '/campaign-event', title: 'Campaign Event Overview', heading: 'Campaign paths',
+    tip: 'You can borrow heroes on Normal. Check which trio you own for Extremis before you commit to one path for 14 days.',
+    more: 'How paths work', link: '/campaign-event/#basics',
   },
   {
-    title: "Campaign Event",
-    description:
-      "Campaign Events are 14-day recurring events built around a locked path choice and three required characters. Use this guide to understand event timing, path selection, Normal borrowing, Extremis restrictions, and how much roster investment each path may require.",
+    key: 'hero', label: 'Hero Releases', href: '/hre/',
+    figure: heroArt('astarLibrarian').figure, detail: `${missions} free missions`,
+    action: 'Reszan missions', target: '/hre/reszan/',
+    sheet: '/hre/reszan/', title: 'Reszan HRE Missions', heading: 'Reszan missions',
+    tip: 'Work on the three free mission chains together. Earn Oaths from Battle Pass dailies and battle milestones, then claim both weekly chests.',
+    more: 'Battle Pass dailies', link: '/hre/reszan/#dailies',
   },
   {
-    title: "Hero Release Events",
-    description:
-      "Starting with Reszan, follow three free chains at once. Earn Oaths from missions, Battle Pass dailies and battle milestones. Open crates and collect both weekly leaderboard chests for event shards.",
+    key: 'legendary', label: 'Legendary Releases', href: '/lre/',
+    figure: heroArt(featured.heroGuideId).figure,
+    detail: featured.forecast ? `Expected ${start}` : `${start} · ${edition}`,
+    action: `${featured.character} guide`, target: featured.href + '/',
+    sheet: featured.href, heading: `${featured.character} teams`,
+    title: featured.slug === 'farsight' ? 'Farsight Legendary Release Event 3 of 3' : `${featured.character} Legendary Release Event`,
+    tip: 'Clear new battles for points on Alpha, Beta and Gamma. Then look for a team that can earn several bonuses with one token.',
+    more: 'Compare bonuses', link: featured.href + '/#combinations-heading',
   },
   {
-    title: "Incursion / MoW",
-    description:
-      "Incursion events are the main path for unlocking and improving Machines of War. Use this guide to compare Machine of War choices, understand the locked-selection system, plan progression through rarity tiers, and set expectations for rewards across multiple event cycles.",
+    key: 'incursion', label: 'Incursion', href: '/incursion-mow/',
+    figure: 'machines/biovore', detail: `${unlocks.length} unlock guides`,
+    action: 'Unlock teams', target: '#incursion-guides',
+    sheet: '/incursion-mow', title: 'Incursion & Machine of War', heading: 'Machines of War',
+    tip: 'Pick one machine per event. Higher tiers give more shards, so choose a machine you can unlock with a strong team. You can keep building across events.',
+    more: 'Compare machine ratings', link: '/incursion-mow/#machines',
   },
 ];
+const guides = await Promise.all(modes.map(async mode => {
+  const graphic = discoveryGraphics.find(entry => entry.href === mode.sheet)!;
+  const art = `/design/${mode.figure}.webp`;
+  return {
+    ...mode, art, sources: await displaySources('event', art),
+    graphic, size: await imageDimensions(graphic.thumbnail),
+  };
+}));
 ---
 
 <Layout
   title="Events | Terminus Maximus Infographics"
-  description="Guides for recurring game modes"
+  description="Find Tacticus Campaign Event teams, Hero Release missions, Legendary Event guides and the alliances you need to unlock Machines of War in Incursion."
   image="/images/web/campaign-event.webp"
 >
   <Header />
+  <main class="tm-guide event-directory">
+    <GuideOpening title="Events" hero="worldKharn" scene="fire" prefix="Tacticus"
+      kicker={{ label: `${guides.length} infographics ↓`, href: '#event-basics' }}
+      framing="--art-x:43%;--art-y:42%;--art-h:164%;--art-phone:145%;--art-top:43%;--art-mobile-left:79%"
+      summary="Find the right team for your next unlock." />
+    <Viewer />
 
-  <main class="tm-guide">
-    <GuideOpening title="Events" variant="feature" hero="worldKharn" scene="fire"
-      prefix="Tacticus" kicker="Event guides" cta="Game events" target="#game-events">
-      <p>Choose your next unlock. Check mission goals, required heroes and teams.</p>
-      <a slot="buttons" class="tm-button" href="#ce-events">Campaigns</a>
-    </GuideOpening>
-    <div class="tm-wrap tm-manual ">
-
-    <section>
-      <nav class="tm-shortcuts" aria-label="More events"><a href="/lre/">Legendary releases</a><a href="/hre/reszan/">Reszan missions</a><a href="/hre/">Hero releases</a><a href="/incursion-mow/">Incursion</a></nav>
-      <h2 id="ce-events">Campaign Events</h2>
-      <EventGuideGrid />
-    </section>
-
-    <section>
-      <h2 id="game-events">Game Event Guides</h2>
-
-      <div class="card-grid">
-        {eventGuides.map((guide) => (
-          <a class="card" href={guide.href}>
-            <div class="card-image-wrap">
-              <img
-                src={thumbnailUrl(guide.thumbnail)}
-                alt={`${guide.title} preview`}
-                class="card-image"
-                loading="lazy"
-              />
-            </div>
-
-            <div class="card-title-row">
-              <h3>{guide.title}</h3>
-            </div>
-            <p>{guide.description}</p>
-          </a>
-        ))}
-      </div>
-    </section>
-
-    <section class="content-section">
-      <h2>Event Basics</h2>
-
-      <div class="markdown-content">
-        {basics.map((item) => (
-          <div class="basic-copy">
-            <h3>{item.title}</h3>
-            <p>{item.description}</p>
+    <div class="tm-wrap tm-manual">
+      <nav class="modes" id="game-events" aria-label="Event guides and shortcuts">
+        {guides.map(mode => (
+          <div class:list={['mode', mode.key]}>
+            <a class="overview" href={mode.href}>
+              <img src={mode.art} {...mode.sources} alt="" />
+              <strong>{mode.label}<span aria-hidden="true" class="chevron"> ›</span></strong>
+              <span>{mode.detail}</span>
+            </a>
+            <a class="shortcut" href={mode.target}>
+              {mode.action}<Arrow />
+            </a>
           </div>
         ))}
-      </div>
-    </section>
+      </nav>
 
-    <RecommendationSections />
+      <div class="directories">
+        <section id="ce-events" aria-labelledby="paths-heading">
+          <header>
+            <h2 id="paths-heading">Campaign Events</h2>
+            <a href="/campaign-event/#guides">Compare<span class="path-label"> paths</span> <Arrow /></a>
+          </header>
+          <p>Finish Normal and own all three required heroes to enter Extremis.</p>
+          <div class="extremis">
+            <EventGuideGrid roster><Arrow slot="arrow" /></EventGuideGrid>
+          </div>
+        </section>
+
+        <section id="incursion-guides" aria-labelledby="machines-heading">
+          <header>
+            <h2 id="machines-heading">Incursion</h2>
+            <a href="/incursion-mow/#machines">All {machines.length} machines <Arrow /></a>
+          </header>
+          <p>Choose one Machine of War per event.</p>
+          <div class="rows machines">
+            {unlocks.map(({ guide, href, portrait }) => (
+              <a class="machine" href={href}>
+                <img src={portrait} alt="" width="54" height="54" loading="lazy" />
+                <div>
+                  <h3>{guide.machine}</h3>
+                  <span class="deploy" data-alliance={guide.alliance}>Deploy {guide.alliance}</span>
+                  {guide.slug === 'boudicari' && <span class="caveat">Untested teams</span>}
+                </div>
+                <Arrow />
+              </a>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <section class="basics" id="event-basics" aria-labelledby="basics-heading">
+        <header>
+          <h2 id="basics-heading">Infographics &amp; basics</h2>
+          <a href="#game-events">All events ↑</a>
+        </header>
+        <div class="sheets">
+          {guides.map(({ graphic, title, heading, size, tip, link, more, key }) => (
+            <article class={key}>
+              <h3>{heading}</h3>
+              <figure>
+                <a href={graphic.image} target="_blank" rel="noopener noreferrer" data-tm-view
+                  data-ga4-infographic-open data-ga4-infographic-title={title} data-ga4-link-source="image">
+                  <img src={graphic.thumbnail} width={size.width} height={size.height} alt={`Zoom in on ${title}`} loading="lazy" />
+                </a>
+                <figcaption>
+                  <a href={graphic.image} target="_blank" rel="noopener noreferrer"
+                    data-ga4-infographic-open data-ga4-infographic-title={title} data-ga4-link-source={key === 'campaign' ? 'full-size-link' : 'caption'}>
+                    Full-size infographic <span class="sr-only">for {heading}</span> ↗
+                  </a>
+                  <InfographicUpdated imageSrc={graphic.image} />
+                  {key === 'campaign' && <span>The eighth path in the artwork is speculative.</span>}
+                </figcaption>
+              </figure>
+              {key === 'legendary' && featured.artworkRun !== featured.run && <p>This artwork shows event {featured.artworkRun} of 3.</p>}
+              <p>{tip}</p>
+              <a href={link}>{more} <Arrow /></a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <RecommendationSections />
     </div>
   </main>
-
   <Footer />
 </Layout>
 
 <style>
-  :global(body) {
-    background-color: #121212;
-    color: #f5f5f5;
-    font-family: 'Lexend', sans-serif;
-    margin: 0;
-    overflow-x: hidden;
+  .event-directory :global(.tm-cover .tm-stage) {
+    padding-block: clamp(1.25rem, 2.3vw, 2rem) clamp(1.5rem, 2.7vw, 2.25rem);
+    min-height: 0;
+  }
+  .event-directory :global(.tm-cover.tm-framed .tm-person) { top: 44%; }
+  .event-directory :global(.tm-copy .tm-buttons:not(:has(a))) { display: none; }
+  .event-directory :global(.tm-label a[href="#event-basics"]) {
+    display: inline-flex; align-items: center; min-height: 44px; margin-block: -14px;
+    text-decoration: underline; text-underline-offset: .25em;
+  }
+  .event-directory .tm-manual {
+    container: directory / inline-size;
+    margin-top: clamp(1rem, 1.8vw, 1.6rem);
   }
 
-  main {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2rem;
+  .tm-manual * { box-sizing: border-box; }
+  h2, h3, p, figure { margin: 0; }
+  h2, h3 { line-height: 1.18; text-wrap: balance; letter-spacing: -.035em; }
+  h2 { font-size: clamp(1.45rem, 2.25vw, 1.95rem); }
+  h3 { font-size: 1.12rem; }
+  p { color: var(--tm-copy); font-size: .9rem; line-height: 1.5; }
+  a {
+    display: flex; align-items: center; gap: .45rem; min-height: 44px;
+    text-decoration: none; color: var(--tm-gold); font-size: .9rem; font-weight: 570;
+  }
+  a:focus-visible { outline: 3px solid #ffdf83; outline-offset: 3px; }
+  a:hover { text-decoration: underline; text-underline-offset: .22em; }
+  a :global(svg) { flex: none; width: 18px; height: 18px; }
+  .tm-manual :global(.sr-only) {
+    position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%);
   }
 
-  .hero {
-    text-align: center;
-    margin-bottom: 3rem;
+  /* The illustration and the shortcut are two separate keyboard and touch targets. */
+  .modes, .sheets {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(.6rem, 1.25vw, 1rem);
+  }
+  .campaign { --accent: #ffdb81; --glow: #855029; }
+  .hero { --accent: #a5cdff; --glow: #294f92; }
+  .legendary { --accent: #8de4ea; --glow: #157586; }
+  .incursion { --accent: #d8b4ff; --glow: #69398a; }
+  .mode {
+    display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0;
+    border: 1px solid #464340; border-radius: 12px;
+    background: #181817; --inset: clamp(.8rem, 1.4vw, 1.15rem);
+  }
+  .mode.campaign {
+    border-color: transparent;
+    background: linear-gradient(105deg, #322716, #211e19) padding-box,
+      linear-gradient(117deg, #edb43e, #ffebb0 12%, #d3a647 29%, #61492d 71%, #e6bd58) border-box;
+  }
+  .overview {
+    isolation: isolate; position: relative; min-height: 7.4rem;
+    flex-direction: column; align-items: start; justify-content: center; gap: .5rem;
+    padding: var(--inset); overflow: hidden; border-radius: 11px 11px 0 0;
+    color: var(--tm-fg);
+    background: radial-gradient(ellipse 85% 145% at 88% 43%, var(--glow), transparent 96%);
+  }
+  .overview img {
+    position: absolute; top: 43%; left: 79%; height: 155%; width: auto;
+    transform: translate(calc(-1 * var(--art-x, 50%)), calc(-1 * var(--art-y, 28%)));
+    z-index: -2; pointer-events: none;
+  }
+  .overview::after {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(90deg, #10100f 0%, #10100feb 32%, #10100f96 52%, transparent 79%),
+      linear-gradient(0deg, #131312d9, transparent 44%);
+  }
+  .campaign .overview img { --art-x: 51%; --art-y: 25%; height: 147%; }
+  .hero .overview img { --art-x: 48%; --art-y: 14%; top: 35%; height: 168%; }
+  .legendary .overview img { --art-x: 54%; --art-y: 15%; top: 28%; height: 141%; }
+  .incursion .overview img { --art-x: 53%; --art-y: 43%; top: 53%; height: 118%; }
+  .overview strong {
+    font-size: clamp(1.16rem, 1.6vw, 1.43rem); line-height: 1.12; max-width: 65%;
+    font-weight: 720; letter-spacing: -.035em; text-wrap: balance; text-shadow: 0 1px 6px #000;
+  }
+  .overview > span { color: var(--accent); font-size: .84rem; text-shadow: 0 1px 4px #000; }
+  .shortcut {
+    padding: .55rem var(--inset); justify-content: space-between; color: var(--accent);
+    border-top: 1px solid #ffffff28; border-radius: 0 0 11px 11px; line-height: 1.3;
+  }
+  .mode a:focus-visible { outline-offset: -3px; }
+  .shortcut:hover { background: #ffffff0c; }
+  .shortcut[href^="#"] :global(svg) { transform: rotate(90deg); }
+  .mode:has(a:is(:hover,:focus-visible)) { border-color: var(--accent); }
+  .overview:hover { text-decoration: none; }
+  .overview:hover strong { text-decoration: underline; text-underline-offset: .18em; }
+
+  .directories {
+    display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.6rem); margin-block: clamp(1.2rem, 2.1vw, 2rem) 2.25rem;
+  }
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .6rem; }
+  .path-label { margin-left: -.23rem; }
+  header + p { margin: .25rem 0 .9rem; text-wrap: pretty; }
+  .basics { padding-block: 1.25rem; border-top: 1px solid var(--tm-edge); }
+  .sheets { margin-top: .9rem; }
+  .sheets article { display: flex; flex-direction: column; gap: .8rem; }
+  .sheets h3 { color: var(--accent); }
+  .sheets article > a { margin-top: auto; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 6px; }
+  figure > a:hover { outline: 2px solid var(--tm-gold); border-radius: 6px; }
+  figcaption a { font-size: .87rem; }
+  figcaption > span { display: block; font-size: .78rem; line-height: 1.4; color: var(--tm-muted); }
+  .basics figcaption :global(p.last-updated) {
+    color: var(--tm-muted) !important; font-size: .78rem !important; margin: -.3rem 0 0 !important;
   }
 
-  .hero h1 {
-    font-size: clamp(2rem, 6vw, 3rem);
-    margin-bottom: 1rem;
+  @container directory (width < 64rem) {
+    .directories { grid-template-columns: 1fr; }
+    .sheets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+    .mode { --inset: .8rem; }
+  }
+  @container directory (width < 52rem) {
+    .modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .overview { min-height: 6.25rem; }
+    .modes .shortcut { font-size: .86rem; }
+  }
+  @container directory (width < 39rem) {
+    .sheets { grid-template-columns: 1fr; }
+    .sheets article > a { margin-top: -.45rem; }
+    header a { font-size: .83rem; }
+    h2 { font-size: 1.35rem; }
+    header + p { font-size: .86rem; margin: 0 0 .8rem; }
+  }
+  @container directory (width < 27rem) {
+    .path-label { position: absolute; clip-path: inset(50%); }
+    .modes { gap: .55rem; }
+    .mode { --inset: .65rem; }
+    .overview { min-height: 5.9rem; justify-content: end; gap: .4rem; }
+    .overview strong { font-size: 1.04rem; max-width: 70%; }
+    .overview > span, .modes .shortcut { font-size: .79rem; }
+    .modes .shortcut { gap: .15rem; }
+    .shortcut :global(svg) { width: 16px; }
+    .overview img { left: 80%; }
+  }
+  @container directory (width < 20rem) {
+    .overview strong { font-size: .95rem; max-width: 92%; }
+    .overview { justify-content: end; padding-top: 2.9rem; }
+    .mode .overview img { top: 38%; left: 72%; height: 108%; }
+    .legendary .overview img, .hero .overview img { top: 20%; }
+    .incursion .overview img { top: 42%; height: 94%; }
+    .mode .overview::after { background: linear-gradient(0deg, #10100f 18%, #10100fb5 56%, transparent); }
+    .mode { --inset: .5rem; }
+    header a { font-size: .8rem; }
+  }
+  @container directory (width < 16rem) {
+    .modes { grid-template-columns: 1fr; }
   }
 
-  .hero p {
-    font-size: clamp(1rem, 2vw, 1.2rem);
-    line-height: 1.6;
-    max-width: 760px;
-    margin: 0 auto;
-    color: #cccccc;
-  }
-
-  section {
-    margin-bottom: 4rem;
-  }
-
-  section h2 {
-    color: #d4af37;
-    margin-bottom: 1rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid #333;
-  }
-
-  .content-section {
-    background: #1e1e1e;
-    border: 1px solid #333;
-    border-radius: 12px;
-    padding: 1.5rem;
-  }
-
-  .markdown-content {
-    color: #cccccc;
-    line-height: 1.7;
-  }
-
-  .basic-copy + .basic-copy {
-    margin-top: 1.5rem;
-  }
-
-  .basic-copy h3 {
-    color: #d4af37;
-    margin: 0 0 0.5rem;
-    font-size: 1.1rem;
-    line-height: 1.3;
-  }
-
-  .basic-copy p {
-    margin: 0;
-  }
-
-  .card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 320px));
-    gap: 1.5rem;
-    justify-content: start;
-  }
-
-  .card {
-    background: #1e1e1e;
-    border: 1px solid #333;
-    border-radius: 12px;
-    padding: 1.5rem;
-    text-decoration: none;
-    color: inherit;
-    transition: border-color 0.2s ease, transform 0.2s ease;
-  }
-
-  .content-section .card {
-    background: #121212;
-  }
-
-  .card:hover,
-  .card:focus-visible {
-    border-color: #d4af37;
-    transform: translateY(-3px);
-    outline: none;
-  }
-
-  .card-image-wrap {
-    width: 100%;
-    height: 120px;
-    overflow: hidden;
-    border-radius: 8px;
-    margin-bottom: 1rem;
-    background: #121212;
-    border: 1px solid #333;
-  }
-
-  .card-image {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: top;
-    display: block;
-  }
-
-  .card-title-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .card h3 {
-    margin: 0;
-    color: #d4af37;
-    font-size: 1.1rem;
-    line-height: 1.3;
-  }
-
-  .card p {
-    color: #cccccc;
-    line-height: 1.5;
-    margin-bottom: 0;
-  }
-
-  @media (max-width: 700px) {
-    main {
-      padding: 1.25rem;
+  /* Keep the standard reminder and its accessible name clear of the guide links. */
+  @media (max-width: 2150px) {
+    :global(body:has(.event-directory) .floating-widgets:has([data-referral-reminder]:not([hidden]))) {
+      right: env(safe-area-inset-right);
     }
-
-    .hero {
-      margin-bottom: 2rem;
+    :global(body:has(.event-directory) [data-referral-reminder]) {
+      width: 44px; min-height: 44px; padding: 6px; justify-content: center;
+      border-radius: 12px 0 0 12px; box-sizing: border-box; box-shadow: none;
     }
-
-    section {
-      margin-bottom: 3rem;
+    :global(body:has(.event-directory) [data-referral-reminder] span) {
+      position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden;
     }
-
-    .content-section {
-      padding: 1rem;
-    }
-
-    .card-grid {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-
-    .card {
-      padding: 1rem;
-    }
-
-    .card-image-wrap {
-      height: 110px;
+  }
+  @media (max-width: 1250px) {
+    :global(body:has([data-referral-widget]:not([hidden]))) .event-directory .tm-manual {
+      width: auto; margin-inline: 3vw calc(50px + env(safe-area-inset-right));
     }
   }
 </style>

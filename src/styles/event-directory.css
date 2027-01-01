@@ -1,0 +1,99 @@
+@import './campaign-event-theme.css';
+
+/* The campaign and machine lists share a row height and keyboard treatment. */
+.event-directory .rows {
+  display: grid;
+  gap: .55rem;
+}
+.event-directory .rows a {
+  box-sizing: border-box;
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  padding: .65rem .95rem;
+  gap: .85rem;
+  min-height: 5.65rem;
+  border: 1px solid #393834;
+  border-radius: 9px;
+  color: var(--tm-fg);
+  text-decoration: none;
+  background: linear-gradient(106deg, var(--wash, #222220), var(--tm-surface) 72%);
+}
+.event-directory .rows a:is(:hover, :focus-visible) {
+  border-color: var(--ink, var(--tm-gold));
+  text-decoration: none;
+  background: linear-gradient(106deg, var(--wash, #333028), #262521);
+}
+.event-directory .rows h3 {
+  display: block;
+  color: var(--ink, var(--tm-fg));
+  line-height: 1.2;
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -.03em;
+}
+.event-directory .rows a:hover h3 { text-decoration: underline; text-underline-offset: .2em; }
+.event-directory .rows svg { width: 18px; height: 18px; color: var(--tm-gold); }
+.event-directory .rows .path { grid-template-columns: auto minmax(0, 1fr) minmax(0, 44%) auto; }
+.event-directory .path h3 span { font-size: .83rem; letter-spacing: -.01em; font-weight: 540; }
+.event-directory .crest { object-fit: contain; }
+.event-directory .deploy, .event-directory .caveat {
+  display: block;
+  font-weight: 440;
+  font-size: .84rem;
+  line-height: 1.35;
+  color: var(--tm-copy);
+  margin-top: .24rem;
+  text-wrap: pretty;
+}
+.event-directory .caveat { color: #ffd292; font-size: .8rem; }
+.event-directory [data-alliance="Chaos"] { color: #ffa99a; }
+.event-directory [data-alliance="Xenos"] { color: #bce49c; }
+.event-directory .trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .25rem;
+}
+.event-directory .trio > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-size: .8rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -.013em;
+  gap: .3rem;
+}
+.event-directory .trio img, .event-directory .machine img { border-radius: 50%; }
+
+@container directory (width < 64rem) {
+  .event-directory .machines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container directory (width < 39rem) {
+  .event-directory .rows .path { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .event-directory .trio { grid-column: 1 / -1; }
+  .event-directory .path svg { grid-area: 1 / 3; }
+  .event-directory .machines { grid-template-columns: 1fr; }
+  .event-directory .rows a { padding: .7rem .8rem; gap: .65rem; min-height: 4.5rem; }
+  .event-directory .trio img, .event-directory .crest { width: 38px; height: 38px; }
+  .event-directory .machine img { width: 46px; height: 46px; }
+  .event-directory .rows h3 { font-size: 1.04rem; }
+}
+@container directory (width < 27rem) {
+  .event-directory .trio > span { font-size: .76rem; }
+  .event-directory .deploy { font-size: .81rem; }
+}
+@container directory (width < 20rem) {
+  .event-directory .trio > span { font-size: .7rem; }
+}
+@container directory (width < 16rem) {
+  .event-directory .rows :is(.path, .machine) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 12px; gap: .4rem;
+  }
+  .event-directory .rows svg { grid-area: 1 / 2; }
+  .event-directory .rows a > div { grid-column: 1 / -1; }
+  .event-directory .trio { grid-template-columns: 1fr; }
+  .event-directory .trio > span { flex-direction: row; font-size: .85rem; text-align: left; }
+}

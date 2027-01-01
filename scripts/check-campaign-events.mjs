@@ -379,8 +379,12 @@ if (process.argv.includes('--built')) {
   assert.ok(outDir && !outDir.startsWith('--'), '--outDir requires a build directory');
   const built = path => read(resolve(root, outDir, path));
   const hub = built('campaign-event/index.html');
+  const directory = built('events/index.html');
   const alphabetical = [...data.events].sort((a, b) => a.displayTitle.localeCompare(b.displayTitle, 'en'));
   const paths = alphabetical.map(guide => '/campaign-event/' + guide.slug + '/');
+  for (const id of ['game-events', 'ce-events']) assert.ok(directory.includes('id="' + id + '"'), 'Events anchor ' + id);
+  const roster = [...directory.matchAll(/<a\b[^>]*class="path"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+  assert.deepEqual(roster.map(m => m[1]), paths, 'Events links directly to every path in catalog order');
   for (const id of ['overview', 'guides', 'basics']) assert.ok(hub.includes('id="' + id + '"'), 'Hub anchor ' + id);
   const basics = hub.match(/<section id="basics"[^>]*>([\s\S]+?)<\/section>/)?.[1] || '';
   assert.deepEqual([...basics.matchAll(/<img src="([^"]+)"/g)].map(m => m[1]), ruleIcons);
@@ -400,6 +404,15 @@ if (process.argv.includes('--built')) {
     const names = guide.requiredHeroIds.map(id => data.characters[id].name);
     for (const name of [...names, ...guide.playableFactions]) assert.ok(team.includes(name), guide.slug + ' team ' + name);
     const pathName = guide.slug === 'blood-angels' ? 'Armageddon' : guide.displayTitle;
+    const rosterRow = roster[i][2].replaceAll('&#39;', "'");
+    assert.ok(rosterRow.includes(pathName) && rosterRow.includes('Play as ' + guide.playableFactions.join(' + ')), guide.slug + ' playable factions');
+    assert.equal(rosterRow.includes('Provisional E30 targets'), guide.evidenceStatus === 'awaiting-clears', guide.slug + ' evidence status');
+    const portraits = [...rosterRow.matchAll(/<img\b[^>]*src="([^"]+)"[^>]*>([^<]+)/g)];
+    assert.deepEqual(
+      portraits.map(m => [m[1], m[2].trim()]).filter(([, name]) => name),
+      guide.requiredHeroIds.map(id => [data.characters[id].portrait, data.characters[id].name]),
+      guide.slug + ' required heroes',
+    );
     assert.equal(shortcuts[i][2].match(/<strong\b[^>]*>([^<]+)<\/strong>/)?.[1], pathName, guide.slug + ' shortcut');
     for (const row of [team, farms, resources]) {
       assert.ok(row.includes('<h3>' + pathName + '</h3>'), guide.slug + ' path name');

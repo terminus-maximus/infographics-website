@@ -12,6 +12,7 @@ const profiles = {
   portrait: { widths: [72, 108], quality: 87, sizes: '(max-width: 760px) 31px, 35px' },
   skill: { widths: [112, 168, 224, 336], quality: 87, sizes: '(max-width: 600px) 108px, 164px' },
   banner: { widths: [240, 352, 480], quality: 87, sizes: '(max-width: 800px) 176px, 240px' },
+  event: { widths: [192, 384], quality: 87, sizes: '(max-width: 480px) 144px, 208px' },
   thumbnail: {
     widths: [288],
     quality: 86,
@@ -32,6 +33,8 @@ const catalog = new Map<Profile, Set<string>>([
   ['thumbnail', new Set(discoveryGraphics.map((g) => g.thumbnail))],
   ['skill', new Set(Object.values(skillArt))],
   ['banner', new Set(Object.values(academyBanner))],
+  ['event', new Set(['heroes/tarvakh', 'heroes/reszan', 'heroes/farsight', 'machines/biovore']
+    .map(name => `/design/${name}.webp`))],
   [
     'figure',
     new Set(

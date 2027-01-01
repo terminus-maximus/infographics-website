@@ -6,7 +6,7 @@ The hub is `/campaign-event/`; seven static guides live at `/campaign-event/{slu
 
 ## Choosing a path
 
-The hub pairs the complete overview image with seven alphabetical shortcuts. The Events page keeps the original discovery cards. Both use `EventGuideGrid.astro`. The banner shows Tarvakh, as in the overview. Keep the “What if?” note with the artwork. It has no eighth guide.
+The hub pairs the complete overview image with seven alphabetical shortcuts. The Events directory uses the roster view of the same `EventGuideGrid.astro` to show each playable faction and its three required heroes. Both use the assembled guides and the shared alphabetical catalog. The hub banner shows Tarvakh, as in the overview. Keep the “What if?” note with both copies of the artwork. It has no eighth guide.
 
 The directory and all three comparison views use the in-game name Armageddon for the Blood Angels path. Keep the existing URL, Blood Angels icon and color, Ork roster and original guide name on the detail page. On the Tyranids path, Blood Angels remains a playable faction. Evidence status belongs with the team targets on each guide.
 

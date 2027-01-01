@@ -2,10 +2,10 @@
 import { thumbnailUrl } from '../../lib/imageMetadata';
 import { campaignEventCatalog, factionIcons } from '../../data/campaign-events/catalog';
 import { campaignEvents, eventCharacters, guideHref, hubPathName } from '../../lib/campaign-events';
-interface Props { exclude?: string; directory?: boolean }
-const { exclude, directory = false } = Astro.props;
+interface Props { exclude?: string; directory?: boolean; roster?: boolean }
+const { exclude, directory = false, roster = false } = Astro.props;
 ---
-<div class={directory ? "hub-links" : "event-grid"}>
+<div class={directory ? "hub-links" : roster ? "rows" : "event-grid"}>
   {campaignEventCatalog.filter(event => event.slug !== exclude).map(event => {
     const guide = campaignEvents.find(guide => guide.slug === event.slug)!;
     if (directory) return <a class="guide-shortcut" href={guideHref(guide)} data-faction={guide.enemyFaction}>
@@ -15,6 +15,21 @@ const { exclude, directory = false } = Astro.props;
         {guide.requiredHeroIds.map(id => <img src={eventCharacters[id].portrait} alt="" width="36" height="36" loading="lazy" />)}
       </span>
       <span class="guide-open" aria-hidden="true">→</span>
+    </a>;
+    if (roster) return <a class="path" href={guideHref(guide)} data-faction={guide.enemyFaction}>
+      <img class="crest" src={`/images/faction-game/${event.icon}.webp`} alt="" width="44" height="44" loading="lazy" />
+      <div>
+        <h3>{hubPathName(guide)}{guide.slug === 'blood-angels' && <span> · Blood Angels rewards</span>}</h3>
+        <span class="deploy">Play as {guide.playableFactions.join(' + ')}</span>
+        {guide.evidenceStatus === 'awaiting-clears' && <span class="caveat">Provisional E30 targets</span>}
+      </div>
+      <div class="trio">
+        <span class="sr-only">Required heroes</span>
+        {guide.requiredHeroIds.map(id => (
+          <span><img src={eventCharacters[id].portrait} alt="" width="44" height="44" loading="lazy" />{eventCharacters[id].name}</span>
+        ))}
+      </div>
+      <slot name="arrow" />
     </a>;
     return <a class="event-card" href={`/campaign-event/${event.slug}/`}>
       <img class="preview" src={thumbnailUrl(`/images/thumbnails/ce-${event.slug}-thumb.png`)} alt={`${event.name} Campaign Event infographic preview`} width="400" height="225" loading="lazy" />
