@@ -1,0 +1,40 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../Header.astro';
+import Footer from '../Footer.astro';
+import GuideByline from '../GuideByline.astro';
+import '../../styles/horde/base.css';
+import '../../styles/horde/guide.css';
+import '../../styles/horde/opening.css';
+import { modeUrl, survivalUrl, onslaughtUrl, lreUrl } from '../../data/horde/helpers';
+interface Props {title:string; description:string; section:'home'|'archive'|'event'|'tiers'|'onslaught';image?:string}
+const {title,description,section,image}=Astro.props;
+const links=[
+  ['Horde guides',modeUrl], ['Survival events',survivalUrl], ['Onslaught tiers',onslaughtUrl],
+  ['Legendary Release Events',lreUrl], ['Hero Guide scoring','/heroes/#horde-details']
+];
+---
+<Layout title={title+' | Terminus Maximus'} description={description} image={image}>
+  <Header />
+  <main class={'tm-guide tm-horde horde-'+section} id="main">
+    <slot name="opening" />
+    <div class="horde-content">
+      <slot />
+      <div class="wrap horde-end">
+        <nav class="baseline" aria-label="More Horde guides">
+          {links.filter(([,href])=>href!==Astro.url.pathname).map(([label,href])=><a href={href}>{label}</a>)}
+          <a href="#main">Back to top ↑</a>
+        </nav>
+        <GuideByline />
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+<script>
+  // Match the Hero Guide roster. The shared widget still owns eligibility,
+  // expansion, dismissal and tracking. Dock its reminder clear of the picks.
+  const dock = document.querySelector<HTMLElement>('[data-horde-dock]');
+  const support = document.querySelector<HTMLElement>('.floating-widgets:has([data-referral-widget])');
+  if (dock && support) dock.append(support);
+</script>

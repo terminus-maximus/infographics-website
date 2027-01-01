@@ -1,0 +1,609 @@
+/* GuideOpening supplies the illustration, linked trail and gold rule.
+   Keep the working area one short cover away on every Horde route. */
+.tm-guide.tm-horde > .tm-compact .tm-stage {
+  min-height: clamp(204px, 16vw, 252px);
+  padding-block: 30px 37px;
+}
+.tm-guide.tm-horde .tm-cover .tm-copy h1 {
+  margin: 11px 0;
+  line-height: 1.025;
+  letter-spacing: -0.052em;
+  font-size: clamp(40px, 4.4vw, 64px);
+  text-wrap: balance;
+}
+.tm-guide.tm-horde .tm-cover .tm-copy p {
+  max-width: 37rem;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.tm-guide.tm-horde .tm-cover .tm-buttons {
+  margin-top: 15px;
+}
+.tm-guide.tm-horde .tm-cover .tm-scene {
+  right: max(0px, calc(50% - 900px));
+  mask-image: linear-gradient(90deg, transparent, #000 33%, #000 82%, transparent);
+}
+.tm-guide.tm-horde .event-when {
+  color: var(--tm-copy);
+  display: flex;
+  align-items: center;
+  gap: 5px 12px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+  line-height: 1.4;
+  font-size: 0.86rem;
+}
+.tm-guide.tm-horde .event-when time {
+  color: var(--tm-gold);
+  font-weight: 540;
+}
+.tm-guide.tm-horde .event-when span {
+  border-left: 1px solid #726241;
+  padding-left: 12px;
+}
+.tm-guide.tm-horde .horde-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin: 6px 0 -9px;
+}
+.tm-guide.tm-horde .horde-actions button {
+  cursor: pointer;
+  color: var(--tm-gold);
+  font-size: 0.89rem;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-weight: 530;
+  text-align: left;
+}
+.tm-guide.tm-horde .horde-actions button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.tm-horde .horde-content > .wrap:first-of-type {
+  margin-top: 19px;
+}
+.tm-horde .horde-content .wrap {
+  width: min(1180px, 90%);
+}
+.tm-horde .horde-content .event-layout {
+  margin-top: 0;
+}
+.tm-horde .directory {
+  position: relative;
+}
+.tm-horde .horde-end .baseline {
+  padding-bottom: 17px;
+}
+.tm-horde .board-link {
+  margin-left: auto;
+}
+.tm-horde .summary {
+  min-height: 50px;
+}
+.tm-horde .actus-print {
+  margin: 0;
+}
+.tm-horde .actus-print > a,
+.tm-horde .actus-print img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.tm-horde .actus-print img {
+  border-radius: 6px;
+}
+.tm-horde .actus-print figcaption {
+  margin-top: 8px;
+  font-size: 0.81rem;
+}
+.tm-horde .actus-print figcaption .last-updated {
+  margin: 4px 0 0 !important;
+  font-size: 0.77rem !important;
+}
+.tm-horde .archive-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+  font-size: 0.87rem;
+}
+.tm-horde .archive-meta a {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  font-weight: 530;
+}
+.tm-horde .archive-page .own {
+  border-color: #c19b45;
+  box-shadow: inset 0 0 0 1px #745821;
+}
+.tm-horde .gold-link {
+  background: linear-gradient(#f4d477, #e7b949);
+  color: #17140a;
+}
+.tm-horde .compare tbody tr :is(th, td) {
+  scroll-margin-top: 52px;
+}
+.tm-horde .compare button:focus-visible {
+  outline-offset: -3px;
+}
+/* The existing Blackstone controls retain their handlers and accessible names.
+   Only the collapsed reminder is moved into the space reserved next to controls. */
+.tm-horde [data-horde-dock]:not(:has([data-referral-widget]:not([hidden]))) {
+  display: none;
+}
+.tm-horde .directory [data-horde-dock] {
+  position: absolute;
+  right: 0;
+  top: -85px;
+  z-index: 4;
+}
+.tm-horde [data-horde-dock] {
+  width: 44px;
+  min-height: 44px;
+  flex: none;
+}
+.tm-horde [data-horde-dock] .floating-widgets:has([data-referral-reminder]:not([hidden])) {
+  position: static;
+  display: block;
+  max-width: none;
+}
+.tm-horde [data-horde-dock] [data-referral-reminder] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 6px;
+  border-radius: 10px;
+}
+.tm-horde [data-horde-dock] [data-referral-reminder] span {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.tm-horde [data-horde-dock] .referral-widget.is-entering:has([data-referral-card]:not([hidden])) {
+  animation: none;
+}
+.tm-horde [data-horde-dock] .referral-widget {
+  max-width: none;
+}
+.tm-horde [data-horde-dock] [data-referral-card] {
+  max-width: calc(100vw - 2rem);
+}
+@media (max-width: 990px) {
+  .tm-horde .archive-meta {
+    flex: auto;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .tm-horde .archive-meta #event-count {
+    margin: 0;
+  }
+  .tm-horde .archive-page .archive-tools .finder {
+    max-width: none;
+  }
+}
+@media (max-width: 760px) {
+  .tm-guide.tm-horde > .tm-compact .tm-stage {
+    min-height: 158px;
+    padding-block: 20px 27px;
+  }
+  .tm-guide.tm-horde .tm-cover .tm-copy h1 {
+    max-width: 69%;
+    font-size: clamp(27px, 8.1vw, 44px);
+    margin: 9px 0;
+    letter-spacing: -0.043em;
+  }
+  .tm-guide.tm-horde .tm-cover .tm-copy p {
+    font-size: 0.875rem;
+    max-width: 58%;
+    line-height: 1.41;
+  }
+  .tm-guide.tm-horde .tm-cover .tm-copy {
+    width: 100%;
+  }
+  .tm-guide.tm-horde .tm-cover .tm-scene {
+    mask-image: linear-gradient(90deg, transparent, #000 50%);
+  }
+  .tm-guide.tm-horde .tm-cover .tm-buttons {
+    margin-top: 12px;
+    gap: 8px;
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .tm-guide.tm-horde .tm-cover .tm-buttons a {
+    font-size: 0.83rem;
+    gap: 6px;
+    padding-inline: 5px;
+    min-height: 44px;
+  }
+  .tm-guide.tm-horde .tm-cover .tm-person {
+    left: 80%;
+  }
+  .tm-guide.tm-horde .tm-compact.tm-framed .tm-cast:after {
+    background: linear-gradient(90deg, #0b0b0b 7%, #0b0b0bdf 42%, #0b0b0b78 59%, transparent 76%);
+  }
+  .tm-guide.tm-horde .event-when {
+    font-size: 0.76rem;
+    line-height: 1.35;
+    gap: 3px 9px;
+    text-shadow: 0 1px 4px #050505;
+  }
+  .tm-guide.tm-horde .event-when span {
+    padding-left: 9px;
+    background: linear-gradient(90deg, #0b0b0b80, #0b0b0b65);
+    border-radius: 0 3px 3px 0;
+  }
+  .tm-guide.tm-horde .horde-actions {
+    gap: 0 19px;
+    margin: 2px 0 -13px;
+  }
+  .tm-guide.tm-horde .horde-actions button {
+    font-size: 0.805rem;
+    text-shadow:
+      0 1px 5px #080807,
+      0 1px 3px #080807;
+  }
+  .tm-horde .horde-content > .wrap:first-of-type {
+    margin-top: 9px;
+  }
+  .tm-horde .horde-content .wrap {
+    width: 92%;
+  }
+  .tm-horde .destination,
+  .tm-horde .destination-copy {
+    min-height: 140px;
+  }
+  .tm-horde .destinations .destination-copy {
+    padding: 14px;
+    width: 64%;
+  }
+  .tm-horde .destination .painting:after {
+    background:
+      linear-gradient(90deg, #181816 0%, #181816ba 28%, transparent 58%),
+      linear-gradient(0deg, #18181677, transparent 38%);
+  }
+  .tm-horde .archive-page .archive-tools {
+    gap: 5px 8px;
+    margin-bottom: 9px;
+  }
+  .tm-horde .archive-page .archive-tools .finder {
+    min-width: 0;
+    flex: 1 0 110px;
+  }
+  .tm-horde .archive-meta {
+    width: 100%;
+    flex-basis: 100%;
+    font-size: 0.79rem;
+  }
+  .tm-horde .archive-meta a {
+    min-height: 35px;
+  }
+  .tm-horde .archive-page #event-count {
+    width: auto;
+    order: 0;
+    font-size: 0.735rem;
+  }
+  .tm-horde .archive-page #clear-archive {
+    order: 3;
+    min-height: 30px;
+    font-size: 0.8rem;
+  }
+  .tm-horde .event-tools .finder {
+    flex: 1 0 110px;
+  }
+  .tm-horde .event-tools {
+    margin-bottom: 12px;
+  }
+  .tm-horde .summary {
+    gap: 9px;
+    flex-wrap: wrap;
+    min-height: 46px;
+    padding-block: 3px;
+  }
+  .tm-horde .summary [data-horde-dock] {
+    margin-left: 0;
+  }
+  .tm-horde .author-tabs {
+    margin-bottom: 10px;
+  }
+  .tm-horde .directory [data-horde-dock] {
+    top: -74px;
+  }
+  .tm-horde .archive-tools:has([data-referral-widget]:not([hidden])) .finder input::placeholder,
+  .tm-horde .event-tools:has([data-referral-widget]:not([hidden])) .finder input::placeholder {
+    font-size: 0.72rem;
+  }
+}
+@media (max-width: 370px) {
+  .tm-guide.tm-horde .tm-cover .tm-copy h1 {
+    font-size: 1.61rem;
+    margin-block: 7px;
+  }
+  .tm-guide.tm-horde .tm-cover .tm-copy p {
+    font-size: 0.81rem;
+  }
+  .tm-guide.tm-horde .tm-cover .tm-buttons a {
+    font-size: 0.765rem;
+  }
+  .tm-guide.tm-horde .event-when {
+    font-size: 0.73rem;
+  }
+  .tm-guide.tm-horde .horde-actions {
+    gap: 15px;
+  }
+  .tm-guide.tm-horde .horde-actions button {
+    font-size: 0.75rem;
+  }
+  .tm-horde .horde-content .wrap {
+    width: calc(100% - 22px);
+  }
+  .tm-horde .destination-copy > span {
+    font-size: 0.76rem;
+  }
+  .tm-horde .archive-page #event-count,
+  .tm-horde .archive-meta a {
+    font-size: 0.71rem;
+  }
+  .tm-horde .archive-page .archive-tools .finder,
+  .tm-horde .event-tools .finder {
+    padding: 0 6px;
+    gap: 4px;
+  }
+  .tm-horde .archive-page .archive-tools select,
+  .tm-horde .event-tools select {
+    font-size: 0.744rem;
+    padding-inline: 3px;
+  }
+  .tm-horde .summary {
+    gap: 6px;
+  }
+}
+
+/* Give the action labels their own dark strip where the armour is brightest. */
+@media (max-width: 760px) {
+  .tm-guide.tm-horde:is(.horde-onslaught, .horde-tiers) .tm-compact.tm-framed .tm-cast:after {
+    background:
+      linear-gradient(90deg, #0b0b0b 8%, #0b0b0be8 42%, #0b0b0b95 57%, transparent 76%),
+      linear-gradient(0deg, #0b0b0b 1%, #0b0b0bbd 20%, transparent 41%);
+  }
+  .tm-guide.tm-horde :is(.event-name, .event-when) {
+    text-shadow: 0 1px 4px var(--tm-bg);
+  }
+}
+@container reading (width < 52rem) {
+  .tm-horde .filters {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .tm-horde .tracks {
+    display: grid;
+    grid-template-columns: 0.7fr 1.25fr 1fr 1fr;
+    gap: 6px;
+  }
+  .tm-horde .tracks button {
+    padding-inline: 5px;
+  }
+  .tm-horde .filter-row .finder {
+    flex: 1;
+    max-width: none;
+  }
+  .tm-horde .archive-meta {
+    width: 100%;
+    flex-basis: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .tm-horde .archive-meta #event-count {
+    margin: 0;
+  }
+  .tm-horde .archive-page .archive-tools .finder {
+    max-width: none;
+  }
+  .tm-horde .learn {
+    grid-template-columns: 1fr;
+  }
+}
+@container reading (width < 46rem) {
+  .tm-horde .event-layout,
+  .tm-horde .archive-grid {
+    grid-template-columns: 1fr;
+  }
+  .tm-horde .archive-page .archive-tools {
+    gap: 6px;
+  }
+  .tm-horde .archive-tools .finder,
+  .tm-horde .event-tools .finder {
+    flex-grow: 1;
+    max-width: none;
+  }
+}
+@container reading (width < 37rem) {
+  .tm-horde .destinations,
+  .tm-horde .job-list {
+    grid-template-columns: 1fr;
+  }
+}
+@container reading (width < 20rem) {
+  .tm-horde .archive-page .archive-tools .finder,
+  .tm-horde .rankings .event-tools .finder,
+  .tm-horde .filter-row .finder {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .tm-horde .archive-tools select,
+  .tm-horde .event-tools select,
+  .tm-horde .filter-row #role {
+    max-width: none;
+    flex: 1;
+    min-width: 0;
+  }
+  .tm-horde .filter-row {
+    flex-wrap: wrap;
+  }
+  .tm-horde .tracks,
+  .tm-horde .author-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .tm-horde .author-tabs a {
+    font-size: 0.75rem;
+  }
+  .tm-horde .horde-content .tiles {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 4.65rem), 1fr));
+  }
+  .tm-horde .horde-content .tiles button > span:last-child {
+    font-size: 0.72rem;
+  }
+  .tm-horde .archive-page .archive-meta {
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .tm-horde .horde-content .event-when,
+  .tm-horde .subhead {
+    flex-wrap: wrap;
+  }
+  .tm-horde .event-notes {
+    grid-template-columns: 1fr;
+  }
+  .tm-horde .summary {
+    justify-content: space-between;
+  }
+  .tm-horde .summary .board-link {
+    margin-left: 0;
+  }
+  .tm-horde .compare thead th {
+    font-size: 0.62rem;
+    word-break: normal;
+  }
+  .tm-horde .compare button {
+    padding-inline: 5px;
+    font-size: 0.67rem;
+    flex-direction: column;
+    align-items: start;
+  }
+  .tm-horde .compare tr th:nth-child(2) {
+    width: 14%;
+  }
+  .tm-horde .compare tr th:last-child {
+    width: 26%;
+  }
+  .tm-horde .compare .letter {
+    min-width: 1.23rem;
+    height: 1.23rem;
+    font-size: 0.78rem;
+  }
+  .tm-horde .archive-page .own .lead-cta {
+    grid-template-columns: 1fr;
+  }
+  .tm-horde .archive-card .picks {
+    flex-wrap: wrap;
+  }
+  .tm-horde .archive-card .go {
+    display: none;
+  }
+}
+@container reading (width < 17rem) {
+  .tm-guide.tm-horde .tm-cover .tm-copy h1 {
+    font-size: 1.2rem;
+    max-width: 92%;
+    line-height: 1.08;
+    overflow-wrap: normal;
+  }
+  .tm-guide.tm-horde .tm-cover .tm-copy p {
+    max-width: 84%;
+    font-size: 0.82rem;
+  }
+  .tm-guide.tm-horde .tm-compact.tm-framed .tm-person {
+    left: 89%;
+    top: 23%;
+    max-height: 400px;
+  }
+  .tm-guide.tm-horde .tm-cover.tm-compact.tm-framed .tm-cast:after {
+    background:
+      linear-gradient(90deg, #0b0b0bf2 5%, #0b0b0bd0 53%, #0b0b0b30 88%),
+      linear-gradient(0deg, #0b0b0b 0%, #0b0b0bcc 50%, transparent 81%);
+  }
+  .tm-guide.tm-horde .tm-cover .tm-buttons {
+    grid-template-columns: 1fr;
+  }
+  .tm-guide.tm-horde .horde-actions {
+    gap: 5px 14px;
+    max-width: 88%;
+  }
+  .tm-horde .horde-content .directory .destination-copy {
+    width: 78%;
+    padding: 14px;
+  }
+  .tm-horde .horde-content .dest-art .kicker {
+    display: none;
+  }
+  .tm-horde .horde-content .destination-copy h2 {
+    font-size: 1rem;
+  }
+  .tm-horde .horde-content .destination .painting:after {
+    background: linear-gradient(90deg, #181816, #181816ca 56%, transparent);
+  }
+  .tm-horde .archive-page .archive-card.own .event-title {
+    width: 72%;
+  }
+  .tm-horde .horde-content .equation,
+  .tm-horde .horde-content .war-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .tm-horde .horde-content .equation div:last-child {
+    border: 0;
+  }
+  .tm-horde .horde-content .compare thead th {
+    font-size: 0.56rem;
+  }
+  .tm-horde .horde-content .compare tr th:last-child {
+    width: 29%;
+  }
+  .tm-horde .horde-content .four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tm-horde .horde-content .mini {
+    display: none;
+  }
+  .tm-horde .horde-content .history-list a {
+    flex-wrap: wrap;
+  }
+  .tm-horde .history-list a > span {
+    max-width: 100%;
+  }
+  .tm-horde .who,
+  .tm-horde .role,
+  .tm-horde .horde-content .job {
+    flex-wrap: wrap;
+  }
+  .tm-horde .role > span:not(.letter) {
+    display: none;
+  }
+  .tm-horde #scores #original {
+    min-width: 430px;
+  }
+}
+
+.tm-horde .numbers {
+  container: horde-scores / inline-size;
+}
+@container horde-scores (width < 16.75rem) {
+  .tm-horde .metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .tm-horde .metrics div:last-child {
+    border: 0;
+    padding: 2px 3px;
+  }
+}

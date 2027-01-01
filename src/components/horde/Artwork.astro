@@ -1,0 +1,10 @@
+---
+import { illustration } from '../../data/horde/helpers';
+interface Props {slug:string; eager?:boolean; size?:number; y?:number; x?:number}
+const {slug, eager=false, size=1, y=42, x=56}=Astro.props;
+const part=illustration(slug);
+---
+<span class="painting" aria-hidden="true" style={'--px:'+part.x+'%;--py:'+part.y+'%;--scale:'+Math.round((part.scale??100)*size)+'%;--point:'+x+'%;--level:'+y+'%'}>
+  <img class="terrain" src={'/design/'+part.scene+'.webp'} loading={eager?'eager':'lazy'} alt="" />
+  <img class="subject" src={'/design/'+part.figure+'.webp'} loading={eager?'eager':'lazy'} alt="" />
+</span>

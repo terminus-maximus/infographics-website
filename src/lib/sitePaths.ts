@@ -1,3 +1,4 @@
+import horde from '../data/horde/archive.json';
 import { readdirSync } from 'node:fs';
 import { heroes } from './heroes.mjs';
 import { campaignEvents } from './campaign-events';
@@ -25,6 +26,7 @@ export function sitePaths() {
     ...new Set(
       [
         ...staticPaths,
+        ...horde.events.map((event) => `/horde/survival/${event.slug}/`),
         ...heroes.map((hero) => `/heroes/${hero.slug}/`),
         ...campaignEvents.map((guide) => `/campaign-event/${guide.slug}/`),
         ...machines.map((machine) => `/incursion-mow/${machine.slug}/`),

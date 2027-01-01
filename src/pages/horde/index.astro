@@ -1,0 +1,80 @@
+---
+import GuideOpening from '../../components/art/GuideOpening.astro';
+import Shell from '../../components/horde/Shell.astro';
+import Artwork from '../../components/horde/Artwork.astro';
+import { events, people, onslaughtUrl, survivalUrl, generalUrl, lreUrl } from '../../data/horde/helpers';
+import ratings from '../../data/horde/tiers.json';
+const modes=[
+  {hero:'actus',title:'Survival',kicker:events.length+' events',href:survivalUrl,cta:'Browse events →',tone:'amber',text:'Compare creator tiers and find teammates for each event map.'},
+  {hero:'angrax',title:'Onslaught',kicker:'3 alliances',href:onslaughtUrl,cta:'See the tier list →',tone:'rust',text:'Pick four heroes to carry the team and leave space for your honour pick.'},
+  {hero:'farsight',title:'Legendary Release Events',kicker:'LRE',href:lreUrl,cta:'Open LRE guides →',tone:'blue',text:'Plan your tracks and see which teams meet several restrictions.'}
+];
+const roles=[
+  ['Wave clear','kariyan','Take out several enemies before the next wave arrives.'],
+  ['Heal & repair','isabella','Keep your front line fighting without giving up attacks.'],
+  ['Summons','snotflogga','Give the enemy fresh targets and block an approach.'],
+  ['Support','aunshi','Set up another attack or protect a teammate.']
+];
+const options=ratings.heroes.flatMap(h=> h.scores && h.horde!=null
+  ? [{slug:h.slug,short:people[h.slug].name,face:h.face,values:[h.scores.survival,h.scores.lre,h.scores.onslaught,h.horde].map(n=>n.toFixed(1))}]
+  : []);
+const initial=options.find(h=>h.slug==='angrax') || options[0];
+---
+<Shell section="home" title="Horde guides" description="Survival events and creator rankings, Onslaught teams and Legendary Release Event guides for Warhammer 40,000 Tacticus.">
+  <script is:inline>
+    // Preserve shared links from the original combined board.
+    (()=>{const p=new URLSearchParams(location.hash.slice(1)), m=p.get('mode');
+      if(m==='onslaught'||m==='survival') location.replace((m==='survival'?'/horde/survival/tiers/':'/horde/onslaught/')+location.hash);
+    })()
+  </script>
+  <GuideOpening slot="opening" title="Horde guides" prefix="Tacticus"
+    kicker={{label:'Hero Guides',href:'/heroes/#horde-details'}} hero="orksRuntherd"
+    summary="Choose a mode and build a team that can handle the next wave." />
+  <div class="wrap directory">
+    <div data-horde-dock></div>
+    <nav class="destinations" aria-label="Choose a Horde mode">
+      {modes.map(m=><a class={'destination '+m.tone} href={m.href}>
+        <span class="dest-art"><Artwork slug={m.hero} eager size={1.08} x={54} y={39}/><span class="kicker">{m.kicker}</span></span>
+        <span class="destination-copy"><h2>{m.title}</h2><span>{m.text}</span><strong>{m.cta}</strong></span>
+      </a>)}
+    </nav>
+    <section class="learn">
+      <article class="jobs">
+        <div class="subhead"><h2>Four jobs in a Horde team</h2></div>
+        <p>Use the role filters to fill a gap in your Onslaught team.</p>
+        <div class="job-list">{roles.map(([label,slug,tip])=>
+          <a href={onslaughtUrl+'#role='+encodeURIComponent(label)} class="job">
+            <img src={people[slug].portrait} width="50" height="50" alt=""/>
+            <span><strong>{label}</strong><span>{tip}</span></span><b aria-hidden="true">→</b>
+          </a>)}</div>
+      </article>
+      <article class="formula">
+        <div class="subhead"><h2>What’s in a Horde score?</h2></div>
+        <p>Each mode counts equally. We average the three Hero Guide scores and round once to the nearest half point.</p>
+        <div class="scorer">
+          <div class="chooser">
+            <img id="score-face" src={initial.face} alt="" width="48" height="48" />
+            <div><label for="score-hero">Choose a hero</label>
+              <select id="score-hero">{options.map(h=><option value={h.slug} selected={h.slug===initial.slug} data-face={h.face} data-values={h.values.join(',')}>{h.short}</option>)}</select></div>
+          </div>
+          <div class="equation" aria-live="polite">{['Survival','LRE','Onslaught','Horde'].map((label,i)=><div><small>{label}</small><strong data-number>{initial.values[i]}</strong></div>)}</div>
+          <div class="score-shortcuts">
+            <a href="/heroes/angrax/" id="hero-jump">Angrax’s guide →</a>
+            <a href={generalUrl+'#compare=1'}>Compare scores →</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </div>
+  <script is:inline>
+    (()=>{const field=document.getElementById('score-hero'),link=document.getElementById('hero-jump');
+      const change=()=>{const o=field.selectedOptions[0];
+        document.getElementById('score-face').src=o.dataset.face;
+        const n=o.dataset.values.split(',');
+        document.querySelectorAll('[data-number]').forEach((b,i)=>b.textContent=n[i]);
+        link.href='/heroes/'+o.value+'/';
+        link.textContent=o.textContent+'’s guide →';
+      };field.addEventListener('change',change);window.addEventListener('pageshow',change);
+    })();
+  </script>
+</Shell>

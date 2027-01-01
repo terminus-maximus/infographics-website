@@ -1,3 +1,4 @@
+import horde from '../data/horde/archive.json';
 import { teamNames, teamCores, teamHref } from '../lib/raidTeams';
 import { raidMetaHref } from '../data/raidMetaGraphics';
 import { tactics } from '../data/raidTeamTactics';
@@ -41,6 +42,17 @@ export function GET() {
   for (const team of teamNames) {
     const heroes = teamCores[team].length === 5 ? 'five core heroes' : 'core heroes best flex heroes';
     names.set(teamHref(team), [team + ' Raid Team', 'Guild Raid ' + heroes + ' build order rankings ' + tactics[team].search]);
+  }
+  names.set('/horde/', ['Horde guides', 'Survival Onslaught Legendary Release Events LRE team roles scores']);
+  names.set('/horde/onslaught/', ['Onslaught tiers', 'Horde honour alliance wave clear heal repair summons support']);
+  names.set('/horde/survival/', ['Survival events', 'Horde archive creator tier lists']);
+  names.set('/horde/survival/tiers/', ['Survival tiers', 'Horde general tier list hero rankings']);
+  for (const event of horde.events) {
+    const creators = event.sources.map(source => source.author).join(' ');
+    names.set(`/horde/survival/${event.slug}/`, [
+      `${event.name} Survival`,
+      `${event.title} ${event.start.slice(0, 4)} ${creators} ${event.slug === 'actus' ? 'Terminus Maximus Tactifuchs' : ''} tier list`,
+    ]);
   }
   names.set('/lre/', ['LRE · Legendary Release Events', 'legendary events']);
   for (const event of lreEvents) {
