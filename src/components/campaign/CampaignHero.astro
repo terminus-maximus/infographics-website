@@ -29,11 +29,11 @@ const shortTitle = infographicSrc
   variant="compact"
   summary={subtitle}
   artwork={infographicSrc} artworkTitle={title}
-  cta={infographicSrc ? undefined : "Choose a guide"}
-  target={infographicSrc ? undefined : "#campaign-guides-heading"}>
+  cta={infographicSrc ? undefined : "Find a battle"}
+  target={infographicSrc ? undefined : "#find-battle"}>
   {infographicSrc
     ? <a slot="buttons" class="tm-button" href="#table-of-contents-heading">Contents ↓</a>
-    : <a slot="buttons" class="tm-button" href="#find-battle">Find a battle ↓</a>}
+    : <a slot="buttons" class="tm-button" href="#recommended-investment-heading">Ranks &amp; gear ↓</a>}
 </GuideOpening>
 {infographicSrc && <div class="tm-wrap tm-companion">
   <nav class="tm-shortcuts" aria-label="Campaign sections">

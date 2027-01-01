@@ -1,12 +1,14 @@
 # Maintaining the eight campaign guides
 
-The hub opens with campaign choices. A guide opens with its title, short tip, infographic, contents, overview and Battle Tips. Keep the “Find a battle” shortcut and the contents link to the form just before Difficult Stages. A link such as `/campaigns/saim-hann-mirror/?mode=elite&stage=elite%3A39#stage-help` opens one plan. The same query at `#campaign-replays` or `#campaign-replay-filters` opens the comparison. A plan can exist without a recording. On all three replay surfaces, `replayCue` treats zero as a link to the beginning of a video. It does not establish the start of that battle. Preserve the separate authoring record of start confidence. With scripts disabled, the Normal and Elite indexes lead to native disclosures.
+The directory at `/campaigns/` pairs each original campaign with its Mirror. The cards and investment tables follow the same required trio from `battles.json`. Match a Mirror hero’s ID to the shard reward in the original Normal battles. The order can differ from the lineup. For example, Godswyl, Burchard and Thoread drop on Octarius 30, 15 and 45 respectively. Keep all eight `#investment-…` destinations, the artwork links and dates, and the Skill Academy link.
+
+A guide opens with its title, short tip, infographic, contents, overview and Battle Tips. Keep the “Find a battle” shortcut and the contents link to the form just before Difficult Stages. A link such as `/campaigns/saim-hann-mirror/?mode=elite&stage=elite%3A39#stage-help` opens one plan. The same query at `#campaign-replays` or `#campaign-replay-filters` opens the comparison. A plan can exist without a recording. On all three replay surfaces, `replayCue` treats zero as a link to the beginning of a video. It does not establish the start of that battle. Preserve the separate authoring record of start confidence. With scripts disabled, the Normal and Elite indexes lead to native disclosures.
 
 ## Where a claim comes from
 
 | Claim | Source and check |
 | --- | --- |
-| Who can enter, who they face and what drops | `scripts/build-campaign-battles.py` reads the approved game manifest, checks the balance file hash and writes `src/data/campaigns/battles.json`. The current source covers 920 battles in version 1.44.88. Obael’s 1.44.648 profile supplements Imperial support eligibility only. On a new snapshot, check whether he already appears in its lineup and review the supplement. Keep the tutorial exceptions. |
+| Who can enter, who they face and what drops | `scripts/build-campaign-battles.py` reads the approved game manifest, checks the balance file hash and writes `src/data/campaigns/battles.json`. The directory uses all 920 battles. Check `build` and `sourceHash` against the supplied manifest. The 1.45.68 lineup already includes Obael. Keep the tutorial exceptions. |
 | What to try on a failed attempt | `src/lib/battle-help.ts` selects a threat present in the mission. The guide content files contain the boss advice and difficult-stage sequences. `difficult-failures.json` pairs each custom sequence with a common mistake. `worked.json` supplies each guide’s opening example and stopping rule. The build checks that stage keys agree. |
 | How far to build | `required-recs.json` and `equip_recs.json` hold the editorial targets for both difficulties. Cross-check the workbook, hero cards, badges and all artwork before changing a target. Keep rank, rarity, abilities and equipment separate. |
 | Who has a link from their profile | `campaign-hero-profiles.ts` provides curated supporting roles. `GuideLinks.astro` fills in missing reverse links for those roles. It leaves hero scoring and the complete legal list independent. |
@@ -17,13 +19,14 @@ The hub opens with campaign choices. A guide opens with its title, short tip, in
 
 ## Checks for the next edit
 
-Run from the repository root. Supply the approved manifest for the source check.
+Run from the repository root. Supply the approved manifest for the source check and set `OUT` to a fresh absolute directory outside the synced checkout.
 
 ```sh
 python3 scripts/build-campaign-battles.py "$GAME_MANIFEST" --check
 node --experimental-strip-types --test scripts/battle-tips.test.mjs scripts/campaign-guides.test.mjs scripts/campaign-measurement.test.mjs
 npm run check
-TZ=UTC npm run build
+TZ=UTC npm run build -- --outDir "$OUT"
+node --experimental-strip-types scripts/check-campaign-directory.mjs --outDir "$OUT"
 ```
 
 Check Normal 15 and 30 in Indomitus Mirror, then Elite 38 through 40 in Saim-Hann Mirror. Confirm the three-, four- and five-slot teams, a missing example, a tied minimum, one recorded clear and an alternative team. Verify the filters after reload and Back. Open the original PNG and use the keyboard to return. Check the verdict and retry on the smallest phone, with enlarged text and reduced motion.
@@ -32,6 +35,6 @@ For art changes use the editable master and regenerate its family together. Pres
 
 `src/scripts/campaignMeasurement.ts` carries one selection through the plan, comparison and filter views. A new stage starts another selection. Preserve the current infographic event. Count a click to a video as an outbound action. It cannot establish playback or a win.
 
-For `campaign_stage_view`, `entry_type=finder` identifies the first visible result of an in-guide form selection. `picker` covers a single stage selected in the replay filters or a replay row opened manually. The initial example and a jump to the form alone emit neither. The hub form opens a shared URL and counts as `direct`, alongside other valid shared links. Quick examples and Battle Tips keep their own labels. A repeated submission for the same active selection is deduplicated.
+For `campaign_stage_view`, `entry_type=finder` identifies the first visible result of an in-guide form selection. `picker` covers a single stage selected in the replay filters or a replay row opened manually. The initial example and a jump to the form alone emit neither. The directory form, its fixed examples and its shard and material links open shared URLs. They count as `direct` alongside other valid shared links. A direct arrival cannot establish that somebody submitted the directory form. Quick examples and Battle Tips keep their own labels. A repeated submission for the same active selection is deduplicated.
 
 To measure uptake, divide distinct eligible guide sessions with a finder result by all eligible guide sessions. Keep campaign and device splits. A result on screen cannot tell us whether it helped. Compare correct task completion with and without the control while holding the advice and page order constant.

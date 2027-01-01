@@ -1,16 +1,21 @@
 ---
-import "../../styles/campaign-layout.css";
-import "../../styles/campaign-guides.css";
-import BattleFinder from "../../components/campaign/BattleFinder.astro";
-import CampaignGuideGrid from "../../components/campaign/CampaignGuideGrid.astro";
-import CampaignHero from "../../components/campaign/CampaignHero.astro";
-import RecommendedInvestmentGrid from "../../components/campaign/RecommendedInvestmentGrid.astro";
-import Footer from "../../components/Footer.astro";
-import Header from "../../components/Header.astro";
-import Layout from "../../layouts/Layout.astro";
-import RecommendationSections from "../../components/RecommendationSections.astro";
-import { campaignLanding } from "../../data/campaigns/campaignCatalog";
-import { skillAcademy } from "../../data/skillAcademy";
+import '../../styles/campaign-layout.css';
+import '../../styles/campaign-guides.css';
+import BattleFinder from '../../components/campaign/BattleFinder.astro';
+import CampaignGuideGrid from '../../components/campaign/CampaignGuideGrid.astro';
+import CampaignHero from '../../components/campaign/CampaignHero.astro';
+import RecommendedInvestmentGrid from '../../components/campaign/RecommendedInvestmentGrid.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import Layout from '../../layouts/Layout.astro';
+import RecommendationSections from '../../components/RecommendationSections.astro';
+import Viewer from '../../components/art/Viewer.astro';
+import Arrow from '../../components/art/Arrow.astro';
+import DirectoryInfographic from '../../components/campaign/DirectoryInfographic.astro';
+import { campaignLanding } from '../../data/campaigns/campaignCatalog';
+import { skillAcademy } from '../../data/skillAcademy';
+import { campaignPairs, investments } from '../../lib/campaignDirectory';
+import '../../styles/campaign-directory.css';
 ---
 
 <Layout
@@ -20,165 +25,69 @@ import { skillAcademy } from "../../data/skillAcademy";
   url="https://terminusmaximus.com/campaigns/"
 >
   <Header />
-
-  <main class="tm-guide">
-    <CampaignHero
-      title={campaignLanding.title}
-      subtitle={campaignLanding.subtitle}
-    />
+  <main class="tm-guide campaign-directory">
+    <CampaignHero title={campaignLanding.title} subtitle={campaignLanding.subtitle} />
+    <Viewer />
     <div class="tm-wrap tm-manual campaign-page">
-    <section class="content-section" aria-labelledby="campaign-guides-heading">
-      <h2 id="campaign-guides-heading">Which campaign next?</h2>
-      <p>Start with <a href="/campaigns/indomitus/">Indomitus</a>. If you have the three heroes pictured on a card, open that guide. Missing a mirror hero? Farm the first three bosses of the original campaign.</p>
-      <p>For Elite, earn all 225 medals in the matching Normal campaign. <a href="#recommended-investment-heading">Compare rank targets ↓</a></p>
-      <CampaignGuideGrid />
-      <p>Want to practise a move? <a href={skillAcademy.href}>Play the campaign maps in Skill Academy →</a></p>
-    </section>
+      <section class="directory-section" aria-labelledby="campaign-guides-heading">
+        <header class="section-heading">
+          <h2 id="campaign-guides-heading">Required heroes</h2>
+          <a href={investments.image} target="_blank" rel="noopener noreferrer" data-tm-view
+            aria-label="Open the Campaign Investments infographic"
+            data-ga4-infographic-open data-ga4-infographic-title={investments.title} data-ga4-link-source="cover">
+            <Arrow zoom /> Infographic
+          </a>
+        </header>
+        <CampaignGuideGrid />
+      </section>
 
-    <BattleFinder />
-
-    <section class="content-section" aria-labelledby="campaign-basics-heading">
-      <h2 id="campaign-basics-heading">When another campaign helps</h2>
-      <div class="markdown-content">
-        <p>Need Metal Joints for a Powerful Micro-Generator? You can farm them in <a href="/campaigns/octarius/?mode=normal&stage=normal%3A6#stage-help">Octarius 6</a> or <a href="/campaigns/fall-of-cadia/?mode=normal&stage=normal%3A26#stage-help">Fall of Cadia 26</a>.</p>
-        <p>If both are locked, check your unclaimed medal rewards on Indomitus 34 and 47. The third medal on 34 and the second on 47 each give one. Those are one-time rewards, so work towards unlocking a repeatable source.</p>
+      <div class="battle-tools">
+        <div>
+          <BattleFinder />
+          <a class="academy" href={skillAcademy.href}>Practise campaign maps in Skill Academy <Arrow /></a>
+        </div>
+        <section class="farming" aria-labelledby="campaign-basics-heading">
+          <h2 id="campaign-basics-heading">When another campaign helps</h2>
+          <p>Need Metal Joints for a Powerful Micro-Generator? Farm them in either of these battles.</p>
+          <div>
+            <a href="/campaigns/octarius/?mode=normal&stage=normal%3A6#stage-help">Octarius 6 <Arrow /></a>
+            <a href="/campaigns/fall-of-cadia/?mode=normal&stage=normal%3A26#stage-help">Fall of Cadia 26 <Arrow /></a>
+          </div>
+          <p>Both locked? Check your unclaimed medals in Indomitus. The third medal on <a href="/campaigns/indomitus/?mode=normal&stage=normal%3A34#stage-help">battle 34</a> and the second on <a href="/campaigns/indomitus/?mode=normal&stage=normal%3A47#stage-help">battle 47</a> each give one. You can only claim each reward once.</p>
+        </section>
       </div>
-    </section>
 
-    <section class="content-section" aria-labelledby="recommended-investment-heading">
-      <h2 id="recommended-investment-heading">Recommended Investment</h2>
-      <p>These are planning targets. Stop earlier if you can earn three medals reliably. B1 means Bronze I, S1 means Silver I and G2 means Gold II. A plus sign means that level or higher.</p>
-      <p>See all eight teams and two support picks per campaign in the <a href="/elite-campaigns/">Campaign Investments infographic</a>.</p>
-      <RecommendedInvestmentGrid />
-    </section>
+      <section class="directory-section" aria-labelledby="recommended-investment-heading">
+        <header class="section-heading">
+          <h2 id="recommended-investment-heading">Ranks &amp; gear</h2>
+          <a href="#campaign-guides-heading">All teams ↑</a>
+        </header>
+        <nav class="rank-jumps" aria-label="Choose a team for ranks and gear">
+          {campaignPairs.map(pair => (
+            <div>
+              {pair.map(({ slug, name, icon, mirrorOf }) => (
+                <a href={'#investment-' + slug} aria-label={name + ' ranks and gear'}>
+                  <img src={icon} width="24" height="24" alt="" loading="lazy" />
+                  {mirrorOf ? 'Mirror' : name}
+                </a>
+              ))}
+            </div>
+          ))}
+        </nav>
+        <div class="rank-intro">
+          <DirectoryInfographic image={investments.image} title={investments.title} preview="/images/web/elite-campaigns.webp" />
+          <div>
+            <h3>How far should you build?</h3>
+            <p>Earn all <strong>225 medals</strong> in a Normal campaign to unlock its Elite battles.</p>
+            <p>Use these ranks as targets. Stop earlier if you can earn three medals reliably. B1 means Bronze I, S1 means Silver I and G2 means Gold II. A plus sign means that level or higher.</p>
+            <a href={investments.href + '/'}>Compare ranks and two support picks per campaign <Arrow /></a>
+          </div>
+        </div>
+        <RecommendedInvestmentGrid />
+      </section>
 
-    <RecommendationSections />
+      <RecommendationSections />
     </div>
   </main>
-
   <Footer />
 </Layout>
-
-<style>
-  .content-section > p {color:#e4e1da;line-height:1.55}
-  .content-section a {color:#f6cf70}
-  :global(body) {
-    margin: 0;
-    overflow-x: hidden;
-    background: #121212;
-    color: #f5f5f5;
-    font-family: "Lexend", sans-serif;
-  }
-
-  main {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2rem;
-  }
-
-  .content-section {
-    margin-bottom: 3rem;
-    padding: 1.5rem;
-    border: 1px solid #242424;
-    border-radius: 12px;
-    background: #181818;
-  }
-
-  h2 {
-    margin: 0 0 1rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid #333;
-    color: #d4af37;
-  }
-
-  .card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 320px));
-    justify-content: start;
-    gap: 1.5rem;
-  }
-
-  .markdown-content {
-    max-width: 900px;
-    color: #cccccc;
-    line-height: 1.7;
-  }
-
-  .markdown-content h3 {
-    margin: 1.5rem 0 0.5rem;
-    color: #d4af37;
-    font-size: 1.1rem;
-    line-height: 1.3;
-  }
-
-  .markdown-content h3:first-child {
-    margin-top: 0;
-  }
-
-  .markdown-content p {
-    margin: 0;
-  }
-
-  .markdown-content ul {
-    margin: 0.6rem 0 1.5rem;
-    padding-left: 1.35rem;
-  }
-
-  .markdown-content li + li {
-    margin-top: 0.65rem;
-  }
-
-  .markdown-content strong {
-    color: #f5f5f5;
-  }
-
-  .content-callout {
-    margin: 1rem 0 0 !important;
-    padding: 0.8rem 0.9rem;
-    border-left: 3px solid #d4af37;
-    border-radius: 0 7px 7px 0;
-    background: rgba(212, 175, 55, 0.08);
-    color: #f5d76e;
-  }
-
-  .content-callout strong {
-    color: inherit;
-    font-weight: 800;
-  }
-
-  .callout-support {
-    margin-top: 0.65rem !important;
-    color: #cccccc;
-    font-weight: 400;
-  }
-
-  .related-section {
-    background: #1e1e1e;
-  }
-
-  .related-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  @media (max-width: 800px) {
-    .related-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 700px) {
-    main {
-      padding: 1.25rem;
-    }
-
-    .content-section {
-      margin-bottom: 2rem;
-      padding: 1rem;
-    }
-
-    .card-grid {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-  }
-</style>

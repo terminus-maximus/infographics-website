@@ -1,0 +1,14 @@
+---
+import type { DirectoryCampaign } from '../../lib/campaignDirectory';
+
+interface Props {
+  hero: DirectoryCampaign['heroes'][number];
+}
+const { label, character, short } = Astro.props.hero;
+---
+
+<span class="directory-hero" title={character.name}>
+  <img src={character.portrait} width="44" height="44" loading="lazy" alt="" />
+  <span class="hero-label">{label}</span>
+  {short !== label && <span class="short-name" aria-hidden="true">{short}</span>}
+</span>

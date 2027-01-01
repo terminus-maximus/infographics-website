@@ -1,28 +1,18 @@
 ---
-import CampaignCard from "./CampaignCard.astro";
-import { discoveryGraphics } from "../../data/graphics";
-
-const campaignGuides = discoveryGraphics.filter(
-  (guide) => guide.category === "campaign" && guide.href !== "/campaigns/",
-);
+import CampaignCard from './CampaignCard.astro';
+import { campaignPairs } from '../../lib/campaignDirectory';
 ---
 
-<div class="campaign-guide-grid">
-  {campaignGuides.map((guide) => <CampaignCard {...guide} />)}
+<nav class="campaign-jumps" aria-label="Jump to a campaign and its Mirror">
+  {campaignPairs.map(([original]) => (
+    <a href={'#guides-' + original.slug}>{original.name}</a>
+  ))}
+</nav>
+
+<div class="campaign-pairs">
+  {campaignPairs.map(pair => (
+    <div class="campaign-pair" id={'guides-' + pair[0].slug}>
+      {pair.map(guide => <CampaignCard guide={guide} />)}
+    </div>
+  ))}
 </div>
-
-<style>
-  .campaign-guide-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 232px), 1fr));
-    justify-content: start;
-    gap: 1rem;
-  }
-
-  @media (max-width: 700px) {
-    .campaign-guide-grid {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-  }
-</style>

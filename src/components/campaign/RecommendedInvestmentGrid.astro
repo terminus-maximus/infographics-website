@@ -1,132 +1,70 @@
 ---
-import { characterReferences, rankReferences } from "../../lib/campaigns";
-import {
-  getRequiredRecommendationCampaigns,
-  type RequiredRecommendation,
-} from "../../data/campaigns/requiredRecommendations";
-import {
-  getEquipmentRecommendationsForCampaign,
-  type EquipmentRecommendation,
-} from "../../data/campaigns/equipmentRecommendations";
-import EquipmentBadge from "./EquipmentBadge.astro";
-import InvestmentTable from "./InvestmentTable.astro";
-
-type InvestmentRow = RequiredRecommendation & { equipment: EquipmentRecommendation };
-
-const campaigns = getRequiredRecommendationCampaigns().map((campaign) => {
-  const equipmentByHero = Object.fromEntries(
-    getEquipmentRecommendationsForCampaign(campaign.url).map((recommendation) => [
-      recommendation.terminusName,
-      recommendation,
-    ]),
-  );
-
-  return {
-    ...campaign,
-    rows: campaign.recommendations.map((recommendation): InvestmentRow => {
-      const equipment = equipmentByHero[recommendation.terminusName];
-      if (!equipment) {
-        throw new Error(
-          `Missing equipment recommendation for ${recommendation.terminusName} at ${campaign.url}.`,
-        );
-      }
-      return { ...recommendation, equipment };
-    }),
-  };
-});
+import DirectoryHero from './DirectoryHero.astro';
+import EquipmentBadge from './EquipmentBadge.astro';
+import DirectoryInfographic from './DirectoryInfographic.astro';
+import { campaignPairs } from '../../lib/campaignDirectory';
+import { thumbnailUrl } from '../../lib/imageMetadata';
 ---
 
-<div class="investment-groups">
-  {campaigns.map((campaign) => (
-    <section class="campaign-investment" aria-labelledby={`investment-${campaign.url.split("/").at(-1)}`}>
-      <h3 id={`investment-${campaign.url.split("/").at(-1)}`}>
-        <a href={`${campaign.url}/`}>{campaign.name}</a>
-      </h3>
-
-      {campaign.url.endsWith("/saim-hann") && <p>Calandis equips two pistols.</p>}
-      <InvestmentTable label={`${campaign.name} recommended investment table`}>
-        <table>
-          <thead>
-            <tr>
-              <th class="icon-column" scope="col" aria-label="Hero icon"></th>
-              <th scope="col"><span>Normal</span><span>Rank</span></th>
-              <th scope="col"><span>Elite</span><span>Rank</span></th>
-              <th scope="col"><span>Elite</span><span>Active</span></th>
-              <th scope="col"><span>Elite</span><span>Passive</span></th>
-              <th scope="col"><span>Elite</span><span>Weapon</span></th>
-              <th scope="col"><span>Elite</span><span>{campaign.url.endsWith("/saim-hann") ? "Item 2" : "Defense"}</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            {campaign.rows.map((row) => {
-              const character = characterReferences[row.characterId];
-              const normalRank = rankReferences[row.normal.rankId];
-              const eliteRank = rankReferences[row.elite.rankId];
-
-              return (
+<div class="campaign-pairs">
+  {campaignPairs.map(pair => (
+    <div class="campaign-pair">
+      {pair.map(({ slug, name, faction, icon, href, image, thumbnail, heroes, tip, farmTip, mirrorOf }) => (
+        <section class="rank-panel" data-faction={faction} aria-labelledby={'investment-' + slug}>
+          <header>
+            <h3 id={'investment-' + slug}>
+              <a class="open-campaign" href={href}>
+                <img src={icon} width="40" height="40" alt="" loading="lazy" />
+                <span>{name}<span aria-hidden="true"> ›</span><small>{faction}</small></span>
+              </a>
+            </h3>
+            <a class="back-link" href={'#guides-' + pair[0].slug}>Teams ↑</a>
+          </header>
+          <table aria-label={name + ' recommended ranks and Elite abilities and gear'}>
+            <thead>
+              <tr>
+                <th scope="col">Hero</th>
+                {heroes.map(hero => <th scope="col"><DirectoryHero hero={hero} /></th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {(['normal', 'elite'] as const).map(mode => (
                 <tr>
-                  <td class="hero-icon-cell">
-                    <img src={character.portrait} alt={`${row.terminusName} portrait`} width="52" height="52" loading="lazy" /><span class="rank-name">{character.name}</span>
-                  </td>
-                  <td>
-                    <span class="rank-target" title={normalRank.name} aria-label={normalRank.name}>
-                      <img src={normalRank.badge} alt="" width="42" height="42" loading="lazy" /><span class="rank-name">{normalRank.name}</span>
-                    </span>
-                  </td>
-                  <td>
-                    <span class="rank-target" title={eliteRank.name} aria-label={eliteRank.name}>
-                      <img src={eliteRank.badge} alt="" width="42" height="42" loading="lazy" /><span class="rank-name">{eliteRank.name}</span>
-                    </span>
-                  </td>
-                  <td class="ability-target">{row.elite.active}</td>
-                  <td class="ability-target">{row.elite.passive}</td>
-                  {(["weapon", "defense"] as const).map((slot) => {
-                    const equipment = row.equipment.elite[slot];
-                    return (
-                      <td>
-                        <span class="equipment-target">
-                          <EquipmentBadge equipment={equipment} size={42} />
-                          <strong>{equipment.rank}</strong>
-                        </span>
-                      </td>
-                    );
-                  })}
+                  <th scope="row">{mode === 'normal' ? 'Normal' : 'Elite'}</th>
+                  {heroes.map(hero => (
+                    <td class="rank-cell">
+                      <img src={hero[mode].badge} width="34" height="34" alt="" loading="lazy" />
+                      {hero[mode].name}
+                    </td>
+                  ))}
                 </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </InvestmentTable>
-    </section>
+              ))}
+            </tbody>
+            <tbody>
+              <tr><th class="elite-heading" scope="rowgroup" colspan="4">Elite abilities &amp; gear</th></tr>
+              <tr><th scope="row">Active</th>{heroes.map(hero => <td>{hero.active}</td>)}</tr>
+              <tr><th scope="row">Passive</th>{heroes.map(hero => <td>{hero.passive}</td>)}</tr>
+              {(['weapon', 'defense'] as const).map(slot => (
+                <tr>
+                  <th scope="row">{slot === 'weapon' ? 'Weapon' : slug === 'saim-hann' ? 'Item 2' : 'Defense'}</th>
+                  {heroes.map(({ gear }) => (
+                    <td>
+                      <span class="gear"><EquipmentBadge equipment={gear[slot]} size={36} /><b aria-hidden="true">{gear[slot].rank}</b></span>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {slug === 'saim-hann' && <p class="gear-note">Calandis equips two pistols.</p>}
+          <p class="campaign-advice">{mirrorOf ? [tip, farmTip].join(' ') : farmTip}</p>
+          <details class="guide-art">
+            <summary>{name} infographic</summary>
+            <DirectoryInfographic image={image} preview={thumbnailUrl(thumbnail)}
+              title={'Tacticus ' + name + ' Campaign Guide'} previewTitle={name + ' Campaign Guide'} />
+          </details>
+        </section>
+      ))}
+    </div>
   ))}
 </div>
-
-<style>
-  .investment-groups {
-    display: grid;
-    gap: 1.75rem;
-  }
-
-  .campaign-investment h3 {
-    margin: 0 0 0.65rem;
-    color: #f5f5f5;
-    font-size: 1.1rem;
-  }
-
-  .campaign-investment h3 a {
-    color: inherit;
-    text-decoration-color: #66551f;
-    text-underline-offset: 0.2em;
-  }
-
-  .campaign-investment h3 a:hover,
-  .campaign-investment h3 a:focus-visible {
-    color: #f5d76e;
-  }
-
-  @media (max-width: 700px) {
-    .investment-groups {
-      gap: 1.5rem;
-    }
-  }
-</style>

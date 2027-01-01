@@ -1,0 +1,332 @@
+/* The hub shares the campaign cover, viewer and finder with the detailed guides. */
+main.tm-guide.campaign-directory .tm-cover .tm-stage {
+  min-height: 0;
+  padding-block: clamp(1.1rem, 1.7vw, 1.5rem) clamp(1.4rem, 2vw, 1.8rem);
+}
+.campaign-directory .tm-cover.tm-framed .tm-person { height: 155%; top: 40%; }
+.campaign-directory .tm-cover .tm-primary svg { transform: rotate(90deg); }
+.campaign-directory .tm-manual.tm-wrap {
+  container: campaigns / inline-size;
+  margin-top: clamp(.9rem, 1.6vw, 1.25rem);
+}
+.campaign-directory :is(.directory-section, .battle-tools) {
+  --warm: #ffdc83;
+  --line: #ffffff21;
+  --pad: clamp(12px, 1.7cqi, 21px);
+  --gap: clamp(.7rem, 1.4cqi, 1.1rem);
+  line-height: 1.5;
+}
+.campaign-directory :is(.directory-section, .battle-tools) * { box-sizing: border-box; min-width: 0; }
+.campaign-directory :is(.directory-section, .battle-tools) :is(p, h2, h3, figure) { margin: 0; }
+.campaign-directory :is(.directory-section, .battle-tools) p { color: var(--tm-copy); font-size: .91rem; text-wrap: pretty; }
+.campaign-directory :is(.directory-section, .battle-tools) :is(h2, h3) {
+  color: var(--tm-fg);
+  letter-spacing: -.03em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+.campaign-directory .directory-section h2 { font-size: clamp(1.45rem, 2.25vw, 1.9rem); }
+.campaign-directory :is(.directory-section, .battle-tools) a {
+  color: var(--warm);
+  font-weight: 580;
+  text-underline-offset: .22em;
+}
+.campaign-directory :is(.directory-section, .battle-tools) a:not(p a) {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  font-size: .91rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.campaign-directory .directory-section a:hover,
+.campaign-directory .battle-tools a:hover { text-decoration: underline; }
+.campaign-directory .tm-manual :is(a, summary, select, input, button):focus-visible {
+  outline: 3px solid var(--warm, #ffdc83);
+  outline-offset: 3px;
+  border-radius: 5px;
+}
+.campaign-directory :is(.directory-section, .battle-tools) [id] { scroll-margin-top: 1.1rem; }
+.campaign-directory .directory-section svg, .campaign-directory .battle-tools svg { flex-shrink: 0; width: 17px; height: 17px; }
+.campaign-directory .directory-section header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .2rem .65rem;
+}
+.campaign-directory .section-heading { flex-wrap: wrap; margin-bottom: .65rem; }
+.campaign-directory .campaign-jumps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .45rem;
+  margin: .35rem 0 var(--gap);
+}
+.campaign-directory .campaign-jumps a {
+  justify-content: center;
+  background: #1b1b1a;
+  border: 1px solid #44423d;
+  border-radius: 7px;
+  text-align: center;
+  padding: .25rem;
+}
+.campaign-directory .campaign-jumps a:hover { border-color: var(--warm); background: #24211a; }
+.campaign-directory :is(.campaign-pairs, .campaign-pair) { display: grid; gap: var(--gap); }
+.campaign-directory .campaign-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.campaign-directory [data-faction="Ultramarines"] { --ink: #99ccff; --wash: #142a43; }
+.campaign-directory [data-faction="Necrons"] { --ink: #c4ec85; --wash: #21341b; }
+.campaign-directory [data-faction="Black Legion"] { --ink: #ffad91; --wash: #3d221b; }
+.campaign-directory [data-faction="Astra Militarum"] { --ink: #c3df93; --wash: #29301a; }
+.campaign-directory [data-faction="Orks"] { --ink: #9ee990; --wash: #213322; }
+.campaign-directory [data-faction="Black Templars"] { --ink: #e4decb; --wash: #302d28; }
+.campaign-directory [data-faction="Aeldari"] { --ink: #ffabbf; --wash: #39212c; }
+.campaign-directory [data-faction="Thousand Sons"] { --ink: #87e0f5; --wash: #0d343e; }
+.campaign-directory .campaign-pair > * {
+  container: team / inline-size;
+  position: relative;
+  background: linear-gradient(110deg, var(--wash), #191918 86%);
+  padding: var(--pad);
+  border: 1px solid #484641;
+  border-radius: 11px;
+}
+.campaign-directory #guides-indomitus .campaign-choice:first-child {
+  border-color: transparent;
+  background: linear-gradient(110deg, var(--wash), #191918 86%) padding-box,
+    linear-gradient(110deg,#e0b045,#ffdf92 16%,#e9bb53 41%,#5c4523 82%,#d3a347) border-box;
+}
+.campaign-directory [data-faction="Ultramarines"] .open-campaign img,
+.campaign-directory [data-faction="Aeldari"] .open-campaign img { filter: brightness(1.4); }
+.campaign-directory .campaign-pair .open-campaign { gap: .65rem; color: var(--tm-fg); }
+.campaign-directory .open-campaign > span { font-size: 1.23rem; font-weight: 700; line-height: 1.16; }
+.campaign-directory .open-campaign small {
+  display: block; font-size: .88rem; margin-top: .16rem;
+  color: var(--ink); font-weight: 530; letter-spacing: -.015em;
+}
+.campaign-directory .campaign-pair header > a { flex: none; }
+.campaign-directory .open-campaign img { flex: none; object-fit: contain; }
+.campaign-directory .campaign-choice { display: flex; flex-direction: column; }
+.campaign-directory .campaign-choice .open-campaign::after {
+  content: ''; position: absolute; inset: 0; border-radius: 10px;
+}
+.campaign-directory .campaign-choice .open-campaign:is(:hover, :focus-visible)::after {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.campaign-directory .campaign-choice :is(.rank-jump, .farm-stage) { position: relative; }
+.campaign-directory .squad {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem;
+  margin: .95rem 0 .75rem;
+}
+.campaign-directory .squad:has(.farm-stage) { margin-bottom: 0; }
+.campaign-directory .directory-hero {
+  display: flex; align-items: center; justify-content: center; gap: .45rem;
+  text-align: center; line-height: 1.25; letter-spacing: -.02em;
+}
+.campaign-directory .directory-hero img { border-radius: 50%; flex: none; }
+.campaign-directory .short-name { display: none; }
+.campaign-directory .squad .directory-hero { font-weight: 530; font-size: .9rem; }
+.campaign-directory .directory-section .team-tip,
+.campaign-directory .directory-section .shards { text-align: center; margin-block: auto; }
+.campaign-directory .directory-section .shards { font-size: .85rem; }
+.campaign-directory .shards strong { color: var(--ink); }
+.campaign-directory .squad .farm-stage {
+  width: 100%; justify-content: center; font-weight: 690; font-size: 1rem; border-radius: 6px;
+}
+.campaign-directory .farm-stage:hover { background: #ffffff0c; }
+
+/* Keep a stage selection independent from the two repeatable material sources. */
+.campaign-directory .battle-tools {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: clamp(1.2rem, 3cqi, 2.4rem);
+  padding-block: clamp(1.45rem, 3.3cqi, 2.6rem);
+  margin-block: clamp(1.45rem, 3.3cqi, 2.6rem);
+  border-block: 1px solid #383733;
+}
+.campaign-directory .battle-tools #find-battle { margin-bottom: .4rem; padding: var(--pad); }
+.campaign-directory .battle-tools h2 { font-size: 1.35rem; margin-bottom: .75rem; }
+.campaign-directory #find-battle p { margin-top: .8rem; }
+.campaign-directory :is(#find-battle, .farming) p a { text-decoration: underline; }
+.campaign-directory .academy { padding-inline: .15rem; }
+.campaign-directory .farming > div { display: flex; flex-wrap: wrap; gap: 0 1.15rem; }
+.campaign-directory .battle-tools .farming h2 { color: var(--warm); }
+.campaign-directory .farming p + div { margin-block: .3rem; }
+
+/* Keep a campaign beside its Mirror when jumping from the cover. */
+.campaign-directory .rank-jumps {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem;
+}
+.campaign-directory .rank-jumps > div {
+  display: grid; grid-template-columns: 1.3fr 1fr;
+  background: #1b1b1a; border-radius: 8px; border: 1px solid #44423d;
+}
+.campaign-directory .rank-jumps a {
+  justify-content: center; gap: .3rem; padding: .25rem;
+  text-align: center; font-size: .86rem;
+}
+.campaign-directory .rank-jumps img { flex: none; }
+.campaign-directory .rank-jumps a + a { border-left: 1px solid #44423d; }
+.campaign-directory .rank-jumps a:hover { background: #29251e; }
+@container campaigns (width < 66rem) {
+  .campaign-directory .rank-jumps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container campaigns (width < 35rem) {
+  .campaign-directory .rank-jumps { grid-template-columns: minmax(0, 1fr); gap: .28rem; }
+  .campaign-directory .directory-section .rank-jumps a { font-size: .82rem; }
+}
+@container campaigns (width < 15rem) {
+  .campaign-directory .rank-jumps > div { grid-template-columns: minmax(0, 1fr); }
+  .campaign-directory .rank-jumps a + a { border-left: 0; border-top: 1px solid #44423d; }
+}
+
+/* Investment rows compare the same three heroes in the same order. */
+.campaign-directory .rank-intro {
+  display: grid; grid-template-columns: 1fr 1.1fr;
+  align-items: center; gap: 1rem clamp(1.5rem, 3.5cqi, 2.75rem);
+  margin: 1rem 0 1.8rem;
+}
+.campaign-directory .rank-intro h3 { color: var(--warm); font-size: 1.36rem; }
+.campaign-directory .rank-intro p { font-size: 1rem; margin-block: .8rem; line-height: 1.65; }
+.campaign-directory .rank-intro strong { color: var(--tm-fg); }
+.campaign-directory .campaign-sheet > a { width: 100%; display: block; }
+.campaign-directory .campaign-sheet img { width: 100%; height: auto; display: block; border-radius: 6px; }
+.campaign-directory .campaign-sheet > a:hover { outline: 2px solid var(--warm); border-radius: 6px; }
+.campaign-directory .campaign-sheet figcaption {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .6rem;
+}
+.campaign-directory .campaign-sheet .last-updated {
+  color: var(--tm-muted) !important; font-size: .8rem !important; margin: 0 !important;
+}
+.campaign-directory .rank-panel { display: flex; flex-direction: column; }
+.campaign-directory .rank-panel table {
+  table-layout: fixed; border-collapse: collapse; width: 100%;
+  margin-block: .6rem; font-size: .9rem; font-variant-numeric: tabular-nums;
+}
+.campaign-directory .rank-panel th,
+.campaign-directory .rank-panel td { padding: .35rem .1rem; text-align: center; line-height: 1.25; }
+.campaign-directory .rank-panel th[scope="row"],
+.campaign-directory .rank-panel thead th:first-child {
+  text-align: left; color: var(--tm-copy); width: 19%; font-weight: 540;
+}
+.campaign-directory .rank-panel .elite-heading { color: var(--ink); background: #0003; }
+.campaign-directory .rank-panel tbody tr { border-top: 1px solid var(--line); }
+.campaign-directory .rank-panel thead th { font-weight: 600; letter-spacing: -.015em; }
+.campaign-directory thead .directory-hero { flex-direction: column; gap: .3rem; }
+.campaign-directory .rank-panel td { font-weight: 570; }
+.campaign-directory .rank-panel .rank-cell { color: #ffe8b4; }
+.campaign-directory .rank-panel .rank-cell img { display: block; margin: 0 auto .25rem; }
+.campaign-directory .gear { display: inline-flex; align-items: center; gap: .16rem; vertical-align: middle; }
+.campaign-directory .directory-section :is(.gear-note, .campaign-advice) {
+  color: var(--tm-copy); font-size: .88rem; margin: .45rem 0; line-height: 1.5;
+}
+.campaign-directory .directory-section .gear-note { color: var(--ink); font-weight: 550; }
+.campaign-directory .guide-art { margin-top: auto; }
+.campaign-directory .guide-art summary {
+  padding: .75rem 0 .05rem; min-height: 44px; color: var(--warm);
+  font-weight: 580; font-size: .9rem; cursor: pointer;
+}
+.campaign-directory .guide-art[open] summary { padding-bottom: .65rem; }
+.campaign-directory .campaign-pair:has(.guide-art[open]) { align-items: start; }
+
+@container campaigns (width < 56rem) {
+  .campaign-directory .battle-tools, .campaign-directory .rank-intro { grid-template-columns: minmax(0, 1fr); }
+  .campaign-directory .battle-tools .farming { max-width: 42rem; }
+  .campaign-directory .rank-intro .campaign-sheet { max-width: 38rem; }
+  .campaign-directory .rank-intro h3 { font-size: 1.18rem; }
+  .campaign-directory .rank-intro p { font-size: .92rem; }
+}
+@container campaigns (width < 44rem) {
+  .campaign-directory .campaign-pair { grid-template-columns: minmax(0, 1fr); }
+}
+@container campaigns (width < 33rem) {
+  .campaign-directory .campaign-jumps { gap: .32rem; }
+  .campaign-directory .directory-section .campaign-jumps a { font-size: .78rem; padding: .22rem; }
+  .campaign-directory .directory-section .section-heading a { font-size: .83rem; }
+  .campaign-directory .directory-section .team-tip { font-size: .85rem; }
+  .campaign-directory .section-heading { margin-bottom: .35rem; }
+}
+@container campaigns (width < 20rem) {
+  .campaign-directory .campaign-jumps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .campaign-directory .directory-section .section-heading h2 { font-size: 1.3rem; }
+  .campaign-directory .directory-section .section-heading a { font-size: .8rem; }
+  .campaign-directory .directory-section .section-heading svg { width: 15px; }
+}
+@container campaigns (width < 15rem) {
+  .campaign-directory .campaign-jumps { grid-template-columns: minmax(0, 1fr); }
+}
+@container team (width < 31rem) {
+  .campaign-directory .squad .directory-hero { flex-direction: column; font-size: .83rem; gap: .3rem; }
+  .campaign-directory .squad { margin-block: .55rem; }
+  .campaign-directory .squad img { width: 40px; height: 40px; }
+  .campaign-directory .open-campaign > span { font-size: 1.09rem; }
+  .campaign-directory .campaign-pair .open-campaign { gap: .5rem; }
+  .campaign-directory .rank-panel table { font-size: .84rem; }
+  .campaign-directory .rank-panel .rank-cell img { width: 30px; height: 30px; }
+  .campaign-directory .rank-panel :is(th,td) { padding: .29rem .06rem; }
+}
+@container team (width < 25rem) {
+  .campaign-directory .campaign-pair .open-campaign img { width: 35px; height: 35px; }
+  .campaign-directory .campaign-pair .open-campaign small { font-size: .81rem; }
+  .campaign-directory .campaign-pair header > a { font-size: .84rem; }
+  .campaign-directory .squad .directory-hero, .campaign-directory .rank-panel table { font-size: .79rem; }
+  .campaign-directory .squad img, .campaign-directory .rank-panel th img { width: 38px; height: 38px; }
+  .campaign-directory .rank-panel table thead th:first-child { width: 20%; }
+  .campaign-directory .rank-panel .equipment-badge { --equipment-size: 32px !important; }
+  .campaign-directory .directory-section .shards { font-size: .8rem; }
+}
+/* Keep the full name available to assistive technology when a nickname is displayed. */
+@container team (width < 23rem) {
+  .campaign-directory thead .hero-label:has(+ .short-name) {
+    position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden;
+  }
+  .campaign-directory thead .short-name { display: inline; }
+}
+@container team (width < 19rem) {
+  .campaign-directory .campaign-pair .open-campaign > span { font-size: 1rem; }
+  .campaign-directory .squad .hero-label:has(+ .short-name) {
+    position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden;
+  }
+  .campaign-directory .squad .short-name { display: inline; }
+  .campaign-directory .rank-panel table { font-size: .76rem; }
+  .campaign-directory .squad { gap: .15rem; }
+}
+@container team (width < 17rem) {
+  /* Keep each row of three answers together by moving its label above the values. */
+  .campaign-directory .rank-panel :is(table, thead, tbody) { display: block; }
+  .campaign-directory .rank-panel tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .campaign-directory .rank-panel thead th:first-child { position: absolute; clip-path: inset(50%); }
+  .campaign-directory .rank-panel :is(th[scope="row"], .elite-heading) {
+    width: auto; grid-column: 1 / -1; text-align: center;
+  }
+  .campaign-directory .rank-panel table { font-size: min(.8rem, 7.5cqi); }
+  .campaign-directory .rank-panel .directory-hero { font-size: min(.8rem, 5.8cqi); }
+  .campaign-directory .rank-panel .rank-cell { text-wrap: balance; }
+}
+@container team (width < 14rem) {
+  .campaign-directory .campaign-pair header { flex-wrap: wrap; }
+  .campaign-directory .squad { grid-template-columns: 1fr; gap: .28rem; }
+  .campaign-directory .squad > div { display: flex; gap: .25rem; justify-content: space-between; }
+  .campaign-directory .squad .directory-hero { flex-direction: row; gap: .35rem; font-size: min(.88rem, 8.1cqi); }
+  .campaign-directory .squad .farm-stage { gap: .15rem; flex: none; width: auto; min-width: 44px; }
+}
+@media (max-width: 760px) {
+  .campaign-directory .tm-cover.tm-framed .tm-person { height: 142%; top: 40%; left: 80%; }
+  .campaign-directory .tm-cover .tm-buttons { gap: .5rem; }
+}
+@media (max-width: 2150px) {
+  body:has(.campaign-directory) .floating-widgets:has([data-referral-reminder]:not([hidden])) {
+    right: env(safe-area-inset-right);
+  }
+  body:has(.campaign-directory) [data-referral-reminder] {
+    width: 44px; min-height: 44px; padding: 6px; justify-content: center;
+    border-radius: 12px 0 0 12px; box-sizing: border-box; box-shadow: none;
+  }
+  body:has(.campaign-directory) [data-referral-reminder] span {
+    position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden;
+  }
+}
+@media (max-width: 1270px) {
+  body:has([data-referral-widget]:not([hidden])) .campaign-directory .tm-manual {
+    width: auto; margin-inline: 3vw calc(50px + env(safe-area-inset-right));
+  }
+}

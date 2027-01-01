@@ -1,7 +1,7 @@
 export const campaignLanding = {
   title: "Warhammer 40,000: Tacticus Campaign Guides",
   subtitle:
-    "Pick your next campaign or find a first move for the battle in front of you.",
+    "Start with Indomitus. Farm 15, 30 and 45 for Mirror heroes.",
   description:
     "Warhammer 40,000: Tacticus campaign guides with Normal and Elite campaign teams, character ranks, and replay-backed stage strategies.",
   heroImage: "/images/web/CampaignGuideBanner.webp",
