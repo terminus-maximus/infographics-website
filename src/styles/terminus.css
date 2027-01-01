@@ -298,9 +298,11 @@ html:has(:is(.tm-viewer, .tm-finder, .tm-drawer)[open]) {
   color: var(--tm-gold);
   border-radius: 7px;
 }
+#explore-menu > * + * {
+  border-top: 1px solid #ffffff14;
+}
 .tm-menu-row {
   position: relative;
-  border-top: 1px solid #ffffff14;
 }
 .tm-menu-row > a {
   width: calc(100% - 44px);
