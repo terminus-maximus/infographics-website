@@ -14,6 +14,7 @@ const columns = [
 const hp = (n: number) => Math.round(n).toLocaleString('en-US');
 const percent = (weight: number) => weight + '%';
 const example = rows.find(r => r.hero.abilities[1].id === 'MedicusMinistorum');
+const scarabs = rows.find(r=>r.hero.abilities[0].id==='ScarabHive');
 const chalice = rows.find(r => r.relicHealing > 0);
 const waveCounts = Array.from({length:reference.waves+1},(_,i)=>i);
 const counts = Array.from({length:reference.defaultAttacks+1},(_,i)=>i);
@@ -21,7 +22,7 @@ const risks = Array.from({length:reference.allies},(_,i)=>i+1);
 ---
 <div class="intro">
   <h2 id="healing-title">Heal &amp; repair</h2>
-  <p>Four wounded allies stand next to each hero. Each can use every point of healing or repair. Healing counts for {percent(weights.healing)}, Revive for {percent(weights.revive)}, Toughness for {percent(weights.toughness)} and Attack for {percent(weights.attack)}.</p>
+  <p>We count healing, repairs and extra actions for four wounded neighbours. Healing counts for {percent(weights.healing)}, Revive for {percent(weights.revive)}, Toughness for {percent(weights.toughness)} and Attack for {percent(weights.attack)}.</p>
   <p class="conditions">Max A2 · Level 60 abilities · Rank 10 relics · All scores out of 10</p>
   <div class="inline guide-links">
     <a href="#healing/turns">HP per turn ↓</a>
@@ -31,14 +32,17 @@ const risks = Array.from({length:reference.allies},(_,i)=>i+1);
 <details class="note healing-method">
   <summary>How we test Heal &amp; repair</summary>
   <p><strong>Combat.</strong> We use Attack ({percent(weights.attack)}) and Toughness ({percent(weights.toughness)}) from the <a href="#matrix">hero matrix</a>. Under each name you’ll see the hero’s rank among these {rows.length} and their score on combat alone. We rank before rounding.</p>
-  <p><strong>Healing ({percent(weights.healing)}).</strong> Each hero has four eligible neighbours with unlimited missing HP. Count every automatic heal and the best single action. One group heal or repair can replace a normal action once in {reference.waves} waves. Use the midpoint for variable healing. Only the four allies count. An attack with several hits triggers Isabella’s passive once.</p>
+  <p><strong>Healing ({percent(weights.healing)}).</strong> Each hero has four eligible neighbours with unlimited missing HP. Count every automatic heal and the best single action. One group heal or repair can replace a normal action once in {reference.waves} waves. Use the midpoint for variable healing. An attack with several hits triggers Isabella’s passive once.</p>
+  <p>We add the HP removed by extra allied attacks or restored by summoned mechanics. Each point counts as much as one HP healed. The small HP figure shows actual healing and repairs by the hero. We list extra contributions separately under the name.</p>
+  {scarabs && <p><strong>Aleph-Null.</strong> Two Scarabs cost one repair. We allow five swarms on the board and a 50% chance to split once per swarm. A split costs the parent its attack. After the repair cost, Aleph averages {hp(scarabs.restored)} HP repaired and {hp(scarabs.allyAction)} extra damage per wave.</p>}
+  <p><strong>Baldr.</strong> Five manual heals trigger five delayed heals. His helm gets a melee target half the time on eligible turns. Those strikes count toward Attack. His final action protects the group once.</p>
   <p>For the scale, we give each ally the median armour of a Wave Clear hero ({hp(reference.armour)}). A Hormagaunt, Warrior and Tyrant Guard making one melee attack each deal {hp(reference.damage)} damage per ally. Restoring {hp(reference.fullHealing)} HP across four allies earns 10. That benchmark stays fixed as you change the attack count.</p>
   {example && <p>For example, {example.hero.name} restores {hp(example.passive)} HP from {survived} separate attacks, plus a normal heal of {hp(example.normal-example.passive)} HP. Once in {reference.waves} waves her active heals the four allies for {hp(example.group)} HP in place of the normal heal. That averages {hp(example.restored)} HP per wave at the default setting.</p>}
   <p><strong>Revive ({percent(weights.revive)}).</strong> By default one ally takes a lethal hit per wave. One of the first {reference.waves-1} hits is an Overkill. In the final wave you can put up to {reference.allies} different allies at risk in the same turn. Reinforcements keep all four places filled. Each active gets one use across the {reference.waves} waves.</p>
   <p>Baldr protects the group in the last wave. We exclude his own life. Isabella can resurrect one fallen character. Incisus and Rotbone get one chance per turn, even when several allies fall. Only Rotbone’s passive works on Overkill.</p>
   <p>Half the credit is for the share of characters brought back. The other half is for how much of their {hp(reference.health)} HP the ability returns, counting a failed save as zero. All allies are eligible, adjacent and have space to return.</p>
   {chalice && <p><strong>Chalice of Baal.</strong> The first adjacent death each turn heals Nicodemus and his neighbours. By default, one enemy dies beside him each wave. All four allies receive {hp(chalice.relicHealing/reference.allies)} HP each, even if he attacks. We count only their healing. His own HP and the relic’s melee damage bonus earn no healing points.</p>}
-  <p>These are separate tests. Changing the test conditions here leaves the tier list unchanged. We leave out summons, extra maximum HP, self-healing and healing next turn.</p>
+  <p>These are separate tests. Changing the test conditions here leaves the tier list unchanged. We exclude temporary maximum HP and the healer’s own HP.</p>
 </details>
 <div class="pressure">
   <label for="survivedAttacks">Attacks survived across all four allies

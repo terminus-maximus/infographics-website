@@ -48,7 +48,10 @@ test('the stronger effect counts in full, plus half the weaker before the 60% we
     close(f.toughness, base.toughness / 10);
     close(f.damage, (10 * r.extra) / ref.weapons[r.kind].left);
     close(f.protection, (10 * r.saved) / ref.fullHealing);
-    close(f.support, Math.min(10, Math.max(f.damage, f.protection) + 0.5 * Math.min(f.damage, f.protection)));
+    close(r.support, supportValue(f.damage, f.protection));
+    close(f.support, r.support * 0.25 + r.team.mixed * 0.75);
+    const { damage, protection, endurance, coverage } = r.team;
+    close(r.team.mixed, supportValue(Math.max(damage, endurance.gain), protection) * coverage);
     close(r.score, 0.2 * f.attack + 0.2 * f.toughness + 0.6 * f.support);
     assert.equal(r.rank, 1 + rows.filter((x) => x.score > r.score).length);
     assert.equal(r.combatRank, 1 + rows.filter((x) => x.combat > r.combat).length);
@@ -190,4 +193,15 @@ test('an unreviewed support ability fails closed', () => {
   const changed = structuredClone(data);
   changed.heroes.find((h) => h.slug === 'sibyll').abilities[1].id = 'Unreviewed';
   assert.throws(() => supportRanking(changed), /Review Support kit for Sibyll/);
+});
+
+test('mixed teams account for positioning, frontline exposure and survival across quiet rounds', () => {
+  const toth = row('toth').team.endurance;
+  close(toth.withKit.held, 6);
+  close(toth.base.held, 4.11248285322363);
+  close(row('eldryon').team.coverage, 16 / 24);
+  close(row('shadowsun').team.share, 9 / 16);
+  close(row('thoread').team.share, 0.75);
+  close(row('sibyll').team.reliability, 7343 / (2 * 7984.6));
+  close(row('pestillian').team.share, 1.5 / 4);
 });

@@ -3,7 +3,7 @@ export const hordeWeights = Object.freeze({ onslaught: 60, lre: 20, survival: 20
 const letters = ['S', 'A', 'B', 'C', 'D', 'F'];
 
 // Compare tier first so the higher Support bar still applies. Within a tier
-// use the exact position in each role, never the incomparable raw scores.
+// use the full-precision position on the fixed January scale for each role.
 export function onslaughtRatings(bySlug) {
   const sorted = Object.entries(bySlug).sort(
     ([, a], [, b]) => letters.indexOf(a.grade) - letters.indexOf(b.grade) || b.standing - a.standing,

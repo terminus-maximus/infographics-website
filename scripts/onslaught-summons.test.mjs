@@ -33,9 +33,11 @@ test('all 19 summoners use the same three targets, A2 baselines, six rounds and 
   for (const r of rows) {
     const b = model.baseline(r.hero);
     const f = r.factors;
-    close(f.attack, b.attack / 10);
-    close(f.toughness, b.toughness / 10);
-    close(r.combat, b.score);
+    if (['celestine', 'xybia'].includes(r.hero.slug)) assert.ok(f.attack > b.attack / 10);
+    else close(f.attack, b.attack / 10);
+    if (['anuphet', 'typhus', 'dreir'].includes(r.hero.slug)) assert.ok(f.toughness > b.toughness / 10);
+    else close(f.toughness, b.toughness / 10);
+    close(r.combat, (f.attack + f.toughness) / 2);
     assert.equal(r.rank, 1 + rows.filter((x) => x.score > r.score).length);
     assert.equal(r.combatRank, 1 + rows.filter((x) => x.combat > r.combat).length);
     let hp = 0,
@@ -48,21 +50,18 @@ test('all 19 summoners use the same three targets, A2 baselines, six rounds and 
         start.trials.map((t) => t.target),
         model.targets.map((t) => t.name),
       );
-      assert.equal(start.rounds.length, new Set(start.rounds).size);
-      assert.ok(start.rounds.every((n) => ref.rounds.includes(n)));
-      assert.deepEqual(
-        start.schedule.map((x) => x.round),
-        ref.rounds,
-      );
-      assert.deepEqual(
-        start.rounds,
-        start.schedule.filter((x) => x.summoned + x.returned > 0).map((x) => x.round),
-      );
-      assert.equal(
-        start.fighters,
-        start.schedule.reduce((n, x) => n + x.summoned, 0),
-      );
-      waves += start.rounds.length;
+      assert.ok(start.deployed >= 0 && start.deployed <= ref.rounds.length);
+      assert.ok(start.turns >= 0 && start.turns <= ref.fullTotal);
+      if (start.schedule) {
+        assert.equal(start.schedule.length, ref.rounds.length);
+        assert.equal(start.deployed, start.schedule.filter((w) => w.new + w.back > 0).length);
+        assert.equal(
+          start.placed,
+          start.schedule.reduce((n, w) => n + w.new, 0),
+        );
+        assert.ok(start.fighters >= start.placed);
+      }
+      waves += start.deployed;
       total += start.fighters;
       for (const [i, t] of start.trials.entries()) {
         const cap = model.targets[i].health;
@@ -73,10 +72,9 @@ test('all 19 summoners use the same three targets, A2 baselines, six rounds and 
       }
     }
     close(f.damage, (10 * hp) / 6);
-    close(f.total, (10 * total) / 24);
-    close(f.replacement, (10 * waves) / 12);
-    close(r.score, (r.fresh.score + r.wounded.score) / 2);
-    close(r.score, 0.4 * b.score + 0.275 * (f.replacement + f.total) + 0.05 * f.damage);
+    close(f.total, Math.min(10, (10 * total) / 24));
+    close(f.replacement, 10 * ((0.4 * waves) / 12 + (0.6 * r.turns) / 12));
+    close(r.score, 0.4 * r.combat + 0.275 * (f.replacement + f.total) + 0.05 * f.damage);
     assert.ok(r.note.length > 0);
   }
 });
@@ -100,8 +98,8 @@ test('summon stats belong to the ability or relic that produced them. Decoys are
 
 test('one-use and repeat deployment policies survive the loss of every previous group', () => {
   for (const slug of ['bellator', 'yarrick', 'corrodius', 'dreir', 'isaak', 'the-patermine', 'abraxas']) {
-    assert.deepEqual(row(slug).fresh.rounds, [3]);
-    assert.deepEqual(row(slug).wounded.rounds, [3]);
+    assert.equal(row(slug).fresh.deployed, 1);
+    assert.equal(row(slug).wounded.deployed, 1);
   }
   for (const slug of [
     'tan-gida',
@@ -112,29 +110,30 @@ test('one-use and repeat deployment policies survive the loss of every previous 
     'celestine',
     'mataneo',
   ]) {
-    assert.deepEqual(row(slug).fresh.rounds, ref.rounds);
-    assert.deepEqual(row(slug).wounded.rounds, ref.rounds);
+    assert.equal(row(slug).fresh.deployed, 6);
+    assert.equal(row(slug).wounded.deployed, 6);
   }
-  assert.deepEqual(row('creed').fresh.rounds, [1, 3]);
-  assert.deepEqual(row('xybia').fresh.rounds, [3, 4, 5, 6, 8]);
-  for (const slug of ['archimatos', 'parasite-of-mortrex', 'typhus']) {
-    const r = row(slug);
-    assert.deepEqual(r.fresh.rounds, [3]);
-    assert.deepEqual(r.wounded.rounds, ref.rounds);
-    close(r.factors.replacement, 35 / 6);
-    assert.equal(r.wounded.fighters - r.fresh.fighters, 5);
-    close(r.wounded.score - r.fresh.score, 0.275 * (50 / 6 + 50 / 12));
+  assert.equal(row('creed').deployed, 2);
+  assert.equal(row('xybia').deployed, 5);
+  for (const slug of ['archimatos', 'typhus']) {
+    assert.equal(row(slug).fresh.deployed, 1);
+    assert.equal(row(slug).wounded.deployed, 6);
   }
+  close(row('parasite-of-mortrex').fresh.deployed, 1 + 5 * 0.35);
+  close(row('parasite-of-mortrex').wounded.deployed, 6);
+  close(row('parasite-of-mortrex').fighters, 5.375);
+  close(row('shosyl').turns, 11.09375);
+  close(row('xybia').fighters, 6);
 });
 
 test('missing relics remove the exact deployment, command or return they grant', () => {
   const bare = structuredClone(data);
   bare.kit.byHero = {};
   const list = summonsRanking(bare).rows;
-  assert.deepEqual(row('anuphet', list).fresh.rounds, [3]);
+  assert.equal(row('anuphet', list).fresh.deployed, 1);
   assert.equal(row('anuphet', list).fresh.trials[0].deployed.length, 2);
-  assert.equal(row('celestine', list).fresh.rounds.length, 2);
-  assert.equal(row('typhus', list).wounded.rounds.length, 0);
+  assert.equal(row('celestine', list).fresh.deployed, 2);
+  assert.equal(row('typhus', list).wounded.deployed, 0);
   close(row('typhus', list).factors.damage, 0);
   close(row('typhus', list).factors.total, 0);
   assert.ok(row('archimatos', list).factors.damage < row('archimatos').factors.damage);
@@ -148,40 +147,41 @@ test('new bodies are counted separately from the waves they cover and any return
     anuphet: '131111',
     'winged-prime': '121111',
     'tan-gida': '111111',
-    shosyl: '111111',
     celestine: '110000',
-    archimatos: '030000',
-    xybia: '011111',
+    archimatos: '050000',
     typhus: '010000',
-    'parasite-of-mortrex': '010000',
     creed: '120000',
-    bellator: '030000',
-    dreir: '030000',
-    abraxas: '030000',
+    bellator: '004000',
+    dreir: '040000',
+    abraxas: '050000',
     yarrick: '020000',
-    corrodius: '010000',
+    corrodius: '000600',
     'the-patermine': '010000',
-    isaak: '010000',
+    isaak: '020000',
   };
-  for (const r of rows) {
-    const key = r.hero.slug;
-    const expected = schedules[key];
-    const wounded =
-      { archimatos: '131111', 'parasite-of-mortrex': '111111', typhus: '111111' }[key] ?? expected;
-    assert.equal(r.fresh.schedule.map((w) => w.summoned).join(''), expected, key);
-    assert.equal(r.wounded.schedule.map((w) => w.summoned).join(''), wounded, key);
+  for (const [key, fresh] of Object.entries(schedules)) {
+    const wounded = { archimatos: '151111', typhus: '232222' }[key] ?? fresh;
+    const r = row(key);
+    assert.equal(r.fresh.schedule.map((w) => w.new).join(''), fresh, key);
+    assert.equal(r.wounded.schedule.map((w) => w.new).join(''), wounded, key);
   }
   assert.deepEqual(
-    row('celestine').fresh.schedule.map((w) => w.returned),
+    row('celestine').fresh.schedule.map((w) => w.back),
     [0, 0, 1, 1, 1, 1],
   );
-  assert.equal(row('celestine').factors.replacement, 10);
+  close(row('celestine').factors.replacement, 9.5);
   close(row('celestine').factors.total, (10 * 2) / 12);
+  assert.equal(row('corrodius').fighters, 7);
+  close(row('abraxas').fighters, 5 + 2 / 3);
+  const typhus = row('typhus');
+  close(typhus.wounded.fighters, 13);
+  close(typhus.factors.total, (10 * ((13 + 4 / 3) / 2)) / 12);
+  assert.ok(typhus.wounded.results.every((r) => r.events.every((e) => e.available <= 3)));
   assert.equal(row('mataneo').factors.total, 10);
   assert.equal(row('tan-gida').factors.total, 5);
   assert.equal(row('creed').factors.total, 2.5);
   assert.equal(row('tan-gida').factors.replacement, 10);
-  close(row('creed').factors.replacement, (10 * 2) / 6);
+  close(row('creed').factors.replacement, 10 * ((0.4 * 2) / 6 + (0.6 * 6) / 12));
   assert.deepEqual(
     rows.slice(0, 5).map((r) => r.hero.slug),
     ['mataneo', 'snotflogga', 'anuphet', 'winged-prime', 'tan-gida'],

@@ -1,6 +1,6 @@
 ---
 import type { matchupData } from '../../lib/onslaught-data.mjs';
-import type { supportRanking } from '../../lib/onslaught-support.mjs';
+import {mixedShare, type supportRanking} from '../../lib/onslaught-support.mjs';
 import RoleRanking from './RoleRanking.astro';
 
 interface Props { data: ReturnType<typeof matchupData>; study: ReturnType<typeof supportRanking> }
@@ -20,19 +20,21 @@ const example = rows.find(r => r.hero.slug === 'calgar');
 <section id="support" class="match-page" aria-labelledby="support-title">
   <div class="intro">
     <h2 id="support-title">Support</h2>
-    <p>How much more damage can four allies deal, and how much less do they take? We run the same tests with and without the Support hero. The better of those two scores counts in full. Add half the other, up to 10.</p>
+    <p>How much more damage can four allies deal, and how much less do they take? We compare an ideal lineup with a mixed team under pressure.</p>
     <p class="conditions">Attack {weights.attack}% · Toughness {weights.toughness}% · Support {weights.support}% · All scores out of 10</p>
-    <p class="conditions">These are favourable matchups. Check the conditions under each name before building a team.</p>
+    <p class="conditions">Extra damage and HP saved show the ideal team. Support combines {100-mixedShare*100}% ideal and {mixedShare*100}% mixed.</p>
   </div>
   <details class="note">
     <summary>How we test Support</summary>
-    <p>Each hero brings four compatible allies. We average the change in HP across the {reference.waves} waves on rounds {reference.rounds.join(', ')}. We use max A2 stats, level 60 abilities and applicable rank 10 relics. The <a href="#matrix">hero matrix</a> supplies Attack and Toughness.</p>
+    <p><strong>Two teams.</strong> For each team we take the stronger of extra damage and protection, then add half the weaker score, up to 10. Check the ideal and mixed results under each name.</p>
+    <p>In a mixed lineup we usually give a specialist three eligible attackers. We scale the benefit by how long the hero can withstand two sets of enemy attacks up close, or one set for a wider aura. When a hero can hold a lane through healing or a second life, we compare waves survived with and without it. We use the better of that gain and the damage bonus.</p>
+    <p><strong>Ideal team.</strong> Each hero brings four compatible allies. We average the change in HP across the {reference.waves} waves on rounds {reference.rounds.join(', ')}. We use max A2 stats, level 60 abilities and applicable rank 10 relics. The <a href="#matrix">hero matrix</a> supplies Attack and Toughness.</p>
     <p><strong>Extra damage.</strong> Each ally attacks a fresh Hormagaunt, a shield-down Warrior and a moving Guard in separate tests. The typical melee attack deals {melee.hits} hits of {hp(melee.damage)} at {melee.pierce}% pierce. For ranged bonuses we use Morvenn Vahl’s {ranged.hits} hits of {hp(ranged.damage)} at {ranged.pierce}% pierce. When a bonus works both ways, we keep the higher legal score. Only damage up to the enemy’s remaining HP counts.</p>
     <p>Ten points means the allies remove all the HP their unassisted attacks leave behind. That’s {hp(melee.left)} HP in melee or {hp(ranged.left)} at range across the three tests. A single marked enemy helps one ally in each test. With four nearby allies, at most two enemies can stand next to the hero.</p>
     {example && <p>For example, Imperial allies already kill the Hormagaunt without Calgar. His bonus removes another {hp(example.extra)} HP across the Warrior and Guard tests. That earns {example.factors.damage.toFixed(2)} for extra {example.kind} damage.</p>}
     <p><strong>HP saved.</strong> Each ally has {hp(reference.health)} HP and {hp(reference.armour)} armour. They take a melee attack from a Hormagaunt, a Warrior and a Guard. We average all six attack orders so the same enemy doesn’t always hit a fresh shield first. Preventing all {hp(reference.fullHealing)} HP of damage to the four allies earns 10. Shields absorb damage before armour. A taunt costs the team the HP the hero loses instead.</p>
     <p>A stun reduces damage by {data.combat.effects.stunnedDmgReductionPct}% and suppression by {data.combat.effects.pinnedDmgReductionPct}%. We target a Warrior first, then a Guard for a second adjacent enemy. The friendly Tyrant Guard uses <a href="https://tacticus.wiki.gg/wiki/HDTW_DamPen#Tyrant_Guard">Guardian Organism</a>. The enemy Guard doesn’t. A fresh wave resets the allies and all targets except a surviving marked enemy. We keep the hero’s cooldowns and one-use limits.</p>
-    <p>These tests leave out normal equipment, critical hits, summons, healing, terrain and movement value. None of the three enemies flies or deals Psychic damage.</p>
+    <p>Team bonuses exclude ordinary gear, critical hits, summons, terrain and movement. Personal healing never counts as HP restored to allies. None of the three enemies flies or deals Psychic damage.</p>
   </details>
   <RoleRanking role="support" rows={rows} weights={weights} columns={columns} />
   <a href="#support">Back to the Support ranking ↑</a>

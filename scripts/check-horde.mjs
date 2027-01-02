@@ -160,22 +160,36 @@ assert.deepEqual(
 );
 const { rows: summons } = studies.summons;
 assert.doesNotMatch(summonsPage, /data-factor="screen"/);
+const count = (n) => n.toLocaleString('en-US', { maximumFractionDigits: 1 });
 assert.deepEqual(
   all(summonsPage, /class="summon-waves">([^<]+)<\/small>/g),
-  summons.map(({ fresh: f, wounded: w }) =>
-    f.rounds.length === w.rounds.length
-      ? f.rounds.length + (f.rounds.length === 1 ? ' wave' : ' waves')
-      : f.rounds.length + ' vs ' + w.rounds.length,
-  ),
-  'Summon wave counts',
+  summons.map((r) => count(r.deployed) + (r.deployed === 1 ? ' wave' : ' waves')),
+  'Waves with reinforcements',
 );
 assert.deepEqual(
   all(summonsPage, /class="summon-count">([^<]+)<\/small>/g),
-  summons.map(({ fresh: f, wounded: w }) =>
-    f.fighters === w.fighters ? f.fighters + ' / run' : f.fighters + ' vs ' + w.fighters,
-  ),
-  'Summons per run',
+  summons.map((r) => count(r.fighters) + ' / run'),
+  'New summons per run',
 );
+assert.deepEqual(
+  all(summonsPage, /Field presence · ([0-9.]+) \/ 12/g),
+  summons.map((r) => count(r.turns)),
+);
+assert.deepEqual(
+  all(supportPage, /Ideal ([0-9.]+) · Mixed/g),
+  support.map((r) => r.support.toFixed(2)),
+);
+assert.deepEqual(
+  all(supportPage, /· Mixed ([0-9.]+)/g),
+  support.map((r) => r.team.mixed.toFixed(2)),
+);
+assert.deepEqual(model.adjustments, studies.healing.adjustments);
+assert(!model.run, 'Keep long-run simulation inputs out of the browser');
+for (const { rows } of Object.values(studies))
+  for (const row of rows) {
+    const hero = model.heroes.find((h) => h.slug === row.hero.slug);
+    assert.deepEqual(hero.combat, [row.factors.attack, row.factors.toughness], hero.slug + ' matrix');
+  }
 const drawerLinks = [onslaught, scoring, '/lre/', survival, general, home + '#scores'];
 for (const route of ['/', ...routes]) {
   const drawer = page(route).match(/<details[^>]+id="horde-menu"[^]*?<\/details>/)?.[0] || '';
@@ -212,7 +226,11 @@ const hordeRanking = preview.toSorted((a, b) => b.horde - a.horde || byName(a, b
 const hub = page(home);
 assert.doesNotMatch(hub, /How the preview works|<details[^>]*id="compare-horde"/);
 assert.match(hub, /<section[^>]*id="compare-horde"/);
-assert.deepEqual(all(hub, /data-leader="([^"]+)"/g), hordeRanking.slice(0, 3).map((r) => r.slug), 'Horde leaders');
+assert.deepEqual(
+  all(hub, /data-leader="([^"]+)"/g),
+  hordeRanking.slice(0, 3).map((r) => r.slug),
+  'Horde leaders',
+);
 assert.equal(all(hub, /id="(horde-search)"/g).length, 1);
 const comparison = Array.from(hub.matchAll(/<tr data-preview="([^"]+)"[^]*?<\/tr>/g), (m) => [
   m[1],
@@ -301,11 +319,13 @@ const jobs = all(page(home), /<details class="job">([^]*?)<\/details>/g);
 assert.equal(roles.length, 4, 'Four Onslaught roles');
 for (const pattern of [/data-track="([^"]+)"/g, /data-role="([^"]+)"/g])
   assert.deepEqual(all(hub, pattern), all(page(onslaught), pattern), 'Horde and Onslaught filters');
-const byHero = new Map(heroes.map(h => [h.slug, h]));
+const byHero = new Map(heroes.map((h) => [h.slug, h]));
 assert.deepEqual(
-  Array.from(hub.matchAll(/<tr data-preview="([^"]+)"[^>]*data-alliance="([^"]+)" data-job="([^"]+)"/g),
-    ([, slug, alliance, role]) => [slug, alliance, decodeRole(role)]),
-  hordeRanking.map(({slug}) => [slug, byHero.get(slug).alliance, byHero.get(slug).role]),
+  Array.from(
+    hub.matchAll(/<tr data-preview="([^"]+)"[^>]*data-alliance="([^"]+)" data-job="([^"]+)"/g),
+    ([, slug, alliance, role]) => [slug, alliance, decodeRole(role)],
+  ),
+  hordeRanking.map(({ slug }) => [slug, byHero.get(slug).alliance, byHero.get(slug).role]),
   'Filterable Horde roster in full score order',
 );
 assert.deepEqual(

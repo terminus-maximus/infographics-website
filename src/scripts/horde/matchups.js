@@ -1,5 +1,5 @@
 import { createModel } from '../../lib/onslaught.mjs';
-import { healingRanking } from '../../lib/onslaught-healing-score.mjs';
+import { compareHealing } from '../../lib/onslaught-healing-trial.mjs';
 const root = document.querySelector('.matchups');
 const $ = (id) => root.querySelector('#' + id);
 const D = JSON.parse($('study').textContent),
@@ -13,7 +13,7 @@ const healingTable = $('healing').querySelector('.role-ranks tbody');
 const healingElements = new Map([...healingTable.rows].map((row) => [row.dataset.healingRank, row]));
 const deathWaves = $('adjacentDeathWaves');
 function updateHealing() {
-  const { rows, finalThreats } = healingRanking(D, {
+  const { rows, finalThreats } = compareHealing(D, D.adjustments, {
     attacksSurvived: Number($('survivedAttacks').value),
     adjacentDeathWaves: deathWaves ? Number(deathWaves.value) : 0,
     finalThreats: Number($('finalThreats').value),
@@ -205,7 +205,7 @@ function packNote(b, h) {
   ]
     .filter(Boolean)
     .join(' · ');
-  return `<b>Infantry baseline · ${pct(b.results[0].attack)} of group HP</b> · ${fmt(pack.total)} of ${fmt(targets[0].health * 3)} HP removed.${effect ? ' ' + esc(effect) + '.' : ''}`;
+  return `<b>Single turn against infantry · ${pct(b.results[0].attack)} of group HP</b> · ${fmt(pack.total)} of ${fmt(targets[0].health * 3)} HP removed.${effect ? ' ' + esc(effect) + '.' : ''}`;
 }
 const cleanText = (s) => esc(s.replace(/^\[i2p_Plural\]/, '').split('[i2p_One]')[0]);
 const relText = (h, r, s) => {
@@ -269,8 +269,8 @@ function baselineSetup(h) {
       ];
     case 'UnbreakableDuty':
       return [
-        `Reinforcement · ${count} Imperial characters down`,
-        `Thoread used Unbreakable Duty after two Imperial characters died. He keeps ${fmt(a.values.extraHp)} extra HP and ${fmt(a.values.extraDmg)} extra Damage. The one-round damage reduction has expired.`,
+        `Starting team · no earlier losses`,
+        `Thoread starts without a permanent bonus. Try two Imperial deaths before Unbreakable Duty to add ${fmt(a.values.extraHp)} HP and ${fmt(a.values.extraDmg)} Damage as a reinforcement.`,
       ];
   }
 }
@@ -295,7 +295,7 @@ function renderTest() {
     : '<small>Onslaught role pending</small>';
   $('heroBaseline').innerHTML =
     rankLink +
-    `<b class="gold">Baseline ${b.score.toFixed(1)}/10</b><small>Attack ${pct(b.attack)} · Toughness ${pct(b.toughness)}</small>`;
+    `<b class="gold">Combat ${b.score.toFixed(1)}/10</b><small>Attack ${pct(b.attack)} · Toughness ${pct(b.toughness)}</small>`;
   $('stacklabel').hidden = !c?.[1];
   $('utharLabel').hidden = a.id !== 'AncestralFortune';
   $('wraskLabel').hidden = a.id !== 'BloodyFury';
@@ -435,7 +435,21 @@ const match = (h, s) =>
 const profileButton = (h) =>
   `<button class="rowLink" data-pick="${h.id}">${art(h)}<span>${esc(nick(h))}</span></button>`;
 // Use the same fresh, unfiltered comparison for every list and individual test.
-const points = heroes.map((h) => ({ h, name: nick(h), role: h.role, old: h.score, ...E.baseline(h) }));
+const points = heroes.map((h) => {
+  const turn = E.baseline(h);
+  const [attack, toughness] = h.combat ?? [turn.attack / 10, turn.toughness / 10];
+  return {
+    h,
+    name: nick(h),
+    role: h.role,
+    old: h.score,
+    ...turn,
+    turn,
+    attack: attack * 10,
+    toughness: toughness * 10,
+    score: (attack + toughness) / 2,
+  };
+});
 const median = (key) => {
   const sorted = points.map((p) => p[key]).sort((a, b) => a - b);
   return (sorted[Math.floor((sorted.length - 1) / 2)] + sorted[Math.floor(sorted.length / 2)]) / 2;
@@ -444,7 +458,7 @@ const medianAttack = median('attack'),
   medianToughness = median('toughness');
 const columns = [
   ['name', 'Hero'],
-  ['score', 'Baseline'],
+  ['score', 'Combat'],
   ['attack', 'Attack'],
   ['toughness', 'Toughness'],
   ['role', 'Job'],
@@ -462,7 +476,7 @@ function renderTable(rows) {
       a.name.localeCompare(b.name)
     );
   });
-  const short = { score: 'Base', attack: 'Atk', toughness: 'Tough' };
+  const short = { score: 'Avg', attack: 'Atk', toughness: 'Tough' };
   const head = columns
     .map(
       ([k, label]) =>
@@ -636,7 +650,8 @@ function drawChart(points) {
       `<div class="introTarget">${art(h, 'portrait large')}<div><h3>${esc(nick(h))}</h3><small>${esc(h.role || 'Pending')}</small></div><b class="gold">${p.score.toFixed(1)}/10</b></div>
    <table class="breakdown"><thead><tr><th>Enemy</th><th>Attack</th><th>Toughness</th></tr></thead>
     <tbody>${p.results.map((v, i) => `<tr><th scope="row">${i === 0 ? 'Gaunts' : targets[i].name.replace('Tyranid ', '')}</th><td>${pct(v.attack)}${v.useActive ? '*' : ''}</td><td>${pct(v.toughness)}</td></tr>`).join('')}</tbody>
-    <tfoot><tr><th scope="row">Average</th><td>${pct(p.attack)}</td><td>${pct(p.toughness)}</td></tr></tfoot></table>
+    <tfoot><tr><th scope="row">One turn</th><td>${pct(p.turn.attack)}</td><td>${pct(p.turn.toughness)}</td></tr>
+    ${h.placement ? `<tr><th scope="row"><a href="#${h.placement.tab}/${h.slug}">Scored →</a></th><td>${pct(p.attack)}</td><td>${pct(p.toughness)}</td></tr>` : ''}</tfoot></table>
     ${p.results.some((r) => r.useActive) ? `<small>* ${esc(h.abilities[0].name)} ready</small>` : ''}
     ${p.priorActive ? `<small>${esc(baselineSetup(h)[0])}</small>` : ''}
     <button class="link" data-pick="${h.id}">See the three tests →</button>`;

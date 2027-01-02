@@ -113,6 +113,19 @@
   #heroBaseline small {
     display: block;
   }
+  #matrix,
+  #chartSide {
+    container-type: inline-size;
+  }
+  #pointData {
+    overflow-wrap: anywhere;
+  }
+  #pointData .introTarget {
+    flex-wrap: wrap;
+  }
+  #pointData .breakdown td {
+    white-space: nowrap;
+  }
   #pointData .introTarget b {
     margin-left: auto;
     white-space: nowrap;
@@ -149,6 +162,22 @@
   }
   #pointData > small {
     display: block;
+  }
+  @container (max-width: 12rem) {
+    #pointData .breakdown,
+    #pointData .breakdown :is(thead, tbody, tfoot) {
+      display: block;
+    }
+    #pointData .breakdown tr {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    #pointData .breakdown th:first-child {
+      grid-column: 1 / -1;
+    }
+    #pointData .breakdown :is(td, th:not(:first-child)) {
+      text-align: center;
+    }
   }
   nav a.current:hover {
     text-decoration: none;
@@ -479,7 +508,49 @@
     flex: none;
     border-radius: 50%;
   }
-  @media (max-width: 860px) {
+  :is(#wave-clear, #healing, #support, #summons) {
+    container-type: inline-size;
+  }
+  .role-ranks .role-focus td small[aria-hidden] {
+    display: block;
+    font-size: 0.74rem;
+  }
+  .tier-cutoffs {
+    max-width: 40rem;
+    white-space: normal;
+    font-variant-numeric: tabular-nums;
+  }
+  .tier-cutoffs :is(td, th) {
+    padding: 0.5em 0.3em;
+    font-size: clamp(0.73rem, 2.75vw, 0.93rem);
+  }
+  #tiers {
+    container-type: inline-size;
+  }
+  @container (max-width: 16.5rem) {
+    .tier-cutoffs,
+    .tier-cutoffs :is(thead, tbody) {
+      display: block;
+    }
+    .tier-cutoffs tr {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .tier-cutoffs tr > :first-child {
+      grid-column: 1 / -1;
+    }
+    .tier-cutoffs :is(th, td) {
+      padding-inline: 0;
+      text-align: center;
+    }
+    .tier-cutoffs th:first-child {
+      text-align: left;
+    }
+    .tier-cutoffs a {
+      display: block;
+    }
+  }
+  @container (max-width: 50rem) {
     .role-ranks,
     .role-ranks tbody,
     .recovery,
@@ -558,7 +629,7 @@
       grid-area: 1 / 1 / 2 / -1;
     }
     :is(#support, #summons) .role-ranks .rank-name {
-      margin-right: 48px;
+      margin-right: max(48px, 4rem);
     }
     :is(#support, #summons) .role-ranks .role-condition {
       max-width: none;
@@ -587,6 +658,35 @@
     }
     .recovery tr:hover :is(td, th[scope='row']) {
       background: none;
+    }
+  }
+  @container (max-width: 18rem) {
+    :is(#wave-clear, #healing, #support, #summons) .role-ranks {
+      tbody tr {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      tbody th {
+        grid-area: 1 / 1 / 2 / -1;
+      }
+      .rank-number {
+        flex: none;
+        white-space: nowrap;
+      }
+      .rank-name {
+        margin-right: 0;
+        white-space: normal;
+      }
+      .rank-name span:last-child {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      td.role-total {
+        grid-area: auto;
+        padding: 0;
+      }
+      td small {
+        white-space: normal;
+      }
     }
   }
   @media (max-width: 490px) {
@@ -1264,9 +1364,9 @@
   .plot .minor {
     font-size: 0.9rem;
   }
-  @media (max-width: 835px) {
+  @container (max-width: 48rem) {
     .plot {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
     }
     .plot select {

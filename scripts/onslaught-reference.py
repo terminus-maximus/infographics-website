@@ -26,6 +26,32 @@ def require(value, message):
         raise ValueError(message)
 
 
+def run_inputs(config):
+    """Only the additional game values used by the six-wave tests."""
+    units = config["units"]
+    glob = config["globalValues"]
+    gear = {}
+    for key in ("I_Crit_M001", "I_Booster_Crit_M001", "R_Crit_TheArdentBlade",
+                "R_Crit_MawClawsOfThyrax"):
+        item = config["items"][key]
+        require(len(item["levels"]) == 10, f"Check rank 10 for {key}")
+        gear[key] = {k: item[k] for k in ("name", "allowedUnits", "allowedFactions", "itemType") if k in item}
+        gear[key].update(item["levels"][-1]["stats"])
+    slots = {key: {k: hero[k] for k in ("itemSlots", "FactionId")}
+             for key, hero in units["lineup"].items()
+             if "ActOfFaith" in hero.get("traits", []) or "BarbedOvipositor" in hero.get("passiveAbilities", [])}
+    require("tyranParasite" in slots, "Check the Ripper Swarm critical hit test")
+    bodies = {key: {k: units["summons"][key][k] for k in
+                    ("weapons", "traits", "nrOfMembers", "passiveAbilities") if k in units["summons"][key]}
+              for key in ("orksOrkBoys", "tauSmnDroneShield", "necroSmnSwarm", "orksGrotTank",
+                          "genesSmnAberrant", "votanSmnEcog")}
+    return dict(gear=gear, slots=slots, units=bodies,
+                stats={k: glob[k] for k in ("actOfFaithExtraCritChance", "actOfFaithExtraCritDmgPct", "fireDmgPct")},
+                rules={k: units["abilities"][k]["constants"] for k in
+                       ("ScarabSummon", "ReanimationProtocols", "FireOfAbsolution", "Ramshackle", "Hypermorph")},
+                ramshackle=units["abilities"]["Ramshackle"]["variables"]["dmgReduction"][-1])
+
+
 def generate(site, db, sprites):
     sys.path.insert(0, str(db / "scripts"))
     import build
@@ -167,7 +193,7 @@ def generate(site, db, sprites):
     effects = {key: glob["unitEffectVariables"][key] for key in
                ("pinnedDmgReductionPct", "stunnedDmgReductionPct", "markerlightDmgBonusPct")}
     data = dict(version=version, configHash=stamp, tier=tier["tier"], enemies=enemies, waves=waves,
-                sums=dict(sums),mean=float(sum(freq.values())),constants=constants,summons=summons,
+                sums=dict(sums),mean=float(sum(freq.values())),constants=constants,summons=summons,run=run_inputs(config),
                 combat=dict(profiles=profiles,trait=glob["traitVariables"],terrifying=glob["terrifyingBonus"],
                             effects=effects))
     output[Path("src/data/horde/onslaught.json")] = (json.dumps(data, ensure_ascii=False, indent=2)+"\n").encode()

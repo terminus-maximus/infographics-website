@@ -237,7 +237,7 @@ test('Abaddon gets one Drach’nyen follow-up after normal melee, without recast
 });
 
 test('one-use actives enter as previous events, never as another cast in the measured turn', () => {
-  const setups = { abaddon: 1, obael: 3, adamatar: 1, lucien: 1, thoread: 2 };
+  const setups = { abaddon: 1, obael: 3, adamatar: 1, lucien: 1 };
   for (const h of data.heroes) {
     const b = model.baseline(h);
     const count = setups[h.slug];
@@ -324,7 +324,9 @@ test('Lucien gets Black Rage on a charge only, with no charge bonus on the Bolte
 
 test('reinforcement Thoread keeps the extra HP and Damage only after two Imperial deaths', () => {
   const h = hero('thoread');
-  const ready = model.test(h, warrior);
+  const ready = model.test(h, warrior, { past: { [h.id]: 2 } });
+  assert.equal(model.counter(h)[2], 0);
+  assert.deepEqual(model.test(h, warrior), model.test(h, warrior, { past: { [h.id]: 0 } }));
   const early = model.test(h, warrior, { past: { [h.id]: 1 } });
   assert.deepEqual(early, model.test(h, warrior, { past: { [h.id]: 0 } }));
   assert.equal(ready.normal.total, 2 * (4406 + 2610 - 2056));
@@ -332,7 +334,7 @@ test('reinforcement Thoread keeps the extra HP and Damage only after two Imperia
   assert.equal(early.defence.health, 13352);
   assert.equal(ready.defence.total, early.defence.total);
   eq(ready.defence.pct, (100 * 1796) / 26402);
-  eq(model.baseline(h).toughness, 100 * (1 - (369 + 1796 + 1608.8) / (3 * 26402)));
+  eq(model.baseline(h).toughness, 100 * (1 - (369 + 1796 + 1608.8) / (3 * 13352)));
 });
 
 test('the infantry group caps every gaunt separately and only carries eligible damage', () => {

@@ -91,7 +91,7 @@ export function createModel(data) {
     DeathwatchTactics: ['Earlier attacks on marked Hormagaunts', 8, 3],
     DoomSiren: ['Earlier Doom Siren Overkills', 3, 1],
     BlackRage: ['Black Rage already used', 1, 1],
-    UnbreakableDuty: ['Imperial characters dead at activation', 2, 2],
+    UnbreakableDuty: ['Imperial characters dead at activation', 2, 0],
   };
   function conditions(h, options) {
     const opts = { ...settings, ...options };
@@ -709,6 +709,26 @@ export function createModel(data) {
     }
     return candidates.sort((a, b) => b.total - a.total || Number(a.useActive) - Number(b.useActive))[0];
   }
+  // Keep normal and prepared turns separate so a cooldown cannot pay out every wave.
+  function attackOptions(h, { counter, stationary = false, kind = 'best' } = {}) {
+    const opt = conditions(h, {
+      stationary,
+      mode: kind,
+      past: counter === undefined ? {} : { [h.id]: counter },
+    });
+    const pack = { ...opt, pack: true };
+    const normal = h.weapons
+      .filter((w) => kind === 'best' || w.kind === kind)
+      .map((w) => infantry(h, strike(h, targets[0], pack, w, false), false, pack))
+      .sort((a, b) => b.total - a.total)[0];
+    const special = test(h, targets[0], pack).active;
+    const ready = special && infantry(h, special, true, pack);
+    const single = targets.slice(1).map((t) => test(h, t, opt));
+    const basic = [normal.total, ...single.map((r, i) => Math.min(r.normal.total, targets[i + 1].health))];
+    const active = [ready?.total || 0, ...single.map((r) => r.active?.total || 0)];
+    const best = basic.map((v, i) => Math.min(targets[i].health * (i ? 1 : 3), Math.max(v, active[i])));
+    return { basic, active, best, normal };
+  }
   // Each opponent counts once on each axis. Ignore overkill and hold the
   // baseline fixed when readers experiment with an individual hero's settings.
   function baseline(hero) {
@@ -746,6 +766,7 @@ export function createModel(data) {
     test,
     baseline,
     gauntPack,
+    attackOptions,
     activeInfo,
     afterArmour,
     guardianHit,

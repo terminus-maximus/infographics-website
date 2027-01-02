@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { assignTiers, onslaughtBoard, tierPolicy } from '../src/lib/onslaught-tiers.mjs';
+import { assignTiers, onslaughtBoard, tierPolicy, roleCutoffs } from '../src/lib/onslaught-tiers.mjs';
 import { createModel } from '../src/lib/onslaught.mjs';
 import { matchupData } from '../src/lib/onslaught-data.mjs';
 import { hordePreview, hordeWeights, onslaughtRatings } from '../src/lib/horde-preview.mjs';
@@ -16,7 +16,7 @@ const sample = (n, tab = 'wave') =>
 test('January has 119 unique ratings, four pending heroes and the agreed S tier in each role', () => {
   assert.equal(board.rated, 119);
   assert.equal(board.cap, 17);
-  assert.deepEqual(counts, { S: 14, A: 21, B: 21, C: 21, D: 21, F: 21 });
+  assert.deepEqual(counts, { S: 16, A: 20, B: 26, C: 22, D: 14, F: 21 });
   assert.deepEqual(
     data.heroes
       .filter((h) => !bySlug[h.slug])
@@ -31,16 +31,19 @@ test('January has 119 unique ratings, four pending heroes and the agreed S tier 
     ]),
   );
   assert.deepEqual(top, {
-    'wave-clear': ['maladus', 'kariyan', 'tyrith', 'ramus', 'lucien', 'abaddon', 'nubari'],
-    healing: ['nicodemus', 'isabella'],
+    'wave-clear': ['kariyan', 'tyrith', 'abaddon', 'maladus', 'lucien', 'nubari', 'kharn', 'gulgortz'],
+    healing: ['nicodemus', 'isabella', 'nauseous'],
     summons: ['mataneo', 'snotflogga', 'anuphet'],
     support: ['uthar', 'tyrant-guard'],
   });
-  for (const slug of ['sekhetar-robot', 'calgar', 'sibyll']) assert.equal(bySlug[slug].grade, 'A');
+  for (const slug of ['sekhetar-robot', 'calgar', 'ramus', 'vindicta', 'morvenn-vahl', 'mephiston', 'revas'])
+    assert.equal(bySlug[slug].grade, 'A');
 });
 
 test('Every role uses full scores for competition ranks and midpoint percentiles', () => {
   const grades = Object.keys(counts);
+  assert.ok(counts.S <= Math.floor(board.rated * 0.15));
+  assert.ok(counts.F >= Math.ceil(board.rated * 0.15) && counts.F <= Math.floor(board.rated * 0.2));
   for (const [tab, { rows }] of Object.entries(studies)) {
     let previous = 0;
     for (const r of rows) {
@@ -51,28 +54,32 @@ test('Every role uses full scores for competition ranks and midpoint percentiles
       assert.equal(p.roleScore, r.score);
       const lower = rows.filter((item) => item.score < r.score).length;
       const tied = rows.filter((item) => item.score === r.score).length;
-      assert.equal(p.standing, (lower + tied / 2) / rows.length);
+      assert.equal(p.relativeStanding, (lower + tied / 2) / rows.length);
+      assert.ok(p.standing >= 0 && p.standing <= 1);
+      if (p.grade === 'S') continue;
+      const expected = Object.entries(roleCutoffs[tab]).find(([, minimum]) => r.score >= minimum)?.[0] ?? 'F';
+      assert.equal(p.grade, expected);
       assert.ok(grades.indexOf(p.grade) >= previous);
       previous = grades.indexOf(p.grade);
     }
   }
 });
 
-test('Wave Clear is exactly the matrix baseline with no second bonus for splash kills', () => {
+test('Wave Clear combines prepared turns and the sustained average, without another splash bonus', () => {
   const { baseline, targets } = createModel(data);
   const { rows, weights } = studies['wave-clear'];
   assert.equal(rows.length, 50);
   assert.deepEqual(weights, { attack: 50, toughness: 50 });
   for (const r of rows) {
     const b = baseline(r.hero);
-    assert.equal(r.score, b.score);
-    assert.deepEqual(r.factors, { attack: b.attack / 10, toughness: b.toughness / 10 });
+    assert.ok(Math.abs(r.factors.attack - (r.ready * 0.4 + r.run * 0.6)) < 1e-12);
+    assert.ok(Math.abs(r.score - (r.ready * 0.2 + r.run * 0.3 + r.factors.toughness * 0.5)) < 1e-12);
     assert.equal(r.kills, b.pack.damage.filter((hp) => hp >= targets[0].health).length);
     assert.ok(Math.abs(r.score - (r.factors.attack + r.factors.toughness) / 2) < 1e-12);
   }
 });
 
-test('The Support cutoff is inclusive and never backfills vacated S spots', () => {
+test('The Support floor is inclusive and leaves space only for qualifying alliance leaders', () => {
   const support = sample(20, 's');
   support[1].score = 10 * tierPolicy.supportFloor;
   support[2].score = support[1].score - 0.0001;
@@ -82,18 +89,34 @@ test('The Support cutoff is inclusive and never backfills vacated S spots', () =
   assert.equal(result.bySlug.s2.grade, 'A');
   assert.equal(result.bySlug.s3.grade, 'A');
   assert.equal(result.counts.S, 2);
-  assert.equal(result.counts.F, 4);
+  assert.equal(result.counts.F, 3);
+  // Two shortlisted Support candidates miss the floor. A top-fifth performer in a
+  // different role can qualify as the strongest hero of an alliance.
+  const other = sample(20, 'ally');
+  for (const [i, r] of other.entries()) r.hero.alliance = i === 3 ? 'Chaos' : 'Imperial';
+  support[1].score = support[2].score;
+  const filled = assignTiers({ support, healing: other });
+  assert.equal(filled.bySlug.ally3.grade, 'S');
+  assert.notEqual(filled.bySlug.s2.grade, 'S');
+  other[3].hero.alliance = 'Imperial';
+  other[4].hero.alliance = 'Chaos';
+  const empty = assignTiers({ support, healing: other });
+  assert.notEqual(empty.bySlug.ally3.grade, 'S');
+  assert.notEqual(empty.bySlug.ally4.grade, 'S');
 });
 
 test('Unequal raw scales, arbitrary order and tied scores do not break role comparisons', () => {
   const first = sample(20);
   const other = sample(20, 'healer').map((r) => ({ ...r, score: r.score / 5 }));
-  const pooled = assignTiers({ first, other });
-  assert.equal(pooled.bySlug.wave0.standing, pooled.bySlug.healer0.standing);
+  const pooled = assignTiers({ 'wave-clear': first, healing: other });
+  assert.equal(pooled.bySlug.wave0.relativeStanding, pooled.bySlug.healer0.relativeStanding);
   assert.equal(pooled.bySlug.wave0.grade, pooled.bySlug.healer0.grade);
-  assert.deepEqual(pooled, assignTiers({ other: other.toReversed(), first: first.toReversed(), empty: [] }));
+  assert.deepEqual(
+    pooled,
+    assignTiers({ healing: other.toReversed(), 'wave-clear': first.toReversed(), empty: [] }),
+  );
   first[3].score = first[2].score;
-  const tied = assignTiers({ first });
+  const tied = assignTiers({ 'wave-clear': first });
   assert.equal(tied.counts.S, 2);
   assert.deepEqual(tied.bySlug.wave2, tied.bySlug.wave3);
   assert.equal(tied.bySlug.wave2.roleRank, 3);
@@ -102,10 +125,13 @@ test('Unequal raw scales, arbitrary order and tied scores do not break role comp
   for (let i = 0; i < 19; i++) {
     const list = sample(20);
     list[i].score = list[i + 1].score;
-    const result = assignTiers({ list });
+    const result = assignTiers({ 'wave-clear': list });
     assert.equal(result.bySlug['wave' + i].grade, result.bySlug['wave' + (i + 1)].grade);
     assert.ok(result.counts.S <= 3);
-    assert.ok(result.counts.F >= 3 && result.counts.F <= 4);
+    assert.equal(
+      Object.values(result.counts).reduce((total, n) => total + n),
+      20,
+    );
   }
 });
 
@@ -146,14 +172,38 @@ test('January weights are 60/20/20. Only complete records get a preview and Dece
   assert.deepEqual(reviewed.heroes, before);
   // Ratings that look equal at two decimals still have distinct positions.
   const ranked = preview.toSorted((a, b) => b.horde - a.horde);
-  assert.deepEqual(ranked.slice(0, 4).map((r) => r.slug), ['kariyan', 'nicodemus', 'isabella', 'maladus']);
-  assert.equal(new Set(ranked.map((r) => r.horde.toFixed(2))).size, 110);
+  assert.deepEqual(
+    ranked.slice(0, 4).map((r) => r.slug),
+    ['kariyan', 'isabella', 'nicodemus', 'snotflogga'],
+  );
+  assert.equal(new Set(ranked.map((r) => r.horde.toFixed(2))).size, 112);
   assert.equal(new Set(ranked.map((r) => r.horde.toFixed(3))).size, 119);
   const rotbone = ranked.find((r) => r.slug === 'nauseous');
-  assert.equal(rotbone.horde.toFixed(3), '8.747');
-  assert.equal(rotbone.horde.toFixed(2), '8.75');
+  assert.equal(rotbone.horde.toFixed(3), '9.114');
+  assert.equal(rotbone.horde.toFixed(2), '9.11');
   assert.throws(
     () => hordePreview([{ slug: 'maladus', scores: { survival: 8, lre: NaN } }], bySlug),
     /Invalid Horde/,
   );
+});
+
+test('January calibration keeps fixed boundaries for all four roles and the median tie', () => {
+  const actual = onslaughtRatings(bySlug);
+  assert.equal(bySlug.bellator.standing, 0.5);
+  assert.equal(bySlug.pestillian.standing, 0.5);
+  assert.equal(actual.bellator, actual.pestillian);
+  for (const [tab, bands] of Object.entries(roleCutoffs)) {
+    for (const [i, [grade, cut]] of Object.entries(bands).entries()) {
+      const rows = [row('at', cut), row('below', cut - 0.0001)];
+      const { bySlug: pair } = assignTiers({ [tab]: rows });
+      assert.equal(pair.at.grade, grade);
+      assert.equal(pair.below.grade, 'BCDF'[i]);
+    }
+  }
+  const examples = {
+    B: 'sibyll thaddeus toth typhus ahriman abraxas corrodius makhotep shadowsun aleph-null eldryon parasite-of-mortrex shosyl celestine',
+    C: 'xybia baldr roswitha thoread pestillian bellator dreir actus adamatar haarken tarvakh',
+  };
+  for (const [grade, slugs] of Object.entries(examples))
+    for (const slug of slugs.split(' ')) assert.equal(bySlug[slug].grade, grade, slug);
 });

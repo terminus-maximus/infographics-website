@@ -5,20 +5,54 @@ import { healingRanking } from './onslaught-healing-score.mjs';
 import { summonsRanking } from './onslaught-summons.mjs';
 import { supportRanking } from './onslaught-support.mjs';
 
-export const tierPolicy = Object.freeze({ sCap: 0.15, supportFloor: 0.95, fTarget: 0.175 });
+import january from '../data/horde/january-2027.json' with { type: 'json' };
 
-// Cut only between distinct percentiles. Prefer a smaller upper group on
-// an exact tie for distance. Never split tied heroes because of their names.
-function boundaries(rows) {
-  const cuts = [0];
-  for (let i = 1; i <= rows.length; i++) if (rows[i - 1].standing !== rows[i]?.standing) cuts.push(i);
-  return cuts;
+export const tierPolicy = Object.freeze({ sCap: 0.15, supportFloor: 0.95, allianceFloor: 0.8 });
+const grades = ['S', 'A', 'B', 'C', 'D', 'F'];
+const interpolate = (x, a, b, low, high) => low + (high - low) * ((x - a) / (b - a));
+
+// Freeze this month's scale, not individual placements. Each sorted reference
+// score maps to its midpoint percentile. Interpolate to both ends of the 0–10 scale.
+function curve(scores) {
+  const points = [[0, 0]];
+  for (const [i, score] of scores.entries()) {
+    if (!(score > points.at(-1)[0] && score < 10)) throw Error('Review January role scale');
+    points.push([score, (i + 0.5) / scores.length]);
+  }
+  points.push([10, 1]);
+  return (value, axis = 0) => {
+    // Equivalent weighted sums can differ by a handful of floating-point
+    // units. Preserve exact ties at reference points, especially the median.
+    const tolerance = 8 * Number.EPSILON * Math.max(1, Math.abs(value));
+    const i = points.findIndex((p) => p[axis] >= value - tolerance);
+    if (i < 0) throw Error('Score outside the January role scale');
+    const hi = points[i],
+      other = 1 - axis;
+    if (Math.abs(hi[axis] - value) <= tolerance) return hi[other];
+    const lo = points[i - 1];
+    return interpolate(value, lo[axis], hi[axis], lo[other], hi[other]);
+  };
 }
-const nearest = (cuts, target) =>
-  cuts.reduce((best, n) => (Math.abs(n - target) < Math.abs(best - target) ? n : best));
+const scales = Object.fromEntries(
+  Object.entries(january.curves).map(([tab, scores]) => [tab, curve(scores)]),
+);
+const bands = Object.entries(january.bands);
+export const roleCutoffs = Object.fromEntries(
+  Object.entries(scales).map(([tab, scale]) => [
+    tab,
+    Object.fromEntries(bands.map(([grade, value]) => [grade, scale(value, 1)])),
+  ]),
+);
+
+// Stop before a tie that would overflow the cap. The two passes share the cap.
+function shortlist(sorted, slots) {
+  let n = Math.min(sorted.length, slots);
+  while (n > 0 && sorted[n - 1].relativeStanding === sorted[n]?.relativeStanding) n--;
+  return sorted.slice(0, n);
+}
 
 export function assignTiers(groups) {
-  const { sCap, supportFloor, fTarget } = tierPolicy;
+  const { sCap, supportFloor, allianceFloor } = tierPolicy;
   const pooled = [];
   const seen = new Set();
   for (const [tab, rows] of Object.entries(groups)) {
@@ -30,52 +64,44 @@ export function assignTiers(groups) {
       seen.add(hero.slug);
       const above = rows.filter((r) => r.score > score).length;
       const tied = rows.filter((r) => r.score === score).length;
-      // Midpoint percentile gives tied scores identical positions and does
-      // not give a small role an automatic advantage over a larger group.
-      const standing = (rows.length - above - tied / 2) / rows.length;
+      const relativeStanding = (rows.length - above - tied / 2) / rows.length;
+      const allianceLeader =
+        !!hero.alliance && !rows.some((r) => r.hero.alliance === hero.alliance && r.score > score);
       pooled.push({
         slug: hero.slug,
         tab,
         roleRank: above + 1,
         roleCount: rows.length,
         roleScore: score,
-        standing,
+        relativeStanding,
+        allianceLeader,
         eligible: tab !== 'support' || (leader > 0 && score >= supportFloor * leader),
       });
     }
   }
-  pooled.sort((a, b) => b.standing - a.standing || a.slug.localeCompare(b.slug, 'en'));
+  pooled.sort((a, b) => b.relativeStanding - a.relativeStanding || a.slug.localeCompare(b.slug, 'en'));
   const rated = pooled.length;
   const cap = Math.floor(rated * sCap);
-  const end =
-    boundaries(pooled)
-      .filter((i) => i <= cap)
-      .at(-1) ?? 0;
-  // Test Support eligibility after cutting the shortlist. Leave unused
-  // places empty and send these heroes back into the ordinary A–F pool.
-  const best = pooled.slice(0, end).filter((r) => r.eligible);
-  const remaining = pooled.filter((r) => !best.includes(r));
-  const cuts = boundaries(remaining);
-  const allowed = cuts.filter(
-    (i) => remaining.length - i >= Math.ceil(rated * 0.15) && remaining.length - i <= Math.floor(rated * 0.2),
+  const best = new Set(shortlist(pooled, cap).filter((r) => r.eligible));
+  const next = pooled.filter(
+    (r) => !best.has(r) && r.eligible && r.allianceLeader && r.relativeStanding >= allianceFloor,
   );
-  const limit = nearest(allowed.length ? allowed : cuts, remaining.length - rated * fTarget);
-  const middleCuts = cuts.filter((n) => n <= limit);
-  const [a, b, c] = [1, 2, 3].map((i) => nearest(middleCuts, (limit * i) / 4));
-  const tiers = {
-    S: best,
-    A: remaining.slice(0, a),
-    B: remaining.slice(a, b),
-    C: remaining.slice(b, c),
-    D: remaining.slice(c, limit),
-    F: remaining.slice(limit),
-  };
+  for (const row of shortlist(next, cap - best.size)) best.add(row);
+
+  const counts = Object.fromEntries(grades.map((g) => [g, 0]));
   const bySlug = Object.fromEntries(
-    Object.entries(tiers).flatMap(([grade, rows]) =>
-      rows.map(({ slug, eligible, ...placement }) => [slug, { grade, ...placement }]),
-    ),
+    pooled.map((row) => {
+      const { slug, eligible, allianceLeader, ...placement } = row;
+      const scale = scales[row.tab];
+      if (!scale) throw Error('Missing Onslaught role scale for ' + row.tab);
+      const standing = scale(row.roleScore);
+      const grade = best.has(row)
+        ? 'S'
+        : (Object.entries(roleCutoffs[row.tab]).find(([, limit]) => row.roleScore >= limit)?.[0] ?? 'F');
+      counts[grade]++;
+      return [slug, { grade, ...placement, standing }];
+    }),
   );
-  const counts = Object.fromEntries(Object.entries(tiers).map(([key, rows]) => [key, rows.length]));
   return { bySlug, counts, cap, rated };
 }
 

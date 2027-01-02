@@ -6,17 +6,24 @@ import Summons from '../../../components/horde/Summons.astro';
 import Support from '../../../components/horde/Support.astro';
 import Shell from '../../../components/horde/Shell.astro';
 import { modeUrl, onslaughtUrl, roleNames, serialize } from '../../../data/horde/helpers';
-import { onslaughtBoard, tierPolicy } from '../../../lib/onslaught-tiers.mjs';
+import { onslaughtBoard, tierPolicy, roleCutoffs } from '../../../lib/onslaught-tiers.mjs';
 import { matchupData } from '../../../lib/onslaught-data.mjs';
 import { createModel } from '../../../lib/onslaught.mjs';
 import '../../../styles/horde/matchups.css';
 
 const raw = matchupData();
 const board = onslaughtBoard(raw);
+const combat = new Map(Object.values(board.studies).flatMap(study =>
+  study.rows.map(row => [row.hero.slug, [row.factors.attack, row.factors.toughness]] as const)
+));
 const data = { ...raw, heroes: raw.heroes.map(h => ({
+  combat:combat.get(h.slug),
   ...h, grade:board.bySlug[h.slug]?.grade ?? '', placement:board.bySlug[h.slug],
 })) };
 const { counts, rated, cap, studies } = board;
+// The six-wave simulations run at build time. Browser controls only need the resulting adjustments.
+const browserData = {...data, run:undefined, adjustments:studies.healing.adjustments};
+const roleLabels:Record<string,string> = {'wave-clear':'Wave Clear',healing:'Heal & repair',summons:'Summons',support:'Support'};
 const supportCutoff = studies.support.rows[0].score*tierPolicy.supportFloor;
 const { targets } = createModel(data);
 const roster = [...data.heroes].sort((a,b) => a.name.localeCompare(b.name, 'en'));
@@ -44,15 +51,22 @@ const fmt = (n:number) => n.toLocaleString('en-US');
     <section id="matrix" class="match-page">
       <div class="intro">
         <h2>Attack and toughness</h2>
-        <p><strong>Attack</strong> measures how much health a hero takes off three clustered Hormagaunts, one Warrior and one Guard in separate turns. <strong>Toughness</strong> measures how much health the hero keeps after one melee attack from each enemy, starting fresh each time.</p>
-        <p>Each enemy counts equally. Attack and Toughness each contribute five points to the <a href="#wave-clear">Wave Clear score</a>. We also measure what <a href="#healing">healers</a>, <a href="#summons">summoners</a> and <a href="#support">support heroes</a> do for the team.</p>
+        <p>Look to the top right for heroes who hit hard and survive. Attack measures enemy HP removed. Toughness measures HP retained against the same three enemies.</p>
+        <p>Each dot uses the combat scores in that hero’s role. Choose a hero to compare a prepared turn with the scores used for ranking. Pending heroes show the prepared turn alone.</p>
         <details class="note tier-method" id="tiers">
           <summary>How we set the Onslaught tiers</summary>
-          <p>We rank heroes in their own role first. A healer who places second out of 13 has finished closer to the top than a Wave Clear hero who places 22nd out of 50, even if they have the same score.</p>
-          <p>We combine the four lists by percentile. Count the heroes below you in your role, add half the number with your score, including you, and divide by the number in your role. We use unrounded scores and keep ties together.</p>
-          <p><strong>S tier.</strong> The top {tierPolicy.sCap*100}% qualify for consideration. That’s at most {cap} of {rated} rated heroes. Support heroes also need {tierPolicy.supportFloor*100}% of the leading Support score, currently {supportCutoff.toFixed(2)} out of 10. We leave any unused places open.</p>
-          <p><strong>A to F.</strong> We aim for the bottom {tierPolicy.fTarget*100}% in F and divide the rest as evenly as possible between A and D. Your alliance and role filters leave every letter in place.</p>
-          <p>The <a href="/horde/#scores">January Horde preview</a> uses each hero’s place on this board. We order heroes by tier and then by percentile within the tier. The top hero earns 10 and the last earns 1, with equal steps in between. The four role tests use their own scales.</p>
+          <p>We rank each hero in one role. A healer and a summoner can both earn 6 out of 10 and finish in different tiers because their tests measure different things.</p>
+          <p><strong>S tier.</strong> We compare each hero’s position in their own role. Count the heroes below them, add half of those tied at their score including themselves, then divide by the size of the role. The top {tierPolicy.sCap*100}% make the shortlist. That’s at most {cap} of {rated} heroes.</p>
+          <p>Support heroes also need {tierPolicy.supportFloor*100}% of their leader’s score, currently {supportCutoff.toFixed(2)} out of 10. An unused place can go to an alliance leader in a role who reaches the {tierPolicy.allianceFloor*100}th percentile in that role across all alliances. The Support rule still applies. We keep ties together and can leave places empty.</p>
+          <p><strong>A to F.</strong> We use January’s fixed cutoffs for each role. These are the minimum scores, rounded for display. Below D is F. We use full precision and let tier sizes vary.</p>
+          <table class="tier-cutoffs">
+            <thead><tr><th scope="col">Role</th>{['A','B','C','D'].map(letter=><th scope="col">{letter}</th>)}</tr></thead>
+            <tbody>{Object.entries(roleCutoffs).map(([tab,bands])=>
+              <tr><th scope="row"><a href={'#'+tab}>{roleLabels[tab]}</a></th>
+                {Object.values(bands).map(value=><td>{Number(value).toFixed(3)}</td>)}
+              </tr>)}</tbody>
+          </table>
+          <p>The <a href="/horde/#scores">January Horde preview</a> orders heroes by tier, then by where their score falls on January’s scale for their role. We use equal steps from 10 for first place to 1 for last. Tied heroes share the midpoint of their places. Filters leave rankings unchanged.</p>
           <p>January 2027 · {Object.entries(counts).map(([grade,n])=>grade+' '+n).join(' · ')}. <a href={onslaughtUrl}>See the tier list →</a></p>
         </details>
       </div>
@@ -66,8 +80,8 @@ const fmt = (n:number) => n.toLocaleString('en-US');
         <div><div id="graph"></div><p class="caption" id="guideLines"></p></div>
         <aside id="chartSide" class="box"></aside>
       </div>
-      <p class="caption" id="mInfo">We use the stronger of a normal turn and a ready repeatable active. We count only health actually removed, including splash damage. The Guide column shows December’s Onslaught rating. Open a hero to see the January tier.</p>
-      <div class="bar"><h2 id="tableTitle">Hero baselines</h2><input id="mSearch" aria-label="Search heroes" placeholder="Find a hero" type="search" /></div>
+      <p class="caption" id="mInfo">Combat averages Attack and Toughness. The Guide column shows December’s Onslaught rating. Open a hero for the January tier and role score.</p>
+      <div class="bar"><h2 id="tableTitle">Hero combat scores</h2><input id="mSearch" aria-label="Search heroes" placeholder="Find a hero" type="search" /></div>
       <div id="mTable"></div>
     </section>
     <section id="a3" class="match-page" aria-labelledby="a3-title">
@@ -90,7 +104,7 @@ const fmt = (n:number) => n.toLocaleString('en-US');
         </div>
         <details class="detail">
           <summary>Change test conditions</summary>
-          <p class="minor">These settings change the three examples below. The baseline stays fixed.</p>
+          <p class="minor">Change the three single-turn examples below. The scores above stay fixed.</p>
           <div class="test-settings">
             <label>Weapon
               <select id="mode">
@@ -137,7 +151,7 @@ const fmt = (n:number) => n.toLocaleString('en-US');
           <p>{fmt(t.health)} HP · {fmt(t.armor)} armour</p>
         </article>)}
       </div>
-      <p class="caption reading">Potential damage includes all hits. Your hero’s health loss comes from a separate test against one full enemy attack.</p>
+      <p class="caption reading">These examples show one turn. Potential damage includes all hits. The role scores also account for effects across waves.</p>
       <div id="evidence" class="note" hidden></div>
       <div class="box detailsGrid" id="heroKit" hidden></div>
       <div class="bar"><h2>How does this compare?</h2><a href="#matrix" id="compareLink">See the full matrix →</a></div>
@@ -177,8 +191,8 @@ const fmt = (n:number) => n.toLocaleString('en-US');
       <p><strong>The targets.</strong> All three are A1 enemies from A3 Onslaught. The Warrior’s shield is down. In battle, it can still block 1,328 damage with a 20% chance. The Guard has moved outside Synapse, so Guardian Organism is off. We leave out all enemy abilities, block rolls and extra attackers.</p>
       <p><strong>The heroes.</strong> Game version {data.version}, Adamantine II, Mythic Wings, level 60 abilities. Both sides start at full health. We include direct passive effects, personal attacks that trigger automatically and applicable rank 10 relic abilities. We use the stronger melee or ranged result by default. Each ranged test starts clear at two hexes.</p>
       <p><strong>The infantry test.</strong> Aim at the middle Hormagaunt. Both neighbours touch it and are in range. A melee hero touches all three. A ranged hero stands two hexes away. Each enemy has {fmt(targets[0].health)} HP. A kill only transfers damage or hits if the ability allows it. For Maladus we carry the excess after armour and add one Toxic hit on the next enemy. For Toughness only one Hormagaunt attacks.</p>
-      <p><strong>Lasting effects.</strong> We test Abaddon after Drach’nyen and Obael after marking a Hormagaunt on turn one and attacking three Hormagaunts in total. Adamatar has one earlier Doom Siren Overkill on a wounded enemy. Lucien charges in melee after Black Rage. Thoread joins as a reinforcement and uses Unbreakable Duty after two Imperial characters have fallen. We count the lasting benefits once and leave out the opening attacks.</p>
-      <p><strong>The conditions.</strong> Otherwise, start with a short move, no charge, no first-turn bonus and no earlier kills. We leave out terrain, ordinary gear, crits, chance effects, normal weapon variance and teammate buffs. Ability damage uses the midpoint. Only the individual examples respond to changes in test conditions.</p>
+      <p><strong>Lasting effects.</strong> We test Abaddon after Drach’nyen and Obael after marking a Hormagaunt on turn one and attacking three Hormagaunts in total. Adamatar has one earlier Doom Siren Overkill on a wounded enemy. Lucien charges in melee after Black Rage. Thoread starts with the team intact. Set the number of fallen Imperial characters to two to try him as a reinforcement. We count the lasting benefits once and leave out the opening attacks.</p>
+      <p><strong>The conditions.</strong> Otherwise, start with a short move, no charge, no first-turn bonus and no earlier kills. These single-turn examples leave out terrain, ordinary gear, crits, chance effects, normal weapon variance and teammate buffs. The role tests above specify when they include those effects. Ability damage uses the midpoint. Only the individual examples respond to changes in test conditions.</p>
       <p><strong>The maths.</strong> For each hit, take the greater of damage minus armour or damage times pierce. Apply percentage modifiers afterwards. We keep fractions until display. The <a href="https://tacticus.wiki.gg/wiki/HDTW_Damage">damage rules</a> explain why each hit matters. A repeatable active shows what happens when it’s ready. Its cooldown or reset condition governs the next use.</p>
       <p>The two measures were inspired by DB Preacher’s <a href="https://www.youtube.com/watch?v=Ef8k9cEd96s&amp;t=224s">The Wall</a>. Our chart compares individual heroes against three fixed enemies. Your team and the map still matter.</p>
     </details>
@@ -188,7 +202,7 @@ const fmt = (n:number) => n.toLocaleString('en-US');
         <div id="enemyDetails"></div>
       </div>
     </dialog>
-    <script type="application/json" is:inline id="study" set:html={serialize(data)}></script>
+    <script type="application/json" is:inline id="study" set:html={serialize(browserData)}></script>
   </div>
 </Shell>
 <script>import '../../../scripts/horde/matchups.js';</script>

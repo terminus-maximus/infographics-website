@@ -1,6 +1,8 @@
 // Compare the same four compatible allies with and without the Support hero.
 // The shared combat baseline remains independent of team benefits.
 import { createModel } from './onslaught.mjs';
+import { createRun, mix, clamp, orders as attackOrders } from './onslaught-run.mjs';
+import { pressure, hold } from './onslaught-endurance.mjs';
 import { allyBenchmark, median, rankRole } from './onslaught-allies.mjs';
 import { supportPlans } from './onslaught-support-plans.mjs';
 
@@ -14,7 +16,7 @@ export function supportValue(damage, protection) {
   return mark(Math.max(damage, protection) + Math.min(damage, protection) / 2);
 }
 
-function teamReference(data, model) {
+export function teamReference(data, model) {
   const ref = allyBenchmark(data, model);
   const team = data.heroes.filter((h) => h.role === 'Wave clear');
   const melee = team.map((h) => h.weapons.find((w) => w.kind === 'melee'));
@@ -73,14 +75,6 @@ function extraDamage(model, ref, weapon, buff) {
 }
 
 // Keep the same enemy identities for control effects in each order.
-const attackOrders = [
-  [0, 1, 2],
-  [0, 2, 1],
-  [1, 0, 2],
-  [1, 2, 0],
-  [2, 0, 1],
-  [2, 1, 0],
-];
 // Spend each shield once. A single source can block hit i only if every
 // preceding hit of this attack was blocked. Other attacks start fresh chains.
 export function incomingLoss(model, ref, protection = {}, order = attackOrders[0]) {
@@ -142,10 +136,95 @@ function assess(plan, model, ref) {
   return { kind, note: plan.note, waves, extra, saved, damage, protection, support };
 }
 
+// One part ideal team, three parts mixed. The ideal columns remain visible
+// so a player can see what the bonus is worth with complete coverage.
+export const mixedShare = 0.75;
+function mixedTeam(context, ref, h, ideal, st) {
+  const { model: m, data: d } = context;
+  const [a, p] = h.abilities;
+  let D = ideal.damage;
+  let share = 1;
+  const ranged = 3 / ref.allies;
+  const adjacent = 3 / ref.allies;
+  const pId = p.id;
+  const wide = [
+    'GrimEfficiency',
+    'PredictiveGuidance',
+    'Doom',
+    'SpotterReworked',
+    'AstartesBanner',
+    'PathOfCommand',
+    'LordOfTheHost',
+    'DaughterOfTheAbyss',
+  ].includes(pId);
+  const demand = wide ? 1 : 2;
+  const reliability = clamp(st.health / (Math.max(1, st.effective) * demand), 1);
+  switch (pId) {
+    case 'SpotterReworked': {
+      // One Heavy Weapon user at most, with the regular ranged bonus for the others.
+      const normal = { ...p, values: { ...p.values, extraDmg_2: p.values.extraDmg } };
+      const honest = assess(supportPlans({ ...h, abilities: [a, normal] }, d, m, ref)[0], m, ref).damage;
+      const heavy = 1;
+      D = (heavy * D + (3 - heavy) * honest) / ref.allies;
+      break;
+    }
+    case 'DefenderOfTheGreaterGood':
+      share = ranged * adjacent;
+      break;
+    case 'ExplosiveMaladies':
+      share = 1.5 / ref.allies;
+      break;
+    case 'ObsessiveAnnunciation':
+      share = ranged;
+      break;
+    case 'AstartesBanner':
+    case 'LordOfTheHost':
+    case 'SagaOfTheWarriorBorn':
+      share = 3 / ref.allies;
+      break;
+  }
+  D *= share;
+
+  const endurance = hold(context, h);
+  const coverage = pId === 'Doom' ? 2 / 3 : 1;
+  const damage = D * reliability,
+    protection = ideal.protection * reliability;
+  const mixed = supportValue(Math.max(damage, endurance.gain), protection) * coverage;
+  return {
+    damage,
+    protection,
+    coverage,
+    reliability,
+    share,
+    endurance,
+    mixed,
+    support: mix(ideal.support, mixed, mixedShare),
+  };
+}
+
+function teamNote(hero, plan, team) {
+  const detail = {
+    Doom: 'In the mixed team, 16 of 24 attacks hit enemies exactly two hexes away.',
+    AstartesBanner:
+      'Start with the team intact. The lasting HP and Damage bonuses require two Imperial deaths.',
+    SpotterReworked: 'The mixed team has three shooters, one with Heavy Weapon.',
+    DefenderOfTheGreaterGood: 'Three shooters and three allies in reach on average.',
+    ExplosiveMaladies: 'Two allies in reach and three eligible attackers out of four.',
+    TimeFlux:
+      'Time Flux lifts average waves survived from ' +
+      (team.endurance.base?.held ?? 0).toFixed(2) +
+      ' to ' +
+      (team.endurance.withKit?.held ?? 0).toFixed(2) +
+      '.',
+  }[hero.abilities[1].id];
+  return [plan.note, detail].filter(Boolean).join(' ');
+}
+
 /** @param {ReturnType<typeof import('./onslaught-data.mjs').matchupData>} data */
 export function supportRanking(data) {
   const model = createModel(data);
   const reference = teamReference(data, model);
+  const context = createRun(data, model);
   const weights = supportWeights;
   const entries = data.heroes
     .filter((h) => h.role === 'Support')
@@ -155,7 +234,9 @@ export function supportRanking(data) {
       const [best, ...alternatives] = plans
         .map((plan) => assess(plan, model, reference))
         .sort((a, b) => b.support - a.support);
-      const { damage, protection, support } = best;
+      const { damage, protection } = best;
+      const team = mixedTeam(context, reference, hero, best, pressure(context, hero, combat));
+      const support = team.support;
       const factors = {
         attack: combat.attack / 10,
         toughness: combat.toughness / 10,
@@ -173,7 +254,16 @@ export function supportRanking(data) {
         [...Object.values(factors), score].some((n) => !Number.isFinite(n) || n < 0 || n > 10 + 1e-8)
       )
         throw Error('Check Support factors for ' + hero.name);
-      return { hero, combat: combat.score, ...best, alternatives, factors, score };
+      return {
+        hero,
+        combat: combat.score,
+        ...best,
+        note: teamNote(hero, best, team),
+        team,
+        alternatives,
+        factors,
+        score,
+      };
     });
   return { reference, weights, rows: rankRole(entries) };
 }

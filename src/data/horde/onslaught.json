@@ -2763,6 +2763,263 @@
       }
     }
   },
+  "run": {
+    "gear": {
+      "I_Crit_M001": {
+        "name": "Ancient Combat Knife",
+        "allowedFactions": [
+          "Ultramarines",
+          "Sisterhood",
+          "AstraMilitarum",
+          "BlackLegion",
+          "DeathGuard",
+          "Orks",
+          "BlackTemplars",
+          "SpaceWolves",
+          "ThousandSons",
+          "DarkAngels",
+          "AdeptusMechanicus",
+          "WorldEaters",
+          "BloodAngels",
+          "Genestealers",
+          "EmperorsChildren",
+          "LeaguesOfVotann",
+          "AdeptusAstartes",
+          "TheLostAndTheDamned"
+        ],
+        "itemType": "I_Crit",
+        "critChance": 20,
+        "critDmg": 2727
+      },
+      "I_Booster_Crit_M001": {
+        "name": "Archeotech Frag Grenades",
+        "allowedFactions": [
+          "Ultramarines",
+          "Sisterhood",
+          "AstraMilitarum",
+          "BlackTemplars",
+          "SpaceWolves",
+          "DarkAngels",
+          "AdeptusMechanicus",
+          "BloodAngels",
+          "Custodes",
+          "LeaguesOfVotann",
+          "AdeptusAstartes"
+        ],
+        "itemType": "I_Booster_Crit",
+        "critChanceBonus": 6,
+        "critDmgBonus": 521
+      },
+      "R_Crit_TheArdentBlade": {
+        "name": "The Ardent Blade",
+        "allowedUnits": [
+          "adeptCelestine"
+        ],
+        "itemType": "I_Crit",
+        "critChance": 35,
+        "critDmg": 1561
+      },
+      "R_Crit_MawClawsOfThyrax": {
+        "name": "Maw-Claws of Thyrax",
+        "allowedUnits": [
+          "tyranTyrantGuard",
+          "tyranWingedPrime",
+          "tyranParasite",
+          "genesPatriarch"
+        ],
+        "itemType": "I_Crit",
+        "critChance": 35,
+        "critDmg": 1561
+      }
+    },
+    "slots": {
+      "adeptRetributor": {
+        "itemSlots": [
+          "I_Crit",
+          "I_Defensive",
+          "I_Booster_Crit"
+        ],
+        "FactionId": "Sisterhood"
+      },
+      "adeptHospitaller": {
+        "itemSlots": [
+          "I_Crit",
+          "I_Block",
+          "I_Booster_Block"
+        ],
+        "FactionId": "Sisterhood"
+      },
+      "adeptMorvenn": {
+        "itemSlots": [
+          "I_Crit",
+          "I_Block",
+          "I_Booster_Block"
+        ],
+        "FactionId": "Sisterhood"
+      },
+      "adeptCanoness": {
+        "itemSlots": [
+          "I_Crit",
+          "I_Block",
+          "I_Booster_Block"
+        ],
+        "FactionId": "Sisterhood"
+      },
+      "adeptCelestine": {
+        "itemSlots": [
+          "I_Crit",
+          "I_Defensive",
+          "I_Booster_Crit"
+        ],
+        "FactionId": "Sisterhood"
+      },
+      "tyranParasite": {
+        "itemSlots": [
+          "I_Crit",
+          "I_Defensive",
+          "I_Booster_Crit"
+        ],
+        "FactionId": "Tyranids"
+      }
+    },
+    "units": {
+      "orksOrkBoys": {
+        "weapons": [
+          {
+            "hits": 2,
+            "DamageProfile": "Physical"
+          },
+          {
+            "hits": 2,
+            "DamageProfile": "Projectile",
+            "Range": 2
+          }
+        ],
+        "traits": [
+          "Summon",
+          "BattleFatigue"
+        ],
+        "passiveAbilities": []
+      },
+      "tauSmnDroneShield": {
+        "weapons": [
+          {
+            "hits": 1,
+            "DamageProfile": "Physical"
+          }
+        ],
+        "traits": [
+          "Summon",
+          "Flying",
+          "Mechanical"
+        ],
+        "passiveAbilities": [
+          "SaviorProtocols"
+        ]
+      },
+      "necroSmnSwarm": {
+        "weapons": [
+          {
+            "hits": 5,
+            "DamageProfile": "Energy"
+          }
+        ],
+        "traits": [
+          "Summon",
+          "LivingMetal",
+          "Mechanical",
+          "Swarm",
+          "Flying"
+        ],
+        "nrOfMembers": 5,
+        "passiveAbilities": [
+          "ReanimationProtocols"
+        ]
+      },
+      "orksGrotTank": {
+        "weapons": [
+          {
+            "hits": 1,
+            "DamageProfile": "Physical"
+          },
+          {
+            "hits": 3,
+            "DamageProfile": "Blast",
+            "Range": 3
+          }
+        ],
+        "traits": [
+          "Summon",
+          "Mechanical",
+          "BattleFatigue",
+          "Vehicle"
+        ],
+        "passiveAbilities": [
+          "Ramshackle"
+        ]
+      },
+      "genesSmnAberrant": {
+        "weapons": [
+          {
+            "hits": 1,
+            "DamageProfile": "Physical"
+          }
+        ],
+        "traits": [
+          "Summon",
+          "Ambush",
+          "Resilient"
+        ],
+        "passiveAbilities": [
+          "Hypermorph"
+        ]
+      },
+      "votanSmnEcog": {
+        "weapons": [
+          {
+            "hits": 1,
+            "DamageProfile": "Plasma"
+          }
+        ],
+        "traits": [
+          "Summon",
+          "Flying",
+          "Mechanical",
+          "Mechanic"
+        ],
+        "passiveAbilities": [
+          "RepairEnthusiast"
+        ]
+      }
+    },
+    "stats": {
+      "actOfFaithExtraCritChance": 10,
+      "actOfFaithExtraCritDmgPct": 25,
+      "fireDmgPct": 20
+    },
+    "rules": {
+      "ScarabSummon": {
+        "unitId": "necroSmnSwarm",
+        "chance": "50"
+      },
+      "ReanimationProtocols": {
+        "chance": "35",
+        "hpPct": "25"
+      },
+      "FireOfAbsolution": {
+        "chance": "30",
+        "damageProfile": "Flame",
+        "nrOfHits": "3"
+      },
+      "Ramshackle": {
+        "pierceRatio": "30"
+      },
+      "Hypermorph": {
+        "healthPct": "15"
+      }
+    },
+    "ramshackle": 364
+  },
   "combat": {
     "profiles": {
       "Physical": {

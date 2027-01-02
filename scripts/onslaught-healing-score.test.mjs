@@ -33,14 +33,16 @@ test('four uncapped allies allow one manual action, or one group heal in six wav
   assert.equal(reference.allies, 4);
   assert.equal(reference.defaultAttacks, 12);
   close(reference.fullHealing, 4 * total);
-  close(hero('gibbascrapz').restored, 13352);
-  close(hero('gibbascrapz').factors.healing, (10 * 13352) / (4 * total));
+  const gibba = hero('gibbascrapz');
+  close(gibba.normal, 13352);
+  close(gibba.restored, (13352 * 5) / 6);
+  close(gibba.factors.healing, (10 * (gibba.restored + gibba.allyAction)) / (4 * total));
   close(hero('vitruvius').restored, 6676);
   close(hero('nauseous').restored, perRun(7476, 4 * 9136));
   close(hero('incisus').restored, perRun(6142, 4 * 9788));
   close(hero('actus').restored, perRun(6676, 4 * 7830));
-  close(hero('hollan').restored, 4807);
-  close(hero('baldr').restored, 10014);
+  close(hero('hollan').restored, (4807 * 5) / 6);
+  close(hero('baldr').restored, ((10014 + 6526) * 5) / 6);
 });
 
 test('a damaging attack is one Isabella trigger regardless of its hit count', () => {
@@ -75,8 +77,8 @@ test('passives distinguish four eligible neighbours from one random neighbour', 
   close(n.passive, 4 * 2415);
   close(n.relicHealing, 4 * 2622);
   close(n.restored, 4 * (2415 + 2622) + 9213);
-  close(a.restored, 5220 + 8010);
-  close(m.restored, 4 * 2610);
+  close(a.restored, 5220 + (8010 * 5) / 6);
+  close(m.restored, 4 * 2610 + 2610 / 6);
 });
 
 test('Chalice of Baal counts one adjacent death per qualifying wave, for four allies only', () => {
@@ -90,7 +92,7 @@ test('Chalice of Baal counts one adjacent death per qualifying wave, for four al
     close(r.relicHealing, extra);
     close(r.restored, 18873 + extra);
     assert.equal(r.factors.revive, 0);
-    assert.equal(r.rank, [4, 4, 2, 2, 2, 1, 1][d]);
+    assert.equal(r.rank, [5, 4, 2, 2, 2, 2, 1][d]);
     for (const other of study.rows)
       if (other.hero.id !== n.hero.id) close(other.score, hero(other.hero.slug).score);
   }
@@ -163,7 +165,7 @@ test('one cast for the run, with the passive cap applied per turn, regardless of
     assert.throws(() => healingRanking(data, { finalThreats: n }), /final wave/);
 });
 
-test('combat is unchanged and final ranks use all four unrounded factors', () => {
+test('combat uses six-wave corrections and final ranks use all four unrounded factors', () => {
   const before = structuredClone(data);
   const repeated = healingRanking(data);
   assert.deepEqual(data, before);
@@ -175,13 +177,13 @@ test('combat is unchanged and final ranks use all four unrounded factors', () =>
       'isabella',
       'nauseous',
       'incisus',
-      'gibbascrapz',
       'aleph-null',
       'fabius-bile',
+      'makhotep',
       'baldr',
       'actus',
+      'gibbascrapz',
       'vynn',
-      'makhotep',
       'vitruvius',
       'hollan',
     ],
@@ -189,14 +191,15 @@ test('combat is unchanged and final ranks use all four unrounded factors', () =>
   for (const [i, r] of rows.entries()) {
     const b = combat.baseline(r.hero),
       f = r.factors;
-    close(r.combat, b.score);
-    close(f.attack, b.attack / 10);
-    close(f.toughness, b.toughness / 10);
+    close(r.combat, (f.attack + f.toughness) / 2);
+    if (['baldr', 'isabella'].includes(r.hero.slug)) assert.notEqual(f.attack, b.attack / 10);
+    else close(f.attack, b.attack / 10);
+    close(f.healing, Math.min(10, (10 * (r.restored + r.allyAction)) / reference.fullHealing));
     close(r.score, 0.05 * f.attack + 0.25 * f.toughness + 0.5 * f.healing + 0.2 * f.revive);
     assert.equal(r.rank, 1 + i);
     for (const n of [...Object.values(f), r.score]) assert.ok(n >= 0 && n <= 10);
   }
-  assert.equal(hero('isabella').combatRank, 12);
+  assert.equal(hero('isabella').combatRank, 5);
   assert.equal(hero('gibbascrapz').combatRank, 1);
 });
 
@@ -217,4 +220,17 @@ test('weighting and damage scenarios stay separate from the default, with ties l
   for (const n of [-1, 0.5, NaN])
     assert.throws(() => healingRanking(data, { attacksSurvived: n }), /attacks/);
   assert.equal(healingRanking(data).rows[0].hero.slug, 'nicodemus');
+});
+
+test('additional attacks and summons earn only their net benefit over a legal healing action', () => {
+  const scarabs = hero('aleph-null');
+  close(scarabs.allyAction * 6, 40379.02370758617);
+  close(scarabs.restored + scarabs.allyAction - scarabs.normal, (scarabs.allyAction * 6 - 8010) / 6);
+  const changed = structuredClone(data);
+  changed.run.rules.ScarabSummon.chance = '0';
+  assert.ok(hero('aleph-null', healingRanking(changed).rows).score < scarabs.score);
+  close(hero('actus').allyAction, (hero('fabius-bile').allyAction * 9) / 6);
+  close(hero('makhotep').allyAction, 6263.977777777776);
+  assert.equal(hero('nauseous').rank, 3);
+  assert.equal(hero('incisus').rank, 4);
 });

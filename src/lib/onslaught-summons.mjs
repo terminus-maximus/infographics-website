@@ -1,6 +1,12 @@
 // Compare a single deployment's damage with a separate six-wave run.
 import { createModel } from './onslaught.mjs';
 import { rankRole } from './onslaught-allies.mjs';
+import { createRun, clamp, mix, alliedKills } from './onslaught-run.mjs';
+import { pressure } from './onslaught-endurance.mjs';
+import { faithAttack } from './onslaught-faith.mjs';
+import { deployment } from './onslaught-field.mjs';
+import { summonBody, hitSummon } from './onslaught-summon-body.mjs';
+export { summonBody, hitSummon };
 import { summonKit } from './onslaught-summon-kits.mjs';
 
 const sum = (xs) => xs.reduce((a, b) => a + b, 0);
@@ -13,41 +19,6 @@ export const summonWeights = Object.freeze({
   total: 27.5,
   damage: 5,
 });
-
-// Resolve the statistics on the ability that made the unit. For example, the
-// same Necron Warrior has different stats from the orb and the relic.
-export function summonBody(data, source, options = {}) {
-  const { suffix = '', id = source.constants['unitId' + suffix], ...extras } = options;
-  const def = data.kit.summons[id];
-  const v = source.values;
-  const health = v['summonHp' + suffix],
-    damage = v['summonDmg' + suffix],
-    armour = v['summonArmor' + suffix] ?? 0;
-  if (!def?.weapons.length || !(health > 0 && damage > 0 && armour >= 0))
-    throw Error('Check summon body ' + id);
-  return { id, ...def, health, hp: health, armour, damage, arrives: false, ...extras };
-}
-
-// A hit cannot spill into the next member of a Ripper Swarm.
-export function hitSummon(body, enemy, combat, trait) {
-  const w = enemy.weapons.find((w) => w.kind === 'melee');
-  const hits = body.traits.includes('Diminutive')
-    ? Math.max(1, w.hits - trait.diminutiveHitReduction)
-    : w.hits;
-  let armour = body.armour + (body.cover || 0);
-  const node = body.abilities.ReinforcedHiveNode;
-  if (node) armour *= 1 + pct(node.constants.extraArmorPct);
-  let per = combat.afterArmour(enemy.damage, armour, w.pierce);
-  if (body.traits.includes('MkXGravis')) per = combat.afterArmour(per, armour, w.pierce);
-  const size = body.traits.includes('Swarm') ? body.health / body.weapons[0].hits : 0;
-  let remaining = body.hp;
-  for (let i = 0; i < hits; i++) {
-    const members = size ? Math.ceil(remaining / size - 1e-10) : 1;
-    const floor = size ? Math.max(0, (members - 1) * size) : 0;
-    remaining = Math.max(floor, remaining - per);
-  }
-  return { remaining, loss: body.hp - remaining, overkill: !size && per * hits > 2 * body.hp };
-}
 
 function attack(body, target, combat, data, bonus, meleeDeaths) {
   const { profiles, trait } = data.combat;
@@ -140,32 +111,69 @@ function compareStart(hero, ref, combat, data, wounded) {
   const trials = combat.targets.map((t) =>
     trial(hero, t, { ...kit.deployment(t), spaces: ref.spaces }, combat, data),
   );
-  // The run uses a Warrior to give the whole round-three group a target.
-  // A separate setup Gaunt supplies kill triggers. Track resurrections as
-  // replacement opportunities without counting the same fighter twice.
-  const size = trials[1].deployed.length;
-  const schedule = ref.rounds.map((round, i) => {
-    const summoned = kit.newFighters(round, size, i),
-      returned = kit.returns(round, i);
-    if (
-      [summoned, returned].some((n) => !Number.isSafeInteger(n) || n < 0) ||
-      summoned + returned > ref.spaces
-    )
-      throw Error('Check summons in round ' + round + ' for ' + hero.name);
-    return { round, summoned, returned };
-  });
-  const rounds = schedule.filter((w) => w.summoned + w.returned > 0).map((w) => w.round);
-  const fighters = sum(schedule.map((w) => w.summoned));
-  const replacement = (10 * rounds.length) / ref.rounds.length;
-  const total = 10 * Math.min(1, fighters / ref.fullTotal);
-  const damage = mean(trials.map((x) => x.damage));
-  return { wounded, trials, schedule, rounds, fighters, replacement, total, damage, note: kit.note };
+  return { trials, damage: mean(trials.map((t) => t.damage)), note: kit.note };
 }
 
+// The panel separates production capacity from the number of fighters
+// present after earlier waves. Resurrection can help only the latter and redeployment.
+export const fieldShare = 0.6;
+function score(factors) {
+  return sum(Object.entries(summonWeights).map(([key, weight]) => weight * factors[key])) / 100;
+}
+
+function scoreStart(context, hero, ref, wounded, combat) {
+  const short = compareStart(hero, ref, context.model, context.data, wounded);
+  const field = deployment(context, hero, ref, wounded);
+  const { deployed, turns, fighters } = field;
+  const replacement = clamp(10 * mix(deployed / ref.rounds.length, turns / ref.fullTotal, fieldShare));
+  const total = clamp((10 * fighters) / ref.fullTotal);
+  const factors = {
+    attack: field.attack ?? combat.attack,
+    toughness: combat.toughness,
+    replacement,
+    total,
+    damage: short.damage,
+  };
+  if ([...Object.values(factors)].some((n) => !Number.isFinite(n) || n < 0 || n > 10 + 1e-8))
+    throw Error('Check Summons factors for ' + hero.name);
+  return { ...short, ...field, wounded, factors, score: score(factors) };
+}
+function runNote(hero, field) {
+  const details = {
+    InfernalPacts: 'Allow four Screamers after the Pink Horror. A split needs spare hexes and no Overkill.',
+    ShockAssault: 'Four Inceptors land on round 4. Two can join a follow-up attack.',
+    CursedPlagueBell:
+      'Wait until round 5. With 18 vacant hexes, six Poxwalkers arrive and one conversion is possible.',
+    ToughToKill: 'Four Riders join the charge. Dreir can recover between waves.',
+    DecoysAndMisdirection: 'Each pair of decoys can produce one Hybrid. A lone marker earns no points.',
+    BarbedOvipositor:
+      'Two open hexes for the push. Other kills can add a swarm, including critical hits on fresh Gaunts.',
+    MV71SniperDroneSquad:
+      'One drone per shot, up to three at once. At range four, half the melee replies miss the drones.',
+    SpiritualLeader:
+      'A decoy survives. Each quiet round has a 50% chance to add a Hybrid. One nearby Hybrid can help the Orb.',
+    GeminaeSuperia:
+      'Two Geminae. A returning sister counts only for Replacement. Act of Faith assumes ' +
+      alliedKills +
+      ' allied kills per turn.',
+    DestroyerHive:
+      'Up to three eligible victims per wave for Lakrimae. One use of Plague Wind and up to three Poxwalkers at once.',
+    Possession:
+      'Bloodletters arrive until the target dies or space runs out. A normal kill can replace a lost fighter.',
+  };
+  if (
+    hero.abilities[1].id === 'DestroyerHive' &&
+    !field.fighters &&
+    !field.trials.some((t) => t.deployed.length)
+  )
+    return field.note;
+  return details[hero.abilities[1].id] ?? field.note;
+}
 /** @param {ReturnType<typeof import('./onslaught-data.mjs').matchupData>} data */
 export function summonsRanking(data) {
   const model = createModel(data);
-  const rounds = [...new Set(data.waves.map((w) => w.round))].sort((a, b) => a - b);
+  const context = createRun(data, model);
+  const { rounds } = context;
   const reference = {
     rounds,
     round: 3,
@@ -180,31 +188,30 @@ export function summonsRanking(data) {
     .filter((h) => h.role === 'Summons')
     .map((hero) => {
       const base = model.baseline(hero);
-      const combat = { attack: base.attack / 10, toughness: base.toughness / 10 };
-      const evaluate = (wounded) => {
-        const test = compareStart(hero, reference, model, data, wounded);
-        const factors = { ...combat, replacement: test.replacement, total: test.total, damage: test.damage };
-        const score = sum(Object.entries(weights).map(([key, w]) => w * factors[key])) / 100;
-        if ([score, ...Object.values(factors)].some((n) => !Number.isFinite(n) || n < 0 || n > 10 + 1e-8))
-          throw Error('Check Summons factors for ' + hero.name);
-        return { ...test, score };
-      };
-      const fresh = evaluate(false),
-        wounded = evaluate(true);
-      const factors = {
-        ...combat,
-        replacement: (fresh.replacement + wounded.replacement) / 2,
-        total: (fresh.total + wounded.total) / 2,
-        damage: (fresh.damage + wounded.damage) / 2,
-      };
+
+      const { toughness } = pressure(context, hero, base);
+      const attack = hero.traits.includes('ActOfFaith')
+        ? faithAttack(context, hero).attack
+        : base.attack / 10;
+      const fresh = scoreStart(context, hero, reference, false, { attack, toughness });
+      const wounded = scoreStart(context, hero, reference, true, { attack, toughness });
+      const factors = Object.fromEntries(
+        Object.keys(weights).map((k) => [k, (fresh.factors[k] + wounded.factors[k]) / 2]),
+      );
+      // Production is capped after averaging starts. A wounded setup can supply more than 12.
+      const fighters = (fresh.fighters + wounded.fighters) / 2;
+      factors.total = clamp((10 * fighters) / reference.fullTotal);
       return {
         hero,
-        combat: base.score,
-        note: fresh.note,
+        combat: (factors.attack + toughness) / 2,
+        note: runNote(hero, fresh),
         fresh,
         wounded,
         factors,
-        score: (fresh.score + wounded.score) / 2,
+        fighters,
+        deployed: (fresh.deployed + wounded.deployed) / 2,
+        turns: (fresh.turns + wounded.turns) / 2,
+        score: score(factors),
       };
     });
   return { reference, weights, rows: rankRole(entries) };
