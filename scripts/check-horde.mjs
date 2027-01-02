@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { onslaughtBoard } from '../src/lib/onslaught-tiers.mjs';
+import { minimumTier, onslaughtBoard, roleCutoffs } from '../src/lib/onslaught-tiers.mjs';
 import { hordePreview } from '../src/lib/horde-preview.mjs';
 
 const { values } = parseArgs({ options: { outDir: { type: 'string' } } });
@@ -50,6 +50,16 @@ assert.equal(model.waves.length, 40);
 assert.equal(Object.keys(model.kit.relics).length, 38);
 assert.equal(Object.keys(model.kit.byHero).length, 71);
 const { bySlug, counts, studies } = onslaughtBoard();
+const cutoffs = scoringPage.match(/<table class="tier-cutoffs">([^]*?)<\/table>/)?.[1] ?? '';
+for (const [tab, floor] of Object.entries(minimumTier)) {
+  const row = cutoffs.split('href="#' + tab + '"')[1]?.split('</tr>')[0] ?? '';
+  const cells = all(row, /<td>([^]*?)<\/td>/g).map((cell) => cell.replace(/<[^>]*>/g, '').trim());
+  assert.deepEqual(
+    cells,
+    ['A', 'B', 'C', 'D'].map((g) => (g === floor ? 'Min' : (roleCutoffs[tab][g]?.toFixed(3) ?? '—'))),
+    tab + ' tier minimum and earned cutoffs',
+  );
+}
 unique(all(scoringPage, /\sid="([^"]+)"/g), 'Onslaught scoring IDs');
 assert.deepEqual(all(scoringPage.match(/<nav id="nav"[^]*?<\/nav>/)[0], /href="#([^"]+)"/g), [
   'wave-clear',

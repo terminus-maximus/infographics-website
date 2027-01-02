@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { assignTiers, onslaughtBoard, tierPolicy, roleCutoffs } from '../src/lib/onslaught-tiers.mjs';
+import {
+  assignTiers,
+  onslaughtBoard,
+  tierPolicy,
+  roleCutoffs,
+  minimumTier,
+} from '../src/lib/onslaught-tiers.mjs';
 import { createModel } from '../src/lib/onslaught.mjs';
 import { matchupData } from '../src/lib/onslaught-data.mjs';
 import { hordePreview, hordeWeights, onslaughtRatings } from '../src/lib/horde-preview.mjs';
@@ -16,7 +22,7 @@ const sample = (n, tab = 'wave') =>
 test('January has 119 unique ratings, four pending heroes and the agreed S tier in each role', () => {
   assert.equal(board.rated, 119);
   assert.equal(board.cap, 17);
-  assert.deepEqual(counts, { S: 16, A: 20, B: 26, C: 22, D: 14, F: 21 });
+  assert.deepEqual(counts, { S: 16, A: 20, B: 26, C: 19, D: 20, F: 18 });
   assert.deepEqual(
     data.heroes
       .filter((h) => !bySlug[h.slug])
@@ -57,7 +63,8 @@ test('Every role uses full scores for competition ranks and midpoint percentiles
       assert.equal(p.relativeStanding, (lower + tied / 2) / rows.length);
       assert.ok(p.standing >= 0 && p.standing <= 1);
       if (p.grade === 'S') continue;
-      const expected = Object.entries(roleCutoffs[tab]).find(([, minimum]) => r.score >= minimum)?.[0] ?? 'F';
+      const expected =
+        Object.entries(roleCutoffs[tab]).find(([, minimum]) => r.score >= minimum)?.[0] ?? minimumTier[tab];
       assert.equal(p.grade, expected);
       assert.ok(grades.indexOf(p.grade) >= previous);
       previous = grades.indexOf(p.grade);
@@ -79,7 +86,44 @@ test('Wave Clear combines prepared turns and the sustained average, without anot
   }
 });
 
-test('The Support floor is inclusive and leaves space only for qualifying alliance leaders', () => {
+test('Each role keeps its minimum even at zero and still distinguishes scores within that tier', () => {
+  const floors = { 'wave-clear': 'F', healing: 'B', summons: 'C', support: 'D' };
+  assert.deepEqual(minimumTier, floors);
+  for (const [tab, minimum] of Object.entries(floors)) {
+    const low = [row('bottom', 0), row('tie', 0), row('better', 1)];
+    const result = assignTiers({ [tab]: low });
+    assert.equal(result.counts[minimum], low.length);
+    assert.equal(result.bySlug.bottom.roleScore, 0);
+    assert.equal(result.bySlug.better.roleScore, 1);
+    const scores = onslaughtRatings(result.bySlug);
+    assert.equal(scores.bottom, scores.tie);
+    assert.ok(scores.better > scores.bottom);
+    assert.deepEqual(Object.keys(roleCutoffs[tab]), [...'SABCDF'.slice(1, 'SABCDF'.indexOf(minimum))]);
+  }
+});
+
+test('January concentrates the lowest tiers in Wave Clear without changing the combat rankings', () => {
+  const split = {
+    'wave-clear': [8, 9, 3, 5, 7, 18],
+    healing: [3, 1, 9, 0, 0, 0],
+    summons: [3, 3, 6, 7, 0, 0],
+    support: [2, 7, 8, 7, 13, 0],
+  };
+  for (const [tab, expected] of Object.entries(split)) {
+    const heroes = Object.values(bySlug).filter((p) => p.tab === tab);
+    assert.deepEqual(
+      [...'SABCDF'].map((g) => heroes.filter((p) => p.grade === g).length),
+      expected,
+    );
+  }
+  const ratings = onslaughtRatings(bySlug);
+  for (const entry of Object.values(bySlug)) {
+    if (entry.grade === 'F') assert.equal(entry.tab, 'wave-clear');
+  }
+  for (const hero of ['adamatar', 'haarken', 'tarvakh']) assert.ok(ratings.ahriman > ratings[hero]);
+});
+
+test('The Support threshold for S is inclusive and leaves space only for qualifying alliance leaders', () => {
   const support = sample(20, 's');
   support[1].score = 10 * tierPolicy.supportFloor;
   support[2].score = support[1].score - 0.0001;
@@ -89,7 +133,8 @@ test('The Support floor is inclusive and leaves space only for qualifying allian
   assert.equal(result.bySlug.s2.grade, 'A');
   assert.equal(result.bySlug.s3.grade, 'A');
   assert.equal(result.counts.S, 2);
-  assert.equal(result.counts.F, 3);
+  assert.equal(result.counts.F, 0);
+  assert.ok(result.counts.D > 0);
   // Two shortlisted Support candidates miss the floor. A top-fifth performer in a
   // different role can qualify as the strongest hero of an alliance.
   const other = sample(20, 'ally');
@@ -176,7 +221,7 @@ test('January weights are 60/20/20. Only complete records get a preview and Dece
     ranked.slice(0, 4).map((r) => r.slug),
     ['kariyan', 'isabella', 'nicodemus', 'snotflogga'],
   );
-  assert.equal(new Set(ranked.map((r) => r.horde.toFixed(2))).size, 112);
+  assert.equal(new Set(ranked.map((r) => r.horde.toFixed(2))).size, 110);
   assert.equal(new Set(ranked.map((r) => r.horde.toFixed(3))).size, 119);
   const rotbone = ranked.find((r) => r.slug === 'nauseous');
   assert.equal(rotbone.horde.toFixed(3), '9.114');
@@ -201,8 +246,10 @@ test('January calibration keeps fixed boundaries for all four roles and the medi
     }
   }
   const examples = {
-    B: 'sibyll thaddeus toth typhus ahriman abraxas corrodius makhotep shadowsun aleph-null eldryon parasite-of-mortrex shosyl celestine',
-    C: 'xybia baldr roswitha thoread pestillian bellator dreir actus adamatar haarken tarvakh',
+    B: 'sibyll thaddeus toth typhus abraxas corrodius makhotep shadowsun aleph-null eldryon parasite-of-mortrex shosyl celestine baldr actus hollan vitruvius',
+    C: 'xybia thoread pestillian bellator dreir adamatar ahriman creed yarrick',
+    D: 'roswitha haarken tarvakh angrax njal',
+    F: 'ulf snappawrecka volk',
   };
   for (const [grade, slugs] of Object.entries(examples))
     for (const slug of slugs.split(' ')) assert.equal(bySlug[slug].grade, grade, slug);

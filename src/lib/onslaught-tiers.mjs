@@ -8,6 +8,7 @@ import { supportRanking } from './onslaught-support.mjs';
 import january from '../data/horde/january-2027.json' with { type: 'json' };
 
 export const tierPolicy = Object.freeze({ sCap: 0.15, supportFloor: 0.95, allianceFloor: 0.8 });
+export const minimumTier = Object.freeze({ 'wave-clear': 'F', healing: 'B', summons: 'C', support: 'D' });
 const grades = ['S', 'A', 'B', 'C', 'D', 'F'];
 const interpolate = (x, a, b, low, high) => low + (high - low) * ((x - a) / (b - a));
 
@@ -36,12 +37,17 @@ function curve(scores) {
 const scales = Object.fromEntries(
   Object.entries(january.curves).map(([tab, scores]) => [tab, curve(scores)]),
 );
-const bands = Object.entries(january.bands);
+// Only grades above the role minimum need a cutoff. The limits are fixed on
+// January's scale, so filters and roster size never impose a quota on D or F.
+function cutoffsFor(tab, scale) {
+  const floor = minimumTier[tab];
+  if (!floor) throw Error('Missing minimum tier for ' + tab);
+  const bands = tab === 'wave-clear' ? { ...january.bands, ...january.waveClearBands } : january.bands;
+  const earned = grades.slice(1, grades.indexOf(floor));
+  return Object.fromEntries(earned.map((grade) => [grade, scale(bands[grade], 1)]));
+}
 export const roleCutoffs = Object.fromEntries(
-  Object.entries(scales).map(([tab, scale]) => [
-    tab,
-    Object.fromEntries(bands.map(([grade, value]) => [grade, scale(value, 1)])),
-  ]),
+  Object.entries(scales).map(([tab, scale]) => [tab, cutoffsFor(tab, scale)]),
 );
 
 // Stop before a tie that would overflow the cap. The two passes share the cap.
@@ -97,7 +103,8 @@ export function assignTiers(groups) {
       const standing = scale(row.roleScore);
       const grade = best.has(row)
         ? 'S'
-        : (Object.entries(roleCutoffs[row.tab]).find(([, limit]) => row.roleScore >= limit)?.[0] ?? 'F');
+        : (Object.entries(roleCutoffs[row.tab]).find(([, limit]) => row.roleScore >= limit)?.[0] ??
+          minimumTier[row.tab]);
       counts[grade]++;
       return [slug, { grade, ...placement, standing }];
     }),

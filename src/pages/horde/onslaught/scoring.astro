@@ -6,7 +6,7 @@ import Summons from '../../../components/horde/Summons.astro';
 import Support from '../../../components/horde/Support.astro';
 import Shell from '../../../components/horde/Shell.astro';
 import { modeUrl, onslaughtUrl, roleNames, serialize } from '../../../data/horde/helpers';
-import { onslaughtBoard, tierPolicy, roleCutoffs } from '../../../lib/onslaught-tiers.mjs';
+import { onslaughtBoard, tierPolicy, roleCutoffs, minimumTier } from '../../../lib/onslaught-tiers.mjs';
 import { matchupData } from '../../../lib/onslaught-data.mjs';
 import { createModel } from '../../../lib/onslaught.mjs';
 import '../../../styles/horde/matchups.css';
@@ -24,6 +24,7 @@ const { counts, rated, cap, studies } = board;
 // The six-wave simulations run at build time. Browser controls only need the resulting adjustments.
 const browserData = {...data, run:undefined, adjustments:studies.healing.adjustments};
 const roleLabels:Record<string,string> = {'wave-clear':'Wave Clear',healing:'Heal & repair',summons:'Summons',support:'Support'};
+const cutoffColumns = ['A','B','C','D'] as const;
 const supportCutoff = studies.support.rows[0].score*tierPolicy.supportFloor;
 const { targets } = createModel(data);
 const roster = [...data.heroes].sort((a,b) => a.name.localeCompare(b.name, 'en'));
@@ -58,12 +59,13 @@ const fmt = (n:number) => n.toLocaleString('en-US');
           <p>We rank each hero in one role. A healer and a summoner can both earn 6 out of 10 and finish in different tiers because their tests measure different things.</p>
           <p><strong>S tier.</strong> We compare each hero’s position in their own role. Count the heroes below them, add half of those tied at their score including themselves, then divide by the size of the role. The top {tierPolicy.sCap*100}% make the shortlist. That’s at most {cap} of {rated} heroes.</p>
           <p>Support heroes also need {tierPolicy.supportFloor*100}% of their leader’s score, currently {supportCutoff.toFixed(2)} out of 10. An unused place can go to an alliance leader in a role who reaches the {tierPolicy.allianceFloor*100}th percentile in that role across all alliances. The Support rule still applies. We keep ties together and can leave places empty.</p>
-          <p><strong>A to F.</strong> We use January’s fixed cutoffs for each role. These are the minimum scores, rounded for display. Below D is F. We use full precision and let tier sizes vary.</p>
+          <p><strong>Role minimums.</strong> Healers and mechanics are scarce, so Heal &amp; repair starts at {minimumTier.healing}. Summoners bring extra fighters and start at {minimumTier.summons}. Support starts at {minimumTier.support}. Only Wave Clear heroes can fall to F.</p>
+          <p>Read across each row for the score needed to reach a tier. <strong>Min</strong> marks the lowest tier for that role. We use January’s fixed cutoffs and round only for display.</p>
           <table class="tier-cutoffs">
-            <thead><tr><th scope="col">Role</th>{['A','B','C','D'].map(letter=><th scope="col">{letter}</th>)}</tr></thead>
-            <tbody>{Object.entries(roleCutoffs).map(([tab,bands])=>
+            <thead><tr><th scope="col">Role</th>{cutoffColumns.map(letter=><th scope="col">{letter}</th>)}</tr></thead>
+            <tbody>{Object.entries(minimumTier).map(([tab,minimum])=>
               <tr><th scope="row"><a href={'#'+tab}>{roleLabels[tab]}</a></th>
-                {Object.values(bands).map(value=><td>{Number(value).toFixed(3)}</td>)}
+                {cutoffColumns.map(letter=><td>{letter===minimum ? <strong>Min</strong> : roleCutoffs[tab][letter]?.toFixed(3) ?? '—'}</td>)}
               </tr>)}</tbody>
           </table>
           <p>The <a href="/horde/#scores">January Horde preview</a> orders heroes by tier, then by where their score falls on January’s scale for their role. We use equal steps from 10 for first place to 1 for last. Tied heroes share the midpoint of their places. Filters leave rankings unchanged.</p>
