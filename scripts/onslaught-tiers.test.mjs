@@ -22,7 +22,7 @@ const sample = (n, tab = 'wave') =>
 test('January has 119 unique ratings, four pending heroes and the agreed S tier in each role', () => {
   assert.equal(board.rated, 119);
   assert.equal(board.cap, 17);
-  assert.deepEqual(counts, { S: 16, A: 20, B: 26, C: 19, D: 20, F: 18 });
+  assert.deepEqual(counts, { S: 16, A: 21, B: 29, C: 17, D: 18, F: 18 });
   assert.deepEqual(
     data.heroes
       .filter((h) => !bySlug[h.slug])
@@ -104,7 +104,7 @@ test('Each role keeps its minimum even at zero and still distinguishes scores wi
 
 test('January concentrates the lowest tiers in Wave Clear without changing the combat rankings', () => {
   const split = {
-    'wave-clear': [8, 9, 3, 5, 7, 18],
+    'wave-clear': [8, 10, 6, 3, 5, 18],
     healing: [3, 1, 9, 0, 0, 0],
     summons: [3, 3, 6, 7, 0, 0],
     support: [2, 7, 8, 7, 13, 0],
@@ -221,7 +221,7 @@ test('January weights are 60/20/20. Only complete records get a preview and Dece
     ranked.slice(0, 4).map((r) => r.slug),
     ['kariyan', 'isabella', 'nicodemus', 'snotflogga'],
   );
-  assert.equal(new Set(ranked.map((r) => r.horde.toFixed(2))).size, 110);
+  assert.equal(new Set(ranked.map((r) => r.horde.toFixed(2))).size, 112);
   assert.equal(new Set(ranked.map((r) => r.horde.toFixed(3))).size, 119);
   const rotbone = ranked.find((r) => r.slug === 'nauseous');
   assert.equal(rotbone.horde.toFixed(3), '9.114');
@@ -246,9 +246,10 @@ test('January calibration keeps fixed boundaries for all four roles and the medi
     }
   }
   const examples = {
-    B: 'sibyll thaddeus toth typhus abraxas corrodius makhotep shadowsun aleph-null eldryon parasite-of-mortrex shosyl celestine baldr actus hollan vitruvius',
-    C: 'xybia thoread pestillian bellator dreir adamatar ahriman creed yarrick',
-    D: 'roswitha haarken tarvakh angrax njal',
+    A: 'imospekh',
+    B: 'sibyll thaddeus toth typhus abraxas corrodius makhotep shadowsun aleph-null eldryon parasite-of-mortrex shosyl celestine baldr actus hollan vitruvius angrax jaeger ahriman',
+    C: 'xybia thoread pestillian bellator dreir adamatar creed yarrick',
+    D: 'roswitha haarken tarvakh njal',
     F: 'ulf snappawrecka volk',
   };
   for (const [grade, slugs] of Object.entries(examples))

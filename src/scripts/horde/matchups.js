@@ -27,7 +27,7 @@ function updateHealing() {
     row.querySelector('.recovered-hp').textContent = fmt(result.restored) + ' HP';
     const expected = row.querySelector('.expected-revives');
     if (expected) expected.textContent = fmt(result.revive.expected, 2) + ' / run';
-    row.querySelector('.role-total strong').textContent = result.score.toFixed(2);
+    row.querySelector('.role-total strong').textContent = result.score.toFixed(3);
     healingTable.append(row);
     if (result.hero.abilities[1].id === 'MedicusMinistorum')
       $('passiveTotal').textContent = fmt(result.passive) + ' HP';
@@ -377,7 +377,7 @@ function renderTest() {
 
   $('before').innerHTML = !placement
     ? 'This hero is waiting for an Onslaught role.'
-    : `<strong>${esc(nick(h))}</strong> is in <strong>${h.grade} tier</strong> for ${esc(h.role)}. <a href="#${placement.tab}/${h.slug}">Role rank #${placement.roleRank} of ${placement.roleCount} · ${placement.roleScore.toFixed(2)} / 10 →</a>`;
+    : `<strong>${esc(nick(h))}</strong> is in <strong>${h.grade} tier</strong> for ${esc(h.role)}. <a href="#${placement.tab}/${h.slug}">Role rank #${placement.roleRank} of ${placement.roleCount} · ${placement.roleScore.toFixed(3)} / 10 →</a>`;
   $('boardLink').href = '/horde/onslaught/#hero=' + h.slug;
   $('profileLink').href = '/heroes/' + h.slug + '/';
   $('compareLink').href = '#matrix/' + h.slug;

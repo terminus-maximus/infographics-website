@@ -190,7 +190,7 @@
           ' of ' +
           p.roleCount +
           ' · ' +
-          p.roleScore.toFixed(2) +
+          p.roleScore.toFixed(3) +
           ' / 10 →</a>'
         : '') +
       '<p>' +

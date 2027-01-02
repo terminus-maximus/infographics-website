@@ -73,7 +73,7 @@ const label = { 'wave-clear': 'Wave Clear', healing:'Heal and repair',summons:'S
             {key === 'protection' && saved !== undefined && <small class="saved-hp">{hp(saved)} HP</small>}
           </td>
         ))}
-        <td class="role-total"><small aria-hidden="true">Role score</small><strong>{score.toFixed(2)}</strong></td>
+        <td class="role-total"><small aria-hidden="true">Role score</small><strong>{score.toFixed(3)}</strong></td>
       </tr>
     ))}
   </tbody>

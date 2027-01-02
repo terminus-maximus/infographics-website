@@ -21,7 +21,7 @@ function recovery(run, h, health, lastHit, gaps = 1) {
 
 // Measure the change in HP lost compared with three fresh single attacks.
 // One first-hit effect per set and no healing after a fatal hit or the last wave.
-export function pressure(run, h, base) {
+export function pressure(run, h, base, plate) {
   const { relic, rounds, defence: exposure } = run;
   const [, p] = h.abilities,
     r = relic(h),
@@ -34,7 +34,7 @@ export function pressure(run, h, base) {
   const results = orders.map((order) => {
     const amount = rounds.map((_, i) => {
       const stacks = r?.ability === 'DaemonfleshPlate' ? i % r.values.nrOfAttacks : null;
-      const against = order.map((k, j) => exposure(h, stationary, j === 0, stacks)[k]);
+      const against = order.map((k, j) => exposure(h, stationary, j === 0, plate?.[k][i] ?? stacks)[k]);
       const loss = sum(against.map((x) => x.total));
       const regen =
         i === rounds.length - 1 ? 0 : Math.min(loss, recovery(run, h, health, against.at(-1).per));

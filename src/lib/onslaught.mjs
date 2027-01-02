@@ -179,7 +179,10 @@ export function createModel(data) {
           post *= 1 + percent(T.crushingStrikeExtraDmgPct);
         if (opts.stationary && has('HeavyWeapon') && !melee) post *= 1 + percent(T.heavyWeaponExtraDmg);
         if (R === 'RelicBoltPistol' && melee) pierce += 2 * rv.extraPierceRatio;
-        if (R === 'Dw02AdvancedBurstCannon') pierce += rv.extraPierceRatio * stacks;
+        // The next attack gains a stack before dealing damage, including the reset attack.
+        if (R === 'Dw02AdvancedBurstCannon') pierce += rv.extraPierceRatio * (stacks + 1);
+        if (tech === 'PsychicStalk' && opts.burning && inGroup(type, 'Psychic Flame'))
+          damage = (damage + v.extraDmg) * (1 + percent(v.extraDmgPct));
         if (tech === 'GrimEfficiency' && !defensiveStance) ignore += v.armorIgnored;
         post *= extra.factor || 1;
       }
@@ -710,9 +713,10 @@ export function createModel(data) {
     return candidates.sort((a, b) => b.total - a.total || Number(a.useActive) - Number(b.useActive))[0];
   }
   // Keep normal and prepared turns separate so a cooldown cannot pay out every wave.
-  function attackOptions(h, { counter, stationary = false, kind = 'best' } = {}) {
+  function attackOptions(h, { counter, stationary = false, kind = 'best', burning = false } = {}) {
     const opt = conditions(h, {
       stationary,
+      burning,
       mode: kind,
       past: counter === undefined ? {} : { [h.id]: counter },
     });
@@ -727,7 +731,7 @@ export function createModel(data) {
     const basic = [normal.total, ...single.map((r, i) => Math.min(r.normal.total, targets[i + 1].health))];
     const active = [ready?.total || 0, ...single.map((r) => r.active?.total || 0)];
     const best = basic.map((v, i) => Math.min(targets[i].health * (i ? 1 : 3), Math.max(v, active[i])));
-    return { basic, active, best, normal };
+    return { basic, active, best, normal, activePack: ready };
   }
   // Each opponent counts once on each axis. Ignore overkill and hold the
   // baseline fixed when readers experiment with an individual hero's settings.

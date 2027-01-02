@@ -105,7 +105,7 @@ for (const [tab, next, n] of [
   );
   assert.deepEqual(
     all(content, /class="role-total">\s*(?:<small[^>]*>Role score<\/small>)?\s*<strong>([0-9.]+)<\/strong>/g),
-    rows.map((r) => r.score.toFixed(2)),
+    rows.map((r) => r.score.toFixed(3)),
     tab + ' scores',
   );
   for (const key of Object.keys(rows[0].factors))

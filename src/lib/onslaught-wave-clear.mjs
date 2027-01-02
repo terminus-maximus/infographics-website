@@ -2,6 +2,7 @@ import { createModel } from './onslaught.mjs';
 import { rankRole } from './onslaught-allies.mjs';
 import { pressure } from './onslaught-endurance.mjs';
 import { faithAttack } from './onslaught-faith.mjs';
+import { laneWidth, reactionTrial } from './onslaught-reactions.mjs';
 import { createRun, sum, avg, mid, mix, alliedKills, stationaryShare, waveShare } from './onslaught-run.mjs';
 
 function summonStrike({ data, mit }, id, stats, target, bonus = 0, moreHits = 0) {
@@ -50,15 +51,16 @@ function overwatch(context, h) {
       available = true,
       seen = [],
       used = 0;
-    for (const j of rounds.keys()) {
+    for (const _ of rounds) {
       const prior = cap ? attacks % cap : 0;
       let ordinary = trial(h, { counter: prior }).basic[i],
         amount = 0,
         count = 0;
-      if (available && (charged || j % 2 === 0)) {
+      // Waiting in a clear lane replaces the normal attack. Only the active needs a reset.
+      if (available) {
         const drones = charged ? 2 * summonStrike(context, a.constants.unitId, a.values, t) : 0;
         // Use a lane with two eligible Gaunts. One Warrior or Guard ends the corresponding trial.
-        for (let n = 0; n < (i === 0 ? 2 : 1); n++) {
+        for (let n = 0; n < (i === 0 ? laneWidth : 1); n++) {
           const stack = cap ? (attacks + count) % cap : 0;
           const info = m.test(h, t, { mode: 'ranged', past: { [h.id]: stack } }).normal;
           let attack = 0;
@@ -153,25 +155,26 @@ function boss(context, h) {
   return { run: avg(it.map(mark)), ready: Math.max(...it.slice(1).map(mark)), records: it };
 }
 function psyker(context, h) {
-  const { targets, rounds, trial, caps, mark, mit, data } = context;
-  const G = targets[0].health;
+  const { targets, rounds, model, caps, mark, mit, data } = context;
   const fireTick = (t) => mit((t.health * data.run.stats.fireDmgPct) / 100, t.armor, 'Flame');
-  const [, p] = h.abilities;
-  const boost = h.damage * (1 + p.values.extraDmgPct / 100) + p.values.extraDmg;
-  // The next target may be on a hex affected by a normal Psychic attack. This is an explicit setup assumption.
-  const setFire = (damage) =>
-    targets.map((t, i) =>
-      i === 0
-        ? Math.min(G, damage + fireTick(t)) + Math.min(G, damage / 2 + fireTick(t))
-        : Math.min(caps[i], damage + fireTick(t)),
-    );
-  const normalOnFire = combine(setFire(h.damage), setFire(boost), 0.5);
-  const prepared = trial(h, { counter: 3 });
-  const attacks = best(caps, normalOnFire, prepared.active);
+  // Three hexes burn in both trials. The targets themselves are on Fire in one.
+  // Cap each hit group before averaging. Only a normal shot starts new fires.
+  const test = (burning) => {
+    const { normal, basic, active } = model.attackOptions(h, { counter: 3, burning, kind: 'ranged' });
+    const shot = targets.map((t, i) => {
+      const bodies = i === 0 ? normal.damage : [basic[i]];
+      return sum(bodies.map((hp) => (hp > 0 ? Math.min(t.health, hp + fireTick(t)) : 0)));
+    });
+    return { shot, cast: active.map((hp, i) => Math.min(caps[i], hp)) };
+  };
+  const cold = test(false),
+    lit = test(true);
+  const normalOnFire = combine(cold.shot, lit.shot, 0.5);
+  const attacks = best(caps, normalOnFire, combine(cold.cast, lit.cast, 0.5));
   // One ranged kill recharges Doombolt once. Assume three burning hexes per cast.
   const casts = 2;
   const run = mark(combine(normalOnFire, attacks, casts / rounds.length));
-  return { run, ready: mark(attacks), records: { casts, normalOnFire, attacks } };
+  return { run, ready: mark(attacks), records: { casts, normalOnFire, attacks, cold, lit } };
 }
 function regular(context, h) {
   const { model: m, rounds, relic, trial, mark } = context;
@@ -222,8 +225,8 @@ export function waveAttack(context, hero) {
       LightImUp: boss,
       PsychicStalk: psyker,
     }[hero.abilities[1].id] || regular;
-  const { ready, run, records } = action(context, hero);
-  return { attack: mix(ready, run, waveShare), ready, run, records };
+  const { ready, run, records, plate } = reactionTrial(context, hero) ?? action(context, hero);
+  return { attack: mix(ready, run, waveShare), ready, run, records, plate };
 }
 function conditions(hero, base, kills) {
   if (hero.traits.includes('ActOfFaith'))
@@ -232,9 +235,18 @@ function conditions(hero, base, kills) {
     LightImUp: 'Two Boyz on the opening charge, then one earlier kill per wave for the relic.',
     CyclicIonBlaster:
       'Two Gaunts enter Overwatch. A survivor stops the chain. The relic resets after seven attacks.',
-    InescapableDeath: 'Two entrants on alternate waves. A surviving enemy stops Overwatch.',
+    InescapableDeath: 'Wait for up to two Gaunts each wave. A kill costs one hit. A survivor ends Overwatch.',
+    HatefulAssault:
+      'Up to two Gaunts move away each wave. Each swipe counts toward the seven attacks needed to recharge.',
+    MartialSuperiority: 'Strike each surviving melee attacker before it swings, up to two Gaunts per wave.',
+    WireweaveNet: 'Strike the first enemy to make a normal melee attack each wave.',
+    UnwaveringSentinel: 'Strike back after each melee attack she survives.',
+    HypersensoryAbilities: 'After the first attack, step into a free hex within range two and fire back.',
+    SavageKiller:
+      'No Summons or adjacent active abilities in the three tests. Ordinary melee cannot trigger Savage Killer.',
     FuryOfTheAncients: 'One use of The Quickening. Fury can light a target for Vitarus.',
-    PsychicStalk: 'Three burning hexes, one ranged kill to recharge Doombolt and two casts.',
+    PsychicStalk:
+      'Three burning hexes. Half the targets are already on Fire. One ranged kill allows a second Doombolt.',
   }[hero.abilities[1].id];
   if (specific) return specific;
   if (hero.abilities[0].id === 'SternguardFocus')
@@ -257,8 +269,8 @@ export function waveClearRanking(data) {
     .map((hero) => {
       const base = model.baseline(hero);
       const kills = base.pack.damage.filter((d) => d >= model.targets[0].health).length;
-      const { attack, ready, run } = waveAttack(context, hero);
-      const { toughness } = pressure(context, hero, base);
+      const { attack, ready, run, plate } = waveAttack(context, hero);
+      const { toughness } = pressure(context, hero, base, plate);
       const score = (attack + toughness) / 2;
       return {
         hero,
