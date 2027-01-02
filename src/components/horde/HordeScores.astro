@@ -1,5 +1,7 @@
 ---
-import { people, generalUrl, onslaughtUrl, scoringUrl } from '../../data/horde/helpers';
+import { people, generalUrl, onslaughtUrl } from '../../data/horde/helpers';
+import Artwork from './Artwork.astro';
+import HeroFilters from './HeroFilters.astro';
 import data from '../../data/horde/tiers.json';
 import { hordePreview, hordeWeights } from '../../lib/horde-preview.mjs';
 import type { onslaughtBoard } from '../../lib/onslaught-tiers.mjs';
@@ -15,10 +17,13 @@ const columns = [
 const options = hordePreview(data.heroes, bySlug).map(row => ({
   ...row,
   hero: people[row.slug],
-  values: columns.map(([key]) => row[key].toFixed(key === 'onslaught' ? 3 : 1)),
+  values: columns.map(([key]) => row[key].toFixed(key === 'horde' ? 2 : 3)),
 })).sort((a,b) => a.hero.name.localeCompare(b.hero.name,'en'));
 const initial = options.find(o => o.slug === 'angrax') ?? options[0];
-const ranked = [...options].sort((a,b) => b.horde-a.horde);
+const ranked = [...options].sort((a,b) => b.horde-a.horde).map((row, _, sorted) => ({
+  ...row,
+  rank: sorted.findIndex(candidate => candidate.horde === row.horde) + 1,
+}));
 const pending = data.heroes.filter(h => !options.some(o => o.slug===h.slug));
 ---
 <article class="formula" id="scores">
@@ -41,34 +46,63 @@ const pending = data.heroes.filter(h => !options.some(o => o.slug===h.slug));
       <a id="hero-jump" href={initial.hero.href}>{initial.hero.name}’s guide →</a>
     </div>
   </div>
-  <details class="preview-method">
-    <summary>How the preview works</summary>
-    <p>We order heroes by <a href={scoringUrl+'#tiers'}>Onslaught tier</a>. Within each tier we use their percentile in their own role. First place earns 10 and last earns 1, with equal steps between places. Ties share the average for those places.</p>
-    <p>We keep December’s <a href="/lre/">LRE</a> and <a href={generalUrl}>Survival</a> ratings. We use the full Onslaught value in the weighted average and round the final Horde score once to the nearest half point.</p>
-  </details>
 </article>
-<details class="preview-table" id="compare-horde">
-  <summary>Compare all {ranked.length} Horde scores</summary>
-  <p>January preview · Select a heading to sort, a hero to open their guide or an Onslaught score to see their tier.</p>
-  {pending.length>0 && <p>Pending · {pending.map(h=>people[h.slug].name).join(', ')}</p>}
+<section class="preview-table" id="compare-horde" aria-labelledby="comparison-title">
+  <div class="subhead">
+    <h2 id="comparison-title" aria-live="polite">Compare all {ranked.length} heroes</h2>
+    <span class="kicker">January Horde rankings</span>
+    <button class="clear-filters" type="button" hidden>Clear filters</button>
+  </div>
+  <div class="lookup" hidden>
+    <HeroFilters searchId="horde-search" />
+  </div>
+  <div class="leaders" role="group" aria-label="Top Horde scores">
+    {ranked.slice(0,3).map((row) => (
+      <a class="leader" href={row.hero.href} data-leader={row.slug}>
+        <Artwork slug={row.slug} x={75} y={38} size={1.13} />
+        <span class="place">#{row.rank}</span>
+        <span class="leader-name">{row.hero.name}</span>
+        <strong>{row.horde.toFixed(3)}</strong>
+      </a>
+    ))}
+  </div>
   <div class="preview-list" role="region" aria-label="January Horde preview" tabindex="0">
     <table aria-label="January Horde scores out of 10">
       <thead><tr>
         <th scope="col"><button type="button">Hero</button></th>
-        {columns.map(([key,label,weight])=><th scope="col" aria-sort={key==='horde'?'descending':undefined}>
-          <button type="button">{label}{weight && <small>{weight}%</small>}</button>
-        </th>)}
+        {columns.map(([key,label,weight]) => (
+          <th scope="col" aria-sort={key === 'horde' ? 'descending' : undefined}>
+            <button type="button">{label}{weight && <small>{weight}%</small>}</button>
+          </th>
+        ))}
       </tr></thead>
       <tbody>
-        {ranked.map(row=><tr data-preview={row.slug}>
-          <th scope="row"><a href={row.hero.href}>{row.hero.name}</a></th>
-          <td><a href={onslaughtUrl+'#hero='+row.slug}>{row.values[0]}</a></td>
-          {row.values.slice(1).map(value=><td>{value}</td>)}
-        </tr>)}
+        {ranked.map(({hero, ...row}) => (
+          <tr data-preview={row.slug} data-name={hero.name} data-alliance={hero.alliance} data-job={hero.role}
+            data-lookup={[hero.name, hero.faction, ...hero.aliases].join('|')}>
+            <th scope="row">
+              <a href={hero.href} aria-label={hero.name+' · Horde rank '+row.rank+' · '+hero.role}>
+                <span class="place">#{row.rank}</span>
+                <img loading="lazy" alt="" src={hero.portrait} width="40" height="40" />
+                <span>{hero.name}<small>{hero.role}</small></span>
+              </a>
+              <template><Artwork slug={row.slug} x={75} y={38} size={1.13} /></template>
+            </th>
+            {columns.map(([key,label]) => (
+              <td data-score={row[key]} data-label={label} style={'--fill:'+row[key]*10+'%'}>
+                {key === 'onslaught'
+                  ? <a href={onslaughtUrl+'#hero='+row.slug} aria-label={hero.name+' Onslaught '+row[key].toFixed(3)+' · See tier'}>{row[key].toFixed(3)}</a>
+                  : row[key].toFixed(3)}
+              </td>
+            ))}
+          </tr>
+        ))}
       </tbody>
     </table>
+    <p class="no-results" hidden>Try another alliance, role or search.</p>
   </div>
-</details>
+  {pending.length>0 && <p class="pending">Pending · {pending.map(h=>people[h.slug].name).join(', ')}</p>}
+</section>
 <script>
   const field = document.querySelector<HTMLSelectElement>('#score-hero')!;
   const change = () => {
@@ -94,57 +128,250 @@ const pending = data.heroes.filter(h => !options.some(o => o.slug===h.slug));
     history.replaceState(history.state,'',url);
   });
   window.addEventListener('pageshow',change);
-  const table=document.querySelector<HTMLTableElement>('#compare-horde table')!;
-  const body=table.tBodies[0];
-  const headings=Array.from(table.tHead!.rows[0].cells);
-  const compareNames = (a:HTMLTableRowElement,b:HTMLTableRowElement) => a.cells[0].textContent!.localeCompare(b.cells[0].textContent!,'en');
-  headings.forEach((heading,index)=>heading.querySelector('button')!.addEventListener('click',()=>{
-    const active=heading.getAttribute('aria-sort');
-    const ascending=active ? active==='descending' : index===0;
-    headings.forEach(cell=>cell.removeAttribute('aria-sort'));
-    heading.setAttribute('aria-sort',ascending?'ascending':'descending');
-    const sign=ascending ? 1 : -1;
-    const rows=Array.from(body.rows).sort((a,b)=> index===0 ? sign*compareNames(a,b)
-      : sign*(Number(a.cells[index].textContent)-Number(b.cells[index].textContent)) || compareNames(a,b));
+  const comparison = document.querySelector<HTMLElement>('#compare-horde')!;
+  const table = comparison.querySelector('table')!;
+  const body = table.tBodies[0];
+  const list = table.parentElement!;
+  const headings = Array.from(table.tHead!.rows[0].cells);
+  const rows = Array.from(body.rows);
+  const compareNames = (a:HTMLTableRowElement, b:HTMLTableRowElement) =>
+    a.dataset.name!.localeCompare(b.dataset.name!, 'en');
+  headings.forEach((heading,index) => heading.querySelector('button')!.addEventListener('click', () => {
+    const active = heading.getAttribute('aria-sort');
+    const ascending = active ? active === 'descending' : index === 0;
+    headings.forEach(cell => cell.removeAttribute('aria-sort'));
+    heading.setAttribute('aria-sort', ascending ? 'ascending' : 'descending');
+    const sign = ascending ? 1 : -1;
+    rows.sort((a,b) => index === 0 ? sign * compareNames(a,b)
+      : sign * (Number(a.cells[index].dataset.score) - Number(b.cells[index].dataset.score)) || compareNames(a,b));
     body.append(...rows);
-    table.parentElement!.scrollTop=0;
+    list.scrollTop = 0;
   }));
+
+  const lookup = comparison.querySelector<HTMLElement>('.lookup')!;
+  const search = lookup.querySelector('input')!;
+  const clear = comparison.querySelector<HTMLButtonElement>('.clear-filters')!;
+  const title = comparison.querySelector('h2')!;
+  const allTitle = title.textContent!;
+  const pendingNote = comparison.querySelector<HTMLElement>('.pending');
+  const empty = comparison.querySelector<HTMLElement>('.no-results')!;
+  const leaders = comparison.querySelector<HTMLElement>('.leaders')!;
+  const cards = Array.from(leaders.querySelectorAll<HTMLAnchorElement>('.leader'));
+  const alliances = Array.from(lookup.querySelectorAll<HTMLButtonElement>('[data-track]'));
+  const roles = Array.from(lookup.querySelectorAll<HTMLButtonElement>('[data-role]'));
+  const normalize = (s:string) => s.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g, '');
+  // Preserve the original Horde order even when the reader sorts the table by another column.
+  const entries = rows.map(row => ({row, labels: row.dataset.lookup!.split('|').map(normalize)}));
+  let alliance = 'All';
+  let role = 'All';
+
+  const filter = () => {
+    const q = normalize(search.value);
+    alliances.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.track === alliance)));
+    roles.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.role === role)));
+    const matches = entries.filter(({row, labels}) => {
+      row.hidden = (alliance !== 'All' && row.dataset.alliance !== alliance)
+        || (role !== 'All' && row.dataset.job !== role)
+        || (!!q && !labels.some(label => label.includes(q)));
+      return !row.hidden;
+    });
+    const shown = matches.length;
+    title.textContent = shown === entries.length ? allTitle
+      : shown === 1 ? '1 matching hero' : shown ? 'Compare ' + shown + ' heroes' : 'No matching heroes';
+    empty.hidden = shown !== 0;
+    clear.hidden = !search.value && alliance === 'All' && role === 'All';
+    if (pendingNote) pendingNote.hidden = !clear.hidden;
+    list.scrollTop = 0;
+
+    // Templates keep the other heroes’ full-size artwork out of the network until needed.
+    leaders.hidden = !shown;
+    cards.forEach((card, i) => {
+      const row = matches[i]?.row;
+      card.hidden = !row;
+      if (!row || card.dataset.leader === row.dataset.preview) return;
+      card.dataset.leader = row.dataset.preview;
+      card.href = row.querySelector('a')!.href;
+      card.querySelector('.place')!.textContent = row.querySelector('.place')!.textContent;
+      card.querySelector('.leader-name')!.textContent = row.dataset.name!;
+      card.querySelector('strong')!.textContent = row.cells[row.cells.length - 1].textContent;
+      card.querySelector('.painting')!.replaceWith(row.querySelector('template')!.content.cloneNode(true));
+    });
+  };
+  alliances.forEach(b => b.addEventListener('click', () => {
+    alliance = b.dataset.track!;
+    filter();
+  }));
+  roles.forEach(b => b.addEventListener('click', () => {
+    role = b.dataset.role!;
+    filter();
+  }));
+  search.addEventListener('input', filter);
+  clear.addEventListener('click', () => {
+    alliance = role = 'All';
+    search.value = '';
+    filter();
+    alliances[0].focus({ preventScroll: true });
+  });
+  lookup.hidden = false;
+  window.addEventListener('pageshow', filter);
+  filter();
 </script>
 <style>
-  :is(.preview-method, .preview-table) summary {
-    padding: .7rem 0;
-    color: var(--gold);
-    font-weight: 650;
-    cursor: pointer;
-  }
-  :is(.preview-method, .preview-table) p {
-    font-size: .9rem;
-    margin-bottom: .55rem;
-    color: var(--copy);
-  }
   .formula, .preview-table {min-width:0;scroll-margin-top:5rem}
-  .preview-table {grid-column: 1 / -1;border-block:1px solid var(--edge)}
-  .preview-list {overflow:auto;max-height:68dvh;margin:1rem 0;scroll-padding-top:4rem}
-  .preview-table table {width:100%;margin:0;border-spacing:0;border-collapse:separate;table-layout:fixed;font-variant-numeric:tabular-nums}
-  .preview-table table :is(th,td){padding:.35rem .4rem;text-align:center;vertical-align:middle;font-size:1rem;line-height:1.3;white-space:normal}
-  .preview-table th:first-child {text-align:left;width:32%;overflow-wrap:anywhere}
-  .preview-table th a {display:flex;align-items:center;min-height:2.25rem}
-  .preview-table td a {display:block;padding:.55rem 0;color:var(--paper);text-decoration:underline;text-decoration-color:var(--edge)}
-  .preview-table thead th {position:sticky;top:0;background:#242119;z-index:1}
-  .preview-table th button {font:inherit;color:var(--gold);border:0;background:none;padding:0;min-height:44px;width:100%;text-align:inherit;cursor:pointer;overflow-wrap:anywhere}
-  .preview-table th small {display:block;color:var(--copy)}
-  .preview-table th[aria-sort] button:after {content:' ↓'}
-  .preview-table th[aria-sort=ascending] button:after {content:' ↑'}
-  .preview-table th[aria-sort] small {display:inline;padding-left:.25em}
-  .preview-table tr :last-child:is(th,td) {color:var(--gold);font-weight:700}
-  .preview-table tbody tr:is(:hover,:focus-within) {background:#28251b}
-  @media(max-width:600px) {
-    .preview-table table :is(th,td) {font-size:clamp(.78rem,3.5vw,.94rem);padding:.32rem .12rem}
-    .preview-table thead th {font-size:clamp(.72rem,3.2vw,.87rem)}
-    .preview-table th:first-child {width:28%}
-    .preview-table tr :nth-child(2) {width:23%}
-    .preview-table tr :nth-child(3) {width:13%}
-    .preview-table tr :nth-child(4) {width:20%}
-    .preview-table th[aria-sort] small {display:block;padding:0}
+  .scorer {container-type:inline-size}
+  .equation strong {font-variant-numeric:tabular-nums}
+  @container (max-width:22rem) {
+    .scorer .equation {grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+    .scorer .equation div:last-child {border-left:0}
+  }
+  .preview-table {
+    grid-column:1 / -1;
+    border-top:1px solid var(--edge);
+    padding-top:1.7rem;
+    container:rankings / inline-size;
+    font-variant-numeric:tabular-nums;
+  }
+  .leaders {
+    display:grid;
+    grid-auto-flow:column;
+    grid-auto-columns:minmax(0,1fr);
+    gap:2px;
+    margin:1.1rem 0;
+    border-radius:14px;
+    overflow:hidden;
+    background:var(--edge);
+  }
+  .leader {
+    --medal:var(--gold);
+    isolation:isolate;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+    min-height:clamp(8.75rem,13cqi,10.5rem);
+    padding:1rem clamp(1rem,2cqi,1.6rem);
+    color:var(--paper);
+    background:#1a1916;
+  }
+  .leader:nth-child(2) {--medal:#d8e1ed}
+  .leader:nth-child(3) {--medal:#f1b591}
+  .leader :global(.painting) {z-index:-1}
+  .leader :global(.painting)::after {
+    background:linear-gradient(90deg,#0b0b0bf5,#0b0b0b9c 44%,transparent 72%),
+      linear-gradient(0deg,#0b0b0b8c,transparent 40%);
+  }
+  .leader:focus-visible {outline-offset:-4px}
+  .leader:is(:hover,:focus-visible) {text-decoration:none}
+  .leader:is(:hover,:focus-visible) .leader-name {text-decoration:underline;text-underline-offset:.2em}
+  .leader .place {
+    color:var(--medal);
+    display:flex;
+    align-items:center;
+    gap:.5rem;
+    font-size:1rem;
+    font-weight:650;
+  }
+  .leader .place::after {content:'';width:2rem;height:2px;background:var(--medal)}
+  .leader-name {max-width:58%;overflow-wrap:anywhere;font-size:clamp(1.07rem,2cqi,1.42rem);font-weight:600;letter-spacing:-.035em;margin:.3rem 0 .05rem;line-height:1.2}
+  .leader strong {color:var(--gold);font-size:clamp(1.45rem,2.4cqi,1.875rem);letter-spacing:-.035em}
+  .lookup {margin:1rem 0}
+  .preview-table .subhead {min-height:44px}
+  .preview-table .subhead:has(.clear-filters:not([hidden])) .kicker {display:none}
+  .clear-filters {color:var(--gold);font-size:.9rem;min-height:44px}
+  .clear-filters:hover {text-decoration:underline}
+  .pending,.no-results {color:var(--muted);font-size:.85rem}
+  .pending {margin-top:.85rem}
+  .no-results {padding:1.2rem;text-align:center}
+  .preview-list {
+    overflow:auto;
+    max-height:clamp(18rem,68dvh,47rem);
+    scroll-padding-top:4.8rem;
+    scrollbar-color:#655b44 #161615;
+    border:1px solid var(--edge);
+    border-radius:12px;
+    background:#121211;
+  }
+  .preview-table table {table-layout:fixed;margin:0;font-size:1rem;line-height:1.3}
+  .preview-table thead {position:sticky;top:0;z-index:1;background:#21211f}
+  .preview-table :is(th,td) {vertical-align:middle;padding:.45rem .6rem;text-align:center}
+  .preview-table th:first-child {width:33%;text-align:left}
+  .preview-table thead th:first-child {padding-left:1.25rem}
+  .preview-table th button {font-size:.92rem;font-weight:600;min-height:44px;width:100%;text-align:inherit;color:var(--copy)}
+  .preview-table th[aria-sort] button,.preview-table th button:hover {color:var(--gold)}
+  .preview-table thead button::after {content:' ↕';color:#a29f97;font-weight:400}
+  .preview-table [aria-sort=descending] button::after {content:' ↓';color:inherit}
+  .preview-table [aria-sort=ascending] button::after {content:' ↑';color:inherit}
+  .preview-table thead small {font-size:.78rem;margin-inline-start:.38rem;color:var(--muted);font-weight:450}
+  .preview-table tbody tr:is(:hover,:focus-within) {background:#26241b}
+  .preview-table tbody th a {
+    display:flex;
+    align-items:center;
+    gap:.8rem;
+    color:var(--paper);
+    min-height:44px;
+    overflow-wrap:anywhere;
+  }
+  .preview-table tbody th img {border-radius:50%;flex-shrink:0}
+  .preview-table tbody .place {color:var(--muted);font-weight:450;flex:0 0 2.65rem;text-align:center;font-size:.88rem}
+  .preview-table tbody th small {display:block;font-size:.78rem;color:var(--muted);font-weight:420;margin-top:.15rem}
+  .preview-table tbody td {
+    --bar:#8194a7;
+    position:relative;
+    padding-bottom:1rem;
+    font-size:.98rem;
+    color:var(--copy);
+  }
+  .preview-table td a {display:inline-flex;align-items:center;min-height:44px;padding:0 .35rem;color:var(--paper);text-decoration:underline;text-decoration-color:#6e6959}
+  .preview-table td a:hover {color:var(--gold)}
+  .preview-table td::after {
+    content:'';
+    position:absolute;
+    height:3px;
+    bottom:.85rem;
+    left:20%;right:20%;
+    border-radius:2px;
+    background:linear-gradient(90deg,var(--bar) var(--fill),#ffffff17 var(--fill));
+    pointer-events:none;
+  }
+  .preview-table tbody td:last-child {--bar:var(--gold);color:var(--gold);background:#f2ca6108;font-weight:680;font-size:1.12rem}
+  .preview-table td:last-child::after {height:4px}
+  @container rankings (max-width:58rem) {
+    .preview-table thead small {margin:0}
+    .preview-table thead small::before {content:'';display:block}
+    .preview-table tbody th a {gap:.42rem}
+    .preview-table tbody .place {flex-basis:2.15rem;font-size:.8rem}
+    .preview-table th button {font-size:.82rem}
+    .preview-table :is(th,td) {padding-inline:.3rem}
+  }
+  @container rankings (max-width:46rem) {
+    .leader {justify-content:flex-end;align-items:center;min-height:clamp(9rem,35cqi,12rem);padding:.5rem .15rem;text-align:center}
+    .leader :global(.painting .subject) {left:51%;top:25%;height:calc(var(--scale) * .85)}
+    .leader :global(.painting)::after {background:linear-gradient(0deg,#0c0b09 0%,#0c0b09dd 24%,transparent 65%)}
+    .leader .place {position:absolute;top:.35rem;left:.4rem;padding:.1rem .34rem;border-radius:4px;background:#10100ee3;font-size:.86rem}
+    .leader .place::after {display:none}
+    .leader-name {max-width:100%;font-size:clamp(.79rem,3.3cqi,1.03rem);letter-spacing:-.03em}
+    .leader strong {font-size:1.18rem}
+    .preview-table .subhead {flex-wrap:wrap;gap:.35rem}
+    .preview-table .kicker {font-size:.65rem}
+    .preview-table table,.preview-table thead,.preview-table tbody {display:block}
+    .preview-table thead tr {display:grid;grid-template-columns:.85fr 1.4fr .74fr 1.13fr 1fr}
+    .preview-table thead th:first-child,.preview-table thead th {text-align:center;width:auto;padding:.25rem 0}
+    .preview-table th button {font-size:clamp(.72rem,2.9cqi,.9rem);letter-spacing:-.025em;overflow-wrap:anywhere}
+    .preview-table thead th:not([aria-sort]) button::after {content:''}
+    .preview-table thead small {font-size:.7rem}
+    .preview-table tbody tr {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--edge);padding:.25rem .2rem .35rem}
+    .preview-table tbody tr th,.preview-table tbody tr td {border:0;min-width:0;padding:.22rem .12rem}
+    .preview-table tbody th:first-child {grid-column:1 / 3;width:auto}
+    .preview-table tbody th img {width:2.1rem;height:2.1rem}
+    .preview-table tbody th a {font-size:.94rem}
+    .preview-table tbody td:last-child {grid-area:1 / 3;align-self:center;background:none;font-size:1.27rem}
+    .preview-table tbody td:last-child::after {display:none}
+    .preview-table tbody td:not(:last-child) {font-size:.93rem;padding-bottom:.5rem}
+    .preview-table tbody td:not(:last-child)::before {content:attr(data-label);display:block;font-size:.72rem;color:var(--muted)}
+    .preview-table tbody td::after {bottom:.1rem;left:15%;right:15%}
+    .preview-table td a {display:block;min-height:0}
+    .preview-table td a::after {content:'';position:absolute;inset:0}
+    .clear-filters {font-size:.82rem}
   }
 </style>

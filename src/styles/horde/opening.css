@@ -608,75 +608,75 @@
   }
 }
 
-/* Onslaught keeps both filters visible, even when a player has picked a role. */
+/* Onslaught and the Horde comparison share the same Alliance and Role controls. */
 .tm-guide.horde-onslaught .horde-actions a {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
   text-underline-offset: 4px;
 }
-.horde-onslaught .filters {
+.filters.role-buttons {
   display: grid;
   grid-template-columns: auto auto minmax(10rem, 14rem);
   gap: 10px 20px;
 }
-.horde-onslaught .filters .tracks button {
+.filters.role-buttons .tracks button {
   padding-inline: 12px;
   white-space: nowrap;
 }
-.horde-onslaught .roles .short {
+.role-buttons .roles .short {
   display: none;
 }
 @container reading (width < 70rem) {
-  .horde-onslaught .filters {
+  .filters.role-buttons {
     grid-template-columns: 1fr minmax(10rem, 17rem);
   }
-  .horde-onslaught .filters .roles {
+  .filters.role-buttons .roles {
     grid-column: 1 / -1;
     grid-row: 2;
     display: grid;
     grid-template-columns: 0.9fr 1.2fr 1.34fr 1.1fr 1fr;
   }
-  .horde-onslaught .filters .tracks button {
+  .filters.role-buttons .tracks button {
     padding-inline: 8px;
   }
 }
 @container reading (width < 40rem) {
-  .horde-onslaught .filters {
+  .filters.role-buttons {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 7px;
   }
-  .horde-onslaught .filters .tracks button {
+  .filters.role-buttons .tracks button {
     padding-inline: 4px;
   }
-  .horde-onslaught .filters .finder {
+  .filters.role-buttons .finder {
     max-width: none;
   }
 }
 @container reading (width < 32rem) {
-  .horde-onslaught .filters .tracks {
+  .filters.role-buttons .tracks {
     grid-template-columns: 0.7fr 1.25fr 1fr 1fr;
     gap: 4px;
   }
-  .horde-onslaught .filters .roles {
+  .filters.role-buttons .roles {
     grid-template-columns: 0.62fr 0.84fr 0.8fr 1.4fr 1.18fr;
   }
-  .horde-onslaught .filters .tracks button {
+  .filters.role-buttons .tracks button {
     font-size: clamp(0.72rem, 3.5cqi, 0.84rem);
     padding-inline: 2px;
   }
-  .horde-onslaught .roles .long {
+  .role-buttons .roles .long {
     display: none;
   }
-  .horde-onslaught .roles .short {
+  .role-buttons .roles .short {
     display: inline;
   }
 }
 @container reading (width < 18rem) {
-  .horde-onslaught .filters .tracks {
+  .filters.role-buttons .tracks {
     grid-template-columns: 1fr 1fr;
   }
-  .horde-onslaught .filters .roles button:first-child {
+  .filters.role-buttons .roles button:first-child {
     grid-column: 1 / -1;
   }
 }

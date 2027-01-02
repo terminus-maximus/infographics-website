@@ -84,6 +84,8 @@ const art: Record<string, { scene: string; figure?: string; x?: number; y?: numb
 export function illustration(slug: string) {
   if (slug === 'red-gobbo') return { figure: 'heroes/red-gobbo', scene: 'grotmas', x: 46, y: 54, scale: 119 };
   const details = art[people[slug].id];
+  // Snotflogga uses the original guide cutout, framed in GuideOpening.
+  if (details?.figure === 'snot') return { ...details, x: 57, y: 52, scale: 189 };
   if (!details?.figure || details.x == null || details.y == null || !details.scale)
     throw new Error('Missing Horde art for ' + slug);
   return details;

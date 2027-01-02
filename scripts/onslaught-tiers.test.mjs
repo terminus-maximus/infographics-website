@@ -141,12 +141,17 @@ test('January weights are 60/20/20. Only complete records get a preview and Dece
     assert.equal(hero.slug, p.slug);
     assert.equal(p.lre, hero.scores.lre);
     assert.equal(p.survival, hero.scores.survival);
-    assert.ok(Math.abs(p.raw - (3 * p.onslaught + p.lre + p.survival) / 5) < 1e-12);
-    assert.equal(p.horde, Math.round(p.raw * 2) / 2);
+    assert.ok(Math.abs(p.horde - (3 * p.onslaught + p.lre + p.survival) / 5) < 1e-12);
   }
   assert.deepEqual(reviewed.heroes, before);
-  // Rounding the component to two decimals before averaging changes Rotbone to 9.
-  assert.equal(preview.find((r) => r.slug === 'nauseous').horde, 8.5);
+  // Ratings that look equal at two decimals still have distinct positions.
+  const ranked = preview.toSorted((a, b) => b.horde - a.horde);
+  assert.deepEqual(ranked.slice(0, 4).map((r) => r.slug), ['kariyan', 'nicodemus', 'isabella', 'maladus']);
+  assert.equal(new Set(ranked.map((r) => r.horde.toFixed(2))).size, 110);
+  assert.equal(new Set(ranked.map((r) => r.horde.toFixed(3))).size, 119);
+  const rotbone = ranked.find((r) => r.slug === 'nauseous');
+  assert.equal(rotbone.horde.toFixed(3), '8.747');
+  assert.equal(rotbone.horde.toFixed(2), '8.75');
   assert.throws(
     () => hordePreview([{ slug: 'maladus', scores: { survival: 8, lre: NaN } }], bySlug),
     /Invalid Horde/,

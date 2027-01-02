@@ -1,17 +1,16 @@
 ---
 import GuideOpening from '../art/GuideOpening.astro';
 import Shell from './Shell.astro';
-import Search from './Search.astro';
+import HeroFilters from './HeroFilters.astro';
 import data from '../../data/horde/tiers.json';
 import { onslaughtRatings } from '../../lib/horde-preview.mjs';
 import { onslaughtBoard } from '../../lib/onslaught-tiers.mjs';
-import { actusAdvice, people, roleNames, survivalUrl, onslaughtUrl, scoringUrl, serialize } from '../../data/horde/helpers';
+import { actusAdvice, people, survivalUrl, onslaughtUrl, scoringUrl, serialize } from '../../data/horde/helpers';
 interface Props {mode:'survival'|'onslaught'}
 const {mode}=Astro.props;
 const events=mode==='survival';
 const heading=events?'Survival tiers':'Onslaught tiers';
 const intro=events?'Compare heroes across events. Each map can change the order.':'Choose four heroes to carry the waves and a fifth to honour.';
-const compactRoles: Record<string, string> = { 'All roles': 'All', 'Wave clear': 'Wave', 'Heal & repair': 'Heal' };
 const levels = events ? [
   ['S', 'Build around', '9–10'],
   ['A', 'Strong picks', '7.5–8.5'],
@@ -46,28 +45,7 @@ const crumbs=events?[{label:'Horde',href:'/horde/'},{label:'Survival',href:survi
     </div>
   </GuideOpening>
   <div class="wrap content">
-    <div class="filters" aria-label="Filter heroes" role="group">
-      <div class="tracks" role="group" aria-label="Alliance">
-        <button data-track="All" aria-pressed="true">All</button><button data-track="Imperial" aria-pressed="false">Imperial</button><button data-track="Xenos" aria-pressed="false">Xenos</button><button data-track="Chaos" aria-pressed="false">Chaos</button>
-      </div>
-      {events ? (
-        <div class="filter-row">
-          <Search id="search" label="Find a hero or faction" placeholder="Hero or faction" />
-          <select aria-label="Role" id="role"><option value="All">All roles</option>{roleNames.map(r=><option>{r}</option>)}</select>
-        </div>
-      ) : (
-        <>
-          <div class="tracks roles" role="group" aria-label="Role">
-            {['All roles', ...roleNames].map((label,index)=>(
-              <button type="button" data-role={index ? label : 'All'} aria-label={label} aria-pressed={index===0?'true':'false'}>
-                {compactRoles[label] ? <><span class="long">{label}</span><span class="short">{compactRoles[label]}</span></> : label}
-              </button>
-            ))}
-          </div>
-          <Search id="search" label="Find a hero or faction" placeholder="Hero or faction" />
-        </>
-      )}
-    </div>
+    <HeroFilters searchId="search" survival={events} />
     <div class="summary">
       <span role="status" id="result"></span><button type="button" id="reset" hidden>Clear filters</button>
       {events && <a class="board-link" href={survivalUrl}>Survival events →</a>}

@@ -1,0 +1,33 @@
+---
+import { roleNames } from '../../data/horde/helpers';
+import Search from './Search.astro';
+
+interface Props { searchId: string; survival?: boolean }
+const { searchId, survival = false } = Astro.props;
+const alliances = ['All', 'Imperial', 'Xenos', 'Chaos'];
+const compactRoles: Record<string, string> = { 'All roles': 'All', 'Wave clear': 'Wave', 'Heal & repair': 'Heal' };
+---
+<div class:list={['filters', { 'role-buttons': !survival }]} aria-label="Filter heroes" role="group">
+  <div class="tracks" role="group" aria-label="Alliance">
+    {alliances.map(label => (
+      <button type="button" data-track={label} aria-pressed={label === 'All' ? 'true' : 'false'}>{label}</button>
+    ))}
+  </div>
+  {survival ? (
+    <div class="filter-row">
+      <Search id={searchId} label="Find a hero or faction" placeholder="Hero or faction" />
+      <select aria-label="Role" id="role"><option value="All">All roles</option>{roleNames.map(r => <option>{r}</option>)}</select>
+    </div>
+  ) : (
+    <>
+      <div class="tracks roles" role="group" aria-label="Role">
+        {['All roles', ...roleNames].map((label,index) => (
+          <button type="button" data-role={index ? label : 'All'} aria-label={label} aria-pressed={index === 0 ? 'true' : 'false'}>
+            {compactRoles[label] ? <><span class="long">{label}</span><span class="short">{compactRoles[label]}</span></> : label}
+          </button>
+        ))}
+      </div>
+      <Search id={searchId} label="Find a hero or faction" placeholder="Hero or faction" />
+    </>
+  )}
+</div>

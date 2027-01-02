@@ -197,29 +197,36 @@ for (const tab of ['wave-clear', 'healing', 'summons', 'support'])
 const preview = hordePreview(heroes, bySlug);
 const labels = new Map(heroes.map((h) => [h.slug, h.short.replaceAll("'", '’')]));
 const byName = (a, b) => labels.get(a.slug).localeCompare(labels.get(b.slug), 'en');
-const previewValues = (r) => [
-  r.onslaught.toFixed(3),
-  r.lre.toFixed(1),
-  r.survival.toFixed(1),
-  r.horde.toFixed(1),
-];
+const components = (r) => [r.onslaught, r.lre, r.survival, r.horde];
+const pickerValues = (r) => components(r).map((score, i) => score.toFixed(i === 3 ? 2 : 3));
 const picker = page(home).match(/<select id="score-hero"[^]*?<\/select>/)?.[0] ?? '';
 const options = [
   ...picker.matchAll(/<option value="([^"]+)"[^>]*data-values="([^"]+)"[^>]*data-tier="([^"]+)"/g),
 ];
 assert.deepEqual(
   options.map((m) => m.slice(1)),
-  preview.toSorted(byName).map((r) => [r.slug, previewValues(r).join(','), bySlug[r.slug].grade]),
+  preview.toSorted(byName).map((r) => [r.slug, pickerValues(r).join(','), bySlug[r.slug].grade]),
   'January picker',
 );
-const comparison = Array.from(page(home).matchAll(/<tr data-preview="([^"]+)"[^]*?<\/tr>/g), (m) => [
+const hordeRanking = preview.toSorted((a, b) => b.horde - a.horde || byName(a, b));
+const hub = page(home);
+assert.doesNotMatch(hub, /How the preview works|<details[^>]*id="compare-horde"/);
+assert.match(hub, /<section[^>]*id="compare-horde"/);
+assert.deepEqual(all(hub, /data-leader="([^"]+)"/g), hordeRanking.slice(0, 3).map((r) => r.slug), 'Horde leaders');
+assert.equal(all(hub, /id="(horde-search)"/g).length, 1);
+const comparison = Array.from(hub.matchAll(/<tr data-preview="([^"]+)"[^]*?<\/tr>/g), (m) => [
   m[1],
-  ...all(m[0], /<td[^>]*>(?:<a[^>]*>)?([0-9.]+)(?:<\/a>)?<\/td>/g),
+  ...all(m[0], /<td[^>]*>\s*(?:<a[^>]*>)?([0-9.]+)(?:<\/a>)?\s*<\/td>/g),
 ]);
 assert.deepEqual(
   comparison,
-  preview.toSorted((a, b) => b.horde - a.horde || byName(a, b)).map((r) => [r.slug, ...previewValues(r)]),
+  hordeRanking.map((r) => [r.slug, ...components(r).map((score) => score.toFixed(3))]),
   'Sortable January preview',
+);
+assert.deepEqual(
+  all(page(home).split('id="compare-horde"')[1].split('</table>')[0], /data-score="([^"]+)"/g).map(Number),
+  hordeRanking.flatMap(components),
+  'Sorting uses full-precision scores',
 );
 for (const h of heroes) {
   const testHero = model.heroes.find((candidate) => candidate.id === h.unitId);
@@ -292,6 +299,15 @@ const roles = all(page(onslaught), /data-role="([^"]+)"/g)
   .map(decodeRole);
 const jobs = all(page(home), /<details class="job">([^]*?)<\/details>/g);
 assert.equal(roles.length, 4, 'Four Onslaught roles');
+for (const pattern of [/data-track="([^"]+)"/g, /data-role="([^"]+)"/g])
+  assert.deepEqual(all(hub, pattern), all(page(onslaught), pattern), 'Horde and Onslaught filters');
+const byHero = new Map(heroes.map(h => [h.slug, h]));
+assert.deepEqual(
+  Array.from(hub.matchAll(/<tr data-preview="([^"]+)"[^>]*data-alliance="([^"]+)" data-job="([^"]+)"/g),
+    ([, slug, alliance, role]) => [slug, alliance, decodeRole(role)]),
+  hordeRanking.map(({slug}) => [slug, byHero.get(slug).alliance, byHero.get(slug).role]),
+  'Filterable Horde roster in full score order',
+);
 assert.deepEqual(
   jobs.map((job) => decodeRole(job.match(/<summary>[^]*?<strong>([^<]+)<\/strong>/)[1])),
   roles,

@@ -43,10 +43,10 @@ export function hordePreview(heroes, bySlug) {
     const { survival, lre } = hero.scores;
     if (![onslaught, lre, survival].every((value) => Number.isFinite(value) && value >= 0 && value <= 10))
       throw Error('Invalid Horde component for ' + hero.slug);
-    const raw =
+    // Keep the weighted result intact for ranking and any future Overall calculation.
+    const horde =
       (hordeWeights.onslaught * onslaught + hordeWeights.lre * lre + hordeWeights.survival * survival) / 100;
-    const horde = Math.round(raw * 2) / 2;
-    entries.push({ slug: hero.slug, unitId: hero.unitId, onslaught, lre, survival, raw, horde });
+    entries.push({ slug: hero.slug, unitId: hero.unitId, onslaught, lre, survival, horde });
   }
   return entries;
 }
