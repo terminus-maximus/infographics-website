@@ -856,6 +856,24 @@ const teamIconMap = Object.fromEntries(
 
     // Keep the prerendered Avatar rows on first load when they already match the requested result.
     let displayedReplayIds = Array.from(resultsBody.rows, row => row.querySelector("[data-replay-id]")?.dataset.replayId);
+    // Sorting a long list shouldn't recreate thousands of cards and their images.
+    // Reuse only an exact match so equal-sized filters never show the wrong runs.
+    const reorderPhoneList = (replays) => {
+      if (phoneList.childElementCount !== replays.length) return false;
+      const cards = new Map(Array.from(phoneList.children, card => [card.dataset.runId, card]));
+      if (!replays.every(replay => cards.has(replay.id))) return false;
+
+      // Keep the same list and disclosure nodes. Reorder them off the page
+      // so the browser can lay out the finished order in one pass.
+      phoneList.remove();
+      try {
+        for (const replay of replays) phoneList.appendChild(cards.get(replay.id));
+      } finally {
+        resultsWrap.appendChild(phoneList);
+      }
+      return true;
+    };
+
     const updateResults = (replays) => {
       compactSort.parentElement.hidden = replays.length === 0;
       const useList = phoneLayout.matches;
@@ -880,7 +898,9 @@ const teamIconMap = Object.fromEntries(
       emptyState.hidden = true;
       resultsWrap.hidden = false;
       if (changeLayout || replays.length !== displayedReplayIds.length || replays.some((replay, index) => replay.id !== displayedReplayIds[index])) {
-        body.innerHTML = replays.map(useList ? runHtml : replayRowHtml).join("");
+        if (!useList || changeLayout || !reorderPhoneList(replays)) {
+          body.innerHTML = replays.map(useList ? runHtml : replayRowHtml).join("");
+        }
         displayedReplayIds = replays.map(replay => replay.id);
       }
       // An exclusion can leave the same runs in place.
