@@ -1,3 +1,4 @@
+import horde from '../data/horde/archive.json';
 import { readdirSync } from 'node:fs';
 import { heroes } from './heroes.mjs';
 import { campaignEvents } from './campaign-events';
@@ -19,12 +20,14 @@ export function sitePaths() {
   const excluded = new Set([
     '/404/',
     '/event-campaign/',
+    '/horde/onslaught/matchups/',
     ...(nextGuildRaidSeason.fullGuideHref ? ['/guild-raid/next-season/'] : []),
   ]);
   return [
     ...new Set(
       [
         ...staticPaths,
+        ...horde.events.map((event) => `/horde/survival/${event.slug}/`),
         ...heroes.map((hero) => `/heroes/${hero.slug}/`),
         ...campaignEvents.map((guide) => `/campaign-event/${guide.slug}/`),
         ...machines.map((machine) => `/incursion-mow/${machine.slug}/`),

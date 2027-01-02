@@ -1,0 +1,7 @@
+---
+const { id, label, placeholder=label }=Astro.props;
+---
+<label class="finder">
+  <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16 21 21"/></svg>
+  <input type="search" id={id} aria-label={label} placeholder={placeholder} maxlength="70" autocomplete="off"/>
+</label>

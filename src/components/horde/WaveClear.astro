@@ -1,0 +1,32 @@
+---
+import RoleRanking from './RoleRanking.astro';
+import type { waveClearRanking } from '../../lib/onslaught-wave-clear.mjs';
+
+interface Props { study: ReturnType<typeof waveClearRanking> }
+const { study } = Astro.props;
+const { rows, weights, targets } = study;
+const columns = [
+  ['attack', 'Attack', 'Attack'],
+  ['toughness', 'Toughness', 'Toughness'],
+] as const;
+const hp = (n: number) => n.toLocaleString('en-US');
+const example = rows.find(row => row.hero.slug === 'maladus');
+---
+<section id="wave-clear" class="match-page" aria-labelledby="wave-title">
+  <div class="intro">
+    <h2 id="wave-title">Wave Clear</h2>
+    <p>How much damage can a hero deal in one turn? How much health do they keep when the enemy hits back? We give both equal weight.</p>
+    <p class="conditions">Attack {weights.attack}% · Toughness {weights.toughness}% · All scores out of 10</p>
+  </div>
+  <details class="note">
+    <summary>How we test Wave Clear</summary>
+    <p>We test each max A2 hero with level 60 abilities and applicable rank 10 relics against three <a href="#a3">A3 Onslaught targets</a>. Each test counts equally.</p>
+    <p><strong>Attack.</strong> Aim at the middle of three Hormagaunts with {hp(targets[0].health)} HP each. Then test a Warrior with {hp(targets[1].health)} HP and a Tyrant Guard with {hp(targets[2].health)} HP separately. Average the share of enemy HP removed in each test. Killing all three Gaunts earns full credit for that test. Splash damage and partial kills count too.</p>
+    <p><strong>Toughness.</strong> Start the hero at full health for each enemy. Take one complete melee attack from one Gaunt, one Warrior or one Guard. Average the share of HP left. The Warrior’s shield is down and the Guard has no damage reduction.</p>
+    {example && <p>For example, <a href={'#a3/' + example.hero.slug}>{example.hero.name}</a> removes {example.results.map(t=>Math.round(t.attack)+'%').join(', ')} of the targets’ HP, respectively. He scores {example.factors.attack.toFixed(2)} for Attack and {example.factors.toughness.toFixed(2)} for Toughness. Their average is {example.score.toFixed(2)}.</p>}
+    <p>We use the better of a normal attack and a ready repeatable active. A hero may need to recharge before doing it again. A one-use active can leave a lasting benefit. The Gaunt kill count under each name helps explain Attack and earns no extra points.</p>
+    <p>Choose a hero below to inspect the three tests, or open the <a href="#matrix">hero matrix</a> to compare all roles.</p>
+  </details>
+  <RoleRanking role="wave-clear" rows={rows} weights={weights} columns={columns} />
+  <a href="#wave-clear">Back to the Wave Clear ranking ↑</a>
+</section>

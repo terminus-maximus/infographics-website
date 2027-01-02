@@ -1,0 +1,9 @@
+---
+import { people } from '../../data/horde/helpers';
+const {slug, label='',small=false}=Astro.props;
+const h=people[slug];
+---
+<button type="button" data-person={slug} aria-haspopup="dialog" aria-label={[h.full,label,h.role].filter(Boolean).join(', ')} title={h.full}>
+  <span class="portrait"><img src={h.portrait} width={small?36:65} height={small?36:65} alt=""/></span>
+  <span>{h.name}</span>
+</button>

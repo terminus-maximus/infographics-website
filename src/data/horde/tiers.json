@@ -1,0 +1,5459 @@
+{
+  "heroes": [
+    {
+      "name": "Abaddon",
+      "slug": "abaddon",
+      "alliance": "Chaos",
+      "faction": "Black Legion",
+      "status": "assessed",
+      "aliases": [
+        "Abaddon",
+        "Abaddon the Despoiler"
+      ],
+      "face": "/images/heroes/Abaddon.webp",
+      "short": "Abaddon",
+      "horde": 8.5,
+      "scores": {
+        "survival": 8.5,
+        "lre": 9.0,
+        "onslaught": 8.5
+      },
+      "relics": [
+        "Talon of Horus"
+      ],
+      "role": "Wave clear",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "A",
+      "onslaught": "A",
+      "sText": "Use his active to unlock a second melee attack. Talon of Horus adds splash when he and his target share neighbours.",
+      "oText": "Use his active early to start attacking twice in melee. His attacks build a damage buff for other Chaos units within two hexes.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Abraxas Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=TQQLZWSVOt4"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "blackAbaddon"
+    },
+    {
+      "name": "Abraxas",
+      "slug": "abraxas",
+      "alliance": "Chaos",
+      "faction": "Thousand Sons",
+      "status": "assessed",
+      "aliases": [
+        "Abraxas",
+        "Arkarzar Abraxas",
+        "Abrax"
+      ],
+      "face": "/images/heroes/Abrax.webp",
+      "short": "Abraxas",
+      "horde": 7.5,
+      "scores": {
+        "survival": 7.5,
+        "lre": 7.0,
+        "onslaught": 7.5
+      },
+      "relics": [],
+      "role": "Summons",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "A",
+      "onslaught": "A",
+      "sText": "Leave empty hexes around him and line up psychic attacks. A refresh gives him another chance to fill the board.",
+      "oText": "Give him room to summon and keep him behind the front line. A ranged hit can cost you the whole setup.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Abraxas Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=TQQLZWSVOt4"
+          },
+          {
+            "title": "Nandi · Lucius Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=xTpf0Lxo5eI"
+          },
+          {
+            "title": "Nandi · Rotbone Survival — Tips including the Impossible wave",
+            "href": "https://www.youtube.com/watch?v=XoDVKCZXNmg"
+          },
+          {
+            "title": "Abraxas Survival turtling",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1srbkrk/abraxas_survival_event_turtling_for_max_clear"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Older reports",
+        "links": [
+          {
+            "title": "Xenos and Chaos Onslaught teams (2024)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1gkybdr/what_teams_do_you_guys_use_for_xenoschaos"
+          }
+        ]
+      },
+      "unitId": "thousInfernalMaster"
+    },
+    {
+      "name": "Actus",
+      "slug": "actus",
+      "alliance": "Imperial",
+      "faction": "Adeptus Mechanicus",
+      "status": "assessed",
+      "aliases": [
+        "Actus",
+        "Manipulus Actus Fulgorosus"
+      ],
+      "face": "/images/heroes/Actus.webp",
+      "short": "Actus",
+      "horde": 7.5,
+      "scores": {
+        "survival": 7.5,
+        "lre": 7.5,
+        "onslaught": 7.5
+      },
+      "relics": [],
+      "role": "Heal & repair",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "A",
+      "onslaught": "A",
+      "sText": "Pair him with a Mechanical attacker. A repair can also buy you another attack if your partner has a target.",
+      "oText": "Put him beside Tan Gi’da. A repair can trigger another shot and give Tan another chance to summon. Check range first.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Vynn Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=VsfqhAp7xJM"
+          },
+          {
+            "title": "cpunerd (kharnage) · Terminus Survival Guide",
+            "href": "https://www.youtube.com/watch?v=rCGR4IvRtUM"
+          },
+          {
+            "title": "Survival relevant units",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1kid8nd/what_are_the_most_relevant_units_for_survival"
+          },
+          {
+            "title": "Vynn Survival help",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1qzcw7d/getting_crushed_in_survival_need_help"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "event": {
+        "tier": "Featured",
+        "note": "Actus had to deploy. His repairs and extra attacks changed the value of the other 34 picks."
+      },
+      "unitId": "admecManipulus"
+    },
+    {
+      "name": "Adamatar",
+      "slug": "adamatar",
+      "alliance": "Chaos",
+      "faction": "Emperor's Children",
+      "status": "assessed",
+      "aliases": [
+        "Adamatar",
+        "Adamatar Xandassus, Mirrorborn",
+        "Adamantar"
+      ],
+      "face": "/images/heroes/Adamantar.webp",
+      "short": "Adamatar",
+      "horde": 3.0,
+      "scores": {
+        "survival": 2.5,
+        "lre": 3.0,
+        "onslaught": 3.0
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Small edge",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "C",
+      "sText": "His active needs overkills on that turn to build its bonus. Staying next to enemies for his buff also puts him at risk.",
+      "oText": "He has to get close to help the shooters behind him. The team needs a plan to keep him alive there.",
+      "sBasis": {
+        "label": "Broader discussion",
+        "links": [
+          {
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1sna11p/which_emperors_children_character_should_i",
+            "title": "Emperor's Children priorities"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "emperKakophonist"
+    },
+    {
+      "name": "Aesoth",
+      "slug": "aesoth",
+      "alliance": "Imperial",
+      "faction": "Adeptus Custodes",
+      "status": "assessed",
+      "aliases": [
+        "Aesoth",
+        "Aesoth Koumadra"
+      ],
+      "face": "/images/heroes/Aesoth.webp",
+      "short": "Aesoth",
+      "horde": 8.0,
+      "scores": {
+        "survival": 8.0,
+        "lre": 8.5,
+        "onslaught": 8.0
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Fills a role",
+      "repeat": "Reliable",
+      "survival": "A",
+      "onslaught": "A",
+      "sText": "Keep attackers beside him for extra armour. When two enemies bunch up, he can stun both and take less damage that round.",
+      "oText": "He can protect your melee group and control enemies while your hitters clear the lane. Keep the group together.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "cpunerd (kharnage) · Terminus Survival Guide",
+            "href": "https://www.youtube.com/watch?v=rCGR4IvRtUM"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "custoVexilusPraetor"
+    },
+    {
+      "name": "Aethana",
+      "slug": "aethana",
+      "alliance": "Xenos",
+      "faction": "Aeldari",
+      "status": "assessed",
+      "aliases": [
+        "Aethana",
+        "Aethana Barantharal"
+      ],
+      "face": "/images/heroes/Aethana.webp",
+      "short": "Aethana",
+      "horde": 4.5,
+      "scores": {
+        "survival": 4.0,
+        "lre": 4.5,
+        "onslaught": 5.0
+      },
+      "relics": [
+        "Phoenix Gem"
+      ],
+      "role": "Support",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "B",
+      "sText": "Her damage and crit buffs matter most when a teammate is just short of a kill. Watch how far forward she has to go.",
+      "oText": "Try her beside a shooter who needs a little more damage to keep getting kills. Leave her a safe hex within buff range.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Judh Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=htJ1cd8ok4U"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Xenos and Chaos Onslaught teams (2024)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1gkybdr/what_teams_do_you_guys_use_for_xenoschaos"
+          },
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "eldarAutarch"
+    },
+    {
+      "name": "Ahriman",
+      "slug": "ahriman",
+      "alliance": "Chaos",
+      "faction": "Thousand Sons",
+      "status": "assessed",
+      "aliases": [
+        "Ahriman",
+        "Ahzek Ahriman",
+        "Ahri"
+      ],
+      "face": "/images/heroes/Ahri.webp",
+      "short": "Ahriman",
+      "horde": 7.5,
+      "scores": {
+        "survival": 7.5,
+        "lre": 7.5,
+        "onslaught": 7.5
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "A",
+      "onslaught": "A",
+      "sText": "Set up fire, then give him a ranged kill to get his active back. Don’t leave him exposed for the next wave.",
+      "oText": "Let him finish a bug with a normal ranged attack to reset his active. If he misses the kill, the team loses a lot of its clearing power.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Abraxas Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=TQQLZWSVOt4"
+          },
+          {
+            "title": "Nandi · Rotbone Survival — Tips including the Impossible wave",
+            "href": "https://www.youtube.com/watch?v=XoDVKCZXNmg"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Older reports",
+        "links": [
+          {
+            "title": "Xenos and Chaos Onslaught teams (2024)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1gkybdr/what_teams_do_you_guys_use_for_xenoschaos"
+          }
+        ]
+      },
+      "unitId": "thousAhriman"
+    },
+    {
+      "name": "Aleph-Null",
+      "slug": "aleph-null",
+      "alliance": "Xenos",
+      "faction": "Necrons",
+      "status": "assessed",
+      "aliases": [
+        "Aleph-Null",
+        "Canoptek Spyder Aleph-Null",
+        "Aleph"
+      ],
+      "face": "/images/heroes/Aleph.webp",
+      "short": "Aleph-Null",
+      "horde": 9.5,
+      "scores": {
+        "survival": 9.0,
+        "lre": 9.5,
+        "onslaught": 9.5
+      },
+      "relics": [],
+      "role": "Heal & repair",
+      "impact": "Turns a wave",
+      "repeat": "Reliable",
+      "survival": "S",
+      "onslaught": "S",
+      "sText": "Repair the Mechanical heroes taking hits and leave room for Scarabs to multiply. Watch for blast damage when they bunch up.",
+      "oText": "Start with Aleph and a Mechanical partner like Re’vas. Repairs keep the front line standing while Scarabs fill the gaps.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "cpunerd (kharnage) · Thothmek Survival — Guide and Tier List",
+            "href": "https://www.youtube.com/watch?v=TOYqhuh7Obs"
+          },
+          {
+            "title": "Survival relevant units",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1kid8nd/what_are_the_most_relevant_units_for_survival"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Xenos and Chaos Onslaught teams (2024)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1gkybdr/what_teams_do_you_guys_use_for_xenoschaos"
+          },
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "necroSpyder"
+    },
+    {
+      "name": "Âmmuk",
+      "slug": "ammuk",
+      "alliance": "Xenos",
+      "faction": "Leagues of Votann",
+      "status": "provisional",
+      "aliases": [
+        "Âmmuk",
+        "Âmmuk Keen Eye",
+        "Ammuk"
+      ],
+      "face": "/images/heroes/Ammuk.webp",
+      "short": "Âmmuk",
+      "horde": 4.5,
+      "scores": {
+        "survival": 4.0,
+        "lre": 4.5,
+        "onslaught": 4.5
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Small edge",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "C",
+      "sText": "The Ironkin can take a hit. Check how the enemy moved last turn to see whether melee or ranged attacks get the buff.",
+      "oText": "Mechanical shooters get the bonus against enemies that moved last turn. Keep Âmmuk within two hexes of those bugs.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "votanMemnyr"
+    },
+    {
+      "name": "Angrax",
+      "slug": "angrax",
+      "alliance": "Chaos",
+      "faction": "Black Legion",
+      "status": "assessed",
+      "aliases": [
+        "Angrax",
+        "Drakfus Angrax"
+      ],
+      "face": "/images/heroes/Angrax.webp",
+      "short": "Angrax",
+      "horde": 8.0,
+      "scores": {
+        "survival": 7.0,
+        "lre": 8.5,
+        "onslaught": 8.0
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "A",
+      "sText": "A single approach suits him. If his reaction leaves enemies alive or the map has several spawns, they’ll get past him.",
+      "oText": "Cover a busy spawn. He swipes as bugs leave an adjacent hex. Move if he stops killing in one hit or hazards make camping too costly.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Abraxas Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=TQQLZWSVOt4"
+          },
+          {
+            "title": "Nandi · Lucius Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=xTpf0Lxo5eI"
+          },
+          {
+            "title": "Nandi · Rotbone Survival — Tips including the Impossible wave",
+            "href": "https://www.youtube.com/watch?v=XoDVKCZXNmg"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Xenos and Chaos Onslaught teams (2024)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1gkybdr/what_teams_do_you_guys_use_for_xenoschaos"
+          },
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "blackTerminator"
+    },
+    {
+      "name": "Anuphet",
+      "slug": "anuphet",
+      "alliance": "Xenos",
+      "faction": "Necrons",
+      "status": "assessed",
+      "aliases": [
+        "Anuphet",
+        "Overlord Anuphet",
+        "Anu"
+      ],
+      "face": "/images/heroes/Anu.webp",
+      "short": "Anuphet",
+      "horde": 8.0,
+      "scores": {
+        "survival": 8.0,
+        "lre": 8.0,
+        "onslaught": 8.5
+      },
+      "relics": [
+        "Phasal Subjugator"
+      ],
+      "role": "Summons",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "A",
+      "onslaught": "A",
+      "sText": "Give his Warriors open hexes. They can add attacks for several turns, and a refresh helps if the first group goes down.",
+      "oText": "Leave a Mechanical attacker next to Anuphet with a target in range for an extra attack. Save the active to bring back a fallen Mechanical hero.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "cpunerd (kharnage) · Thothmek Survival — Guide and Tier List",
+            "href": "https://www.youtube.com/watch?v=TOYqhuh7Obs"
+          },
+          {
+            "title": "Use Imospekh in this Survival",
+            "href": "https://www.reddit.com/r/tacticus/comments/1wh6nub/use_imospekh_in_this_survival"
+          },
+          {
+            "title": "Thothmek Survival first runs",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1we8s71/first_crack_at_survival_i_think_i_did_ok"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Older reports",
+        "links": [
+          {
+            "title": "Xenos and Chaos Onslaught teams (2024)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1gkybdr/what_teams_do_you_guys_use_for_xenoschaos"
+          }
+        ]
+      },
+      "unitId": "necroOverlord"
+    },
+    {
+      "name": "Archimatos",
+      "slug": "archimatos",
+      "alliance": "Chaos",
+      "faction": "Black Legion",
+      "status": "assessed",
+      "aliases": [
+        "Archimatos",
+        "Master Archimatos",
+        "Archi"
+      ],
+      "face": "/images/heroes/Archi.webp",
+      "short": "Archimatos",
+      "horde": 6.5,
+      "scores": {
+        "survival": 7.0,
+        "lre": 7.0,
+        "onslaught": 6.0
+      },
+      "relics": [],
+      "role": "Summons",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "Leave him a finishing blow so he can make another summon. He needs protection while he sets up the next kill.",
+      "oText": "Let him finish a small bug and a summon can take the next hit for you. If ranged enemies reach him first, that plan ends quickly.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Abraxas Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=TQQLZWSVOt4"
+          },
+          {
+            "title": "Nandi · Lucius Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=xTpf0Lxo5eI"
+          },
+          {
+            "title": "Nandi · Rotbone Survival — Tips including the Impossible wave",
+            "href": "https://www.youtube.com/watch?v=XoDVKCZXNmg"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Editorial call",
+        "links": []
+      },
+      "unitId": "blackPossession"
+    },
+    {
+      "name": "Arjac",
+      "slug": "arjac",
+      "alliance": "Imperial",
+      "faction": "Space Wolves",
+      "status": "assessed",
+      "aliases": [
+        "Arjac",
+        "Arjac Rockfist"
+      ],
+      "face": "/images/heroes/Arjac.webp",
+      "short": "Arjac",
+      "horde": 4.5,
+      "scores": {
+        "survival": 3.5,
+        "lre": 5.0,
+        "onslaught": 5.0
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Small edge",
+      "repeat": "Reliable",
+      "survival": "C",
+      "onslaught": "B",
+      "sText": "He can sit on a choke point. Bring a clearer who can reach the group that builds up in front of him.",
+      "oText": "He can hold a tile beside a healer for a long time. Make sure the rest of the team can keep up with the spawns.",
+      "sBasis": {
+        "label": "Source to check",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Arjac worth investing in?",
+            "href": "https://www.reddit.com/r/WarhammerTacticus/comments/1wo3p6f/arjac_worth_investing_in/"
+          }
+        ]
+      },
+      "unitId": "spaceRockfist"
+    },
+    {
+      "name": "Asmodai",
+      "slug": "asmodai",
+      "alliance": "Imperial",
+      "faction": "Dark Angels",
+      "status": "provisional",
+      "aliases": [
+        "Asmodai",
+        "Asmo"
+      ],
+      "face": "/images/heroes/Asmo.webp",
+      "short": "Asmodai",
+      "horde": 2.5,
+      "scores": {
+        "survival": 2.0,
+        "lre": 3.0,
+        "onslaught": 2.5
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Small edge",
+      "repeat": "Occasional",
+      "survival": "C",
+      "onslaught": "C",
+      "sText": "Check the enemy faction and your Dark Angels partners. Without those bonuses he does little to thin the crowd.",
+      "oText": "His bonuses against Chaos won’t help against the bugs. Even a Dark Angels team will want another way to hit groups.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "darkaAsmodai"
+    },
+    {
+      "name": "Atlacoya",
+      "slug": "atlacoya",
+      "alliance": "Imperial",
+      "faction": "Adeptus Custodes",
+      "status": "assessed",
+      "aliases": [
+        "Atlacoya",
+        "Atla"
+      ],
+      "face": "/images/heroes/Atla.webp",
+      "short": "Atlacoya",
+      "horde": 4.0,
+      "scores": {
+        "survival": 3.5,
+        "lre": 5.0,
+        "onslaught": 4.0
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Small edge",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "C",
+      "sText": "Her protection helps against psykers. Check how many waves actually have one before giving her a slot.",
+      "oText": "She can cover a team that’s losing heroes to psychic damage. Other waves give her fewer ways to help.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "custoAtlacoya"
+    },
+    {
+      "name": "Aun'Shi",
+      "slug": "aunshi",
+      "alliance": "Xenos",
+      "faction": "T'au Empire",
+      "status": "assessed",
+      "aliases": [
+        "Aun'Shi",
+        "Aunshi"
+      ],
+      "face": "/images/heroes/Aunshi.webp",
+      "short": "Aun'Shi",
+      "horde": 6.0,
+      "scores": {
+        "survival": 4.5,
+        "lre": 6.5,
+        "onslaught": 7.0
+      },
+      "relics": [
+        "Fidelity"
+      ],
+      "role": "Support",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "A",
+      "sText": "Check how many active refreshes the map gives you. If your carry already gets another use, his reset buys less.",
+      "oText": "Let Anuphet call in his Warriors, then use Aun’Shi’s reset beside him. Wait for space to open up before the second summon.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · The Red Gobbo & Christmas Survival 2025!",
+            "href": "https://www.youtube.com/watch?v=-mL7jpMARPY"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Older reports",
+        "links": [
+          {
+            "title": "Onslaught difficulty (2024)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1fktw2a/"
+          }
+        ]
+      },
+      "followup": {
+        "link": "https://www.reddit.com/r/WH40KTacticus/comments/1sgfj8i/a3_xenos_onslaught_team/",
+        "date": "Apr 2026",
+        "note": "A player pairs Aun’Shi with Anuphet to call in a second group of Necron Warriors."
+      },
+      "unitId": "tauAunShi"
+    },
+    {
+      "name": "Azkor",
+      "slug": "azkor",
+      "alliance": "Chaos",
+      "faction": "World Eaters",
+      "status": "assessed",
+      "aliases": [
+        "Azkor",
+        "Azkor, the Eightfold"
+      ],
+      "face": "/images/heroes/Azkor.webp",
+      "short": "Azkor",
+      "horde": 5.5,
+      "scores": {
+        "survival": 5.0,
+        "lre": 5.5,
+        "onslaught": 6.0
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "He needs time and incoming attacks to build up his support. Give the early waves to another clearer.",
+      "oText": "Try him with Angrax if the extra melee damage will turn a swipe into a kill. He contributes less if Angrax already kills in one.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Older reports",
+        "links": [
+          {
+            "title": "Xenos and Chaos Onslaught teams (2024)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1gkybdr/what_teams_do_you_guys_use_for_xenoschaos"
+          }
+        ]
+      },
+      "unitId": "worldEightbound"
+    },
+    {
+      "name": "Azrael",
+      "slug": "azrael",
+      "alliance": "Imperial",
+      "faction": "Dark Angels",
+      "status": "assessed",
+      "aliases": [
+        "Azrael"
+      ],
+      "face": "/images/heroes/Azrael.webp",
+      "short": "Azrael",
+      "horde": 6.0,
+      "scores": {
+        "survival": 5.5,
+        "lre": 6.0,
+        "onslaught": 6.0
+      },
+      "relics": [
+        "Lion Helm"
+      ],
+      "role": "Support",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "Pair him with Dark Angels who can keep firing. Lion Helm helps protect the group while they cover a lane.",
+      "oText": "He can improve an Overwatch formation. When enemies tie up the shooters, the team still needs someone to get them clear.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Survival relevant units",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1kid8nd/what_are_the_most_relevant_units_for_survival"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "darkaAzrael"
+    },
+    {
+      "name": "Baldr",
+      "slug": "baldr",
+      "alliance": "Imperial",
+      "faction": "Space Wolves",
+      "status": "assessed",
+      "aliases": [
+        "Baldr",
+        "Baldr Thunderbrow"
+      ],
+      "face": "/images/heroes/Baldr.webp",
+      "short": "Baldr",
+      "horde": 7.5,
+      "scores": {
+        "survival": 7.5,
+        "lre": 8.0,
+        "onslaught": 7.5
+      },
+      "relics": [
+        "Wyrdmaker's Helm"
+      ],
+      "role": "Heal & repair",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "A",
+      "onslaught": "B",
+      "sText": "With Wyrdmaker’s Helm, healing Baldr or a neighbour can trigger his own melee attack. Put him beside a target first.",
+      "oText": "He can keep a melee group fighting. With his relic, time the heal for when there’s a target close enough to attack.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Cyrus Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=f3riwIg_GbA"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "spaceWolfPriest"
+    },
+    {
+      "name": "Baraqiel",
+      "slug": "baraqiel",
+      "alliance": "Imperial",
+      "faction": "Dark Angels",
+      "status": "assessed",
+      "aliases": [
+        "Baraqiel",
+        "Barq"
+      ],
+      "face": "/images/heroes/Barq.webp",
+      "short": "Baraqiel",
+      "horde": 7.0,
+      "scores": {
+        "survival": 6.5,
+        "lre": 7.5,
+        "onslaught": 7.0
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "Line his plasma blast up with a group. He can hold the tile while you wait to fire it again.",
+      "oText": "Pick a firing lane where he can keep shooting between plasma blasts. You’ll want a second clearer for the cooldown turns.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Survival relevant units",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1kid8nd/what_are_the_most_relevant_units_for_survival"
+          },
+          {
+            "title": "Nandi · Baraqiel Survival — Early Access",
+            "href": "https://www.youtube.com/watch?v=fXkj6rYWqss"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "darkaTerminator"
+    },
+    {
+      "name": "Bellator",
+      "slug": "bellator",
+      "alliance": "Imperial",
+      "faction": "Ultramarines",
+      "status": "assessed",
+      "aliases": [
+        "Bellator",
+        "Sergeant Bellator",
+        "Bella"
+      ],
+      "face": "/images/heroes/Bella.webp",
+      "short": "Bellator",
+      "horde": 7.5,
+      "scores": {
+        "survival": 6.5,
+        "lre": 7.5,
+        "onslaught": 8.0
+      },
+      "relics": [],
+      "role": "Summons",
+      "impact": "Fills a role",
+      "repeat": "Reliable",
+      "survival": "B",
+      "onslaught": "A",
+      "sText": "Check the landing hexes before you call the Inceptors. A packed map leaves fewer places to land and fewer routes to pickups.",
+      "oText": "He can hold the front with Isabella. Leave landing space for the Inceptors so the next wave has more targets to get through.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Survival Event: Tips for Success",
+            "href": "https://www.youtube.com/watch?v=pQ6ExzNFYTg"
+          },
+          {
+            "title": "Nandi · Cyrus Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=f3riwIg_GbA"
+          },
+          {
+            "title": "Nandi · Vynn Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=VsfqhAp7xJM"
+          },
+          {
+            "title": "Nandi · Baraqiel Survival — Early Access",
+            "href": "https://www.youtube.com/watch?v=fXkj6rYWqss"
+          },
+          {
+            "title": "cpunerd (kharnage) · Terminus Survival Guide",
+            "href": "https://www.youtube.com/watch?v=rCGR4IvRtUM"
+          },
+          {
+            "title": "Survival relevant units",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1kid8nd/what_are_the_most_relevant_units_for_survival"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "ultraInceptorSgt"
+    },
+    {
+      "name": "Burchard",
+      "slug": "burchard",
+      "alliance": "Imperial",
+      "faction": "Black Templars",
+      "status": "assessed",
+      "aliases": [
+        "Burchard",
+        "Brother Raimund Burchard",
+        "Brother Burchard"
+      ],
+      "face": "/images/heroes/Burchard.webp",
+      "short": "Burchard",
+      "horde": 7.5,
+      "scores": {
+        "survival": 7.0,
+        "lre": 8.0,
+        "onslaught": 8.0
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "A",
+      "sText": "Shoot a group within two hexes. Only neighbours inside his range take the splash, so check the far side before firing.",
+      "oText": "Let a blocker hold the bugs away from Burchard. His normal ranged attacks can then hit and suppress a cluster within two hexes.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Survival Event: Tips for Success",
+            "href": "https://www.youtube.com/watch?v=pQ6ExzNFYTg"
+          },
+          {
+            "title": "Nandi · Cyrus Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=f3riwIg_GbA"
+          },
+          {
+            "title": "Nandi · Baraqiel Survival — Early Access",
+            "href": "https://www.youtube.com/watch?v=fXkj6rYWqss"
+          },
+          {
+            "title": "Survival relevant units",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1kid8nd/what_are_the_most_relevant_units_for_survival"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "templAggressor"
+    },
+    {
+      "name": "Calandis",
+      "slug": "calandis",
+      "alliance": "Xenos",
+      "faction": "Aeldari",
+      "status": "assessed",
+      "aliases": [
+        "Calandis",
+        "Calandis Tawaren"
+      ],
+      "face": "/images/heroes/Calandis.webp",
+      "short": "Calandis",
+      "horde": 4.0,
+      "scores": {
+        "survival": 3.5,
+        "lre": 4.0,
+        "onslaught": 4.5
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Small edge",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "C",
+      "sText": "She can shoot one enemy on approach and answer a melee attack. A full wave still has plenty of bodies left.",
+      "oText": "Overwatch can pick off the first bug. Give her a second attacker to handle the ones that get through.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "eldarRanger"
+    },
+    {
+      "name": "Calgar",
+      "slug": "calgar",
+      "alliance": "Imperial",
+      "faction": "Ultramarines",
+      "status": "assessed",
+      "aliases": [
+        "Calgar",
+        "Marneus Calgar"
+      ],
+      "face": "/images/heroes/Calgar.webp",
+      "short": "Calgar",
+      "horde": 7.0,
+      "scores": {
+        "survival": 6.5,
+        "lre": 7.0,
+        "onslaught": 7.5
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Fills a role",
+      "repeat": "Reliable",
+      "survival": "B",
+      "onslaught": "A",
+      "sText": "His buff can push allies over the damage they need for kills. Active refreshes let him clear another crowd.",
+      "oText": "He can take hits while nearby attackers use his buff. Pair him with someone who hits several bugs each turn.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Survival Event: Tips for Success",
+            "href": "https://www.youtube.com/watch?v=pQ6ExzNFYTg"
+          },
+          {
+            "title": "Nandi · Vynn Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=VsfqhAp7xJM"
+          },
+          {
+            "title": "Nandi · Baraqiel Survival — Early Access",
+            "href": "https://www.youtube.com/watch?v=fXkj6rYWqss"
+          },
+          {
+            "title": "Nandi · Trajan Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=VkY5QFrldbM"
+          },
+          {
+            "title": "Survival relevant units",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1kid8nd/what_are_the_most_relevant_units_for_survival"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "ultraCalgar"
+    },
+    {
+      "name": "Celestine",
+      "slug": "celestine",
+      "alliance": "Imperial",
+      "faction": "Adepta Sororitas",
+      "status": "assessed",
+      "aliases": [
+        "Celestine",
+        "Celestine, the living Saint",
+        "Cele"
+      ],
+      "face": "/images/heroes/Cele.webp",
+      "short": "Celestine",
+      "horde": 7.5,
+      "scores": {
+        "survival": 7.0,
+        "lre": 7.5,
+        "onslaught": 7.5
+      },
+      "relics": [
+        "The Ardent Blade"
+      ],
+      "role": "Summons",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "Use her active before moving to reach a distant enemy with an open hex beside it. The Ardent Blade can bring her bodyguards back on kills.",
+      "oText": "Use her to reach an exposed threat. She needs finishing blows and her relic to keep bringing bodyguards back.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "adeptCelestine"
+    },
+    {
+      "name": "Certus",
+      "slug": "certus",
+      "alliance": "Imperial",
+      "faction": "Ultramarines",
+      "status": "provisional",
+      "aliases": [
+        "Certus",
+        "Sergeant Certus"
+      ],
+      "face": "/images/heroes/Certus.webp",
+      "short": "Certus",
+      "horde": 1.5,
+      "scores": {
+        "survival": 1.0,
+        "lre": 2.0,
+        "onslaught": 1.5
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Small edge",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "C",
+      "sText": "He can pick off an enemy at range. A line of enemies coming down the same route will take several turns.",
+      "oText": "He can cover one approach with Overwatch. The bugs behind the first target can still reach your team.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "ultraEliminatorSgt"
+    },
+    {
+      "name": "Cezare",
+      "slug": "cezare",
+      "alliance": "Imperial",
+      "faction": "Blood Angels",
+      "status": "assessed",
+      "aliases": [
+        "Cezare"
+      ],
+      "face": "/images/heroes/Cezare.webp",
+      "short": "Cezare",
+      "horde": 7.5,
+      "scores": {
+        "survival": 7.0,
+        "lre": 7.5,
+        "onslaught": 7.5
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "A",
+      "sText": "Put him beside several enemies so his extra damage reaches beyond his main target. Keep a healer in reach.",
+      "oText": "Walk him into a crowd to hit each adjacent bug before his normal attack. If he stays still, the extra damage comes at turn end.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "bloodTerminator"
+    },
+    {
+      "name": "Corrodius",
+      "slug": "corrodius",
+      "alliance": "Chaos",
+      "faction": "Death Guard",
+      "status": "assessed",
+      "aliases": [
+        "Corrodius",
+        "Corrodius Achebile",
+        "Corro"
+      ],
+      "face": "/images/heroes/Corro.webp",
+      "short": "Corrodius",
+      "horde": 7.5,
+      "scores": {
+        "survival": 8.5,
+        "lre": 7.0,
+        "onslaught": 7.5
+      },
+      "relics": [
+        "Orbs of Decay"
+      ],
+      "role": "Summons",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "A",
+      "onslaught": "A",
+      "sText": "His Poxwalkers can fill a lane and block the very pickup you want. Check for biological targets before you build around him.",
+      "oText": "Wait for his Contagion aura to cover more empty hexes before summoning. Poxwalkers can multiply if they get kills on biological enemies.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Abraxas Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=TQQLZWSVOt4"
+          },
+          {
+            "title": "Nandi · Lucius Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=xTpf0Lxo5eI"
+          },
+          {
+            "title": "Nandi · Rotbone Survival — Tips including the Impossible wave",
+            "href": "https://www.youtube.com/watch?v=XoDVKCZXNmg"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "deathBlightbringer"
+    },
+    {
+      "name": "Creed",
+      "slug": "creed",
+      "alliance": "Imperial",
+      "faction": "Astra Militarum",
+      "status": "assessed",
+      "aliases": [
+        "Creed",
+        "Lord Castellan Ursarkar E. Creed",
+        "Castellan Creed"
+      ],
+      "face": "/images/heroes/Creed.webp",
+      "short": "Creed",
+      "horde": 4.5,
+      "scores": {
+        "survival": 5.0,
+        "lre": 4.5,
+        "onslaught": 4.5
+      },
+      "relics": [],
+      "role": "Summons",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "Get his Cadians into position together. His best turns depend on enough Guardsmen surviving to use the extra actions.",
+      "oText": "He can get more out of a Cadian group. When the Guardsmen fall there are fewer attacks for him to set up.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Trajan Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=VkY5QFrldbM"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "astraCreed"
+    },
+    {
+      "name": "Cyrus",
+      "slug": "cyrus",
+      "alliance": "Imperial",
+      "faction": "Adeptus Astartes",
+      "status": "provisional",
+      "aliases": [
+        "Cyrus"
+      ],
+      "face": "/images/heroes/Cyrus.webp",
+      "short": "Cyrus",
+      "horde": 4.5,
+      "scores": {
+        "survival": 4.0,
+        "lre": 4.5,
+        "onslaught": 4.5
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Fills a role",
+      "repeat": "Occasional",
+      "survival": "C",
+      "onslaught": "C",
+      "sText": "Lay mines on a route the enemies have to take. His own event gave him a place regardless of how the map suited him.",
+      "oText": "He can mine a predictable approach. A wave coming from the other side may walk around the whole setup.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "astarCyrus"
+    },
+    {
+      "name": "Dante",
+      "slug": "dante",
+      "alliance": "Imperial",
+      "faction": "Blood Angels",
+      "status": "assessed",
+      "aliases": [
+        "Dante",
+        "Commander Dante"
+      ],
+      "face": "/images/heroes/Dante.webp",
+      "short": "Dante",
+      "horde": 5.0,
+      "scores": {
+        "survival": 5.5,
+        "lre": 5.0,
+        "onslaught": 4.0
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Fills a role",
+      "repeat": "Occasional",
+      "survival": "B",
+      "onslaught": "C",
+      "sText": "Keep melee attackers with Flying or Rapid Assault within two hexes. His active cuts damage from the affected group for one round.",
+      "oText": "His melee buff helps allies with Rapid Assault or Flying. Once the bugs get through to Dante, he can go down early.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Baraqiel Survival — Early Access",
+            "href": "https://www.youtube.com/watch?v=fXkj6rYWqss"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Editorial call",
+        "links": []
+      },
+      "unitId": "bloodDante"
+    },
+    {
+      "name": "Daras",
+      "slug": "daras",
+      "alliance": "Chaos",
+      "faction": "The Lost and the Damned",
+      "status": "pending",
+      "aliases": [
+        "Daras",
+        "Daras Carrow"
+      ],
+      "face": "/images/hero-round/lostaFearmonger.webp",
+      "short": "Daras",
+      "unitId": "lostaFearmonger"
+    },
+    {
+      "name": "Darkstrider",
+      "slug": "darkstrider",
+      "alliance": "Xenos",
+      "faction": "T'au Empire",
+      "status": "provisional",
+      "aliases": [
+        "Darkstrider",
+        "Shas'el T'au Myamoto"
+      ],
+      "face": "/images/heroes/Darkstrider.webp",
+      "short": "Darkstrider",
+      "horde": 3.5,
+      "scores": {
+        "survival": 3.5,
+        "lre": 3.5,
+        "onslaught": 4.0
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Small edge",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "C",
+      "sText": "Use Markerlights where several T’au can take advantage. Keep him out of the lane they’re covering.",
+      "oText": "A Markerlight can help a T’au shooter finish a tough target. He needs both a partner and a safe place to stand.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "tauDarkstrider"
+    },
+    {
+      "name": "Deathleaper",
+      "slug": "deathleaper",
+      "alliance": "Xenos",
+      "faction": "Tyranids",
+      "status": "assessed",
+      "aliases": [
+        "Deathleaper",
+        "DL"
+      ],
+      "face": "/images/heroes/DL.webp",
+      "short": "Deathleaper",
+      "horde": 5.5,
+      "scores": {
+        "survival": 5.0,
+        "lre": 5.5,
+        "onslaught": 5.5
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Small edge",
+      "repeat": "Reliable",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "It can reach a threat and heal itself. The rest of the team has to handle the crowd while it hunts one target.",
+      "oText": "Send it after a dangerous shooter. It can recover some Health on its own, but the lane still needs a clearer.",
+      "sBasis": {
+        "label": "Broader discussion",
+        "links": [
+          {
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1lhtbap/",
+            "title": "Tyranid utility beyond Neurothrope"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "tyranDeathleaper"
+    },
+    {
+      "name": "Dreir",
+      "slug": "dreir",
+      "alliance": "Imperial",
+      "faction": "Astra Militarum",
+      "status": "assessed",
+      "aliases": [
+        "Dreir",
+        "Lord Marshal Varnan Dreir",
+        "Marshal Dreir"
+      ],
+      "face": "/images/heroes/Dreir.webp",
+      "short": "Dreir",
+      "horde": 7.5,
+      "scores": {
+        "survival": 8.0,
+        "lre": 7.5,
+        "onslaught": 7.5
+      },
+      "relics": [
+        "Sabre of Sacrifice"
+      ],
+      "role": "Summons",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "A",
+      "onslaught": "A",
+      "sText": "Death Riders take hits for you. If the rarity cap is about to rise, wait before spending a fresh summon.",
+      "oText": "He can recover Health and send out riders to buy time. Once they’ve gone, the rest of your front line has to hold.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Vynn Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=VsfqhAp7xJM"
+          },
+          {
+            "title": "cpunerd (kharnage) · Terminus Survival Guide",
+            "href": "https://www.youtube.com/watch?v=rCGR4IvRtUM"
+          },
+          {
+            "title": "Vynn Survival help",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1qzcw7d/getting_crushed_in_survival_need_help"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "astraDreir"
+    },
+    {
+      "name": "Eldryon",
+      "slug": "eldryon",
+      "alliance": "Xenos",
+      "faction": "Aeldari",
+      "status": "assessed",
+      "aliases": [
+        "Eldryon",
+        "Eldryon Ynaduin",
+        "Eldy"
+      ],
+      "face": "/images/heroes/Eldy.webp",
+      "short": "Eldryon",
+      "horde": 4.5,
+      "scores": {
+        "survival": 4.0,
+        "lre": 4.5,
+        "onslaught": 5.0
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "B",
+      "sText": "Enemies need to be at the right distance. Extra damage does little if your carry already kills them in one hit.",
+      "oText": "Keep a target exactly two hexes away so normal attacks hit harder. Other Aeldari get the bonus on all attacks against it.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Older reports",
+        "links": [
+          {
+            "title": "Xenos and Chaos Onslaught teams (2024)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1gkybdr/what_teams_do_you_guys_use_for_xenoschaos"
+          },
+          {
+            "title": "Onslaught difficulty (2024)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1fktw2a/"
+          }
+        ]
+      },
+      "unitId": "eldarFarseer"
+    },
+    {
+      "name": "Exitor-Rho",
+      "slug": "exitor-rho",
+      "alliance": "Imperial",
+      "faction": "Adeptus Mechanicus",
+      "status": "assessed",
+      "aliases": [
+        "Exitor-Rho",
+        "Exitor-Rho-1.15/x",
+        "Rho"
+      ],
+      "face": "/images/heroes/Rho.webp",
+      "short": "Exitor-Rho",
+      "horde": 5.0,
+      "scores": {
+        "survival": 5.0,
+        "lre": 5.0,
+        "onslaught": 5.5
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "A",
+      "sText": "Set him beside a target your Mechanical allies can hit. Lose contact and the follow-up attacks dry up.",
+      "oText": "Tan and Actus can trigger extra attacks for him. He needs enemies next to him and enough repairs to stay there.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Trajan Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=VkY5QFrldbM"
+          },
+          {
+            "title": "Survival Tips",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1kudx91/"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "admecRuststalker"
+    },
+    {
+      "name": "Fabius Bile",
+      "slug": "fabius-bile",
+      "alliance": "Chaos",
+      "faction": "The Lost and the Damned",
+      "status": "provisional_preview",
+      "aliases": [
+        "Fabius Bile"
+      ],
+      "face": "/images/hero-round/lostaBile.webp",
+      "short": "Fabius Bile",
+      "horde": 6.5,
+      "scores": {
+        "survival": 6.5,
+        "lre": 6.5,
+        "onslaught": 6.5
+      },
+      "relics": [],
+      "role": "Heal & repair",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "His healing could trigger extra Chaos attacks. The original preview left open how much the recurring Health loss would cost you.",
+      "oText": "His healing could get another attack out of a Chaos ally. Check whether the extra kills make up for the Health spent over several waves.",
+      "sBasis": {
+        "label": "Preview estimate",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Preview estimate",
+        "links": []
+      },
+      "unitId": "lostaBile"
+    },
+    {
+      "name": "Farsight",
+      "slug": "farsight",
+      "alliance": "Xenos",
+      "faction": "T'au Empire",
+      "status": "assessed",
+      "aliases": [
+        "Farsight",
+        "Shas'o Vior'la Shovah Kais Mont'yr",
+        "Commander Farsight"
+      ],
+      "face": "/images/heroes/Farsight.webp",
+      "short": "Farsight",
+      "horde": 7.0,
+      "scores": {
+        "survival": 6.5,
+        "lre": 7.5,
+        "onslaught": 7.5
+      },
+      "relics": [
+        "Dawn Blade"
+      ],
+      "role": "Wave clear",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "He wants T’au partners and kills to feed the Dawn Blade. Give him a target he can finish without outrunning his support.",
+      "oText": "Pair him with T’au shooters for follow-ups. Keep repairs within reach because he has to fight close to the bugs.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "tauFarsight"
+    },
+    {
+      "name": "Forcas",
+      "slug": "forcas",
+      "alliance": "Imperial",
+      "faction": "Dark Angels",
+      "status": "assessed",
+      "aliases": [
+        "Forcas",
+        "Forcas Oathsworn"
+      ],
+      "face": "/images/heroes/Forcas.webp",
+      "short": "Forcas",
+      "horde": 8.0,
+      "scores": {
+        "survival": 7.5,
+        "lre": 8.0,
+        "onslaught": 8.0
+      },
+      "relics": [
+        "Monster Slayer of Caliban"
+      ],
+      "role": "Wave clear",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "A",
+      "onslaught": "A",
+      "sText": "Pick a stance to match the enemies coming down his lane. Cover him when he has to fight up close.",
+      "oText": "Give him a narrow approach and a healer. His stance attacks lose value when the wave comes in on the other side.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Cyrus Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=f3riwIg_GbA"
+          },
+          {
+            "title": "Nandi · Baraqiel Survival — Early Access",
+            "href": "https://www.youtube.com/watch?v=fXkj6rYWqss"
+          },
+          {
+            "title": "Forcas uses",
+            "href": "https://www.reddit.com/r/tacticus/comments/1vsbcro/is_forcas_any_good_in_raids_or_anywhere_else"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "darkaCompanion"
+    },
+    {
+      "name": "Gibbascrapz",
+      "slug": "gibbascrapz",
+      "alliance": "Xenos",
+      "faction": "Orks",
+      "status": "assessed",
+      "aliases": [
+        "Gibbascrapz",
+        "Gibbascrapz, da Spezulist",
+        "Gibba"
+      ],
+      "face": "/images/heroes/Gibba.webp",
+      "short": "Gibbascrapz",
+      "horde": 8.0,
+      "scores": {
+        "survival": 7.5,
+        "lre": 8.5,
+        "onslaught": 8.0
+      },
+      "relics": [
+        "Supa-Cybork Body"
+      ],
+      "role": "Heal & repair",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "A",
+      "onslaught": "B",
+      "sText": "Keep the Orks inside his armour aura. Check which teammates can actually use repairs before choosing him as your only support.",
+      "oText": "Keep him next to Snot for the armour buff. Check who has the Supa-Cybork Body before relying on repairs to keep them up.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Source to check",
+        "links": []
+      },
+      "followup": {
+        "link": "https://www.reddit.com/r/WH40KTacticus/comments/1sgfj8i/a3_xenos_onslaught_team/",
+        "date": "Apr 2026",
+        "note": "One player takes Gibbascrapz with the Supa-Cybork Body as an alternative to Farsight."
+      },
+      "unitId": "orksBigMek"
+    },
+    {
+      "name": "Godswyl",
+      "slug": "godswyl",
+      "alliance": "Imperial",
+      "faction": "Black Templars",
+      "status": "assessed",
+      "aliases": [
+        "Godswyl",
+        "Sword Brother Fedreus Godswyl",
+        "Sword Brother Godswyl"
+      ],
+      "face": "/images/heroes/Godswyl.webp",
+      "short": "Godswyl",
+      "horde": 6.5,
+      "scores": {
+        "survival": 6.5,
+        "lre": 6.5,
+        "onslaught": 6.5
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Fills a role",
+      "repeat": "Reliable",
+      "survival": "B",
+      "onslaught": "A",
+      "sText": "Line up two targets in reach of his attacks. He’ll struggle if they’re coming from opposite sides.",
+      "oText": "He can work through pairs of bugs every turn. Put him on the busier flank and keep healing within reach.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Cyrus Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=f3riwIg_GbA"
+          },
+          {
+            "title": "Nandi · Baraqiel Survival — Early Access",
+            "href": "https://www.youtube.com/watch?v=fXkj6rYWqss"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "templSwordBrother"
+    },
+    {
+      "name": "Grimaldus",
+      "slug": "grimaldus",
+      "alliance": "Imperial",
+      "faction": "Black Templars",
+      "status": "pending",
+      "aliases": [
+        "Grimaldus",
+        "Chaplain Merek Grimaldus"
+      ],
+      "face": "/images/hero-round/templGrimaldus.webp",
+      "short": "Grimaldus",
+      "unitId": "templGrimaldus"
+    },
+    {
+      "name": "Gulgortz",
+      "slug": "gulgortz",
+      "alliance": "Xenos",
+      "faction": "Orks",
+      "status": "assessed",
+      "aliases": [
+        "Gulgortz",
+        "Gulgortz Bulldoza",
+        "Boss",
+        "Boss Gulgortz"
+      ],
+      "face": "/images/heroes/Boss.webp",
+      "short": "Gulgortz",
+      "horde": 8.5,
+      "scores": {
+        "survival": 8.0,
+        "lre": 8.5,
+        "onslaught": 8.5
+      },
+      "relics": [
+        "Headwoppa's Killchoppa"
+      ],
+      "role": "Wave clear",
+      "impact": "Turns a wave",
+      "repeat": "Reliable",
+      "survival": "A",
+      "onslaught": "S",
+      "sText": "His follow-up attacks help finish groups. Call the Boyz where they’ll take hits without blocking the way to a pickup.",
+      "oText": "He can drop more than one bug a turn and call in Boyz to cover a gap. Aleph can repair him between waves.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "cpunerd (kharnage) · Thothmek Survival — Guide and Tier List",
+            "href": "https://www.youtube.com/watch?v=TOYqhuh7Obs"
+          },
+          {
+            "title": "Nandi · The Red Gobbo & Christmas Survival 2025!",
+            "href": "https://www.youtube.com/watch?v=-mL7jpMARPY"
+          },
+          {
+            "title": "Nandi · Judh Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=htJ1cd8ok4U"
+          },
+          {
+            "title": "Thothmek Survival first runs",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1we8s71/first_crack_at_survival_i_think_i_did_ok"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Older reports",
+        "links": [
+          {
+            "title": "Xenos and Chaos Onslaught teams (2024)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1gkybdr/what_teams_do_you_guys_use_for_xenoschaos"
+          }
+        ]
+      },
+      "unitId": "orksWarboss"
+    },
+    {
+      "name": "Haarken",
+      "slug": "haarken",
+      "alliance": "Chaos",
+      "faction": "Black Legion",
+      "status": "assessed",
+      "aliases": [
+        "Haarken",
+        "Haarken Worldclaimer"
+      ],
+      "face": "/images/heroes/Haarken.webp",
+      "short": "Haarken",
+      "horde": 5.0,
+      "scores": {
+        "survival": 5.5,
+        "lre": 5.0,
+        "onslaught": 5.0
+      },
+      "relics": [
+        "Helspear"
+      ],
+      "role": "Wave clear",
+      "impact": "Small edge",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "C",
+      "sText": "His damage grows with kills. He needs reachable targets and healing to stay in the fight long enough to benefit.",
+      "oText": "Give him finishing blows to build damage. A stronger hit on one bug still leaves the rest of the wave to his teammates.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Lucius Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=xTpf0Lxo5eI"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "blackHaarken"
+    },
+    {
+      "name": "Hascule",
+      "slug": "hascule",
+      "alliance": "Chaos",
+      "faction": "Emperor's Children",
+      "status": "assessed",
+      "aliases": [
+        "Hascule",
+        "Hascule Thorn of the Silken Blade"
+      ],
+      "face": "/images/heroes/Hascule.webp",
+      "short": "Hascule",
+      "horde": 6.5,
+      "scores": {
+        "survival": 5.5,
+        "lre": 7.0,
+        "onslaught": 6.5
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "A",
+      "sText": "Set up an overkill to start his reaction attacks. If the chain stops, he’s standing in the middle of the wave.",
+      "oText": "Keep a healer near him and set up the first overkill. A gap between targets can stop the chain early.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Abraxas Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=TQQLZWSVOt4"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "emperFlawlessBlade"
+    },
+    {
+      "name": "Hâvyr",
+      "slug": "havyr",
+      "alliance": "Xenos",
+      "faction": "Leagues of Votann",
+      "status": "provisional",
+      "aliases": [
+        "Hâvyr",
+        "Hâvyr Wârspeke",
+        "Havyr"
+      ],
+      "face": "/images/heroes/Havyr.webp",
+      "short": "Hâvyr",
+      "horde": 4.0,
+      "scores": {
+        "survival": 3.5,
+        "lre": 4.0,
+        "onslaught": 4.0
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Small edge",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "C",
+      "sText": "Use Suppression and armour reduction on a tougher enemy. The weaker ones give him less to do for the team.",
+      "oText": "Let him soften up a tough target for a teammate. The small bugs can get past while both heroes focus on it.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "votanBeserk"
+    },
+    {
+      "name": "Helbrecht",
+      "slug": "helbrecht",
+      "alliance": "Imperial",
+      "faction": "Black Templars",
+      "status": "provisional",
+      "aliases": [
+        "Helbrecht",
+        "High Marshal Helbrecht",
+        "Helb"
+      ],
+      "face": "/images/heroes/Helb.webp",
+      "short": "Helbrecht",
+      "horde": 3.0,
+      "scores": {
+        "survival": 3.0,
+        "lre": 3.5,
+        "onslaught": 3.0
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Small edge",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "C",
+      "sText": "Use his active to boost nearby melee attacks for two rounds. Keep allies next to him for extra melee damage against psykers.",
+      "oText": "His buff can help a melee group for two rounds. Much of his advantage depends on finding a psyker.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "templHelbrecht"
+    },
+    {
+      "name": "Hollan",
+      "slug": "hollan",
+      "alliance": "Xenos",
+      "faction": "Genestealer Cults",
+      "status": "assessed",
+      "aliases": [
+        "Hollan",
+        "Hollan Baumgart"
+      ],
+      "face": "/images/heroes/Hollan.webp",
+      "short": "Hollan",
+      "horde": 6.0,
+      "scores": {
+        "survival": 5.5,
+        "lre": 6.0,
+        "onslaught": 6.0
+      },
+      "relics": [],
+      "role": "Heal & repair",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "He fills a rare healing slot for biological Xenos. Put a blocker between him and the next wave before you rely on it.",
+      "oText": "He can patch up biological teammates who can’t use repairs. Keep him behind someone who can take a ranged hit.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Judh Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=htJ1cd8ok4U"
+          },
+          {
+            "title": "cpunerd (kharnage) · Thothmek Survival — Guide and Tier List",
+            "href": "https://www.youtube.com/watch?v=TOYqhuh7Obs"
+          },
+          {
+            "title": "Thothmek Survival first runs",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1we8s71/first_crack_at_survival_i_think_i_did_ok"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "genesBiophagus"
+    },
+    {
+      "name": "Imospekh",
+      "slug": "imospekh",
+      "alliance": "Xenos",
+      "faction": "Necrons",
+      "status": "assessed",
+      "aliases": [
+        "Imospekh",
+        "Hexmark Destroyer Imospekh",
+        "Imo"
+      ],
+      "face": "/images/heroes/Imo.webp",
+      "short": "Imospekh",
+      "horde": 8.5,
+      "scores": {
+        "survival": 8.0,
+        "lre": 8.0,
+        "onslaught": 9.0
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "A",
+      "onslaught": "A",
+      "sText": "Give him damage and an open firing lane. He needs the first kill to keep shooting, and Infiltrate can spoil the whole turn.",
+      "oText": "He keeps firing while his Overwatch kills, with one fewer hit each time. Check the firing lane and watch for Infiltrate.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · The Red Gobbo & Christmas Survival 2025!",
+            "href": "https://www.youtube.com/watch?v=-mL7jpMARPY"
+          },
+          {
+            "title": "Nandi · Judh Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=htJ1cd8ok4U"
+          },
+          {
+            "title": "cpunerd (kharnage) · Thothmek Survival — Guide and Tier List",
+            "href": "https://www.youtube.com/watch?v=TOYqhuh7Obs"
+          },
+          {
+            "title": "Use Imospekh in this Survival",
+            "href": "https://www.reddit.com/r/tacticus/comments/1wh6nub/use_imospekh_in_this_survival"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Older reports",
+        "links": [
+          {
+            "title": "Xenos and Chaos Onslaught teams (2024)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1gkybdr/what_teams_do_you_guys_use_for_xenoschaos"
+          }
+        ]
+      },
+      "unitId": "necroDestroyer"
+    },
+    {
+      "name": "Incisus",
+      "slug": "incisus",
+      "alliance": "Imperial",
+      "faction": "Ultramarines",
+      "status": "assessed",
+      "aliases": [
+        "Incisus",
+        "Apothecary Incisus"
+      ],
+      "face": "/images/heroes/Incisus.webp",
+      "short": "Incisus",
+      "horde": 8.5,
+      "scores": {
+        "survival": 8.0,
+        "lre": 8.5,
+        "onslaught": 8.5
+      },
+      "relics": [],
+      "role": "Heal & repair",
+      "impact": "Fills a role",
+      "repeat": "Reliable",
+      "survival": "A",
+      "onslaught": "A",
+      "sText": "He can take a hit himself. You give up his attack to heal, and an overkill can cost you the revive.",
+      "oText": "He can keep a front line going if you don’t have Isabella. Give him a neighbour who can keep killing while he heals.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Survival Event: Tips for Success",
+            "href": "https://www.youtube.com/watch?v=pQ6ExzNFYTg"
+          },
+          {
+            "title": "Nandi · Cyrus Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=f3riwIg_GbA"
+          },
+          {
+            "title": "cpunerd (kharnage) · Terminus Survival Guide",
+            "href": "https://www.youtube.com/watch?v=rCGR4IvRtUM"
+          },
+          {
+            "title": "Vynn Survival tips",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1qzgyyg/some_personal_survival_tips"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "ultraApothecary"
+    },
+    {
+      "name": "Isaak",
+      "slug": "isaak",
+      "alliance": "Xenos",
+      "faction": "Genestealer Cults",
+      "status": "assessed",
+      "aliases": [
+        "Isaak",
+        "Isaak Starn"
+      ],
+      "face": "/images/heroes/Isaak.webp",
+      "short": "Isaak",
+      "horde": 6.5,
+      "scores": {
+        "survival": 6.5,
+        "lre": 6.5,
+        "onslaught": 6.5
+      },
+      "relics": [],
+      "role": "Summons",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "Isaak and Xybia can get a lot out of decoys. Make sure he has room to summon and cover when the decoys disappear.",
+      "oText": "Pair him with Xybia and leave space for Ambush. If the bugs get through the decoys early, he’s exposed.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Judh Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=htJ1cd8ok4U"
+          },
+          {
+            "title": "cpunerd (kharnage) · Thothmek Survival — Guide and Tier List",
+            "href": "https://www.youtube.com/watch?v=TOYqhuh7Obs"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "genesPrimus"
+    },
+    {
+      "name": "Isabella",
+      "slug": "isabella",
+      "alliance": "Imperial",
+      "faction": "Adepta Sororitas",
+      "status": "assessed",
+      "aliases": [
+        "Isabella",
+        "Isabella Mariken",
+        "Isa"
+      ],
+      "face": "/images/heroes/Isa.webp",
+      "short": "Isabella",
+      "horde": 10.0,
+      "scores": {
+        "survival": 9.5,
+        "lre": 10.0,
+        "onslaught": 10.0
+      },
+      "relics": [],
+      "role": "Heal & repair",
+      "impact": "Turns a wave",
+      "repeat": "Reliable",
+      "survival": "S",
+      "onslaught": "S",
+      "sText": "Put her next to non-Mechanical allies. Her passive heals them after each attack they survive. Keep her out of reach.",
+      "oText": "Keep her next to Kariyan and Lucien. Her passive heals them once per attack they survive, even if the attack hits several times.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Trajan Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=VkY5QFrldbM"
+          },
+          {
+            "title": "cpunerd (kharnage) · Terminus Survival Guide",
+            "href": "https://www.youtube.com/watch?v=rCGR4IvRtUM"
+          },
+          {
+            "title": "Survival relevant units",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1kid8nd/what_are_the_most_relevant_units_for_survival"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "adeptHospitaller"
+    },
+    {
+      "name": "Jaeger",
+      "slug": "jaeger",
+      "alliance": "Imperial",
+      "faction": "Black Templars",
+      "status": "assessed",
+      "aliases": [
+        "Jaeger",
+        "Brother Kenric Jaeger",
+        "Brother Jaeger"
+      ],
+      "face": "/images/heroes/Jaeger.webp",
+      "short": "Jaeger",
+      "horde": 8.5,
+      "scores": {
+        "survival": 8.0,
+        "lre": 8.5,
+        "onslaught": 8.5
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "A",
+      "onslaught": "A",
+      "sText": "Let the melee enemies come to him. A lethal counter saves him a hit, but ranged enemies can pick him off.",
+      "oText": "Put Isabella behind him and make the melee bugs come through his hex. He needs enough damage to kill them first.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Survival Event: Tips for Success",
+            "href": "https://www.youtube.com/watch?v=pQ6ExzNFYTg"
+          },
+          {
+            "title": "Nandi · Cyrus Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=f3riwIg_GbA"
+          },
+          {
+            "title": "Nandi · Baraqiel Survival — Early Access",
+            "href": "https://www.youtube.com/watch?v=fXkj6rYWqss"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "templChampion"
+    },
+    {
+      "name": "Jain Zar",
+      "slug": "jain-zar",
+      "alliance": "Xenos",
+      "faction": "Aeldari",
+      "status": "assessed",
+      "aliases": [
+        "Jain Zar",
+        "Jain"
+      ],
+      "face": "/images/heroes/Jain.webp",
+      "short": "Jain Zar",
+      "horde": 5.0,
+      "scores": {
+        "survival": 4.5,
+        "lre": 5.0,
+        "onslaught": 5.0
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Small edge",
+      "repeat": "Reliable",
+      "survival": "C",
+      "onslaught": "B",
+      "sText": "Her melee protection buys time in a crowd. Once she’s spent the active she needs help clearing what’s left.",
+      "oText": "She can slow the damage coming from a packed melee group. Ranged enemies give her less to work with.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Thothmek Survival first runs",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1we8s71/first_crack_at_survival_i_think_i_did_ok"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "eldarJainZar"
+    },
+    {
+      "name": "Judh",
+      "slug": "judh",
+      "alliance": "Xenos",
+      "faction": "Genestealer Cults",
+      "status": "assessed",
+      "aliases": [
+        "Judh",
+        "Judh Lhaska"
+      ],
+      "face": "/images/heroes/Judh.webp",
+      "short": "Judh",
+      "horde": 4.5,
+      "scores": {
+        "survival": 4.0,
+        "lre": 4.5,
+        "onslaught": 4.5
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "B",
+      "sText": "She can fire back after the first attack against her each enemy turn. A whole group following up can still bring her down.",
+      "oText": "Leave a free hex beside Judh so she can move and drop a decoy after taking a hit. Several attacks in a row can still overwhelm her.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Judh Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=htJ1cd8ok4U"
+          },
+          {
+            "title": "Survival squad and required Judh",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1k4ufm6"
+          },
+          {
+            "title": "Judh Survival tips",
+            "href": "https://www.reddit.com/r/tacticus/comments/1k6f9d4"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "genesKelermorph"
+    },
+    {
+      "name": "Kariyan",
+      "slug": "kariyan",
+      "alliance": "Imperial",
+      "faction": "Adeptus Custodes",
+      "status": "assessed",
+      "aliases": [
+        "Kariyan",
+        "Kariyan Helsates",
+        "Kari"
+      ],
+      "face": "/images/heroes/Kari.webp",
+      "short": "Kariyan",
+      "horde": 9.0,
+      "scores": {
+        "survival": 9.0,
+        "lre": 9.0,
+        "onslaught": 9.0
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Turns a wave",
+      "repeat": "Reliable",
+      "survival": "S",
+      "onslaught": "S",
+      "sText": "Get him attacking early to build up his active. An adjacent Big Target takes the extra attack instead of the group.",
+      "oText": "Stand him where the lanes meet. His first attack each turn triggers a second one that hits every adjacent enemy unless a Big Target draws it.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Vynn Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=VsfqhAp7xJM"
+          },
+          {
+            "title": "cpunerd (kharnage) · Terminus Survival Guide",
+            "href": "https://www.youtube.com/watch?v=rCGR4IvRtUM"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "custoBladeChampion"
+    },
+    {
+      "name": "Khârn",
+      "slug": "kharn",
+      "alliance": "Chaos",
+      "faction": "World Eaters",
+      "status": "assessed",
+      "aliases": [
+        "Khârn",
+        "Khârn the Betrayer",
+        "Kharn"
+      ],
+      "face": "/images/heroes/Kharn.webp",
+      "short": "Khârn",
+      "horde": 8.0,
+      "scores": {
+        "survival": 7.5,
+        "lre": 8.0,
+        "onslaught": 8.0
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "A",
+      "onslaught": "A",
+      "sText": "His extra attacks thin groups fast. Leave him space so his next move doesn’t put a teammate in the firing line.",
+      "oText": "Give him a flank to himself. He can chew through groups, but his automatic attacks can also cost you an ally.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Abraxas Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=TQQLZWSVOt4"
+          },
+          {
+            "title": "Nandi · Lucius Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=xTpf0Lxo5eI"
+          },
+          {
+            "title": "Nandi · Rotbone Survival — Tips including the Impossible wave",
+            "href": "https://www.youtube.com/watch?v=XoDVKCZXNmg"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "worldKharn"
+    },
+    {
+      "name": "Kîmm",
+      "slug": "kimm",
+      "alliance": "Xenos",
+      "faction": "Leagues of Votann",
+      "status": "provisional",
+      "aliases": [
+        "Kîmm",
+        "Kîmm Skârstreng",
+        "Kimm",
+        "Kymm"
+      ],
+      "face": "/images/heroes/Kymm.webp",
+      "short": "Kîmm",
+      "horde": 4.5,
+      "scores": {
+        "survival": 4.0,
+        "lre": 4.5,
+        "onslaught": 4.5
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "B",
+      "sText": "Her defence improves as attacks come in. She needs enough Health to get through the first few hits while it builds.",
+      "oText": "Let her absorb attacks while another hero clears. If the first hits land too hard she may never get the defence going.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "votanChampion"
+    },
+    {
+      "name": "Kut",
+      "slug": "kut",
+      "alliance": "Imperial",
+      "faction": "Astra Militarum",
+      "status": "assessed",
+      "aliases": [
+        "Kut",
+        "Kut Skoden"
+      ],
+      "face": "/images/heroes/Kut.webp",
+      "short": "Kut",
+      "horde": 4.0,
+      "scores": {
+        "survival": 3.5,
+        "lre": 4.5,
+        "onslaught": 4.0
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Small edge",
+      "repeat": "Reliable",
+      "survival": "C",
+      "onslaught": "B",
+      "sText": "He can take hits and blast a group once. Move your own heroes clear first.",
+      "oText": "He can plug one gap in melee. The group behind the first bug can keep growing once he’s spent his blast.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "astraBullgryn"
+    },
+    {
+      "name": "Laviscus",
+      "slug": "laviscus",
+      "alliance": "Chaos",
+      "faction": "Emperor's Children",
+      "status": "assessed",
+      "aliases": [
+        "Laviscus",
+        "Laviscus Sentrillion, the Perfect",
+        "Lav"
+      ],
+      "face": "/images/heroes/Lav.webp",
+      "short": "Laviscus",
+      "horde": 3.5,
+      "scores": {
+        "survival": 3.5,
+        "lre": 4.0,
+        "onslaught": 3.5
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Small edge",
+      "repeat": "Occasional",
+      "survival": "C",
+      "onslaught": "C",
+      "sText": "He can prepare a heavy hit for an elite. The time spent setting up buys little against several weak enemies.",
+      "oText": "He can focus down an elite, but you’re giving up a slot that could help clear several bugs each turn.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "emperExultant"
+    },
+    {
+      "name": "Lhykhis",
+      "slug": "lhykhis",
+      "alliance": "Xenos",
+      "faction": "Aeldari",
+      "status": "provisional",
+      "aliases": [
+        "Lhykhis"
+      ],
+      "face": "/images/heroes/Lhykhis.webp",
+      "short": "Lhykhis",
+      "horde": 4.0,
+      "scores": {
+        "survival": 3.5,
+        "lre": 4.0,
+        "onslaught": 4.0
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "B",
+      "sText": "Look for a normal melee kill to get the active back. Check where she’ll end up if the reset fails.",
+      "oText": "She can go after a dangerous backliner. Without a normal melee kill to reset her active, she can get stranded.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "eldarLhykhis"
+    },
+    {
+      "name": "Lucien",
+      "slug": "lucien",
+      "alliance": "Imperial",
+      "faction": "Blood Angels",
+      "status": "assessed",
+      "aliases": [
+        "Lucien"
+      ],
+      "face": "/images/heroes/Lucien.webp",
+      "short": "Lucien",
+      "horde": 8.0,
+      "scores": {
+        "survival": 8.0,
+        "lre": 8.0,
+        "onslaught": 8.5
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Turns a wave",
+      "repeat": "Reliable",
+      "survival": "A",
+      "onslaught": "S",
+      "sText": "His extra attack helps clear a crowd. His active sets him to 50% Health and costs you control for the rest of the fight.",
+      "oText": "Pair him with Kariyan for more kills each turn. Keep a healer nearby so you can choose his targets for longer.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Survival Event: Tips for Success",
+            "href": "https://www.youtube.com/watch?v=pQ6ExzNFYTg"
+          },
+          {
+            "title": "Nandi · Cyrus Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=f3riwIg_GbA"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "bloodDeathCompany"
+    },
+    {
+      "name": "Lucius",
+      "slug": "lucius",
+      "alliance": "Chaos",
+      "faction": "Emperor's Children",
+      "status": "assessed",
+      "aliases": [
+        "Lucius",
+        "Lucius the Eternal"
+      ],
+      "face": "/images/heroes/Lucius.webp",
+      "short": "Lucius",
+      "horde": 8.0,
+      "scores": {
+        "survival": 7.5,
+        "lre": 8.5,
+        "onslaught": 8.5
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Fills a role",
+      "repeat": "Reliable",
+      "survival": "A",
+      "onslaught": "A",
+      "sText": "Keep track of who killed him. You need a teammate who can reach that enemy to get him back.",
+      "oText": "He can step into a gap after you lose an attacker. Keep another hitter nearby in case you need to kill his killer.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Abraxas Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=TQQLZWSVOt4"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "emperLucius"
+    },
+    {
+      "name": "Lysander",
+      "slug": "lysander",
+      "alliance": "Imperial",
+      "faction": "Adeptus Astartes",
+      "status": "provisional",
+      "aliases": [
+        "Lysander",
+        "Darnath Lysander"
+      ],
+      "face": "/images/heroes/Lysander.webp",
+      "short": "Lysander",
+      "horde": 5.0,
+      "scores": {
+        "survival": 4.5,
+        "lre": 5.0,
+        "onslaught": 5.0
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "B",
+      "sText": "His active can heal and reposition nearby Terminators. Ending a turn without attacking gives extra armour but leaves more enemies alive.",
+      "oText": "He can pull a Terminator team through a bad turn. You still need someone else to clear the bugs piling up around them.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "astarLysander"
+    },
+    {
+      "name": "Macer",
+      "slug": "macer",
+      "alliance": "Chaos",
+      "faction": "World Eaters",
+      "status": "provisional",
+      "aliases": [
+        "Macer",
+        "Macer Bloodgrin"
+      ],
+      "face": "/images/heroes/Macer.webp",
+      "short": "Macer",
+      "horde": 3.5,
+      "scores": {
+        "survival": 3.0,
+        "lre": 3.5,
+        "onslaught": 3.5
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Small edge",
+      "repeat": "Occasional",
+      "survival": "C",
+      "onslaught": "C",
+      "sText": "Get him a kill to unlock stuns. The active costs a quarter of his current Health, so have a healer ready.",
+      "oText": "He needs a kill before his attacks start stunning enemies. His active costs Health, so check what can hit him back.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "worldJakhal"
+    },
+    {
+      "name": "Makhotep",
+      "slug": "makhotep",
+      "alliance": "Xenos",
+      "faction": "Necrons",
+      "status": "assessed",
+      "aliases": [
+        "Makhotep",
+        "Royal Warden Makhotep",
+        "Makho"
+      ],
+      "face": "/images/heroes/Makho.webp",
+      "short": "Makhotep",
+      "horde": 6.0,
+      "scores": {
+        "survival": 5.0,
+        "lre": 6.0,
+        "onslaught": 6.5
+      },
+      "relics": [],
+      "role": "Heal & repair",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "Cluster Mechanical allies beside him for repairs. A refresh is especially useful if there are still summons to reactivate.",
+      "oText": "Stand him between Mechanical allies for free repairs. Save the active until you have enough summons in place to make the extra actions count.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Older reports",
+        "links": [
+          {
+            "title": "Xenos and Chaos Onslaught teams (2024)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1gkybdr/what_teams_do_you_guys_use_for_xenoschaos"
+          }
+        ]
+      },
+      "unitId": "necroWarden"
+    },
+    {
+      "name": "Maladus",
+      "slug": "maladus",
+      "alliance": "Chaos",
+      "faction": "Death Guard",
+      "status": "assessed",
+      "aliases": [
+        "Maladus",
+        "Maladus Phlegmore"
+      ],
+      "face": "/images/heroes/Maladus.webp",
+      "short": "Maladus",
+      "horde": 8.5,
+      "scores": {
+        "survival": 8.0,
+        "lre": 8.5,
+        "onslaught": 9.0
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Turns a wave",
+      "repeat": "Reliable",
+      "survival": "A",
+      "onslaught": "S",
+      "sText": "His excess damage spills onto nearby targets. Start close to the busiest spawn so he spends his turns hitting things.",
+      "oText": "Keep him beside Rotbone where the bugs crowd together. The damage left over after a kill can take out the next one.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Abraxas Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=TQQLZWSVOt4"
+          },
+          {
+            "title": "Nandi · Lucius Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=xTpf0Lxo5eI"
+          },
+          {
+            "title": "Nandi · Rotbone Survival — Tips including the Impossible wave",
+            "href": "https://www.youtube.com/watch?v=XoDVKCZXNmg"
+          },
+          {
+            "title": "Survival relevant units",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1kid8nd/what_are_the_most_relevant_units_for_survival"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Xenos and Chaos Onslaught teams (2024)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1gkybdr/what_teams_do_you_guys_use_for_xenoschaos"
+          },
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "deathBlightlord"
+    },
+    {
+      "name": "Mataneo",
+      "slug": "mataneo",
+      "alliance": "Imperial",
+      "faction": "Blood Angels",
+      "status": "assessed",
+      "aliases": [
+        "Mataneo"
+      ],
+      "face": "/images/heroes/Mataneo.webp",
+      "short": "Mataneo",
+      "horde": 8.0,
+      "scores": {
+        "survival": 8.0,
+        "lre": 8.0,
+        "onslaught": 8.0
+      },
+      "relics": [],
+      "role": "Summons",
+      "impact": "Fills a role",
+      "repeat": "Reliable",
+      "survival": "A",
+      "onslaught": "A",
+      "sText": "Leave him space to charge. His summons take hits, then clear out so the next pickup stays within reach.",
+      "oText": "Send him across to a new spawn when the wave splits. A charge puts extra bodies in the way without tying up the lane for long.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Survival Event: Tips for Success",
+            "href": "https://www.youtube.com/watch?v=pQ6ExzNFYTg"
+          },
+          {
+            "title": "Nandi · Cyrus Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=f3riwIg_GbA"
+          },
+          {
+            "title": "Nandi · Baraqiel Survival — Early Access",
+            "href": "https://www.youtube.com/watch?v=fXkj6rYWqss"
+          },
+          {
+            "title": "Survival relevant units",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1kid8nd/what_are_the_most_relevant_units_for_survival"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "bloodIntercessor"
+    },
+    {
+      "name": "Maugan Ra",
+      "slug": "maugan-ra",
+      "alliance": "Xenos",
+      "faction": "Aeldari",
+      "status": "assessed",
+      "aliases": [
+        "Maugan Ra",
+        "Maugan"
+      ],
+      "face": "/images/heroes/Maugan.webp",
+      "short": "Maugan Ra",
+      "horde": 5.0,
+      "scores": {
+        "survival": 4.5,
+        "lre": 5.0,
+        "onslaught": 5.5
+      },
+      "relics": [
+        "Maugetar"
+      ],
+      "role": "Wave clear",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "B",
+      "sText": "Give him a protected firing lane. If he goes down early you lose both the ranged damage and the Overwatch.",
+      "oText": "He can cover a lane with ranged buffs and a screen in front. Give him somewhere safe to stand once enemies close in.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Thothmek Survival first runs",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1we8s71/first_crack_at_survival_i_think_i_did_ok"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "eldarMauganRa"
+    },
+    {
+      "name": "Mephiston",
+      "slug": "mephiston",
+      "alliance": "Imperial",
+      "faction": "Blood Angels",
+      "status": "assessed",
+      "aliases": [
+        "Mephiston",
+        "Meph"
+      ],
+      "face": "/images/heroes/Meph.webp",
+      "short": "Mephiston",
+      "horde": 8.0,
+      "scores": {
+        "survival": 8.0,
+        "lre": 8.0,
+        "onslaught": 8.0
+      },
+      "relics": [
+        "Vitarus"
+      ],
+      "role": "Wave clear",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "A",
+      "onslaught": "A",
+      "sText": "His psychic splash can clear a cluster. Check where he’ll end up before moving him out of healing range.",
+      "oText": "He can move between groups and hit more than one enemy. Leave him a safe route back to your healer.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Cyrus Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=f3riwIg_GbA"
+          },
+          {
+            "title": "Nandi · Baraqiel Survival — Early Access",
+            "href": "https://www.youtube.com/watch?v=fXkj6rYWqss"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "bloodMephiston"
+    },
+    {
+      "name": "Morvenn Vahl",
+      "slug": "morvenn-vahl",
+      "alliance": "Imperial",
+      "faction": "Adepta Sororitas",
+      "status": "assessed",
+      "aliases": [
+        "Morvenn Vahl",
+        "Morvenn"
+      ],
+      "face": "/images/heroes/Morvenn.webp",
+      "short": "Morvenn Vahl",
+      "horde": 6.5,
+      "scores": {
+        "survival": 6.5,
+        "lre": 6.5,
+        "onslaught": 7.0
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "A",
+      "sText": "Her melee splash keeps working between missile volleys. A refresh gives her another shot at a packed wave.",
+      "oText": "Keep her close enough to hit several bugs in melee. Actus can repair her and give her another attack.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Vynn Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=VsfqhAp7xJM"
+          },
+          {
+            "title": "Nandi · Trajan Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=VkY5QFrldbM"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "adeptMorvenn"
+    },
+    {
+      "name": "Neurothrope",
+      "slug": "neurothrope",
+      "alliance": "Xenos",
+      "faction": "Tyranids",
+      "status": "provisional",
+      "aliases": [
+        "Neurothrope",
+        "Neuro"
+      ],
+      "face": "/images/heroes/Neuro.webp",
+      "short": "Neurothrope",
+      "horde": 2.5,
+      "scores": {
+        "survival": 2.0,
+        "lre": 2.5,
+        "onslaught": 2.5
+      },
+      "relics": [
+        "Norn Crown"
+      ],
+      "role": "Wave clear",
+      "impact": "Small edge",
+      "repeat": "Occasional",
+      "survival": "C",
+      "onslaught": "C",
+      "sText": "Its damage builds on one target. Most of the enemies you want to clear quickly won’t live long enough for that to matter.",
+      "oText": "Pick it for a target that will survive several attacks. Small bugs fall before the stacks have much time to pay off.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "tyranNeurothrope"
+    },
+    {
+      "name": "Nicodemus",
+      "slug": "nicodemus",
+      "alliance": "Imperial",
+      "faction": "Blood Angels",
+      "status": "assessed",
+      "aliases": [
+        "Nicodemus",
+        "Nico"
+      ],
+      "face": "/images/heroes/Nico.webp",
+      "short": "Nicodemus",
+      "horde": 9.0,
+      "scores": {
+        "survival": 9.0,
+        "lre": 9.0,
+        "onslaught": 9.0
+      },
+      "relics": [
+        "Chalice of Baal"
+      ],
+      "role": "Heal & repair",
+      "impact": "Turns a wave",
+      "repeat": "Reliable",
+      "survival": "S",
+      "onslaught": "S",
+      "sText": "He heals adjacent non-Mechanical allies after moving. Check their Health before you use his active, which sets them to 50%.",
+      "oText": "Keep him beside Lucien or Kariyan so they can move up to meet the next wave and still get healing.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Cyrus Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=f3riwIg_GbA"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "bloodSanguinary"
+    },
+    {
+      "name": "Njal",
+      "slug": "njal",
+      "alliance": "Imperial",
+      "faction": "Space Wolves",
+      "status": "assessed",
+      "aliases": [
+        "Njal",
+        "Njal Stormcaller"
+      ],
+      "face": "/images/heroes/Njal.webp",
+      "short": "Njal",
+      "horde": 1.5,
+      "scores": {
+        "survival": 1.5,
+        "lre": 2.0,
+        "onslaught": 1.5
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Small edge",
+      "repeat": "Occasional",
+      "survival": "C",
+      "onslaught": "C",
+      "sText": "His damage wants ice on the map. Setting it up takes time while enemies keep coming.",
+      "oText": "The ice setup takes space and help from the rest of the team. That’s a lot to commit for so few kills.",
+      "sBasis": {
+        "label": "Source to check",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "spaceStormcaller"
+    },
+    {
+      "name": "Nubari",
+      "slug": "nubari",
+      "alliance": "Imperial",
+      "faction": "Adeptus Astartes",
+      "status": "provisional",
+      "aliases": [
+        "Nubari",
+        "Nubari Shal'Dar"
+      ],
+      "face": "/images/hero-round/astarEradicator.webp",
+      "short": "Nubari",
+      "horde": 4.5,
+      "scores": {
+        "survival": 4.0,
+        "lre": 4.5,
+        "onslaught": 4.5
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Small edge",
+      "repeat": "Reliable",
+      "survival": "C",
+      "onslaught": "B",
+      "sText": "Gravis armour lets him face a tougher target. Most of his damage goes into that one enemy.",
+      "oText": "He can take a hit while working on a big target. Bring other attackers to handle the smaller bugs.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "astarEradicator"
+    },
+    {
+      "name": "Obael",
+      "slug": "obael",
+      "alliance": "Imperial",
+      "faction": "Adeptus Astartes",
+      "status": "pending",
+      "aliases": [
+        "Obael"
+      ],
+      "face": "/images/hero-round/astarTerminator.webp",
+      "short": "Obael",
+      "unitId": "astarTerminator"
+    },
+    {
+      "name": "Parasite of Mortrex",
+      "slug": "parasite-of-mortrex",
+      "alliance": "Xenos",
+      "faction": "Tyranids",
+      "status": "assessed",
+      "aliases": [
+        "Parasite of Mortrex",
+        "Parasite"
+      ],
+      "face": "/images/heroes/Parasite.webp",
+      "short": "Parasite of Mortrex",
+      "horde": 7.0,
+      "scores": {
+        "survival": 6.5,
+        "lre": 7.0,
+        "onslaught": 7.5
+      },
+      "relics": [],
+      "role": "Summons",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "A",
+      "sText": "Give it a non-Mechanical target it can kill for another Ripper. Leave space between your swarms against blast damage.",
+      "oText": "Give it a non-Mechanical target to finish. A fresh Ripper can block the next bug before it reaches your back line.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · The Red Gobbo & Christmas Survival 2025!",
+            "href": "https://www.youtube.com/watch?v=-mL7jpMARPY"
+          },
+          {
+            "title": "Nandi · Judh Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=htJ1cd8ok4U"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "tyranParasite"
+    },
+    {
+      "name": "Pestillian",
+      "slug": "pestillian",
+      "alliance": "Chaos",
+      "faction": "Death Guard",
+      "status": "assessed",
+      "aliases": [
+        "Pestillian",
+        "Pestillian Witherpus",
+        "Pesti"
+      ],
+      "face": "/images/heroes/Pesti.webp",
+      "short": "Pestillian",
+      "horde": 4.5,
+      "scores": {
+        "survival": 3.5,
+        "lre": 5.0,
+        "onslaught": 4.5
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Small edge",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "C",
+      "sText": "Put his blast support next to allies who can make use of the extra hits. He can’t move the whole setup quickly.",
+      "oText": "He can help nearby attackers against swarms. If your team has to move between spawns, he struggles to keep up.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Rotbone Survival — Tips including the Impossible wave",
+            "href": "https://www.youtube.com/watch?v=XoDVKCZXNmg"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "deathPutrifier"
+    },
+    {
+      "name": "Ragnar",
+      "slug": "ragnar",
+      "alliance": "Imperial",
+      "faction": "Space Wolves",
+      "status": "assessed",
+      "aliases": [
+        "Ragnar",
+        "Ragnar Blackmane",
+        "Rag"
+      ],
+      "face": "/images/heroes/Rag.webp",
+      "short": "Ragnar",
+      "horde": 5.0,
+      "scores": {
+        "survival": 5.0,
+        "lre": 5.0,
+        "onslaught": 5.5
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Fills a role",
+      "repeat": "Occasional",
+      "survival": "B",
+      "onslaught": "C",
+      "sText": "Use his howl when a melee group needs help finishing a wave. A refresh is worth more if they can all connect.",
+      "oText": "Save the buff for a wave your melee team would otherwise leave half alive. After that he mostly works on one target at a time.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "spaceBlackmane"
+    },
+    {
+      "name": "Ramus",
+      "slug": "ramus",
+      "alliance": "Imperial",
+      "faction": "Dark Angels",
+      "status": "provisional",
+      "aliases": [
+        "Ramus"
+      ],
+      "face": "/images/heroes/Ramus.webp",
+      "short": "Ramus",
+      "horde": 5.0,
+      "scores": {
+        "survival": 4.5,
+        "lre": 5.0,
+        "onslaught": 5.0
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "B",
+      "sText": "Put another Dark Angel beside him to keep the extra shots coming. That gets tricky when you split up for pickups.",
+      "oText": "Keep his Dark Angels partner close. If you split them across two spawns, you’re waiting on the cooldown again.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "darkaSternguard"
+    },
+    {
+      "name": "Reszan",
+      "slug": "reszan",
+      "alliance": "Imperial",
+      "faction": "Adeptus Astartes",
+      "status": "pending",
+      "aliases": [
+        "Reszan",
+        "Reszan Moradus"
+      ],
+      "face": "/images/hero-round/astarLibrarian.webp",
+      "short": "Reszan",
+      "unitId": "astarLibrarian"
+    },
+    {
+      "name": "Re'vas",
+      "slug": "revas",
+      "alliance": "Xenos",
+      "faction": "T'au Empire",
+      "status": "assessed",
+      "aliases": [
+        "Re'vas",
+        "Shas'vre Vior'la Re'vas",
+        "Revas"
+      ],
+      "face": "/images/heroes/Revas.webp",
+      "short": "Re'vas",
+      "horde": 9.0,
+      "scores": {
+        "survival": 8.0,
+        "lre": 9.5,
+        "onslaught": 9.0
+      },
+      "relics": [
+        "DW-02 Advanced Burst Cannon"
+      ],
+      "role": "Wave clear",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "A",
+      "onslaught": "A",
+      "sText": "Point her Overwatch at a busy approach. Infiltrators can slip past, and another big clear needs a refresh or her relic.",
+      "oText": "Use her Overwatch on the busiest wave and keep Aleph close for repairs. Check for Infiltrate before committing the active.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · The Red Gobbo & Christmas Survival 2025!",
+            "href": "https://www.youtube.com/watch?v=-mL7jpMARPY"
+          },
+          {
+            "title": "cpunerd (kharnage) · Thothmek Survival — Guide and Tier List",
+            "href": "https://www.youtube.com/watch?v=TOYqhuh7Obs"
+          },
+          {
+            "title": "Use Imospekh in this Survival",
+            "href": "https://www.reddit.com/r/tacticus/comments/1wh6nub/use_imospekh_in_this_survival"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Older reports",
+        "links": [
+          {
+            "title": "Xenos and Chaos Onslaught teams (2024)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1gkybdr/what_teams_do_you_guys_use_for_xenoschaos"
+          }
+        ]
+      },
+      "unitId": "tauCrisis"
+    },
+    {
+      "name": "Roswitha",
+      "slug": "roswitha",
+      "alliance": "Imperial",
+      "faction": "Adepta Sororitas",
+      "status": "provisional",
+      "aliases": [
+        "Roswitha",
+        "Roswitha Esther",
+        "Rosie"
+      ],
+      "face": "/images/heroes/Rosie.webp",
+      "short": "Roswitha",
+      "horde": 2.5,
+      "scores": {
+        "survival": 2.0,
+        "lre": 3.0,
+        "onslaught": 2.5
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Small edge",
+      "repeat": "Occasional",
+      "survival": "C",
+      "onslaught": "C",
+      "sText": "She can hit a psyker hard. Once she’s used her flame attack, most of the next wave has to wait.",
+      "oText": "She can pick off a psyker. A stream of small targets gives her very little reason to take a starting slot.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "adeptCanoness"
+    },
+    {
+      "name": "Nauseous Rotbone",
+      "slug": "nauseous",
+      "alliance": "Chaos",
+      "faction": "Death Guard",
+      "status": "assessed",
+      "aliases": [
+        "Nauseous",
+        "Nauseous Rotbone",
+        "Rotbone"
+      ],
+      "face": "/images/heroes/Rotbone.webp",
+      "short": "Rotbone",
+      "horde": 9.5,
+      "scores": {
+        "survival": 9.0,
+        "lre": 10.0,
+        "onslaught": 10.0
+      },
+      "relics": [],
+      "role": "Heal & repair",
+      "impact": "Turns a wave",
+      "repeat": "Reliable",
+      "survival": "S",
+      "onslaught": "S",
+      "sText": "Keep him within reach of the heroes taking the hits. On maps full of healing pickups you may want the slot for another attacker.",
+      "oText": "Put him next to Maladus. Healing and a chance to revive a fallen neighbour let the front line keep taking hits while Maladus clears.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Abraxas Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=TQQLZWSVOt4"
+          },
+          {
+            "title": "Nandi · Lucius Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=xTpf0Lxo5eI"
+          },
+          {
+            "title": "Survival relevant units",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1kid8nd/what_are_the_most_relevant_units_for_survival"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Xenos and Chaos Onslaught teams (2024)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1gkybdr/what_teams_do_you_guys_use_for_xenoschaos"
+          },
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "deathRotbone"
+    },
+    {
+      "name": "Sarquael",
+      "slug": "sarquael",
+      "alliance": "Imperial",
+      "faction": "Dark Angels",
+      "status": "assessed",
+      "aliases": [
+        "Sarquael",
+        "Sarq"
+      ],
+      "face": "/images/heroes/Sarq.webp",
+      "short": "Sarquael",
+      "horde": 5.5,
+      "scores": {
+        "survival": 5.0,
+        "lre": 5.5,
+        "onslaught": 6.0
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "Line up his plasma splash from safety. He gets more out of a packed approach than scattered targets.",
+      "oText": "Keep him behind Jaeger and Isabella for ranged cover. He can shoot into the group Jaeger holds up.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Survival Event: Tips for Success",
+            "href": "https://www.youtube.com/watch?v=pQ6ExzNFYTg"
+          },
+          {
+            "title": "Nandi · Baraqiel Survival — Early Access",
+            "href": "https://www.youtube.com/watch?v=fXkj6rYWqss"
+          },
+          {
+            "title": "Survival relevant units",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1kid8nd/what_are_the_most_relevant_units_for_survival"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "darkaHellblaster"
+    },
+    {
+      "name": "Sekhetar Robot",
+      "slug": "sekhetar-robot",
+      "alliance": "Chaos",
+      "faction": "Thousand Sons",
+      "status": "provisional",
+      "aliases": [
+        "Sekhetar Robot",
+        "Sek"
+      ],
+      "face": "/images/heroes/Sek.webp",
+      "short": "Sekhetar Robot",
+      "horde": 5.5,
+      "scores": {
+        "survival": 5.0,
+        "lre": 5.5,
+        "onslaught": 5.5
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "Try it near a psyker for protection and extra shots. Check how you’ll repair it once enemies get through.",
+      "oText": "A psyker partner helps it cover a lane. Finding enough repairs for a Mechanical unit in a Chaos team is harder.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "thousSekhetar"
+    },
+    {
+      "name": "Shadowsun",
+      "slug": "shadowsun",
+      "alliance": "Xenos",
+      "faction": "T'au Empire",
+      "status": "provisional",
+      "aliases": [
+        "Shadowsun",
+        "Shas'o T'au Shaserra",
+        "Commander Shadowsun",
+        "SS"
+      ],
+      "face": "/images/heroes/SS.webp",
+      "short": "Shadowsun",
+      "horde": 4.5,
+      "scores": {
+        "survival": 4.0,
+        "lre": 4.5,
+        "onslaught": 5.0
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "B",
+      "sText": "Her ranged buffs have time to build in a long event. Put cover in front of her and bring shooters who can use the bonus.",
+      "oText": "She makes more sense with several T’au shooters. If one goes down early, you’ve lost a lot of the value of her slot.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "tauShadowsun"
+    },
+    {
+      "name": "Shiron",
+      "slug": "shiron",
+      "alliance": "Chaos",
+      "faction": "Emperor's Children",
+      "status": "assessed",
+      "aliases": [
+        "Shiron",
+        "Shiron Capersi, the Idolator"
+      ],
+      "face": "/images/heroes/Shiron.webp",
+      "short": "Shiron",
+      "horde": 4.5,
+      "scores": {
+        "survival": 4.5,
+        "lre": 4.5,
+        "onslaught": 5.0
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "B",
+      "sText": "His damage builds when he can keep shooting. Give him a safe spot where he won’t have to move for a pickup.",
+      "oText": "Keep him behind blockers so he can build ranged damage and suppress targets. A new flank can force him out of position.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Shiron Survival report",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1srhn8v/shiron_surprised_me_for_survival"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "emperNoiseMarine"
+    },
+    {
+      "name": "Sho'syl",
+      "slug": "shosyl",
+      "alliance": "Xenos",
+      "faction": "T'au Empire",
+      "status": "assessed",
+      "aliases": [
+        "Sho'syl",
+        "Shas'ui Vior'la Sho'syl",
+        "Sho"
+      ],
+      "face": "/images/heroes/Sho.webp",
+      "short": "Sho'syl",
+      "horde": 8.0,
+      "scores": {
+        "survival": 7.5,
+        "lre": 8.5,
+        "onslaught": 8.5
+      },
+      "relics": [],
+      "role": "Summons",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "A",
+      "onslaught": "A",
+      "sText": "Keep a clear firing lane for the drones. A map with enemies on every side makes it harder to protect them.",
+      "oText": "Put him behind a blocker. He can keep replacing drones while they shoot over the front line and take hits meant for your heroes.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · The Red Gobbo & Christmas Survival 2025!",
+            "href": "https://www.youtube.com/watch?v=-mL7jpMARPY"
+          },
+          {
+            "title": "Nandi · Judh Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=htJ1cd8ok4U"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Older reports",
+        "links": [
+          {
+            "title": "Xenos and Chaos Onslaught teams (2024)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1gkybdr/what_teams_do_you_guys_use_for_xenoschaos"
+          }
+        ]
+      },
+      "unitId": "tauMarksman"
+    },
+    {
+      "name": "Sibyll",
+      "slug": "sibyll",
+      "alliance": "Imperial",
+      "faction": "Astra Militarum",
+      "status": "provisional",
+      "aliases": [
+        "Sibyll",
+        "Sibyll Devine"
+      ],
+      "face": "/images/heroes/Sibyll.webp",
+      "short": "Sibyll",
+      "horde": 4.0,
+      "scores": {
+        "survival": 3.5,
+        "lre": 4.5,
+        "onslaught": 4.0
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Small edge",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "C",
+      "sText": "Keep her beside the allies who need damage reduction. Going after different pickups can break the formation.",
+      "oText": "She needs protection herself while she cuts the damage to nearby allies. A second lane can stretch that group too far.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "astraPrimarisPsy"
+    },
+    {
+      "name": "Snappawrecka",
+      "slug": "snappawrecka",
+      "alliance": "Xenos",
+      "faction": "Orks",
+      "status": "assessed",
+      "aliases": [
+        "Snappawrecka",
+        "Snappa"
+      ],
+      "face": "/images/heroes/Snappa.webp",
+      "short": "Snappawrecka",
+      "horde": 5.0,
+      "scores": {
+        "survival": 4.5,
+        "lre": 5.0,
+        "onslaught": 5.0
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "B",
+      "sText": "Bring repairs to pay for the Health he spends. Time his burst for a group because it won’t be there every turn.",
+      "oText": "He can fire from behind a repair team. Repeated damage to himself competes with the front line for those repairs.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "orksKillaKan"
+    },
+    {
+      "name": "Snotflogga",
+      "slug": "snotflogga",
+      "alliance": "Xenos",
+      "faction": "Orks",
+      "status": "assessed",
+      "aliases": [
+        "Snotflogga",
+        "Grumbal Snotflogga",
+        "Snot"
+      ],
+      "face": "/images/heroes/Snot.webp",
+      "short": "Snotflogga",
+      "horde": 9.0,
+      "scores": {
+        "survival": 8.5,
+        "lre": 9.5,
+        "onslaught": 9.0
+      },
+      "relics": [
+        "Supa-Cybork Body"
+      ],
+      "role": "Summons",
+      "impact": "Turns a wave",
+      "repeat": "Reliable",
+      "survival": "A",
+      "onslaught": "S",
+      "sText": "His Grots take hits while he keeps attacking. Leave lanes to the pickups and sort out how you’ll keep Snot alive.",
+      "oText": "He can kill a bug and leave the rest of the wave dealing with Grots. The Supa-Cybork Body opens up repair support.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · The Red Gobbo & Christmas Survival 2025!",
+            "href": "https://www.youtube.com/watch?v=-mL7jpMARPY"
+          },
+          {
+            "title": "Nandi · Judh Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=htJ1cd8ok4U"
+          },
+          {
+            "title": "cpunerd (kharnage) · Thothmek Survival — Guide and Tier List",
+            "href": "https://www.youtube.com/watch?v=TOYqhuh7Obs"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Older reports",
+        "links": [
+          {
+            "title": "Xenos and Chaos Onslaught teams (2024)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1gkybdr/what_teams_do_you_guys_use_for_xenoschaos"
+          }
+        ]
+      },
+      "unitId": "orksRuntherd"
+    },
+    {
+      "name": "Sy-gex",
+      "slug": "sy-gex",
+      "alliance": "Imperial",
+      "faction": "Adeptus Mechanicus",
+      "status": "assessed",
+      "aliases": [
+        "Sy-gex",
+        "Sy-gex-KPH008/15.mk41",
+        "Sygex"
+      ],
+      "face": "/images/heroes/Sygex.webp",
+      "short": "Sy-gex",
+      "horde": 5.0,
+      "scores": {
+        "survival": 4.5,
+        "lre": 5.0,
+        "onslaught": 5.0
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Small edge",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "C",
+      "sText": "Look for Gravis, Terminator Armour or Mechanical targets. That’s where his ranged attacks get extra damage and pierce.",
+      "oText": "Cover him while he works on bigger targets. He needs someone else to thin the swarm before it reaches him.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "admecDestroyer"
+    },
+    {
+      "name": "Tan Gi'da",
+      "slug": "tan-gida",
+      "alliance": "Imperial",
+      "faction": "Adeptus Mechanicus",
+      "status": "assessed",
+      "aliases": [
+        "Tan Gi'da",
+        "Tan"
+      ],
+      "face": "/images/heroes/Tan.webp",
+      "short": "Tan Gi'da",
+      "horde": 9.0,
+      "scores": {
+        "survival": 8.5,
+        "lre": 9.5,
+        "onslaught": 8.5
+      },
+      "relics": [],
+      "role": "Summons",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "A",
+      "onslaught": "A",
+      "sText": "Stay in Protector to summon Skitarii after attacking. Leave an open hex beside Tan and let Actus repair him for another shot.",
+      "oText": "Keep Tan in Protector and give him space beside a repairer. Each attack can replace a Skitarii until you have five on the board.",
+      "sBasis": {
+        "label": "Event guide + review",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "admecMarshall"
+    },
+    {
+      "name": "Tanksmasha",
+      "slug": "tanksmasha",
+      "alliance": "Xenos",
+      "faction": "Orks",
+      "status": "provisional",
+      "aliases": [
+        "Tanksmasha",
+        "Olog Tanksmasha",
+        "Tank"
+      ],
+      "face": "/images/heroes/Tank.webp",
+      "short": "Tanksmasha",
+      "horde": 3.0,
+      "scores": {
+        "survival": 3.0,
+        "lre": 3.5,
+        "onslaught": 3.0
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Small edge",
+      "repeat": "Occasional",
+      "survival": "C",
+      "onslaught": "C",
+      "sText": "He can break up a group with a charge. Check how you’ll keep him moving once the board fills up.",
+      "oText": "One charge can open a lane. When the bugs surround him, he loses the space he needs to keep moving.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "orksNob"
+    },
+    {
+      "name": "Tarvakh",
+      "slug": "tarvakh",
+      "alliance": "Chaos",
+      "faction": "World Eaters",
+      "status": "assessed",
+      "aliases": [
+        "Tarvakh",
+        "Tarvakh, the Headsman"
+      ],
+      "face": "/images/heroes/Tarvakh.webp",
+      "short": "Tarvakh",
+      "horde": 4.5,
+      "scores": {
+        "survival": 4.0,
+        "lre": 4.5,
+        "onslaught": 4.5
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Small edge",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "C",
+      "sText": "Use the area attack to get kills and build his crit chance. He’ll need help against the next group.",
+      "oText": "His crit chance can build over several waves. He wants the same finishing blows that could feed a summoner or put up shields.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "worldExecutions"
+    },
+    {
+      "name": "Thaddeus",
+      "slug": "thaddeus",
+      "alliance": "Imperial",
+      "faction": "Astra Militarum",
+      "status": "assessed",
+      "aliases": [
+        "Thaddeus",
+        "Thaddeus Noble",
+        "Thad"
+      ],
+      "face": "/images/heroes/Thad.webp",
+      "short": "Thaddeus",
+      "horde": 5.0,
+      "scores": {
+        "survival": 4.5,
+        "lre": 5.0,
+        "onslaught": 5.0
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "B",
+      "sText": "Suppression can buy you time. Leave room for scatter if you’re firing the barrage near your own team.",
+      "oText": "His range lets him help either flank from cover. He needs a front line between him and the next spawn.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Trajan Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=VkY5QFrldbM"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "astraOrdnance"
+    },
+    {
+      "name": "Thaumachus",
+      "slug": "thaumachus",
+      "alliance": "Chaos",
+      "faction": "Thousand Sons",
+      "status": "assessed",
+      "aliases": [
+        "Thaumachus",
+        "Kairatar Thaumachus",
+        "Thaum"
+      ],
+      "face": "/images/heroes/Thaum.webp",
+      "short": "Thaumachus",
+      "horde": 5.5,
+      "scores": {
+        "survival": 5.0,
+        "lre": 5.5,
+        "onslaught": 5.5
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "His shield can help a corner team stay alive. You still need a way to clear the last few enemies quickly.",
+      "oText": "Let his shield cover an exposed ally while the team fights. Keep him protected because he can’t clear a crowded lane alone.",
+      "sBasis": {
+        "label": "Community discussion",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "thousSorcerer"
+    },
+    {
+      "name": "The Patermine",
+      "slug": "the-patermine",
+      "alliance": "Xenos",
+      "faction": "Genestealer Cults",
+      "status": "assessed",
+      "aliases": [
+        "The Patermine",
+        "Pater"
+      ],
+      "face": "/images/heroes/Pater.webp",
+      "short": "The Patermine",
+      "horde": 5.5,
+      "scores": {
+        "survival": 5.5,
+        "lre": 5.5,
+        "onslaught": 6.0
+      },
+      "relics": [],
+      "role": "Summons",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "Keep track of who needs the decoys. Using one to help him can leave another ally short.",
+      "oText": "The Patermine can heal by moving onto a decoy or turn adjacent decoys into Genestealers. Decide which you need before spending them.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · The Red Gobbo & Christmas Survival 2025!",
+            "href": "https://www.youtube.com/watch?v=-mL7jpMARPY"
+          },
+          {
+            "title": "Nandi · Judh Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=htJ1cd8ok4U"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "genesPatriarch"
+    },
+    {
+      "name": "Thoread",
+      "slug": "thoread",
+      "alliance": "Imperial",
+      "faction": "Black Templars",
+      "status": "assessed",
+      "aliases": [
+        "Thoread",
+        "Ancient Cantus Thoread",
+        "Ancient Thoread"
+      ],
+      "face": "/images/heroes/Thoread.webp",
+      "short": "Thoread",
+      "horde": 5.0,
+      "scores": {
+        "survival": 4.5,
+        "lre": 5.5,
+        "onslaught": 5.0
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "B",
+      "sText": "Put the extra melee hits on allies who’ll use them often. The big turn from his active needs casualties first.",
+      "oText": "Consider him as a reinforcement if two Imperial characters have fallen. That’s when his active adds Health, Damage and an attack.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Thoread late reinforcement report",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1ugz8c6/the_1_milloin_power_raid_boss"
+          }
+        ]
+      },
+      "unitId": "templAncient"
+    },
+    {
+      "name": "Thothmek",
+      "slug": "thothmek",
+      "alliance": "Xenos",
+      "faction": "Necrons",
+      "status": "assessed",
+      "aliases": [
+        "Thothmek",
+        "Thoth"
+      ],
+      "face": "/images/heroes/Thoth.webp",
+      "short": "Thothmek",
+      "horde": 6.0,
+      "scores": {
+        "survival": 5.5,
+        "lre": 6.0,
+        "onslaught": 6.0
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "Check how many enemies can reach each shooter. His protection against the first attack helps less when several follow it.",
+      "oText": "Cover a vulnerable Mechanical shooter. One protected hit can buy time, but the rest of the swarm can still get through.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "cpunerd (kharnage) · Thothmek Survival — Guide and Tier List",
+            "href": "https://www.youtube.com/watch?v=TOYqhuh7Obs"
+          },
+          {
+            "title": "Use Imospekh in this Survival",
+            "href": "https://www.reddit.com/r/tacticus/comments/1wh6nub/use_imospekh_in_this_survival"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "necroChronomancer"
+    },
+    {
+      "name": "Thutmose",
+      "slug": "thutmose",
+      "alliance": "Xenos",
+      "faction": "Necrons",
+      "status": "assessed",
+      "aliases": [
+        "Thutmose",
+        "Plasmancer Thutmose",
+        "Thut"
+      ],
+      "face": "/images/heroes/Thut.webp",
+      "short": "Thutmose",
+      "horde": 5.0,
+      "scores": {
+        "survival": 4.5,
+        "lre": 5.5,
+        "onslaught": 5.0
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "B",
+      "sText": "His extra damage can finish another enemy. He has to get close, so leave a repairer within reach.",
+      "oText": "Put him where his passive can finish a wounded bug. He’ll need protection once several can hit him back.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "necroPlasmancer"
+    },
+    {
+      "name": "Tigurius",
+      "slug": "tigurius",
+      "alliance": "Imperial",
+      "faction": "Ultramarines",
+      "status": "assessed",
+      "aliases": [
+        "Tigurius",
+        "Varro Tigurius",
+        "Tiggy"
+      ],
+      "face": "/images/heroes/Tiggy.webp",
+      "short": "Tigurius",
+      "horde": 4.5,
+      "scores": {
+        "survival": 4.0,
+        "lre": 4.5,
+        "onslaught": 5.0
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "B",
+      "sText": "His active can hit a group and his block helps nearby allies. You’ll need more damage for the next wave.",
+      "oText": "Stand him behind a melee blocker for extra protection and ranged damage. Save the splash for a cluster.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "ultraTigurius"
+    },
+    {
+      "name": "Titus",
+      "slug": "titus",
+      "alliance": "Imperial",
+      "faction": "Ultramarines",
+      "status": "assessed",
+      "aliases": [
+        "Titus",
+        "Demetrian Titus"
+      ],
+      "face": "/images/heroes/Titus.webp",
+      "short": "Titus",
+      "horde": 7.5,
+      "scores": {
+        "survival": 6.5,
+        "lre": 8.0,
+        "onslaught": 7.5
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "Keep a wounded enemy within reach. His chance to come back depends on landing a kill.",
+      "oText": "Allied actives help him up front. A healthy enemy standing next to him may leave him without the kill he needs to come back.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Survival Event: Tips for Success",
+            "href": "https://www.youtube.com/watch?v=pQ6ExzNFYTg"
+          },
+          {
+            "title": "Nandi · Cyrus Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=f3riwIg_GbA"
+          },
+          {
+            "title": "Nandi · Vynn Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=VsfqhAp7xJM"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "ultraTitus"
+    },
+    {
+      "name": "Tjark",
+      "slug": "tjark",
+      "alliance": "Imperial",
+      "faction": "Space Wolves",
+      "status": "provisional",
+      "aliases": [
+        "Tjark",
+        "Tjark Wyrdslayer"
+      ],
+      "face": "/images/heroes/Tjark.webp",
+      "short": "Tjark",
+      "horde": 3.5,
+      "scores": {
+        "survival": 3.0,
+        "lre": 4.0,
+        "onslaught": 3.5
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Small edge",
+      "repeat": "Occasional",
+      "survival": "C",
+      "onslaught": "C",
+      "sText": "Send him after a psyker you need gone. Check where he’ll land and who can heal him there.",
+      "oText": "He can reach a dangerous psyker, but following him with a healer can pull the rest of your team apart.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "spaceHound"
+    },
+    {
+      "name": "Toth",
+      "slug": "toth",
+      "alliance": "Chaos",
+      "faction": "Thousand Sons",
+      "status": "assessed",
+      "aliases": [
+        "Toth",
+        "Sokar Toth"
+      ],
+      "face": "/images/heroes/Toth.webp",
+      "short": "Toth",
+      "horde": 7.5,
+      "scores": {
+        "survival": 6.5,
+        "lre": 8.5,
+        "onslaught": 8.0
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Fills a role",
+      "repeat": "Reliable",
+      "survival": "B",
+      "onslaught": "A",
+      "sText": "He can keep a lane occupied with self-healing. Make sure someone else is killing the enemies building up around him.",
+      "oText": "He can hold a side lane while Rotbone looks after the main group. His own healing and revival buy time for the clearers.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Lucius Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=xTpf0Lxo5eI"
+          },
+          {
+            "title": "Nandi · Rotbone Survival — Tips including the Impossible wave",
+            "href": "https://www.youtube.com/watch?v=XoDVKCZXNmg"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "followup": {
+        "link": "https://www.reddit.com/r/tacticus/comments/1xw7azi/who_to_invest_in_for_chaos_onslaught/",
+        "date": "Nov 2026",
+        "note": "A player values Toth’s self-healing and recommends Abaddon to improve his damage."
+      },
+      "unitId": "thousTerminator"
+    },
+    {
+      "name": "Trajann",
+      "slug": "trajann",
+      "alliance": "Imperial",
+      "faction": "Adeptus Custodes",
+      "status": "assessed",
+      "aliases": [
+        "Trajann",
+        "Trajann Valoris",
+        "Traj"
+      ],
+      "face": "/images/heroes/Traj.webp",
+      "short": "Trajann",
+      "horde": 6.0,
+      "scores": {
+        "survival": 5.5,
+        "lre": 6.5,
+        "onslaught": 6.0
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "Look for allies who can keep using abilities. His featured event gave him a guaranteed place in the team.",
+      "oText": "Pick him after you’ve found attackers who can keep triggering his support. His own protection buys a short window.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "custoTrajann"
+    },
+    {
+      "name": "Typhus",
+      "slug": "typhus",
+      "alliance": "Chaos",
+      "faction": "Death Guard",
+      "status": "assessed",
+      "aliases": [
+        "Typhus",
+        "Typhus, Host of the Destroyer Hive"
+      ],
+      "face": "/images/heroes/Typhus.webp",
+      "short": "Typhus",
+      "horde": 7.5,
+      "scores": {
+        "survival": 7.0,
+        "lre": 7.5,
+        "onslaught": 7.5
+      },
+      "relics": [
+        "Lakrimae"
+      ],
+      "role": "Summons",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "A",
+      "sText": "Save the psychic blast for a group. Lakrimae needs biological kills and space to add Poxwalkers.",
+      "oText": "He can stand up front and blast a group. With Lakrimae, kills on biological enemies can leave Poxwalkers in the next wave’s path.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "deathTyphus"
+    },
+    {
+      "name": "Tyrant Guard",
+      "slug": "tyrant-guard",
+      "alliance": "Xenos",
+      "faction": "Tyranids",
+      "status": "assessed",
+      "aliases": [
+        "Tyrant Guard",
+        "TG"
+      ],
+      "face": "/images/heroes/TG.webp",
+      "short": "Tyrant Guard",
+      "horde": 8.0,
+      "scores": {
+        "survival": 7.0,
+        "lre": 8.5,
+        "onslaught": 8.5
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "A",
+      "sText": "Stopping beside allies can protect several of them. Chasing pickups makes it harder to keep everyone covered.",
+      "oText": "Park it beside your shooters so they take less damage. Synapse helps if you have to move the formation.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Older reports",
+        "links": [
+          {
+            "title": "Onslaught difficulty (2024)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1fktw2a/"
+          },
+          {
+            "title": "Tyranid utility beyond Neurothrope",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1lhtbap/"
+          }
+        ]
+      },
+      "unitId": "tyranTyrantGuard"
+    },
+    {
+      "name": "Tyrith",
+      "slug": "tyrith",
+      "alliance": "Imperial",
+      "faction": "Adeptus Custodes",
+      "status": "assessed",
+      "aliases": [
+        "Tyrith",
+        "Tyrith Shiva Kyrus"
+      ],
+      "face": "/images/heroes/Tyrith.webp",
+      "short": "Tyrith",
+      "horde": 8.5,
+      "scores": {
+        "survival": 7.5,
+        "lre": 8.5,
+        "onslaught": 9.0
+      },
+      "relics": [
+        "Paragon Spear"
+      ],
+      "role": "Wave clear",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "A",
+      "onslaught": "A",
+      "sText": "She has to take the hit before she can hit back. Give her a lane she can hold and enough healing to stay there.",
+      "oText": "She fires back after taking a hit. Keep her healed and watch for a bug tying her up in melee, which cuts her range to one.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Vynn Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=VsfqhAp7xJM"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "custoKyrus"
+    },
+    {
+      "name": "Ulf",
+      "slug": "ulf",
+      "alliance": "Imperial",
+      "faction": "Space Wolves",
+      "status": "assessed",
+      "aliases": [
+        "Ulf",
+        "Ulf Frosthowl"
+      ],
+      "face": "/images/heroes/Ulf.webp",
+      "short": "Ulf",
+      "horde": 4.5,
+      "scores": {
+        "survival": 4.5,
+        "lre": 5.0,
+        "onslaught": 4.5
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Small edge",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "C",
+      "sText": "Check whether the enemies actually summon. A new wave arriving on the map is a different trigger.",
+      "oText": "His counter works against summons. You can’t count on him to attack every bug as it walks out of a spawn.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "spaceWulfen"
+    },
+    {
+      "name": "Ûthar",
+      "slug": "uthar",
+      "alliance": "Xenos",
+      "faction": "Leagues of Votann",
+      "status": "provisional",
+      "aliases": [
+        "Ûthar",
+        "Ûthar the Destined",
+        "Uthar"
+      ],
+      "face": "/images/heroes/Uthar.webp",
+      "short": "Ûthar",
+      "horde": 4.5,
+      "scores": {
+        "survival": 4.0,
+        "lre": 4.5,
+        "onslaught": 4.5
+      },
+      "relics": [
+        "Blade of the Ancestors"
+      ],
+      "role": "Support",
+      "impact": "Small edge",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "C",
+      "sText": "Check his stance before crossing three hexes. That move or using his active switches between protecting allies and ignoring armour.",
+      "oText": "Watch his path when you need the team to hold. Crossing three hexes can switch him out of his protective stance.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "votanUthar"
+    },
+    {
+      "name": "Vindicta",
+      "slug": "vindicta",
+      "alliance": "Imperial",
+      "faction": "Adepta Sororitas",
+      "status": "assessed",
+      "aliases": [
+        "Vindicta",
+        "Battle Sister Vindicta",
+        "Vindi"
+      ],
+      "face": "/images/heroes/Vindi.webp",
+      "short": "Vindicta",
+      "horde": 7.5,
+      "scores": {
+        "survival": 7.5,
+        "lre": 7.0,
+        "onslaught": 7.5
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Turns a wave",
+      "repeat": "Needs setup",
+      "survival": "A",
+      "onslaught": "A",
+      "sText": "Wait for enemies to pack together before firing. Check the blast and the route to your next pickup first.",
+      "oText": "Shoot into a packed lane from behind the front line. Leave a gap so your own fire doesn’t catch your blockers.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Vynn Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=VsfqhAp7xJM"
+          },
+          {
+            "title": "Nandi · Trajan Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=VkY5QFrldbM"
+          },
+          {
+            "title": "cpunerd (kharnage) · Terminus Survival Guide",
+            "href": "https://www.youtube.com/watch?v=rCGR4IvRtUM"
+          },
+          {
+            "title": "Survival Tips",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1kudx91/"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Player reports",
+        "links": [
+          {
+            "title": "Onslaught team discussion (2026)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+          }
+        ]
+      },
+      "unitId": "adeptRetributor"
+    },
+    {
+      "name": "Vitruvius",
+      "slug": "vitruvius",
+      "alliance": "Imperial",
+      "faction": "Adeptus Mechanicus",
+      "status": "assessed",
+      "aliases": [
+        "Vitruvius",
+        "Magos Dominus Vitruvius Thannek",
+        "Vitru"
+      ],
+      "face": "/images/heroes/Vitru.webp",
+      "short": "Vitruvius",
+      "horde": 6.0,
+      "scores": {
+        "survival": 5.5,
+        "lre": 6.5,
+        "onslaught": 6.0
+      },
+      "relics": [],
+      "role": "Heal & repair",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "He can repair Tan if Actus is missing. You’ll miss the extra attack Actus gives on a repair.",
+      "oText": "Use him to keep a Mechanical front line running. Give the other slots to heroes who can deal with groups.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "cpunerd (kharnage) · Terminus Survival Guide",
+            "href": "https://www.youtube.com/watch?v=rCGR4IvRtUM"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "admecDominus"
+    },
+    {
+      "name": "Volk",
+      "slug": "volk",
+      "alliance": "Chaos",
+      "faction": "Black Legion",
+      "status": "assessed",
+      "aliases": [
+        "Volk",
+        "Volk, Reforged by the Warp"
+      ],
+      "face": "/images/heroes/Volk.webp",
+      "short": "Volk",
+      "horde": 4.0,
+      "scores": {
+        "survival": 3.5,
+        "lre": 4.5,
+        "onslaught": 4.5
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Small edge",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "C",
+      "sText": "Use his burst on a group and keep him safe for the next turn. His armour won’t buy him much time.",
+      "oText": "Keep him within two hexes of Abaddon. He can pick off ranged bugs from three hexes away, but he needs a front line to keep him safe.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Source to check",
+        "links": []
+      },
+      "followup": {
+        "link": "https://www.reddit.com/r/tacticus/comments/1xw7azi/who_to_invest_in_for_chaos_onslaught/",
+        "date": "Nov 2026",
+        "note": "A player recommends keeping Volk near Abaddon to pick off ranged threats."
+      },
+      "unitId": "blackObliterator"
+    },
+    {
+      "name": "Vynn",
+      "slug": "vynn",
+      "alliance": "Xenos",
+      "faction": "Leagues of Votann",
+      "status": "assessed",
+      "aliases": [
+        "Vynn",
+        "Vynn Conglahr"
+      ],
+      "face": "/images/heroes/Vynn.webp",
+      "short": "Vynn",
+      "horde": 6.5,
+      "scores": {
+        "survival": 6.0,
+        "lre": 6.5,
+        "onslaught": 6.5
+      },
+      "relics": [
+        "Vôlumm's Master Artifice"
+      ],
+      "role": "Heal & repair",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "His repairs and E-COGs help a Mechanical group. You still need an attacker who can clear a crowd while he works.",
+      "oText": "Keep him near Mechanical shooters. The E-COGs can take hits for them, and his relic helps him recover over a long fight.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "votanIronmaster"
+    },
+    {
+      "name": "Winged Prime",
+      "slug": "winged-prime",
+      "alliance": "Xenos",
+      "faction": "Tyranids",
+      "status": "assessed",
+      "aliases": [
+        "Winged Prime",
+        "Winged Tyranid Prime",
+        "Winged"
+      ],
+      "face": "/images/heroes/Winged.webp",
+      "short": "Winged Prime",
+      "horde": 7.0,
+      "scores": {
+        "survival": 6.5,
+        "lre": 7.0,
+        "onslaught": 7.5
+      },
+      "relics": [],
+      "role": "Summons",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "His summons need space. Check your Synapse attacks too, since killing the target outright can cost you a new body.",
+      "oText": "Use his Hormagaunts to tie up the front bugs. Plan for normal Synapse attacks that leave a target alive to trigger more help.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · The Red Gobbo & Christmas Survival 2025!",
+            "href": "https://www.youtube.com/watch?v=-mL7jpMARPY"
+          },
+          {
+            "title": "Nandi · Judh Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=htJ1cd8ok4U"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Older reports",
+        "links": [
+          {
+            "title": "Xenos and Chaos Onslaught teams (2024)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1gkybdr/what_teams_do_you_guys_use_for_xenoschaos"
+          }
+        ]
+      },
+      "unitId": "tyranWingedPrime"
+    },
+    {
+      "name": "Wrask",
+      "slug": "wrask",
+      "alliance": "Chaos",
+      "faction": "World Eaters",
+      "status": "assessed",
+      "aliases": [
+        "Wrask",
+        "Wrask, the Butcher"
+      ],
+      "face": "/images/heroes/Wrask.webp",
+      "short": "Wrask",
+      "horde": 7.0,
+      "scores": {
+        "survival": 6.0,
+        "lre": 7.5,
+        "onslaught": 7.0
+      },
+      "relics": [],
+      "role": "Support",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "Leave him a melee kill next to his Chaos allies. If he misses the kill, the shields you were counting on won’t appear.",
+      "oText": "Let him finish a small bug in melee near your Chaos front line. Each kill gives him and adjacent Chaos allies a shield for one round.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Abraxas Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=TQQLZWSVOt4"
+          },
+          {
+            "title": "Nandi · Lucius Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=xTpf0Lxo5eI"
+          },
+          {
+            "title": "Nandi · Rotbone Survival — Tips including the Impossible wave",
+            "href": "https://www.youtube.com/watch?v=XoDVKCZXNmg"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Older reports",
+        "links": [
+          {
+            "title": "Xenos and Chaos Onslaught teams (2024)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1gkybdr/what_teams_do_you_guys_use_for_xenoschaos"
+          }
+        ]
+      },
+      "unitId": "worldTerminator"
+    },
+    {
+      "name": "Xybia",
+      "slug": "xybia",
+      "alliance": "Xenos",
+      "faction": "Genestealer Cults",
+      "status": "assessed",
+      "aliases": [
+        "Xybia",
+        "Xybia Kheiser"
+      ],
+      "face": "/images/heroes/Xybia.webp",
+      "short": "Xybia",
+      "horde": 7.0,
+      "scores": {
+        "survival": 7.0,
+        "lre": 6.5,
+        "onslaught": 7.0
+      },
+      "relics": [],
+      "role": "Summons",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "Give her time and cover to get the decoys going. Isaak can help, but she’s vulnerable when enemies close in early.",
+      "oText": "She can keep feeding summons into a lane with decoys. Start her behind someone who can survive the first rush.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "cpunerd (kharnage) · Thothmek Survival — Guide and Tier List",
+            "href": "https://www.youtube.com/watch?v=TOYqhuh7Obs"
+          },
+          {
+            "title": "Nandi · The Red Gobbo & Christmas Survival 2025!",
+            "href": "https://www.youtube.com/watch?v=-mL7jpMARPY"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "genesMagus"
+    },
+    {
+      "name": "Yarrick",
+      "slug": "yarrick",
+      "alliance": "Imperial",
+      "faction": "Astra Militarum",
+      "status": "assessed",
+      "aliases": [
+        "Yarrick",
+        "Commissar Sebastian Yarrick",
+        "Commissar Yarrick"
+      ],
+      "face": "/images/heroes/Yarrick.webp",
+      "short": "Yarrick",
+      "horde": 5.0,
+      "scores": {
+        "survival": 5.5,
+        "lre": 5.0,
+        "onslaught": 5.0
+      },
+      "relics": [],
+      "role": "Summons",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "Use the Guardsmen to block a route. A refresh lets you replace them if they fall behind the rising rarity cap.",
+      "oText": "Keep his Guardsmen in reserve for a bad wave. Once they’ve gone he needs other Cadians or another summoner to help hold the line.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Vynn Survival Guide!",
+            "href": "https://www.youtube.com/watch?v=VsfqhAp7xJM"
+          },
+          {
+            "title": "Nandi · Trajan Survival — Early Access & Tips for Success",
+            "href": "https://www.youtube.com/watch?v=VkY5QFrldbM"
+          },
+          {
+            "title": "cpunerd (kharnage) · Terminus Survival Guide",
+            "href": "https://www.youtube.com/watch?v=rCGR4IvRtUM"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "astraYarrick"
+    },
+    {
+      "name": "Yazaghor",
+      "slug": "yazaghor",
+      "alliance": "Chaos",
+      "faction": "Thousand Sons",
+      "status": "assessed",
+      "aliases": [
+        "Yazaghor",
+        "Yazaghor Ficklefate",
+        "Yaz"
+      ],
+      "face": "/images/heroes/Yaz.webp",
+      "short": "Yazaghor",
+      "horde": 5.0,
+      "scores": {
+        "survival": 5.0,
+        "lre": 4.5,
+        "onslaught": 5.0
+      },
+      "relics": [
+        "Thrydderghyre"
+      ],
+      "role": "Support",
+      "impact": "Fills a role",
+      "repeat": "Needs setup",
+      "survival": "B",
+      "onslaught": "B",
+      "sText": "Plan where the psyker needs to land before using the swap. Most of the damage comes from the hero he moves.",
+      "oText": "Move Abraxas to fresh summoning space. The payoff depends on setting up a good turn for another psyker.",
+      "sBasis": {
+        "label": "Guide or discussion",
+        "links": [
+          {
+            "title": "Nandi · Rotbone Survival — Tips including the Impossible wave",
+            "href": "https://www.youtube.com/watch?v=XoDVKCZXNmg"
+          }
+        ]
+      },
+      "oBasis": {
+        "label": "Older reports",
+        "links": [
+          {
+            "title": "Xenos and Chaos Onslaught teams (2024)",
+            "href": "https://www.reddit.com/r/WH40KTacticus/comments/1gkybdr/what_teams_do_you_guys_use_for_xenoschaos"
+          }
+        ]
+      },
+      "unitId": "thousTzaangor"
+    },
+    {
+      "name": "Zapspitta",
+      "slug": "zapspitta",
+      "alliance": "Xenos",
+      "faction": "Orks",
+      "status": "provisional",
+      "aliases": [
+        "Zapspitta",
+        "Grubak Zapspitta"
+      ],
+      "face": "/images/hero-round/orksWeirdboy.webp",
+      "short": "Zapspitta",
+      "horde": 4.0,
+      "scores": {
+        "survival": 3.5,
+        "lre": 4.0,
+        "onslaught": 4.0
+      },
+      "relics": [],
+      "role": "Wave clear",
+      "impact": "Small edge",
+      "repeat": "Needs setup",
+      "survival": "C",
+      "onslaught": "C",
+      "sText": "A busy Ork board helps his psychic damage build. Watch the cost to his maximum Health if the charge gets too high.",
+      "oText": "He can fire down a packed lane behind the Orks. Repeated Health loss makes it harder for him to last through the final waves.",
+      "sBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "oBasis": {
+        "label": "Kit inference",
+        "links": []
+      },
+      "unitId": "orksWeirdboy"
+    }
+  ],
+  "matrix": {
+    "Turns a wave": {
+      "Reliable": "S",
+      "Needs setup": "A",
+      "Occasional": "B"
+    },
+    "Fills a role": {
+      "Reliable": "A",
+      "Needs setup": "B",
+      "Occasional": "C"
+    },
+    "Small edge": {
+      "Reliable": "B",
+      "Needs setup": "C",
+      "Occasional": "C"
+    }
+  },
+  "examples": {
+    "Imperial": {
+      "slugs": [
+        "jaeger",
+        "calgar",
+        "forcas",
+        "isabella"
+      ],
+      "date": "Aug 2026",
+      "note": "Keep Isabella behind the other three. Jaeger can counter in melee while Forcas covers the approach. Check that both stay in healing range.",
+      "link": "https://www.reddit.com/r/tacticus/comments/1vsbcro/is_forcas_any_good_in_raids_or_anywhere_else"
+    },
+    "Xenos": {
+      "slugs": [
+        "aleph-null",
+        "revas",
+        "snotflogga",
+        "gulgortz"
+      ],
+      "date": "Apr 2026",
+      "note": "Let the Grots take the first hits. Aleph can repair Gulgortz and Re’vas. Give Snotflogga the Supa-Cybork Body if you want Aleph to repair him too.",
+      "link": "https://www.reddit.com/r/WH40KTacticus/comments/1sgfj8i/a3_xenos_onslaught_team/"
+    },
+    "Chaos": {
+      "slugs": [
+        "nauseous",
+        "maladus",
+        "archimatos",
+        "abraxas"
+      ],
+      "date": "2026 discussion",
+      "note": "Keep Rotbone beside Maladus. Leave Archimatos a kill for another summon, and give Abraxas space to call in his own. Watch for ranged attacks on the psykers.",
+      "link": "https://www.reddit.com/r/WH40KTacticus/comments/1v2w1me/help_with_onslaught"
+    }
+  }
+}

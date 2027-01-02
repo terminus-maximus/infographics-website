@@ -47,6 +47,7 @@ export function destinationType([, href, , bossLink]: GuideEntry) {
   if (bossLink) return bossLink;
   if (/^\/guild-raid\/s\d+\/$/.test(href)) return 'raid_season';
   if (/^\/heroes\/(?!top-10\/)[^/]+\/$/.test(href)) return 'hero';
+  if (/^\/horde\/survival\/(?!tiers\/)[^/]+\/$/.test(href)) return 'event';
   if (/^\/(lre|hre|events|campaign-event)\//.test(href)) return 'event';
   return 'guide';
 }

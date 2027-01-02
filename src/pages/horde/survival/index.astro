@@ -1,0 +1,72 @@
+---
+import Shell from '../../../components/horde/Shell.astro';
+import Artwork from '../../../components/horde/Artwork.astro';
+import Search from '../../../components/horde/Search.astro';
+import { events,people,byDate,guideUrl,generalUrl,serialize } from '../../../data/horde/helpers';
+import GuideOpening from '../../../components/art/GuideOpening.astro';
+import { machineSpiritResurgent } from '../../../data/news';
+const index=events.map(e=>{
+ const items:Record<string,{name:string,portrait:string,alias:string[],results:{author:string,label:string}[]}>={};
+ for(const src of e.sources){
+    for(const row of src.rows) for (const slug of row.heroes) {
+      const h=people[slug];
+      items[slug]??={name:h.name,portrait:h.portrait,alias:h.aliases,results:[]};
+      items[slug].results.push({author:src.author,label:row.label});
+    }
+ }
+ return {event:e.slug, text:[e.name,e.title,e.alliance,...e.sources.map(s=>s.author),...(e.guide?['Tactifuchs']:[])],year:e.start.slice(0,4),feature:e.hero,items};
+});
+---
+<Shell title="Survival events and tier lists" section="archive" description="Find the featured hero and creator tier list for each Survival event, from Actus back to Titus.">
+<GuideOpening slot="opening" title="Survival events" hero="ultraInceptorSgt" prefix="Tacticus"
+  kicker={{label:'Horde guides',href:'/horde/'}} summary="Look up a hero’s tier on each event map." />
+<div class="wrap archive-page">
+  <div class="archive-tools">
+    <Search id="lookup" label="Search by hero, event or creator" placeholder="Hero, event, creator" />
+    <select id="year" aria-label="Event year"><option value="">All years</option>{[...new Set(index.map(i=>i.year))].map(year=><option>{year}</option>)}</select>
+    <button id="clear-archive" hidden>Clear filters</button>
+    <div data-horde-dock></div>
+    <div class="archive-meta">
+      <span id="event-count" role="status">{events.length} events · Newest first</span>
+      <a href={generalUrl}>General Survival tiers →</a>
+    </div>
+  </div>
+  <div class="archive-grid">
+    {events.map((e,i)=>{
+      const primary=e.sources[0];
+      const top=primary.rows[0];
+      return <article class={'archive-card'+(e.guide?' own':'')} data-archive={e.slug}>
+        <Artwork slug={e.hero} eager={i<3} x={49} y={42} size={e.hero==='red-gobbo'?1:1.07}/>
+        <div class="item-copy">
+          <div class="byline">
+            <time datetime={e.start}>{e.guide?machineSpiritResurgent.period:byDate(e.start)}</time>
+            <span>{primary.author}</span>
+          </div>
+          <h2 class="card-title"><a class="event-link" href={guideUrl(e.slug)}>{e.name}</a></h2>
+          <p class="event-title">{e.title}</p>
+          {e.guide && <p class="directory-copy">Our full guide covers all 34 partners, team choices, wave rewards and power-ups.</p>}
+          <div class="top-row">
+            <span class="picks">{top.heroes.map(slug=><img src={people[slug].portrait} alt={people[slug].name} title={people[slug].name} width="34" height="34" loading={i<3?'eager':'lazy'}/>)}</span>
+            <span class="top-label">{top.label==='S'?'S tier':top.label}</span>
+          </div>
+          <div class="hits" hidden></div>
+          {e.guide?
+            <div class="lead-cta">
+              <a href={e.guide} class="gold-link">Full Actus guide →</a>
+              <a href={guideUrl(e.slug)+'?view=compare'} class="dark-link compare-link">Compare rankings →</a>
+            </div>
+            : <span class="go" aria-hidden="true">→</span>}
+        </div>
+      </article>
+    })}
+  </div>
+  <div class="none" id="no-events" hidden><h2>No event matches that search</h2><p>Try a different hero, creator or year.</p><button id="show-all">Show all events</button></div>
+  <div class="archive-tail">
+    <h2>Reading a past tier list</h2>
+    <p>Dates are event starts in UTC. Each list reflects the roster, abilities and rules at the time. A hero missing from a chart has no grade for that list. The <a href={generalUrl}>general Survival tiers</a> cover the wider roster.</p>
+    <p><a href="https://tacticus.wiki.gg/wiki/Survival">Survival event history ↗</a> · <a href="https://tacticus.wiki.gg/wiki/Terminus-CS1">Terminus and Crusade ↗</a></p>
+  </div>
+</div>
+<script is:inline type="application/json" id="archive-data" set:html={serialize(index)}></script>
+<script>import '../../../scripts/horde/archive.js';</script>
+</Shell>

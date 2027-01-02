@@ -1,0 +1,82 @@
+---
+import GuideOpening from '../../components/art/GuideOpening.astro';
+import HordeScores from '../../components/horde/HordeScores.astro';
+import Shell from '../../components/horde/Shell.astro';
+import Artwork from '../../components/horde/Artwork.astro';
+import { events, people, roleTips, onslaughtUrl, survivalUrl, lreUrl } from '../../data/horde/helpers';
+import ratings from '../../data/horde/tiers.json';
+import { onslaughtBoard } from '../../lib/onslaught-tiers.mjs';
+const modes=[
+  {hero:'angrax',title:'Onslaught',kicker:'3 alliances',href:onslaughtUrl,cta:'See the tier list →',tone:'rust',text:'Pick four heroes to carry the team and leave space for your honour pick.'},
+  {hero:'farsight',title:'Legendary Release Events',kicker:'LRE',href:lreUrl,cta:'Open LRE guides →',tone:'blue',text:'Plan your tracks and see which teams meet several restrictions.'},
+  {hero:'actus',title:'Survival',kicker:events.length+' events',href:survivalUrl,cta:'Browse events →',tone:'amber',text:'Compare creator tiers and find teammates for each event map.'}
+];
+// Use the same letter and role as the Onslaught board. Hero Guide scores are separate.
+const { bySlug } = onslaughtBoard();
+const roles = Object.entries(roleTips).map(([label, tip]) => ({
+  label,
+  tip,
+  examples: ratings.heroes.filter(h => h.role === label && bySlug[h.slug]?.grade === 'S'),
+}));
+---
+<Shell section="home" title="Horde guides" description="Survival events and creator rankings, Onslaught teams and Legendary Release Event guides for Warhammer 40,000 Tacticus.">
+  <script is:inline>
+    // Preserve shared links from the original combined board.
+    (()=>{const p=new URLSearchParams(location.hash.slice(1)), m=p.get('mode');
+      if(m==='onslaught'||m==='survival') location.replace((m==='survival'?'/horde/survival/tiers/':'/horde/onslaught/')+location.hash);
+    })()
+  </script>
+  <GuideOpening slot="opening" title="Horde guides" prefix="Tacticus"
+    kicker={{label:'Hero Guides',href:'/heroes/#horde-details'}} hero="orksRuntherd"
+    summary="Choose a mode and build a team that can handle the next wave." />
+  <div class="wrap directory">
+    <div data-horde-dock></div>
+    <nav class="destinations" aria-label="Choose a Horde mode">
+      {modes.map(m=><a class={'destination '+m.tone} href={m.href}>
+        <span class="dest-art"><Artwork slug={m.hero} eager size={1.08} x={54} y={39}/><span class="kicker">{m.kicker}</span></span>
+        <span class="destination-copy"><h2>{m.title}</h2><span>{m.text}</span><strong>{m.cta}</strong></span>
+      </a>)}
+    </nav>
+    <section class="learn">
+      <article class="jobs" id="jobs">
+        <div class="subhead"><h2>Four jobs in a Horde team</h2></div>
+        <p>Open a role to see its S-tier heroes in Onslaught.</p>
+        <div class="job-list">
+          {roles.map(({ label, tip, examples }) => (
+            <details class="job">
+              <summary>
+                {examples.length ? (
+                  <span class="job-icon" aria-hidden="true">
+                    <img src={examples[0].face} width="50" height="50" alt="" />
+                    <span class="letter" data-tier="S">S</span>
+                  </span>
+                ) : (
+                  <svg class="job-icon job-shield" viewBox="0 0 24 24" width="50" height="50" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2 3.5 5v6c0 5.1 3.7 8.5 8.5 11 4.8-2.5 8.5-5.9 8.5-11V5L12 2Z" />
+                    <path d="m7 13 5-4 5 4" />
+                  </svg>
+                )}
+                <span><strong>{label}</strong><span class="job-tip">{tip}</span></span>
+              </summary>
+              {examples.length ? (
+                <ul class="job-picks" aria-label={label + ' S-tier heroes in Onslaught'}>
+                  {examples.map(({ slug, face, alliance }) => (
+                    <li>
+                      <a href={people[slug].href} title={people[slug].full + ' · Hero Guide'}>
+                        <img src={face} width="36" height="36" loading="lazy" alt="" />
+                        <span>{people[slug].name}<small>{alliance}</small></span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="job-empty">No S-tier heroes for this role in Onslaught yet.</p>
+              )}
+            </details>
+          ))}
+        </div>
+      </article>
+      <HordeScores bySlug={bySlug} />
+    </section>
+  </div>
+</Shell>

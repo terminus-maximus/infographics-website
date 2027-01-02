@@ -1,0 +1,1072 @@
+/* Keep the roster and sheets independent from the site's header, cover, viewer and footer. */
+.horde-content {
+  --gold: var(--tm-gold);
+  --edge: var(--tm-edge);
+  --muted: var(--tm-muted);
+  --copy: var(--tm-copy);
+  --paper: var(--tm-fg);
+  --ink: var(--tm-bg);
+  --tone: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--tm-fg);
+}
+.horde-content :is(h2, h3, p) {
+  text-wrap: pretty;
+}
+:where(.horde-content) * {
+  box-sizing: border-box;
+}
+:where(.horde-content) h2,
+:where(.horde-content) h3,
+:where(.horde-content) p {
+  margin: 0;
+}
+:where(.horde-content) a {
+  color: var(--gold);
+  text-underline-offset: 3px;
+  text-decoration: none;
+}
+:where(.horde-content) a:hover,
+:where(.horde-content) button[data-show]:hover,
+:where(.horde-content) #reset:hover {
+  text-decoration: underline;
+}
+:where(.horde-content) button,
+:where(.horde-content) select,
+:where(.horde-content) input {
+  font: inherit;
+  color: inherit;
+}
+:where(.horde-content) button,
+:where(.horde-content) select,
+:where(.horde-content) summary {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+:where(.horde-content) button {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+:where(.horde-content) [hidden] {
+  display: none !important;
+}
+:where(.horde-content) :focus-visible {
+  outline: 3px solid #fff1ab;
+  outline-offset: 3px;
+}
+:where(.horde-content) .wrap {
+  width: min(1180px, 92%);
+  margin-inline: auto;
+}
+:where(.horde-content) .tracks,
+:where(.horde-content) .filters,
+:where(.horde-content) .filter-row,
+:where(.horde-content) .finder,
+:where(.horde-content) .summary,
+:where(.horde-content) .role,
+:where(.horde-content) .who,
+:where(.horde-content) .metrics,
+:where(.horde-content) .event-label,
+:where(.horde-content) .full,
+:where(.horde-content) .key,
+:where(.horde-content) .dialog-top {
+  display: flex;
+  align-items: center;
+}
+:where(.horde-content) button[data-show],
+:where(.horde-content) #reset {
+  color: var(--gold);
+  font-size: 0.84rem;
+  font-weight: 500;
+  min-height: 40px;
+}
+:where(.horde-content) .tracks button[aria-pressed='false']:hover {
+  color: white;
+  background: #33322b;
+}
+:where(.horde-content) .filters {
+  gap: 1rem;
+  justify-content: space-between;
+}
+:where(.horde-content) .tracks {
+  gap: 7px;
+}
+:where(.horde-content) .tracks button,
+:where(.horde-content) .finder,
+:where(.horde-content) #role {
+  background: #151514;
+  color: var(--copy);
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  font-size: 0.875rem;
+  min-height: 44px;
+  padding: 0 16px;
+}
+:where(.horde-content) .tracks button[aria-pressed='true'] {
+  background: #302919;
+  color: var(--gold);
+  border-color: #b28e42;
+}
+:where(.horde-content) .filter-row {
+  gap: 12px;
+}
+:where(.horde-content) .finder {
+  gap: 9px;
+  color: #c5bda9;
+  max-width: 340px;
+  min-width: 0;
+  padding: 0 12px;
+}
+:where(.horde-content) .finder:focus-within,
+:where(.horde-content) #role:focus-visible {
+  outline: 2px solid var(--gold);
+}
+:where(.horde-content) .finder input {
+  border: none;
+  outline: none;
+  background: none;
+  min-width: 0;
+  width: 100%;
+  color: var(--paper);
+  padding: 9px 0;
+}
+:where(.horde-content) .finder input::placeholder {
+  color: #acaaa3;
+}
+:where(.horde-content) #role {
+  min-width: 145px;
+  padding: 0 10px;
+}
+:where(.horde-content) .summary,
+:where(.horde-content) .key {
+  font-size: 0.79rem;
+  color: var(--muted);
+  gap: 16px;
+  min-height: 44px;
+}
+:where(.horde-content) .summary {
+  justify-content: flex-start;
+}
+:where(.horde-content) .roster {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 322px;
+  gap: 24px;
+  align-items: start;
+}
+:where(.horde-content) #board {
+  min-width: 0;
+  display: grid;
+  gap: 15px;
+}
+:where(.horde-content) .lane,
+:where(.horde-content) .none,
+:where(.horde-content) #inspect,
+:where(.horde-content) #sheet,
+:where(.horde-content) .box {
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: #151514;
+}
+:where(.horde-content) [data-tier='S'] {
+  --tone: #f5ca63;
+}
+:where(.horde-content) [data-tier='A'] {
+  --tone: #8fdbaf;
+}
+:where(.horde-content) [data-tier='B'] {
+  --tone: #94bfee;
+}
+:where(.horde-content) [data-tier='C'] {
+  --tone: #c5afdf;
+}
+:where(.horde-content) [data-tier='D'] {
+  --tone: #e5a779;
+}
+:where(.horde-content) [data-tier='F'] {
+  --tone: #ee8e89;
+}
+:where(.horde-content) .advice .preview-rating {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+:where(.horde-content) .advice .preview-rating small {
+  display: block;
+  color: var(--copy);
+  font-weight: 500;
+}
+:where(.horde-content) .advice .role-score {
+  display: inline-block;
+  font-size: 0.89rem;
+  font-weight: 600;
+  padding-block: 6px;
+}
+:where(.horde-content) .lane h2 {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 7px 14px;
+  gap: 11px;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  font-weight: 640;
+  border-bottom: 1px solid color-mix(in srgb, var(--tone) 14%, transparent);
+  border-radius: 13px 13px 0 0;
+  background: linear-gradient(105deg, color-mix(in srgb, var(--tone) 12%, #121310), #171716);
+}
+:where(.horde-content) .range {
+  font-weight: 450;
+  color: var(--tone);
+  font-size: 0.8rem;
+}
+:where(.horde-content) .lane h2 small {
+  font-size: 0.75rem;
+  font-weight: 450;
+  color: var(--muted);
+  margin-left: auto;
+}
+:where(.horde-content) .letter {
+  display: inline-grid;
+  place-items: center;
+  background: var(--tone);
+  color: #14120b;
+  min-width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 6px;
+  font-size: 1.18rem;
+  font-weight: 790;
+  line-height: 1;
+}
+:where(.horde-content) .tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  align-items: start;
+  gap: 9px 1px;
+  padding: 13px 9px;
+}
+:where(.horde-content) .tiles button {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--copy);
+  padding: 4px 0 5px;
+  border-radius: 9px;
+  min-width: 0;
+  position: relative;
+}
+:where(.horde-content) .tiles button > span:last-child {
+  width: 100%;
+  font-size: 0.76rem;
+  line-height: 1.26;
+  font-weight: 490;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+:where(.horde-content) .tiles button:hover,
+:where(.horde-content) .tiles button[aria-pressed='true'] {
+  color: var(--paper);
+  background: #ffffff08;
+}
+:where(.horde-content) .tiles button[aria-pressed='true'] {
+  color: var(--gold);
+}
+:where(.horde-content) .portrait {
+  display: block;
+  position: relative;
+  border-radius: 50%;
+  width: min(66px, 86%);
+  aspect-ratio: 1;
+}
+:where(.horde-content) .portrait img,
+:where(.horde-content) .who img {
+  display: block;
+  border-radius: 50%;
+}
+:where(.horde-content) .portrait img {
+  width: 100%;
+  height: 100%;
+}
+:where(.horde-content) .tiles button:hover .portrait,
+:where(.horde-content) .tiles button[aria-pressed='true'] .portrait {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+:where(.horde-content) i {
+  font-style: normal;
+  color: #f3dfb3;
+  background: #342919;
+  border: 1px solid #998359;
+  font-size: 0.69rem;
+  font-weight: 630;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+:where(.horde-content) .portrait i {
+  position: absolute;
+  right: -1px;
+  bottom: 1px;
+}
+:where(.horde-content) #inspect {
+  position: sticky;
+  top: 12px;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+:where(.horde-content) .who {
+  gap: 14px;
+  padding: 18px;
+  background: radial-gradient(ellipse at left bottom, #383226, #1f1e1a);
+  border-bottom: 1px solid #564a32;
+}
+:where(.horde-content) .who h2 {
+  font-size: 1.43rem;
+  line-height: 1.2;
+  letter-spacing: -0.036em;
+  overflow-wrap: anywhere;
+}
+:where(.horde-content) .who small {
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: #d8c697;
+  display: block;
+  margin-bottom: 5px;
+}
+:where(.horde-content) .advice {
+  padding: 17px;
+  font-size: 0.875rem;
+  color: var(--copy);
+  line-height: 1.6;
+}
+:where(.horde-content) .role {
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.83rem;
+}
+:where(.horde-content) .role b {
+  font-size: 0.94rem;
+  color: var(--paper);
+}
+:where(.horde-content) .role .letter,
+:where(.horde-content) #bands .letter,
+:where(.horde-content) #matrix .letter {
+  min-width: 1.55rem;
+  height: 1.55rem;
+  font-size: 0.99rem;
+  border-radius: 5px;
+}
+:where(.horde-content) .relic,
+:where(.horde-content) .caution {
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+:where(.horde-content) .caution,
+:where(.horde-content) .judgment {
+  color: #efcd83;
+}
+:where(.horde-content) .judgment {
+  font-size: 0.82rem;
+  margin: 8px 0;
+}
+:where(.horde-content) .judgment span {
+  color: var(--muted);
+  padding: 0 4px;
+}
+:where(.horde-content) .numbers,
+:where(.horde-content) .event,
+:where(.horde-content) .refs {
+  border-top: 1px solid var(--edge);
+  padding-top: 13px;
+  margin-top: 14px;
+}
+:where(.horde-content) .numbers h3,
+:where(.horde-content) .event-label {
+  font-size: 0.79rem;
+  font-weight: 550;
+  color: var(--paper);
+  margin-bottom: 6px;
+}
+:where(.horde-content) .metrics {
+  gap: 2px;
+  justify-content: space-between;
+  text-align: center;
+}
+:where(.horde-content) .metrics div {
+  display: flex;
+  flex-direction: column;
+  padding: 2px 3px;
+  gap: 2px;
+}
+:where(.horde-content) .metrics span {
+  font-size: 0.69rem;
+  color: var(--muted);
+}
+:where(.horde-content) .metrics b {
+  font-size: 1.05rem;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+:where(.horde-content) .metrics .current :is(b, span) {
+  color: var(--gold);
+}
+:where(.horde-content) .metrics div:last-child {
+  border-left: 1px solid #48463f;
+  padding-left: 12px;
+  color: white;
+}
+:where(.horde-content) .other-mode {
+  color: var(--gold);
+  font-size: 0.8rem;
+  text-align: left;
+  display: block;
+  min-height: 36px;
+  width: 100%;
+}
+:where(.horde-content) .other-mode:hover {
+  text-decoration: underline;
+}
+:where(.horde-content) .other-mode + :is(.refs, .event) {
+  margin-top: 4px;
+}
+:where(.horde-content) .event-label {
+  justify-content: space-between;
+  gap: 5px;
+}
+:where(.horde-content) .event strong {
+  color: var(--gold);
+  white-space: nowrap;
+}
+:where(.horde-content) .event p,
+:where(.horde-content) .refs {
+  font-size: 0.795rem;
+}
+:where(.horde-content) .event a,
+:where(.horde-content) .refs a {
+  display: block;
+  font-size: 0.79rem;
+  padding: 6px 0 0;
+}
+:where(.horde-content) .refs summary {
+  cursor: pointer;
+  color: #d7ceb8;
+  min-height: 33px;
+}
+:where(.horde-content) .refs .check {
+  margin-top: 12px;
+}
+:where(.horde-content) .refs .check b {
+  color: var(--paper);
+}
+:where(.horde-content) .full,
+:where(.horde-content) .none button {
+  font-weight: 570;
+  color: var(--ink);
+  background: var(--gold);
+  border-radius: 8px;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 14px;
+  margin-top: 12px;
+}
+:where(.horde-content) .full:hover,
+:where(.horde-content) .none button:hover {
+  background: #ffda80;
+  text-decoration: none;
+}
+:where(.horde-content) .key {
+  margin: 8px auto;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+:where(.horde-content) .key span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+:where(.horde-content) .none {
+  padding: 1.5rem;
+}
+:where(.horde-content) .none h2 {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+:where(.horde-content) .roster.empty {
+  display: block;
+}
+:where(.horde-content) .roster.empty #inspect {
+  display: none;
+}
+:where(.horde-content) .board-end {
+  border-top: 1px solid var(--edge);
+  padding: 28px 0 44px;
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 60px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+:where(.horde-content) .board-end h2 {
+  font-size: 1.07rem;
+  color: var(--paper);
+  margin-bottom: 10px;
+}
+:where(.horde-content) .board-end a,
+:where(.horde-content) .board-end p {
+  display: block;
+  margin-bottom: 8px;
+}
+body:has(.horde-content dialog[open]) {
+  overflow: hidden;
+}
+:where(.horde-content) dialog {
+  color: inherit;
+  padding: 0;
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+  width: min(670px, 94vw);
+  max-width: none;
+}
+:where(.horde-content) dialog::backdrop {
+  background: #040403cb;
+  backdrop-filter: blur(3px);
+}
+:where(.horde-content) .dialog-top {
+  padding: 10px 12px 10px 22px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  justify-content: space-between;
+  background: #201f1b;
+  border-bottom: 1px solid #53472f;
+}
+:where(.horde-content) .dialog-top h2 {
+  font-size: 1.25rem;
+}
+:where(.horde-content) .dismiss {
+  background: #ffffff0b;
+  line-height: 1;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  font-size: 1.6rem;
+  border-radius: 50%;
+}
+:where(.horde-content) .dismiss:hover {
+  color: var(--gold);
+}
+:where(.horde-content) #sheet {
+  width: min(470px, 94vw);
+}
+:where(.horde-content) #sheet .dismiss {
+  position: absolute;
+  right: 10px;
+  top: 12px;
+}
+:where(.horde-content) #sheet .who {
+  padding-right: 60px;
+}
+:where(.horde-content) .bodytext {
+  padding: 18px 22px;
+  font-size: 0.9rem;
+  color: var(--copy);
+  line-height: 1.61;
+}
+:where(.horde-content) .bodytext h3 {
+  color: var(--gold);
+  font-size: 1.05rem;
+  margin: 20px 0 6px;
+}
+:where(.horde-content) .bodytext p {
+  margin-bottom: 12px;
+}
+:where(.horde-content) .bodytext strong {
+  color: var(--paper);
+}
+:where(.horde-content) #bands {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+  margin: 12px 0;
+}
+:where(.horde-content) #bands > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #242421;
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-size: 0.81rem;
+}
+:where(.horde-content) #bands b {
+  margin-left: auto;
+  font-weight: 500;
+}
+:where(.horde-content) table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: center;
+  font-size: 0.83rem;
+  font-variant-numeric: tabular-nums;
+}
+:where(.horde-content) th {
+  font-weight: 550;
+}
+:where(.horde-content) th:first-child {
+  text-align: left;
+}
+:where(.horde-content) th,
+:where(.horde-content) td {
+  border-bottom: 1px solid #ffffff14;
+}
+:where(.horde-content) #matrix table {
+  margin-bottom: 12px;
+}
+:where(.horde-content) #matrix th,
+:where(.horde-content) #matrix td {
+  padding: 6px;
+}
+:where(.horde-content) #matrix th {
+  color: var(--muted);
+}
+:where(.horde-content) .scrolltable {
+  overflow: auto;
+  max-height: 60dvh;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+}
+:where(.horde-content) #original thead th {
+  position: sticky;
+  top: 0;
+  background: #2d2b24;
+  z-index: 1;
+}
+:where(.horde-content) #original tbody th button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-align: left;
+  line-height: 1.2;
+  width: 100%;
+}
+:where(.horde-content) #original button {
+  min-height: 45px;
+  color: inherit;
+  padding: 4px 7px;
+  font-weight: 500;
+}
+:where(.horde-content) #original button:hover,
+:where(.horde-content) #original .active,
+:where(.horde-content) #original th:is([aria-sort='descending'], [aria-sort='ascending']) {
+  color: var(--gold);
+}
+:where(.horde-content) #original th[aria-sort='ascending'] button::after {
+  content: ' ↑';
+}
+:where(.horde-content) #original th[aria-sort='descending'] button::after {
+  content: ' ↓';
+}
+:where(.horde-content) #original tbody tr:hover {
+  background: #fff1;
+}
+:where(.horde-content) #original td {
+  padding: 5px 6px;
+}
+:where(.horde-content) #original :focus-visible {
+  outline-offset: -3px;
+}
+@media (min-width: 1260px) {
+  :where(.horde-content) .tiles[data-count='10'] {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1050px) {
+  :where(.horde-content) .roster {
+    gap: 16px;
+    grid-template-columns: minmax(0, 1fr) 305px;
+  }
+  :where(.horde-content) .tiles {
+    grid-template-columns: repeat(auto-fill, minmax(81px, 1fr));
+  }
+}
+@media (max-width: 920px) {
+  :where(.horde-content) #inspect {
+    display: none;
+  }
+  :where(.horde-content) .roster {
+    display: block;
+  }
+  :where(.horde-content) .tracks button {
+    padding: 0 12px;
+  }
+  :where(.horde-content) .filter-row {
+    gap: 8px;
+  }
+  :where(.horde-content) .finder {
+    max-width: 235px;
+  }
+  :where(.horde-content) #role {
+    min-width: 125px;
+  }
+  :where(.horde-content) #sheet {
+    max-height: 86dvh;
+  }
+}
+@media (max-width: 765px) {
+  :where(.horde-content) .filters {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  :where(.horde-content) .finder {
+    flex: 1;
+  }
+  :where(.horde-content) .finder {
+    max-width: none;
+  }
+  :where(.horde-content) .tracks {
+    display: grid;
+    grid-template-columns: 0.65fr 1.2fr 1fr 1fr;
+    gap: 6px;
+  }
+  :where(.horde-content) .tracks button {
+    padding: 0 6px;
+  }
+  :where(.horde-content) .board-end {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+@media (max-width: 560px) {
+  :where(.horde-content) .wrap {
+    width: calc(100% - 28px);
+  }
+  :where(.horde-content) .filters {
+    gap: 8px;
+  }
+  :where(.horde-content) .tracks button,
+  :where(.horde-content) .finder,
+  :where(.horde-content) #role {
+    min-height: 42px;
+    font-size: 0.79rem;
+    border-radius: 7px;
+  }
+  :where(.horde-content) .finder {
+    padding: 0 8px;
+    gap: 6px;
+  }
+  :where(.horde-content) .finder input {
+    font-size: 1rem;
+  }
+  :where(.horde-content) .finder input::placeholder {
+    font-size: 0.76rem;
+  }
+  :where(.horde-content) #role {
+    min-width: 111px;
+    max-width: 42%;
+    padding: 0 4px;
+  }
+  :where(.horde-content) .summary,
+  :where(.horde-content) .key,
+  :where(.horde-content) #reset {
+    font-size: 0.69rem;
+    gap: 8px;
+  }
+  :where(.horde-content) .summary {
+    min-height: 39px;
+  }
+  :where(.horde-content) .lane h2 {
+    font-size: 0.91rem;
+    padding: 6px 10px;
+    min-height: 41px;
+    gap: 9px;
+  }
+  :where(.horde-content) .range {
+    font-size: 0.75rem;
+  }
+  :where(.horde-content) .letter {
+    min-width: 1.6rem;
+    height: 1.6rem;
+    font-size: 1rem;
+  }
+  :where(.horde-content) .tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px 1px;
+    padding: 10px 6px;
+  }
+  :where(.horde-content) .tiles[data-count='5'],
+  :where(.horde-content) .tiles[data-count='10'] {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  :where(.horde-content) .tiles:is([data-count='5'], [data-count='10']) button > span:last-child {
+    font-size: clamp(0.59rem, 2.85vw, 0.76rem);
+  }
+  :where(.horde-content) .tiles[data-count='9'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  :where(.horde-content) .tiles button > span:last-child {
+    font-size: 0.715rem;
+    line-height: 1.28;
+  }
+  :where(.horde-content) .portrait {
+    width: min(62px, 84%);
+  }
+  :where(.horde-content) .key {
+    padding: 6px 0;
+    gap: 8px 14px;
+  }
+  :where(.horde-content) .key span:last-child {
+    width: 100%;
+  }
+  :where(.horde-content) #sheet {
+    position: fixed;
+    inset: auto 0 0;
+    margin: 0;
+    width: 100%;
+    border-radius: 19px 19px 0 0;
+    max-height: 88dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  :where(.horde-content) .who img {
+    width: 65px;
+    height: 65px;
+  }
+  :where(.horde-content) .who h2 {
+    font-size: 1.25rem;
+  }
+  :where(.horde-content) .dialog-top {
+    padding: 6px 8px 6px 13px;
+  }
+  :where(.horde-content) .dialog-top h2 {
+    font-size: 1.08rem;
+  }
+  :where(.horde-content) .bodytext {
+    padding: 13px;
+    font-size: 0.845rem;
+  }
+  :where(.horde-content) #bands {
+    grid-template-columns: 1fr;
+  }
+  :where(.horde-content) table {
+    font-size: 0.72rem;
+  }
+  :where(.horde-content) #matrix th,
+  :where(.horde-content) #matrix td {
+    padding: 5px 2px;
+  }
+  :where(.horde-content) #original button {
+    font-size: 0.68rem;
+    padding: 4px 3px;
+  }
+  :where(.horde-content) #original th button img,
+  :where(.horde-content) #original i {
+    display: none;
+  }
+  :where(.horde-content) #original td {
+    padding: 3px 1px;
+  }
+  :where(.horde-content) #original tbody th button {
+    overflow-wrap: anywhere;
+  }
+  :where(.horde-content) #original thead button {
+    white-space: nowrap;
+    padding-inline: 1px;
+  }
+  :where(.horde-content) #original thead th {
+    line-height: 1.1;
+  }
+  :where(.horde-content) #original thead th:first-child {
+    padding-left: 3px;
+  }
+  :where(.horde-content) #scores .bodytext {
+    padding: 10px 7px 14px;
+  }
+  :where(.horde-content) #score-info {
+    font-size: 0.79rem;
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 410px) {
+  :where(.horde-content) #original thead button::after {
+    display: block;
+  }
+}
+@media (min-width: 450px) and (max-width: 560px) {
+  :where(.horde-content) .tiles {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (max-width: 359px) {
+  :where(.horde-content) .wrap {
+    width: calc(100% - 20px);
+  }
+  :where(.horde-content) .finder input::placeholder {
+    font-size: 0.69rem;
+  }
+  :where(.horde-content) .tiles button > span:last-child {
+    font-size: 0.67rem;
+  }
+  :where(.horde-content) .metrics span {
+    font-size: 0.65rem;
+  }
+  :where(.horde-content) .advice {
+    padding: 14px;
+  }
+  :where(.horde-content) .tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+:where(.horde-content) #example {
+  background: #1c1b16;
+  border-radius: 10px;
+  border: 1px solid #524932;
+  margin-bottom: 16px;
+}
+:where(.horde-content) #example summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 6px 15px;
+  font-size: 0.89rem;
+  font-weight: 550;
+  color: #ead49c;
+  list-style: none;
+}
+:where(.horde-content) #example summary::-webkit-details-marker {
+  display: none;
+}
+:where(.horde-content) #example summary:after {
+  content: '+';
+  font-size: 1.26rem;
+  line-height: 1.2;
+}
+:where(.horde-content) #example[open] summary:after {
+  content: '−';
+}
+:where(.horde-content) .mini {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  font-size: 0.76rem;
+}
+:where(.horde-content) .mini img {
+  margin-left: -5px;
+  border: 1px solid #494239;
+  border-radius: 50%;
+}
+:where(.horde-content) .mini b {
+  margin-inline: 7px;
+}
+:where(.horde-content) #example[open] .mini {
+  visibility: hidden;
+}
+:where(.horde-content) #example-copy,
+:where(.horde-content) .four {
+  display: flex;
+  align-items: center;
+}
+:where(.horde-content) #example-copy {
+  gap: 24px;
+  padding: 0 15px 16px;
+  font-size: 0.85rem;
+  color: var(--copy);
+  line-height: 1.6;
+}
+:where(.horde-content) #example-copy a {
+  display: inline-block;
+  padding-top: 5px;
+  font-size: 0.79rem;
+}
+:where(.horde-content) .four {
+  gap: 8px;
+  flex-shrink: 0;
+}
+:where(.horde-content) .four > * {
+  width: 78px;
+  text-align: center;
+  display: grid;
+  place-items: center;
+  gap: 5px;
+  font-size: 0.73rem;
+}
+:where(.horde-content) .four img {
+  border-radius: 50%;
+}
+:where(.horde-content) .four button:hover {
+  color: var(--gold);
+}
+:where(.horde-content) .four b {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  font-size: 1rem;
+  border-radius: 50%;
+  border: 1px dashed var(--muted);
+  color: var(--gold);
+}
+@media (max-width: 875px) {
+  :where(.horde-content) #example-copy {
+    display: block;
+  }
+  :where(.horde-content) .four {
+    justify-content: flex-start;
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 560px) {
+  :where(.horde-content) #example summary {
+    padding: 6px 9px;
+    font-size: 0.8rem;
+    gap: 5px;
+  }
+  :where(.horde-content) .mini img {
+    width: 24px;
+    height: 24px;
+  }
+  :where(.horde-content) .mini b {
+    margin-inline: 4px;
+  }
+  :where(.horde-content) .four {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: start;
+    gap: 2px;
+  }
+  :where(.horde-content) .four > * {
+    width: 100%;
+    font-size: 0.66rem;
+  }
+  :where(.horde-content) .four img,
+  :where(.horde-content) .four b {
+    width: 42px;
+    height: 42px;
+  }
+  :where(.horde-content) #example-copy {
+    padding: 0 6px 12px;
+  }
+  :where(.horde-content) #example-copy > div:last-child {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 359px) {
+  :where(.horde-content) .mini img {
+    display: none;
+  }
+  :where(.horde-content) .four > * {
+    font-size: 0.58rem;
+  }
+}

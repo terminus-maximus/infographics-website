@@ -1,0 +1,17 @@
+---
+import { scoringUrl } from '../../../data/horde/helpers';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(scoringUrl, Astro.site)} />
+    <title>Onslaught scoring | Terminus Maximus</title>
+    <script is:inline define:vars={{scoringUrl}}>
+      window.location.replace(scoringUrl + location.search + (location.hash || '#matrix'));
+    </script>
+    <noscript><meta http-equiv="refresh" content={`0; url=${scoringUrl}`} /></noscript>
+  </head>
+  <body><p><a href={scoringUrl}>Onslaught scoring →</a></p></body>
+</html>
