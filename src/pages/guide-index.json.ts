@@ -43,8 +43,9 @@ export function GET() {
     const heroes = teamCores[team].length === 5 ? 'five core heroes' : 'core heroes best flex heroes';
     names.set(teamHref(team), [team + ' Raid Team', 'Guild Raid ' + heroes + ' build order rankings ' + tactics[team].search]);
   }
-  names.set('/horde/', ['Horde guides', 'Survival Onslaught Legendary Release Events LRE team roles scores']);
+  names.set('/horde/', ['Horde guides', 'Survival Onslaught Legendary Release Events LRE team roles Horde scores January preview']);
   names.set('/horde/onslaught/', ['Onslaught tiers', 'Horde honour alliance wave clear heal repair summons support']);
+  names.set('/horde/onslaught/scoring/', ['Onslaught scoring', 'Horde matchups A2 heroes A3 enemies attack toughness wave clear healing repair revive summons support damage armour Hormagaunt Tyranid Warrior Tyrant Guard passive active relic']);
   names.set('/horde/survival/', ['Survival events', 'Horde archive creator tier lists']);
   names.set('/horde/survival/tiers/', ['Survival tiers', 'Horde general tier list hero rankings']);
   for (const event of horde.events) {
@@ -75,6 +76,7 @@ export function GET() {
     '/guild-raid/',
     '/campaigns/',
     '/replay-library/',
+    '/horde/',
     '/lre/',
     '/guild-wars/',
     '/events/',

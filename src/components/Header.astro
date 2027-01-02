@@ -19,6 +19,7 @@ const groups: [string,string,string,string[][]][] = [
   ['Guild Raid','/guild-raid/','guild_raid',[[currentGuildRaidSeason.title,currentGuildRaidSeason.href],[nextGuildRaidSeason.title,nextGuildRaidSeason.href],['Boss Meta Guide','/guild-raid/boss-meta/'],['Raid Meta',raidMetaHref],['Replay Library','/replay-library/'],['Season archive','/guild-raid/archive/']]],
   ['Guild Wars','/guild-wars/','guild_wars',[['Attack','/guild-wars/attack/'],['Defense','/guild-wars/defend/']]],
   ['Hero Guides','/heroes/','heroes',[['All heroes','/heroes/'],[skillAcademy.title,skillAcademy.href],['Monthly Top 10','/heroes/top-10/'],['How scoring works','/heroes/#scoring']]],
+  ['Horde','/horde/','horde',[['Onslaught tiers','/horde/onslaught/'],['Onslaught scoring','/horde/onslaught/scoring/'],['Legendary Release Events','/lre/'],['Survival events','/horde/survival/'],['Survival tiers','/horde/survival/tiers/'],['Horde scores','/horde/#scores']]],
   ['Incursion','/incursion-mow/','incursion',[['Biovore','/incursion-mow/biovore/'],['Plagueburst Crawler','/incursion-mow/plagueburst-crawler/'],['Zkar','/incursion-mow/zkar/']]],
   ['Legendary Events','/lre/','legendary',lreEvents.map(event => [event.character, event.href + '/'])],
   ['News','/news/','news',newsArticles.map(a => [a.title,a.href])],
@@ -27,7 +28,7 @@ const groups: [string,string,string,string[][]][] = [
 const menuId: Record<string,string> = {
   graphics:'start-here-menu', heroes:'hero-guides-menu', guild_raid:'guild-raid-menu',
   campaigns:'campaign-guides-menu', ce_guides:'ce-guides-menu', guild_wars:'guild-wars-menu',
-  incursion:'incursion-menu', game_events:'events-menu', legendary:'lre-menu', news:'news-menu',
+  horde:'horde-menu', incursion:'incursion-menu', game_events:'events-menu', legendary:'lre-menu', news:'news-menu',
 };
 const path = Astro.url.pathname;
 const selected = (href:string) => path===href ? 'page' : href!=='/' && path.startsWith(href) ? 'location' : undefined;

@@ -1,0 +1,67 @@
+---
+interface Entry {
+  hero: { slug: string, name: string, portrait: string }
+  rank: number
+  combatRank: number
+  combat: number
+  factors: Record<string, number>
+  score: number
+  restored?: number
+  revive?: {expected: number}
+  fresh?: {rounds: number[], fighters: number}
+  wounded?: {rounds: number[], fighters: number}
+  extra?: number
+  saved?: number
+  note?: string
+  kind?: string
+}
+interface Props {
+  role: 'wave-clear' | 'healing' | 'summons' | 'support'
+  rows: Entry[]
+  columns: ReadonlyArray<readonly [string, string, string]>
+  weights: Record<string, number>
+}
+const { rows, columns, weights, role } = Astro.props;
+const healer = role === 'healing';
+const wave = role === 'wave-clear';
+const hp = (n: number) => Math.round(n).toLocaleString('en-US');
+const percent = (weight: number) => weight + '%';
+const counts = (fresh:number, wounded:number, suffix:string) => fresh === wounded ? fresh + (fresh === 1 && suffix === ' waves' ? ' wave' : suffix) : fresh + ' vs ' + wounded;
+const label = { 'wave-clear': 'Wave Clear', healing:'Heal and repair',summons:'Summons',support:'Support' }[role];
+---
+<table class="role-ranks" aria-label={label + ' scores, highest first'}>
+  <thead>
+    <tr>
+      <th scope="col">Hero <small>{wave ? 'Gaunt kills and test conditions' : healer ? 'Combat rank and score' : 'Combat rank and test conditions'}</small></th>
+      {columns.map(([key, title]) => (
+        <th scope="col">{title}<small>{key in weights ? percent(weights[key]) : 'Per wave'}</small></th>
+      ))}
+      <th scope="col">Role score</th>
+    </tr>
+  </thead>
+  <tbody>
+    {rows.map(({hero, rank, combatRank, combat, factors, score, restored, revive, extra, saved, note, kind, fresh, wounded}) => (
+      <tr id={'score-'+hero.slug} data-wave-rank={wave ? hero.slug : undefined} data-healing-rank={healer ? hero.slug : undefined} data-support-rank={role==='support' ? hero.slug : undefined} data-summons-rank={role==='summons' ? hero.slug : undefined}>
+        <th scope="row">
+          <div class="rank-name">
+            <span class="rank-number">{rank}</span>
+            <img src={hero.portrait} width="34" height="34" alt="" loading="lazy" />
+            <span><a href={'#a3/' + hero.slug}>{hero.name}</a>{!wave && <small>Combat #{combatRank} · {combat.toFixed(2)}</small>}</span>
+          </div>
+          {note && <small class="role-condition">{extra && extra > 0 ? <b>{kind === 'ranged' ? 'Ranged' : 'Melee'} · </b> : null}{note}</small>}
+        </th>
+        {columns.map(([key, , short]) => (
+          <td><small aria-hidden="true">{short}</small><span data-factor={key}>{factors[key].toFixed(2)}</span>
+            {key === 'healing' && restored !== undefined && <small class="recovered-hp">{hp(restored)} HP</small>}
+            {key === 'revive' && revive && revive.expected > 0 && <small class="expected-revives">{revive.expected} / run</small>}
+            {key === 'replacement' && fresh && wounded && <small class="summon-waves">{counts(fresh.rounds.length, wounded.rounds.length, ' waves')}</small>}
+            {key === 'total' && fresh && wounded && <small class="summon-count">{counts(fresh.fighters, wounded.fighters, ' / run')}</small>}
+            {key === 'damage' && extra !== undefined && <small class="extra-hp">{hp(extra)} HP</small>}
+            {key === 'protection' && saved !== undefined && <small class="saved-hp">{hp(saved)} HP</small>}
+          </td>
+        ))}
+        <td class="role-total">{wave && <small aria-hidden="true">Role score</small>}<strong>{score.toFixed(2)}</strong></td>
+      </tr>
+    ))}
+  </tbody>
+</table>

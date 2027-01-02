@@ -47,7 +47,7 @@
   gap: 0 24px;
   margin: 6px 0 -9px;
 }
-.tm-guide.tm-horde .horde-actions button {
+.tm-guide.tm-horde .horde-actions :is(button, a) {
   cursor: pointer;
   color: var(--tm-gold);
   font-size: 0.89rem;
@@ -58,9 +58,13 @@
   font-weight: 530;
   text-align: left;
 }
-.tm-guide.tm-horde .horde-actions button:hover {
+.tm-guide.tm-horde .horde-actions :is(button, a):hover {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+.tm-guide.tm-horde .advice .matchup-link {
+  display: block;
+  width: fit-content;
 }
 .tm-horde .horde-content > .wrap:first-of-type {
   margin-top: 19px;
@@ -244,7 +248,7 @@
     gap: 0 19px;
     margin: 2px 0 -13px;
   }
-  .tm-guide.tm-horde .horde-actions button {
+  .tm-guide.tm-horde .horde-actions :is(button, a) {
     font-size: 0.805rem;
     text-shadow:
       0 1px 5px #080807,
@@ -338,7 +342,7 @@
   .tm-guide.tm-horde .horde-actions {
     gap: 15px;
   }
-  .tm-guide.tm-horde .horde-actions button {
+  .tm-guide.tm-horde .horde-actions :is(button, a) {
     font-size: 0.75rem;
   }
   .tm-horde .horde-content .wrap {
@@ -581,15 +585,11 @@
     max-width: 100%;
   }
   .tm-horde .who,
-  .tm-horde .role,
-  .tm-horde .horde-content .job {
+  .tm-horde .role {
     flex-wrap: wrap;
   }
   .tm-horde .role > span:not(.letter) {
     display: none;
-  }
-  .tm-horde #scores #original {
-    min-width: 430px;
   }
 }
 
@@ -605,5 +605,78 @@
   .tm-horde .metrics div:last-child {
     border: 0;
     padding: 2px 3px;
+  }
+}
+
+/* Onslaught keeps both filters visible, even when a player has picked a role. */
+.tm-guide.horde-onslaught .horde-actions a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+.horde-onslaught .filters {
+  display: grid;
+  grid-template-columns: auto auto minmax(10rem, 14rem);
+  gap: 10px 20px;
+}
+.horde-onslaught .filters .tracks button {
+  padding-inline: 12px;
+  white-space: nowrap;
+}
+.horde-onslaught .roles .short {
+  display: none;
+}
+@container reading (width < 70rem) {
+  .horde-onslaught .filters {
+    grid-template-columns: 1fr minmax(10rem, 17rem);
+  }
+  .horde-onslaught .filters .roles {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: 0.9fr 1.2fr 1.34fr 1.1fr 1fr;
+  }
+  .horde-onslaught .filters .tracks button {
+    padding-inline: 8px;
+  }
+}
+@container reading (width < 40rem) {
+  .horde-onslaught .filters {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 7px;
+  }
+  .horde-onslaught .filters .tracks button {
+    padding-inline: 4px;
+  }
+  .horde-onslaught .filters .finder {
+    max-width: none;
+  }
+}
+@container reading (width < 32rem) {
+  .horde-onslaught .filters .tracks {
+    grid-template-columns: 0.7fr 1.25fr 1fr 1fr;
+    gap: 4px;
+  }
+  .horde-onslaught .filters .roles {
+    grid-template-columns: 0.62fr 0.84fr 0.8fr 1.4fr 1.18fr;
+  }
+  .horde-onslaught .filters .tracks button {
+    font-size: clamp(0.72rem, 3.5cqi, 0.84rem);
+    padding-inline: 2px;
+  }
+  .horde-onslaught .roles .long {
+    display: none;
+  }
+  .horde-onslaught .roles .short {
+    display: inline;
+  }
+}
+@container reading (width < 18rem) {
+  .horde-onslaught .filters .tracks {
+    grid-template-columns: 1fr 1fr;
+  }
+  .horde-onslaught .filters .roles button:first-child {
+    grid-column: 1 / -1;
   }
 }

@@ -1,0 +1,2895 @@
+{
+  "version": "1.45.68",
+  "configHash": "309890ebe1ae812e76663177937355af",
+  "tier": 21,
+  "enemies": [
+    {
+      "code": "tyranNpc1Hormagaunt:36",
+      "name": "Hormagaunt",
+      "variant": 36,
+      "row_index": 35,
+      "rank_label": "A1",
+      "health": 5506,
+      "armor": 893,
+      "damage": 3306,
+      "traits": [
+        "InstinctiveBehaviour",
+        "BattleFatigue"
+      ],
+      "abilities": [
+        {
+          "name": "Adrenal Glands",
+          "level": 54,
+          "kind": "passive",
+          "description": "May move with +1 Movement if that move ends in a hex adjacent to an enemy"
+        },
+        {
+          "name": "Hungering Swarm",
+          "level": 54,
+          "kind": "passive",
+          "description": "Whenever this unit performs a melee attack, it deals +1 hit for each other friendly Hormagaunt or Ripper Swarm adjacent to the target."
+        }
+      ],
+      "weapons": [
+        {
+          "kind": "melee",
+          "hits": 2,
+          "type": "Physical",
+          "range": 1,
+          "pierce": 1
+        }
+      ],
+      "move": 3,
+      "stat_row": {},
+      "expected": 10.873762376237623,
+      "share": 0.26907669880315077,
+      "rounds": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "portrait": "/images/horde/onslaught/tyranNpc1Hormagaunt.png",
+      "sprite": "ui_image_RoundPortrait_tyran_hormagaunt_01",
+      "image_sha256": "d0aaeb7bfc39dd644662ffff68e7317ffb01014f9c464ca847c7a5c40fa07c77"
+    },
+    {
+      "code": "tyranNpc3Termagant:36",
+      "name": "Termagant",
+      "variant": 36,
+      "row_index": 35,
+      "rank_label": "A1",
+      "health": 4586,
+      "armor": 871,
+      "damage": 2641,
+      "traits": [
+        "InstinctiveBehaviour",
+        "BattleFatigue"
+      ],
+      "abilities": [
+        {
+          "name": "Hail of Living Ammunition",
+          "level": 54,
+          "kind": "passive",
+          "description": "This unit has +1 hit in ranged attacks for each Termagant it is adjacent to."
+        }
+      ],
+      "weapons": [
+        {
+          "kind": "melee",
+          "hits": 1,
+          "type": "Physical",
+          "range": 1,
+          "pierce": 1
+        },
+        {
+          "kind": "ranged",
+          "hits": 2,
+          "type": "Bio",
+          "range": 2,
+          "pierce": 30
+        }
+      ],
+      "move": 3,
+      "stat_row": {},
+      "expected": 10.473762376237623,
+      "share": 0.2591784983645919,
+      "rounds": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "portrait": "/images/horde/onslaught/tyranNpc3Termagant.png",
+      "sprite": "ui_image_RoundPortrait_tyran_termagant_01",
+      "image_sha256": "eb6174a8b02efcf0b6844d81c2ceebbd6075dca763ceac63758c2a5a7e2d1b9f"
+    },
+    {
+      "code": "tyranNpc6SporeMine:35",
+      "name": "Spore Mine",
+      "variant": 35,
+      "row_index": 34,
+      "rank_label": "A1",
+      "health": 2526,
+      "armor": 0,
+      "damage": 0,
+      "traits": [
+        "InstinctiveBehaviour",
+        "Flying",
+        "PermaDeath"
+      ],
+      "abilities": [
+        {
+          "name": "Floating Death",
+          "level": 53,
+          "kind": "passive",
+          "description": "Has +1 Movement when starting its turn within Synapse range. This unit explodes when it attacks or if it or an adjacent friendly Spore Mine is defeated, and deals 1x 6326-7590 Toxic Damage to all adjacent enemies. Does not explode when overkilled.\n\nThis ability's Damage ignores all of the attacker bonuses and modifiers (including elevation), and cannot Crit."
+        }
+      ],
+      "weapons": [],
+      "move": 1,
+      "stat_row": {},
+      "expected": 4.921287128712871,
+      "share": 0.1217797160392498,
+      "rounds": [
+        1,
+        3,
+        4,
+        5,
+        8
+      ],
+      "portrait": "/images/horde/onslaught/tyranNpc6SporeMine.png",
+      "sprite": "ui_image_RoundPortrait_tyran_sporemine_01",
+      "image_sha256": "9ebaaa1e6f1c12820a4cb49f0ec224d292c55c06b344a5ac41062f4b39321277"
+    },
+    {
+      "code": "tyranNpc5Barbgaunt:33",
+      "name": "Barbgaunt",
+      "variant": 33,
+      "row_index": 32,
+      "rank_label": "D3",
+      "health": 4013,
+      "armor": 653,
+      "damage": 2412,
+      "traits": [
+        "InstinctiveBehaviour",
+        "HeavyWeapon",
+        "SuppressiveFire"
+      ],
+      "abilities": [
+        {
+          "name": "Synaptic Insight",
+          "level": 50,
+          "kind": "passive",
+          "description": "This unit's ranged attacks score +2 hits against targets that are within Synapse range or adjacent to another Tyranid."
+        }
+      ],
+      "weapons": [
+        {
+          "kind": "melee",
+          "hits": 1,
+          "type": "Physical",
+          "range": 1,
+          "pierce": 1
+        },
+        {
+          "kind": "ranged",
+          "hits": 3,
+          "type": "Bio",
+          "range": 3,
+          "pierce": 30
+        }
+      ],
+      "move": 3,
+      "stat_row": {},
+      "expected": 3.5465346534653466,
+      "share": 0.08776077715573741,
+      "rounds": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "portrait": "/images/horde/onslaught/tyranNpc5Barbgaunt.png",
+      "sprite": "ui_image_RoundPortrait_tyran_barbgaunt_01",
+      "image_sha256": "e5feb20ac115d654fd743920a3d0baefeb826090f3bdb347109187c9bbd4b37b"
+    },
+    {
+      "code": "tyranNpc4Warrior:35",
+      "name": "Tyranid Warrior",
+      "variant": 35,
+      "row_index": 34,
+      "rank_label": "A1",
+      "health": 10113,
+      "armor": 2056,
+      "damage": 3835,
+      "traits": [
+        "Synapse",
+        "BigTarget",
+        "ShadowInTheWarp"
+      ],
+      "abilities": [
+        {
+          "name": "Scything Talons",
+          "level": 53,
+          "kind": "active",
+          "description": "Attacks an enemy in melee for 3x 2760-4140 Bio Damage and any enemy units adjacent to that target and to the Tyranid Warrior take 2x 2760-4140 Bio Damage. \n\nDouble hits against Summons."
+        },
+        {
+          "name": "Reinforced Hive Node",
+          "level": 53,
+          "kind": "passive",
+          "description": "Every second round – starting from the first the Tyranid Warrior is in play – the Tyranid Warrior has +100% Armour and – if it has Block – 100% Block chance."
+        }
+      ],
+      "weapons": [
+        {
+          "kind": "melee",
+          "hits": 3,
+          "type": "Physical",
+          "range": 1,
+          "pierce": 1
+        },
+        {
+          "kind": "ranged",
+          "hits": 3,
+          "type": "Bio",
+          "range": 2,
+          "pierce": 30
+        }
+      ],
+      "move": 3,
+      "stat_row": {
+        "BlockChance": 20,
+        "BlockDamage": 1328
+      },
+      "expected": 3.397029702970297,
+      "share": 0.08406120223934535,
+      "rounds": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "portrait": "/images/horde/onslaught/tyranNpc4Warrior.png",
+      "sprite": "ui_image_RoundPortrait_tyran_warrior_01",
+      "image_sha256": "8bc381b8e9ab04667bfdd83997de0e42d6b72f2df5b6c88c8174fb837666dcc6"
+    },
+    {
+      "code": "genesNpc2Genestealer:34",
+      "name": "Purestrain Genestealer",
+      "variant": 34,
+      "row_index": 33,
+      "rank_label": "A1",
+      "health": 5470,
+      "armor": 1445,
+      "damage": 2476,
+      "traits": [
+        "Ambush",
+        "Infiltrate",
+        "Unstoppable"
+      ],
+      "abilities": [],
+      "weapons": [
+        {
+          "kind": "melee",
+          "hits": 4,
+          "type": "Bio",
+          "range": 1,
+          "pierce": 30
+        }
+      ],
+      "move": 3,
+      "stat_row": {},
+      "expected": 2.25,
+      "share": 0.055677377466893704,
+      "rounds": [
+        1,
+        4,
+        5
+      ],
+      "portrait": "/images/horde/onslaught/genesNpc2Genestealer.png",
+      "sprite": "ui_image_RoundPortrait_genes_genestealer_01",
+      "image_sha256": "7f519fda8ab3e8f549574f6cb1dd69b8c6a4356791a065b83d88c9a23cd2ddfc"
+    },
+    {
+      "code": "tyranNpcOSTyrantGuard:20",
+      "name": "Tyrant Guard",
+      "variant": 20,
+      "row_index": 19,
+      "rank_label": "A1",
+      "health": 15711,
+      "armor": 2765,
+      "damage": 2011,
+      "traits": [
+        "Hero",
+        "BigTarget",
+        "CrushingStrike"
+      ],
+      "abilities": [
+        {
+          "name": "Crushing Claws",
+          "level": 55,
+          "kind": "active",
+          "description": "Deals 2x 1786-2380 Piercing Damage to an adjacent enemy and Taunts them for 1 round. Enemies adjacent to both the Tyrant Guard and the target take 1x 1786-2380 Physical Damage and then get pushed back 1 hex. All affected units become Suppressed for 1 round."
+        },
+        {
+          "name": "Guardian Organism",
+          "level": 55,
+          "kind": "passive",
+          "description": "If the Tyrant Guard is within Synapse range or did not move during its previous turn, it and friendly units affected by its Big Target trait take -33% Damage during the enemy's next turn, up to a maximum of -2380 Damage per hit."
+        }
+      ],
+      "weapons": [
+        {
+          "kind": "melee",
+          "hits": 2,
+          "type": "Piercing",
+          "range": 1,
+          "pierce": 80
+        }
+      ],
+      "move": 3,
+      "stat_row": {},
+      "expected": 1.6297029702970296,
+      "share": 0.040327816638286926,
+      "rounds": [
+        3,
+        8
+      ],
+      "portrait": "/images/horde/onslaught/tyranNpcOSTyrantGuard.png",
+      "sprite": "ui_image_RoundPortrait_tyran_tyrantguard_01",
+      "image_sha256": "adc181d79148b362989a0a47eaaf348bb6bb6adacd300108928619fc74ea613f"
+    },
+    {
+      "code": "tyranNpc2RipperSwarm:34",
+      "name": "Ripper Swarm",
+      "variant": 34,
+      "row_index": 33,
+      "rank_label": "A1",
+      "health": 7510,
+      "armor": 1855,
+      "damage": 1317,
+      "traits": [
+        "InstinctiveBehaviour",
+        "Swarm",
+        "BattleFatigue"
+      ],
+      "abilities": [
+        {
+          "name": "Burrowers",
+          "level": 52,
+          "kind": "active",
+          "description": "This unit may burrow in its turn, disappearing from the battlefield. In its following turn it must surface and may do so in any free hex. If adjacent to an enemy unit, it may attack in melee immediately."
+        }
+      ],
+      "weapons": [
+        {
+          "kind": "melee",
+          "hits": 5,
+          "type": "Physical",
+          "range": 1,
+          "pierce": 1
+        }
+      ],
+      "move": 3,
+      "stat_row": {},
+      "expected": 1.0252475247524753,
+      "share": 0.025370263747840894,
+      "rounds": [
+        1,
+        4,
+        5,
+        8
+      ],
+      "portrait": "/images/horde/onslaught/tyranNpc2RipperSwarm.png",
+      "sprite": "ui_image_RoundPortrait_tyran_ripper_01",
+      "image_sha256": "ac62edba4d7c8199b169c718e992e4b7c8ca230f8b8b57b74f29b759d33c447c"
+    },
+    {
+      "code": "tyranNpcOSNeurothrope:20",
+      "name": "Neurothrope",
+      "variant": 20,
+      "row_index": 19,
+      "rank_label": "A1",
+      "health": 10684,
+      "armor": 2137,
+      "damage": 2514,
+      "traits": [
+        "Hero",
+        "RangedSpecialist",
+        "Flying",
+        "Psyker",
+        "ShadowInTheWarp",
+        "Synapse"
+      ],
+      "abilities": [
+        {
+          "name": "Spirit Leech",
+          "level": 55,
+          "kind": "active",
+          "description": "Deals 1x 2618-3570 Psychic Damage to an enemy unit within 3 hexes. If the target is Suppressed, deals an additional +2618 Damage, otherwise Suppresses it. The Neurothrope heals itself and friendly Tyranids adjacent to it for Health equal to 60% of the total damage dealt with this ability.\n\nThis ability's Damage ignores all of the attacker bonuses and modifiers (including elevation), and cannot Crit."
+        },
+        {
+          "name": "Neuroparasite",
+          "level": 55,
+          "kind": "passive",
+          "description": "Each enemy that is dealt Psychic Damage by the Neurothrope is infected by a Neuroparasite until either the unit is healed or the Neurothrope is defeated. Whenever a unit infected with a Neuroparasite takes Psychic Damage or becomes affected by an attack or ability that would Suppress it, the level of the Neuroparasite increases by 1, up to a maximum of 15.\n\nPsychic Damage dealt by the Neurothrope is increased by +2024 Damage for each level of a Neuroparasite on the target."
+        }
+      ],
+      "weapons": [
+        {
+          "kind": "melee",
+          "hits": 1,
+          "type": "Physical",
+          "range": 1,
+          "pierce": 1
+        },
+        {
+          "kind": "ranged",
+          "hits": 1,
+          "type": "Psychic",
+          "range": 3,
+          "pierce": 100
+        }
+      ],
+      "move": 2,
+      "stat_row": {},
+      "expected": 0.4188118811881188,
+      "share": 0.01036370986512477,
+      "rounds": [
+        1,
+        3,
+        4,
+        8
+      ],
+      "portrait": "/images/horde/onslaught/tyranNpcOSNeurothrope.png",
+      "sprite": "ui_image_RoundPortrait_tyran_neurothrope_01",
+      "image_sha256": "59bf98f733af2c5d3fc12d11c1c39e511513b874807324398a9a2357723f64ae"
+    },
+    {
+      "code": "tyranNpcOSWingedPrime:21",
+      "name": "Winged Prime",
+      "variant": 21,
+      "row_index": 20,
+      "rank_label": "A2",
+      "health": 15736,
+      "armor": 2990,
+      "damage": 1731,
+      "traits": [
+        "Hero",
+        "Synapse",
+        "Flying",
+        "FinalJustice"
+      ],
+      "abilities": [
+        {
+          "name": "Alpha Warrior",
+          "level": 60,
+          "kind": "active",
+          "description": "If the Winged Prime has not moved this turn, summons a Tyranid Warrior on a free hex within Synapse range. The Tyranid Warrior cannot move this turn, but can immediately perform a normal attack against an enemy in range.\n\nTyranid Warrior stats:\n10440 Health\n3916 Damage\n2088 Armour"
+        },
+        {
+          "name": "Synaptic Linchpin",
+          "level": 60,
+          "kind": "passive",
+          "description": "Whenever the Winged Prime, or another friendly unit with Synapse, performs a normal attack against an enemy and that enemy is not defeated, summons a Hormagaunt adjacent to the target, which immediately attacks the enemy. Cannot have more than 4 Hormagaunts summoned this way at the same time.\n\nHormagaunt stats:\n3916 Health\n2872 Damage\n784 Armour"
+        }
+      ],
+      "weapons": [
+        {
+          "kind": "melee",
+          "hits": 6,
+          "type": "Bio",
+          "range": 1,
+          "pierce": 30
+        }
+      ],
+      "move": 4,
+      "stat_row": {},
+      "expected": 0.40594059405940597,
+      "share": 0.010045203415369162,
+      "rounds": [
+        8
+      ],
+      "portrait": "/images/horde/onslaught/tyranNpcOSWingedPrime.png",
+      "sprite": "ui_image_RoundPortrait_tyran_wingedprime_01",
+      "image_sha256": "2c191b33bcaf4936b5872de53b2acb130607bffcc456d681fdd20e1d8e8eca9a"
+    },
+    {
+      "code": "tyranNpcOSParasite:20",
+      "name": "Parasite of Mortrex",
+      "variant": 20,
+      "row_index": 19,
+      "rank_label": "A1",
+      "health": 11312,
+      "armor": 2137,
+      "damage": 5656,
+      "traits": [
+        "Hero",
+        "Flying",
+        "Synapse"
+      ],
+      "abilities": [
+        {
+          "name": "It Itches!",
+          "level": 55,
+          "kind": "active",
+          "description": "Suppresses and pushes an adjacent enemy unit and all enemy units adjacent to both the target and the Parasite of Mortrex one hex backwards. Enemy steppables on affected hexes are destroyed. Then summons a Ripper Swarm in each hex vacated by this ability. The Ripper Swarms can immediately attack. The Parasite of Mortrex may move again after activating this ability.\n\nRipper Swarm stats:\n7498 Health\n1310 Damage\n1786 Armour"
+        },
+        {
+          "name": "Barbed Ovipositor",
+          "level": 55,
+          "kind": "passive",
+          "description": "When the Parasite of Mortrex defeats a unit it targeted that is not Mechanical it summons a Ripper Swarm in the defeated unit's hex. \n\nRipper Swarm stats:\n7498 Health\n1310 Damage\n1786 Armour"
+        }
+      ],
+      "weapons": [
+        {
+          "kind": "melee",
+          "hits": 1,
+          "type": "Toxic",
+          "range": 1,
+          "pierce": 70
+        }
+      ],
+      "move": 4,
+      "stat_row": {},
+      "expected": 0.4,
+      "share": 0.009898200438558881,
+      "rounds": [
+        1,
+        3,
+        4
+      ],
+      "portrait": "/images/horde/onslaught/tyranNpcOSParasite.png",
+      "sprite": "ui_image_RoundPortrait_tyran_parasite_01",
+      "image_sha256": "78b048243f74bb8854ab99a6c5427336dfa969238fa08fc171fb85aa59141711"
+    },
+    {
+      "code": "tyranNpcOSNeurothrope:21",
+      "name": "Neurothrope",
+      "variant": 21,
+      "row_index": 20,
+      "rank_label": "A2",
+      "health": 13376,
+      "armor": 2675,
+      "damage": 3147,
+      "traits": [
+        "Hero",
+        "RangedSpecialist",
+        "Flying",
+        "Psyker",
+        "ShadowInTheWarp",
+        "Synapse"
+      ],
+      "abilities": [
+        {
+          "name": "Spirit Leech",
+          "level": 60,
+          "kind": "active",
+          "description": "Deals 1x 2872-3916 Psychic Damage to an enemy unit within 3 hexes. If the target is Suppressed, deals an additional +2872 Damage, otherwise Suppresses it. The Neurothrope heals itself and friendly Tyranids adjacent to it for Health equal to 60% of the total damage dealt with this ability.\n\nThis ability's Damage ignores all of the attacker bonuses and modifiers (including elevation), and cannot Crit."
+        },
+        {
+          "name": "Neuroparasite",
+          "level": 60,
+          "kind": "passive",
+          "description": "Each enemy that is dealt Psychic Damage by the Neurothrope is infected by a Neuroparasite until either the unit is healed or the Neurothrope is defeated. Whenever a unit infected with a Neuroparasite takes Psychic Damage or becomes affected by an attack or ability that would Suppress it, the level of the Neuroparasite increases by 1, up to a maximum of 15.\n\nPsychic Damage dealt by the Neurothrope is increased by +2218 Damage for each level of a Neuroparasite on the target."
+        }
+      ],
+      "weapons": [
+        {
+          "kind": "melee",
+          "hits": 1,
+          "type": "Physical",
+          "range": 1,
+          "pierce": 1
+        },
+        {
+          "kind": "ranged",
+          "hits": 1,
+          "type": "Psychic",
+          "range": 3,
+          "pierce": 100
+        }
+      ],
+      "move": 2,
+      "stat_row": {},
+      "expected": 0.39603960396039606,
+      "share": 0.009800198454018694,
+      "rounds": [
+        8
+      ],
+      "portrait": "/images/horde/onslaught/tyranNpcOSNeurothrope.png",
+      "sprite": "ui_image_RoundPortrait_tyran_neurothrope_01",
+      "image_sha256": "59bf98f733af2c5d3fc12d11c1c39e511513b874807324398a9a2357723f64ae"
+    },
+    {
+      "code": "tyranNpcOSParasite:21",
+      "name": "Parasite of Mortrex",
+      "variant": 21,
+      "row_index": 20,
+      "rank_label": "A2",
+      "health": 14163,
+      "armor": 2675,
+      "damage": 7081,
+      "traits": [
+        "Hero",
+        "Flying",
+        "Synapse"
+      ],
+      "abilities": [
+        {
+          "name": "It Itches!",
+          "level": 60,
+          "kind": "active",
+          "description": "Suppresses and pushes an adjacent enemy unit and all enemy units adjacent to both the target and the Parasite of Mortrex one hex backwards. Enemy steppables on affected hexes are destroyed. Then summons a Ripper Swarm in each hex vacated by this ability. The Ripper Swarms can immediately attack. The Parasite of Mortrex may move again after activating this ability.\n\nRipper Swarm stats:\n8222 Health\n1436 Damage\n1958 Armour"
+        },
+        {
+          "name": "Barbed Ovipositor",
+          "level": 60,
+          "kind": "passive",
+          "description": "When the Parasite of Mortrex defeats a unit it targeted that is not Mechanical it summons a Ripper Swarm in the defeated unit's hex. \n\nRipper Swarm stats:\n8222 Health\n1436 Damage\n1958 Armour"
+        }
+      ],
+      "weapons": [
+        {
+          "kind": "melee",
+          "hits": 1,
+          "type": "Toxic",
+          "range": 1,
+          "pierce": 70
+        }
+      ],
+      "move": 4,
+      "stat_row": {},
+      "expected": 0.26732673267326734,
+      "share": 0.006615133956462619,
+      "rounds": [
+        8
+      ],
+      "portrait": "/images/horde/onslaught/tyranNpcOSParasite.png",
+      "sprite": "ui_image_RoundPortrait_tyran_parasite_01",
+      "image_sha256": "78b048243f74bb8854ab99a6c5427336dfa969238fa08fc171fb85aa59141711"
+    },
+    {
+      "code": "tyranNpcOSDeathleaper:21",
+      "name": "Deathleaper",
+      "variant": 21,
+      "row_index": 20,
+      "rank_label": "A2",
+      "health": 12589,
+      "armor": 2675,
+      "damage": 3777,
+      "traits": [
+        "Hero",
+        "Camouflage",
+        "TeleportStrike",
+        "Infiltrate",
+        "Terrifying"
+      ],
+      "abilities": [
+        {
+          "name": "Fear of the Unseen",
+          "level": 60,
+          "kind": "active",
+          "description": "Can only be used if the Deathleaper has not moved this turn. All enemies within 2 hexes get Suppressed and trigger Battle Fatigue, if they have it. The Deathleaper vanishes and cannot be targeted or damaged for 1 round. In its next turn it can move to any free hex on the battlefield that is either within Synapse range, has Tall Grass or is not adjacent to an enemy and its attacks deal an additional 3x 1566-1958 Direct Damage.\n\nInitial cooldown: 1 round."
+        },
+        {
+          "name": "Feeder Tendrils",
+          "level": 60,
+          "kind": "passive",
+          "description": "When charging, the Deathleaper deals +1306 Damage, heals for 4306 Health and Suppresses the target for 1 round."
+        }
+      ],
+      "weapons": [
+        {
+          "kind": "melee",
+          "hits": 3,
+          "type": "Bio",
+          "range": 1,
+          "pierce": 30
+        }
+      ],
+      "move": 3,
+      "stat_row": {},
+      "expected": 0.12871287128712872,
+      "share": 0.0031850644975560754,
+      "rounds": [
+        8
+      ],
+      "portrait": "/images/horde/onslaught/tyranNpcOSDeathleaper.png",
+      "sprite": "ui_image_RoundPortrait_tyran_deathleaper_01",
+      "image_sha256": "19a7096e980be745b90e97e0c5ac9edc70fe6f8198f8cfb689590e75fb7a1d36"
+    },
+    {
+      "code": "genesNpcPatriarch:18",
+      "name": "The Patermine",
+      "variant": 18,
+      "row_index": 17,
+      "rank_label": "A2",
+      "health": 15736,
+      "armor": 2675,
+      "damage": 2203,
+      "traits": [
+        "Hero",
+        "Infiltrate",
+        "Synapse",
+        "Terrifying",
+        "Unstoppable"
+      ],
+      "abilities": [
+        {
+          "name": "Might From Below",
+          "level": 60,
+          "kind": "active",
+          "description": "Deals 5x 1306-1566 Psychic Damage to an adjacent enemy, then summons a Purestrain Genestealer on each decoy adjacent to the Patermine. The Purestrain Genestealers can immediately attack in melee, but cannot move this turn.\n\nPurestrain Genestealer stats:\n5872 Health\n2740 Damage\n1566 Armour\n\nThis ability's Damage ignores all of the attacker bonuses and modifiers (including elevation), and cannot Crit."
+        },
+        {
+          "name": "Cosmic Horror",
+          "level": 60,
+          "kind": "passive",
+          "description": "Whenever the Patermine defeats an enemy, it places a decoy on the hex of that enemy. Other enemies surrounding the defeated unit have a 60% chance to be Suppressed for 1 round, and have a 60% chance to trigger Battle Fatigue a second time, if they have it. When the Patermine moves onto a decoy, it heals itself for 5220 Health."
+        }
+      ],
+      "weapons": [
+        {
+          "kind": "melee",
+          "hits": 5,
+          "type": "Eviscerate",
+          "range": 1,
+          "pierce": 50
+        }
+      ],
+      "move": 4,
+      "stat_row": {},
+      "expected": 0.09900990099009901,
+      "share": 0.0024500496135046734,
+      "rounds": [
+        8
+      ],
+      "portrait": "/images/horde/onslaught/genesNpcPatriarch.png",
+      "sprite": "ui_image_RoundPortrait_genes_patriarch_01",
+      "image_sha256": "040a270be27f3b7ffb10e55ac794d38a9792f1b4ec0fcb52e5f4ab1ce8b49e8d"
+    },
+    {
+      "code": "tyranNpc3Termagant:34",
+      "name": "Termagant",
+      "variant": 34,
+      "row_index": 33,
+      "rank_label": "A1",
+      "health": 4188,
+      "armor": 795,
+      "damage": 2411,
+      "traits": [
+        "InstinctiveBehaviour",
+        "BattleFatigue"
+      ],
+      "abilities": [
+        {
+          "name": "Hail of Living Ammunition",
+          "level": 52,
+          "kind": "passive",
+          "description": "This unit has +1 hit in ranged attacks for each Termagant it is adjacent to."
+        }
+      ],
+      "weapons": [
+        {
+          "kind": "melee",
+          "hits": 1,
+          "type": "Physical",
+          "range": 1,
+          "pierce": 1
+        },
+        {
+          "kind": "ranged",
+          "hits": 2,
+          "type": "Bio",
+          "range": 2,
+          "pierce": 30
+        }
+      ],
+      "move": 3,
+      "stat_row": {},
+      "expected": 0.09900990099009901,
+      "share": 0.0024500496135046734,
+      "rounds": [
+        8
+      ],
+      "portrait": "/images/horde/onslaught/tyranNpc3Termagant.png",
+      "sprite": "ui_image_RoundPortrait_tyran_termagant_01",
+      "image_sha256": "eb6174a8b02efcf0b6844d81c2ceebbd6075dca763ceac63758c2a5a7e2d1b9f"
+    },
+    {
+      "code": "tyranNpc4Warrior:33",
+      "name": "Tyranid Warrior",
+      "variant": 33,
+      "row_index": 32,
+      "rank_label": "D3",
+      "health": 7710,
+      "armor": 1568,
+      "damage": 2924,
+      "traits": [
+        "Synapse",
+        "BigTarget",
+        "ShadowInTheWarp"
+      ],
+      "abilities": [
+        {
+          "name": "Scything Talons",
+          "level": 50,
+          "kind": "active",
+          "description": "Attacks an enemy in melee for 3x 2394-3589 Bio Damage and any enemy units adjacent to that target and to the Tyranid Warrior take 2x 2394-3589 Bio Damage. \n\nDouble hits against Summons."
+        },
+        {
+          "name": "Reinforced Hive Node",
+          "level": 50,
+          "kind": "passive",
+          "description": "Every second round – starting from the first the Tyranid Warrior is in play – the Tyranid Warrior has +100% Armour and – if it has Block – 100% Block chance."
+        }
+      ],
+      "weapons": [
+        {
+          "kind": "melee",
+          "hits": 3,
+          "type": "Physical",
+          "range": 1,
+          "pierce": 1
+        },
+        {
+          "kind": "ranged",
+          "hits": 3,
+          "type": "Bio",
+          "range": 2,
+          "pierce": 30
+        }
+      ],
+      "move": 3,
+      "stat_row": {
+        "BlockChance": 20,
+        "BlockDamage": 1013
+      },
+      "expected": 0.07920792079207921,
+      "share": 0.0019600396908037387,
+      "rounds": [
+        8
+      ],
+      "portrait": "/images/horde/onslaught/tyranNpc4Warrior.png",
+      "sprite": "ui_image_RoundPortrait_tyran_warrior_01",
+      "image_sha256": "8bc381b8e9ab04667bfdd83997de0e42d6b72f2df5b6c88c8174fb837666dcc6"
+    }
+  ],
+  "waves": [
+    {
+      "round": 1,
+      "waveId": "1",
+      "weight": 25,
+      "enemies": [
+        "tyranNpc4Warrior:35",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36"
+      ]
+    },
+    {
+      "round": 1,
+      "waveId": "2",
+      "weight": 25,
+      "enemies": [
+        "genesNpc2Genestealer:34",
+        "genesNpc2Genestealer:34",
+        "genesNpc2Genestealer:34",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36"
+      ]
+    },
+    {
+      "round": 1,
+      "waveId": "3",
+      "weight": 20,
+      "enemies": [
+        "tyranNpc4Warrior:35",
+        "tyranNpc4Warrior:35",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc5Barbgaunt:33"
+      ]
+    },
+    {
+      "round": 1,
+      "waveId": "4",
+      "weight": 10,
+      "enemies": [
+        "tyranNpc4Warrior:35",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc6SporeMine:35"
+      ]
+    },
+    {
+      "round": 1,
+      "waveId": "5",
+      "weight": 10,
+      "enemies": [
+        "tyranNpcOSNeurothrope:20",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36"
+      ]
+    },
+    {
+      "round": 1,
+      "waveId": "6",
+      "weight": 10,
+      "enemies": [
+        "tyranNpcOSParasite:20",
+        "tyranNpc2RipperSwarm:34",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36"
+      ]
+    },
+    {
+      "round": 3,
+      "waveId": "1",
+      "weight": 25,
+      "enemies": [
+        "tyranNpc4Warrior:35",
+        "tyranNpc5Barbgaunt:33",
+        "tyranNpc5Barbgaunt:33",
+        "tyranNpc3Termagant:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc3Termagant:36"
+      ]
+    },
+    {
+      "round": 3,
+      "waveId": "2",
+      "weight": 25,
+      "enemies": [
+        "tyranNpcOSTyrantGuard:20",
+        "tyranNpcOSTyrantGuard:20",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc6SporeMine:35"
+      ]
+    },
+    {
+      "round": 3,
+      "waveId": "3",
+      "weight": 20,
+      "enemies": [
+        "tyranNpc4Warrior:35",
+        "tyranNpc4Warrior:35",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc1Hormagaunt:36"
+      ]
+    },
+    {
+      "round": 3,
+      "waveId": "4",
+      "weight": 10,
+      "enemies": [
+        "tyranNpcOSNeurothrope:20",
+        "tyranNpcOSTyrantGuard:20",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36"
+      ]
+    },
+    {
+      "round": 3,
+      "waveId": "5",
+      "weight": 10,
+      "enemies": [
+        "tyranNpcOSParasite:20",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc5Barbgaunt:33",
+        "tyranNpc5Barbgaunt:33"
+      ]
+    },
+    {
+      "round": 3,
+      "waveId": "6",
+      "weight": 10,
+      "enemies": [
+        "tyranNpcOSParasite:20",
+        "tyranNpc4Warrior:35",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36"
+      ]
+    },
+    {
+      "round": 4,
+      "waveId": "1",
+      "weight": 20,
+      "enemies": [
+        "tyranNpc5Barbgaunt:33",
+        "tyranNpc5Barbgaunt:33",
+        "tyranNpc5Barbgaunt:33",
+        "tyranNpc5Barbgaunt:33",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36"
+      ]
+    },
+    {
+      "round": 4,
+      "waveId": "2",
+      "weight": 20,
+      "enemies": [
+        "genesNpc2Genestealer:34",
+        "genesNpc2Genestealer:34",
+        "genesNpc2Genestealer:34",
+        "genesNpc2Genestealer:34",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36"
+      ]
+    },
+    {
+      "round": 4,
+      "waveId": "3",
+      "weight": 20,
+      "enemies": [
+        "tyranNpc5Barbgaunt:33",
+        "tyranNpc5Barbgaunt:33",
+        "genesNpc2Genestealer:34",
+        "genesNpc2Genestealer:34",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36"
+      ]
+    },
+    {
+      "round": 4,
+      "waveId": "4",
+      "weight": 15,
+      "enemies": [
+        "tyranNpc4Warrior:35",
+        "tyranNpc5Barbgaunt:33",
+        "genesNpc2Genestealer:34",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc2RipperSwarm:34"
+      ]
+    },
+    {
+      "round": 4,
+      "waveId": "5",
+      "weight": 15,
+      "enemies": [
+        "tyranNpc4Warrior:35",
+        "tyranNpc4Warrior:35",
+        "tyranNpc4Warrior:35",
+        "tyranNpc4Warrior:35",
+        "tyranNpc3Termagant:36",
+        "tyranNpc1Hormagaunt:36"
+      ]
+    },
+    {
+      "round": 4,
+      "waveId": "6",
+      "weight": 10,
+      "enemies": [
+        "tyranNpcOSNeurothrope:20",
+        "tyranNpcOSParasite:20",
+        "tyranNpc4Warrior:35",
+        "tyranNpc4Warrior:35",
+        "tyranNpc3Termagant:36",
+        "tyranNpc1Hormagaunt:36"
+      ]
+    },
+    {
+      "round": 5,
+      "waveId": "1",
+      "weight": 20,
+      "enemies": [
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36"
+      ]
+    },
+    {
+      "round": 5,
+      "waveId": "2",
+      "weight": 20,
+      "enemies": [
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36"
+      ]
+    },
+    {
+      "round": 5,
+      "waveId": "3",
+      "weight": 20,
+      "enemies": [
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc6SporeMine:35"
+      ]
+    },
+    {
+      "round": 5,
+      "waveId": "4",
+      "weight": 15,
+      "enemies": [
+        "tyranNpc4Warrior:35",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc6SporeMine:35"
+      ]
+    },
+    {
+      "round": 5,
+      "waveId": "5",
+      "weight": 15,
+      "enemies": [
+        "genesNpc2Genestealer:34",
+        "tyranNpc2RipperSwarm:34",
+        "tyranNpc2RipperSwarm:34",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36"
+      ]
+    },
+    {
+      "round": 5,
+      "waveId": "6",
+      "weight": 10,
+      "enemies": [
+        "tyranNpc5Barbgaunt:33",
+        "tyranNpc5Barbgaunt:33",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36"
+      ]
+    },
+    {
+      "round": 6,
+      "waveId": "1",
+      "weight": 25,
+      "enemies": [
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36"
+      ]
+    },
+    {
+      "round": 6,
+      "waveId": "2",
+      "weight": 25,
+      "enemies": [
+        "tyranNpc5Barbgaunt:33",
+        "tyranNpc5Barbgaunt:33",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36"
+      ]
+    },
+    {
+      "round": 6,
+      "waveId": "3",
+      "weight": 25,
+      "enemies": [
+        "tyranNpc4Warrior:35",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36"
+      ]
+    },
+    {
+      "round": 6,
+      "waveId": "4",
+      "weight": 25,
+      "enemies": [
+        "tyranNpc4Warrior:35",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc5Barbgaunt:33"
+      ]
+    },
+    {
+      "round": 8,
+      "waveId": "1",
+      "weight": 12,
+      "enemies": [
+        "tyranNpcOSTyrantGuard:20",
+        "tyranNpcOSTyrantGuard:20",
+        "tyranNpcOSTyrantGuard:20",
+        "tyranNpcOSTyrantGuard:20"
+      ]
+    },
+    {
+      "round": 8,
+      "waveId": "2",
+      "weight": 12,
+      "enemies": [
+        "tyranNpcOSNeurothrope:20",
+        "tyranNpcOSTyrantGuard:20",
+        "tyranNpcOSTyrantGuard:20",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc6SporeMine:35"
+      ]
+    },
+    {
+      "round": 8,
+      "waveId": "3",
+      "weight": 10,
+      "enemies": [
+        "genesNpcPatriarch:18",
+        "tyranNpc4Warrior:35",
+        "tyranNpc4Warrior:35",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc3Termagant:36"
+      ]
+    },
+    {
+      "round": 8,
+      "waveId": "4",
+      "weight": 10,
+      "enemies": [
+        "tyranNpcOSTyrantGuard:20",
+        "tyranNpc5Barbgaunt:33",
+        "tyranNpc3Termagant:34",
+        "tyranNpc4Warrior:35",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc3Termagant:36",
+        "tyranNpc6SporeMine:35"
+      ]
+    },
+    {
+      "round": 8,
+      "waveId": "5",
+      "weight": 9,
+      "enemies": [
+        "tyranNpcOSWingedPrime:21",
+        "tyranNpcOSTyrantGuard:20",
+        "tyranNpc5Barbgaunt:33",
+        "tyranNpc1Hormagaunt:36",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc6SporeMine:35"
+      ]
+    },
+    {
+      "round": 8,
+      "waveId": "6",
+      "weight": 8,
+      "enemies": [
+        "tyranNpcOSNeurothrope:21",
+        "tyranNpcOSWingedPrime:21",
+        "tyranNpc5Barbgaunt:33",
+        "tyranNpc3Termagant:36",
+        "tyranNpc2RipperSwarm:34",
+        "tyranNpc2RipperSwarm:34"
+      ]
+    },
+    {
+      "round": 8,
+      "waveId": "7",
+      "weight": 8,
+      "enemies": [
+        "tyranNpcOSParasite:21",
+        "tyranNpcOSNeurothrope:21",
+        "tyranNpc5Barbgaunt:33",
+        "tyranNpc3Termagant:36",
+        "tyranNpc2RipperSwarm:34",
+        "tyranNpc2RipperSwarm:34"
+      ]
+    },
+    {
+      "round": 8,
+      "waveId": "8",
+      "weight": 8,
+      "enemies": [
+        "tyranNpcOSDeathleaper:21",
+        "tyranNpcOSParasite:21",
+        "tyranNpc4Warrior:33",
+        "tyranNpc3Termagant:36",
+        "tyranNpc2RipperSwarm:34",
+        "tyranNpc2RipperSwarm:34"
+      ]
+    },
+    {
+      "round": 8,
+      "waveId": "9",
+      "weight": 7,
+      "enemies": [
+        "tyranNpcOSWingedPrime:21",
+        "tyranNpcOSTyrantGuard:20",
+        "tyranNpcOSNeurothrope:21",
+        "tyranNpc3Termagant:36",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc6SporeMine:35"
+      ]
+    },
+    {
+      "round": 8,
+      "waveId": "10",
+      "weight": 6,
+      "enemies": [
+        "tyranNpcOSNeurothrope:21",
+        "tyranNpcOSWingedPrime:21",
+        "tyranNpcOSTyrantGuard:20",
+        "tyranNpc3Termagant:36",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc6SporeMine:35"
+      ]
+    },
+    {
+      "round": 8,
+      "waveId": "11",
+      "weight": 6,
+      "enemies": [
+        "tyranNpcOSParasite:21",
+        "tyranNpcOSNeurothrope:21",
+        "tyranNpcOSWingedPrime:21",
+        "tyranNpc3Termagant:36",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc6SporeMine:35"
+      ]
+    },
+    {
+      "round": 8,
+      "waveId": "12",
+      "weight": 5,
+      "enemies": [
+        "tyranNpcOSDeathleaper:21",
+        "tyranNpcOSParasite:21",
+        "tyranNpcOSNeurothrope:21",
+        "tyranNpcOSWingedPrime:21",
+        "tyranNpc6SporeMine:35",
+        "tyranNpc6SporeMine:35"
+      ]
+    }
+  ],
+  "sums": {
+    "1": 100,
+    "3": 100,
+    "4": 100,
+    "5": 100,
+    "6": 100,
+    "8": 101
+  },
+  "mean": 40.411386138613864,
+  "constants": {
+    "AberrantHypermorph": {
+      "unitId": "genesSmnAberrant"
+    },
+    "AdaptiveStrategy": {},
+    "AggressiveOnslaught": {
+      "unitId": "bloodSmnIntercessor",
+      "nrOfSummons": "2"
+    },
+    "AlphaWarrior": {
+      "unitId": "tyranSmnWarrior"
+    },
+    "AmuletOfTheVoidwyrm": {},
+    "AncestralFortune": {
+      "nrOfHits": "3",
+      "damageProfile": "Plasma"
+    },
+    "AnvilShield": {},
+    "ArcaneShield": {},
+    "ArmoriumCherub": {
+      "damageProfile": "Flame",
+      "nrOfHits": "4"
+    },
+    "ArmourOfShriekingSouls": {},
+    "AstartesBanner": {
+      "extraHits": "1"
+    },
+    "AttemptedPossession": {},
+    "AugmentedAssault": {
+      "nrOfHits": "4",
+      "damageProfile": "Eviscerate"
+    },
+    "AvalancheOfMuscle": {},
+    "BarbedOvipositor": {
+      "unitId": "tyranSmnRipperSwarm"
+    },
+    "BasiliskBarrage": {
+      "damageProfile": "Blast",
+      "nrOfHits": "2"
+    },
+    "BeaconOfRage": {
+      "nrOfAttacks": "8"
+    },
+    "BlackRage": {},
+    "BladeOfTheAncestors": {},
+    "BladeOfTheLaer": {
+      "nrOfHits": "6",
+      "damageProfile": "Power"
+    },
+    "BloodChalice": {
+      "healthPct": "50"
+    },
+    "BloodyFury": {
+      "nrOfHits": "1",
+      "damageProfile": "Chain",
+      "extraHit": "1",
+      "maxNrOfHits": "8"
+    },
+    "Boltstorm": {
+      "damageProfile": "Bolter",
+      "nrOfHits": "3"
+    },
+    "BookOfFate": {},
+    "BrazierOfHolyFire": {
+      "damageProfile": "Flame",
+      "nrOfHits": "2",
+      "nrOfHits_2": "4"
+    },
+    "BringerOfDespair": {
+      "damageProfile": "Power",
+      "nrOfHits": "4",
+      "nrOfHits_2": "4"
+    },
+    "CalibaniteGreatsword": {
+      "damageProfile": "Power",
+      "nrOfHits_2": "3"
+    },
+    "CamoCloak": {
+      "damageProfile": "Bolter"
+    },
+    "ChaliceOfBaal": {},
+    "ChampionOfTheFeast": {
+      "damageProfile": "Power",
+      "nrOfHits": "1"
+    },
+    "Chronometron": {},
+    "CombatRestoratives": {},
+    "CondemnorStake": {},
+    "ControlEdict": {
+      "unitId": "admecSmnVanguard"
+    },
+    "CordClaw": {
+      "nrOfHits": "4",
+      "damageProfile": "DirectDamage",
+      "nrOfHits_2": "2"
+    },
+    "CosmicHorror": {
+      "unitToSpawn": "genesSmnDecoy"
+    },
+    "CrucibleOfBattle": {},
+    "CrusadeOfWrath": {},
+    "CrushingClaws": {
+      "damageProfile": "Piercing",
+      "damageProfile_2": "Physical",
+      "nrOfHits": "2",
+      "nrOfHits_2": "1"
+    },
+    "CultDemagogue": {
+      "unitId": "genesSmnDecoy",
+      "unitId_2": "genesSmnNeophyte"
+    },
+    "CursedPlagueBell": {
+      "nrOfHits": "1"
+    },
+    "CyclicIonBlaster": {
+      "damageProfile": "Particle",
+      "nrOfHits": "3"
+    },
+    "DaemonfleshPlate": {},
+    "DaemonicPatrons": {},
+    "DakkaDakkaDakka": {
+      "damageProfile": "Projectile",
+      "nrOfHits": "6",
+      "maxNrOfHits": "16"
+    },
+    "DarkTalonStrike": {
+      "damageProfile": "DirectDamage",
+      "damageProfile_2": "Bolter",
+      "nrOfHits": "1",
+      "nrOfHits_2": "6"
+    },
+    "DaughterOfTheAbyss": {},
+    "DawnBlade": {},
+    "DeathFromAbove": {
+      "unitToSpawn": "ultraSmnInceptor"
+    },
+    "DeathwatchTactics": {},
+    "Deathwing": {},
+    "DecoysAndMisdirection": {
+      "damageProfile": "Blast",
+      "nrOfHits": "1"
+    },
+    "DefendTheDivineWork": {},
+    "DefenderOfTheGreaterGood": {
+      "extraHit": "1",
+      "chance": "35"
+    },
+    "DestroyTheWitch": {},
+    "DestroyerHive": {
+      "nrOfHits": "1",
+      "damageProfile": "DirectDamage"
+    },
+    "DiabolicRegeneration": {},
+    "DoctrinaImperatives": {},
+    "Doom": {
+      "range": "2"
+    },
+    "DoomSiren": {
+      "damageProfile": "DirectDamage",
+      "nrOfHits": "3",
+      "extraHit": "1"
+    },
+    "Doombolt": {
+      "damageProfile": "Psychic",
+      "nrOfHits": "3"
+    },
+    "Drachnyen": {
+      "damageProfile": "Piercing",
+      "nrOfHits": "3"
+    },
+    "Dw02AdvancedBurstCannon": {},
+    "EarlyWarningOverride": {
+      "hitsReduction": "1",
+      "unitId": "tauSmnDroneShield"
+    },
+    "EcogSupport": {
+      "unitId": "votanSmnEcog",
+      "maxSummons": "3"
+    },
+    "EcstaticSlaughter": {
+      "damageProfile": "Eviscerate",
+      "nrOfHits": "3"
+    },
+    "EmpyricAmbush": {
+      "nrOfHits": "8",
+      "damageProfile": "Eviscerate",
+      "initialCooldownTurns": "1"
+    },
+    "EnmityForTheUnworthy": {},
+    "EnvelopingDarkness": {},
+    "EuphoricStrikes": {
+      "damageProfile": "Power",
+      "nrOfHits": "1"
+    },
+    "ExcruciatingFrequencies": {
+      "damageProfile": "Blast",
+      "nrOfHits": "1"
+    },
+    "Executioner": {},
+    "ExemplarOfHate": {},
+    "ExemplarOfTheKauyon": {
+      "unitId": "tauSmnDroneCommandLink",
+      "damageProfile": "Blast",
+      "nrOfHits": "2",
+      "initialCooldownTurns": "1"
+    },
+    "ExemplarOfTheMontka": {},
+    "ExplosiveMaladies": {
+      "nrOfHits": "1",
+      "affectedDamageProfile": "Blast"
+    },
+    "FabricatorClawArray": {},
+    "FearOfTheUnseen": {
+      "damageProfile": "DirectDamage",
+      "nrOfHits": "3",
+      "initialCooldownTurns": "1"
+    },
+    "FearedInterrogator": {},
+    "FeastOfTheUltimateWarrior": {},
+    "FeederTendrils": {},
+    "Fidelity": {},
+    "FightingRetreat": {
+      "hitsReduction": "1"
+    },
+    "FireAndReposition": {},
+    "FireOfAbsolution": {
+      "damageProfile": "Flame",
+      "nrOfHits": "3"
+    },
+    "FirstAmongTraitors": {},
+    "FlailSwing": {
+      "damageProfile": "Power",
+      "nrOfHits": "3"
+    },
+    "FleshmetalGuns": {
+      "nrOfHits": "2",
+      "damageProfile": "Melta",
+      "nrOfHits_2": "2",
+      "damageProfile_2": "Flame",
+      "nrOfHits_3": "2",
+      "damageProfile_3": "HeavyRound"
+    },
+    "Foehammer": {
+      "damageProfile": "Power",
+      "nrOfHits": "1"
+    },
+    "FoulInfusion": {
+      "damageProfile": "Toxic",
+      "nrOfHits": "1"
+    },
+    "FragBomb": {
+      "damageProfile": "Blast",
+      "nrOfHits": "6",
+      "nrOfHits_2": "3"
+    },
+    "FragstormGrenadeLauncher": {
+      "damageProfile": "Blast",
+      "nrOfHits": "6"
+    },
+    "FrenziedFiring": {
+      "nrOfHits": "1",
+      "damageProfile": "HeavyRound",
+      "maxNrOfHits": "10",
+      "extraHit": "1"
+    },
+    "FuelledByFury": {},
+    "FuryFromTheDelve": {
+      "nrOfHits": "2",
+      "damageProfile": "Eviscerate",
+      "hpPct": "50"
+    },
+    "FuryOfTheAncients": {
+      "damageProfile": "Psychic",
+      "nrOfHits": "2"
+    },
+    "GalvanicField": {},
+    "GauntletsOfUltramar": {
+      "damageProfile": "Bolter",
+      "nrOfHits": "1",
+      "nrOfHits_2": "1"
+    },
+    "GeminaeSuperia": {
+      "unitId": "adeptSmnGeminaeSuperia"
+    },
+    "GetEmRuntz": {
+      "unitId": "orksGrot"
+    },
+    "GrapnelLauncher": {
+      "damageProfile": "Physical",
+      "nrOfHits": "1"
+    },
+    "GravitonRifle": {
+      "nrOfHits": "3",
+      "damageProfile": "Physical"
+    },
+    "GreatFrostAxe": {
+      "damageProfile": "Piercing",
+      "nrOfHits": "4"
+    },
+    "GrimEfficiency": {},
+    "GrimRetribution": {
+      "damageProfile": "Plasma",
+      "nrOfHits": "1"
+    },
+    "GrotTank": {
+      "unitId": "orksGrotTank"
+    },
+    "GuardianOrganism": {},
+    "HammerOfWrath": {
+      "damageProfile": "Power",
+      "damageProfile_2": "Physical",
+      "nrOfHits": "2",
+      "nrOfHits_2": "1"
+    },
+    "HarbingerOfDestruction": {
+      "damageProfile": "DirectDamage",
+      "nrOfHits": "1"
+    },
+    "HarvesterOfSouls": {
+      "nrOfHits": "2",
+      "extraHit": "1"
+    },
+    "HatefulAssault": {
+      "nrOfHits": "2"
+    },
+    "HaywireMine": {
+      "nrOfHits": "1",
+      "damageProfile": "Blast",
+      "nrOfHits_2": "2",
+      "damageProfile_2": "Energy"
+    },
+    "HazeOfCorruption": {
+      "nrOfHits": "1",
+      "damageProfile": "Toxic"
+    },
+    "HeadClaimer": {
+      "extraHit": "1"
+    },
+    "HeadwoppasKillchoppa": {
+      "unitId": "orksNpc2OrkBoy"
+    },
+    "HealingBalms": {},
+    "HeavyGravCannon": {},
+    "HeavyWarpFlamer": {
+      "nrOfHits": "4",
+      "damageProfile": "Flame",
+      "maxNrOfHits": "9"
+    },
+    "HellfyreMissileRack": {
+      "damageProfile": "HeavyRound",
+      "nrOfHits": "1"
+    },
+    "Helspear": {},
+    "HeraldOfTheApocalypse": {
+      "damageProfile": "Piercing",
+      "nrOfHits": "2"
+    },
+    "HeroicFusillade": {
+      "damageProfile": "Projectile",
+      "nrOfHits": "6"
+    },
+    "HolyDuel": {},
+    "HuntersBeyondDeath": {},
+    "HypersensoryAbilities": {
+      "damageProfile": "Projectile",
+      "nrOfHits": "3"
+    },
+    "IconOfObstinacy": {},
+    "Incursion": {
+      "unitId": "blackSmnBloodletter",
+      "maxSummons": "6"
+    },
+    "InescapableAccuracy": {},
+    "InescapableDeath": {
+      "hitsReduction": "1"
+    },
+    "InfernalPacts": {
+      "nrOfHits": "1",
+      "affectedDamageProfile": "Psychic"
+    },
+    "InspiredToGreatness": {},
+    "IntoxicatingElixir": {},
+    "IronkinSteeljack": {
+      "unitId": "votanSmnSteeljack"
+    },
+    "ItItches": {
+      "unitId": "tyranSmnRipperSwarm"
+    },
+    "JakhalStimms": {
+      "damageProfile": "Physical",
+      "nrOfHits": "4"
+    },
+    "KardiocoreGalvanus": {},
+    "KillMaimBurn": {
+      "nrOfHits": "1",
+      "damageProfile": "Piercing",
+      "nrOfHits_2": "6",
+      "damageProfile_2": "Eviscerate",
+      "nrOfHits_3": "1",
+      "damageProfile_3": "Plasma"
+    },
+    "KustomForceFieldReworked": {},
+    "Lakrimae": {
+      "unitId": "deathPoxwalker",
+      "nrOfUnits": "3"
+    },
+    "LashOfTorment": {
+      "damageProfile": "Eviscerate",
+      "nrOfHits": "6"
+    },
+    "LeadingTheCharge": {
+      "damageProfile": "Power",
+      "unitId": "astraSmnDeathRider",
+      "nrOfHits": "3"
+    },
+    "LegacyOfCombat": {
+      "nrOfHits": "3",
+      "damageProfile": "Power",
+      "nrOfHits_2": "1",
+      "damageProfile_2": "Piercing"
+    },
+    "LegendaryCommander": {},
+    "LightImUp": {
+      "damageProfile": "Projectile",
+      "nrOfHits": "3"
+    },
+    "LightOfSanguinius": {
+      "damageProfile": "Melta",
+      "nrOfHits": "5"
+    },
+    "LionHelmRelic": {
+      "unitId": "darkaSmnWatcher"
+    },
+    "LitaniesOfTheDevout": {},
+    "LivingLightning": {
+      "damageProfile": "DirectDamage",
+      "nrOfHits": "1"
+    },
+    "Loki_SwoopingHawk": {
+      "damageProfile": "Piercing",
+      "nrOfHits": "1"
+    },
+    "LordOfTempests": {},
+    "LordOfTheHost": {
+      "extraHit": "1",
+      "healthPct": "50"
+    },
+    "MV71SniperDroneSquad": {
+      "unitId": "tauSmnDroneSniper",
+      "maxSummons": "3"
+    },
+    "MartialInspiration": {
+      "damageProfile": "Eviscerate",
+      "nrOfHits": "3",
+      "cooldownTurns": "2",
+      "initialCooldownTurns": "0"
+    },
+    "MartialSuperiority": {
+      "damageProfile": "Power",
+      "nrOfHits": "2"
+    },
+    "MassDriverAccelerator": {
+      "nrOfHits": "1",
+      "damageProfile": "DirectDamage",
+      "nrOfHits_2": "1",
+      "damageProfile_2": "Physical"
+    },
+    "MasterAnnihilator": {
+      "nrOfHits": "1"
+    },
+    "MasterOfTheTutelaries": {
+      "unitId": "thousSmnPinkHorror",
+      "unitId_2": "thousSmnScreamer",
+      "maxSummons": "20"
+    },
+    "MasterfulTactician": {
+      "extraHit": "1",
+      "damageProfile": "Plasma"
+    },
+    "Maugetar": {
+      "nrOfHits": "1",
+      "damageProfile": "DirectDamage"
+    },
+    "MawClawsOfThyrax": {},
+    "MedicusMinistorum": {},
+    "MightFromBelow": {
+      "damageProfile": "Psychic",
+      "nrOfHits": "5",
+      "unitId": "genesSmnGenestealer"
+    },
+    "MindControl": {},
+    "ModifiedExoarmour": {
+      "extraDmgPct": "25",
+      "movement": "3"
+    },
+    "MomentShackle": {
+      "damageProfile": "Bolter",
+      "nrOfHits": "2"
+    },
+    "MonsterSlayerOfCaliban": {},
+    "MortisRound": {
+      "damageProfile": "HeavyRound"
+    },
+    "MultiThreatEliminator": {
+      "damageProfile": "Gauss",
+      "extraHit": "1"
+    },
+    "MurderousSwing": {
+      "damageProfile": "Piercing",
+      "nrOfHits": "1"
+    },
+    "MyWillBeDoneOverlord": {},
+    "Narthecium": {
+      "chance": "100"
+    },
+    "NetherRealmCasket": {},
+    "Neuroparasite": {},
+    "Nightshroud": {},
+    "NornCrown": {},
+    "ObsessiveAnnunciation": {},
+    "OptimizedGait": {
+      "nrOfHits": "2",
+      "damageProfile": "Energy"
+    },
+    "OrbsOfDecay": {
+      "nrOfHits": "2",
+      "damageProfile": "Toxic"
+    },
+    "OverwhelmingWrath": {
+      "damageProfile": "Eviscerate",
+      "nrOfHits": "2"
+    },
+    "ParagonSpear": {
+      "nrOfHits": "2",
+      "damageProfile": "Bolter"
+    },
+    "PathOfCommand": {},
+    "PhasalSubjugator": {
+      "unitId": "necroSmnWarrior"
+    },
+    "PhoenixGem": {},
+    "PlagueWind": {
+      "damageProfile": "Psychic",
+      "nrOfHits": "1"
+    },
+    "PlasmaCannon": {
+      "damageProfile": "Plasma",
+      "nrOfHits": "3",
+      "cooldownTurns": "1",
+      "initialCooldownTurns": "1"
+    },
+    "Possession": {
+      "unitId": "blackSmnBloodletter",
+      "unitId_2": "thousSmnBlueHorror"
+    },
+    "PowerTrip": {
+      "extraHit": "1"
+    },
+    "PowerVomit": {
+      "nrOfHits": "3",
+      "damageProfile": "Psychic"
+    },
+    "Poxwalkers": {
+      "unitId": "deathPoxwalker"
+    },
+    "PredictiveGuidance": {
+      "extraHits": "1"
+    },
+    "PrimeTestSubject": {},
+    "ProclivityForMurder": {
+      "nrOfHits": "3",
+      "damageProfile": "Toxic"
+    },
+    "PropheticSentinel": {},
+    "PsalmOfRemorselessPersecution": {
+      "nrOfHits": "4",
+      "damageProfile": "Power"
+    },
+    "PsychicFortress": {
+      "blockChance": "50"
+    },
+    "PsychicMaelstrom": {
+      "damageProfile": "Psychic",
+      "nrOfHits": "1"
+    },
+    "PsychicStalk": {},
+    "RadBombardment": {
+      "damageProfile": "Toxic",
+      "nrOfHits": "1"
+    },
+    "RealityUnbound": {},
+    "RedRampage": {
+      "damageProfile": "Power",
+      "nrOfHits": "2"
+    },
+    "RefusalToBeOutdone": {},
+    "RelentlessMarch": {},
+    "RelicBoltPistol": {},
+    "RelicOfLostCadia": {
+      "unitId": "astraSmnGuardsman"
+    },
+    "RelicPowerFist": {
+      "damageProfile": "Power"
+    },
+    "ResurrectionOrb": {
+      "unitId": "necroSmnWarrior",
+      "maxSummons": "5"
+    },
+    "RevitalizingMalignancy": {},
+    "RighteousRepugnance": {
+      "damageProfile": "Power",
+      "nrOfHits": "3"
+    },
+    "RitesOfBattle": {},
+    "RitesOfMorkai": {
+      "nrOfRounds": "1"
+    },
+    "RitesOfRestoration": {
+      "nrOfHeroes": "1",
+      "nrOfSummons": "2"
+    },
+    "SabreOfSacrifice": {
+      "unitId": "astraNpc5DeathRider"
+    },
+    "SagaOfTheWarriorBorn": {},
+    "SanctorumMissile": {
+      "damageProfile": "Blast",
+      "nrOfHits": "2",
+      "nrOfHits_2": "1"
+    },
+    "SanguinaryPriest": {},
+    "SavageEchoes": {
+      "damageProfile": "Eviscerate",
+      "nrOfHits": "4"
+    },
+    "SavageKiller": {
+      "damageProfile": "Power",
+      "nrOfHits": "5"
+    },
+    "ScarabHive": {
+      "unitId": "necroSmnSwarm"
+    },
+    "SeekerMissileFrequencyLock": {
+      "nrOfHits": "1",
+      "damageProfile": "HeavyRound"
+    },
+    "SendInTheNextWave": {
+      "unitId": "astraSmnGuardsman",
+      "nrOfSummons": "2"
+    },
+    "SentinelDirectives": {
+      "damageProfile": "Physical",
+      "nrOfHits": "1"
+    },
+    "SereneUnifier": {},
+    "ShockAssault": {
+      "unitId": "ultraSmnInceptor"
+    },
+    "Shrouding": {},
+    "SilentDeath": {
+      "damageProfile": "Piercing",
+      "nrOfHits": "3"
+    },
+    "Skullsmasher": {},
+    "SkyStrike": {
+      "initialCooldownTurns": "1"
+    },
+    "SmashaEad": {},
+    "SorcerousFacade": {
+      "damageProfile": "Psychic",
+      "nrOfHits": "1"
+    },
+    "SpecialIssueCombiMelta": {
+      "damageProfile": "Bolter",
+      "nrOfHits": "1"
+    },
+    "SpiritLeech": {
+      "damageProfile": "Psychic",
+      "nrOfHits": "1"
+    },
+    "SpiritualLeader": {
+      "unitId": "genesSmnNeophyte",
+      "unitId_2": "genesSmnDecoy"
+    },
+    "SpotterReworked": {},
+    "SquigHound": {
+      "damageProfile": "Physical",
+      "nrOfHits": "2",
+      "unitId": "orksGrot",
+      "maxSummons": "5"
+    },
+    "StandVigil": {},
+    "SternguardFocus": {
+      "cooldownTurns": "3"
+    },
+    "StormOfWrath": {
+      "damageProfile": "Psychic"
+    },
+    "Stormcaller": {
+      "damageProfile": "Psychic",
+      "nrOfHits": "3"
+    },
+    "StrikeFromTheShadows": {
+      "nrOfHits": "3",
+      "damageProfile": "Bolter"
+    },
+    "StructuralAnalyser": {},
+    "SummaryExecution": {},
+    "SupaCyborkBody": {},
+    "Supercharge": {
+      "damageProfile": "Plasma",
+      "nrOfHits": "1",
+      "nrOfHits_2": "1"
+    },
+    "SupremeCommander": {
+      "unitId": "astraSmnGuardsman",
+      "nrOfSummons": "2",
+      "unitId_2": "astraSmnKell"
+    },
+    "SwornProtector": {
+      "unitId": "astraSmnKell"
+    },
+    "SynapticLinchpin": {
+      "unitId": "tyranSmnHormagaunt",
+      "nrOfSummons": "1"
+    },
+    "TacticalPrecision": {
+      "damageProfile": "Bolter",
+      "nrOfHits": "1",
+      "damageProfile_2": "Chain",
+      "nrOfHits_2": "3"
+    },
+    "TaintedNarthecium": {
+      "chance": "75"
+    },
+    "TalismanOfRage": {},
+    "TalonOfHorus": {
+      "nrOfHits": "3",
+      "damageProfile": "Power"
+    },
+    "TalonsOfTheEmperor": {
+      "nrOfHits": "1",
+      "damageProfile": "Power",
+      "damageProfile_2": "DirectDamage"
+    },
+    "TempleRelics": {},
+    "TerrifyingCrescendo": {},
+    "TerrorchemPoison": {},
+    "TerrorsLament": {
+      "hitsReduction": "1"
+    },
+    "TheArdentBlade": {
+      "unitId": "adeptSmnGeminaeSuperia"
+    },
+    "TheBetrayer": {
+      "nrOfHits": "4",
+      "damageProfile": "Eviscerate"
+    },
+    "TheQuickening": {},
+    "TheUnwillingOrb": {},
+    "Thrydderghyre": {
+      "unitId": "thousSmnTzaangorClone"
+    },
+    "ThunderousAssault": {
+      "damageProfile": "Power",
+      "nrOfHits": "1"
+    },
+    "TimeFlux": {},
+    "TimesplinterMantle": {},
+    "TitanhammerSquad": {
+      "initialCooldownTurns": "1"
+    },
+    "TotalObliteration": {
+      "nrOfHits": "2",
+      "nrOfHits_2": "2",
+      "damageProfile": "Melta"
+    },
+    "ToughToKill": {},
+    "TrophyTaker": {},
+    "TwistedScience": {},
+    "UnbreakableDuty": {},
+    "UnstoppableMomentumReworked": {
+      "damageProfile": "DirectDamage",
+      "nrOfHits": "1",
+      "initialCooldownTurns": "1"
+    },
+    "UnwaveringSentinel": {
+      "damageProfile": "Bolter",
+      "nrOfHits": "2"
+    },
+    "VexillaMagnifica": {
+      "damageProfile": "Physical",
+      "nrOfHits": "1",
+      "cooldownTurns": "2",
+      "initialCooldownTurns": "0"
+    },
+    "VigilanceEternal": {
+      "damageProfile": "Power",
+      "nrOfHits": "3",
+      "cooldownTurns": "2",
+      "initialCooldownTurns": "0"
+    },
+    "VisionsOfHeresy": {
+      "damageProfile": "Bolter",
+      "nrOfHits": "2"
+    },
+    "Vitarus": {},
+    "VolummsMasterArtifice": {},
+    "Waaagh": {
+      "extraHit": "1",
+      "unitId": "orksOrkBoys"
+    },
+    "WaaaghEnergy": {},
+    "WarHowl": {},
+    "WayOfTheShortBlade": {},
+    "WhisperingWeb": {},
+    "WireweaveNet": {
+      "damageProfile": "Piercing",
+      "nrOfHits": "2"
+    },
+    "WrathfulDevotion": {},
+    "WyrdmakersHelm": {}
+  },
+  "summons": {
+    "adeptSmnGeminaeSuperia": {
+      "name": "Geminae Superia",
+      "weapons": [
+        {
+          "hits": 2,
+          "DamageProfile": "Power"
+        }
+      ],
+      "traits": [
+        "Summon",
+        "Flying"
+      ],
+      "abilities": {
+        "Lifewards": {
+          "constants": {},
+          "values": {}
+        }
+      }
+    },
+    "admecSmnVanguard": {
+      "name": "Skitarii Vanguard",
+      "weapons": [
+        {
+          "hits": 1,
+          "DamageProfile": "Physical"
+        },
+        {
+          "hits": 3,
+          "DamageProfile": "Toxic",
+          "Range": 2
+        }
+      ],
+      "traits": [
+        "Summon",
+        "Mechanical"
+      ],
+      "abilities": {
+        "RadSaturation": {
+          "constants": {},
+          "values": {}
+        }
+      }
+    },
+    "astraSmnDeathRider": {
+      "name": "Death Rider",
+      "weapons": [
+        {
+          "hits": 2,
+          "DamageProfile": "Physical"
+        }
+      ],
+      "traits": [
+        "Summon",
+        "Unstoppable"
+      ],
+      "abilities": {
+        "FragLance": {
+          "constants": {
+            "damageProfile": "Blast",
+            "nrOfHits": "1"
+          },
+          "values": {
+            "minDmg": 3132,
+            "maxDmg": 4176
+          }
+        }
+      }
+    },
+    "astraSmnGuardsman": {
+      "name": "Cadian Guardsman",
+      "weapons": [
+        {
+          "hits": 1,
+          "DamageProfile": "Physical"
+        },
+        {
+          "hits": 2,
+          "DamageProfile": "Las",
+          "Range": 2
+        }
+      ],
+      "traits": [
+        "Summon",
+        "BattleFatigue"
+      ],
+      "abilities": {}
+    },
+    "astraSmnKell": {
+      "name": "Kell",
+      "weapons": [
+        {
+          "hits": 2,
+          "DamageProfile": "Power"
+        }
+      ],
+      "traits": [
+        "Summon"
+      ],
+      "abilities": {
+        "ListenUpMaggots": {
+          "constants": {
+            "nrOfSummons": "1",
+            "range": "3"
+          },
+          "values": {}
+        },
+        "SwornProtector_Protect": {
+          "constants": {},
+          "values": {}
+        }
+      }
+    },
+    "blackSmnBloodletter": {
+      "name": "Bloodletter",
+      "weapons": [
+        {
+          "hits": 1,
+          "DamageProfile": "Piercing"
+        }
+      ],
+      "traits": [
+        "Summon",
+        "BlessingsOfKhorne",
+        "Daemon"
+      ],
+      "abilities": {
+        "UnstoppableFerocity": {
+          "constants": {
+            "extraHit": "1"
+          },
+          "values": {}
+        }
+      }
+    },
+    "bloodSmnIntercessor": {
+      "name": "Jump Pack Intercessor",
+      "weapons": [
+        {
+          "hits": 2,
+          "DamageProfile": "Chain"
+        }
+      ],
+      "traits": [
+        "Summon",
+        "Flying",
+        "RapidAssault"
+      ],
+      "abilities": {
+        "RedThirst": {
+          "constants": {
+            "healthPct": "50",
+            "extraHit": "1"
+          },
+          "values": {
+            "extraDmg": 784
+          }
+        }
+      }
+    },
+    "deathPoxwalker": {
+      "name": "Poxwalker",
+      "weapons": [
+        {
+          "hits": 2,
+          "DamageProfile": "Physical"
+        }
+      ],
+      "traits": [
+        "Summon",
+        "ContagionsOfNurgle"
+      ],
+      "abilities": {
+        "CursedOfTheWalkingPox": {
+          "constants": {},
+          "values": {}
+        }
+      }
+    },
+    "genesSmnDecoy": {
+      "name": "Decoy",
+      "weapons": [],
+      "traits": [
+        "Steppable",
+        "Decoy"
+      ],
+      "abilities": {}
+    },
+    "genesSmnGenestealer": {
+      "name": "Purestrain Genestealer",
+      "weapons": [
+        {
+          "hits": 4,
+          "DamageProfile": "Bio"
+        }
+      ],
+      "traits": [
+        "Summon",
+        "Ambush",
+        "Infiltrate",
+        "Unstoppable"
+      ],
+      "abilities": {}
+    },
+    "genesSmnNeophyte": {
+      "name": "Neophyte Hybrid",
+      "weapons": [
+        {
+          "hits": 1,
+          "DamageProfile": "Physical"
+        },
+        {
+          "hits": 2,
+          "DamageProfile": "Projectile",
+          "Range": 2
+        }
+      ],
+      "traits": [
+        "Summon",
+        "Ambush",
+        "BattleFatigue"
+      ],
+      "abilities": {}
+    },
+    "necroSmnWarrior": {
+      "name": "Necron Warrior",
+      "weapons": [
+        {
+          "hits": 1,
+          "DamageProfile": "Physical"
+        },
+        {
+          "hits": 2,
+          "DamageProfile": "Gauss",
+          "Range": 2
+        }
+      ],
+      "traits": [
+        "Summon",
+        "LivingMetal",
+        "Mechanical"
+      ],
+      "abilities": {
+        "ReanimationProtocols": {
+          "constants": {
+            "chance": "35",
+            "hpPct": "25"
+          },
+          "values": {}
+        }
+      }
+    },
+    "orksGrot": {
+      "name": "Grot",
+      "weapons": [
+        {
+          "hits": 1,
+          "DamageProfile": "Projectile"
+        }
+      ],
+      "traits": [
+        "Summon",
+        "Diminutive",
+        "BattleFatigue"
+      ],
+      "abilities": {
+        "PileIn": {
+          "constants": {
+            "chance": "75",
+            "chance_2": "5",
+            "summonId": "orksGrot"
+          },
+          "values": {
+            "summonHp": 5220,
+            "summonDmg": 2610,
+            "summonArmor": 0
+          }
+        }
+      }
+    },
+    "tauSmnDroneSniper": {
+      "name": "Sniper Drone",
+      "weapons": [
+        {
+          "hits": 1,
+          "DamageProfile": "Physical"
+        },
+        {
+          "hits": 1,
+          "DamageProfile": "Piercing",
+          "Range": 4
+        }
+      ],
+      "traits": [
+        "Summon",
+        "Flying",
+        "Mechanical",
+        "RangedSpecialist"
+      ],
+      "abilities": {
+        "SaviorProtocols": {
+          "constants": {
+            "chance": "50"
+          },
+          "values": {}
+        }
+      }
+    },
+    "thousSmnBlueHorror": {
+      "name": "Blue Horror",
+      "weapons": [
+        {
+          "hits": 1,
+          "DamageProfile": "Physical"
+        },
+        {
+          "hits": 2,
+          "DamageProfile": "Flame",
+          "Range": 2
+        }
+      ],
+      "traits": [
+        "Summon",
+        "WeaverOfFate",
+        "Daemon"
+      ],
+      "abilities": {
+        "FlamesOfMutation": {
+          "constants": {
+            "chance": "50"
+          },
+          "values": {}
+        }
+      }
+    },
+    "thousSmnPinkHorror": {
+      "name": "Pink Horror",
+      "weapons": [
+        {
+          "hits": 1,
+          "DamageProfile": "Physical"
+        },
+        {
+          "hits": 2,
+          "DamageProfile": "Psychic",
+          "Range": 2
+        }
+      ],
+      "traits": [
+        "Summon",
+        "WeaverOfFate",
+        "Daemon",
+        "Psyker"
+      ],
+      "abilities": {
+        "Split": {
+          "constants": {
+            "unitId": "thousSmnBlueHorror"
+          },
+          "values": {
+            "summonHp": 2740,
+            "summonDmg": 2350
+          }
+        }
+      }
+    },
+    "thousSmnScreamer": {
+      "name": "Screamer",
+      "weapons": [
+        {
+          "hits": 3,
+          "DamageProfile": "Power"
+        }
+      ],
+      "traits": [
+        "Summon",
+        "WeaverOfFate",
+        "Daemon",
+        "Flying"
+      ],
+      "abilities": {
+        "SlashingDive": {
+          "constants": {
+            "damageProfile": "Power",
+            "nrOfHits": "1"
+          },
+          "values": {
+            "dmg": "3262,2610,1958"
+          }
+        }
+      }
+    },
+    "tyranSmnHormagaunt": {
+      "name": "Hormagaunt",
+      "weapons": [
+        {
+          "hits": 2,
+          "DamageProfile": "Physical"
+        }
+      ],
+      "traits": [
+        "Summon",
+        "InstinctiveBehaviour",
+        "BattleFatigue"
+      ],
+      "abilities": {
+        "AdrenalGlands": {
+          "constants": {
+            "extraMovement": "1"
+          },
+          "values": {}
+        },
+        "HungeringSwarm": {
+          "constants": {
+            "extraHit": "1",
+            "unitIds": "tyranNpc1Hormagaunt,tyranNpc2RipperSwarm,tyranSmnHormagaunt,tyranSmnRipperSwarm"
+          },
+          "values": {}
+        }
+      }
+    },
+    "tyranSmnRipperSwarm": {
+      "name": "Ripper Swarm",
+      "weapons": [
+        {
+          "hits": 5,
+          "DamageProfile": "Physical"
+        }
+      ],
+      "traits": [
+        "Summon",
+        "InstinctiveBehaviour",
+        "Swarm",
+        "BattleFatigue"
+      ],
+      "abilities": {
+        "Burrowers": {
+          "constants": {},
+          "values": {}
+        }
+      }
+    },
+    "tyranSmnWarrior": {
+      "name": "Tyranid Warrior",
+      "weapons": [
+        {
+          "hits": 3,
+          "DamageProfile": "Physical"
+        },
+        {
+          "hits": 3,
+          "DamageProfile": "Bio",
+          "Range": 2
+        }
+      ],
+      "traits": [
+        "Summon",
+        "Synapse",
+        "BigTarget",
+        "ShadowInTheWarp"
+      ],
+      "abilities": {
+        "ScythingTalons": {
+          "constants": {
+            "damageProfile": "Bio",
+            "nrOfHits": "3",
+            "nrOfHits_2": "2"
+          },
+          "values": {
+            "minDmg": 3132,
+            "maxDmg": 4698
+          }
+        },
+        "ReinforcedHiveNode": {
+          "constants": {
+            "extraArmorPct": "100",
+            "blockChance": "100"
+          },
+          "values": {}
+        }
+      }
+    },
+    "ultraSmnInceptor": {
+      "name": "Inceptor",
+      "weapons": [
+        {
+          "hits": 6,
+          "DamageProfile": "Bolter"
+        }
+      ],
+      "traits": [
+        "Summon",
+        "Flying",
+        "MkXGravis"
+      ],
+      "abilities": {}
+    },
+    "votanSmnEcog": {
+      "name": "E-COG",
+      "weapons": [
+        {
+          "hits": 1,
+          "DamageProfile": "Plasma"
+        }
+      ],
+      "traits": [
+        "Summon",
+        "Flying",
+        "Mechanical",
+        "Mechanic"
+      ],
+      "abilities": {
+        "RepairEnthusiast": {
+          "constants": {},
+          "values": {}
+        }
+      }
+    }
+  },
+  "combat": {
+    "profiles": {
+      "Physical": {
+        "PiercingRatio": 1
+      },
+      "Projectile": {
+        "PiercingRatio": 15
+      },
+      "Las": {
+        "PiercingRatio": 10
+      },
+      "Bolter": {
+        "PiercingRatio": 20
+      },
+      "Flame": {
+        "PiercingRatio": 25
+      },
+      "Particle": {
+        "PiercingRatio": 35
+      },
+      "Acid": {
+        "PiercingRatio": 40
+      },
+      "Power": {
+        "PiercingRatio": 40
+      },
+      "Plasma": {
+        "PiercingRatio": 65
+      },
+      "Melta": {
+        "PiercingRatio": 75
+      },
+      "HeavyRound": {
+        "PiercingRatio": 55
+      },
+      "Gauss": {
+        "PiercingRatio": 60
+      },
+      "Psychic": {
+        "PiercingRatio": 100
+      },
+      "DirectDamage": {
+        "PiercingRatio": 100
+      },
+      "Energy": {
+        "PiercingRatio": 30
+      },
+      "Chain": {
+        "PiercingRatio": 20
+      },
+      "Blast": {
+        "PiercingRatio": 15
+      },
+      "Piercing": {
+        "PiercingRatio": 80
+      },
+      "Bio": {
+        "PiercingRatio": 30
+      },
+      "Pulse": {
+        "PiercingRatio": 20
+      },
+      "Toxic": {
+        "PiercingRatio": 70
+      },
+      "Eviscerate": {
+        "PiercingRatio": 50
+      }
+    },
+    "trait": {
+      "livingMetalHp": 10,
+      "heavyWeaponExtraDmg": 25,
+      "explodesDmg": 25,
+      "psykerExtraDmg": 50,
+      "emplacementMeleeDmgModifier": -50,
+      "emplacementRangedDmgModifier": 50,
+      "deathToTheFalseEmperorExtraHitChance": 50,
+      "daemonBlockChance": 25,
+      "daemonBlockDamagePercentage": 50,
+      "shadowInTheWarpDmgModifier": -25,
+      "shadowInTheWarpRange": 2,
+      "putridExplosionDmgPct": 25,
+      "putridExplosionFactionId": "DeathGuard",
+      "putridExplosionDamageProfile": "Toxic",
+      "contagionsOfNurgleArmorOneAura": -20,
+      "contagionsOfNurgleArmorTwoOrMoreAuras": -40,
+      "parryHitReduction": 1,
+      "diminutiveHitReduction": 1,
+      "dakkaExtraHits": 2,
+      "beastSnaggaDmgBonus": 20,
+      "beastSnaggaBlockChance": 10,
+      "beastSnaggaDmgAsMaxHpPct": 20,
+      "beastSlayerExtraDmgPct": 20,
+      "beastSlayerBlockChance": 10,
+      "beastSlayerBlockAsMaxArmorPct": 100,
+      "closeCombatWeaknessMeleeDmgPctReduction": -50,
+      "closeCombatWeaknessRangeDmgPctReduction": -25,
+      "camouflageHitReduction_1": 1,
+      "camouflageHitReduction_2": 2,
+      "camouflageHitReduction_3": 3,
+      "terminatorArmourDmgReduction": -75,
+      "terminatorArmourExcludedDmgProfiles": "Psychic,DirectDamage",
+      "bossAdjutantDmgReductionPct": 66,
+      "bossAdjutantDmgPct": 1,
+      "crushingStrikeExtraDmgPct": 50,
+      "rapidAssaultExtraDmgPct": 25,
+      "blessingsOfKhorneExtraDmgPct": 3,
+      "blessingsOfKhorneDmgPctReduction": 8,
+      "blessingsOfKhorneMaxDefeatedUnits": 8,
+      "getStuckInChance": 30,
+      "getStuckInChance_2": 100,
+      "ambushUnitToSpawn": "genesSmnDecoy",
+      "martialKatahDmgReductionPct": 20,
+      "martialKatahExtraDmgPct": 100,
+      "thrillSeekersNrOfRounds": 1,
+      "thrillSeekersExtraCritChance": 15,
+      "LetTheGalaxyBurnChancePct": 33,
+      "prioritisedEfficiencyExtraDmgPct": 25,
+      "prioritisedEfficiencyDmgReductionPct": 25,
+      "prioritisedEfficiencyMovement": 3,
+      "rangedSpecialistDmgPct": 33
+    },
+    "terrifying": -30,
+    "effects": {
+      "pinnedDmgReductionPct": 30,
+      "stunnedDmgReductionPct": 50,
+      "markerlightDmgBonusPct": 15
+    }
+  }
+}

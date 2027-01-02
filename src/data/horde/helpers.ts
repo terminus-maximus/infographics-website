@@ -9,9 +9,16 @@ export const modeUrl = '/horde/';
 export const survivalUrl = modeUrl + 'survival/';
 export const generalUrl = survivalUrl + 'tiers/';
 export const onslaughtUrl = modeUrl + 'onslaught/';
+export const scoringUrl = onslaughtUrl + 'scoring/';
 export const lreUrl = '/lre/';
 export const guideUrl = (slug: string) => survivalUrl + slug + '/';
-export const roleNames = ['Wave clear', 'Heal & repair', 'Summons', 'Support'];
+export const roleTips = {
+  'Wave clear': 'Take out several enemies before the next wave arrives.',
+  'Heal & repair': 'Restore lost health or bring a fallen ally back into the fight.',
+  Summons: 'Give the enemy fresh targets and block an approach.',
+  Support: 'Set up another attack or protect a teammate.',
+};
+export const roleNames = Object.keys(roleTips);
 export const byDate = (iso: string) =>
   new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', {
     month: 'short',

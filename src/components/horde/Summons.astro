@@ -1,0 +1,39 @@
+---
+import type { summonsRanking } from '../../lib/onslaught-summons.mjs';
+import RoleRanking from './RoleRanking.astro';
+
+interface Props { study: ReturnType<typeof summonsRanking> }
+const { study } = Astro.props;
+const { rows, weights, reference } = study;
+const columns = [
+  ['attack', 'Attack', 'Attack'],
+  ['toughness', 'Toughness', 'Tough'],
+  ['replacement', 'Replacement', 'Replace'],
+  ['total', 'Total summons', 'Total'],
+  ['damage', 'Extra damage', 'Extra'],
+] as const;
+const hp = (n: number) => Math.round(n).toLocaleString('en-US');
+const example = rows.find(r=>r.hero.slug==='bellator')?.fresh.trials[0];
+const changed = rows.filter(r=>Math.abs(r.fresh.score-r.wounded.score)>0.000001);
+---
+<section id="summons" class="match-page" aria-labelledby="summons-title">
+  <div class="intro">
+    <h2 id="summons-title">Summons</h2>
+    <p>How often can the hero replace a lost group? How many new fighters can they summon across {reference.rounds.length} waves?</p>
+    <p class="conditions">Attack {weights.attack}% · Toughness {weights.toughness}% · Replacement {weights.replacement}% · Total summons {weights.total}% · Extra damage {weights.damage}%</p>
+    <p class="conditions">All scores out of 10. The smaller numbers show waves covered and new fighters per run. Where the counts differ, we show the result with a fresh Gaunt first and a wounded Gaunt second.</p>
+  </div>
+  <details class="note">
+    <summary>How we test Summons</summary>
+    <p>Use the hero’s <a href="#matrix">Attack and Toughness</a> from the matrix. Test one deployment on round {reference.round}, with {reference.spaces} open hexes and no earlier friendly deaths. Use max A2 stats, level 60 abilities and rank 10 relics. A decoy needs to produce a fighter to count.</p>
+    <p><strong>Replacement.</strong> In rounds {reference.rounds.join(', ')}, give the hero one chance per wave to put a fighter on the board. Assume the previous fighters are gone. A wave with at least one new or returning fighter earns one sixth of the points. Each one-use active is available once in the run.</p>
+    <p><strong>Total summons.</strong> Count new fighters across the same run, up to {reference.fullTotal} for full credit. That’s two per wave. Use a Warrior as the target for the round {reference.round} group. A revived Gemina counts for Replacement only. Extra attacks, decoys and the individual creatures in a Ripper Swarm add nothing to the count.</p>
+    <p><strong>Extra damage.</strong> Give the summons a single Hormagaunt, Warrior or Guard to attack. Count only the HP the summons remove. If the hero kills the target first, the summons earn zero for that attack. One enemy then makes a full melee attack. Survivors get a fresh target of the same type next turn. Divide by both targets’ combined HP and average the three results.</p>
+    {example && <p>For example, Bellator’s {example.deployed.length} Inceptors remove {hp(example.opening)} HP from the first Gaunt. {example.surviving} survive and remove {hp(example.follow)} HP from the second. Sho’syl’s opening drone shot already counts toward his personal Attack.</p>}
+    <p>We give two setups equal weight. An extra Gaunt is available at full HP ({hp(reference.gaunt)}) or 25% HP ({hp(reference.injured)}) for heroes who need a kill. The second setup assumes that opportunity every wave. It shows the upside of finding a wounded enemy. Neither setup gives the hero another action.</p>
+    {changed.map(r=><p><strong>{r.hero.name}</strong> scores {r.fresh.score.toFixed(2)} with fresh Gaunts and {r.wounded.score.toFixed(2)} with wounded Gaunts.</p>)}
+    <p>Assume clear paths and reachable targets. An Ambush unit can return on its own decoy next turn. We leave out random blocks, crits, fleeing, chance-based reinforcements and support from other heroes.</p>
+  </details>
+  <RoleRanking role="summons" rows={rows} weights={weights} columns={columns} />
+  <a href="#summons">Back to the Summons ranking ↑</a>
+</section>

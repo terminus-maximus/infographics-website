@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { onslaughtBoard } from '../src/lib/onslaught-tiers.mjs';
+import { hordePreview } from '../src/lib/horde-preview.mjs';
 
 const { values } = parseArgs({ options: { outDir: { type: 'string' } } });
 assert(values.outDir, 'Supply the directory from the UTC build with --outDir');
@@ -20,9 +22,17 @@ function unique(items, label) {
 const home = '/horde/',
   survival = home + 'survival/',
   onslaught = home + 'onslaught/',
+  scoring = onslaught + 'scoring/',
   general = survival + 'tiers/';
 const slugs = events.map((e) => e.slug);
-const routes = [home, survival, onslaught, general, ...slugs.map((slug) => survival + slug + '/')].sort();
+const routes = [
+  home,
+  survival,
+  onslaught,
+  scoring,
+  general,
+  ...slugs.map((slug) => survival + slug + '/'),
+].sort();
 unique(routes, 'Horde routes');
 const search = JSON.parse(read('guide-index.json')).map(([, url]) => url);
 const site = all(read('sitemap.xml'), /<loc>([^<]+)<\/loc>/g).map((loc) => new URL(loc).pathname);
@@ -30,6 +40,201 @@ for (const list of [search, site])
   assert.deepEqual(list.filter((url) => url.startsWith(home)).sort(), routes, 'Horde discovery routes');
 for (const url of [survival, onslaught, '/lre/'])
   assert(page(home).includes('href="' + url + '"'), 'Missing choice ' + url);
+assert(page(onslaught).includes('href="' + scoring + '"'), 'Missing Onslaught scoring link');
+const scoringPage = page(scoring);
+assert(scoringPage.includes('href="' + onslaught + '"'), 'Missing return to Onslaught tiers');
+const model = JSON.parse(scoringPage.match(/<script[^>]*id="study"[^>]*>([^]*?)<\/script>/)[1]);
+assert.equal(model.heroes.length, heroes.length);
+assert.equal(model.enemies.length, 17);
+assert.equal(model.waves.length, 40);
+assert.equal(Object.keys(model.kit.relics).length, 38);
+assert.equal(Object.keys(model.kit.byHero).length, 71);
+const { bySlug, counts, studies } = onslaughtBoard();
+unique(all(scoringPage, /\sid="([^"]+)"/g), 'Onslaught scoring IDs');
+assert.deepEqual(all(scoringPage.match(/<nav id="nav"[^]*?<\/nav>/)[0], /href="#([^"]+)"/g), [
+  'wave-clear',
+  'healing',
+  'summons',
+  'support',
+  'matrix',
+  'a3',
+]);
+assert.match(scoringPage, /id="a3"[^]*?id="matchups"[^]*?id="enemies"[^]*?id="enemySort"/);
+const legacy = onslaught + 'matchups/';
+assert.match(page(legacy), /name="robots" content="noindex"/);
+for (const path of [legacy.slice(0, -1), legacy])
+  assert(read('_redirects').includes(path + ' ' + scoring + ' 301'));
+assert(page(onslaught).includes('href="' + scoring + '#tiers"'));
+const section = (tab, next) =>
+  scoringPage.split('<section id="' + tab + '"')[1].split('<section id="' + next + '"')[0];
+const healingPage = section('healing', 'summons'),
+  summonsPage = section('summons', 'support'),
+  supportPage = section('support', 'matrix');
+for (const [tab, next, n] of [
+  ['wave-clear', 'healing', 50],
+  ['healing', 'summons', 13],
+  ['summons', 'support', 19],
+  ['support', 'matrix', 37],
+]) {
+  const content = section(tab, next);
+  const study = studies[tab];
+  const rows = study.rows;
+  assert.equal(rows.length, n);
+  assert(!/\b(NaN|undefined|Infinity)\b/.test(content), 'Invalid number in ' + tab);
+  const slugs = rows.map((r) => r.hero.slug);
+  assert.deepEqual(all(content, /id="score-([^"]+)"/g), slugs, tab + ' deep links');
+  assert.deepEqual(
+    all(content, /data-(?:wave|healing|support|summons)-rank="([^"]+)"/g),
+    slugs,
+    tab + ' order',
+  );
+  assert.deepEqual(
+    all(content.split('<table class="role-ranks"')[1].split('</table>')[0], /href="#a3\/([^"]+)"/g),
+    slugs,
+    tab + ' tests',
+  );
+  assert.deepEqual(
+    all(content, /class="role-total">\s*(?:<small[^>]*>Role score<\/small>)?\s*<strong>([0-9.]+)<\/strong>/g),
+    rows.map((r) => r.score.toFixed(2)),
+    tab + ' scores',
+  );
+  for (const key of Object.keys(rows[0].factors))
+    assert.deepEqual(
+      all(content, new RegExp('data-factor="' + key + '">([0-9.]+)</span>', 'g')),
+      rows.map((r) => r.factors[key].toFixed(2)),
+      tab + ' ' + key,
+    );
+  if (tab !== 'healing')
+    assert.equal(all(content, /class="(role-condition)"/g).length, rows.length, tab + ' conditions');
+}
+const { rows: ranked, survived, adjacentDeathWaves, finalThreats } = studies.healing;
+assert.equal(survived, 12);
+assert.equal(adjacentDeathWaves, 6);
+assert.equal(finalThreats, 1);
+for (const id of ['survivedAttacks', 'adjacentDeathWaves', 'finalThreats'])
+  assert(healingPage.includes('id="' + id + '"'), id);
+assert(healingPage.includes('id="baldrTotal">1</b>'), 'One use of Rites of Morkai');
+assert(healingPage.includes('id="chaliceTotal">10,488 HP'), 'Chalice across all four allies');
+assert.deepEqual(
+  all(healingPage, /class="expected-revives">([0-9.]+) \/ run<\/small>/g),
+  ranked.filter((r) => r.revive.expected > 0).map((r) => String(r.revive.expected)),
+  'Expected saves in one A3 run',
+);
+assert.match(healingPage, /Healing\s*<small>50%<\/small>/);
+assert.match(healingPage, /Revive\s*<small>20%<\/small>/);
+assert.doesNotMatch(healingPage, /Atk kept|Attack kept/);
+assert.deepEqual(
+  all(healingPage, /class="recovered-hp">([0-9,]+) HP<\/small>/g),
+  ranked.map((r) => Math.round(r.restored).toLocaleString('en-US')),
+  'Average recovery per wave',
+);
+for (const part of ['turns', 'revives'])
+  assert(
+    healingPage.includes('href="#healing/' + part + '"') && healingPage.includes('id="' + part + '"'),
+    'Missing Heal & repair section ' + part,
+  );
+assert.deepEqual(
+  all(healingPage, /data-recovery="([^"]+)"/g).sort(),
+  heroes
+    .filter((h) => h.role === 'Heal & repair')
+    .map((h) => h.slug)
+    .sort(),
+  'Match every healer and mechanic once',
+);
+assert.deepEqual(all(healingPage, /data-return="([^"]+)"/g).sort(), [
+  'baldr',
+  'incisus',
+  'isabella',
+  'nauseous',
+]);
+const { rows: support } = studies.support;
+assert.deepEqual(
+  all(supportPage, /class="extra-hp">([0-9,]+) HP<\/small>/g),
+  support.map((r) => Math.round(r.extra).toLocaleString('en-US')),
+  'Extra damage',
+);
+assert.deepEqual(
+  all(supportPage, /class="saved-hp">([0-9,]+) HP<\/small>/g),
+  support.map((r) => Math.round(r.saved).toLocaleString('en-US')),
+  'Damage prevented',
+);
+const { rows: summons } = studies.summons;
+assert.doesNotMatch(summonsPage, /data-factor="screen"/);
+assert.deepEqual(
+  all(summonsPage, /class="summon-waves">([^<]+)<\/small>/g),
+  summons.map(({ fresh: f, wounded: w }) =>
+    f.rounds.length === w.rounds.length
+      ? f.rounds.length + (f.rounds.length === 1 ? ' wave' : ' waves')
+      : f.rounds.length + ' vs ' + w.rounds.length,
+  ),
+  'Summon wave counts',
+);
+assert.deepEqual(
+  all(summonsPage, /class="summon-count">([^<]+)<\/small>/g),
+  summons.map(({ fresh: f, wounded: w }) =>
+    f.fighters === w.fighters ? f.fighters + ' / run' : f.fighters + ' vs ' + w.fighters,
+  ),
+  'Summons per run',
+);
+const drawerLinks = [onslaught, scoring, '/lre/', survival, general, home + '#scores'];
+for (const route of ['/', ...routes]) {
+  const drawer = page(route).match(/<details[^>]+id="horde-menu"[^]*?<\/details>/)?.[0] || '';
+  assert.deepEqual(all(drawer, /href="([^"]+)"/g), drawerLinks, 'Horde drawer on ' + route);
+  assert.equal(all(drawer, /data-ga4-nav-section="(horde)"/g).length, drawerLinks.length);
+}
+assert(page(home).includes('id="scores"'));
+assert(
+  JSON.parse(read('guide-index.json')).some(
+    ([, url, tags]) => url === home && tags.toLowerCase().includes('horde scores'),
+  ),
+);
+for (const tab of ['wave-clear', 'healing', 'summons', 'support'])
+  assert.doesNotMatch(
+    scoringPage,
+    new RegExp('<section id="' + tab + '"[^>]* hidden'),
+    'Read each ranking without scripts',
+  );
+const preview = hordePreview(heroes, bySlug);
+const labels = new Map(heroes.map((h) => [h.slug, h.short.replaceAll("'", '’')]));
+const byName = (a, b) => labels.get(a.slug).localeCompare(labels.get(b.slug), 'en');
+const previewValues = (r) => [
+  r.onslaught.toFixed(3),
+  r.lre.toFixed(1),
+  r.survival.toFixed(1),
+  r.horde.toFixed(1),
+];
+const picker = page(home).match(/<select id="score-hero"[^]*?<\/select>/)?.[0] ?? '';
+const options = [
+  ...picker.matchAll(/<option value="([^"]+)"[^>]*data-values="([^"]+)"[^>]*data-tier="([^"]+)"/g),
+];
+assert.deepEqual(
+  options.map((m) => m.slice(1)),
+  preview.toSorted(byName).map((r) => [r.slug, previewValues(r).join(','), bySlug[r.slug].grade]),
+  'January picker',
+);
+const comparison = Array.from(page(home).matchAll(/<tr data-preview="([^"]+)"[^]*?<\/tr>/g), (m) => [
+  m[1],
+  ...all(m[0], /<td[^>]*>(?:<a[^>]*>)?([0-9.]+)(?:<\/a>)?<\/td>/g),
+]);
+assert.deepEqual(
+  comparison,
+  preview.toSorted((a, b) => b.horde - a.horde || byName(a, b)).map((r) => [r.slug, ...previewValues(r)]),
+  'Sortable January preview',
+);
+for (const h of heroes) {
+  const testHero = model.heroes.find((candidate) => candidate.id === h.unitId);
+  assert.equal(testHero.slug, h.slug);
+  assert.equal(testHero.grade, bySlug[h.slug]?.grade ?? '');
+  assert.deepEqual(testHero.placement, bySlug[h.slug]);
+  assert.equal(testHero.score, h.scores?.onslaught ?? null);
+  assert.equal(testHero.role, h.role || '');
+  assert.equal(testHero.abilities.length, 2);
+}
+for (const path of [...model.enemies, ...model.heroes]
+  .map((h) => h.portrait)
+  .concat(Object.values(model.kit.relics).map((r) => r.icon)))
+  assert(readFileSync(resolve(values.outDir, path.slice(1))).length > 0, 'Missing asset ' + path);
+assert(!scoringPage.includes('/Users/') && !scoringPage.includes('localhost:'), 'Local data in scoring');
 assert.deepEqual(all(page(survival), /data-archive="([^"]+)"/g), slugs, 'Event display order');
 assert.deepEqual(
   events.map((e) => e.start),
@@ -68,15 +273,48 @@ for (const [mode, route] of [
   const lanes = board.split('<section class="lane" data-tier="').slice(1);
   assert.deepEqual(
     lanes.map((section) => section.split('"')[0]),
-    ['S', 'A', 'B', 'C', '–'],
+    mode === 'onslaught' ? [...Object.keys(counts), '–'] : ['S', 'A', 'B', 'C', '–'],
     mode + ' lanes',
   );
   for (const lane of lanes) {
     const grade = lane.split('"')[0];
-    const expected = heroes.filter((h) => (h[mode] ?? '–') === grade).map((h) => h.slug);
+    const expected = heroes
+      .filter((h) => ((mode === 'onslaught' ? bySlug[h.slug]?.grade : h.survival) ?? '–') === grade)
+      .map((h) => h.slug);
     assert.deepEqual(all(lane, /data-hero="([^"]+)"/g), expected, mode + ' ' + grade);
   }
 }
+
+// A job opens in place, with exactly the same S heroes as its Onslaught filter.
+const decodeRole = (s) => s.replaceAll('&amp;', '&').replaceAll('&#38;', '&');
+const roles = all(page(onslaught), /data-role="([^"]+)"/g)
+  .slice(1)
+  .map(decodeRole);
+const jobs = all(page(home), /<details class="job">([^]*?)<\/details>/g);
+assert.equal(roles.length, 4, 'Four Onslaught roles');
+assert.deepEqual(
+  jobs.map((job) => decodeRole(job.match(/<summary>[^]*?<strong>([^<]+)<\/strong>/)[1])),
+  roles,
+);
+for (const [index, job] of jobs.entries()) {
+  const role = roles[index];
+  const examples = heroes.filter((h) => h.role === role && bySlug[h.slug]?.grade === 'S');
+  assert.deepEqual(
+    all(job, /href="([^"]+)"/g),
+    examples.map((h) => '/heroes/' + h.slug + '/'),
+    role,
+  );
+  assert.deepEqual(
+    all(job.split('</summary>')[1], /<img src="([^"]+)"/g),
+    examples.map((h) => h.face),
+    role,
+  );
+  assert.equal(job.includes('class="job-empty"'), examples.length === 0, role + ' empty state');
+}
+assert.equal(
+  all(jobs.join(''), /href="([^"]+)"/g).length,
+  heroes.filter((h) => bySlug[h.slug]?.grade === 'S').length,
+);
 
 // Check the same partners and tier order players see on the original guide.
 const news = page('/news/machine-spirit-resurgent/');

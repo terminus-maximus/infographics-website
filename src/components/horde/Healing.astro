@@ -1,0 +1,95 @@
+---
+import type { matchupData } from '../../lib/onslaught-data.mjs';
+import { healingRows } from '../../lib/onslaught-healing.mjs';
+import HealingRanking from './HealingRanking.astro';
+
+import type { healingRanking } from '../../lib/onslaught-healing-score.mjs';
+interface Props { data: ReturnType<typeof matchupData>, study: ReturnType<typeof healingRanking> }
+const { data, study } = Astro.props;
+const fmt = (n: number) => n.toLocaleString('en-US');
+const attackLabel: Record<string, string> = {
+  'Yes': 'Can attack',
+  'With relic': 'Melee with relic',
+  'Ally only': 'Only the ally attacks',
+  'No': 'No attack',
+};
+const rows = healingRows(data).sort((a, b) => b.hp - a.hp || a.hero.name.localeCompare(b.hero.name, 'en'));
+const groups = [
+  { type: 'Heal', target: 'Non-Mechanical allies' },
+  { type: 'Repair', target: 'Mechanical allies' },
+];
+const returns = rows.filter(r => r.save).sort((a, b) => Number(a.save?.source === 'Active') - Number(b.save?.source === 'Active'));
+const chalice = rows.find(r => r.hero.abilities[0].id === 'BloodChalice')?.hero.abilities[0];
+const orb = data.heroes.find(h => h.abilities[0].id === 'ResurrectionOrb');
+const orbStats = orb?.abilities[0].values;
+if (!orb || !orbStats || !('hpPct' in orbStats) || typeof orbStats.hpPct !== 'number') throw Error('Check Resurrection Orb HP');
+if (!chalice || !('hpToHeal' in chalice.values) || typeof chalice.values.hpToHeal !== 'number') throw Error('Check Blood Chalice healing');
+---
+<section id="healing" class="match-page" aria-labelledby="healing-title">
+  <HealingRanking study={study} />
+  <div class="intro" id="turns">
+    <h2>HP per turn</h2>
+    <p>A normal heal or repair costs your attack. Some heroes can attack and still restore HP with a passive. Baldr’s relic can give him a melee attack when he heals.</p>
+    <p class="conditions">Each amount is per wounded ally. The action column shows the most a manual heal or repair can restore.</p>
+  </div>
+  {groups.map(({type, target}) => (
+    <table class="recovery">
+      <caption>{type} <small>{target}</small></caption>
+      <thead><tr>
+        <th scope="col">Hero</th>
+        <th scope="col">{type} action</th>
+        <th scope="col">Can they still attack?</th>
+        <th scope="col">Other effects</th>
+      </tr></thead>
+      <tbody>
+        {rows.filter(r => r.type === type).map(({hero, hp, hits, action, attack, attackNote, extra}) => (
+          <tr data-recovery={hero.slug}>
+            <th scope="row">
+              <a class="rowLink" href={'#a3/' + hero.slug}>
+                <img src={hero.portrait} width="38" height="38" loading="lazy" alt="" />
+                <span>{hero.name}<small>{hero.alliance}</small></span>
+              </a>
+            </th>
+            <td class="amount">
+              {action ? <><strong>{fmt(hp)} HP</strong><small>{fmt(hero.damage)} × {hits}</small></> : <strong>No manual repair</strong>}
+            </td>
+            <td>
+              <b class:list={{keeps: attack === 'Yes' || attack === 'With relic'}}>{attackLabel[attack]}</b>
+              {attackNote && <> · {attackNote}</>}
+            </td>
+            <td>{extra}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  ))}
+  <section id="revives" aria-labelledby="return-title">
+    <h2 id="return-title">Revives and resurrection</h2>
+    <p>A revive keeps a unit on the board when a hit would kill it. Isabella spends her action to bring fallen units back. Count these saves separately from HP restored each turn.</p>
+    <p class="caption reading">With Rotbone, count turns when an eligible ally would die next to him. Two such turns give 1.5 expected saves, four give 3 and six give 4.5. Baldr can cover several allies at once if you time his one round of protection well.</p>
+    <table class="recovery">
+      <thead><tr>
+        <th scope="col">Hero</th><th scope="col">HP on return</th>
+        <th scope="col">Who comes back?</th><th scope="col">When does it work?</th>
+      </tr></thead>
+      <tbody>
+        {returns.map(({hero, save}) => save && (
+          <tr data-return={hero.slug}>
+            <th scope="row">{hero.name}<small>{save.source} · {save.type}</small></th>
+            <td class="amount"><strong>{fmt(save.hp)} HP</strong><small>{save.type === 'Revive' ? 'Maximum' : 'Per unit'}</small></td>
+            <td>{save.chance !== null && <><b>{save.chance}%</b> · </>}{save.allies}</td>
+            <td><b>{save.overkill ? 'Even after Overkill.' : 'Overkill prevents it.'}</b> {save.limit}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="caption reading"><a href={'#a3/' + orb.slug}>{orb.name}</a> is in the {orb.role} group. His active can bring back one random Mechanical character at {orbStats.hpPct}% HP in a free adjacent hex.</p>
+  </section>
+  <details class="note">
+    <summary>How much HP does the ally actually get?</summary>
+    <p>Multiply the hero’s Damage by the most hits on a normal weapon. An ally missing 2,000 HP gets at most 2,000 back from a normal heal or repair. Hollan can also raise the ally’s maximum HP.</p>
+    <p>Nicodemus sets adjacent non-Mechanical allies to {chalice.constants.healthPct}% HP with his active. That can cost a healthy ally HP. Affected allies heal {fmt(chalice.values.hpToHeal)} HP if they attack in melee before their next turn.</p>
+    <p>We use Mythic Wings in game version {data.version}. We leave out teammate buffs and personal regeneration such as Living Metal. See the <a href="https://tacticus.wiki.gg/wiki/HDTW_Heal">healing rules</a> for the details.</p>
+  </details>
+  <a href="#healing">Back to the Heal &amp; repair ranking ↑</a>
+</section>

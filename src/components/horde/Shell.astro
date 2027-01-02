@@ -7,7 +7,7 @@ import '../../styles/horde/base.css';
 import '../../styles/horde/guide.css';
 import '../../styles/horde/opening.css';
 import { modeUrl, survivalUrl, onslaughtUrl, lreUrl } from '../../data/horde/helpers';
-interface Props {title:string; description:string; section:'home'|'archive'|'event'|'tiers'|'onslaught';image?:string}
+interface Props {title:string; description:string; section:'home'|'archive'|'event'|'tiers'|'onslaught'|'scoring';image?:string}
 const {title,description,section,image}=Astro.props;
 const links=[
   ['Horde guides',modeUrl], ['Survival events',survivalUrl], ['Onslaught tiers',onslaughtUrl],

@@ -181,6 +181,29 @@
 :where(.horde-content) [data-tier='C'] {
   --tone: #c5afdf;
 }
+:where(.horde-content) [data-tier='D'] {
+  --tone: #e5a779;
+}
+:where(.horde-content) [data-tier='F'] {
+  --tone: #ee8e89;
+}
+:where(.horde-content) .advice .preview-rating {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+:where(.horde-content) .advice .preview-rating small {
+  display: block;
+  color: var(--copy);
+  font-weight: 500;
+}
+:where(.horde-content) .advice .role-score {
+  display: inline-block;
+  font-size: 0.89rem;
+  font-weight: 600;
+  padding-block: 6px;
+}
 :where(.horde-content) .lane h2 {
   display: flex;
   align-items: center;
@@ -856,6 +879,10 @@ body:has(.horde-content dialog[open]) {
   :where(.horde-content) #original tbody th button {
     overflow-wrap: anywhere;
   }
+  :where(.horde-content) #original thead button {
+    white-space: nowrap;
+    padding-inline: 1px;
+  }
   :where(.horde-content) #original thead th {
     line-height: 1.1;
   }
@@ -868,6 +895,11 @@ body:has(.horde-content dialog[open]) {
   :where(.horde-content) #score-info {
     font-size: 0.79rem;
     padding-inline: 5px;
+  }
+}
+@media (max-width: 410px) {
+  :where(.horde-content) #original thead button::after {
+    display: block;
   }
 }
 @media (min-width: 450px) and (max-width: 560px) {

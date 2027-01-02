@@ -107,7 +107,8 @@
 }
 :where(.horde-content) .destination:hover,
 :where(.horde-content) .archive-card:hover,
-:where(.horde-content) .job:hover,
+:where(.horde-content) .job:has(summary:hover),
+:where(.horde-content) .job[open],
 :where(.horde-content) .scorer:focus-within {
   border-color: var(--gold);
   text-decoration: none;
@@ -171,8 +172,7 @@
   font-weight: 570;
 }
 :where(.horde-content) .destination:hover strong,
-:where(.horde-content) .archive-card:hover .card-title,
-:where(.horde-content) .job:hover strong {
+:where(.horde-content) .archive-card:hover .card-title {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -191,17 +191,61 @@
 :where(.horde-content) .job-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 12px;
   margin-top: 17px;
 }
 :where(.horde-content) .job {
-  display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  padding: 14px 11px;
   border: 1px solid var(--edge);
   border-radius: 11px;
   background: #171715;
+}
+:where(.horde-content) .job summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 11px;
+  padding: 14px 13px 14px 11px;
+  border-radius: inherit;
+  list-style: none;
+}
+:where(.horde-content) .job summary::-webkit-details-marker {
+  display: none;
+}
+:where(.horde-content) .job summary::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin: 5px 2px 0;
+  border: solid var(--gold);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+:where(.horde-content) .job[open] summary::after {
+  transform: translateY(4px) rotate(225deg);
+}
+:where(.horde-content) .job-icon {
+  width: 50px;
+  height: 50px;
+}
+:where(.horde-content) .job-icon img,
+:where(.horde-content) .job-icon .letter {
+  width: 100%;
+  height: 100%;
+}
+:where(.horde-content) .job-icon .letter {
+  border-radius: 50%;
+  font-size: 1.45rem;
+}
+:where(.horde-content) .job:not([open]) .letter,
+:where(.horde-content) .job[open] .job-icon img {
+  display: none;
+}
+:where(.horde-content) .job-shield {
+  padding: 10px;
+  color: var(--gold);
+  background: #302919;
+  border-radius: 50%;
 }
 :where(.horde-content) .job img,
 :where(.horde-content) .chooser img {
@@ -214,16 +258,41 @@
   font-size: 0.96rem;
   font-weight: 600;
 }
-:where(.horde-content) .job > span > span {
+:where(.horde-content) .job-tip {
   display: block;
   color: var(--copy);
   font-size: 0.81rem;
   line-height: 1.42;
   margin-top: 4px;
 }
-:where(.horde-content) .job b {
+:where(.horde-content) .job-picks,
+:where(.horde-content) .job-empty {
+  margin: 0 11px;
+  padding: 10px 0;
+  border-top: 1px solid var(--edge);
+  font-size: 0.81rem;
+  color: var(--copy);
+}
+:where(.horde-content) .job-picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
+  gap: 6px 10px;
+  list-style: none;
+}
+:where(.horde-content) .job-picks a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+:where(.horde-content) .job-picks small {
+  display: block;
+  font-size: 0.74rem;
   font-weight: 450;
-  margin-left: auto;
+  color: var(--copy);
 }
 :where(.horde-content) .scorer {
   border: 1px solid var(--edge);
@@ -326,15 +395,12 @@
   :where(.horde-content) .job-list {
     gap: 8px;
   }
-  :where(.horde-content) .job {
+  :where(.horde-content) .job summary {
     gap: 8px;
   }
-  :where(.horde-content) .job img {
+  :where(.horde-content) .job-icon {
     width: 39px;
     height: 39px;
-  }
-  :where(.horde-content) .job b {
-    display: none;
   }
   :where(.horde-content) .destinations {
     gap: 13px;
@@ -347,9 +413,6 @@
   :where(.horde-content) .learn {
     grid-template-columns: 1fr;
     gap: 28px;
-  }
-  :where(.horde-content) .job b {
-    display: block;
   }
   :where(.horde-content) .destination-copy > span,
   :where(.horde-content) .learn article > p {
@@ -421,28 +484,22 @@
   :where(.horde-content) .baseline a:last-child {
     margin-left: 0;
   }
-  :where(.horde-content) .job b {
-    display: none;
-  }
 }
 @media (max-width: 520px) {
   :where(.horde-content) .job-list {
     grid-template-columns: 1fr;
   }
-  :where(.horde-content) .job {
+  :where(.horde-content) .job summary {
     gap: 12px;
     padding: 12px;
     align-items: center;
   }
-  :where(.horde-content) .job img {
+  :where(.horde-content) .job-icon {
     width: 44px;
     height: 44px;
   }
-  :where(.horde-content) .job > span > span {
+  :where(.horde-content) .job-tip {
     margin-top: 2px;
-  }
-  :where(.horde-content) .job b {
-    display: block;
   }
   :where(.horde-content) .scorer {
     padding: 14px;

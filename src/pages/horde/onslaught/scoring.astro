@@ -1,0 +1,194 @@
+---
+import GuideOpening from '../../../components/art/GuideOpening.astro';
+import WaveClear from '../../../components/horde/WaveClear.astro';
+import Healing from '../../../components/horde/Healing.astro';
+import Summons from '../../../components/horde/Summons.astro';
+import Support from '../../../components/horde/Support.astro';
+import Shell from '../../../components/horde/Shell.astro';
+import { modeUrl, onslaughtUrl, roleNames, serialize } from '../../../data/horde/helpers';
+import { onslaughtBoard, tierPolicy } from '../../../lib/onslaught-tiers.mjs';
+import { matchupData } from '../../../lib/onslaught-data.mjs';
+import { createModel } from '../../../lib/onslaught.mjs';
+import '../../../styles/horde/matchups.css';
+
+const raw = matchupData();
+const board = onslaughtBoard(raw);
+const data = { ...raw, heroes: raw.heroes.map(h => ({
+  ...h, grade:board.bySlug[h.slug]?.grade ?? '', placement:board.bySlug[h.slug],
+})) };
+const { counts, rated, cap, studies } = board;
+const supportCutoff = studies.support.rows[0].score*tierPolicy.supportFloor;
+const { targets } = createModel(data);
+const roster = [...data.heroes].sort((a,b) => a.name.localeCompare(b.name, 'en'));
+const title = 'Onslaught scoring';
+const intro = 'See how max A2 heroes handle three A3 enemies and how each role earns its points.';
+const crumbs = [{ label: 'Horde', href: modeUrl }, { label: 'Onslaught tiers', href: onslaughtUrl }];
+const fmt = (n:number) => n.toLocaleString('en-US');
+---
+<Shell title={title} section="scoring" description={intro}>
+  <GuideOpening slot="opening" title={title} hero="orksWarboss" kicker={crumbs} summary={intro} />
+  <div class="wrap matchups">
+    <nav id="nav" aria-label="Onslaught scoring">
+      <a href="#wave-clear">Wave Clear</a>
+      <a href="#healing">Heal &amp; repair</a>
+      <a href="#summons">Summons</a>
+      <a href="#support">Support</a>
+      <a href="#matrix">Hero matrix</a>
+      <a href="#a3">A3 Onslaught</a>
+    </nav>
+    <noscript><p>Read all four rankings below. Enable JavaScript to adjust the tests, compare heroes in the matrix and explore the A3 waves.</p></noscript>
+    <WaveClear study={studies['wave-clear']} />
+    <Healing data={data} study={studies.healing} />
+    <Summons study={studies.summons} />
+    <Support data={data} study={studies.support} />
+    <section id="matrix" class="match-page">
+      <div class="intro">
+        <h2>Attack and toughness</h2>
+        <p><strong>Attack</strong> measures how much health a hero takes off three clustered Hormagaunts, one Warrior and one Guard in separate turns. <strong>Toughness</strong> measures how much health the hero keeps after one melee attack from each enemy, starting fresh each time.</p>
+        <p>Each enemy counts equally. Attack and Toughness each contribute five points to the <a href="#wave-clear">Wave Clear score</a>. We also measure what <a href="#healing">healers</a>, <a href="#summons">summoners</a> and <a href="#support">support heroes</a> do for the team.</p>
+        <details class="note tier-method" id="tiers">
+          <summary>How we set the Onslaught tiers</summary>
+          <p>We rank heroes in their own role first. A healer who places second out of 13 has finished closer to the top than a Wave Clear hero who places 22nd out of 50, even if they have the same score.</p>
+          <p>We combine the four lists by percentile. Count the heroes below you in your role, add half the number with your score, including you, and divide by the number in your role. We use unrounded scores and keep ties together.</p>
+          <p><strong>S tier.</strong> The top {tierPolicy.sCap*100}% qualify for consideration. That’s at most {cap} of {rated} rated heroes. Support heroes also need {tierPolicy.supportFloor*100}% of the leading Support score, currently {supportCutoff.toFixed(2)} out of 10. We leave any unused places open.</p>
+          <p><strong>A to F.</strong> We aim for the bottom {tierPolicy.fTarget*100}% in F and divide the rest as evenly as possible between A and D. Your alliance and role filters leave every letter in place.</p>
+          <p>The <a href="/horde/#scores">January Horde preview</a> uses each hero’s place on this board. We order heroes by tier and then by percentile within the tier. The top hero earns 10 and the last earns 1, with equal steps in between. The four role tests use their own scales.</p>
+          <p>January 2027 · {Object.entries(counts).map(([grade,n])=>grade+' '+n).join(' · ')}. <a href={onslaughtUrl}>See the tier list →</a></p>
+        </details>
+      </div>
+      <div class="test-settings">
+        <select id="ma" aria-label="Alliance">
+          <option value="">All alliances</option><option>Imperial</option><option>Xenos</option><option>Chaos</option>
+        </select>
+        <select id="mr" aria-label="Job"><option value="">All jobs</option>{roleNames.map(role => <option>{role}</option>)}</select>
+      </div>
+      <div class="plot">
+        <div><div id="graph"></div><p class="caption" id="guideLines"></p></div>
+        <aside id="chartSide" class="box"></aside>
+      </div>
+      <p class="caption" id="mInfo">We use the stronger of a normal turn and a ready repeatable active. We count only health actually removed, including splash damage. The Guide column shows December’s Onslaught rating. Open a hero to see the January tier.</p>
+      <div class="bar"><h2 id="tableTitle">Hero baselines</h2><input id="mSearch" aria-label="Search heroes" placeholder="Find a hero" type="search" /></div>
+      <div id="mTable"></div>
+    </section>
+    <section id="a3" class="match-page" aria-labelledby="a3-title">
+      <div class="bar a3-heading">
+        <h2 id="a3-title">A3 Onslaught</h2>
+        <a id="profilesLink" href="#enemies">All {data.enemies.length} enemy profiles ↓</a>
+      </div>
+      <div class="box heroPanel" id="heroPanel" hidden>
+        <div class="bar">
+          <div class="headcard">
+            <span id="face"></span>
+            <div>
+              <select aria-label="Choose hero" id="choose">
+                {roster.map(h => <option value={h.id}>{h.id === 'orksWarboss' ? 'Boss Gulgortz' : h.name}</option>)}
+              </select>
+              <small id="heroStats"></small>
+            </div>
+          </div>
+          <div id="heroBaseline" aria-live="polite"></div>
+        </div>
+        <details class="detail">
+          <summary>Change test conditions</summary>
+          <p class="minor">These settings change the three examples below. The baseline stays fixed.</p>
+          <div class="test-settings">
+            <label>Weapon
+              <select id="mode">
+                <option value="best">Best normal attack</option>
+                <option value="melee">Melee</option>
+                <option value="ranged">Ranged if available</option>
+              </select>
+            </label>
+            <label>Ability damage
+              <select id="roll">
+                <option value="0.5">Midpoint</option>
+                <option value="0">Minimum</option>
+                <option value="1">Maximum</option>
+              </select>
+            </label>
+            <label><input type="checkbox" id="relic" checked /> Rank 10 relics</label>
+            <label id="stacklabel" hidden><span id="counterLabel"></span><select id="stacks"></select></label>
+            <label id="wraskLabel" hidden>Earlier attacks taken
+              <select id="attacksTaken"></select>
+            </label>
+            <label id="utharLabel" hidden>Starting stance
+              <select id="utharStance">
+                <option value="fortify">Fortify Takeover</option>
+                <option value="hostile">Hostile Acquisition</option>
+              </select>
+            </label>
+          </div>
+          <div class="caption compact" id="special" aria-live="polite"></div>
+          <div class="test-settings">
+            <label><input type="checkbox" id="stationary" /> Hero stays still</label>
+            <label><input type="checkbox" id="first" /> First incoming attack of the turn</label>
+            <label><input type="checkbox" id="allowSummons" /> Allow immediate summons with space</label>
+            <label>Warrior attack
+              <select id="returnFire"><option value="melee">Melee</option><option value="ranged">Ranged</option></select>
+            </label>
+            <button id="resetTest">Reset settings</button>
+          </div>
+        </details>
+      </div>
+      <div class="trio" id="matchups" aria-live="polite">
+        {targets.map(t => <article class="box">
+          <img src={t.portrait} width="56" height="56" alt="" />
+          <h3>{t.name}</h3>
+          <p>{fmt(t.health)} HP · {fmt(t.armor)} armour</p>
+        </article>)}
+      </div>
+      <p class="caption reading">Potential damage includes all hits. Your hero’s health loss comes from a separate test against one full enemy attack.</p>
+      <div id="evidence" class="note" hidden></div>
+      <div class="box detailsGrid" id="heroKit" hidden></div>
+      <div class="bar"><h2>How does this compare?</h2><a href="#matrix" id="compareLink">See the full matrix →</a></div>
+      <p id="before"></p>
+      <div class="inline guide-links"><a id="boardLink" href={onslaughtUrl}>Onslaught tiers →</a><a id="profileLink" href="/heroes/">Hero Guide →</a></div>
+      <section id="enemies" aria-labelledby="profiles-title">
+        <div class="intro">
+          <div class="eyebrow">A3 Onslaught · Tier {data.tier}</div>
+          <h2 id="profiles-title">Enemy profiles</h2>
+          <p>Compare the three test targets with the rest of the enemies you’ll face across six waves.</p>
+        </div>
+        <div id="trio" class="trio"></div>
+        <div class="note" id="why"></div>
+        <div class="bar">
+          <h3>All {data.enemies.length} profiles</h3>
+          <label>Sort by
+            <select id="enemySort">
+              <option value="expected">Spawns per run</option><option value="health">Health</option>
+              <option value="armor">Armour</option><option value="damage">Damage per hit</option><option value="name">Name</option>
+            </select>
+          </label>
+        </div>
+        <p class="caption">Select a name for abilities and waves. The number after each name identifies its variant in the game data.</p>
+        <div id="roster"></div>
+        <details class="note">
+          <summary>How often does each enemy appear?</summary>
+          <p id="spawnNote"></p>
+          <div class="bar"><h3>Wave options</h3><label>Round <select id="round"></select></label></div>
+          <div id="waveOptions"></div>
+        </details>
+        <a id="targetsLink" href="#a3">Back to the three targets ↑</a>
+      </section>
+    </section>
+    <div data-horde-dock></div>
+    <details id="combatRules" class="note">
+      <summary>How the tests work</summary>
+      <p><strong>The targets.</strong> All three are A1 enemies from A3 Onslaught. The Warrior’s shield is down. In battle, it can still block 1,328 damage with a 20% chance. The Guard has moved outside Synapse, so Guardian Organism is off. We leave out all enemy abilities, block rolls and extra attackers.</p>
+      <p><strong>The heroes.</strong> Game version {data.version}, Adamantine II, Mythic Wings, level 60 abilities. Both sides start at full health. We include direct passive effects, personal attacks that trigger automatically and applicable rank 10 relic abilities. We use the stronger melee or ranged result by default. Each ranged test starts clear at two hexes.</p>
+      <p><strong>The infantry test.</strong> Aim at the middle Hormagaunt. Both neighbours touch it and are in range. A melee hero touches all three. A ranged hero stands two hexes away. Each enemy has {fmt(targets[0].health)} HP. A kill only transfers damage or hits if the ability allows it. For Maladus we carry the excess after armour and add one Toxic hit on the next enemy. For Toughness only one Hormagaunt attacks.</p>
+      <p><strong>Lasting effects.</strong> We test Abaddon after Drach’nyen and Obael after marking a Hormagaunt on turn one and attacking three Hormagaunts in total. Adamatar has one earlier Doom Siren Overkill on a wounded enemy. Lucien charges in melee after Black Rage. Thoread joins as a reinforcement and uses Unbreakable Duty after two Imperial characters have fallen. We count the lasting benefits once and leave out the opening attacks.</p>
+      <p><strong>The conditions.</strong> Otherwise, start with a short move, no charge, no first-turn bonus and no earlier kills. We leave out terrain, ordinary gear, crits, chance effects, normal weapon variance and teammate buffs. Ability damage uses the midpoint. Only the individual examples respond to changes in test conditions.</p>
+      <p><strong>The maths.</strong> For each hit, take the greater of damage minus armour or damage times pierce. Apply percentage modifiers afterwards. We keep fractions until display. The <a href="https://tacticus.wiki.gg/wiki/HDTW_Damage">damage rules</a> explain why each hit matters. A repeatable active shows what happens when it’s ready. Its cooldown or reset condition governs the next use.</p>
+      <p>The two measures were inspired by DB Preacher’s <a href="https://www.youtube.com/watch?v=Ef8k9cEd96s&amp;t=224s">The Wall</a>. Our chart compares individual heroes against three fixed enemies. Your team and the map still matter.</p>
+    </details>
+    <dialog id="enemyDialog" aria-labelledby="enemyTitle">
+      <div class="dialogBody">
+        <form method="dialog"><button class="close" aria-label="Close details" autofocus>×</button></form>
+        <div id="enemyDetails"></div>
+      </div>
+    </dialog>
+    <script type="application/json" is:inline id="study" set:html={serialize(data)}></script>
+  </div>
+</Shell>
+<script>import '../../../scripts/horde/matchups.js';</script>

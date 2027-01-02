@@ -33,6 +33,13 @@ const pathsFor = (season) => ['/guild-raid/s' + season + '/'];
 const guide = currentBossGuide(String(currentSeason), pathsFor(currentSeason));
 const deepLinks = bossSearchEntries(guide);
 
+test('Horde searches distinguish Survival events from general guides and boards', () => {
+  for (const event of data('horde/archive').events)
+    assert.equal(destinationType([event.name, '/horde/survival/' + event.slug + '/', '']), 'event');
+  for (const path of ['', 'onslaught/', 'onslaught/scoring/', 'survival/', 'survival/tiers/'])
+    assert.equal(destinationType(['Horde', '/horde/' + path, '']), 'guide');
+});
+
 test('Boss Meta and season covers link home and to the Guild Raid section', () => {
   assert.equal(coverSections.Tacticus, '/');
   assert.deepEqual(guildRaidCrumb, { label: 'Guild Raid', href: '/guild-raid/' });

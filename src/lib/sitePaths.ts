@@ -20,6 +20,7 @@ export function sitePaths() {
   const excluded = new Set([
     '/404/',
     '/event-campaign/',
+    '/horde/onslaught/matchups/',
     ...(nextGuildRaidSeason.fullGuideHref ? ['/guild-raid/next-season/'] : []),
   ]);
   return [

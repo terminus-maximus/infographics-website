@@ -1,0 +1,150 @@
+---
+import { people, generalUrl, onslaughtUrl, scoringUrl } from '../../data/horde/helpers';
+import data from '../../data/horde/tiers.json';
+import { hordePreview, hordeWeights } from '../../lib/horde-preview.mjs';
+import type { onslaughtBoard } from '../../lib/onslaught-tiers.mjs';
+
+interface Props { bySlug: ReturnType<typeof onslaughtBoard>['bySlug'] }
+const { bySlug } = Astro.props;
+const columns = [
+  ['onslaught', 'Onslaught', hordeWeights.onslaught],
+  ['lre', 'LRE', hordeWeights.lre],
+  ['survival', 'Survival', hordeWeights.survival],
+  ['horde', 'Horde', null],
+] as const;
+const options = hordePreview(data.heroes, bySlug).map(row => ({
+  ...row,
+  hero: people[row.slug],
+  values: columns.map(([key]) => row[key].toFixed(key === 'onslaught' ? 3 : 1)),
+})).sort((a,b) => a.hero.name.localeCompare(b.hero.name,'en'));
+const initial = options.find(o => o.slug === 'angrax') ?? options[0];
+const ranked = [...options].sort((a,b) => b.horde-a.horde);
+const pending = data.heroes.filter(h => !options.some(o => o.slug===h.slug));
+---
+<article class="formula" id="scores">
+  <div class="subhead"><h2>Horde scores</h2></div>
+  <p><strong>January preview</strong> · Onslaught counts for {hordeWeights.onslaught}%, LRE for {hordeWeights.lre}% and Survival for {hordeWeights.survival}%. The Hero Guides still show the <a href={generalUrl+'#compare=1'}>December scores</a>.</p>
+  <div class="scorer">
+    <div class="chooser">
+      <img id="score-face" src={initial.hero.portrait} alt="" width="48" height="48" />
+      <div><label for="score-hero">Choose a hero</label>
+        <select id="score-hero">{options.map(row=>
+          <option value={row.slug} selected={row===initial} data-face={row.hero.portrait} data-values={row.values.join(',')} data-tier={bySlug[row.slug].grade}>{row.hero.name}</option>
+        )}</select>
+      </div>
+    </div>
+    <div class="equation" aria-live="polite" aria-atomic="true">
+      {columns.map(([,label],i) => <div><small>{label}</small><strong data-number>{initial.values[i]}</strong></div>)}
+    </div>
+    <div class="score-shortcuts">
+      <a id="tier-jump" href={onslaughtUrl+'#hero='+initial.slug}>Onslaught · {bySlug[initial.slug].grade} tier →</a>
+      <a id="hero-jump" href={initial.hero.href}>{initial.hero.name}’s guide →</a>
+    </div>
+  </div>
+  <details class="preview-method">
+    <summary>How the preview works</summary>
+    <p>We order heroes by <a href={scoringUrl+'#tiers'}>Onslaught tier</a>. Within each tier we use their percentile in their own role. First place earns 10 and last earns 1, with equal steps between places. Ties share the average for those places.</p>
+    <p>We keep December’s <a href="/lre/">LRE</a> and <a href={generalUrl}>Survival</a> ratings. We use the full Onslaught value in the weighted average and round the final Horde score once to the nearest half point.</p>
+  </details>
+</article>
+<details class="preview-table" id="compare-horde">
+  <summary>Compare all {ranked.length} Horde scores</summary>
+  <p>January preview · Select a heading to sort, a hero to open their guide or an Onslaught score to see their tier.</p>
+  {pending.length>0 && <p>Pending · {pending.map(h=>people[h.slug].name).join(', ')}</p>}
+  <div class="preview-list" role="region" aria-label="January Horde preview" tabindex="0">
+    <table aria-label="January Horde scores out of 10">
+      <thead><tr>
+        <th scope="col"><button type="button">Hero</button></th>
+        {columns.map(([key,label,weight])=><th scope="col" aria-sort={key==='horde'?'descending':undefined}>
+          <button type="button">{label}{weight && <small>{weight}%</small>}</button>
+        </th>)}
+      </tr></thead>
+      <tbody>
+        {ranked.map(row=><tr data-preview={row.slug}>
+          <th scope="row"><a href={row.hero.href}>{row.hero.name}</a></th>
+          <td><a href={onslaughtUrl+'#hero='+row.slug}>{row.values[0]}</a></td>
+          {row.values.slice(1).map(value=><td>{value}</td>)}
+        </tr>)}
+      </tbody>
+    </table>
+  </div>
+</details>
+<script>
+  const field = document.querySelector<HTMLSelectElement>('#score-hero')!;
+  const change = () => {
+    const option = field.selectedOptions[0];
+    document.querySelector<HTMLImageElement>('#score-face')!.src=option.dataset.face!;
+    const values = option.dataset.values!.split(',');
+    document.querySelectorAll('#scores [data-number]').forEach((element,i)=>element.textContent=values[i]);
+    const hero=document.querySelector<HTMLAnchorElement>('#hero-jump')!;
+    const tier=document.querySelector<HTMLAnchorElement>('#tier-jump')!;
+    hero.href='/heroes/'+option.value+'/';
+    hero.textContent=option.text+'’s guide →';
+    tier.href='/horde/onslaught/#hero='+option.value;
+    tier.textContent='Onslaught · '+option.dataset.tier+' tier →';
+  };
+  const requested = new URLSearchParams(location.search).get('hero');
+  if (requested && Array.from(field.options).some(o => o.value===requested)) field.value=requested;
+  change();
+  field.addEventListener('change',()=>{
+    change();
+    const url = new URL(location.href);
+    url.searchParams.set('hero',field.value);
+    if (!url.hash) url.hash='scores';
+    history.replaceState(history.state,'',url);
+  });
+  window.addEventListener('pageshow',change);
+  const table=document.querySelector<HTMLTableElement>('#compare-horde table')!;
+  const body=table.tBodies[0];
+  const headings=Array.from(table.tHead!.rows[0].cells);
+  const compareNames = (a:HTMLTableRowElement,b:HTMLTableRowElement) => a.cells[0].textContent!.localeCompare(b.cells[0].textContent!,'en');
+  headings.forEach((heading,index)=>heading.querySelector('button')!.addEventListener('click',()=>{
+    const active=heading.getAttribute('aria-sort');
+    const ascending=active ? active==='descending' : index===0;
+    headings.forEach(cell=>cell.removeAttribute('aria-sort'));
+    heading.setAttribute('aria-sort',ascending?'ascending':'descending');
+    const sign=ascending ? 1 : -1;
+    const rows=Array.from(body.rows).sort((a,b)=> index===0 ? sign*compareNames(a,b)
+      : sign*(Number(a.cells[index].textContent)-Number(b.cells[index].textContent)) || compareNames(a,b));
+    body.append(...rows);
+    table.parentElement!.scrollTop=0;
+  }));
+</script>
+<style>
+  :is(.preview-method, .preview-table) summary {
+    padding: .7rem 0;
+    color: var(--gold);
+    font-weight: 650;
+    cursor: pointer;
+  }
+  :is(.preview-method, .preview-table) p {
+    font-size: .9rem;
+    margin-bottom: .55rem;
+    color: var(--copy);
+  }
+  .formula, .preview-table {min-width:0;scroll-margin-top:5rem}
+  .preview-table {grid-column: 1 / -1;border-block:1px solid var(--edge)}
+  .preview-list {overflow:auto;max-height:68dvh;margin:1rem 0;scroll-padding-top:4rem}
+  .preview-table table {width:100%;margin:0;border-spacing:0;border-collapse:separate;table-layout:fixed;font-variant-numeric:tabular-nums}
+  .preview-table table :is(th,td){padding:.35rem .4rem;text-align:center;vertical-align:middle;font-size:1rem;line-height:1.3;white-space:normal}
+  .preview-table th:first-child {text-align:left;width:32%;overflow-wrap:anywhere}
+  .preview-table th a {display:flex;align-items:center;min-height:2.25rem}
+  .preview-table td a {display:block;padding:.55rem 0;color:var(--paper);text-decoration:underline;text-decoration-color:var(--edge)}
+  .preview-table thead th {position:sticky;top:0;background:#242119;z-index:1}
+  .preview-table th button {font:inherit;color:var(--gold);border:0;background:none;padding:0;min-height:44px;width:100%;text-align:inherit;cursor:pointer;overflow-wrap:anywhere}
+  .preview-table th small {display:block;color:var(--copy)}
+  .preview-table th[aria-sort] button:after {content:' ↓'}
+  .preview-table th[aria-sort=ascending] button:after {content:' ↑'}
+  .preview-table th[aria-sort] small {display:inline;padding-left:.25em}
+  .preview-table tr :last-child:is(th,td) {color:var(--gold);font-weight:700}
+  .preview-table tbody tr:is(:hover,:focus-within) {background:#28251b}
+  @media(max-width:600px) {
+    .preview-table table :is(th,td) {font-size:clamp(.78rem,3.5vw,.94rem);padding:.32rem .12rem}
+    .preview-table thead th {font-size:clamp(.72rem,3.2vw,.87rem)}
+    .preview-table th:first-child {width:28%}
+    .preview-table tr :nth-child(2) {width:23%}
+    .preview-table tr :nth-child(3) {width:13%}
+    .preview-table tr :nth-child(4) {width:20%}
+    .preview-table th[aria-sort] small {display:block;padding:0}
+  }
+</style>
