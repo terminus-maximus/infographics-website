@@ -188,6 +188,7 @@ const teamIconMap = Object.fromEntries(
 
     const form = document.querySelector("[data-replay-filters]");
     const dependentFilters = Array.from(document.querySelectorAll("[data-dependent-filter]"));
+    const compactSort = document.querySelector("[data-library-order]");
     const sortButtons = Array.from(document.querySelectorAll("[data-sort-key]"));
     const sortHeaders = Array.from(document.querySelectorAll("[data-sort-header]"));
     const minimumDamageInput = document.querySelector('[data-filter="minimumDamage"]');
@@ -615,6 +616,7 @@ const teamIconMap = Object.fromEntries(
       });
 
     const updateSortHeaders = () => {
+      compactSort.value = sortState.key + ":" + sortState.direction;
       sortHeaders.forEach((header) => {
         const isActive = header.dataset.sortHeader === sortState.key;
         header.setAttribute(
@@ -628,6 +630,9 @@ const teamIconMap = Object.fromEntries(
       });
     };
 
+    // A link from a season guide can land directly on a filtered list.
+    const compactTotal = document.querySelector("[data-library-total]");
+    const compactScope = document.querySelector("[data-library-scope]");
     const updateStatistics = (replays) => {
       matchingReplayLabel.textContent = "Matching Replays";
 
@@ -652,6 +657,18 @@ const teamIconMap = Object.fromEntries(
       if (label) {
         const scope = state.unknownBoss ? "Unknown boss" : (state.boss || "All bosses");
         label.textContent = `${scope} · ${count.toLocaleString()} matching replay${count === 1 ? "" : "s"}`;
+        compactTotal.textContent = count.toLocaleString() + (count === 1 ? " replay" : " replays");
+        compactScope.textContent = [
+          scope, state.tier.join(", "),
+          state.boss && state.map.startsWith(state.boss + "_") ? state.map.replace(/^.+_(\d+)$/, "Map $1") : state.map,
+          state.team,
+          { youtube: "YouTube", raidman: "Raidman" }[state.source],
+          state.minimumDamage ? formatFullDamage(state.minimumDamage) + "+ damage" : "",
+          state.minimumDate && "Since " + state.minimumDate,
+          state.includedHeroes.length && "With " + state.includedHeroes.join(", "),
+          state.excludedHeroes.length && "Excluding " + state.excludedHeroes.join(", ")
+        ].filter(Boolean).join(" · ");
+        compactScope.hidden = false;
       }
       statElements.highestDamage.textContent = highestReplay ? highestReplay.damageLabel : "-";
       statElements.averageDamage.textContent = count ? formatDamage(averageDamage) : "-";
@@ -666,7 +683,7 @@ const teamIconMap = Object.fromEntries(
       return String(value);
     };
 
-    const linkedCell = (replay, content) => `
+    const linkedCell = (replay, content, label) => `
       <td>
         <a
           class="replay-cell-link"
@@ -674,7 +691,7 @@ const teamIconMap = Object.fromEntries(
           data-replay-open data-replay-id="${escapeHtml(replay.id)}" data-replay-source="${escapeHtml(replay.source || "youtube")}" data-replay-boss="${escapeHtml(replay.boss)}"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Open ${escapeHtml(replay.creator)} replay on ${escapeHtml(replay.sourceLabel || "YouTube")}"
+          aria-label="${escapeHtml(label)}. Watch on ${escapeHtml(replay.sourceLabel || "YouTube")} · ${escapeHtml(replay.creator)}"
         >
           ${content}
         </a>
@@ -707,11 +724,13 @@ const teamIconMap = Object.fromEntries(
     const teamIconHtml = (team) => team === "Unclassified" ? '<span class="unclassified-team">Unclassified</span>' : iconHtml("heroes", teamIconMap[team] || team, team, "labeled-icon-wrap");
 
     const mapIconHtml = (map) => {
-      if (!map) return "";
+      if (!map || map === "Unmapped") return "<td>Unmapped</td>";
       const safeMap = escapeHtml(map);
       const src = escapeHtml(getReplayIconPath("maps", map));
 
       return `
+        <td><a class="replay-cell-content" href="${src}" data-library-map="${safeMap}"
+          data-map-label="${safeMap.replace(/^.+_(\d+)$/, 'Map $1')}" aria-label="Enlarge map ${safeMap}" target="_blank" rel="noopener noreferrer">
         <span class="map-preview-wrap" data-icon-title="${safeMap}">
           <img
             class="replay-icon map-icon"
@@ -734,48 +753,147 @@ const teamIconMap = Object.fromEntries(
             />
           </span>
         </span>
+        </a></td>
       `;
     };
 
-    const replayRowHtml = (replay) => `
+    const replayRowHtml = (replay) => {
+      const basis = replay.source === "raidman" ? "Battle" : "Uploaded";
+      const year = replay.publishedAtTimestamp ? String(new Date(replay.publishedAtTimestamp).getUTCFullYear()) : "";
+      const gap = replay.heroes.length < 5
+        ? `<span class="lineup-gap">${replay.heroes.length ? replay.heroes.length + " of 5 heroes recorded" : "Heroes unknown"}<span class="lineup-caution"></span></span>`
+        : "";
+      return `
       <tr
         class="replay-row"
-        data-replay-url="${escapeHtml(replay.videoUrl)}"
+        data-replay-url="${escapeHtml(replay.videoUrl)}" data-rarity="${escapeHtml(replay.tier[0])}"
       >
         ${plainCell(iconHtml("bosses", replay.boss, replay.bossLongName || replay.boss, "labeled-icon-wrap"))}
         ${plainCell(teamIconHtml(replay.team))}
-        ${linkedCell(replay, escapeHtml(replay.damageLabel))}
-        ${linkedCell(replay, escapeHtml(replay.tier))}
-        ${plainCell(mapIconHtml(replay.map))}
-        ${plainCell(`<div class="hero-icons">${replay.heroes.map((hero) => iconHtml("heroes", hero, hero, "labeled-icon-wrap")).join("")}</div>`)}
-        ${plainCell(iconHtml("mow", replay.mow, replay.mow, "labeled-icon-wrap"))}
-        ${linkedCell(replay, sourceHtml(replay))}
-        ${linkedCell(replay, escapeHtml(replay.creator))}
-        ${linkedCell(replay, `<span title="${escapeHtml((replay.dateBasis || "Video uploaded") + ": " + replay.publishedAt)}">${escapeHtml(replay.publishedAtLabel || "-")}</span>`)}
+        ${linkedCell(replay, escapeHtml(replay.damageLabel), replay.damageLabel + " damage")}
+        ${linkedCell(replay, `<span>${escapeHtml(replay.tier)}</span>`, "Tier " + replay.tier)}
+        ${mapIconHtml(replay.map)}
+        ${plainCell(`<span class="hero-icons">${replay.heroes.map((hero) => iconHtml("heroes", hero, hero, "labeled-icon-wrap")).join("")}</span>${gap}`)}
+        ${plainCell(replay.mow ? iconHtml("mow", replay.mow, replay.mow, "labeled-icon-wrap") : '<span class="lineup-gap">MoW unknown</span>')}
+        ${linkedCell(replay, sourceHtml(replay), replay.boss + " " + replay.tier + " · " + replay.damageLabel)}
+        ${linkedCell(replay, escapeHtml(replay.creator), replay.creator)}
+        ${linkedCell(replay, `<span data-kind="${basis}" data-year="${year}" title="${escapeHtml((replay.dateBasis || "Video uploaded") + ": " + replay.publishedAt)}">${escapeHtml(replay.publishedAtLabel || "—")}</span>`, [basis, replay.publishedAtLabel, year].join(" "))}
       </tr>
-    `;
+      `;
+    };
+
+    // On a phone the list itself is the comparison. A recording opens only
+    // from the Watch details, never from the score or from a disclosure.
+    const phoneList = document.querySelector("[data-library-list]");
+    const phoneLayout = window.matchMedia("(max-width: 760px)");
+    const resultTable = resultsBody.closest("table");
+    const openTeams = new Set();
+    const openSources = new Set();
+    let listActive = false;
+
+    phoneList.addEventListener("toggle", (event) => {
+      const panel = event.target;
+      if (!(panel instanceof HTMLDetailsElement)) return;
+      const id = panel.closest("[data-run-id]")?.dataset.runId;
+      if (!id) return;
+      const expanded = panel.classList.contains("run-team") ? openTeams : openSources;
+      if (panel.open) expanded.add(id);
+      else expanded.delete(id);
+    }, true);
+
+    const runHtml = (r) => {
+      const h = escapeHtml;
+      const source = r.sourceLabel || "YouTube";
+      const basis = r.source === "raidman" ? "Battle" : "Uploaded";
+      const year = r.publishedAtTimestamp ? new Date(r.publishedAtTimestamp).getUTCFullYear() : "";
+      const map = r.map?.replace(/^.+_(\d+)$/, "Map $1");
+      const incomplete = r.heroes.length < 5;
+      const teamStatus = !r.heroes.length ? "Unknown lineup" : incomplete ? "Partial" : "";
+      const unit = (type, name) => `<span class="run-unit">${iconHtml(type, name, name)}<span>${h(name)}</span></span>`;
+      const context = h([r.boss, r.tier, r.damageLabel, map].filter(Boolean).join(" · "));
+      return `
+        <li class="library-run" data-run-id="${h(r.id)}" data-rarity="${h(r.tier[0])}">
+          <div class="run-head">
+            <span class="run-portrait" aria-hidden="true">${iconHtml("bosses", r.boss, r.bossLongName || r.boss)}</span>
+            <div class="run-score">
+              <strong class="run-boss" title="${h(r.bossLongName || r.boss)}">${h(r.boss)}</strong>
+              <strong class="run-damage" title="${r.damage.toLocaleString()} damage" aria-label="${r.damage.toLocaleString()} damage">${h(r.damageLabel)}</strong>
+            </div>
+            <div class="run-context">
+              <span class="run-rank">${h(r.tier)}</span>
+              ${r.map && r.map !== "Unmapped" ? `<a data-library-map="${h(r.map)}" href="${h(getReplayIconPath("maps",r.map))}" target="_blank" rel="noopener noreferrer" aria-label="Enlarge ${h(r.map)}">
+                <img src="${h(getReplayIconPath("maps",r.map))}" alt="" width="16" height="28" loading="lazy">${h(map)}<span class="run-zoom" aria-hidden="true"></span>
+              </a>` : "Unmapped"}
+            </div>
+          </div>
+          <details class="run-team" ${openTeams.has(r.id) ? "open" : ""}>
+            <summary aria-label="Team · ${h(r.team)} · ${context} ${teamStatus}">
+              <span class="run-symbol" aria-hidden="true">${r.team==="Unclassified" ? "?" : teamIconHtml(r.team)}</span>
+              <span class="run-label">Team</span><span class="run-value">${h(r.team)}</span>
+              ${teamStatus ? `<span class="run-status">${teamStatus}</span>` : ""}
+            </summary>
+            <div class="run-squad">
+              ${r.heroes.length ? `<div class="run-heroes">${r.heroes.map(name=>unit("heroes",name)).join("")}</div>` : ""}
+              ${incomplete ? `<div class="lineup-gap">${r.heroes.length ? r.heroes.length + " of 5 heroes recorded" : "Heroes unknown"}<span class="lineup-caution"></span></div>` : ""}
+              <div class="run-mow">Machine of War ${r.mow ? unit("mow",r.mow) : "unknown"}</div>
+            </div>
+          </details>
+          <details class="run-watch" ${openSources.has(r.id) ? "open" : ""}>
+            <summary aria-label="Watch · ${h(source)} · ${context}">
+              <span class="run-symbol" aria-hidden="true">${sourceHtml(r)}</span>
+              <span class="run-label">Watch</span><span class="run-value">${h(source)}</span>
+            </summary>
+            <div class="run-video">
+              <span><strong>${h(r.creator)}</strong><span title="${h(r.publishedAt)}">${basis} ${h(r.publishedAtLabel || "—")}${year ? ", " + year : ""}</span></span>
+              <a href="${h(r.videoUrl)}" target="_blank" rel="noopener noreferrer"
+                 data-replay-open data-replay-id="${h(r.id)}" data-replay-source="${h(r.source || "youtube")}" data-replay-boss="${h(r.boss)}"
+                 aria-label="Open replay on ${h(source)} · ${h(r.creator)} · ${context}">Open replay ↗</a>
+            </div>
+          </details>
+        </li>`;
+    };
+
 
     // Keep the prerendered Avatar rows on first load when they already match the requested result.
     let displayedReplayIds = Array.from(resultsBody.rows, row => row.querySelector("[data-replay-id]")?.dataset.replayId);
     const updateResults = (replays) => {
+      compactSort.parentElement.hidden = replays.length === 0;
+      const useList = phoneLayout.matches;
+      const changeLayout = listActive !== useList;
+      if (changeLayout) {
+        (listActive ? phoneList : resultsBody).replaceChildren();
+        listActive = useList;
+      }
+      resultTable.hidden = useList;
+      phoneList.hidden = !useList;
+      const body = useList ? phoneList : resultsBody;
       if (replays.length === 0) {
         emptyState.textContent = state.unknownBoss
           ? "Unknown boss. Use Edit filters to choose a boss or show all replays."
-          : "No matching replays found.";
+          : "No matching replays found. Use Edit filters to widen your search.";
         emptyState.hidden = false;
         resultsWrap.hidden = true;
-        resultsBody.innerHTML = "";
+        body.replaceChildren();
         displayedReplayIds = [];
         return;
       }
-
       emptyState.hidden = true;
       resultsWrap.hidden = false;
-      if (replays.length !== displayedReplayIds.length || replays.some((replay, index) => replay.id !== displayedReplayIds[index])) {
-        resultsBody.innerHTML = replays.map(replayRowHtml).join("");
+      if (changeLayout || replays.length !== displayedReplayIds.length || replays.some((replay, index) => replay.id !== displayedReplayIds[index])) {
+        body.innerHTML = replays.map(useList ? runHtml : replayRowHtml).join("");
         displayedReplayIds = replays.map(replay => replay.id);
       }
+      // An exclusion can leave the same runs in place.
+      const excluded = state.excludedHeroes;
+      const caution = !excluded.length ? "" : excluded.length === 1
+        ? ". This run may include " + excluded[0] + "."
+        : ". This run may include an excluded hero.";
+      for (const note of body.getElementsByClassName("lineup-caution")) {
+        if (note.textContent !== caution) note.textContent = caution;
+      }
     };
+    phoneLayout.addEventListener("change", () => render());
+
 
     let lastTrackedFilter = "";
     let trackingTimer;
@@ -949,6 +1067,16 @@ const teamIconMap = Object.fromEntries(
       choiceToggles[filterName].focus({ preventScroll: true });
     });
 
+
+    compactSort.addEventListener("change", () => {
+      const [key, direction] = compactSort.value.split(":");
+      if (!sortButtons.some(button => button.dataset.sortKey === key)) return;
+      sortState.key = key;
+      sortState.direction = direction;
+      render();
+      const heading = document.getElementById("replay-results-heading");
+      if (heading.getBoundingClientRect().top < 0) heading.scrollIntoView();
+    });
 
     sortButtons.forEach((button) => {
       button.addEventListener("click", () => {

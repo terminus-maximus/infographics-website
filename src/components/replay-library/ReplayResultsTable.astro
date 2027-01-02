@@ -1,19 +1,46 @@
 ---
 import ReplayResultRows from "./ReplayResultRows.astro";
 import type { ReplayLibraryReplay } from "../../lib/replayLibrary";
+import "../../styles/library-results.css";
 interface Props {
   replays: ReplayLibraryReplay[];
   initialBoss: string;
   teamIconMap: Record<string, string>;
 }
 const { replays, teamIconMap, initialBoss } = Astro.props;
+// Compact controls choose a specific order. The table still owns the sort keys.
+const orders = [
+  ["damage", "desc", "Highest damage", "Lowest damage"],
+  ["publishedAt", "desc", "Newest first", "Oldest first"],
+  ["tier", "asc", "Tier · M3 first", "Tier · M3 last"],
+  ...["boss", "team", "map", "heroes", "mow", "creator"].map(key => {
+    const name = key === "mow" ? "MoW" : key[0].toUpperCase() + key.slice(1);
+    return [key, "asc", name + " A–Z", name + " Z–A"];
+  })
+];
 ---
 <section class="content-section replay-library-panel replay-results" aria-labelledby="replay-results-heading">
-  <h2 id="replay-results-heading">Replay Results</h2>
+  <h2 id="replay-results-heading">Replay Results <span data-library-total aria-hidden="true"></span></h2>
 
   <div class="result-tools">
     <p role="status" data-match-label>{initialBoss} · {replays.length.toLocaleString('en-US')} matching {replays.length === 1 ? "replay" : "replays"}</p>
-    <a class="tm-filter-link" href="#replay-filters-heading">Edit filters ↑</a>
+    <p data-library-scope hidden></p>
+    <div class="library-actions">
+      <label class="library-order" hidden>
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 16V3m-3 3 3-3 3 3m7-2v13m-3-3 3 3 3-3" />
+        </svg>
+        <select aria-label="Sort replays" data-library-order>
+          {orders.map(([key, direction, first, reverse]) => (
+            <>
+              <option value={key + ":" + direction}>{first}</option>
+              <option value={key + ":" + (direction === "asc" ? "desc" : "asc")}>{reverse}</option>
+            </>
+          ))}
+        </select>
+      </label>
+      <a class="tm-filter-link" href="#replay-filters-heading">Edit filters ↑</a>
+    </div>
   </div>
 
   <p class="empty-state" data-empty-state hidden={replays.length > 0}>
@@ -24,37 +51,71 @@ const { replays, teamIconMap, initialBoss } = Astro.props;
     <table class="replay-table" aria-labelledby="replay-results-heading">
       <thead>
         <tr>
-          <th data-sort-header="boss">
+          <th scope="col" aria-label="Boss" data-sort-header="boss">
             <button class="sort-button" type="button" data-sort-key="boss">Boss</button>
           </th>
-          <th data-sort-header="team">
+          <th scope="col" aria-label="Team" data-sort-header="team">
             <button class="sort-button" type="button" data-sort-key="team">Team</button>
           </th>
-          <th data-sort-header="damage" aria-sort="descending">
+          <th scope="col" aria-label="Damage" data-sort-header="damage" aria-sort="descending">
             <button class="sort-button" type="button" data-sort-key="damage">Damage</button>
           </th>
-          <th data-sort-header="tier">
+          <th scope="col" aria-label="Tier" data-sort-header="tier">
             <button class="sort-button" type="button" data-sort-key="tier">Tier</button>
           </th>
-          <th data-sort-header="map">
+          <th scope="col" aria-label="Map" data-sort-header="map">
             <button class="sort-button" type="button" data-sort-key="map">Map</button>
           </th>
-          <th data-sort-header="heroes">
+          <th scope="col" aria-label="Heroes" data-sort-header="heroes">
             <button class="sort-button" type="button" data-sort-key="heroes">Heroes</button>
           </th>
-          <th data-sort-header="mow">
+          <th scope="col" aria-label="MoW" data-sort-header="mow">
             <button class="sort-button" type="button" data-sort-key="mow">MoW</button>
           </th>
-          <th aria-label="Watch replay"></th>
-          <th data-sort-header="creator">
+          <th scope="col" aria-label="Watch replay"></th>
+          <th scope="col" aria-label="Creator" data-sort-header="creator">
             <button class="sort-button" type="button" data-sort-key="creator">Creator</button>
           </th>
-          <th data-sort-header="publishedAt">
+          <th scope="col" aria-label="Date" data-sort-header="publishedAt">
             <button class="sort-button" type="button" data-sort-key="publishedAt">Date</button>
           </th>
         </tr>
       </thead>
       <tbody data-results-body><ReplayResultRows replays={replays} teamIconMap={teamIconMap} /></tbody>
     </table>
+    <ol class="library-runs" data-library-list aria-labelledby="replay-results-heading" hidden></ol>
   </div>
 </section>
+
+<dialog class="tm-viewer library-map" aria-labelledby="library-map-name">
+  <div class="tm-tools">
+    <strong id="library-map-name"></strong>
+    <button type="button" autofocus>Close ×</button>
+  </div>
+  <div class="tm-frame"><img alt="" width="300" height="533" /></div>
+  <a target="_blank" rel="noopener noreferrer">Open original ↗</a>
+</dialog>
+
+<script>
+  // The same 300×533 map is already loaded for the thumbnail. A modal can
+  // escape the row's paint containment and works with touch and the keyboard.
+  const preview = document.querySelector<HTMLDialogElement>('dialog.library-map')!;
+  if (typeof preview.showModal === 'function') {
+    const image = preview.querySelector('img')!;
+    const original = preview.querySelector('a')!;
+    const name = preview.querySelector('strong')!;
+    document.querySelector('[data-results-wrap]')!.addEventListener('click', event => {
+      const map = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[data-library-map]');
+      if (!map || !(event instanceof MouseEvent) || event.defaultPrevented ||
+          event.button || event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return;
+      event.preventDefault();
+      name.textContent = map.dataset.libraryMap!;
+      image.alt = 'Guild Raid map ' + name.textContent;
+      image.src = original.href = map.href;
+      map.focus({ preventScroll: true });
+      preview.showModal();
+    });
+    preview.querySelector('button')!.addEventListener('click', () => preview.close());
+    preview.addEventListener('click', event => { if (event.target === preview) preview.close(); });
+  }
+</script>

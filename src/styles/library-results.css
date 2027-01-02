@@ -1,0 +1,876 @@
+/* Keep these changes inside the Library. Raid guides reuse the table styles. */
+.tm-library :is(.library-order, [data-library-total], [data-library-scope]) {
+  display: none;
+}
+.tm-library .library-actions {
+  display: contents;
+}
+.tm-library .replay-results .lineup-gap {
+  font-size: 0.8125rem;
+  color: var(--tm-muted);
+  white-space: normal;
+  line-height: 1.3;
+}
+.tm-library .replay-table .replay-row td:nth-child(6) > .replay-cell-content:has(.lineup-gap) {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px;
+}
+.tm-library .replay-results .lineup-caution {
+  color: var(--tm-copy);
+}
+.tm-library .replay-results .hero-icons:not(:has(.replay-icon-wrap)) {
+  display: none;
+}
+.tm-library .replay-table [data-library-map]:focus-visible {
+  outline: 2px solid var(--tm-gold);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+
+/* A map is an original portrait asset. Keep the full board in view. */
+dialog.tm-viewer.library-map {
+  width: min(96%, 336px);
+  padding-block: 6px;
+  color: var(--tm-fg);
+}
+.library-map .tm-frame img {
+  width: 100%;
+  max-height: 68dvh;
+  object-fit: contain;
+  height: auto;
+}
+.library-map a {
+  display: inline-flex;
+  min-height: 44px;
+  color: var(--tm-gold);
+  align-items: center;
+  font-size: 0.87rem;
+}
+.library-map .tm-tools {
+  gap: 0.5rem;
+}
+.library-map .tm-tools strong {
+  overflow-wrap: anywhere;
+}
+.library-map .tm-tools button {
+  flex: none;
+}
+@media (hover: none) {
+  .tm-library .replay-results .map-preview {
+    display: none;
+  }
+}
+
+/* Show the conditions of a deep link above the first run. Keep the original
+   status announcement and retain the table headers until the select works. */
+@media (max-width: 760px) {
+  body:has(.tm-library) {
+    overflow-x: clip;
+  }
+  .tm-library .replay-results .replay-table :is(a, button) {
+    scroll-margin-block-start: 76px;
+  }
+  .tm-guide.tm-library .tm-manual .replay-results {
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+  .tm-guide.tm-library .tm-manual .replay-results .table-wrap {
+    border: 0;
+    border-radius: 0;
+  }
+  .tm-guide.tm-library .tm-manual .replay-results h2 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.1em 0.4em;
+    flex-wrap: wrap;
+    margin: 0 0 4px;
+    padding: 0;
+    border: 0;
+    font-size: 1.45rem;
+    letter-spacing: -0.035em;
+  }
+  .tm-library [data-library-total]:not(:empty) {
+    display: inline;
+    font-size: 0.84rem;
+    letter-spacing: 0;
+    font-weight: 550;
+    color: var(--tm-gold);
+  }
+  .tm-guide.tm-library .tm-manual .replay-results .result-tools {
+    display: contents;
+  }
+  .tm-library .result-tools:has([data-library-scope]:not([hidden])) [data-match-label] {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .tm-library .tm-manual .replay-results [data-library-scope]:not([hidden]) {
+    display: block;
+    color: var(--tm-copy);
+    font-size: 0.86rem;
+    margin: 0;
+    line-height: 1.45;
+  }
+  .tm-library .library-actions {
+    display: flex;
+    position: sticky;
+    z-index: 12;
+    top: 0;
+    padding: 8px 0;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: var(--tm-bg);
+  }
+  .tm-library .library-actions .tm-filter-link {
+    margin-left: auto;
+  }
+  .tm-library .library-order:not([hidden]) {
+    display: flex;
+    position: relative;
+    flex: 1 0 min(100%, 10em);
+    min-width: 0;
+    max-width: min(100%, 17rem);
+  }
+  .tm-library .library-order > svg {
+    position: absolute;
+    inset: 50% auto auto 10px;
+    transform: translateY(-50%);
+    color: var(--tm-gold);
+    pointer-events: none;
+  }
+  .tm-library .library-order select {
+    /* The system picker in WebKit can ignore left padding and cover the icon. */
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    cursor: pointer;
+    font:
+      550 max(16px, 0.86rem)/1.25 Lexend,
+      sans-serif;
+    background: #1c1c1a;
+    color: var(--tm-fg);
+    border: 1px solid #5b5445;
+    padding: 0 30px 0 32px;
+    border-radius: 7px;
+    min-height: 44px;
+  }
+  .tm-library .library-order::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    right: 14px;
+    top: calc(50% - 6px);
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .tm-library .library-order select:focus-visible {
+    outline: 2px solid var(--tm-gold);
+    outline-offset: 2px;
+  }
+  /* Keep column names available to assistive technology. Only the duplicate
+     sort buttons leave the tab order once the compact control is active. */
+  .tm-library .replay-results:has(.library-order:not([hidden])) .replay-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .tm-library .replay-results:has(.library-order:not([hidden])) .replay-table thead .sort-button {
+    display: none;
+  }
+  .tm-library .replay-results:has(.library-order:not([hidden])) .replay-table thead th:nth-child(8) {
+    display: block;
+  }
+  .tm-library .replay-results:has(.library-order:not([hidden])) .replay-table thead::before {
+    content: none;
+  }
+}
+@media (max-height: 480px), (max-width: 19rem) {
+  .tm-library .library-actions {
+    position: relative;
+  }
+}
+@media (max-width: 23rem) {
+  .tm-library .library-order > svg {
+    display: none;
+  }
+  .tm-library .library-order select {
+    padding-left: 8px;
+  }
+}
+
+/* The table collapses into one or two columns based on its own width.
+   Use a separate lane for the five deployed heroes. Never fill unknowns. */
+@container runs (max-width: 1100px) {
+  .tm-library .replay-results .replay-table tbody {
+    gap: 9px;
+    background: transparent;
+  }
+  .tm-library .replay-results .replay-table tbody .replay-row {
+    --tint: #d8d5c9;
+    --wash: #292924;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-areas:
+      "boss boss boss boss boss boss boss tier tier damage damage damage"
+      "team team team team machine machine machine machine map map map map"
+      "line line line line line line line line line line line line"
+      "creator creator creator creator creator watch watch watch watch watch watch watch"
+      "date date date date date watch watch watch watch watch watch watch";
+    padding: 3px 10px 8px;
+    column-gap: 2px;
+    border: 1px solid #3d3b34;
+    background: linear-gradient(120deg, #211f1b, #181817 52%);
+    border-radius: 10px;
+    contain-intrinsic-size: auto 220px;
+  }
+  .tm-library .replay-results .replay-table tbody .replay-row[data-rarity="M"] {
+    --tint: #ffa980;
+    --wash: #482a21;
+  }
+  .tm-library .replay-results .replay-table tbody .replay-row[data-rarity="L"] {
+    --tint: #8bd8ed;
+    --wash: #153440;
+  }
+  .tm-library .replay-results .replay-table tr.replay-row td :is(a.replay-cell-link, a.replay-cell-content) {
+    min-height: 44px;
+    font-variant-numeric: tabular-nums;
+  }
+  .tm-library .replay-results .replay-table tr.replay-row td:first-child .replay-icon-wrap {
+    font-size: 0.94rem;
+    line-height: 1.2;
+    letter-spacing: -0.018em;
+  }
+  .tm-library .replay-results .replay-row td:nth-child(4) a span {
+    font-size: 0.78rem;
+    letter-spacing: 0;
+    font-weight: 660;
+    color: var(--tint);
+    background: var(--wash);
+    padding: 3px 6px;
+    border-radius: 5px;
+  }
+  .tm-library .replay-results .replay-table tr.replay-row td:nth-child(2) img {
+    width: 25px;
+    height: 25px;
+  }
+  .tm-library .replay-results .replay-table tr.replay-row td:nth-child(2) .replay-icon-wrap {
+    font-size: 0.75rem;
+    gap: 5px;
+  }
+  .tm-library .replay-results .replay-table .map-preview {
+    display: none;
+  }
+  .tm-library .replay-results .replay-row td:nth-child(5) [data-library-map] {
+    gap: 3px;
+  }
+  .tm-library .replay-results .replay-table tr.replay-row .map-preview-wrap {
+    gap: 0;
+  }
+  .tm-library .replay-results .replay-table tr.replay-row .map-preview-wrap::after {
+    content: none;
+  }
+  .tm-library .replay-results .replay-row [data-library-map]::before {
+    content: attr(data-map-label);
+    font-size: 0.75rem;
+    letter-spacing: -0.015em;
+  }
+  .tm-library .replay-results .replay-row [data-library-map]::after {
+    content: "";
+    flex: none;
+    width: 12px;
+    height: 12px;
+    box-sizing: border-box;
+    border: 2px solid var(--tm-gold);
+    mask: conic-gradient(#000 0 0) 0 0 / 40% 40% space;
+  }
+  .tm-library .replay-results .table-wrap .replay-table tbody .replay-row td:nth-child(6) {
+    padding-block: 7px;
+    margin-bottom: 7px;
+    align-items: center;
+  }
+  .tm-library .replay-results .replay-table .replay-row .hero-icons {
+    grid-template-columns: repeat(5, minmax(min-content, 1fr));
+    grid-auto-rows: auto;
+    gap: 4px;
+    justify-items: center;
+  }
+  .tm-library .replay-results .replay-table .replay-row .hero-icons::after {
+    content: none;
+  }
+  .tm-library .replay-results .replay-table .replay-row td:nth-child(6) .replay-icon-wrap {
+    font-size: 0.75rem;
+    gap: 4px;
+    width: 100%;
+    font-weight: 490;
+  }
+  .tm-library .replay-results .replay-table .replay-row td:nth-child(6) .replay-icon-wrap::after {
+    overflow-wrap: normal;
+    letter-spacing: -0.025em;
+  }
+  .tm-library .replay-results .table-wrap .replay-table tbody .replay-row td:nth-child(7) {
+    grid-area: machine;
+    height: auto;
+    width: auto;
+    justify-self: stretch;
+    align-self: stretch;
+    padding: 0;
+    border: 0;
+    align-items: center;
+  }
+  .tm-library .replay-results .replay-table .replay-row td:nth-child(7) .replay-icon-wrap {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2px 4px;
+    justify-items: start;
+    text-align: left;
+    color: var(--tm-fg);
+    font-size: 0.75rem;
+  }
+  .tm-library .replay-results .replay-table .replay-row td:nth-child(7) .replay-icon-wrap::before {
+    content: "MoW";
+    grid-column: 2;
+    color: var(--tm-muted);
+    font-size: 0.69rem;
+  }
+  .tm-library .replay-results .table-wrap .replay-table tbody .replay-row td:nth-child(7) .replay-icon {
+    grid-area: 1 / 1 / 3;
+    width: 28px;
+  }
+  .tm-library .replay-results .table-wrap .replay-table tr.replay-row td:nth-child(8) > a {
+    font-size: 0.82rem;
+    gap: 7px;
+    text-align: center;
+    line-height: 1.25;
+    min-height: 48px;
+  }
+  .tm-library
+    .replay-results
+    .table-wrap
+    .replay-table
+    tr.replay-row
+    td:is(:nth-child(9), :nth-child(10))
+    > a {
+    min-height: 24px;
+    justify-content: flex-start;
+    text-align: left;
+    line-height: 1.2;
+    padding-right: 4px;
+    font-variant-numeric: normal;
+    font-size: 0.8rem;
+  }
+  .tm-library .replay-results .table-wrap .replay-table tr.replay-row td:nth-child(10) > a {
+    font-size: 0.7rem;
+  }
+  .tm-library .replay-row [data-year]:not([data-year=""])::before {
+    content: attr(data-kind) " ";
+  }
+  .tm-library .replay-row [data-year]:not([data-year=""])::after {
+    content: ",\00a0" attr(data-year);
+  }
+}
+/* Each card in the two-column grid is a little under half the table width. */
+@container runs (width < 378px) or (650px <= width < 776px) {
+  .tm-library .replay-results .table-wrap .replay-table tr.replay-row td:nth-child(8) > a {
+    gap: 5px;
+    font-size: 0.79rem;
+  }
+  .tm-library .replay-results .table-wrap .replay-table tr.replay-row td:nth-child(8) img {
+    width: 23px;
+  }
+  .tm-library .replay-results .replay-row td:nth-child(8) a:has(.youtube-logo)::after {
+    content: "Watch on YouTube";
+  }
+  .tm-library .replay-results .replay-row td:nth-child(8) a:has(.raidman-logo)::after {
+    content: "Watch on Raidman";
+  }
+}
+@container runs (width < 346px) or (650px <= width < 706px) {
+  .tm-library .replay-results .replay-table tbody .replay-row {
+    padding-inline: 8px;
+  }
+  .tm-library .replay-results .replay-table tr.replay-row td:first-child .replay-icon-wrap {
+    font-size: 0.84rem;
+  }
+  .tm-library .replay-results .replay-table tr.replay-row td:nth-child(2) .replay-icon-wrap {
+    font-size: 0.7rem;
+    gap: 3px;
+  }
+  .tm-library .replay-results .replay-table .replay-row td:nth-child(6) .replay-icon-wrap {
+    font-size: 0.71rem;
+  }
+  .tm-library .replay-results .replay-table .replay-row td:nth-child(7) .replay-icon-wrap {
+    grid-template-columns: auto auto;
+    justify-content: center;
+    justify-items: center;
+    column-gap: 3px;
+  }
+  .tm-library .replay-results .table-wrap .replay-table tbody .replay-row td:nth-child(7) .replay-icon {
+    grid-area: 1 / 1;
+    width: 21px;
+  }
+  .tm-library .replay-results .replay-table .replay-row td:nth-child(7) .replay-icon-wrap::after {
+    grid-column: 1 / -1;
+  }
+  .tm-library .replay-results .replay-row [data-library-map] {
+    gap: 0;
+  }
+  .tm-library .replay-row [data-year]:not([data-year=""])::before {
+    display: block;
+  }
+  .tm-library .replay-results .replay-table .replay-row td:nth-child(9) {
+    padding-bottom: 3px;
+  }
+}
+/* At large text sizes these tracks need room to wrap without clipping names. */
+@container runs (width < 17.75rem) or ((650px <= width <= 1100px) and (width < 36rem)) {
+  .tm-library .replay-results .replay-table tbody .replay-row {
+    grid-template-areas:
+      "boss boss boss boss boss boss boss tier tier damage damage damage"
+      "team team team team team team map map map map map map"
+      "line line line line line line line line line line line line"
+      "machine machine machine machine machine machine machine machine machine machine machine machine"
+      "watch watch watch watch watch watch watch watch watch watch watch watch"
+      "creator creator creator creator creator date date date date date date date";
+  }
+  .tm-library .replay-results .replay-table .replay-row .hero-icons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 10px;
+  }
+  .tm-library .replay-results .replay-table .replay-row td:nth-child(6) .replay-icon-wrap::after {
+    overflow-wrap: anywhere;
+  }
+  .tm-library .replay-results .table-wrap .replay-table tbody .replay-row td:nth-child(7) {
+    padding-bottom: 8px;
+  }
+  .tm-library
+    .replay-results
+    .table-wrap
+    .replay-table
+    tr.replay-row
+    td:is(:nth-child(9), :nth-child(10))
+    > a {
+    min-height: 44px;
+    margin-top: 5px;
+  }
+}
+@container runs (width < 12.5rem) or ((650px <= width <= 1100px) and (width < 26rem)) {
+  .tm-library .replay-results .replay-table tbody .replay-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "boss boss" "tier damage" "team map" "line line" "machine machine" "watch watch" "creator creator" "date date";
+  }
+  .tm-library .replay-results .replay-table .replay-row .hero-icons {
+    grid-template-columns: 1fr;
+  }
+  .tm-library .replay-results .replay-table .replay-row td:nth-child(6) .replay-icon-wrap {
+    flex-direction: row;
+    justify-content: start;
+    gap: 10px;
+  }
+  .tm-library
+    .replay-results
+    .table-wrap
+    .replay-table
+    tr.replay-row
+    td:is(:nth-child(4), :nth-child(10))
+    > a {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+
+/* A short display has more space for controls beside the map. */
+@media (orientation: landscape) and (max-height: 480px) {
+  dialog.library-map[open] {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    width: min(96%, 424px);
+    column-gap: 1rem;
+  }
+  .library-map .tm-frame {
+    grid-area: 1 / 1 / 3;
+    max-height: 84dvh;
+  }
+  .library-map .tm-frame img {
+    width: auto;
+    max-width: 42vw;
+    max-height: 84dvh;
+  }
+  .library-map .tm-tools {
+    flex-direction: column;
+    align-items: start;
+    align-self: end;
+  }
+  .library-map > a {
+    align-self: start;
+  }
+}
+
+/* Use the same two-column cards for large text on a wide display if the
+   table's ten columns no longer fit. Keep the regular desktop dimensions. */
+.tm-library .replay-results {
+  container: library / inline-size;
+}
+@container library (width < 68.75rem) {
+  .tm-guide.tm-library .replay-results .table-wrap {
+    max-width: 1100px;
+    margin-inline: auto;
+  }
+}
+
+/* Dedicated phone presentation. Only one set of recording links is active. */
+.tm-library .replay-results :is(.replay-table, .library-runs)[hidden] {
+  display: none !important;
+}
+@media (max-width: 760px) {
+  .tm-library .tm-manual .library-actions .tm-filter-link {
+    box-sizing: border-box;
+    color: #1a1407;
+    background: var(--tm-gold);
+    border-radius: 7px;
+    padding: 0 13px;
+    font:
+      670 0.875rem/1.2 Lexend,
+      sans-serif;
+    text-decoration: none;
+    justify-content: center;
+  }
+  .tm-library .tm-manual .library-actions .tm-filter-link:hover {
+    background: #ffe199;
+  }
+  .tm-library .library-actions {
+    gap: 9px;
+  }
+  /* Leave space for the full longest option and both icons before wrapping. */
+  .tm-library .library-order:not([hidden]) {
+    flex-basis: min(100%, max(202px, 10.7rem));
+  }
+  .tm-library .replay-results .library-runs {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tm-library .library-run {
+    --tint: #e4dbcc;
+    --wash: #373328;
+    margin: 0;
+    min-width: 0;
+    padding: 0 14px 3px;
+    border: 1px solid #413d36;
+    border-radius: 11px;
+    background: linear-gradient(122deg, #24221e, #181817 62%);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 180px;
+    color: var(--tm-fg);
+    list-style: none;
+  }
+  .tm-library .library-run[data-rarity="M"] {
+    --tint: #ffaf89;
+    --wash: #4d3024;
+  }
+  .tm-library .library-run[data-rarity="L"] {
+    --tint: #91dff5;
+    --wash: #193d47;
+  }
+  .tm-library .library-run .run-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 14px;
+    padding: 11px 0 0;
+    align-items: center;
+  }
+  .tm-library .library-run .run-portrait {
+    grid-row: 1 / 3;
+    align-self: start;
+    margin-top: 3px;
+  }
+  .tm-library .library-run .replay-icon-wrap {
+    display: inline-flex;
+    position: static;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+  }
+  .tm-library .library-run .replay-icon-wrap::after {
+    content: none !important;
+  }
+  .tm-library .library-run .run-portrait img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    display: block;
+  }
+  .tm-library .library-run .run-score,
+  .tm-library .library-run .run-context {
+    display: flex;
+    gap: 5px 15px;
+    align-items: center;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .tm-library .library-run .run-score {
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+  }
+  .tm-library .library-run .run-boss {
+    font-size: 1.32rem;
+    font-weight: 710;
+    color: var(--tm-fg);
+  }
+  .tm-library .library-run .run-damage {
+    font-size: 1.92rem;
+    line-height: 1.08;
+    font-weight: 780;
+    color: var(--tm-gold);
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+  }
+  .tm-library .library-run .run-rank {
+    font:
+      650 0.84rem/1.2 Lexend,
+      sans-serif;
+    padding: 4px 8px;
+    color: var(--tint);
+    background: var(--wash);
+    border-radius: 5px;
+  }
+  .tm-library .library-run .run-context a {
+    display: inline-flex;
+    font:
+      530 0.867rem/1.25 Lexend,
+      sans-serif;
+    gap: 7px;
+    min-height: 44px;
+    align-items: center;
+    color: #e1ded6;
+    text-decoration: none;
+  }
+  .tm-library .library-run .run-context img {
+    border-radius: 2px;
+    width: 16px;
+    height: 28px;
+  }
+  .tm-library .run-zoom {
+    width: 12px;
+    height: 12px;
+    box-sizing: border-box;
+    border: 2px solid #b6b0a4;
+    mask: conic-gradient(#000 0 0) 0 0/41% 41% space;
+  }
+  .tm-library .library-run details {
+    margin: 0;
+    border: 0;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    border-top: 1px solid #393731;
+  }
+  .tm-library .library-run summary {
+    padding: 0 3px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 0.93rem;
+    line-height: 1.25;
+    font-weight: 600;
+    color: var(--tm-fg);
+  }
+  .tm-library .library-run summary::-webkit-details-marker {
+    display: none;
+  }
+  .tm-library .library-run summary::before {
+    content: none;
+  }
+  .tm-library .library-run summary::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border: solid #d3cbb9;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+    flex: none;
+    margin-left: auto;
+  }
+  .tm-library .library-run details[open] summary::after {
+    transform: translateY(2px) rotate(225deg);
+    border-color: var(--tm-gold);
+  }
+  .tm-library .library-run .run-symbol {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    flex: none;
+  }
+  .tm-library .library-run .run-symbol img {
+    width: 28px;
+    height: auto;
+    max-height: 28px;
+    object-fit: contain;
+  }
+  .tm-library .library-run .run-symbol .youtube-logo {
+    width: 24px;
+  }
+  .tm-library .library-run .run-value {
+    color: #c6c3bc;
+    font-weight: 450;
+    font-size: 0.87rem;
+    overflow-wrap: anywhere;
+  }
+  .tm-library .library-run .run-status {
+    color: #ffcb8e;
+    font-size: 0.73rem;
+    font-weight: 480;
+  }
+  .tm-library .library-run .run-heroes {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(min-content, 1fr));
+    gap: 4px;
+  }
+  .tm-library .library-run .run-unit {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.75rem;
+    letter-spacing: -0.022em;
+    text-align: center;
+  }
+  .tm-library .library-run .run-unit img {
+    width: min(42px, 100%);
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .tm-library .library-run .run-mow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.8rem;
+    color: var(--tm-muted);
+    margin-top: 9px;
+  }
+  .tm-library .library-run .run-mow .run-unit {
+    flex-direction: row;
+    color: var(--tm-fg);
+    font-size: 0.85rem;
+  }
+  .tm-library .library-run .run-mow img {
+    width: 28px;
+  }
+  .tm-library .library-run .run-squad {
+    padding: 4px 0 12px;
+  }
+  .tm-library .library-run .run-video {
+    padding: 0 0 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .tm-library .library-run .run-video > span {
+    display: grid;
+    line-height: 1.4;
+    font-size: 0.9rem;
+    gap: 2px;
+    overflow-wrap: anywhere;
+    flex: 1 0 min(100%, 9.75rem);
+  }
+  .tm-library .library-run .run-video > span > span {
+    color: #c6c3bc;
+    font-size: 0.75rem;
+  }
+  .tm-library .library-run .run-video a {
+    color: var(--tm-gold);
+    text-underline-offset: 4px;
+    font:
+      560 0.875rem/1.25 Lexend,
+      sans-serif;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .tm-library .library-run :is(summary, a):focus-visible {
+    outline: 2px solid var(--tm-gold);
+    outline-offset: -2px;
+    border-radius: 5px;
+  }
+  .tm-library .library-run :is(summary, a) {
+    scroll-margin-top: 78px;
+  }
+}
+@media (max-width: 23rem) {
+  /* The leading sort icon is hidden at this width. */
+  .tm-library .library-order:not([hidden]) {
+    flex-basis: min(100%, max(178px, 9.5rem));
+  }
+  .tm-library .tm-manual .library-actions .tm-filter-link {
+    padding-inline: 7px;
+  }
+}
+@container runs (width < 346px) {
+  .tm-library .library-run {
+    padding-inline: 10px;
+  }
+  .tm-library .library-run .run-head {
+    column-gap: 10px;
+  }
+  .tm-library .library-run .run-portrait img {
+    width: 46px;
+    height: 46px;
+  }
+  .tm-library .library-run .run-boss {
+    font-size: 1.1rem;
+  }
+  .tm-library .library-run .run-damage {
+    font-size: 1.58rem;
+  }
+  .tm-library .library-run .run-score {
+    column-gap: 10px;
+  }
+  .tm-library .library-run .run-unit {
+    font-size: 0.7rem;
+  }
+  .tm-library .library-run .run-video > span {
+    flex-basis: min(100%, 8.5rem);
+  }
+}
+@container runs (width < 18rem) {
+  .tm-library .library-run .run-heroes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 10px;
+  }
+  .tm-library .library-run .run-unit,
+  .tm-library .library-run .run-context,
+  .tm-library .library-run .run-boss {
+    overflow-wrap: anywhere;
+  }
+  .tm-library .library-run summary {
+    flex-wrap: wrap;
+    padding-block: 6px;
+    gap: 6px;
+  }
+  .tm-library .library-run .run-status {
+    order: 4;
+    flex-basis: 100%;
+  }
+}
